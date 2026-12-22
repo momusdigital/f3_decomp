@@ -2375,6 +2375,7 @@ void Cell_4cf0::FUN_004d4cf0(Vec3_4cf0* out)
 }
 
 // @f3 0x004d3260
+// Proposed name (inferred, medium confidence): TESObjectLIGH::GetNoFlicker
 struct AeFlagHolder
 {
     int unk00;
@@ -7632,6 +7633,7 @@ void FUN_004de410_Obj::TESObjectCELL_RemoveActivatingRef(Thing4de410* thing)
 }
 
 // @f3 0x004ce500
+// Proposed name (inferred, medium confidence): hkpMoppCode::hkpMoppCode
 extern char DAT_00dcc864;
 namespace f3m_004ce500 {
 struct Owner953 {
@@ -23901,6 +23903,7 @@ FUN_004c2110* __cdecl FUN_004c27e0(Modifier* modifier,float strength,Object* tar
 }
 
 // @f3 0x004cae90
+// Proposed name (inferred, medium confidence): TESObjectLAND::GetNormal
 namespace f3m_004cae90 {
 extern "C" void _ReadWriteBarrier(void);
 struct Vec4cae90 {
@@ -28143,6 +28146,7 @@ int Owner::FUN_004c1a50()
 }
 
 // @f3 0x004ce5e0
+// Proposed name (inferred, medium confidence): TESObjectLAND::ReadMoppCodeFromBuffer
 extern unsigned long DAT_010f3170;
 namespace f3m_004ce5e0 {
 namespace c3_004ce5e0 {

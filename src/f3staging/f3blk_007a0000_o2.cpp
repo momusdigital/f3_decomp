@@ -7650,6 +7650,7 @@ template<> FUN_007aa390<CombatPlanLink*,1024>::FUN_007aa390() { allocator=DAT_01
 }   // namespace f3m_007aa390
 
 // @f3 0x007b9130
+// Proposed name (inferred, medium confidence): CombatUtilities::GetProjectileMaximumRange
 namespace n7b9130 {
 extern float DAT_0108cba8;
 struct Obj {
@@ -12767,6 +12768,7 @@ FUN_007bda20::~FUN_007bda20()
 }   // namespace f3m_007bda20
 
 // @f3 0x007b7a70
+// Proposed name (inferred, medium confidence): CombatUtilities::FindAngleOfProjectile
 namespace f3m_007b7a70 {
 float __cdecl FUN_007b7a70(float x, float y, float v, float g, bool high)
 {
@@ -26084,6 +26086,7 @@ void Owner::FUN_007b0fa0(bool flag)
 }   // namespace f3m_007b0fa0
 
 // @f3 0x007a3ca0
+// Proposed name (inferred, medium confidence): CombatGroup::ForceCombatGroupStrategy
 namespace f3m_007a3ca0 {
 namespace resetca0 {struct Owner;struct Local {
 int unk00;
@@ -38390,6 +38393,7 @@ void Owner::FUN_007a76f0(int key, const int* bit)
 }   // namespace f3m_007a76f0
 
 // @f3 0x007aaca0
+// Proposed name (inferred, medium confidence): DebugTree::InsertDebugTreeRecursively
 extern int DAT_00e1ab44;
 namespace f3m_007aaca0 {
 extern "C" __declspec(dllimport) long __stdcall SendMessageA(void*, unsigned, unsigned, long);

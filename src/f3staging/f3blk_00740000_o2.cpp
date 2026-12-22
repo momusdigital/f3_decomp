@@ -14785,6 +14785,7 @@ void FleeProcedure::FUN_00752bb0(Actor* actor)
 }   // namespace f3m_00752bb0
 
 // @f3 0x007563d0
+// Proposed name (inferred, medium confidence): MiddleHighProcess::ClearLastHitData
 namespace Task1139 {
 struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -14803,6 +14804,7 @@ void Process::FUN_007563d0() {
 }
 
 // @f3 0x00756340
+// Proposed name (inferred, medium confidence): MiddleHighProcess::SetLastHitData
 namespace f3m_00756340 {
 namespace task1155 {
 struct Memory {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Memory DAT_01090a78;
@@ -15007,6 +15009,7 @@ default:return false;
 }   // namespace f3m_0074d7a0
 
 // @f3 0x00753a40
+// Proposed name (inferred, medium confidence): MiddleHighProcess::SetCurrentAmmo
 namespace f3m_00753a40 {
 namespace task753a40 {
 struct Heap {void FUN_0086ba60(void*);}; extern Heap DAT_01090a78;
@@ -98884,6 +98887,7 @@ void HighProcess::FUN_00740460(int aiFlags, int arg1, Actor* apActor)
 }
 
 // @f3 0x00752230
+// Proposed name (inferred, medium confidence): LowProcess::ScalarDeletingDestructor
 namespace f3m_00752230 {
 struct MemoryManager { void FUN_0086ba60(void*); };
 extern MemoryManager DAT_01090a78;

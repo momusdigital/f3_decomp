@@ -8517,6 +8517,7 @@ void hkQuaternion::FUN_00c66320(const hkQuaternion& a, const hkQuaternion& b)
 }
 
 // @f3 0x00924a70
+// Proposed name (inferred, medium confidence): hkQuaternion::decomposeRestAxis
 void hkQuaternion::FUN_00cb2ca0(const hkVector4& axis, hkQuaternion& restOut, float& angleOut) const
 {
     restOut.m_vec.x = m_vec.x;

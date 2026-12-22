@@ -160,6 +160,7 @@ struct MotorAction : hkpMotorAction
 };
 
 // @f3 0x009da470
+// Proposed name (inferred, medium confidence): hkpMotorAction::applyAction
 struct Matrix496;
 struct __declspec(align(16)) Vector496 {
     float x,y,z,w;

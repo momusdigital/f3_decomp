@@ -1070,6 +1070,7 @@ void Owner::FUN_00946970(Input* input) {
 }   // namespace f3m_00946970
 
 // @f3 0x0094ea60
+// Proposed name (inferred, medium confidence): bhkPlaneShape::Init
 #include <windows.h>
 extern DWORD DAT_010f3170;
 namespace f3m_0094ea60 {

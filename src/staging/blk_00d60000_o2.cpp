@@ -1244,6 +1244,7 @@ void __cdecl InitWorldMemory()
 
 extern int DAT_01268fc8;
 // @fnv 0x00d63420
+// Proposed name (inferred, medium confidence): FORenderedTerminal::GetParentNodeToRender
 int __cdecl FUN_00d63420()
 {
     return DAT_01268fc8;

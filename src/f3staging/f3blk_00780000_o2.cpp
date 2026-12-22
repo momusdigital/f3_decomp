@@ -19969,6 +19969,7 @@ void Owner::PlayerCharacter_SetControlsDisabled(unsigned char value){
 }   // namespace f3m_00780c20
 
 // @f3 0x0079e510
+// Proposed name (inferred, medium confidence): CombatGroup::CalculateTargetSearchLocationScores
 extern float DAT_0108cba0;extern float DAT_00f5f6b8;
 namespace f3m_0079e510 {
 namespace angle_limits {
@@ -43877,6 +43878,7 @@ Actor* Group::FUN_0079f170(const Vector4* position, float radius, Actor* exclude
 }   // namespace f3m_0079f170
 
 // @f3 0x00794ba0
+// Proposed name (inferred, medium confidence): ProcessLists::Revert
 namespace f3m_00794ba0 {
 namespace Clear794ba0 {
 struct Item {virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c(); virtual void clear();};struct List {Item* item;List* next;bool FUN_00645c20();void FUN_008fa360();};

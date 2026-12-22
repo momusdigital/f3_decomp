@@ -10597,6 +10597,7 @@ unsigned mode;Tile*GetTile(){return tile;}};extern Menu*DAT_01076bb8;extern bool
 }   // namespace f3m_0065f200
 
 // @f3 0x00646cc0
+// Proposed name (inferred, medium confidence): BlinkTile
 namespace f3m_00646cc0 {
 
 extern int DAT_00f63510, DAT_00f6351c, DAT_00f63528;
@@ -16346,6 +16347,7 @@ void MapMenu::FUN_0065e6e0()
 }
 
 // @f3 0x00647f30
+// Proposed name (inferred, medium confidence): HUDMainMenu::Create3DCamera
 extern NiBound DAT_01067b80;
 namespace f3m_00647f30 {
 inline NiBound Sel647() { NiBound k(0.0f,1.0f,1.0f,0.0f); if (DAT_0116f216) k = DAT_01067b80; return k; }

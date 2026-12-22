@@ -936,6 +936,7 @@ void __cdecl CloneRecord(hkpAgentNnTrackCFF2* track, hkpAgentNnEntryCFF2* entry)
 
 // Clones records from the end of appendee into track while track's last sector is not full, then inserts appendee's remaining sectors into track's sector array.
 // @f3 0x009994c0
+// Proposed name (inferred, medium confidence): hkAgentNnMachine_AppendTrack
 #include <windows.h>
 
 extern unsigned int DAT_010f3170;
@@ -1158,6 +1159,7 @@ struct S_cfe020_Pool
 
 // Pops an S_cfe020_Entry from the pool's stack, copies it to dest, updates the owner slot pointers, and releases the block when the pool empties.
 // @f3 0x00998ba0
+// Proposed name (inferred, medium confidence): hkAgentNnMachine_InternalDeallocateEntry
 #include <windows.h>
 
 extern unsigned int DAT_010f3170;

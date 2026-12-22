@@ -329,6 +329,7 @@ void Owner1177::FUN_00a59730() {
 }   // namespace f3m_00a59730
 
 // @f3 0x00a56a80
+// Proposed name (inferred, medium confidence): hkpConvexTranslateShape::getCollisionSpheresImpl
 namespace f3m_00a56a80 {
 struct V4a56 { float x, y, z, w; };
 struct Src_a56 {
@@ -360,6 +361,7 @@ V4a56* Obj_a56::FUN_00a56a80(V4a56* out) {
 }   // namespace f3m_00a56a80
 
 // @f3 0x00a49950
+// Proposed name (inferred, low confidence): hkPackfileReader::detectFormat
 namespace f3m_00a49950 {
 namespace f3m_00a49950 {
 void __cdecl FUN_00923500(void* p, int v, int n);
@@ -759,6 +761,7 @@ void __cdecl hkpSaveContactPointsUtil_saveContactPoints(void* input, Entity** en
 }   // namespace f3m_00a4d550
 
 // @f3 0x00a47ca0
+// Proposed name (inferred, low confidence): hkBinaryPackfileReader::loadEntireFileInplace
 extern const char DAT_00e86244[];
 extern const char DAT_00e86238[];
 namespace f3m_00a47ca0 {
@@ -1078,6 +1081,7 @@ void __cdecl FUN_00a58b30(const Array* array, Bounds* bounds)
 }   // namespace f3m_00a58b30
 
 // @f3 0x00a4c480
+// Proposed name (inferred, medium confidence): hkXmlObjectWriter::WriteObjectTagged
 namespace f3m_00a4c480_w {
 extern unsigned long DAT_010f3170;
 extern const char DAT_00e40028[];
@@ -1323,6 +1327,7 @@ void __cdecl FUN_00a5d5d0(TriList* tris, VertArray* verts)
 }   // namespace f3m_00a5d5d0
 
 // @f3 0x00a48380
+// Proposed name (inferred, medium confidence): hkBinaryPackfileReader::ScalarDeletingDestructor
 namespace f3m_00a48380 {
 struct Heap48380 { void FUN_008f6d90(void*, unsigned int, int); };
 
@@ -1422,6 +1427,7 @@ int FUN_00a48530_owner::FUN_00a48530(int arg)
 }   // namespace f3m_00a48530
 
 // @f3 0x00a45c30
+// Proposed name (inferred, medium confidence): hkpMeshShape::addSubpart
 #include <string.h>
 extern int DAT_01092a50;
 namespace f3m_00a45c30 {
@@ -1552,6 +1558,7 @@ Owner::~Owner() throw() {
 }
 
 // @f3 0x00a49bb0
+// Proposed name (inferred, medium confidence): hkPackfileReader::ScalarDeletingDestructor
 namespace f3m_00a49bb0 {
 
 struct Heap { void FUN_008f6d90(void* p, unsigned int size, int tag) throw(); };
@@ -1839,6 +1846,7 @@ D00a45e40* D00a45e40::FUN_00a45e40(unsigned int flags)
 }
 
 // @f3 0x00a481d0
+// Proposed name (inferred, medium confidence): hkPackfileObjectUpdateTracker::ScalarDeletingDestructor
 namespace f3m_00a481d0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -1910,6 +1918,7 @@ D00a54f10* D00a54f10::FUN_00a54f10(unsigned int flags)
 }
 
 // @f3 0x00a49510
+// Proposed name (inferred, medium confidence): hkXmlParser::ScalarDeletingDestructor
 namespace f3m_00a49510 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -1933,6 +1942,7 @@ D00a49510* D00a49510::FUN_00a49510(unsigned int flags)
 }
 
 // @f3 0x00a49870
+// Proposed name (inferred, medium confidence): hkXmlPackfileReader::ScalarDeletingDestructor
 namespace f3m_00a49870 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2004,6 +2014,7 @@ void f3m_00a486b0::Owner::FUN_00a486b0()
 }   // namespace f3m_00a486b0
 
 // @f3 0x00a495e0
+// Proposed name (inferred, medium confidence): StringPool@?A0x3da0b088::ScalarDeletingDestructor
 namespace f3m_00a495e0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -2300,6 +2311,7 @@ FUN_00a48890::FUN_00a48890() : registry(f3m_00a48890::Flag(false))
 }
 
 // @f3 0x00a45470
+// Proposed name (inferred, medium confidence): hkReferencedObject::hkReferencedObject
 #include <new>
 namespace f3m_00a45470 {
 namespace f3m_00a45470 {
@@ -2349,6 +2361,7 @@ void A4593Obj::FUN_00a45930(const A4593Vec* v)
 }   // namespace f3m_00a45930
 
 // @f3 0x00a498f0
+// Proposed name (inferred, medium confidence): hkPackfileReader::hkPackfileReader
 namespace f3m_00a498f0 {
 namespace f3m_00a498f0 {
 struct FUN_00922cb0 { int unk00, unk04, unk08; FUN_00922cb0() throw(); };
@@ -2471,6 +2484,7 @@ void A49beObj::FUN_00a49be0()
 }   // namespace f3m_00a49be0
 
 // @f3 0x00a4a110
+// Proposed name (inferred, medium confidence): hkIstream::hkIstream
 extern void* DAT_00e86594[];
 namespace f3m_00a4a110 {
 namespace f3m_00a4a110 {
@@ -2839,6 +2853,7 @@ int A45f7Class::FUN_00a45f70()
 }   // namespace f3m_00a45f70
 
 // @f3 0x00a4c6f0
+// Proposed name (inferred, medium confidence): hkXmlObjectWriter::ScalarDeletingDestructor
 namespace f3m_00a4c6f0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
@@ -2878,6 +2893,7 @@ D00a4c6f0Obj* D00a4c6f0Obj::FUN_00a4c6f0(unsigned int flags)
 }
 
 // @f3 0x00a47ee0
+// Proposed name (inferred, medium confidence): hkPackfileObjectUpdateTracker::hkPackfileObjectUpdateTracker
 extern void* DAT_00e862c8[];
 namespace f3m_00a47ee0 {
 namespace f3m_00a47ee0 {
@@ -2913,6 +2929,7 @@ A47eeObj* A47eeObj::FUN_00a47ee0(A47eeRef* ref)
 }   // namespace f3m_00a47ee0
 
 // @f3 0x00a48310
+// Proposed name (inferred, medium confidence): ClassUpdateTracker@?A0xa5bfa4bd::ScalarDeletingDestructor
 namespace f3m_00a48310 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
@@ -2975,6 +2992,7 @@ A58a6Bool FUN_00a58a60(const A58a6Vec* a, const A58a6Vec* b)
 }   // namespace f3m_00a58a60
 
 // @f3 0x00a48150
+// Proposed name (inferred, medium confidence): hkPackfileObjectUpdateTracker::~hkPackfileObjectUpdateTracker
 namespace f3m_00a48150 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3315,6 +3333,7 @@ char* __thiscall A461a0::FUN_00a461a0(int index, int offset) {
 }   // namespace f3m_00a461a0
 
 // @f3 0x00a49b40
+// Proposed name (inferred, medium confidence): hkPackfileReader::~hkPackfileReader
 namespace f3m_00a49b40 {
 extern "C" unsigned long (__stdcall* const DAT_00fdf044)(unsigned long);
 extern unsigned long DAT_00dcc494;
@@ -4614,6 +4633,7 @@ int B1Obj::FUN_00a46520(B1Stream* s, void* buf)
 }   // namespace f3m_00a46520
 
 // @f3 0x00a56ba0
+// Proposed name (inferred, medium confidence): hkpConvexTranslateShape::hkpConvexTranslateShape
 extern const int FUN_00e851bc;
 extern const int FUN_00e36414;
 namespace f3m_00a56ba0 {
@@ -4719,6 +4739,7 @@ void caller_of_FUN_00a4b160()
 }   // namespace f3m_00a4b160
 
 // @f3 0x00a4aeb0
+// Proposed name (inferred, low confidence): hkXmlObjectWriter::base64write
 extern const char DAT_00de1ee4[];
 namespace f3m_00a4aeb0 {
 namespace f3m_00a4aeb0 {
@@ -5012,6 +5033,7 @@ void __thiscall A4B7A0::FUN_00a4b7a0(int key, char* buf, int size) {
 }   // namespace f3m_00a4b7a0
 
 // @f3 0x00a49540
+// Proposed name (inferred, medium confidence): `anonymous namespace'::StringPool::~StringPool
 namespace f3m_00a49540 {
 extern unsigned long DAT_010f3170;
 extern void* const DAT_00dcc494;
@@ -5062,6 +5084,7 @@ void Obj::FUN_00a49540()
 }
 
 // @f3 0x00a473b0
+// Proposed name (inferred, medium confidence): hkBinaryPackfileReader::~hkBinaryPackfileReader
 namespace f3m_00a473b0 {
 
 namespace f3m_00a473b0 {

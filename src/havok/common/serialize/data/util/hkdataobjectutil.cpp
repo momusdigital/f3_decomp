@@ -66,6 +66,7 @@ struct S_00dc3ce0_Array
 };
 
 // @f3 0x00934540
+// Proposed name (inferred, medium confidence): hkDataObjectUtil::toObjectWithRegistry
 extern int DAT_00e31f48;
 struct Pair_934540 { int x; int y; };
 struct Vec_934540

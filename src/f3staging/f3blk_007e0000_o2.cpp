@@ -3061,6 +3061,7 @@ bool Obj::FUN_007e11d0(NiPoint3* out)
 }
 
 // @f3 0x007f0fa0
+// Proposed name (inferred, medium confidence): SearchPackage::~SearchPackage
 namespace f3m_007f0fa0 {
 namespace n7f0fa0 {
 struct FUN_005a84f0 {
@@ -3500,6 +3501,7 @@ void SpectatorThreatInfo::SpectatorThreatInfo_LoadGame(ThreatLoadBuffer* buffer)
 }   // namespace f3m_007f12a0
 
 // @f3 0x007f9950
+// Proposed name (inferred, medium confidence): BSSysInfoSystemUtility::Destroy
 namespace f3m_007f9950 {
 struct O_7f9950 { int u0; int v; void FUN_007f9950(); };
 void O_7f9950::FUN_007f9950() { v = 0x10; }
@@ -3620,6 +3622,7 @@ void O_7e1220::FUN_007e1220(int x) { v = x; }
 }   // namespace f3m_007e1220
 
 // @f3 0x007f1410
+// Proposed name (inferred, medium confidence): SpectatorPackage::GetSaveSize
 namespace f3m_007f1410 {
 unsigned short __cdecl FUN_005a6960();
 unsigned short __cdecl FUN_007f1410() { unsigned short r = FUN_005a6960(); r += 8; return r; }
@@ -34197,6 +34200,7 @@ Obj* Obj::FUN_007f9310() {
 }   // namespace f3m_007f9310
 
 // @f3 0x007f9320
+// Proposed name (inferred, medium confidence): BSMsgDialogSystemUtility::~BSMsgDialogSystemUtility
 extern int DAT_00e20034;
 namespace f3m_007f9320 {
 namespace f3m_007f9320 {
@@ -34229,6 +34233,7 @@ Obj* Obj::FUN_007f9930() {
 }   // namespace f3m_007f9930
 
 // @f3 0x007f9940
+// Proposed name (inferred, medium confidence): BSSysInfoSystemUtility::~BSSysInfoSystemUtility
 extern int DAT_00e200a8;
 namespace f3m_007f9940 {
 namespace f3m_007f9940 {

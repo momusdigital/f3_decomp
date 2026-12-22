@@ -461,6 +461,7 @@ void S0096de30_caller()
 }
 
 // @f3 0x009644a0
+// Proposed name (inferred, low confidence): hkQsTransform::isApproximatelyEqual
 namespace f3m_009644a0 {
 class S009644a0_Bool
 {
@@ -537,6 +538,7 @@ S009644a0_Bool S009644a0_QsTransform::FUN_009644a0(const S009644a0_QsTransform& 
 }   // namespace f3m_009644a0
 
 // @f3 0x0096ae60
+// Proposed name (inferred, medium confidence): bhkCharacterStateFlying::Update
 struct S96ae60_Input
 {
     float m00;
@@ -1039,6 +1041,7 @@ bool __cdecl FUN_009792a0(const Vec4& a, const Vec4& b)
 }   // namespace f3m_009792a0
 
 // @f3 0x009769e0
+// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::setShapeVolumeMassProperties
 namespace f3m_009769e0 {
 namespace c4_009769e0 {
 
@@ -1392,6 +1395,7 @@ void f3m_0096cac0::Rotation::FUN_0096cac0()
 }   // namespace f3m_0096cac0
 
 // @f3 0x0096ba00
+// Proposed name (inferred, medium confidence): bhkCharacterStateJumping::Update
 // Jumping state Update: swing the character's up-row and drive the jump lift.
 
 #include <math.h>
@@ -1583,6 +1587,7 @@ void State::FUN_0096c050(CtrlX* ctrl)
 }   // namespace f3m_0096c050
 
 // @f3 0x009738d0
+// Proposed name (inferred, low confidence): hkpInertiaTensorComputer::computeVertexCloudMassProperties
 // 0x009738d0: hkpInertiaTensorComputer::computeVertexCloudMassProperties(const hkReal* vertexIn, int striding,
 // int numVertices, hkReal mass, hkpMassProperties& result) of Havok 5.5.0 (hkpUtilities, a static member, compiled
 // with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).

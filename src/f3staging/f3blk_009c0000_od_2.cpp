@@ -107,6 +107,7 @@ void __cdecl hkpCapsuleCapsuleAgent_staticGetPenetrations(const Body47& bodyA,co
 }   // namespace f3m_009c47e0
 
 // @f3 0x009d4b00
+// Proposed name (inferred, medium confidence): hkpStorageSampledHeightFieldShape::collideSpheres
 namespace f3m_009d4b00 {
 
 

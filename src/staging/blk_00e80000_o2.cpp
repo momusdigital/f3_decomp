@@ -836,6 +836,7 @@ struct FUN_00e88b00_Class {
 };
 // Calls FUN_00e88b00, then deletes this with size 0x1100 if flag bit 0 is set, and returns this.
 // @fnv 0x00e88bf0
+// Proposed name (inferred, medium confidence): NiD3DRenderState::ScalarDeletingDestructor
 int FUN_00e88b00_Class::DestroyIfFlagged(bool abDelete)
 {
     FUN_00e88b00();
@@ -1419,6 +1420,7 @@ public:
 
 // Destructor that frees the owned data pointer when m_bOwnsData is set.
 // @fnv 0x00e81c00
+// Proposed name (inferred, medium confidence): NiShaderConstantMapEntry::~NiShaderConstantMapEntry
 FUN_00e81c00::~FUN_00e81c00() throw()
 {
     if (m_bOwnsData)
@@ -12537,6 +12539,7 @@ struct FUN_00e88b00_Class {
 
 // Releases unk74, unk10f8 and unk100's object, calls unkf8.ReleaseGlobalSlot, then sets m_vptr to DAT_0101dce4 and calls DAT_00fdf1c4 on DAT_011f4400.
 // @fnv 0x00e88b00
+// Proposed name (inferred, medium confidence): NiD3DRenderState::~NiD3DRenderState
 void __thiscall FUN_00e88b00_Class::FUN_00e88b00()
 {
     S_00e88b00_AllocFn fn = (S_00e88b00_AllocFn)DAT_00fdf1c4;

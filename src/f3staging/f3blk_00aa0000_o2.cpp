@@ -3356,6 +3356,7 @@ bool QRequest::FUN_00aa5580(char* out, unsigned int size, const char* type)
 }   // namespace f3m_00aa5580
 
 // @f3 0x00ab5aa0
+// Proposed name (inferred, medium confidence): RegSettingCollection::ReadSetting
 namespace f3m_00ab5aa0 {
 namespace fo3_ab5aa0 {
 int __cdecl FUN_00a9d930(int);
@@ -10080,6 +10081,7 @@ bool __stdcall FUN_00ab7b40(int value)
 }   // namespace f3m_00ab7b40
 
 // @f3 0x00aa0ae0
+// Proposed name (inferred, medium confidence): BSMultiBoundAABB::SaveBinary
 namespace f3m_00aa0ae0 {
 struct FUN_00aa0ae0_Base
 {
@@ -13324,6 +13326,7 @@ void __stdcall FUN_00aa2ec0(__int64 value, __int64* destination) {
 }   // namespace f3m_00aa2ec0
 
 // @f3 0x00ab5d60
+// Proposed name (inferred, medium confidence): BSNiNode::BSNiNode
 extern char DAT_00e8b28c;
 namespace f3m_00ab5d60 {
 struct State00ab5d60 {
@@ -18359,6 +18362,7 @@ void Owner::FUN_00aae450(int arg)
 }   // namespace f3m_00aae450
 
 // @f3 0x00aabe60
+// Proposed name (inferred, medium confidence): BSPolygon2D::CreateTriShape
 namespace f3m_00aabe60 {
 namespace task2627 {
 void* __cdecl FUN_0089eb90(unsigned int);
@@ -20110,6 +20114,7 @@ int FUN_00aa2040_cls::FUN_00aa2040(int a1)
 }   // namespace f3m_00aa2040
 
 // @f3 0x00aaee20
+// Proposed name (inferred, medium confidence): BSSceneGraph::UpdateCameraFOV
 namespace f3m_00aaee20 {
 namespace task2708 {
 struct CameraViewportC52
@@ -26706,6 +26711,7 @@ void __cdecl INISettingCollection_SubKey(Setting00aa7420* setting, char* key) {
 }   // namespace f3m_00aa7420
 
 // @f3 0x00aa6fb0
+// Proposed name (inferred, medium confidence): BSValueNode::ScalarDeletingDestructor
 namespace f3m_00aa6fb0 {
 struct NiMemObject
 {

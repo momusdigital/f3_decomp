@@ -3751,6 +3751,7 @@ const char* Owner1441::FUN_0055e320()
 }   // namespace f3m_0055e320
 
 // @f3 0x00551320
+// Proposed name (inferred, medium confidence): TESFaction::InitItem
 namespace f3m_00551320 {
 struct Action551;
 struct Member551 { void FUN_00459ea0(Action551*); };
@@ -6892,6 +6893,7 @@ void Owner5522c0::FUN_005522c0() {
 }   // namespace f3m_005522c0
 
 // @f3 0x0055c710
+// Proposed name (inferred, medium confidence): TESQuest::SetFailed
 namespace f3m_0055c710 {
 namespace ToggleC710 {
 struct Owner;
@@ -37080,6 +37082,7 @@ void ActorData550950::FUN_00550950(Creature550950* selectedForm)
 }   // namespace f3m_00550950
 
 // @f3 0x00546ca0
+// Proposed name (inferred, medium confidence): BGSPerk::BuildDescriptionString
 extern int FUN_00f6375c, FUN_00f63744, FUN_00f63750;
 extern const char DAT_00de1ef0[], DAT_00de1ee8[], DAT_00de1ee4[], DAT_00de1ed8[];
 namespace f3m_00546ca0 {
@@ -52159,6 +52162,7 @@ void TESNPC::FUN_00559110(TESEyes* apSwapToEyes)
 }
 
 // @f3 0x00545f70
+// Proposed name (inferred, medium confidence): BGSPerkEntry::~BGSPerkEntry
 namespace f3m_00545f70 {
 namespace fn_00545f70 {
 struct FUN_00545f70 {

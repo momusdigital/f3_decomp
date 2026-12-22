@@ -1657,7 +1657,6 @@ void SeqOwner::hkpMoppDefaultSplitter_findSplittingPlanePositions(OutRec* out, O
     tail->last = 0;
     tail->count = 0;
 }
-// Proposed name (inferred, low confidence): hkpMoppDefaultSplitter::calcCenterDistanceCost
 float ScorerObj::FUN_00e0a850(SearchCtx* c)
 {
     float center = (c->range0 + c->range1) * 0.5;

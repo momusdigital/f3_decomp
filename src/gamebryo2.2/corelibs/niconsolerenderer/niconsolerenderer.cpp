@@ -1196,7 +1196,7 @@ extern int DAT_010edaa4;
 extern int DAT_010edb7c;
 struct FUN_00e6eb30_shell { void* unk00; unsigned int m_uiHashSize; void* m_ppkHashTable; void* __thiscall FUN_00e6eb30(unsigned int); };
 // @fnv 0x00e6eb30
-// Proposed name (inferred, medium confidence): NiTPointerMap::ScalarDeletingDestructor
+// Proposed name (inferred, medium confidence): NiTPointerMap<NiLight *,NiDX9LightManager::LightEntry *>::ScalarDeletingDestructor
 void* __thiscall FUN_00e6eb30_shell::FUN_00e6eb30(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_010edb7c;
@@ -1240,7 +1240,7 @@ extern int DAT_010edb9c;
 extern MemoryManager g_memoryManager;
 struct Unknown00e6ebe0 { void* vfptr; unsigned int unk4; void* ptr8; void* FUN_00e6ebe0(unsigned int); };
 // @fnv 0x00e6ebe0
-// Proposed name (inferred, medium confidence): NiTPointerMap::ScalarDeletingDestructor
+// Proposed name (inferred, medium confidence): NiTPointerMap<unsigned int,NiDX9VertexBufferManager::NiDX9VBInfo *>::ScalarDeletingDestructor
 void* Unknown00e6ebe0::FUN_00e6ebe0(unsigned int auiFlags)
 {
     vfptr = (void*)&DAT_010edb9c;

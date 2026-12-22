@@ -5798,6 +5798,7 @@ bool Q78Actor::FUN_00766070(Q78Pkg* pkg) {
 }
 
 // @f3 0x0076e460
+// Proposed name (inferred, medium confidence): PlayerCharacter::TempModActorValue
 // FUN_0076e460 @ 0x0076e460 -- PlayerCharacter actor-value modifier path.
 // __thiscall, 3 stack params (ret 0xc).
 
@@ -12415,6 +12416,7 @@ void O_7654f0::FUN_007654f0() { if (p) delete p; p = 0; }
 }   // namespace f3m_007654f0
 
 // @f3 0x00766550
+// Proposed name (inferred, low confidence): MobileObject::CheckHighDetail
 namespace task766550 {
 struct Manager { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29(); virtual void Slot30(); virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36(); virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot40(); virtual void Slot41(); virtual void Slot42(); virtual void Slot43(); virtual void Slot44(); virtual void Slot45(); virtual void Slot46(); virtual void Slot47(); virtual void Slot48(); virtual void Slot49(); virtual void Slot50(); virtual void Slot51(); virtual void Slot52(); virtual void Slot53(); virtual void Slot54(); virtual void Slot55(); virtual void Slot56(); virtual void Slot57(); virtual void Slot58(); virtual void Slot59(); virtual void Slot60(); virtual void Slot61(); virtual void Slot62(); virtual void Slot63(); virtual void Slot64(); virtual void Slot65(); virtual void Slot66(); virtual void Slot67(); virtual void Slot68(); virtual void Slot69(); virtual void Slot70(); virtual void Slot71(); virtual void Slot72(); virtual void Slot73(); virtual void Slot74(); virtual void Slot75(); virtual void Slot76(); virtual void Slot77(); virtual void Slot78(); virtual void Slot79(); virtual void Slot80(); virtual void Slot81(); virtual void Slot82(); virtual void Slot83(); virtual void Slot84(); virtual void Slot85(); virtual void Slot86(); virtual void Slot87(); virtual void Slot88(); virtual void Slot89(); virtual void Slot90(); virtual void Slot91(); virtual void Slot92(); virtual void Slot93(); virtual void Slot94(); virtual void Slot95(); virtual void Slot96(); virtual void Slot97(); virtual void Slot98(); virtual void Slot99(); virtual void Slot100(); virtual void Slot101(); virtual void Slot102(); virtual void Slot103(); virtual void Slot104(); virtual void Slot105(); virtual void Slot106(); virtual void Slot107(); virtual void Slot108(); virtual void Slot109(); virtual void Slot110(); virtual void Slot111(); virtual void Slot112(); virtual void Slot113(); virtual void Slot114(); virtual void Slot115(); virtual void Slot116(); virtual void Slot117(); virtual void Slot118(); virtual void Slot119(); virtual void Slot120(); virtual void Slot121(); virtual void Slot122(); virtual void Slot123(); virtual void Slot124(); virtual void* GetTarget(); };
 extern Manager* DAT_0107a104;
@@ -16034,6 +16036,7 @@ void C76faf0::PlayerCharacter_Set3D(int x, int y)
 }
 
 // @f3 0x0076e160
+// Proposed name (inferred, medium confidence): BGSProjectile::GetGravity
 namespace f3m_0076e160 {
 class Target76e160 {
 public:
@@ -38851,6 +38854,7 @@ void FUN_00765e40_cls::FUN_00765e40(bool b)
 }   // namespace f3m_00765e40
 
 // @f3 0x0076b660
+// Proposed name (inferred, medium confidence): NonLinearInterpolator::GetCurrent
 namespace f3m_0076b660 {
 inline float Maximum76(float a,float b){return a>b?a:b;}extern const double FUN_00e17da8;extern double __cdecl FUN_00c00d40(double);struct Curve76b6{float samples[100];int unk190;int unk194;float time;float duration;float FUN_0076b660();};float Curve76b6::FUN_0076b660(){float clamped=time;float c=(clamped>0.0f)?clamped:0.0f;float scaled=(duration-c)/duration*FUN_00e17da8;float rounded=(float)FUN_00c00d40(scaled);int index=(int)rounded;if(index>=99)return samples[99];float result;if(time<=0.0f)result=samples[99];else{float first=samples[index];float remaining=duration-time;result=(samples[index+1]-first)*((remaining-0.0f)/(duration-0.0f))+first;}return result;}
 }   // namespace f3m_0076b660
@@ -52372,6 +52376,7 @@ NiNode76* Player76::PlayerCharacter_Load3D(bool arg)
 }  // namespace f3_76f560
 
 // @f3 0x0076b4e0
+// Proposed name (inferred, medium confidence): NonLinearInterpolator::Setup
 namespace f3m_0076b4e0 {
 
 void __cdecl FUN_00a94c70();
@@ -63771,6 +63776,7 @@ FUN_00764da0::~FUN_00764da0() {
 }
 
 // @f3 0x0076e350
+// Proposed name (inferred, medium confidence): PlayerCharacter::TempModActorValue
 extern AvInfo* DAT_01073eb8[73];
 namespace f3m_0076e350 {
 namespace f3m_0076e350 {
@@ -104805,6 +104811,7 @@ void FUN_00774cf0_Owner::FUN_00774cf0(bool flag)
 }   // namespace f3m_00774cf0
 
 // @f3 0x0076ef30
+// Proposed name (inferred, medium confidence): PlayerCharacter::UpdateUFOCamera
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
 namespace f3m_0076ef30 {
 typedef unsigned long DWORD;

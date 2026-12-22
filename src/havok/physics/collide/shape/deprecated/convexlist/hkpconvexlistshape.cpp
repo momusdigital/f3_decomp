@@ -965,6 +965,7 @@ struct ConvexListShapeQ : hkpConvexListShape
 
 // Finds the child convex shape with the maximum dot product against direction, sets supportingVertex, and encodes the child index into the vertex's w component.
 // @f3 0x009ede70
+// Proposed name (inferred, medium confidence): hkpConvexListShape::getSupportingVertexImpl
 __declspec(align(16)) struct ScalarVector
 {
     float x, y, z;

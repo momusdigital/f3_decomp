@@ -904,6 +904,7 @@ template <class T> __forceinline void S00dbcdd0_Construct(T* p, int n, const T& 
 
 // Fills count bytes with -1, calls obj->unk10 when r is nonzero, then frees the buffer if heap-allocated.
 // @f3 0x009d7980
+// Proposed name (inferred, medium confidence): padUp
 extern "C" void __cdecl FUN_00901e90(void** buffer, int capacity, int flag);
 struct S00dbcdd0_Tls
 {

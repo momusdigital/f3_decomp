@@ -649,6 +649,7 @@ struct FUN_00eea580 : FixedStringBase
     virtual void Release();
 };
 // @fnv 0x00eea580
+// Proposed name (inferred, medium confidence): NiMaterialResource::NiMaterialResource
 FUN_00eea580::FUN_00eea580()
 {
     m_sState = 1;

@@ -247,7 +247,7 @@ bool BSBlendInterpClass::BlendInterpolators(float time, NiObjectNET* object, NiQ
 
 void __cdecl FUN_00a36f80();
 // @fnv 0x00a40a00
-// Only jumps to bhkWorldM::`scalar deleting destructor' (0x0045bd00).
+// Only jumps to 0x0045bd00.
 void __cdecl FUN_00a40a00()
 {
     FUN_00a36f80();

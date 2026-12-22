@@ -1498,6 +1498,7 @@ public:
 
 // Sets or clears the bits in the last word of the bit field that extend beyond m_iNumBits based on value.
 // @f3 0x009b20f0
+// Proposed name (inferred, medium confidence): hkBitField::fillUnusedBits
 void hkBitFieldD867::FUN_00d867e0(int value)
 {
     int lastWordIndex = ((m_iCapacityState & 0x7fffffff) - 1) >> 5;
@@ -2227,6 +2228,7 @@ struct S00d944d0_Arg1 {
 
 // Records two timing entries (LtIntegrate, lt) in the TLS stream, calls FUN_00d89ed0, then invokes a2->ProcessCallback(a3, a3, 0).
 // @f3 0x00a234f0
+// Proposed name (inferred, medium confidence): hkCpuSolveApplyGravityJob
 namespace timer3182 { extern char DAT_00e7d35c[]; extern char DAT_00e855cc[]; extern char DAT_00e0811c[]; }
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int dwTlsIndex);
@@ -2754,6 +2756,7 @@ struct D94Obj {
 };
 // Records two timing markers in a TLS buffer, calls FUN_00d29830 with a3 fields, then returns a2->ProcessCallback(a3, a3, 0).
 // @f3 0x00a23da0
+// Proposed name (inferred, medium confidence): hkCpuBuildAccumulatorsJob
 struct D94BodyF3 {
     int u00;
     int u04;

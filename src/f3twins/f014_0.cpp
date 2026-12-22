@@ -420,6 +420,7 @@ void* C_007dc4a0::FUN_007dc4a0(unsigned char f)
 }
 
 struct C_007f9270 { void* vt; void* FUN_007f9270(unsigned char f); };
+// Proposed name (inferred, medium confidence): BSSaveDataSystemUtility::ScalarDeletingDestructor
 void* C_007f9270::FUN_007f9270(unsigned char f)
 {
     vt = &DAT_00e20008;
@@ -446,6 +447,7 @@ void* C_007f93c0::FUN_007f93c0(unsigned char f)
 }
 
 struct C_007f9610 { void* vt; void* FUN_007f9610(unsigned char f); };
+// Proposed name (inferred, medium confidence): BSSystemUtilitiesStrings::ScalarDeletingDestructor
 void* C_007f9610::FUN_007f9610(unsigned char f)
 {
     vt = &DAT_00e2005c;
@@ -454,6 +456,7 @@ void* C_007f9610::FUN_007f9610(unsigned char f)
 }
 
 struct C_007f9800 { void* vt; void* FUN_007f9800(unsigned char f); };
+// Proposed name (inferred, medium confidence): BSCacheDriveSystemUtility::ScalarDeletingDestructor
 void* C_007f9800::FUN_007f9800(unsigned char f)
 {
     vt = &DAT_00e2006c;
@@ -480,6 +483,7 @@ void* C_007f98c0::FUN_007f98c0(unsigned char f)
 }
 
 struct C_007f9960 { void* vt; void* FUN_007f9960(unsigned char f); };
+// Proposed name (inferred, medium confidence): BSSysInfoSystemUtility::ScalarDeletingDestructor
 void* C_007f9960::FUN_007f9960(unsigned char f)
 {
     vt = &DAT_00e200a8;
@@ -661,6 +665,7 @@ void* C_008dba20::FUN_008dba20(unsigned char f)
 }
 
 struct C_0090efd0 { void* vt; void* FUN_0090efd0(unsigned char f); };
+// Proposed name (inferred, medium confidence): hkpShapeContainer::ScalarDeletingDestructor
 void* C_0090efd0::FUN_0090efd0(unsigned char f)
 {
     vt = &DAT_00e35eec;
@@ -705,6 +710,7 @@ void* C_00bce670::FUN_00bce670(unsigned char f)
 }
 
 struct C_00bcf3c0 { void* vt; void* FUN_00bcf3c0(unsigned char f); };
+// Proposed name (inferred, medium confidence): BSTaskletGroupData::ScalarDeletingDestructor
 void* C_00bcf3c0::FUN_00bcf3c0(unsigned char f)
 {
     vt = &DAT_00ea84bc;

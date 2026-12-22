@@ -2756,6 +2756,7 @@ failure:
 }
 
 // @f3 0x00b69ec0
+// Proposed name (inferred, medium confidence): ShadowLightShader::PresetTexturePasses_1x
 namespace f3_00b69ec0 {
 struct RefObject
 {
@@ -7502,6 +7503,7 @@ void FUN_00b7b590() {
 }   // namespace f3m_00b7b590
 
 // @f3 0x00b65960
+// Proposed name (inferred, low confidence): ShadowLightShader::PresetAmbDiffTexPasses_1x
 namespace f3m_00b65960 {
 template<class T> class PoolPtr;
 struct SetupPass;
@@ -10899,6 +10901,7 @@ void FUN_00b78590() {
 }   // namespace f3m_00b78590
 
 // @f3 0x00b64220
+// Proposed name (inferred, medium confidence): ShadowLightShader::PresetAmbientPasses_1x
 namespace f3m_00b64220 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);

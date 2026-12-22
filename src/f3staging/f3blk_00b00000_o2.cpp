@@ -7197,6 +7197,7 @@ bool Class00b0e710::FUN_00b0e710(int row, int* outIndex)
 }   // namespace f3m_00b0e710
 
 // @f3 0x00b0e190
+// Proposed name (inferred, medium confidence): BSRenderState::SetAlphaToCoverageEnable
 namespace f3m_00b0e190 {
 struct RenderState
 {

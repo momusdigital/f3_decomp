@@ -276,6 +276,7 @@ float __cdecl FUN_00817e80(const S00eb50f0_Seg* apSegment, const OrientedBox* bo
 }   // namespace f3m_00817e80
 
 // @f3 0x0080a1f0
+// Proposed name (inferred, medium confidence): NiBoxBV::CreateFromStream
 namespace Task0893 {
 struct Point3 {float x,y,z;};
 extern Point3 DAT_00f725bc,DAT_0108ec68,DAT_00f72598,DAT_00f725a4,DAT_00f725b0;

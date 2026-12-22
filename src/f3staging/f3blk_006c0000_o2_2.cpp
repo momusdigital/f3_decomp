@@ -310,6 +310,7 @@ FUN_006c09c0::~FUN_006c09c0() {
 }   // namespace f3m_006c09c0
 
 // @f3 0x006d4900
+// Proposed name (inferred, medium confidence): BGSSaveLoadManager::CloseSaveFile
 #include <windows.h>
 #include <string.h>
 extern int DAT_01079b70;

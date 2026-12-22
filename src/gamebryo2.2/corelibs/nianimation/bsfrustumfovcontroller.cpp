@@ -498,7 +498,7 @@ ObjA42E* ObjA42E::BSFrustumFOVController_CreateClone(CloningProcessObjA42E& clon
 extern void FUN_00a57c10();
 
 // @fnv 0x00a44cf0
-// Only jumps to bhkEntityListener::~bhkEntityListener (0x004ddfc0).
+// Only jumps to 0x004ddfc0.
 void FUN_00a44cf0()
 {
     FUN_00a57c10();

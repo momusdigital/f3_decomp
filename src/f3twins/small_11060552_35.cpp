@@ -45,6 +45,7 @@ extern char DAT_00e1c2e4;
 struct T_008fbbb0 { void FUN_008fbbb0(int); };
 
 struct C_008fa350 { void FUN_008fa350(); };
+// Proposed name (inferred, medium confidence): hkConstraintCinfo::~hkConstraintCinfo
 void C_008fa350::FUN_008fa350()
 {
     *(void**)this = (void*)&DAT_00e1c2e4;

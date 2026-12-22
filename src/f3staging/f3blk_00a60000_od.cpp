@@ -2543,6 +2543,7 @@ void __cdecl FUN_00a7bcf0( int numConstraints, const hkpCfmParam& cfm, hkp3dAngu
 }   // namespace f3m_00a7bcf0
 
 // @f3 0x00a72e90
+// Proposed name (inferred, medium confidence): hkpMultiRayShape::getAabbImpl
 // 0x00a72e90: hkpMultiRayShape::getAabbImpl(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const
 // of Havok 5.5.0 (hkpCollide, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Transforms the start and end points of all rays into world space (into a local 16-ray inplace array) and returns
@@ -6879,6 +6880,7 @@ void hkpConvexRadiusBuilder::FUN_00a694a0(		const hkpShape* shape,
 }
 
 // @f3 0x00a7ce70
+// Proposed name (inferred, medium confidence): hkSimpleConstraintUtil_InitInfo
 namespace f3m_00a7ce70 {
 // 0x00a7ce70: hkSimpleConstraintUtil_InitInfo(const hkpSimpleConstraintInfoInitInput& bodyA,
 // const hkpSimpleConstraintInfoInitInput& bodyB, const hkMatrix3& directions, hkpSimpleConstraintInfo& out)

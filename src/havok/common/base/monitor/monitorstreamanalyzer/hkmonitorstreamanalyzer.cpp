@@ -1180,7 +1180,6 @@ extern volatile int g_e0c1c0_stride;
 extern unsigned int* volatile g_e0c1c0_out;
 
 // @fnv 0x00e0c1c0
-// Proposed name (inferred, low confidence): drawDigit
 static void FUN_00e0c1c0(unsigned int aiIndex, int stride, unsigned int* out)
 {
     unsigned int* entry = (unsigned int*)((unsigned int* volatile*)DAT_011bdea0)[aiIndex];
@@ -2785,6 +2784,7 @@ struct S00e0ee00_Analyzer : public S_e0ce00
 };
 // Allocates a root, sizes its children array to the selected array's size, and fills each slot with FUN_00e0e630's result.
 // @f3 0x00a8e6b0
+// Proposed name (inferred, medium confidence): hkMonitorStreamAnalyzer::makeStatisticsTreeForMultipleFrames
 namespace f3m_00a8e6b0 {
 extern void* (__stdcall* DAT_00d9b080)(unsigned long index);
 extern unsigned long DAT_010f3170;

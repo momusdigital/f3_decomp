@@ -3171,7 +3171,6 @@ struct Key {
     float e;
 };
 
-// Proposed name (inferred, low confidence): NiTCBFloatKey::CalculateDVals
 __declspec(noinline) void __cdecl FUN_00a2c6a0(Key* k, float a, float b, float c, float d) {
     k->a = a * c;
     k->b = b * d;

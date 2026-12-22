@@ -383,6 +383,7 @@ void FUN_009b0100_cls::hkDynamicClassNameRegistry_merge(ItemSource* src)
 }   // namespace f3m_009b0100
 
 // @f3 0x009afa50
+// Proposed name (inferred, medium confidence): hkStackTracer::~hkStackTracer
 extern int DAT_00e7e480;
 extern int DAT_00dcc494;
 extern int DAT_01169374;
@@ -668,6 +669,7 @@ FUN_009b19d0::FUN_009b19d0() throw()
 }
 
 // @f3 0x009b2130
+// Proposed name (inferred, medium confidence): hkBitField::setSize
 namespace f3m_009b2130 {
 struct QAlloc9b {
     void* FUN_008f6d30(int size, int tag);
@@ -2427,6 +2429,7 @@ FUN_009b20c0::~FUN_009b20c0() throw() {}
 }
 
 // @f3 0x009b0450
+// Proposed name (inferred, medium confidence): hkVtableClassRegistry::ScalarDeletingDestructor
 extern unsigned int DAT_010f3170;
 namespace f3m_009b0450 {
 namespace n9b0450 {
@@ -5171,6 +5174,7 @@ bool FUN_009b3170(int value, int lo, int hi)
 }   // namespace f3m_009b3170
 
 // @f3 0x009b3140
+// Proposed name (inferred, medium confidence): StringPool@hkRelocationInfo::ScalarDeletingDestructor
 namespace f3m_009b3140 {
 
 extern unsigned long DAT_010f3170;

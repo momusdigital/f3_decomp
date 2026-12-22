@@ -298,6 +298,7 @@ void __cdecl FUN_0093cb50(o55_0093cb50::Variant& oldObj, o55_0093cb50::Variant& 
 }   // namespace f3m_0093cb50
 
 // @f3 0x0093f1e0
+// Proposed name (inferred, medium confidence): CollectClassDefinitions::defineClassClass
 namespace f3m_0093f1e0 {
 // 0x0093f1e0 = CollectClassDefinitions::defineClassClass(const hkClass&)
 // Havok 5.5.0, hkSerialize.lib / hkVersionUtil.obj (Common/Serialize/Version/hkVersionUtil.cpp, lines 349-502).
@@ -2390,6 +2391,7 @@ void __cdecl FUN_0093a410( hkVariant& oldObj, hkVariant& newObj, hkObjectUpdateT
 }   // namespace f3m_0093a410
 
 // @f3 0x0093acb0
+// Proposed name (inferred, low confidence): WheelConstraintData_400b1_400b2
 // FUN_0093acb0 = Havok 5.5.0 WheelConstraintData_400b1_400b2 (hkCompat.lib, hkCompat_hk400b1_hk400b2.obj).
 // Written from the Havok 5.5.0 SDK (approved source). No .cpp ships: the body and the static
 // helpers are rebuilt from the hybrid object's line records (1027-1077; helpers 251-420), locals and blocks; SDK-form

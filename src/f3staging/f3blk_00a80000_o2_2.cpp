@@ -444,6 +444,7 @@ int __cdecl hkpConstraintUtils_getConstraintPivots(wa908d0::ConstraintInstance* 
 }   // namespace f3m_00a908d0
 
 // @f3 0x00a82c50
+// Proposed name (inferred, medium confidence): hkXmlObjectReader::ReadBase64
 extern const unsigned char DAT_00e88470[128];
 namespace f3m_00a82c50 {
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);

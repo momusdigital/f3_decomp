@@ -2419,6 +2419,7 @@ __forceinline MyHkError& GetHkError()
 }
 
 // @f3 0x009e24a0
+// Proposed name (inferred, medium confidence): hkpMoppUtility::buildCodeInternal
 namespace f3m_009e24a0 {
 struct SettingsVector { float x, y, z, w; };
 struct Sub3 {

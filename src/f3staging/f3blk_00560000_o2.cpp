@@ -5054,6 +5054,7 @@ struct Trap5714 : FUN_00567ef0 { Trap5714(void* a,void* b): FUN_00567ef0(a,b){ t
 Trap5714* __stdcall TESTrapListener_CreateZoneEntry(void* a,void* b){ return new Trap5714(a,b); }
 
 // @f3 0x00577f40
+// Proposed name (inferred, low confidence): NiSymmetricRandom
 #include <stdlib.h>
 extern const double DAT_00dc8dc8,DAT_00db38a8;
 namespace f3m_00577f40 {
@@ -5061,6 +5062,7 @@ float FUN_00577f40(){return (float)((rand()*2.0)/DAT_00dc8dc8-DAT_00db38a8);}
 }   // namespace f3m_00577f40
 
 // @f3 0x0056ab70
+// Proposed name (inferred, medium confidence): FOCollisionListener::ClearDamageImpacts
 extern Heap DAT_01090a78;
 namespace f3m_0056ab70 {
 struct Entry {
@@ -5104,6 +5106,7 @@ void Holder::FUN_0056ab70()
 }   // namespace f3m_0056ab70
 
 // @f3 0x005742d0
+// Proposed name (inferred, medium confidence): hkpRootCdPoint::hkpRootCdPoint
 namespace f3m_005742d0 {
 struct CodexCopyTail { unsigned first,second,third; };
 struct CodexCopySixty {
@@ -10793,6 +10796,7 @@ bool CodexReferenceOwner::FUN_005730d0(CodexRelativeReference* input,int unused)
 }   // namespace f3m_005730d0
 
 // @f3 0x0057e900
+// Proposed name (inferred, medium confidence): SkyTextureManager::LoadTextureInBackground
 #include <new>
 namespace m57e900 {
 
@@ -13872,6 +13876,7 @@ bool __cdecl TESHavokUtilities_Should3DRagDoll(Ref* r,unsigned handle){
 }   // namespace f3m_0056fdc0
 
 // @f3 0x0056a470
+// Proposed name (inferred, medium confidence): FOCollisionListener::FOCollisionListener
 namespace task1710 {
 struct Listener {virtual void v0();~Listener();};
 struct List {void* item;List* next;List():item(0),next(0){} ~List(){FUN_006c8220();}void FUN_006c8220();};
@@ -16251,6 +16256,7 @@ ResponseList* Topic::FUN_00566170(ResponseList* pResponseList)
 }
 
 // @f3 0x0056c880
+// Proposed name (inferred, medium confidence): HitCaster::HitCaster
 namespace f3m_0056c880 {
 namespace Phantom56c8 {
 struct Elem {
@@ -19609,6 +19615,7 @@ N577f70::NiObject* N577f70::Owner::NiPSysEmitterCtlr_GetBirthRateInterpolator() 
 }
 
 // @f3 0x0056a0f0
+// Proposed name (inferred, medium confidence): DecalCaster::DecalCaster
 namespace f3m_0056a0f0 {
 namespace NativePhantom56a0f0 {
 namespace Phantom {
@@ -20654,6 +20661,7 @@ void FUN_00570ad0(Object* object) {
 }   // namespace f3m_00570ad0
 
 // @f3 0x005715b0
+// Proposed name (inferred, medium confidence): hkpAllCdBodyPairCollector::hkpAllCdBodyPairCollector
 extern void* DAT_00de7524;
 namespace f3m_005715b0 {
 struct BodyPair5715 { void* first; void* second; };
@@ -27883,6 +27891,7 @@ void Obj::FUN_005684c0() {
 }
 
 // @f3 0x005680d0
+// Proposed name (inferred, medium confidence): ZoneEntry::~ZoneEntry
 extern int FUN_00de6e40;
 namespace f3m_005680d0 {
 namespace Dtor_005680d0
@@ -31725,6 +31734,7 @@ vectors_done:
 } // namespace ns_00575a30
 
 // @f3 0x00574340
+// Proposed name (inferred, medium confidence): ViewCaster::Init
 extern unsigned long DAT_010f3170;
 namespace f3m_00574340 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -37074,6 +37084,7 @@ void Caster569f30::DecalCaster_Init(float afRadius, unsigned int auiLayer)
 }   // namespace f3m_00569f30
 
 // @f3 0x0056c6e0
+// Proposed name (inferred, medium confidence): HitCaster::Init
 extern unsigned long DAT_010f3170;
 namespace f3m_0056c6e0 {
 // FUN_0056c6e0: builds a sphere shape of the given radius, wraps it in a phantom in collision layer 0x27 of the

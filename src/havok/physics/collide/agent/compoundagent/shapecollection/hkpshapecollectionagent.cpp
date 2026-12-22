@@ -1016,6 +1016,7 @@ class ShapeCollectionAgentA
 
 // Iterates shape keys in bodyA's container, creating or updating collision agents for enabled pairs and removing agents for disabled ones.
 // @f3 0x009d1be0
+// Proposed name (inferred, medium confidence): hkpShapeCollectionAgent::updateShapeCollectionFilter
 struct HkShapeX
 {
     virtual void v00();
@@ -1228,6 +1229,7 @@ struct Agent : hkpShapeCollectionAgent
 
 // Records profiler markers, queries holder's Queryable for each pair, and dispatches results to each handler with the given arguments.
 // @f3 0x009d1750
+// Proposed name (inferred, medium confidence): hkpShapeCollectionAgent::linearCast
 struct Source_w137
 {
     virtual void v00();

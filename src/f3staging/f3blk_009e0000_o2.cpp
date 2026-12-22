@@ -10,6 +10,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x009ee170
+// Proposed name (inferred, medium confidence): hkpConvexListShape::calcContentStatistics
 extern const char DAT_00e80844[];
 extern const char DAT_00e7d1b4[];
 extern const char DAT_00e36400[];
@@ -1189,6 +1190,7 @@ ShapeCollection* ShapeCollection::FUN_009e4a80(int flag)
 }   // namespace f3m_009e4a80
 
 // @f3 0x009e33b0
+// Proposed name (inferred, medium confidence): hkpExtendedMeshShape::calcContentStatistics
 namespace f3m_009e33b0 {
 namespace f3m_009e33b0 {
 struct Stats {
@@ -1449,6 +1451,7 @@ void __stdcall FUN_009e2930(StrArr* pStrArr)
 }
 
 // @f3 0x009e1b90
+// Proposed name (inferred, medium confidence): hkpMoppBvTreeShape::calcContentStatistics
 namespace f3m_009e1b90 {
 namespace n9e1b90 {
 struct Writer {
@@ -1677,6 +1680,7 @@ void __cdecl FUN_009e10c0(f3m_009e10c0::P* p) { f3m_009e10c0::T* t = (f3m_009e10
 }   // namespace f3m_009e10c0
 
 // @f3 0x009e2980
+// Proposed name (inferred, medium confidence): hkpPlaneShape::calcContentStatistics
 extern char DAT_00e805cc;
 namespace f3m_009e2980 {
 struct Tgt_009e2980 {
@@ -1870,6 +1874,7 @@ O009f3a10* O009f3a10::FUN_009f3a10(unsigned int flags) { FUN_009f3350(); if (fla
 }   // namespace f3m_009f3a10
 
 // @f3 0x009f3dd0
+// Proposed name (inferred, medium confidence): hkpMousePickingViewer::ScalarDeletingDestructor
 namespace f3m_009f3dd0 {
 namespace f3m_009f3dd0 { extern unsigned long DAT_010f3170; extern void* (__stdcall* DAT_00d9b080)(unsigned long); struct T { void FUN_008f6d90(void* p, unsigned int a, unsigned int b); }; }
 struct O009f3dd0 { char pad[4]; unsigned short w; void FUN_009f3ba0(); O009f3dd0* FUN_009f3dd0(unsigned int flags); };
@@ -5643,6 +5648,7 @@ void Viewer::FUN_009f54c0(int index)
 }   // namespace f3m_009f54c0
 
 // @f3 0x009f40a0
+// Proposed name (inferred, medium confidence): hkpRigidBodyInertiaViewer::entityAddedCallback
 namespace f3m_009f40a0 {
 namespace f3m_009f40a0 {
 struct Item;
@@ -6260,6 +6266,7 @@ int __cdecl FUN_009f7b40(S9f7b40* param_1)
 }   // namespace f3m_009f7b40
 
 // @f3 0x009f68f0
+// Proposed name (inferred, medium confidence): hkpRigidBodyCentreOfMassViewer::entityAddedCallback
 namespace f3m_009f68f0 {
 struct Arr9f68f0 {
     int* data;
@@ -6288,6 +6295,7 @@ void __thiscall S9f68f0::FUN_009f68f0(int value)
 }   // namespace f3m_009f68f0
 
 // @f3 0x009f65b0
+// Proposed name (inferred, medium confidence): hkpRigidBodyCentreOfMassViewer::entityRemovedCallback
 namespace f3m_009f65b0 {
 namespace Worker2482 {
 template <class T> struct S_00d69fc0_Array
@@ -6901,6 +6909,7 @@ FUN_009f6be0::~FUN_009f6be0()
 }
 
 // @f3 0x009f50e0
+// Proposed name (inferred, medium confidence): hkpToiContactPointViewer::ScalarDeletingDestructor
 extern unsigned int DAT_010f3170;
 namespace f3m_009f50e0 {
 namespace f3m_009f50e0 {
@@ -7453,6 +7462,7 @@ void caller(const Constraint* c, Transform* outA, Transform* outB, const Pair* p
 }   // namespace f3m_009f82f0
 
 // @f3 0x009ed4f0
+// Proposed name (inferred, medium confidence): hkpConvexTransformShape::getSupportingVertexImpl
 namespace f3m_009ed4f0 {
 namespace Support9ED4F0 {
 struct Transform;
@@ -8067,6 +8077,7 @@ void Caller_009f86b0()
 }   // namespace f3m_009f86b0
 
 // @f3 0x009e8910
+// Proposed name (inferred, medium confidence): hkpConvexVerticesShape::hkpConvexVerticesShape
 extern char DAT_0126905c;
 namespace f3m_009e8910 {
 namespace ns_009e8910 {
@@ -9766,6 +9777,7 @@ void C_9f5050::hkpToiContactPointViewer_contactPointCallback(Obj_9f5050* a)
 }   // namespace f3m_009f5050
 
 // @f3 0x009e4ef0
+// Proposed name (inferred, medium confidence): hkpExtendedMeshShape::addShapesSubpart
 extern double DAT_00db7de8;
 extern double DAT_00db7de8;
 extern float DAT_00de6e60;
@@ -12011,6 +12023,7 @@ void Owner9::FUN_009e6e80(){
 }   // namespace f3m_009e6e80
 
 // @f3 0x009fc870
+// Proposed name (inferred, low confidence): buildJacobianFromMovingSurfaceModifier
 // 0x009fc870: buildJacobianFromMovingSurfaceModifier(const hkpMovingSurfaceModifierConstraintAtom& atom,
 // hkpConstraintQueryIn& in, const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out) of Havok
 // 5.5.0 (hkpConstraintSolver, hkpBuildJacobianFromAtoms.cpp; compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-), a

@@ -923,6 +923,7 @@ Pair4751* Pair4751::FUN_004751a0(int first, int second, short extra)
 }
 
 // @f3 0x00477790
+// Proposed name (inferred, low confidence): NiTransform::Invert
 class NiPoint3
 {
 public:
@@ -2832,6 +2833,7 @@ void FUN_00478a50(D* a1, C* a2)
 }   // namespace f3m_00478a50
 
 // @f3 0x004756c0
+// Proposed name (inferred, low confidence): bhkVector4::operator=
 namespace f3m_004756c0 {
 struct Vec4_4756c0
 {
@@ -4004,6 +4006,7 @@ Owner887* Owner887::FUN_00465160() {
 }   // namespace f3m_00465160
 
 // @f3 0x004779a0
+// Proposed name (inferred, low confidence): bhkEntity::Getbhk
 namespace f3m_004779a0 {
 ClassifiedObject47* __cdecl FUN_004779a0(LookupOwner47* owner) {
     if (owner) {
@@ -4129,6 +4132,7 @@ int Owner::FUN_0047d170()
 }   // namespace f3m_0047d170
 
 // @f3 0x004710f0
+// Proposed name (inferred, medium confidence): BipedAnim::QueueHelmetLoad
 namespace f3m_004710f0 {
 struct Slot
 {
@@ -5706,6 +5710,7 @@ int __cdecl FUN_0046e540()
 }
 
 // @f3 0x004652f0
+// Proposed name (inferred, medium confidence): BSSimpleArray<NiPoint3,1024>::Insert
 namespace f3m_004652f0 {
 namespace f3m_004652f0 {
 struct Elem {
@@ -17890,6 +17895,7 @@ FUN_00474e90::~FUN_00474e90()
 }   // namespace f3m_00474e90
 
 // @f3 0x00475f70
+// Proposed name (inferred, medium confidence): LineVsRect
 namespace f3m_00475f70 {
 namespace task2267 {
 struct Rect { long left,top,right,bottom; };
@@ -22881,6 +22887,7 @@ void Owner::FUN_004704a0(Object* object, bool force)
 }
 
 // @f3 0x0046b800
+// Proposed name (inferred, medium confidence): TESObjectCELL::AddDecal
 namespace f3m_0046b800 {
 // Records the owning object on a registry entry when it has none, then runs it.
 
@@ -26699,6 +26706,7 @@ short S_004750a0::FUN_004750a0()
 }   // namespace f3m_004750a0
 
 // @f3 0x004653e0
+// Proposed name (inferred, low confidence): BSSimpleArray<NiPoint3,1024>::Remove
 namespace f3m_004653e0 {
 namespace Small4653e0 {
 struct Element { unsigned int first, second, third; };

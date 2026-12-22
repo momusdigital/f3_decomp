@@ -1300,6 +1300,7 @@ Owner838e30* Owner838e30::FUN_00838e30(void* source, int count) {
 }   // namespace f3m_00838e30
 
 // @f3 0x0083a9d0
+// Proposed name (inferred, medium confidence): NiCamera::ScreenSpaceBoundBound
 namespace f3m_0083a9d0 {
 class NiPoint3
 {

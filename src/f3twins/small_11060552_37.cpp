@@ -227,6 +227,7 @@ void __fastcall FUN_00b44050(void*);
 void FUN_0089ec10(void*, int);
 
 struct C_00b445c0 { void* FUN_00b445c0(unsigned char); };
+// Proposed name (inferred, medium confidence): BoltShaderProperty::ScalarDeletingDestructor
 void* C_00b445c0::FUN_00b445c0(unsigned char f)
 {
     FUN_00b44050(this);

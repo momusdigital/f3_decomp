@@ -305,7 +305,6 @@ static inline float S00cec3d0_Cube(float x)
     return x * x * x;
 }
 
-// Proposed name (inferred, low confidence): InternalInertiaTensorComputer::compProjectionIntegrals
 void S00cec3d0_Base::FUN_00cec000(const float* v)
 {
     P1 = v[A] * v[B];
@@ -634,6 +633,7 @@ __forceinline float fTargetUpperBound(float a, float b)
 
 // Recurses over arr's edges linked to the node, then for a non-static node limits its inertia diagonal entries and returns a clamped value; static nodes return 0.
 // @f3 0x009764b0
+// Proposed name (inferred, medium confidence): hkInertiaTensorComputer_optimizeInertiasOfConstraintTreeInt
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 void __cdecl FUN_00901f10(void* p, int size);
@@ -1860,6 +1860,7 @@ static inline float maximum(float a, float b)
 }
 // Computes volume, mass, center of mass, and inertia tensor for a Geometry, falling back to an axis-aligned box when the integrated volume is non-positive.
 // @f3 0x00973140
+// Proposed name (inferred, medium confidence): hkpInertiaTensorComputer::computeGeometryVolumeMassProperties
 static __forceinline float NativeMaximum(float a, float b)
 {
     return b > a ? b : a;

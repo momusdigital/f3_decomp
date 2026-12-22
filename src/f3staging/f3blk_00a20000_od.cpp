@@ -1749,6 +1749,7 @@ int hkpBoxBoxCollisionDetection::hkpBoxBoxCollisionDetection_findClosestPoint( h
 }   // namespace f3m_00a3d7c0
 
 // @f3 0x00a30fb0
+// Proposed name (inferred, medium confidence): hkpGsk::linearCast
 namespace f3m_00a30fb0 {
 // FUN_00a30fb0 = Havok 5.5.0 hkpGsk::linearCast (hkpInternal.lib, hkpGsk.obj; the stock release object is byte-exact
 // against the game). The .cpp and hkpGsk.h are not shipped: the class is reconstructed from the pdb, and linearCast,
@@ -8297,6 +8298,7 @@ void hkpBoxBoxCollisionDetection::hkpBoxBoxCollisionDetection_tryToAddPointOnEdg
 }   // namespace f3m_00a3d5d0
 
 // @f3 0x00a2b910
+// Proposed name (inferred, medium confidence): hkAgent1nMachine_Process
 // FUN_00a2b910 = Havok 5.5.0 hkAgent1nMachine_Process (hkpInternal.lib, hkpAgent1nMachineProcess.obj) as the game
 // links it: the game's Havok build passes the memory class to hkThreadMemory::onRowEmpty / onRowFull (FUN_008f6800,
 // FUN_008f6890), which the SDK library's hkThreadMemory does not; nothing else differs. Written from the SDK's debug
@@ -10202,6 +10204,7 @@ checkReadSector:
 }
 
 // @f3 0x00a36e30
+// Proposed name (inferred, low confidence): hkGskManifold_convertFeature
 namespace f3m_00a36e30 {
 // Havok 5.5.0, hkpInternal.lib, hkpGskManifoldUtil.obj.
 // Reconstructed from the release and hybrid records of hkpGskManifoldUtil.cpp:

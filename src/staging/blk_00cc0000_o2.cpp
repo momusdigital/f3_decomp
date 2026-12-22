@@ -155,6 +155,7 @@ struct FUN_00cc5110_Class {
 
 // Calls FUN_00cc5090, then deletes this with size 0x10 if flags has bit 0 set, and returns this.
 // @fnv 0x00cc5110
+// Proposed name (inferred, medium confidence): bhkMalleableConstraint::ScalarDeletingDestructor
 FUN_00cc5110_Class* FUN_00cc5110_Class::FUN_00cc5110(int flags)
 {
     FUN_00cc5090();
@@ -196,6 +197,7 @@ struct FUN_00cc8500_class {
 
 // Calls FUN_00cc8480, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00cc8500
+// Proposed name (inferred, medium confidence): bhkDashpotAction::ScalarDeletingDestructor
 void* FUN_00cc8500_class::FUN_00cc8500(int flags)
 {
     FUN_00cc8480();
@@ -237,6 +239,7 @@ struct FUN_00cc8d80_class {
 
 // Calls FUN_00d53220, deletes this with size 0x10 when bit 0 of arg is set, and returns this.
 // @fnv 0x00cc8d80
+// Proposed name (inferred, medium confidence): bhkAngularDashpotAction::ScalarDeletingDestructor
 FUN_00cc8d80_class* __thiscall FUN_00cc8d80_class::FUN_00cc8d80(int arg)
 {
     FUN_00d53220();
@@ -826,6 +829,7 @@ struct FUN_00cc5f10_Class {
 };
 
 // @fnv 0x00cc5f10
+// Proposed name (inferred, medium confidence): bhkOrientHingedBodyAction::ScalarDeletingDestructor
 FUN_00cc5f10_Class* FUN_00cc5f10_Class::FUN_00cc5f10(unsigned int flag)
 {
     FUN_00cc5e60();
@@ -953,6 +957,7 @@ struct FUN_00cc7da0_shell {
 };
 // Calls FUN_00d50020, then frees this with _delete when flags has bit 0 set, and returns this.
 // @fnv 0x00cc7da0
+// Proposed name (inferred, medium confidence): bhkSpringAction::ScalarDeletingDestructor
 FUN_00cc7da0_shell* FUN_00cc7da0_shell::FUN_00cc7da0(int flags)
 {
     FUN_00d50020();

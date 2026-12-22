@@ -3281,6 +3281,7 @@ extern FUN_0040fbf0_Class DAT_011f4480;
 extern int DAT_011f4484;
 
 // @f3 0x00829820
+// Proposed name (inferred, medium confidence): BSTexturePalette::RemoveAll
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* Destination, long Exchange, long Comperand);
 struct TexLockF3
 {

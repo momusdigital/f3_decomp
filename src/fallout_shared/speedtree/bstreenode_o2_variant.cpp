@@ -759,6 +759,7 @@ struct S_00cb79d0
 };
 
 // @f3 0x008fcba0
+// Proposed name (inferred, medium confidence): bhkListShape::CreateClone
 extern "C" void (__stdcall* _fnv_EnterCriticalSection)(void*);
 extern "C" void (__stdcall* _fnv_LeaveCriticalSection)(void*);
 extern int DAT_010f3194;
@@ -3386,6 +3387,7 @@ inline bool Walk(CObj* o, int v, bool r)
     return r;
 }
 // @f3 0x008fdfb0
+// Proposed name (inferred, medium confidence): bhkTransformShape::CanShare
 bool __stdcall FUN_008f7650(void* value);
 
 struct FUN_00c8c3d0_Target

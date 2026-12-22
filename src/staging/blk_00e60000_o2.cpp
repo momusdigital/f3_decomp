@@ -4162,6 +4162,7 @@ struct FUN_00e7d4e0_cls
 
 // Resets the vtable, releases m_58 and m_14, frees m_0c via the pool, and decrements DAT_011f4400.
 // @fnv 0x00e7d4e0
+// Proposed name (inferred, medium confidence): NiDX9ImplicitBufferData::~NiDX9ImplicitBufferData
 void FUN_00e7d4e0_cls::FUN_00e7d4e0()
 {
     m_vptr = (int)&DAT_010ef06c;
@@ -4219,6 +4220,7 @@ struct FUN_00e7d620_cls
 
 // Resets the vtable, releases m_14, frees m_0c via the pool, decrements DAT_011f4400 and optionally frees this with size 0x20.
 // @fnv 0x00e7d620
+// Proposed name (inferred, medium confidence): NiDX92DBufferData::ScalarDeletingDestructor
 FUN_00e7d620_cls* FUN_00e7d620_cls::FUN_00e7d620(unsigned char acFlags)
 {
     m_vptr = (int)&DAT_010eeed4;
@@ -5649,7 +5651,6 @@ struct Node
     Item* m_item;
 };
 
-// Proposed name (inferred, low confidence): GetD3DFormatFlag
 int __cdecl FUN_00e7acb0(int key)
 {
     switch (key)

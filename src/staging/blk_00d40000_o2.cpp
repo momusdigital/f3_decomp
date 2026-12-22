@@ -9,6 +9,7 @@ struct FUN_00c9ce00_cls
 };
 
 // @f3 0x009d4820
+// Proposed name (inferred, medium confidence): finishLoadedObjecthkpRigidBody
 struct FUN_0090b6c0_arg
 {
     int iValue;

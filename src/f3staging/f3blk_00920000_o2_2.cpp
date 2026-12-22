@@ -137,6 +137,7 @@ void __cdecl FUN_0093d030(void* object)
 }   // namespace f3m_0093d030
 
 // @f3 0x0092c520
+// Proposed name (inferred, medium confidence): bhkOrientHingedBodyAction::GetViewerStrings
 extern int DAT_010f33e8;
 namespace f3m_0092c520 {
 
@@ -4404,6 +4405,7 @@ void hkpCharacterProxy::FUN_00920730(const hkVector4& direction, hkpSurfaceInfoD
 }   // namespace f3m_00920730
 
 // @f3 0x00939770
+// Proposed name (inferred, low confidence): RagdollConstraintData_400b1_400b2
 extern short DAT_0105f5d4;
 extern short DAT_0105f588;
 extern short DAT_0105f580;
@@ -5475,6 +5477,7 @@ QMouseSpring* QMouseSpring::FUN_0092e3c0(QVec* apPos, QVec* apMouse, float afDam
 }   // namespace f3m_0092e3c0
 
 // @f3 0x00930640
+// Proposed name (inferred, low confidence): hkpHingeConstraintData::setInWorldSpace
 namespace f3m_00930640 {
 
 

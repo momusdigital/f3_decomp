@@ -93,6 +93,7 @@ struct CollisionState
     bool FUN_00c659a0();
 };
 // @f3 0x008d1fc0
+// Proposed name (inferred, medium confidence): bhkCollisionObject::QKeyframe
 bool CollisionState::FUN_00c659a0()
 {
     if (node)
@@ -829,6 +830,7 @@ struct CollObj
 };
 
 // @f3 0x008d20a0
+// Proposed name (inferred, medium confidence): bhkCollisionObject::hktoNiTransform
 void CollObj::FUN_00c65a80()
 {
     BhkBody* pBody = pBody10;

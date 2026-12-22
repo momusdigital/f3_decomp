@@ -2602,6 +2602,7 @@ FUN_0092f380::~FUN_0092f380() throw() {
 }   // namespace f3m_0092f380
 
 // @f3 0x0092d590
+// Proposed name (inferred, medium confidence): hkBallAndSocketConstraintCinfo::hkBallAndSocketConstraintCinfo
 namespace f3m_0092d590 {
 class Base_92d590 {
 public:
@@ -2700,6 +2701,7 @@ void O_931890::FUN_00931890(int x) { if (m) { T_931890* t = m->t; if (t) t->FUN_
 }   // namespace f3m_00931890
 
 // @f3 0x0092d5b0
+// Proposed name (inferred, medium confidence): hkRagdollConstraintCinfo::hkRagdollConstraintCinfo
 namespace f3m_0092d5b0 {
 class B_0092d5b0 { public: virtual void v0(); int a4, a8, ac, a10; B_0092d5b0() { a4 = 0; ac = 0; a10 = 0; a8 = 1; } };
 class FUN_0092d5b0 : public B_0092d5b0 { public: FUN_0092d5b0(); virtual void v0(); };
@@ -2732,6 +2734,7 @@ int __cdecl FUN_0093d010(int a, int b) { return FUN_0093e480(a, &DAT_00e73dc0, b
 }   // namespace f3m_0093d010
 
 // @f3 0x0092e8a0
+// Proposed name (inferred, medium confidence): hkMemory::hkMemory
 namespace f3m_0092e8a0 {
 class FUN_0092e8a0 { public: virtual void v0(); int a4, a8, ac, a10; FUN_0092e8a0(); };
 FUN_0092e8a0::FUN_0092e8a0() { a10 = 1; ac = 0; a4 = 0; a8 = 0x7fffffff; }
@@ -4557,6 +4560,7 @@ void __cdecl FUN_009377f0(int a1, int* obj, Target_77f0* target)
 }   // namespace f3m_009377f0
 
 // @f3 0x009319e0
+// Proposed name (inferred, medium confidence): hkpWorldObject::hkpWorldObject
 extern int DAT_00e35ae4;
 namespace f3m_009319e0 {
 namespace w9319e0 {
@@ -5416,6 +5420,7 @@ void __cdecl FUN_0093c9e0(void* output,void* input){FUN_0093e480(output,"maxNegF
 }   // namespace f3m_0093c9e0
 
 // @f3 0x0092a880
+// Proposed name (inferred, medium confidence): bhkMultiSphereShape::KillCinfo
 namespace f3m_0092a880 {
 // FUN_0092a880: __thiscall, this in ecx, one byte flag argument.
 // Releases the held array block and the holder itself when asked to.
@@ -10859,6 +10864,7 @@ void __cdecl FUN_00932b50(void* oldObject, void* newObject)
 }   // namespace f3m_00932b50
 
 // @f3 0x00923f00
+// Proposed name (inferred, low confidence): hkString::replace
 namespace n923f00 {
 extern unsigned long DAT_010f3170;
 struct Alloc {
@@ -10940,6 +10946,7 @@ hkBool hkStr::FUN_00923f00(const hkStr& from, const hkStr& to, int rtype)
 }
 
 // @f3 0x00931000
+// Proposed name (inferred, medium confidence): hkHingeConstraintCinfo::CloneData
 namespace f3m_00931000 {
 namespace f3m_00931000 {
 struct Mem_1000 {
@@ -11825,6 +11832,7 @@ void __cdecl FUN_00936050(void* generatorOwner, void* rootOwner, Sink96* sink) {
 }   // namespace f3m_00936050
 
 // @f3 0x0092c3b0
+// Proposed name (inferred, medium confidence): bhkOrientHingedBodyAction::CreateCinfo
 namespace f3m_0092c3b0 {
 namespace Small551 {
 struct Heap {void* FUN_0086b930(unsigned);};extern Heap DAT_01090a78;extern float DAT_00dbe1e0,DAT_00dbe8fc;
@@ -13747,6 +13755,7 @@ void __cdecl hkpWorldOperationUtil_addActionsToEntitysIsland(f3m_00928690::Conte
 }   // namespace f3m_00928690
 
 // @f3 0x00930820
+// Proposed name (inferred, low confidence): hkpHingeConstraintData::setInBodySpace
 #include <math.h>
 namespace f3m_00930820 {
 namespace h930 {
@@ -13820,6 +13829,7 @@ void S930_HingeData::FUN_00930820(const h930::hkVector4& pivotA, const h930::hkV
 }   // namespace f3m_00930820
 
 // @f3 0x0092afc0
+// Proposed name (inferred, low confidence): hkpLimitedHingeConstraintData::setInBodySpace
 #include <math.h>
 namespace f3m_0092afc0 {
 namespace f3m_0092afc0 {
@@ -14443,6 +14453,7 @@ void hkpCharacterProxy::hkpCharacterProxy_updateManifold(const f3m_920d10::hkpAl
 }   // namespace f3m_00920d10
 
 // @f3 0x0092c850
+// Proposed name (inferred, medium confidence): bhkRagdollConstraint::ScalarDeletingDestructor
 namespace f3m_0092c850 {
 namespace f3m_0092c850 {
 void __cdecl FUN_0089ec10(void*, unsigned);

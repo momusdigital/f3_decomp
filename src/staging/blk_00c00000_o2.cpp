@@ -678,6 +678,7 @@ struct FUN_00c04310_class
 };
 
 // @f3 0x00b86920
+// Proposed name (inferred, medium confidence): ImageSpaceShader::SetupGeometryTextures
 void __thiscall FUN_00c04310_class::ReleaseStagePasses(int)
 {
     StageReturnPtr stageReturn;
@@ -11283,6 +11284,7 @@ struct C0CD80Shader
 
 // For certain technique values, stores the renderer's primary and secondary objects, and a tertiary one from a manager item, into the global shader's passes.
 // @f3 0x00b8e1b0
+// Proposed name (inferred, medium confidence): Lighting30Shader::UpdateDiffuseNormalStages
 extern int DAT_01091980;
 extern int DAT_0116f300;
 extern unsigned int DAT_0116efd4;
@@ -11389,6 +11391,7 @@ struct BloodUpdater : ShaderUpdater
 
 // Dispatches on kind to update shader entry table values from geom, calling helper methods like SetupTextureStages or SetNodeResultValue.
 // @f3 0x00b8e340
+// Proposed name (inferred, medium confidence): Lighting30Shader::UpdatePassTextureStages
 void BloodUpdater::FUN_00c0cf10(unsigned int kind, SplatterGeom* geom)
 {
     ShaderEntryTable* table = (ShaderEntryTable*)DAT_0126f74c;

@@ -26,6 +26,7 @@ void Owner434::FUN_00a29490(Sparse434* source) {
 }
 
 // @f3 0x00a26260
+// Proposed name (inferred, medium confidence): hkpSimpleContactConstraintData::collisionResponseBeginCallback
 struct Node472 {
     unsigned short type,unk02; unsigned int unk04,unk08,unk0c,unk10; Node472* next;
     void FUN_009a1a90(void*,float,void*,void*,void*,void*);
@@ -3576,6 +3577,7 @@ void f3m_00a221b0_Obj::FUN_00a221b0()
 }
 
 // @f3 0x00a29fb0
+// Proposed name (inferred, medium confidence): hkBindingClassNameRegistry::hkBindingClassNameRegistry
 namespace f3m_00a29fb0 {
 namespace f3m_00a29fb0 {
 struct Tag
@@ -3818,6 +3820,7 @@ void ChainMap434::FUN_00a29450(int key, int value)
 }   // namespace f3m_00a29450
 
 // @f3 0x00a22dc0
+// Proposed name (inferred, medium confidence): deleteTaskHeaderResources
 namespace f3m_00a22dc0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex) throw();
 extern unsigned long DAT_010f3170;
@@ -4600,6 +4603,7 @@ void __thiscall Obj21470::FUN_00a21470(int unused)
 }   // namespace f3m_00a21470
 
 // @f3 0x00a25600
+// Proposed name (inferred, medium confidence): hkpProcessCollisionInput::hkpProcessCollisionInput
 namespace f3m_00a25600 {
 namespace f3m_00a25600 {
 class FUN_00921790 {
@@ -5094,6 +5098,7 @@ Object* Object::FUN_00a2d4d0(const Object* source){value00=source->value00;value
 }   // namespace f3m_00a2d4d0
 
 // @f3 0x00a2d400
+// Proposed name (inferred, medium confidence): hkpSymmetricAgentFlipCastCollector::addCdPoint
 namespace f3m_00a2d400 {
 namespace Transform344 {
 struct __declspec(align(16)) Vec{float x,y,z,w;};struct Input{Vec position,rotation;int first,second;};struct Output{Vec position,rotation;int first,second;};struct Child{virtual void v0();virtual void apply(const Output&);float result;};
@@ -5163,6 +5168,7 @@ void __cdecl FUN_00a34a10(const CdBody_a34a10& bodyA, const CdBody_a34a10& bodyB
 }   // namespace f3m_00a34a10
 
 // @f3 0x00a3afd0
+// Proposed name (inferred, medium confidence): hkpSimpleClosestContactCollector::addCdPoint
 namespace f3m_00a3afd0 {
 namespace Small495 {
 struct Record {float x,y,z,w,a,b,c,time;};
@@ -5479,6 +5485,7 @@ void GskCache::hkpGskCache_init(const ConvexShape* shapeA, const ConvexShape* sh
 }   // namespace f3m_00a3b030
 
 // @f3 0x00a288a0
+// Proposed name (inferred, medium confidence): hkWin32ListDirectory
 extern unsigned long DAT_010f3170;
 extern const char DAT_00e2c5c8[];
 namespace f3m_00a288a0 {
@@ -8936,6 +8943,7 @@ void FUN_00a25d40()
 }   // namespace f3m_00a25d40
 
 // @f3 0x00a35eb0
+// Proposed name (inferred, low confidence): hkGskManifold_convertFacePoint
 namespace f3m_00a35eb0 {
 // hkGskManifold_convertFacePoint of the Havok 5.5.0 SDK (hkpInternal, hkpGskManifoldUtil.obj), under the pack's
 // name: a file-static helper that turns one manifold contact point (a face of A, a point of B) into the point on A,
@@ -9579,6 +9587,7 @@ int standInCaller_00a35eb0( const hkpGskManifoldWork& work, const hkpGskManifold
 }   // namespace f3m_00a35eb0
 
 // @f3 0x00a35aa0
+// Proposed name (inferred, low confidence): hkGskManifold_convertPointFace
 namespace f3m_00a35aa0 {
 // hkGskManifold_convertPointFace of the Havok 5.5.0 SDK (hkpInternal, hkpGskManifoldUtil.obj), under the pack's
 // name: a file-static helper that turns one manifold contact point (a point of A, a face of B) into the point on A,

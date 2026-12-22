@@ -132,6 +132,7 @@ void FUN_0089ec10(void*, int);
 extern char DAT_00e26014;
 
 struct C_008623a0 { void* FUN_008623a0(unsigned char); };
+// Proposed name (inferred, medium confidence): RendererData@NiTexture::ScalarDeletingDestructor
 void* C_008623a0::FUN_008623a0(unsigned char f)
 {
     *(void**)((char*)this + 0x0) = (void*)&DAT_00e26014;

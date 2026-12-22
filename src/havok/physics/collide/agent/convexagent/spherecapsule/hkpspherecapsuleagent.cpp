@@ -157,6 +157,7 @@ struct S_00d3ef70_Collector {
 };
 
 // @f3 0x009c80e0
+// Proposed name (inferred, medium confidence): hkpSphereCapsuleAgent::staticGetPenetrations
 extern unsigned long DAT_0116913c;
 extern const char str_00e7f2c0[];
 extern const char str_00e32798[];

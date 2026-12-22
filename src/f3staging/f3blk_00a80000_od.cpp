@@ -1519,6 +1519,7 @@ void MoppMachine::FUN_00a96780(const MoppState* state, const unsigned char* code
 }   // namespace f3m_00a96780
 
 // @f3 0x00a8fe00
+// Proposed name (inferred, low confidence): hkpPrimitiveDrawer::displayPlane
 #include <math.h>
 extern const double DAT_00e889a0;
 extern const float DAT_00dc076c;
@@ -2338,6 +2339,7 @@ void S00a987c0_Matrix6::FUN_00a987c0(const S00a987c0_Matrix6& in)
 }   // namespace f3m_00a987c0
 
 // @f3 0x00a99b30
+// Proposed name (inferred, low confidence): hkCvxCvxDistByHeuristicSamplingPerformSample
 namespace f3m_00a99b30 {
 // 0x00a99b30: hkCvxCvxDistByHeuristicSamplingPerformSample(const hkpConvexShape* shapeA, const hkpConvexShape* shapeB,
 // const hkTransform& aTb, const hkVector4& direction, hkCvxCvxDistByHeuristicSamplingSample& sampleOut) of Havok

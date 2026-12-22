@@ -1371,6 +1371,7 @@ void* H86ba50::FUN_0086ba50(unsigned int a, int b, int c, int d) { return FUN_00
 }   // namespace f3m_0086ba50
 
 // @f3 0x0086d3c0
+// Proposed name (inferred, medium confidence): MemoryHeap::Allocate
 namespace f3m_0086d3c0 {
 struct H86d3c0 { void FUN_0086e220(void* p); void FUN_0086d3c0(void* a, int b); };
 void H86d3c0::FUN_0086d3c0(void* a, int b) { FUN_0086e220(a); }
@@ -1414,6 +1415,7 @@ void O86c5d0::FUN_0086c5d0(int a) { unk4 = unk0; unkc = 0; }
 }   // namespace f3m_0086c5d0
 
 // @f3 0x0086d5b0
+// Proposed name (inferred, medium confidence): MemoryHeap::Size
 namespace f3m_0086d5b0 {
 int __stdcall FUN_0086d5b0(int* p, int unused) { return p[-1] & 0xfffffff; }
 }   // namespace f3m_0086d5b0
@@ -1433,12 +1435,14 @@ O86cb70* O86cb70::FUN_0086cb70() { FUN_0086cb00(0x10000); return this; }
 }   // namespace f3m_0086cb70
 
 // @f3 0x0086d3d0
+// Proposed name (inferred, medium confidence): MemoryHeap::Deallocate
 namespace f3m_0086d3d0 {
 void __stdcall FUN_0086e540(void* p);
 void __stdcall FUN_0086d3d0(void* p, int unused) { if (p) FUN_0086e540(p); }
 }   // namespace f3m_0086d3d0
 
 // @f3 0x0086d610
+// Proposed name (inferred, medium confidence): MemoryHeap::TotalSize
 namespace f3m_0086d610 {
 int __stdcall FUN_0086d610(int* p) { return (p[-1] & 0xfffffff) + 8; }
 }   // namespace f3m_0086d610
@@ -1566,6 +1570,7 @@ void __cdecl FUN_0086d670() { using namespace f3m_0086d670; for (int i = 0; i < 
 }   // namespace f3m_0086d670
 
 // @f3 0x0086df00
+// Proposed name (inferred, medium confidence): AbstractHeap::CheckHeapIntegrity
 namespace f3m_0086df00 {
 struct _RTL_CRITICAL_SECTION { char data[0x18]; };
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
@@ -1656,12 +1661,14 @@ void O86c3a0::FUN_0086c3a0() { if (cnt++ == 0) { unsigned long t = f3m_0086c3a0:
 }   // namespace f3m_0086c3a0
 
 // @f3 0x0086d090
+// Proposed name (inferred, low confidence): ZeroOverheadHeap::OutputBucketInfo
 namespace f3m_0086d090 {
 struct O86d090 { virtual void v0(); virtual void v1(); virtual int Read(int* out, int n); };
 int __stdcall FUN_0086d090(O86d090* p) { if (!p) return 0; int v = 0; return p->Read(&v, 4); }
 }   // namespace f3m_0086d090
 
 // @f3 0x0086d0c0
+// Proposed name (inferred, low confidence): ZeroOverheadHeap::OutputBlockInfo
 namespace f3m_0086d0c0 {
 struct O86d0c0 { virtual void v0(); virtual void v1(); virtual int Read(int* out, int n); };
 int __stdcall FUN_0086d0c0(O86d0c0* p, int unused) { if (!p) return 0; int v = 0; return p->Read(&v, 4); }
@@ -2300,6 +2307,7 @@ void Object::FUN_00864ef0(NameArray* names) {
 }   // namespace f3m_00864ef0
 
 // @f3 0x0086df90
+// Proposed name (inferred, medium confidence): AbstractHeap::GetHeapStats
 namespace f3m_0086df90 {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -3376,6 +3384,7 @@ FUN_0086d160::FUN_0086d160(unsigned int a, unsigned int b) : m_04(a), m_08(b), m
 }
 
 // @f3 0x0086d5c0
+// Proposed name (inferred, medium confidence): MemoryHeap::DecommitPages
 namespace f3m_0086d5c0 {
 namespace n86d5c0 {
 extern int (__stdcall* const FUN_00d9b150)(void* addr, unsigned int size, unsigned int type);
@@ -3458,6 +3467,7 @@ unsigned int Owner302::FUN_0086b8c0(unsigned int address){Cache302*cached=DAT_01
 }   // namespace f3m_0086b8c0
 
 // @f3 0x0086d020
+// Proposed name (inferred, medium confidence): ZeroOverheadHeap::GetHeapStats
 namespace f3m_0086d020 {
 namespace task0850 {
 struct MemoryHeapStats
@@ -3885,6 +3895,7 @@ void Owner336::FUN_00876e00(Object336*object){if(object){Object336*cast=object->
 }   // namespace f3m_00876e00
 
 // @f3 0x0086d350
+// Proposed name (inferred, medium confidence): MemoryHeap::~MemoryHeap
 namespace f3m_0086d350 {
 namespace n86d350 {
 struct Base {
@@ -3904,6 +3915,7 @@ FUN_0086d350::~FUN_0086d350() {
 }   // namespace f3m_0086d350
 
 // @f3 0x0086d1e0
+// Proposed name (inferred, medium confidence): ZeroOverheadHeap::~ZeroOverheadHeap
 namespace task0877 {
 struct MemoryManager { void FUN_0086b8b0(void*,int); };
 extern MemoryManager DAT_01090a78;
@@ -8272,6 +8284,7 @@ void FUN_0086cc50_c::FUN_0086cc50()
 }   // namespace f3m_0086cc50
 
 // @f3 0x0086e220
+// Proposed name (inferred, medium confidence): AbstractHeap::BaseAllocate
 namespace f3m_0086e220 {
 extern "C" __declspec(dllimport) void* __stdcall VirtualAlloc(void*, unsigned int, unsigned long, unsigned long);
 extern void (__stdcall* DAT_00d9b09c)(void*);
@@ -8590,6 +8603,7 @@ void* AbstractHeap::FUN_0086e220(unsigned int size)
 }   // namespace f3m_0086e220
 
 // @f3 0x00863ee0
+// Proposed name (inferred, medium confidence): NiIntegerExtraData::~NiIntegerExtraData
 extern char DAT_00e2652c;
 namespace f3m_00863ee0 {
 namespace cleanup_863ee0 {
@@ -8676,6 +8690,7 @@ int __stdcall FUN_0086c400(unsigned int, unsigned int, unsigned int, unsigned in
 }   // namespace f3m_0086c400
 
 // @f3 0x0086d3f0
+// Proposed name (inferred, medium confidence): MemoryHeap::GetHeapStats
 namespace f3m_0086d3f0 {
 namespace fn_0086d3f0 {
 struct MemoryHeap {

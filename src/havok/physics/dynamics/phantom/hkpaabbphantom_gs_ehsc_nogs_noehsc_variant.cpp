@@ -811,6 +811,7 @@ struct PhantomS
     void FUN_00cf2880(const CollidableS* collA, const LinCastInputS& input, void* castCollector, void* startCollector);
 };
 // @f3 0x00978d20
+// Proposed name (inferred, medium confidence): hkpAabbPhantom::linearCast
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0116913c;
 extern char DAT_00e7c970;

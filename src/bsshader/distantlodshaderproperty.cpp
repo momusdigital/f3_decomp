@@ -342,6 +342,7 @@ struct S_B
 };
 
 // @f3 0x00addd70
+// Proposed name (inferred, medium confidence): BSShaderManager::Reinitialize
 namespace NativeDistantLodReset {
 struct NativeRenderPool {
     void* FUN_0086b930(unsigned int size);

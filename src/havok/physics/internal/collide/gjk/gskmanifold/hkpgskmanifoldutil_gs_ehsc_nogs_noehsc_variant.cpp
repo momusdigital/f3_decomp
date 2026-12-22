@@ -273,6 +273,7 @@ struct S_00dae220_Set
 };
 
 // @f3 0x00a38060
+// Proposed name (inferred, medium confidence): hkGskManifold_garbageCollect
 #include <intrin.h>
 
 void __fastcall FUN_00dae220(int unused, S_00dae220_Set* set)

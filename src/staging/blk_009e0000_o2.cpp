@@ -601,6 +601,7 @@ struct FUN_009fdd70_class
 };
 // Initialises the object: constructs the embedded FUN_009fc890 sub-object with "Output", sets vtable and member pointers, and stores b and c.
 // @fnv 0x009fdd70
+// Proposed name (inferred, medium confidence): CAsyncOutputPin::CAsyncOutputPin
 FUN_009fdd70_class::FUN_009fdd70_class(int a, int b, int c, int d)
 {
     ((FUN_009fc890_class*)((char*)this + 8))->FUN_009fc890(0, b, d, a, L"Output", 1);
@@ -694,6 +695,7 @@ struct FUN_009fa560_class
     void __thiscall FUN_009fa560();
 };
 // @fnv 0x009fa560
+// Proposed name (inferred, medium confidence): CMediaSample::~CMediaSample
 void FUN_009fa560_class::FUN_009fa560()
 {
     *(int*)this = (int)&DAT_01093c9c;
@@ -814,6 +816,7 @@ struct FUN_009fcc20_class
     int __thiscall Initialize(int a, int b, int c);
 };
 // @fnv 0x009fcc20
+// Proposed name (inferred, medium confidence): CMemAllocator::CMemAllocator
 int __thiscall FUN_009fcc20_class::Initialize(int a, int b, int c)
 {
     FUN_009fcb90(a, b, c, 1, 1);
@@ -1226,6 +1229,7 @@ struct FUN_009fa100_cls
 };
 
 // @fnv 0x009fa100
+// Proposed name (inferred, medium confidence): CEnumMediaTypes::~CEnumMediaTypes
 void FUN_009fa100_cls::InitVTableAndInvokeCallback()
 {
     m_pVTable = DAT_01093c74;
@@ -2337,6 +2341,7 @@ class FUN_009fdc10 : public FDC10BaseFilter, public FDC10InterfaceA, public FDC1
 
 // Destructor for the filter object; the body is empty, member destructors run automatically.
 // @fnv 0x009fdc10
+// Proposed name (inferred, medium confidence): CAsyncReader::~CAsyncReader
 FUN_009fdc10::~FUN_009fdc10()
 {}
 
@@ -4267,6 +4272,7 @@ struct FUN_009fc780 : RecBase
 };
 
 // @fnv 0x009fc780
+// Proposed name (inferred, medium confidence): CEnumMediaTypes::CEnumMediaTypes
 FUN_009fc780::FUN_009fc780(RecOwner* owner, RecSource* src) : RecBase(owner)
 {
     m_ppVirtualMethodTable = DAT_01093c74;
@@ -5275,7 +5281,6 @@ template <class T> struct Derived9FDTemplate : Primary9FDTemplate, Secondary9FDT
 {
     virtual void __cdecl FUN_009fdce0();
 };
-// Proposed name (inferred, low confidence): CAsyncOutputPin::QueryInterface
 template <class T> void __cdecl Derived9FDTemplate<T>::FUN_009fdce0()
 {
     InvokeVirtualMethod(this);
@@ -5761,7 +5766,6 @@ struct S_009f9bb0_Rec
 };
 // Copies src into dst, allocates and copies the heap buffer when src->unk40 is set, and AddRefs the COM pointer in unk3c.
 // @fnv 0x009f9bb0
-// Proposed name (inferred, medium confidence): CopyMediaType
 int __stdcall FUN_009f9bb0(S_009f9bb0_Rec* dst, S_009f9bb0_Rec* src)
 {
     *dst = *src;
@@ -6251,7 +6255,6 @@ FUN_009fddf0_cls::FUN_009fddf0_cls(int aBaseParam, int b, int c, int d)
 
 // Returns whether the first 16 bytes of b and a are identical using memcmp.
 // @fnv 0x009f9980
-// Proposed name (inferred, medium confidence): IsEqualGUID
 int __stdcall FUN_009f9980(const void* apFirst, const void* apSecond)
 {
     return memcmp(apFirst, apSecond, 16) == 0;

@@ -673,6 +673,7 @@ float FUN_006fccd0_Obj::FUN_006fccd0(int arg) {
 }
 
 // @f3 0x006e2380
+// Proposed name (inferred, medium confidence): BGSMoviePlayer::BGSMoviePlayer
 class FUN_006e2380_Base
 {
 public:

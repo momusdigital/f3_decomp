@@ -5147,7 +5147,6 @@ extern double DAT_010229b8;
 extern "C" unsigned int df9ae0_val(void);
 
 // @fnv 0x00df9ae0
-// Proposed name (inferred, low confidence): generatePseudoRandomFloat
 static float FUN_00df9ae0(unsigned int state)
 {
     unsigned int t = 0x3039u - state * 0x3e39b193u;
@@ -7448,6 +7447,7 @@ int F3Twin_00a6abc0::F3_FUN_00a6abc0()
 }
 
 // @f3 0x00a66dc0
+// Proposed name (inferred, medium confidence): hkpShapeDisplayBuilder::addObjectToDebugDisplay
 extern int DAT_010f3170;
 extern int DAT_010f323c;
 extern int DAT_00d9b080;

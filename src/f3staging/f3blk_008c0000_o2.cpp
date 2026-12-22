@@ -6168,6 +6168,7 @@ void NormalPlane::FUN_008db880(NormalPlane* out){out->x=x;out->y=y;out->z=z;out-
 }   // namespace f3m_008db880
 
 // @f3 0x008d5670
+// Proposed name (inferred, medium confidence): bhkWorld::CreateCinfo
 namespace f3m_008d5670 {
 namespace create670 {extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);extern unsigned long DAT_010f3170;struct Alloc {void* FUN_008f6d30(unsigned,int);};struct bhkWorldCinfo {void* table;unsigned short size;short count; // src: F3_EXE vtable 0x00e32184 (old: FUN_008d3a60)
 int unk08;
@@ -8069,6 +8070,7 @@ bool RayCaster::bhkWorld_PickObject(Query* query)
 }   // namespace f3m_008d6d50
 
 // @f3 0x008d4180
+// Proposed name (inferred, low confidence): bhkWorld::AddBatchedEntities
 namespace f3m_008d4180 {
 
 
@@ -9555,6 +9557,7 @@ void S8d7d80_Owner::FUN_008d7d80()
 }   // namespace f3m_008d7d80
 
 // @f3 0x008d91e0
+// Proposed name (inferred, low confidence): bhkWorld::StopBatchingAdds
 namespace f3m_008d91e0 {
 
 
@@ -9962,6 +9965,7 @@ B_Body* B_Owner::FUN_008dbe90()
 }   // namespace f3m_008dbe90
 
 // @f3 0x008d4000
+// Proposed name (inferred, medium confidence): bhkWorld::HasActiveItems
 namespace f3m_008d4000 {
 // FUN_008d4000 @ 0x008d4000 - 30 bytes
 // Shape: thiscall, virtual call through vtable slot 0x98 returning a pointer;
@@ -14332,6 +14336,7 @@ void CollisionSync::FUN_008d2120()
 }
 
 // @f3 0x008db020
+// Proposed name (inferred, medium confidence): bhkCharacterListener::AddSupportHeight2
 namespace f3m_008db020 {
 
 namespace f3m_8db020 {
@@ -14500,6 +14505,7 @@ bool Owner::FUN_008d40e0(const char* name) {
 }   // namespace f3m_008d40e0
 
 // @f3 0x008daa60
+// Proposed name (inferred, medium confidence): bhkNiCollisionObject::SetDebugDisplay
 #include <math.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -15761,6 +15767,7 @@ void __cdecl FUN_008d5bb0(Obj* obj, Arg* arg)
 }
 
 // @f3 0x008dbec0
+// Proposed name (inferred, medium confidence): bhkRagdollController::DoGrabIK
 extern float DAT_010f2e50;
 extern const double DAT_00dbe7c0;
 namespace f3m_008dbec0 {
@@ -17132,6 +17139,7 @@ finish:
 }   // namespace f3m_008df210
 
 // @f3 0x008dd450
+// Proposed name (inferred, medium confidence): bhkRagdollController::DoFootIK
 namespace f3m_008dd450 {
 extern double DAT_00dc1238;
 struct Setting {
@@ -17839,6 +17847,7 @@ void Controller::FUN_008dd450(Transform& world) {
 }   // namespace f3m_008dd450
 
 // @f3 0x008d95f0
+// Proposed name (inferred, low confidence): bhkWorld::Update
 namespace f3m_008d95f0 {
 // FUN_008d95f0: flush of the queued entities into the Havok world, then the physics step of the owner.
 // Optimised code: measured under /MT /O2 /GS /EHsc /Gy, not under the listed /Od set.

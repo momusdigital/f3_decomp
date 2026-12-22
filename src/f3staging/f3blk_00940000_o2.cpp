@@ -805,6 +805,7 @@ void Shape946080::FUN_00946080(void* arg1, Argument* apArgument)
 }   // namespace f3m_00946080
 
 // @f3 0x0094ebf0
+// Proposed name (inferred, medium confidence): bhkPlaneShape::CreateCinfo
 namespace f3m_0094ebf0 {
 class Heap_ebf0
 {
@@ -3284,6 +3285,7 @@ float QRayCollector::hkpWorldRayCaster_addBroadPhaseHandle(QColl* coll, int idx)
 }   // namespace f3m_00942950
 
 // @f3 0x00945fb0
+// Proposed name (inferred, medium confidence): bhkSpringAction::CreateClone
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(_RTL_CRITICAL_SECTION*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION*);
@@ -4542,6 +4544,7 @@ void __cdecl FUN_00957f00(unsigned int n, const n957f00::T* a, const n957f00::T*
 }   // namespace f3m_00957f00
 
 // @f3 0x00945780
+// Proposed name (inferred, medium confidence): bhkExtraData::CreateClone
 namespace f3m_00945780 {
 namespace task0817 {
 void* FUN_0089eb90(unsigned int);
@@ -4584,6 +4587,7 @@ FUN_0094b760::~FUN_0094b760()
 }
 
 // @f3 0x0094f320
+// Proposed name (inferred, medium confidence): bhkExtendedMeshShape::CopyMembers
 namespace f3m_0094f320 {
 namespace n94f320 {
 extern long (__stdcall* const FUN_00d9b064)(long volatile* p);
@@ -4778,6 +4782,7 @@ int Owner303::FUN_00942700(){int limit=root->type>=3?6:1;if(count<limit){Slot303
 }   // namespace f3m_00942700
 
 // @f3 0x0094f130
+// Proposed name (inferred, medium confidence): bhkExtendedMeshShape::CopyCinfo
 namespace f3m_0094f130 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -5023,6 +5028,7 @@ FUN_0094de30::~FUN_0094de30() {
 }   // namespace f3m_0094de30
 
 // @f3 0x0094c590
+// Proposed name (inferred, medium confidence): bhkBallSocketConstraintChain::~bhkBallSocketConstraintChain
 extern int DAT_011691ec;
 namespace f3m_0094c590 {
 namespace task0867 {
@@ -5375,6 +5381,7 @@ void O_00952360::FUN_00952360(int a) { if (this) { T_00952360* t = p; if (t) t->
 }   // namespace f3m_00952360
 
 // @f3 0x009491e0
+// Proposed name (inferred, medium confidence): bhkRagdollLimitsConstraint::~bhkRagdollLimitsConstraint
 extern int DAT_011691b0;
 namespace f3m_009491e0 {
 namespace task0869 {
@@ -5760,6 +5767,7 @@ bool __thiscall CObj::FUN_00951b50(int value)
 }   // namespace f3m_00951b50
 
 // @f3 0x00947ee0
+// Proposed name (inferred, medium confidence): hkBreakableConstraintCinfo::hkBreakableConstraintCinfo
 namespace f3m_00947ee0 {
 class B_00947ee0 { public: virtual void v0(); int a4, a8, ac, a10; B_00947ee0() { a4 = 0; ac = 0; a10 = 0; a8 = 1; } };
 class FUN_00947ee0 : public B_00947ee0 { public: FUN_00947ee0(); virtual void v0(); };
@@ -5775,6 +5783,7 @@ FUN_00948b40::FUN_00948b40() {}
 }   // namespace f3m_00948b40
 
 // @f3 0x0094b680
+// Proposed name (inferred, medium confidence): hkPrismaticConstraintCinfo::hkPrismaticConstraintCinfo
 namespace f3m_0094b680 {
 class B_0094b680 { public: virtual void v0(); int a4, a8, ac, a10; B_0094b680() { a4 = 0; ac = 0; a10 = 0; a8 = 1; } };
 class FUN_0094b680 : public B_0094b680 { public: FUN_0094b680(); virtual void v0(); };
@@ -5946,6 +5955,7 @@ void O_00954340::FUN_00954340(int a) { S_00954340* s = *(S_00954340**)((char*)th
 }   // namespace f3m_00954340
 
 // @f3 0x0094ce00
+// Proposed name (inferred, medium confidence): hkBallAndSocketConstraintCinfo::LoadBinary
 #include <stdlib.h>
 namespace f3m_0094ce00 {
 extern "C" void _ReadWriteBarrier(void);
@@ -6007,6 +6017,7 @@ O_943b80* O_943b80::FUN_00943b80(const P_943b80* p) { t->v4(p->a, p->b - 1); ret
 }   // namespace f3m_00943b80
 
 // @f3 0x00952190
+// Proposed name (inferred, medium confidence): bhkConvexSweepShape::CreateCinfo
 namespace n952190 {
 struct Heap { void* FUN_0086b930(unsigned int bytes); };
 extern Heap DAT_01090a78;
@@ -6924,6 +6935,7 @@ void Owner::FUN_00942130(float a, int b)
 }   // namespace f3m_00942130
 
 // @f3 0x00951850
+// Proposed name (inferred, medium confidence): bhkConvexTransformShape::CopyMembers
 namespace f3m_00951850 {
 namespace f3m_00951850 {
 
@@ -7126,6 +7138,7 @@ void Obj951900::FUN_00951900(Stream951900* stream)
 }   // namespace f3m_00951900
 
 // @f3 0x0094d280
+// Proposed name (inferred, medium confidence): hkBallAndSocketConstraintCinfo::SaveBinary
 #include <intrin.h>
 namespace f3m_0094d280 {
 
@@ -8244,6 +8257,7 @@ FUN_00cc7dc0::FUN_00cc7dc0(S_00cc7dc0_Arg* a) {
 }   // namespace f3m_0094b810
 
 // @f3 0x00941c20
+// Proposed name (inferred, medium confidence): hkRenamedClassNameRegistry::ScalarDeletingDestructor
 extern unsigned long DAT_010f3170;
 namespace f3m_00941c20 {
 namespace n941c20 {
@@ -8330,6 +8344,7 @@ void* Make943e20() { return new FUN_00943e20; }
 }   // namespace f3m_00943e20
 
 // @f3 0x0094b090
+// Proposed name (inferred, medium confidence): bhkPrismaticConstraint::CreateClone
 namespace f3m_0094b090 {
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void* cs);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void* cs);
@@ -8938,6 +8953,7 @@ Created949* Owner949::FUN_00949310(int arg) { EnterCriticalSection(&DAT_010f3194
 }   // namespace f3m_00949310
 
 // @f3 0x0094b960
+// Proposed name (inferred, medium confidence): bhkFixedConstraint::CreateClone
 namespace f3m_0094b960 {
 extern int DAT_010f31f8;
 extern int DAT_011697b4;
@@ -9601,6 +9617,7 @@ void FUN_00957f50(unsigned int count, short* indices, char* p3, char* p4, float 
 }   // namespace f3m_00957f50
 
 // @f3 0x0094f3a0
+// Proposed name (inferred, medium confidence): bhkExtendedMeshShape::CreateCinfo
 namespace f3m_0094f3a0 {
 namespace task94f3a0 {
 struct Heap { void* FUN_0086b930(unsigned); }; extern Heap DAT_01090a78;
@@ -9698,6 +9715,7 @@ hkpMalleableConstraintData::hkpMalleableConstraintData(FinishLoaded flag):FUN_00
 }   // namespace f3m_0095b1b0
 
 // @f3 0x00952f10
+// Proposed name (inferred, medium confidence): bhkConvexListShape::KillCinfo
 namespace f3m_00952f10 {
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 
@@ -10305,6 +10323,7 @@ void FUN_0094ebf0_Owner::FUN_0094e610(f3m_0094ebf0::Child_ebf0* c)
 }
 
 // @f3 0x00948ed0
+// Proposed name (inferred, medium confidence): hkStiffSpringConstraintCinfo::LoadBinary
 #include <stdlib.h>
 namespace f3m_00948ed0 {
 struct Stream948 {
@@ -10356,6 +10375,7 @@ Object*Owner::FUN_0094c710(void*input){EnterCriticalSection(&DAT_010f3194);Objec
 }   // namespace f3m_0094c710
 
 // @f3 0x0094c260
+// Proposed name (inferred, medium confidence): hkHingeLimitsConstraintCinfo::SaveBinary
 namespace f3m_0094c260 {
 namespace f3m_0094c260 {
 
@@ -10850,6 +10870,7 @@ void Owner::FUN_00943aa0(RefObject* value){value->Retain();child->Release();chil
 }   // namespace f3m_00943aa0
 
 // @f3 0x00947090
+// Proposed name (inferred, medium confidence): bhkDashpotAction::CreateCinfo
 namespace f3m_00947090 {
 namespace aligned_lazy_state {
 struct Heap {void* FUN_0086b930(unsigned int);};extern Heap DAT_01090a78;
@@ -10878,6 +10899,7 @@ float __cdecl FUN_00954b60(){unsigned int value=(12345u-DAT_01060390*0x3E39B193u
 }   // namespace f3m_00954b60
 
 // @f3 0x00950390
+// Proposed name (inferred, medium confidence): bhkCylinderShape::CopyMembers
 namespace f3m_00950390 {
 namespace f3m_00950390 {
 
@@ -10991,6 +11013,7 @@ Elem948b60* Owner948b60::FUN_00948b60(bool* pb)
 }   // namespace f3m_00948b60
 
 // @f3 0x00948750
+// Proposed name (inferred, medium confidence): hkWheelConstraintCinfo::CreateData
 extern unsigned long DAT_010f3170;
 namespace f3m_00948750 {
 extern "C" void* (__stdcall* const g_pfnTlsGetValue)(unsigned long);
@@ -11306,6 +11329,7 @@ void Owner959E60::FUN_00959e60(const Src12* src)
 }   // namespace f3m_00959e60
 
 // @f3 0x0094c7d0
+// Proposed name (inferred, medium confidence): hkBallSocketChainCinfo::CloneData
 extern unsigned long DAT_010f3170;
 namespace f3m_0094c7d0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -11490,6 +11514,7 @@ void* FUNOwner::FUN_00946dd0(int arg) {
 }   // namespace f3m_00946dd0
 
 // @f3 0x00948510
+// Proposed name (inferred, medium confidence): hkWheelConstraintCinfo::LoadBinary
 #include <stdlib.h>
 namespace f3m_00948510 {
 namespace wheel_cinfo_load1984 {
@@ -11515,6 +11540,7 @@ void Loader::FUN_00948510(Stream* stream){FUN_008fc580(stream);WheelData* value=
 }   // namespace f3m_00948510
 
 // @f3 0x009487d0
+// Proposed name (inferred, medium confidence): hkWheelConstraintCinfo::SaveBinary
 #include <stdlib.h>
 namespace f3m_009487d0 {
 namespace f3m_009487d0 {
@@ -11650,6 +11676,7 @@ void QConstraint::FUN_009487d0(QStream& kStream)
 }   // namespace f3m_009487d0
 
 // @f3 0x00949020
+// Proposed name (inferred, medium confidence): hkStiffSpringConstraintCinfo::SaveBinary
 #include <stdlib.h>
 __forceinline void SwapWord1987(unsigned int& value){value=_byteswap_ulong(value);}
 struct ComponentSize1987{unsigned int size;__forceinline ComponentSize1987(unsigned int bytes):size(bytes){}__forceinline operator unsigned int*(){return &size;}};
@@ -12069,6 +12096,7 @@ void Owner::FUN_00946820(Stream* s) {
 }   // namespace f3m_00946820
 
 // @f3 0x0094c120
+// Proposed name (inferred, medium confidence): hkHingeLimitsConstraintCinfo::LoadBinary
 namespace f3m_0094c120 {
 struct SizeDescriptor1995{int size;__forceinline SizeDescriptor1995(int value):size(value){}__forceinline operator int*(){return &size;}};
 struct Blob30 {
@@ -12325,6 +12353,7 @@ void C::bhkPoseArray_SaveBinary(P* p)
 }   // namespace f3m_00944b90
 
 // @f3 0x009493d0
+// Proposed name (inferred, medium confidence): hkRagdollLimitsConstraintCinfo::CloneData
 extern unsigned long DAT_010f3170;
 namespace f3m_009493d0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -12442,6 +12471,7 @@ void Owner::FUN_009493d0(Object* dst, void* context)
 }   // namespace f3m_009493d0
 
 // @f3 0x009441c0
+// Proposed name (inferred, low confidence): hkpHavokSnapshot::save
 extern unsigned long DAT_010f3170;
 extern const char DAT_00e7a290;
 namespace f3m_009441c0 {
@@ -13180,6 +13210,7 @@ void unkCls::FUN_00944eb0(Loader* ld)
 }
 
 // @f3 0x0094bfe0
+// Proposed name (inferred, medium confidence): hkHingeLimitsConstraintCinfo::CloneData
 extern unsigned long DAT_010f3170;
 namespace f3m_0094bfe0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -13840,6 +13871,7 @@ void FUN_0094d910_cls::FUN_0094d910(C94::CcaArg* arg)
 }   // namespace f3m_0094d910
 
 // @f3 0x00950300
+// Proposed name (inferred, medium confidence): bhkCylinderShape::CreateClone
 namespace locked_factory_00950300 {
 extern void (__stdcall* const DAT_00d9b09c)(void*);
 extern void (__stdcall* const DAT_00d9b0a0)(void*);
@@ -13921,6 +13953,7 @@ FUN_00950180* Owner::FUN_00950300(unsigned int argument) {
 }
 
 // @f3 0x00957c00
+// Proposed name (inferred, low confidence): hkaSkeletonUtils::enforceSkeletonConstraintsLocalSpace
 namespace f3m_00957c00 {
 namespace n957c00 {
 struct V4 {
@@ -14178,6 +14211,7 @@ void Owner::FUN_00952630(Src* src)
 }   // namespace f3m_00952630
 
 // @f3 0x0094b350
+// Proposed name (inferred, medium confidence): hkPrismaticConstraintCinfo::CreateData
 namespace F3Prismatic2290 {
 struct Pool { void* FUN_008f6d30(unsigned, unsigned); };
 extern unsigned DAT_010f3170;
@@ -14210,6 +14244,7 @@ unsigned Owner::FUN_0094b350()
 }
 
 // @f3 0x00948fa0
+// Proposed name (inferred, medium confidence): hkStiffSpringConstraintCinfo::CreateData
 namespace F3StiffSpring2293 {
 struct Pool { void* FUN_008f6d30(unsigned, unsigned); };
 extern unsigned DAT_010f3170;
@@ -14242,6 +14277,7 @@ unsigned Owner::FUN_00948fa0()
 }
 
 // @f3 0x00948390
+// Proposed name (inferred, medium confidence): hkWheelConstraintCinfo::CloneData
 extern unsigned long DAT_010f3170;
 namespace f3m_00948390 {
 namespace n948390 {
@@ -14310,6 +14346,7 @@ void C948390::FUN_00948390(n948390::FUN_009dc0f0* dst, n948390::Proc* proc)
 }   // namespace f3m_00948390
 
 // @f3 0x00947d70
+// Proposed name (inferred, medium confidence): hkBreakableConstraintCinfo::CreateData
 extern unsigned long DAT_010f3170;
 extern const float DAT_00db8ea4;
 extern char DAT_00e7a880;
@@ -14376,6 +14413,7 @@ unsigned int FUN_00947d70_cls::FUN_00947d70()
 }   // namespace f3m_00947d70
 
 // @f3 0x00948db0
+// Proposed name (inferred, medium confidence): hkStiffSpringConstraintCinfo::CloneData
 namespace SpringCopy2306 {
 struct Pool { void* FUN_008f6d30(unsigned,unsigned); };
 extern unsigned DAT_010f3170;
@@ -14634,6 +14672,7 @@ void CE340Obj::FUN_00950dc0(CE340Stream* stream)
 }   // namespace f3m_00950dc0
 
 // @f3 0x00955fc0
+// Proposed name (inferred, medium confidence): hkaPose::getModelSpaceAabb
 namespace f3m_00955fc0 {
 namespace f3m_00955fc0 {
 struct Vec4 {
@@ -15185,6 +15224,7 @@ void Owner95::FUN_0095a060(const Transform95& a,const Transform95& b,const Axis9
 }   // namespace f3m_0095a060
 
 // @f3 0x0094f420
+// Proposed name (inferred, medium confidence): bhkExtendedMeshShape::Init
 #include <new>
 extern unsigned long DAT_010f3170;
 extern float DAT_00f7ad9c;
@@ -16258,6 +16298,7 @@ CinfoRef* Owner::FUN_0094c500(bool* created)
 }   // namespace f3m_0094c500
 
 // @f3 0x0094f250
+// Proposed name (inferred, medium confidence): bhkExtendedMeshShape::CreateClone
 extern "C" void _ReadWriteBarrier();
 namespace Task2208 {
 typedef CRITICAL_SECTION Lock;
@@ -16843,6 +16884,7 @@ void bhkSaveOwner::FUN_00952ae0(SaveStreamFields* stream)
 }   // namespace f3m_00952ae0
 
 // @f3 0x009406e0
+// Proposed name (inferred, low confidence): hkVersionUtil::updateBetweenVersions
 extern unsigned long DAT_010f3170;
 namespace f3m_009406e0 {
 namespace f3m_009406e0 {
@@ -16900,6 +16942,7 @@ int __cdecl FUN_009406e0(void* objects,void* tracker,VersionRegistry* registry,c
 }   // namespace f3m_009406e0
 
 // @f3 0x0094e0a0
+// Proposed name (inferred, medium confidence): bhkTriangleShape::CopyMembers
 namespace f3m_0094e0a0 {
 struct ScaleData_94e0a0 {
     int unk00;
@@ -17391,6 +17434,7 @@ int __cdecl hkaRagdollUtils_reorderForRagdoll(rg::hkArray<rg::hkpEntity*>& rigid
 }   // namespace f3m_0095ef20
 
 // @f3 0x00949df0
+// Proposed name (inferred, medium confidence): hkRagdollConstraintCinfo::LoadBinary
 #include <math.h>
 namespace f3m_00949df0 {
 
@@ -18288,6 +18332,7 @@ Vec4* Object::FUN_0094d720(bool* created){if(!item){item=new Vec4;if(parent)FUN_
 }   // namespace f3m_0094d720
 
 // @f3 0x0094cff0
+// Proposed name (inferred, medium confidence): hkBallAndSocketConstraintCinfo::CloneData
 extern unsigned long DAT_010f3170;
 namespace f3m_0094cff0 {
 namespace f3m_0094cff0 {
@@ -18595,6 +18640,7 @@ void __cdecl FUN_00943340(Source* left,Source* right,Callback callback,void* con
 }   // namespace f3m_00943340
 
 // @f3 0x00947f00
+// Proposed name (inferred, medium confidence): bhkBreakableConstraint::LinkObject
 extern int DAT_00e1c2e4;
 namespace f3m_00947f00 {
 namespace f3m_00947f00 {
@@ -19357,6 +19403,7 @@ const hkQsTransform& hkaPose::hkaPose_calculateBoneModelSpace(int theBoneIdx) co
 }   // namespace f3m_009550e0
 
 // @f3 0x00955d90
+// Proposed name (inferred, medium confidence): hkaPose::enforceSkeletonConstraintsModelSpace
 namespace f3m_00955d90 {
 // 0x00955d90: applies the skeleton's translation locks to a pose in model space (hkaPose::
 // enforceSkeletonConstraintsModelSpace in Havok terms). After bringing the model space up to date, every bone with
@@ -19888,6 +19935,7 @@ void hkaPose::hkaPose_syncLocalSpace() const
 }   // namespace f3m_00955370
 
 // @f3 0x009598b0
+// Proposed name (inferred, medium confidence): hkpRagdollConstraintData::setInBodySpace
 #include <math.h>
 namespace f3m_009598b0 {
 
@@ -20115,6 +20163,7 @@ B Owner::FUN_0095bbe0(Shape* shape,const V& from,const V& to,V& point,V& normal)
 }   // namespace f3m_0095bbe0
 
 // @f3 0x00956b90
+// Proposed name (inferred, medium confidence): hkaPose::accessBoneModelSpace
 namespace f3m_00956b90 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 namespace f3m_00956b90 {
@@ -20336,6 +20385,7 @@ hkQsTransform& hkaPose::FUN_00956b90(int boneIdx, int propagate) {
 }   // namespace f3m_00956b90
 
 // @f3 0x0094dae0
+// Proposed name (inferred, medium confidence): bhkMoppBvTreeShape::Init
 extern unsigned long DAT_010f3170;
 extern int FUN_00dcc864;
 extern int DAT_00e7b1fc;
@@ -22558,6 +22608,7 @@ hkQsTransform& hkaPose::FUN_00956290 (int boneIdx)
 }   // namespace f3m_00956290
 
 // @f3 0x00957310
+// Proposed name (inferred, medium confidence): hkaTwoJointsIkSolver::solve
 // FUN_00957310 = Havok 5.5.0 hkaTwoJointsIkSolver::solve (hkaAnimation.lib, hkaTwoJointsIkSolver.obj).
 // Written from the Havok 5.5.0 SDK headers (hkaTwoJointsIkSolver.h, hkaPose.h/.inl, FPU hkFpuVector4.inl,
 // hkVector4.inl, hkQuaternion.inl, hkFpuMathFuncs.inl, hkMonitorStream.h) and the hybrid library object's debug
@@ -23295,6 +23346,7 @@ void C953630_Outer::FUN_00953630(C953630_Arg* arg)
 }   // namespace f3m_00953630
 
 // @f3 0x0095a470
+// Proposed name (inferred, low confidence): hkpRagdollConstraintData::setAsymmetricConeAngle
 #include <math.h>
 namespace f3m_0095a470 {
 
@@ -24087,6 +24139,7 @@ Object* Object::FUN_0095a960(unsigned int deletionFlags) {
 }   // namespace f3m_0095a960
 
 // @f3 0x0094bb80
+// Proposed name (inferred, medium confidence): hkGenericConstraintCinfo::hkGenericConstraintCinfo
 extern int DAT_00e7ae04;
 namespace f3m_0094bb80 {
 namespace f3m_0094bb80 {
@@ -24680,6 +24733,7 @@ void __cdecl FUN_0095a990(Owner* a1, int a2, int a3, Target* a4, float f1, float
 }   // namespace f3m_0095a990
 
 // @f3 0x0095c070
+// Proposed name (inferred, medium confidence): hkaFootPlacementIkSolver::doFootPlacement
 // FUN_0095c070 = Havok 5.5.0 hkaFootPlacementIkSolver::doFootPlacement (hkaAnimation.lib, hkaFootPlacementIkSolver.obj).
 // Reduced from sdk_noparen.cpp with hktrim.py; SDK inline bodies hktrim left out were added back as SDK text;
 // castFoot (record lines 416-511) kept after the target as in the .cpp. See note.txt.

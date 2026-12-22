@@ -2801,6 +2801,7 @@ bool Obj8e96a0::FUN_008e96a0(void* k)
 }   // namespace f3m_008e96a0
 
 // @f3 0x008e9020
+// Proposed name (inferred, medium confidence): bhkListShape::bhkListShape
 extern int DAT_00dcdbac, DAT_00e3348c, DAT_00e33574;
 extern int DAT_010f3174, DAT_011692b0, DAT_010f3204;
 namespace f3m_008e9020 {
@@ -3134,6 +3135,7 @@ void O_8ea1d0::FUN_008ea1d0() { b = a + b; }
 }   // namespace f3m_008ea1d0
 
 // @f3 0x008ec9f0
+// Proposed name (inferred, medium confidence): hkListShapeCinfo::~hkListShapeCinfo
 extern unsigned long DAT_010f3170;
 namespace f3m_008ec9f0 {
 __declspec(dllimport) void* __stdcall FUN_00d9b080(unsigned long) throw();
@@ -8563,6 +8565,7 @@ void Owner::FUN_008ea300(Vec* v) {
 }   // namespace f3m_008ea300
 
 // @f3 0x008f96c0
+// Proposed name (inferred, medium confidence): bhkPCollisionObject::NitohkTransform
 extern long (__stdcall *const DAT_00d9b06c)(volatile long*,long,long);
 namespace codex_8f96c0 {
 struct __declspec(align(16)) Vec4 { float x,y,z,w; };
@@ -8773,6 +8776,7 @@ void __cdecl FUN_008fa550(QObj_8fa* a0, QObj_8fa* a1)
 }   // namespace f3m_008fa550
 
 // @f3 0x008f9580
+// Proposed name (inferred, medium confidence): bhkPCollisionObject::hktoNiTransform
 namespace f3m_008f9580 {
 namespace Bounds658 {
 struct Vector { float x, y, z, w; };
@@ -11853,6 +11857,7 @@ void Owner_8e8c80::FUN_008e8c80(int arg)
 }   // namespace f3m_008e8c80
 
 // @f3 0x008e9780
+// Proposed name (inferred, medium confidence): bhkCharacterController::Getbhk
 namespace f3m_008e9780 {
 
 
@@ -16151,6 +16156,7 @@ void Owner::FUN_008fb0b0()
 }
 
 // @f3 0x008ed120
+// Proposed name (inferred, medium confidence): bhkCharacterController::BuildDisplayGeometry
 #include <math.h>
 namespace f3m_008ed120 {
 

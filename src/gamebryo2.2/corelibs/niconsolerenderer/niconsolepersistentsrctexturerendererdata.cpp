@@ -968,6 +968,7 @@ struct FUN_00e91160_shell
 };
 
 // @fnv 0x00e91160
+// Proposed name (inferred, medium confidence): NiDX9RenderState::ScalarDeletingDestructor
 void* __thiscall FUN_00e91160_shell::FUN_00e91160(int aiFlags)
 {
     m_p = &DAT_010f088c;

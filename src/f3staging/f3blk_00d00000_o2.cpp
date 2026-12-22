@@ -133,6 +133,7 @@ void __cdecl FUN_00d04dc0()
 }
 
 // @f3 0x00d06180
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableClass''
 struct FUN_009b08a0_Obj
 {
     void FUN_009b08a0(const char* name, void* parent, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -290,6 +291,7 @@ void __cdecl FUN_00d06910() {
 }
 
 // @f3 0x00d056a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkCustomAttributesClass''
 struct Registry_00d056a0 {
     void FUN_009b08a0(const char* name, int a2, int a3, int a4, int a5, int a6, int a7, const void* a8, int a9, int a10, int a11, int a12);
 };
@@ -494,6 +496,7 @@ void __cdecl FUN_00d03f20()
 }
 
 // @f3 0x00d03770
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaKeyFrameHierarchyUtilityClass''
 namespace f3m_00d03770 {
 struct hkClass
 {
@@ -547,6 +550,7 @@ void __cdecl FUN_00d038e0()
 }
 
 // @f3 0x00d032c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnnotationTrackAnnotationClass''
 namespace f3m_00d032c0 {
 struct hkClass
 {
@@ -799,6 +803,7 @@ void __cdecl FUN_00d05f40()
 }
 
 // @f3 0x00d061b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTypedBroadPhaseHandleClass''
 namespace f3m_00d061b0 {
 struct hkClass
 {
@@ -844,6 +849,7 @@ void __cdecl FUN_00d05070()
 }   // namespace f3m_00d05070
 
 // @f3 0x00d062b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeCollectionFilterClass''
 namespace f3m_00d062b0 {
 struct hkClass
 {
@@ -1050,6 +1056,7 @@ void __cdecl FUN_00d06790()
 }   // namespace f3m_00d06790
 
 // @f3 0x00d064c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeTrianglesSubpartClass''
 namespace f3m_00d064c0 {
 struct hkClass
 {
@@ -1302,6 +1309,7 @@ void __cdecl FUN_00d04650()
 }
 
 // @f3 0x00d06150
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableBoundingVolumeDataClass''
 namespace f3m_00d06150 {
 struct hkClass
 {
@@ -1342,6 +1350,7 @@ void __cdecl FUN_00d033c0()
 }
 
 // @f3 0x00d03620
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataClass''
 namespace f3m_00d03620 {
 struct hkClass
 {
@@ -1736,6 +1745,7 @@ void __cdecl FUN_00d03710()
 }
 
 // @f3 0x00d064f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeShapesSubpartClass''
 namespace f3m_00d064f0 {
 struct hkClass
 {
@@ -1791,6 +1801,7 @@ void __cdecl FUN_00d01e60()
 }
 
 // @f3 0x00d06730
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkMoppBvTreeShapeBaseClass''
 namespace f3m_00d06730 {
 struct hkClass
 {
@@ -1987,6 +1998,7 @@ void __cdecl FUN_00d05840()
 }
 
 // @f3 0x00d061e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableCollidableFilterClass''
 namespace f3m_00d061e0 {
 struct hkClass
 {
@@ -2078,6 +2090,7 @@ void FUN_00d03dd0()
 }
 
 // @f3 0x00d06700
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBvTreeShapeClass''
 namespace f3m_00d06700 {
 struct hkClass
 {
@@ -2217,6 +2230,7 @@ void __cdecl FUN_00d049e0()
 }
 
 // @f3 0x00d035c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataSimpleMappingClass''
 struct Reg3784 {
     void __thiscall FUN_009b08a0(const char* name, int a, int b, int c, int d, int e, int f, const void* g, int h, int i, int j, int k);
 };
@@ -2497,6 +2511,7 @@ void __cdecl FUN_00d03ad0()
 }
 
 // @f3 0x00d032f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnnotationTrackClass''
 #include <stdlib.h>
 
 namespace f3m_00d032f0 {
@@ -2574,6 +2589,7 @@ void __cdecl FUN_00d03cf0()
 }
 
 // @f3 0x00d03650
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnimatedReferenceFrameClass''
 #include <stdlib.h>
 
 namespace f3m_00d03650 {
@@ -2799,6 +2815,7 @@ void __cdecl FUN_00d05730()
 }
 
 // @f3 0x00d063d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeContainerClass''
 #include <stdlib.h>
 
 namespace f3m_00d063d0 {
@@ -3026,6 +3043,7 @@ void __cdecl FUN_00d04a10()
 }
 
 // @f3 0x00d06280
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRayCollidableFilterClass''
 #include <stdlib.h>
 
 namespace f3m_00d06280 {
@@ -3106,6 +3124,7 @@ void __cdecl FUN_00d03e30()
 }
 
 // @f3 0x00d03530
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaMeshBindingMappingClass''
 #include <stdlib.h>
 
 namespace f3m_00d03530 {
@@ -3166,6 +3185,7 @@ void __cdecl FUN_00d05e50()
 }
 
 // @f3 0x00d06480
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeSubpartClass''
 #include <stdlib.h>
 
 namespace f3m_00d06480 {
@@ -3341,6 +3361,7 @@ void __cdecl FUN_00d04b70()
 }
 
 // @f3 0x00d06250
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexListFilterClass''
 #include <stdlib.h>
 
 namespace f3m_00d06250 {
@@ -3548,6 +3569,7 @@ void __cdecl FUN_00d05580()
 }
 
 // @f3 0x00d068e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexVerticesShapeFourVectorsClass''
 #include <stdlib.h>
 
 namespace f3m_00d068e0 {
@@ -3844,6 +3866,7 @@ void __cdecl FUN_00d04840()
 }   // namespace f3m_00d04840
 
 // @f3 0x00d067c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexShapeClass''
 #include <stdlib.h>
 
 namespace f3m_00d067c0 {
@@ -4076,6 +4099,7 @@ void __cdecl FUN_00d03a00()
 }
 
 // @f3 0x00d05410
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkMultiThreadCheckClass''
 #include <stdlib.h>
 
 namespace f3m_00d05410 {
@@ -4312,6 +4336,7 @@ void __cdecl FUN_00d047d0()
 }
 
 // @f3 0x00d035f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataChainMappingClass''
 extern hkClass DAT_010f37b4;
 extern const char DAT_00e4334c[];
 extern const char DAT_00f7bf10[];
@@ -4358,6 +4383,7 @@ void __cdecl FUN_00d03b60()
 }   // namespace f3m_00d03b60
 
 // @f3 0x00d065d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMeshMaterialClass''
 extern hkClass DAT_010f63c4;
 extern const char DAT_00e45138[];
 extern const char DAT_00f810d8[];
@@ -4551,6 +4577,7 @@ void __cdecl FUN_00d04d00()
 }
 
 // @f3 0x00d06a60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMeshShapeSubpartClass''
 #include <stdlib.h>
 
 namespace f3m_00d06a60 {
@@ -4592,6 +4619,7 @@ void __cdecl FUN_00d06640()
 }
 
 // @f3 0x00d05700
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkAabbUint32Class''
 #include <stdlib.h>
 
 namespace f3m_00d05700 {
@@ -4796,6 +4824,7 @@ void __cdecl FUN_00d03330()
 }
 
 // @f3 0x00d03740
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaKeyFrameHierarchyUtilityControlDataClass''
 #include <stdlib.h>
 
 namespace f3m_00d03740 {
@@ -4836,6 +4865,7 @@ void __cdecl FUN_00d04d90()
 }
 
 // @f3 0x00d06570
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpListShapeChildInfoClass''
 #include <stdlib.h>
 
 namespace f3m_00d06570 {
@@ -5099,6 +5129,7 @@ void __cdecl FUN_00d05eb0()
 }
 
 // @f3 0x00d05670
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkCustomAttributesAttributeClass''
 #include <stdlib.h>
 
 namespace f3m_00d05670 {
@@ -5531,6 +5562,7 @@ void __cdecl FUN_00d055b0()
 }
 
 // @f3 0x00d06220
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollisionFilterClass''
 #include <stdlib.h>
 
 namespace f3m_00d06220 {
@@ -5655,6 +5687,7 @@ void __cdecl FUN_00d04530()
 }
 
 // @f3 0x00d06430
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeCollectionClass''
 namespace f3m_00d06430 {
 struct Registry {
     void FUN_009b08a0(const char* name, void* a2, int a3, int a4, int a5, int a6, int a7, void* a8, int a9, int a10, int a11, int a12);
@@ -5670,6 +5703,7 @@ void __cdecl FUN_00d06430()
 }   // namespace f3m_00d06430
 
 // @f3 0x00d06600
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleMeshShapeTriangleClass''
 extern FUN_009b08a0_Obj DAT_010f63f4;
 extern char DAT_00e45148[];
 extern char DAT_00f810f0[];
@@ -6510,6 +6544,7 @@ void __cdecl FUN_00d02930()
 }   // namespace f3m_00d02930
 
 // @f3 0x00d0ec50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSerializedDisplayRbTransformsDisplayTransformPairClass''
 namespace f3m_00d0ec50 {
 struct h_00d0ec50_Reg {
     void FUN_009b08a0(
@@ -6578,6 +6613,7 @@ void __cdecl FUN_00d14870() {
 }
 
 // @f3 0x00d08900
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainMapperTargetClass''
 namespace f3_00d08900 {
 struct Obj_010f8584 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6607,6 +6643,7 @@ void __cdecl FUN_00d19ff0() {
 }
 
 // @f3 0x00d184e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkMoppBvTreeShapeBaseClass''
 namespace f3_00d184e0 {
 struct Obj_011072cc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6622,6 +6659,7 @@ void __cdecl FUN_00d184e0() {
 }
 
 // @f3 0x00d1f730
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringChainDataConstraintInfoClass''
 namespace f3_00d1f730 {
 struct Obj_0110df74 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6636,6 +6674,7 @@ void __cdecl FUN_00d1f730() {
 }
 
 // @f3 0x00d0d2b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngMotorConstraintAtomClass''
 namespace f3_00d0d2b0 {
 struct Obj_010fca6c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6651,6 +6690,7 @@ void __cdecl FUN_00d0d2b0() {
 }
 
 // @f3 0x00d18df0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkp2dAngConstraintAtomClass''
 namespace f3_00d18df0 {
 struct Obj_01107b9c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6666,6 +6706,7 @@ void __cdecl FUN_00d18df0() {
 }
 
 // @f3 0x00d19530
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPrismaticConstraintDataAtomsClass''
 namespace f3_00d19530 {
 struct Obj_0110828c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6712,6 +6753,7 @@ void __cdecl FUN_00d1c160() {
 }
 
 // @f3 0x00d1eca0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConeLimitConstraintAtomClass''
 namespace f3_00d1eca0 {
 struct Obj_0110d524 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -6775,6 +6817,7 @@ void __cdecl FUN_00d155f0() {
 }
 
 // @f3 0x00d08df0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDriverInputStatusClass''
 namespace f3m_00d08df0 {
 extern const char DAT_00e46a1c[];
 extern const char DAT_010f5434[];
@@ -6885,6 +6928,7 @@ void __cdecl FUN_00d12b50() {
 }
 
 // @f3 0x00d09640
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataSimpleMappingClass''
 namespace f3_00d09640 {
 struct Obj_010f925c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6899,6 +6943,7 @@ void __cdecl FUN_00d09640() {
 }
 
 // @f3 0x00d0f410
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnnotationTrackClass''
 namespace f3_00d0f410 {
 struct Obj_010feac4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6928,6 +6973,7 @@ void __cdecl FUN_00d08290() {
 }
 
 // @f3 0x00d1ee30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSoftContactModifierConstraintAtomClass''
 namespace f3_00d1ee30 {
 struct Obj_0110d6a4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6943,6 +6989,7 @@ void __cdecl FUN_00d1ee30() {
 }
 
 // @f3 0x00d1f610
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHingeLimitsDataAtomsClass''
 namespace f3_00d1f610 {
 struct Obj_0110de54 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6973,6 +7020,7 @@ void __cdecl FUN_00d0ae10() {
 }
 
 // @f3 0x00d1eda0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinMotorConstraintAtomClass''
 namespace f3_00d1eda0 {
 struct Obj_0110d614 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -6988,6 +7036,7 @@ void __cdecl FUN_00d1eda0() {
 }
 
 // @f3 0x00d14b20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDataWheelComponentParamsClass''
 namespace f3_00d14b20 {
 struct Obj_01103ce4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7002,6 +7051,7 @@ void __cdecl FUN_00d14b20() {
 }
 
 // @f3 0x00d14930
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSerializedSubTrack1nInfoClass''
 namespace f3_00d14930 {
 struct Obj_01103b04 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7065,6 +7115,7 @@ void __cdecl FUN_00d1dfa0() {
 }
 
 // @f3 0x00d17e10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTypedBroadPhaseHandleClass''
 namespace f3_00d17e10 {
 struct Obj_01106c9c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7080,6 +7131,7 @@ void __cdecl FUN_00d17e10() {
 }
 
 // @f3 0x00d0c230
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTypedBroadPhaseHandleClass''
 extern const char DAT_00f8de00[];
 extern hkClass DAT_010fdd8c;
 extern hkClass DAT_010fbadc;
@@ -7147,6 +7199,7 @@ void __cdecl FUN_00d076d0() {
 }
 
 // @f3 0x00d18cd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalTranslationsConstraintAtomClass''
 namespace f3_00d18cd0 {
 struct Obj_01107a7c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7178,6 +7231,7 @@ void __cdecl FUN_00d18610() {
 }
 
 // @f3 0x00d0de30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintMotorClass''
 struct FUN_00d0de30_reg
 {
     void FUN_009b08a0(const void* name, const void* parent, int a3, int a4, int a5, const void* a6, int a7, const void* a8, int a9, int a10, int a11, int a12);
@@ -7192,6 +7246,7 @@ void FUN_00d0de30()
 }
 
 // @f3 0x00d130e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConeLimitConstraintAtomClass''
 namespace f3_00d130e0 {
 struct Obj_01102394 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -7254,6 +7309,7 @@ void __cdecl FUN_00d1b000() {
 }
 
 // @f3 0x00d1eec0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMovingSurfaceModifierConstraintAtomClass''
 namespace f3_00d1eec0 {
 struct Obj_0110d734 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7332,6 +7388,7 @@ void __cdecl FUN_00d0a510() {
 }
 
 // @f3 0x00d0d1a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngConstraintAtomClass''
 namespace f3_00d0d1a0 {
 struct Obj_010fc97c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7393,6 +7450,7 @@ void __cdecl FUN_00d1d800()
 }
 
 // @f3 0x00d0e730
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMoppCodeCodeInfoClass''
 namespace f3_00d0e730 {
 struct Obj_010fde1c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7407,6 +7465,7 @@ void __cdecl FUN_00d0e730() {
 }
 
 // @f3 0x00d06f10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleContactConstraintAtomClass''
 namespace f3_00d06f10 {
 struct Obj_010f6c94 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7548,6 +7607,7 @@ void __cdecl FUN_00d09960() {
 }
 
 // @f3 0x00d12e30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleContactConstraintAtomClass''
 namespace f3_00d12e30 {
 struct Obj_011020f4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7592,6 +7652,7 @@ void __cdecl FUN_00d175d0() {
 }
 
 // @f3 0x00d0d140
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinLimitConstraintAtomClass''
 namespace f3_00d0d140 {
 struct Obj_010fc91c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7607,6 +7668,7 @@ void __cdecl FUN_00d0d140() {
 }
 
 // @f3 0x00d0c200
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableClass''
 namespace f3_00d0c200 {
 struct Obj_010fbaac {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7640,6 +7702,7 @@ void __cdecl FUN_00d0a550() {
 }
 
 // @f3 0x00d0d580
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpUnaryActionClass''
 namespace f3_00d0d580 {
 struct Obj_010fcd3c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7732,6 +7795,7 @@ void __cdecl FUN_00d09b50() {
 }
 
 // @f3 0x00d0c300
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRayCollidableFilterClass''
 extern char Arg_00d0c300_0[];
 struct Shim_00d0c300 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0c300 Obj_00d0c300;
@@ -7741,6 +7805,7 @@ void FUN_00d0c300()
 }
 
 // @f3 0x00d0c330
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeCollectionFilterClass''
 extern char Arg_00d0c330_0[];
 struct Shim_00d0c330 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0c330 Obj_00d0c330;
@@ -7750,6 +7815,7 @@ void FUN_00d0c330()
 }
 
 // @f3 0x00d0c450
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeContainerClass''
 extern char Arg_00d0c450_0[];
 struct Shim_00d0c450 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0c450 Obj_00d0c450;
@@ -7759,6 +7825,7 @@ void FUN_00d0c450()
 }
 
 // @f3 0x00d14b80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleInstanceWheelInfoClass''
 namespace f3_00d14b80 {
 struct Obj_01103d44 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7818,6 +7885,7 @@ void __cdecl FUN_00d104e0() {
 }
 
 // @f3 0x00d0ce60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRayShapeCollectionFilterClass''
 extern char Arg_00d0ce60_0[];
 struct Shim_00d0ce60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0ce60 Obj_00d0ce60;
@@ -7827,6 +7895,7 @@ void FUN_00d0ce60()
 }
 
 // @f3 0x00d0f7e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaKeyFrameHierarchyUtilityClass''
 extern char Arg_00d0f7e0_0[];
 struct Shim_00d0f7e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0f7e0 Obj_00d0f7e0;
@@ -7852,6 +7921,7 @@ void __cdecl FUN_00d0ed40() {
 }
 
 // @f3 0x00d1f2b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPointToPlaneConstraintDataAtomsClass''
 namespace f3_00d1f2b0 {
 struct Obj_0110daf4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -7866,6 +7936,7 @@ void __cdecl FUN_00d1f2b0() {
 }
 
 // @f3 0x00d12060
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableCollidableFilterClass''
 extern char Arg_00d12060_0[];
 struct Shim_00d12060 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d12060 Obj_00d12060;
@@ -7875,6 +7946,7 @@ void FUN_00d12060()
 }
 
 // @f3 0x00d18150
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeTrianglesSubpartClass''
 namespace f3_00d18150 {
 struct Obj_01106f9c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -7908,6 +7980,7 @@ void __cdecl FUN_00d1bf50() {
 }
 
 // @f3 0x00d097f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaKeyFrameHierarchyUtilityClass''
 extern char Arg_00d097f0_0[];
 struct Shim_00d097f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d097f0 Obj_00d097f0;
@@ -7943,6 +8016,7 @@ void __cdecl FUN_00d16ba0() {
 }
 
 // @f3 0x00d0c260
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableCollidableFilterClass''
 extern char Arg_00d0c260_0[];
 struct Shim_00d0c260 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d0c260 Obj_00d0c260;
@@ -7952,6 +8026,7 @@ void FUN_00d0c260()
 }
 
 // @f3 0x00d0cc20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSphereRepShapeClass''
 namespace f3_00d0cc20 {
 struct Obj_010fc40c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -7966,6 +8041,7 @@ void __cdecl FUN_00d0cc20() {
 }
 
 // @f3 0x00d12250
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeContainerClass''
 extern char Arg_00d12250_0[];
 struct Shim_00d12250 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d12250 Obj_00d12250;
@@ -7975,6 +8051,7 @@ void FUN_00d12250()
 }
 
 // @f3 0x00d12d00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRayShapeCollectionFilterClass''
 extern char Arg_00d12d00_0[];
 struct Shim_00d12d00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d12d00 Obj_00d12d00;
@@ -7999,6 +8076,7 @@ void __cdecl FUN_00d09bb0() {
 }
 
 // @f3 0x00d15650
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaKeyFrameHierarchyUtilityClass''
 extern char Arg_00d15650_0[];
 struct Shim_00d15650 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d15650 Obj_00d15650;
@@ -8100,6 +8178,7 @@ void __cdecl FUN_00d0f950() {
 }
 
 // @f3 0x00d18f60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollMotorConstraintAtomClass''
 namespace f3_00d18f60 {
 struct Obj_01107cec {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8208,6 +8287,7 @@ void __cdecl FUN_00d17390() {
 }
 
 // @f3 0x00d1ed10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngMotorConstraintAtomClass''
 namespace f3_00d1ed10 {
 struct Obj_0110d584 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8256,6 +8336,7 @@ void __cdecl FUN_00d0aec0() {
 }
 
 // @f3 0x00d19240
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPropertyValueClass''
 namespace f3_00d19240 {
 struct Obj_01107fbc {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8285,6 +8366,7 @@ void __cdecl FUN_00d16380() {
 }
 
 // @f3 0x00d1efb0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpUnaryActionClass''
 namespace f3_00d1efb0 {
 struct Obj_0110d824 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8331,6 +8413,7 @@ void __cdecl FUN_00d16260() {
 }
 
 // @f3 0x00d14e50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionStatusAxisStatusClass''
 namespace f3_00d14e50 {
 struct Obj_01104014 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8345,6 +8428,7 @@ void __cdecl FUN_00d14e50() {
 }
 
 // @f3 0x00d144e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinkedCollidableClass''
 namespace f3_00d144e0 {
 struct Obj_011036b4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -8407,6 +8491,7 @@ void __cdecl FUN_00d11b50() {
 }
 
 // @f3 0x00d1ec60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTwistLimitConstraintAtomClass''
 namespace f3_00d1ec60 {
 struct Obj_0110d4f4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -8585,6 +8670,7 @@ void FUN_00d06b40() {
 }   // namespace f3m_00d06b40
 
 // @f3 0x00d06b70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHeightFieldShapeClass''
 extern Init119 DAT_010f6904;
 extern char DAT_010f61e4;
 extern const char DAT_00e45400;
@@ -8598,6 +8684,7 @@ void FUN_00d06b70() {
 }   // namespace f3m_00d06b70
 
 // @f3 0x00d06ba0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSphereRepShapeClass''
 namespace f3m_00d06ba0 {
 struct Init119 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
@@ -8652,6 +8739,7 @@ void FUN_00d06bd0() {
 }   // namespace f3m_00d06bd0
 
 // @f3 0x00d06de0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRayShapeCollectionFilterClass''
 struct InitBC2 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
 };
@@ -8676,6 +8764,7 @@ void FUN_00d06cf0() {
 }
 
 // @f3 0x00d06c00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSampledHeightFieldShapeClass''
 namespace f3m_00d06c00 {
 struct InitBA2 {
  void FUN_009b08a0(const void*,void*,int,int,int,int,int,const void*,int,int,int,int);
@@ -8702,6 +8791,7 @@ void FUN_00d06e10() {
 }
 
 // @f3 0x00d06d20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMultiRayShapeRayClass''
 namespace bb3 {
 struct Init {
  void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);
@@ -8741,6 +8831,7 @@ void FUN_00d06d50() {
 }
 
 // @f3 0x00d06e40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWeldingUtilityClass''
 struct InitBC4 {
  void FUN_009b08a0(const void*,void*,int,int,int,const void*,int,const void*,int,int,int,int);
 };
@@ -8764,6 +8855,7 @@ void FUN_00d06c60() {
 }
 
 // @f3 0x00d06e80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintAtomClass''
 struct InitBC5 {
  void FUN_009b08a0(const void*,void*,int,int,int,const void*,int,const void*,int,int,int,int);
 };
@@ -8776,6 +8868,7 @@ void FUN_00d06e80() {
 }
 
 // @f3 0x00d06d80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPhantomCallbackShapeClass''
 namespace bb5 {
 struct Init {
  void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);
@@ -8800,6 +8893,7 @@ void FUN_00d06c90() {
 }
 
 // @f3 0x00d07090
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinSoftConstraintAtomClass''
 namespace Oa2 {
 struct Init {void FUN_009b08a0(const void*, const void*, int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f6e14;
@@ -8812,6 +8906,7 @@ void FUN_00d07090() {
 }
 
 // @f3 0x00d07150
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngLimitConstraintAtomClass''
 namespace Qa1 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int);};
 extern Init DAT_010f6ed4;
@@ -8822,6 +8917,7 @@ void FUN_00d07150() {
 }
 
 // @f3 0x00d07500
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpUnaryActionClass''
 namespace QB1 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7264;
@@ -8834,6 +8930,7 @@ void FUN_00d07500() {
 }
 
 // @f3 0x00d07180
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTwistLimitConstraintAtomClass''
 namespace Qa2 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int);};
 extern Init DAT_010f6f04;
@@ -8844,6 +8941,7 @@ void FUN_00d07180() {
 }
 
 // @f3 0x00d07920
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringConstraintDataAtomsClass''
 namespace qc1 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f7654;
@@ -8853,6 +8951,7 @@ void FUN_00d07920() { DAT_010f7654.FUN_009b08a0(&DAT_00e45bc4,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d071c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConeLimitConstraintAtomClass''
 namespace Qa3 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int);};
 extern Init DAT_010f6f34;
@@ -8886,6 +8985,7 @@ void FUN_00d07540() {
 }
 
 // @f3 0x00d07200
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngFrictionConstraintAtomClass''
 namespace Qa4 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f6f64;
@@ -8896,6 +8996,7 @@ void FUN_00d07200() {
 }
 
 // @f3 0x00d07980
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWheelConstraintDataAtomsClass''
 namespace qc3 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f76b4;
@@ -8906,6 +9007,7 @@ void FUN_00d07980() { DAT_010f76b4.FUN_009b08a0(&DAT_00e45c08,0,0,0,0,&DAT_00e42
 }
 
 // @f3 0x00d07570
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPropertyValueClass''
 namespace QB3 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f72c4;
@@ -8917,6 +9019,7 @@ void FUN_00d07570() {
 }
 
 // @f3 0x00d07230
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngMotorConstraintAtomClass''
 namespace Qa5 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f6f94;
@@ -8937,6 +9040,7 @@ void FUN_00d079b0() { DAT_010f76e4.FUN_009b08a0(&DAT_00e45c24,&DAT_010f7324,0,0,
 }
 
 // @f3 0x00d079e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRotationalConstraintDataAtomsClass''
 namespace qc5 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f7714;
@@ -8946,6 +9050,7 @@ void FUN_00d079e0() { DAT_010f7714.FUN_009b08a0(&DAT_00e45c3c,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d075d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintDataClass''
 namespace QB4 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7324;
@@ -8956,6 +9061,7 @@ void FUN_00d075d0() {
 }
 
 // @f3 0x00d07610
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintInstanceClass''
 namespace QB5 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7354;
@@ -8966,6 +9072,7 @@ void FUN_00d07610() {
 }
 
 // @f3 0x00d07260
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollMotorConstraintAtomClass''
 namespace Ra1 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f6fc4;
@@ -8976,6 +9083,7 @@ void FUN_00d07260() {
 }
 
 // @f3 0x00d07640
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallAndSocketConstraintDataAtomsClass''
 namespace RB1 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7384;
@@ -8995,6 +9103,7 @@ void FUN_00d07670() { DAT_010f73b4.FUN_009b08a0(DAT_00e45a10,DAT_010f7324,0,0,0,
 }
 
 // @f3 0x00d07290
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinFrictionConstraintAtomClass''
 namespace Ra2 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f6ff4;
@@ -9005,6 +9114,7 @@ void FUN_00d07290() {
 }
 
 // @f3 0x00d076a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHingeConstraintDataAtomsClass''
 namespace RB3 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f73e4;
@@ -9015,6 +9125,7 @@ void FUN_00d076a0() { DAT_010f73e4.FUN_009b08a0(DAT_00e45a30,0,0,0,0,DAT_00e41fe
 }
 
 // @f3 0x00d07700
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLimitedHingeConstraintDataAtomsClass''
 namespace RB4 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f7444;
@@ -9055,6 +9166,7 @@ void FUN_00d07760() { DAT_010f74a4.FUN_009b08a0(DAT_00e45aa8,DAT_010f74d4,0,0,0,
 }
 
 // @f3 0x00d07790
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpParametricCurveClass''
 namespace RB7 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern ClassInfo DAT_010f74d4;
@@ -9064,6 +9176,7 @@ void FUN_00d07790() { DAT_010f74d4.FUN_009b08a0(DAT_00e45ac4,DAT_010f5434,0,0,0,
 }
 
 // @f3 0x00d072c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinMotorConstraintAtomClass''
 namespace Ra3 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f7024;
@@ -9084,6 +9197,7 @@ void FUN_00d07a40() { DAT_010f7774.FUN_009b08a0(&DAT_00e45c7c,&DAT_010f7324,0,0,
 }
 
 // @f3 0x00d072f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPulleyConstraintAtomClass''
 namespace Ra4 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f7054;
@@ -9094,6 +9208,7 @@ void FUN_00d072f0() {
 }
 
 // @f3 0x00d07a70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintChainDataClass''
 namespace rc3 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f77a4;
@@ -9103,6 +9218,7 @@ void FUN_00d07a70() { DAT_010f77a4.FUN_009b08a0(&DAT_00e45c98,&DAT_010f7324,0,0,
 }
 
 // @f3 0x00d07320
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpModifierConstraintAtomClass''
 namespace Ra5 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f7084;
@@ -9113,6 +9229,7 @@ void FUN_00d07320() {
 }
 
 // @f3 0x00d07b00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallSocketChainDataConstraintInfoClass''
 namespace rc4 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f7834;
@@ -9122,6 +9239,7 @@ void FUN_00d07b00() { DAT_010f7834.FUN_009b08a0(&DAT_00e45cf0,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d07350
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSoftContactModifierConstraintAtomClass''
 namespace Ra6 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f70b4;
@@ -9132,6 +9250,7 @@ void FUN_00d07350() {
 }
 
 // @f3 0x00d07380
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMassChangerModifierConstraintAtomClass''
 namespace Ra7 {
 struct Init {void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int);};
 extern Init DAT_010f70e4;
@@ -9173,6 +9292,7 @@ void FUN_00d077d0() { DAT_010f7504.FUN_009b08a0(DAT_00e45ae8,DAT_010f7324,0,0,0,
 }
 
 // @f3 0x00d07800
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPointToPlaneConstraintDataAtomsClass''
 namespace SB2 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f7534;
@@ -9192,6 +9312,7 @@ void FUN_00d07830() { DAT_010f7564.FUN_009b08a0(DAT_00e45b2c,DAT_010f7324,0,0,0,
 }
 
 // @f3 0x00d07860
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPrismaticConstraintDataAtomsClass''
 namespace SB4 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f7594;
@@ -9212,6 +9333,7 @@ void FUN_00d07890() { DAT_010f75c4.FUN_009b08a0(DAT_00e45b6c,DAT_010f7324,0,0,0,
 }
 
 // @f3 0x00d078c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollConstraintDataAtomsClass''
 namespace SB6 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f75f4;
@@ -9233,6 +9355,7 @@ void FUN_00d078f0() { DAT_010f7624.FUN_009b08a0(DAT_00e45ba8,DAT_010f7324,0,0,0,
 }
 
 // @f3 0x00d073b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpViscousSurfaceModifierConstraintAtomClass''
 namespace Sa1 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010f7114;
@@ -9264,6 +9387,7 @@ void FUN_00d08440() { DAT_010f8134.FUN_009b08a0(DAT_00e462b4,DAT_010f5434,0,0,0,
 }
 
 // @f3 0x00d073e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMovingSurfaceModifierConstraintAtomClass''
 namespace Sa2 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7144;
@@ -9286,6 +9410,7 @@ void FUN_00d084d0() { DAT_010f8194.FUN_009b08a0(DAT_00e464c4,DAT_010f5434,0,0,0,
 }
 
 // @f3 0x00d07440
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleContactConstraintDataInfoClass''
 namespace Sa3 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f71a4;
@@ -9296,6 +9421,7 @@ void FUN_00d07440() {
 }
 
 // @f3 0x00d08510
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWorldObjectClass''
 namespace SB11 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f81c4;
@@ -9327,6 +9453,7 @@ void FUN_00d07470() {
 }
 
 // @f3 0x00d08540
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkWorldMemoryAvailableWatchDogClass''
 namespace SB12 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f81f4;
@@ -9347,6 +9474,7 @@ void FUN_00d08b50() { DAT_010f87c4.FUN_009b08a0(&DAT_00e46880,&DAT_010f5434,0,0,
 }
 
 // @f3 0x00d085c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAgent1nSectorClass''
 namespace SB13 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8254;
@@ -9366,6 +9494,7 @@ void FUN_00d08b80() { DAT_010f87f4.FUN_009b08a0(&DAT_00e46890,&DAT_010f5434,0,0,
 }
 
 // @f3 0x00d085f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinkedCollidableClass''
 namespace SB14 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8284;
@@ -9376,6 +9505,7 @@ void FUN_00d085f0() { DAT_010f8284.FUN_009b08a0(DAT_00e4655c,DAT_010f5fd4,0,0,0,
 }
 
 // @f3 0x00d08be0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSerializedDisplayRbTransformsDisplayTransformPairClass''
 namespace sc4 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8854;
@@ -9385,6 +9515,7 @@ void FUN_00d08be0() { DAT_010f8854.FUN_009b08a0(&DAT_00e468cc,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d08620
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBroadPhaseHandleClass''
 namespace SB15 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f82b4;
@@ -9404,6 +9535,7 @@ void FUN_00d08650() { DAT_010f82e4.FUN_009b08a0(DAT_00e46584,DAT_010f5434,0,0,0,
 }
 
 // @f3 0x00d074a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpArrayActionClass''
 namespace Sa5 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7204;
@@ -9414,6 +9546,7 @@ void FUN_00d074a0() {
 }
 
 // @f3 0x00d08680
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMoppCodeReindexedTerminalClass''
 namespace SB17 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8314;
@@ -9433,6 +9566,7 @@ void FUN_00d08c10() { DAT_010f8884.FUN_009b08a0(&DAT_00e46904,&DAT_010f5434,0,0,
 }
 
 // @f3 0x00d074d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBinaryActionClass''
 namespace Sa6 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7234;
@@ -9443,6 +9577,7 @@ void FUN_00d074d0() {
 }
 
 // @f3 0x00d08c40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDataWheelComponentParamsClass''
 namespace sc6 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f88b4;
@@ -9452,6 +9587,7 @@ void FUN_00d08c40() { DAT_010f88b4.FUN_009b08a0(&DAT_00e46928,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d07d10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpGenericConstraintDataSchemeConstraintInfoClass''
 namespace Sa7 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7a44;
@@ -9473,6 +9609,7 @@ void FUN_00d08c70() { DAT_010f88e4.FUN_009b08a0(&DAT_00e4694c,&DAT_010f5434,0,0,
 }
 
 // @f3 0x00d07d40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpGenericConstraintDataSchemeClass''
 namespace Sa8 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7a74;
@@ -9483,6 +9620,7 @@ void FUN_00d07d40() {
 }
 
 // @f3 0x00d08ca0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleInstanceWheelInfoClass''
 namespace sc8 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8914;
@@ -9513,6 +9651,7 @@ void FUN_00d08cd0() { DAT_010f8944.FUN_009b08a0(&DAT_00e46978,&DAT_010f7264,0,0,
 }
 
 // @f3 0x00d07db0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintMotorClass''
 namespace Sa10 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7ad4;
@@ -9523,6 +9662,7 @@ void FUN_00d07db0() {
 }
 
 // @f3 0x00d08d00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleAerodynamicsClass''
 namespace sc10 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f8974;
@@ -9532,6 +9672,7 @@ void FUN_00d08d00() { DAT_010f8974.FUN_009b08a0(&DAT_00e4698c,&DAT_010f5434,0,0,
 }
 
 // @f3 0x00d07de0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLimitedForceConstraintMotorClass''
 namespace Sa11 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7b04;
@@ -9562,6 +9703,7 @@ void FUN_00d07e20() {
 }
 
 // @f3 0x00d08d60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleBrakeClass''
 namespace sc12 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f89d4;
@@ -9581,6 +9723,7 @@ void FUN_00d07e50() {
 }
 
 // @f3 0x00d08d90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDefaultBrakeWheelBrakingPropertiesClass''
 namespace sc13 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8a04;
@@ -9620,6 +9763,7 @@ void FUN_00d07eb0() {
 }
 
 // @f3 0x00d08e20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDriverInputClass''
 namespace sc15 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f8a94;
@@ -9629,6 +9773,7 @@ void FUN_00d08e20() { DAT_010f8a94.FUN_009b08a0(&DAT_00e46a38,&DAT_010f5434,0,0,
 }
 
 // @f3 0x00d07ee0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPulleyConstraintDataAtomsClass''
 namespace Sa16 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f7bf4;
@@ -9690,6 +9835,7 @@ void FUN_00d07fd0()
 }
 
 // @f3 0x00d07f40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntitySmallArraySerializeOverrideTypeClass''
 namespace f3m_00d07f40 {
 namespace Sa1 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -9702,6 +9848,7 @@ void FUN_00d07f40() {
 }   // namespace f3m_00d07f40
 
 // @f3 0x00d07f70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntitySpuCollisionCallbackClass''
 namespace f3m_00d07f70 {
 namespace Sa2 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -9714,6 +9861,7 @@ void FUN_00d07f70() {
 }   // namespace f3m_00d07f70
 
 // @f3 0x00d07fa0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntityExtendedListenersClass''
 namespace f3m_00d07fa0 {
 namespace Sa3 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -9777,6 +9925,7 @@ void FUN_00d080a0() {
 }   // namespace f3m_00d080a0
 
 // @f3 0x00d086b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMoppCodeCodeInfoClass''
 namespace TB1 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f8344;
@@ -9888,6 +10037,7 @@ void FUN_00d08140() {
 }   // namespace f3m_00d08140
 
 // @f3 0x00d08eb0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleEngineClass''
 namespace tc2 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f8b24;
@@ -9951,6 +10101,7 @@ void FUN_00d081a0() {
 }   // namespace f3m_00d081a0
 
 // @f3 0x00d08f10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionDescriptionAxisDescriptionClass''
 namespace tc4 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8b84;
@@ -9960,6 +10111,7 @@ void FUN_00d08f10() { DAT_010f8b84.FUN_009b08a0(&DAT_00e46ac4,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d08840
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCharacterProxyCinfoClass''
 namespace TB9 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f84c4;
@@ -9982,6 +10134,7 @@ void FUN_00d081d0() {
 }   // namespace f3m_00d081d0
 
 // @f3 0x00d08f40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionDescriptionClass''
 namespace tc5 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8bb4;
@@ -10013,6 +10166,7 @@ void FUN_00d08200() {
 }   // namespace f3m_00d08200
 
 // @f3 0x00d08f70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionStatusAxisStatusClass''
 namespace tc6 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8be4;
@@ -10055,6 +10209,7 @@ void FUN_00d08230() {
 }   // namespace f3m_00d08230
 
 // @f3 0x00d08930
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainMapperLinkInfoClass''
 namespace TB13 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f85b4;
@@ -10076,6 +10231,7 @@ void FUN_00d08260() {
 }   // namespace f3m_00d08260
 
 // @f3 0x00d08fa0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionStatusClass''
 namespace tc7 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8c14;
@@ -10095,6 +10251,7 @@ void FUN_00d08990() { DAT_010f8614.FUN_009b08a0(DAT_00e46718,DAT_010f6064,0,0,1,
 }
 
 // @f3 0x00d08fd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleSteeringClass''
 namespace tc8 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f8c44;
@@ -10134,6 +10291,7 @@ void FUN_00d09000() { DAT_010f8c74.FUN_009b08a0(&DAT_00e46b68,&DAT_010f8c44,0,0,
 }
 
 // @f3 0x00d08a20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSerializedTrack1nInfoClass''
 namespace TB17 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f86a4;
@@ -10143,6 +10301,7 @@ void FUN_00d08a20() { DAT_010f86a4.FUN_009b08a0(DAT_00e46770,0,0,0,0,0,0,DAT_00f
 }
 
 // @f3 0x00d09030
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleSuspensionSuspensionWheelParametersClass''
 namespace tc10 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8ca4;
@@ -10165,6 +10324,7 @@ void FUN_00d082c0() {
 }   // namespace f3m_00d082c0
 
 // @f3 0x00d08a50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSerializedSubTrack1nInfoClass''
 namespace TB18 {
 struct ClassInfo { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,const void*,int,int); };
 extern ClassInfo DAT_010f86d4;
@@ -10175,6 +10335,7 @@ void FUN_00d08a50() { DAT_010f86d4.FUN_009b08a0(DAT_00e4678c,DAT_010f86a4,0,0,0,
 }
 
 // @f3 0x00d09060
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleSuspensionClass''
 namespace tc11 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8cd4;
@@ -10206,6 +10367,7 @@ void FUN_00d08a90() { DAT_010f8704.FUN_009b08a0(DAT_00e46810,DAT_010f5434,0,0,0,
 }
 
 // @f3 0x00d09090
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass''
 namespace tc12 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8d04;
@@ -10266,6 +10428,7 @@ void FUN_00d090c0() { DAT_010f8d34.FUN_009b08a0(&DAT_00e46c08,&DAT_010f8cd4,0,0,
 }
 
 // @f3 0x00d083b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapePhantomClass''
 namespace Sa21 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f80a4;
@@ -10286,6 +10449,7 @@ void FUN_00d09b20() { DAT_010f970c.FUN_009b08a0(DAT_00e435e8,0,0,0,0,0,0,DAT_00f
 }
 
 // @f3 0x00d090f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleTransmissionClass''
 namespace tc14 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f8d64;
@@ -10305,6 +10469,7 @@ void FUN_00d09b80() { DAT_010f976c.FUN_009b08a0(DAT_00e43628,0,0,0,0,0,0,DAT_00f
 }
 
 // @f3 0x00d083e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleShapePhantomCollisionDetailClass''
 namespace Sa22 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f80d4;
@@ -10346,6 +10511,7 @@ void FUN_00d09300() {
 }
 
 // @f3 0x00d09150
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTyremarkPointClass''
 namespace tc16 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8dc4;
@@ -10418,6 +10584,7 @@ void FUN_00d09c70() { DAT_010f985c.FUN_009b08a0(DAT_00e436b0,DAT_010f982c,0,0,0,
 }
 
 // @f3 0x00d09370
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnnotationTrackAnnotationClass''
 namespace Sa25 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f8fbc;
@@ -10441,6 +10608,7 @@ void FUN_00d09ca0() { DAT_010f988c.FUN_009b08a0(DAT_00e436d4,DAT_010f96ac,0,0,0,
 }
 
 // @f3 0x00d093a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnnotationTrackClass''
 namespace Sa26 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010f8fec;
@@ -10475,6 +10643,7 @@ void FUN_00d093e0() {
 }
 
 // @f3 0x00d091e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleVelocityDamperClass''
 namespace tc19 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_010f8e54;
@@ -10516,6 +10685,7 @@ void FUN_00d09470() {
 }
 
 // @f3 0x00d09240
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleWheelCollideClass''
 namespace tc21 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_010f8eb4;
@@ -10763,6 +10933,7 @@ void FUN_00d0a6a0() { DAT_010fa1bc.FUN_009b08a0(&DAT_00e43c2c,&DAT_010faf0c,0,0,
 }
 
 // @f3 0x00d06f40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallSocketConstraintAtomClass''
 namespace f3m_00d06f40 {
 namespace Sa1 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -10775,6 +10946,7 @@ void FUN_00d06f40() {
 }   // namespace f3m_00d06f40
 
 // @f3 0x00d06f70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringConstraintAtomClass''
 namespace f3m_00d06f70 {
 namespace Sa2 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10787,6 +10959,7 @@ void FUN_00d06f70() {
 }   // namespace f3m_00d06f70
 
 // @f3 0x00d06fa0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalTransformsConstraintAtomClass''
 namespace f3m_00d06fa0 {
 namespace Sa3 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10799,6 +10972,7 @@ void FUN_00d06fa0() {
 }   // namespace f3m_00d06fa0
 
 // @f3 0x00d06fd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalTranslationsConstraintAtomClass''
 namespace f3m_00d06fd0 {
 namespace Sa4 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10811,6 +10985,7 @@ void FUN_00d06fd0() {
 }   // namespace f3m_00d06fd0
 
 // @f3 0x00d07000
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalRotationsConstraintAtomClass''
 namespace f3m_00d07000 {
 namespace Sa5 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10823,6 +10998,7 @@ void FUN_00d07000() {
 }   // namespace f3m_00d07000
 
 // @f3 0x00d07030
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpOverwritePivotConstraintAtomClass''
 namespace f3m_00d07030 {
 namespace Sa6 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10846,6 +11022,7 @@ void FUN_00d10020() { DAT_010ff634.FUN_009b08a0(&DAT_00e319c0,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d07060
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinConstraintAtomClass''
 namespace f3m_00d07060 {
 namespace Sa7 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10869,6 +11046,7 @@ void FUN_00d10050() { DAT_010ff664.FUN_009b08a0(&DAT_00e319d8,&DAT_010ff3c4,0,0,
 }
 
 // @f3 0x00d070c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinLimitConstraintAtomClass''
 namespace f3m_00d070c0 {
 namespace Sa8 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10905,6 +11083,7 @@ void FUN_00d100e0() { DAT_010ff6f4.FUN_009b08a0(&DAT_00e31a58,&DAT_010ff3c4,0,0,
 }
 
 // @f3 0x00d070f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkp2dAngConstraintAtomClass''
 namespace f3m_00d070f0 {
 namespace Sa9 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -10927,6 +11106,7 @@ void FUN_00d10110() { DAT_010ff724.FUN_009b08a0(&DAT_00e43a0c,&DAT_010ff3c4,0,0,
 }
 
 // @f3 0x00d07b60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHingeLimitsDataAtomsClass''
 namespace f3m_00d07b60 {
 namespace Sa10 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
@@ -10999,6 +11179,7 @@ void FUN_00d10170() { DAT_010ff784.FUN_009b08a0(&DAT_00e43a20,&DAT_01100804,0,0,
 }
 
 // @f3 0x00d07bc0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainDataConstraintInfoClass''
 namespace f3m_00d07bc0 {
 namespace Sa12 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11071,6 +11252,7 @@ void FUN_00d09ee0() {
 }   // namespace f3m_00d09ee0
 
 // @f3 0x00d07c20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollLimitsDataAtomsClass''
 namespace f3m_00d07c20 {
 namespace Sa14 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
@@ -11156,6 +11338,7 @@ void FUN_00d10270() { DAT_010ff874.FUN_009b08a0(&DAT_00e43ad8,&DAT_010ff3c4,0,0,
 }
 
 // @f3 0x00d07c80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringChainDataConstraintInfoClass''
 namespace f3m_00d07c80 {
 namespace Sa16 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11301,6 +11484,7 @@ void FUN_00d10330() { DAT_010ff934.FUN_009b08a0(&DAT_00e319ac,&DAT_010ff3c4,0,0,
 }
 
 // @f3 0x00d09670
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataChainMappingClass''
 namespace f3m_00d09670 {
 namespace Sa20 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11362,6 +11546,7 @@ void FUN_00d0a060() {
 }   // namespace f3m_00d0a060
 
 // @f3 0x00d096a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataClass''
 namespace f3m_00d096a0 {
 namespace Sa21 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -11398,6 +11583,7 @@ void FUN_00d0a090() {
 }   // namespace f3m_00d0a090
 
 // @f3 0x00d096d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnimatedReferenceFrameClass''
 namespace f3m_00d096d0 {
 namespace Sa22 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
@@ -11547,6 +11733,7 @@ void FUN_00d0a190() {
 }   // namespace f3m_00d0a190
 
 // @f3 0x00d097c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaKeyFrameHierarchyUtilityControlDataClass''
 namespace f3m_00d097c0 {
 namespace Sa27 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
@@ -12859,6 +13046,7 @@ void FUN_00d11200() { DAT_01100654.FUN_009b08a0(&DAT_00e44930,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d1dcf0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeCollectionFilterClass''
 struct Obj_d1dcf0 {
     void FUN_009b08a0(const char* name, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 };
@@ -12890,6 +13078,7 @@ void FUN_00d11260() { DAT_011006b4.FUN_009b08a0(&DAT_00e44978,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d11290
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkMultiThreadCheckClass''
 namespace uc82 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_011006e4;
@@ -13116,6 +13305,7 @@ void FUN_00d0fed0() {
 }
 
 // @f3 0x00d114f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkCustomAttributesAttributeClass''
 namespace uc92 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011008f4;
@@ -13136,6 +13326,7 @@ void FUN_00d0fea0() {
 }
 
 // @f3 0x00d11520
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkCustomAttributesClass''
 namespace uc93 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100924;
@@ -13177,6 +13368,7 @@ void FUN_00d0fe10() {
 }
 
 // @f3 0x00d11580
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkAabbUint32Class''
 namespace uc95 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01100984;
@@ -13228,6 +13420,7 @@ void FUN_00d115e0() { DAT_011009e4.FUN_009b08a0(&DAT_00e44ae0,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d12e90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringConstraintAtomClass''
 namespace f3_00d12e90 {
 struct Obj_01102154 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -13344,6 +13537,7 @@ void FUN_00d0fc90() {
 }
 
 // @f3 0x00d193d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLimitedHingeConstraintDataAtomsClass''
 namespace f3_00d193d0 {
 struct Obj_0110813c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -13370,6 +13564,7 @@ void FUN_00d0fc50() {
 }
 
 // @f3 0x00d19c70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntityExtendedListenersClass''
 namespace f3_00d19c70 {
 struct Obj_011089ac {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -13480,6 +13675,7 @@ void FUN_00d0fb40() {
 }
 
 // @f3 0x00d0db80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallSocketChainDataConstraintInfoClass''
 class F3Registrar_9b08a0_d0db80
 {
   public:
@@ -13651,6 +13847,7 @@ void FUN_00d11910() { DAT_01100ce4.FUN_009b08a0(&DAT_00e44c00,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d13180
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollMotorConstraintAtomClass''
 namespace f3_00d13180 {
 struct Obj_01102424 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -13788,6 +13985,7 @@ void FUN_00d0f890() {
 }
 
 // @f3 0x00d1b310
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnimatedReferenceFrameClass''
 namespace f3_00d1b310 {
 struct Obj_01109f84 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -13869,6 +14067,7 @@ void FUN_00d11ae0() { DAT_01100e94.FUN_009b08a0(&DAT_00e44c70,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d0f7b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaKeyFrameHierarchyUtilityControlDataClass''
 namespace Sa92 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fee54;
@@ -13958,6 +14157,7 @@ void __cdecl FUN_00d11a40() {
 }
 
 // @f3 0x00d0f6c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnimatedReferenceFrameClass''
 namespace Sa96 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fed64;
@@ -13978,6 +14178,7 @@ void FUN_00d11be0() { DAT_01100f84.FUN_009b08a0(&DAT_00e44ca8,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d0f690
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataClass''
 namespace Sa97 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fed34;
@@ -14008,6 +14209,7 @@ void FUN_00d11c40() { DAT_01100fe4.FUN_009b08a0(&DAT_00e44cc8,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d0f660
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataChainMappingClass''
 namespace Sa98 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fed04;
@@ -14028,6 +14230,7 @@ void FUN_00d11c70() { DAT_01101014.FUN_009b08a0(&DAT_00e44ce0,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d0f630
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataSimpleMappingClass''
 namespace Sa99 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fecd4;
@@ -14078,6 +14281,7 @@ void FUN_00d11cd0() { DAT_01101074.FUN_009b08a0(&DAT_00e44d18,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d0f5a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaMeshBindingMappingClass''
 namespace Sa102 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fec44;
@@ -14241,6 +14445,7 @@ void FUN_00d11e50() { DAT_011011f4.FUN_009b08a0(&DAT_00e44de0,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d1f490
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRotationalConstraintDataAtomsClass''
 namespace f3_00d1f490 {
 struct Obj_0110dcd4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -14286,6 +14491,7 @@ void FUN_00d11eb0() { DAT_01101254.FUN_009b08a0(&DAT_00e44e00,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d0f3e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnnotationTrackAnnotationClass''
 namespace Sa110 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fea94;
@@ -14368,6 +14574,7 @@ void FUN_00d0f2e0() {
 }
 
 // @f3 0x00d0f2b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleWheelCollideClass''
 namespace Sa115 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe98c;
@@ -14398,6 +14605,7 @@ void FUN_00d11f70() { DAT_01101314.FUN_009b08a0(&DAT_00e31c14,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d0f250
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleVelocityDamperClass''
 namespace Sa117 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe92c;
@@ -14428,6 +14636,7 @@ void FUN_00d0f220() {
 }
 
 // @f3 0x00d11fd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableBoundingVolumeDataClass''
 namespace uc143 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101374;
@@ -14447,6 +14656,7 @@ void FUN_00d0f1f0() {
 }
 
 // @f3 0x00d12000
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableClass''
 namespace uc144 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_011013a4;
@@ -14458,6 +14668,7 @@ void FUN_00d12000() { DAT_011013a4.FUN_009b08a0(&DAT_00e44e68,&DAT_01101344,0,0,
 }
 
 // @f3 0x00d0f1c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTyremarkPointClass''
 namespace Sa120 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe89c;
@@ -14468,6 +14679,7 @@ void FUN_00d0f1c0() {
 }
 
 // @f3 0x00d12030
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTypedBroadPhaseHandleClass''
 namespace uc145 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011013d4;
@@ -14488,6 +14700,7 @@ void FUN_00d0f190() {
 }
 
 // @f3 0x00d120a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollisionFilterClass''
 namespace uc146 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101434;
@@ -14499,6 +14712,7 @@ void FUN_00d120a0() { DAT_01101434.FUN_009b08a0(&DAT_00e44ebc,&DAT_01100804,0,0,
 }
 
 // @f3 0x00d0f160
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleTransmissionClass''
 namespace Sa122 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe83c;
@@ -14509,6 +14723,7 @@ void FUN_00d0f160() {
 }
 
 // @f3 0x00d120d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexListFilterClass''
 namespace uc147 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,int,int,int,int,int); };
 extern Metadata DAT_01101464;
@@ -14529,6 +14744,7 @@ void FUN_00d0f130() {
 }
 
 // @f3 0x00d12100
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRayCollidableFilterClass''
 namespace uc148 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01101494;
@@ -14537,6 +14753,7 @@ void FUN_00d12100() { DAT_01101494.FUN_009b08a0(&DAT_00e44ee4,0,0,0,1,0,0,0,0,0,
 }
 
 // @f3 0x00d0f100
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass''
 namespace Sa124 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe7dc;
@@ -14547,6 +14764,7 @@ void FUN_00d0f100() {
 }
 
 // @f3 0x00d12130
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeCollectionFilterClass''
 namespace uc149 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_011014c4;
@@ -14555,6 +14773,7 @@ void FUN_00d12130() { DAT_011014c4.FUN_009b08a0(&DAT_00e44efc,0,0,0,1,0,0,0,0,0,
 }
 
 // @f3 0x00d0f0d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleSuspensionClass''
 namespace Sa125 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe7ac;
@@ -14584,6 +14803,7 @@ void FUN_00d12190() { DAT_01101524.FUN_009b08a0(&DAT_00e44f34,&DAT_01101434,0,0,
 }
 
 // @f3 0x00d0f0a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleSuspensionSuspensionWheelParametersClass''
 namespace Sa126 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe77c;
@@ -14623,6 +14843,7 @@ void FUN_00d121f0() { DAT_01101584.FUN_009b08a0(&DAT_00e44f5c,&DAT_01101434,0,0,
 }
 
 // @f3 0x00d0f040
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleSteeringClass''
 namespace Sa128 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe71c;
@@ -14644,6 +14865,7 @@ void FUN_00d12220() { DAT_011015b4.FUN_009b08a0(&DAT_00e44f74,&DAT_01100804,0,0,
 }
 
 // @f3 0x00d0f010
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionStatusClass''
 namespace Sa129 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe6ec;
@@ -14664,6 +14886,7 @@ void FUN_00d12280() { DAT_01101614.FUN_009b08a0(&DAT_00e44f94,&DAT_011015e4,0,0,
 }
 
 // @f3 0x00d0efe0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionStatusAxisStatusClass''
 namespace Sa130 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe6bc;
@@ -14674,6 +14897,7 @@ void FUN_00d0efe0() {
 }
 
 // @f3 0x00d122b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeCollectionClass''
 namespace uc156 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101644;
@@ -14684,6 +14908,7 @@ void FUN_00d122b0() { DAT_01101644.FUN_009b08a0(&DAT_00e44fac,&DAT_011015b4,0,0,
 }
 
 // @f3 0x00d0efb0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionDescriptionClass''
 namespace Sa131 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe68c;
@@ -14704,6 +14929,7 @@ void FUN_00d122e0() { DAT_01101674.FUN_009b08a0(&DAT_00e45354,&DAT_01101644,0,0,
 }
 
 // @f3 0x00d0ef80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionDescriptionAxisDescriptionClass''
 namespace Sa132 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe65c;
@@ -14714,6 +14940,7 @@ void FUN_00d0ef80() {
 }
 
 // @f3 0x00d12330
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeSubpartClass''
 namespace uc158 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011016a4;
@@ -14733,6 +14960,7 @@ void FUN_00d0ef50() {
 }
 
 // @f3 0x00d12370
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeTrianglesSubpartClass''
 namespace uc159 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_011016d4;
@@ -14744,6 +14972,7 @@ void FUN_00d12370() { DAT_011016d4.FUN_009b08a0(&DAT_00e45080,&DAT_011016a4,0,0,
 }
 
 // @f3 0x00d0ef20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleEngineClass''
 namespace Sa134 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe5fc;
@@ -14754,6 +14983,7 @@ void FUN_00d0ef20() {
 }
 
 // @f3 0x00d123a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeShapesSubpartClass''
 namespace uc160 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101704;
@@ -14784,6 +15014,7 @@ void FUN_00d0eec0() {
 }
 
 // @f3 0x00d0ee90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDriverInputClass''
 namespace Sa137 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe56c;
@@ -14794,6 +15025,7 @@ void FUN_00d0ee90() {
 }
 
 // @f3 0x00d0ee60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDriverInputStatusClass''
 namespace Sa138 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe53c;
@@ -14850,6 +15082,7 @@ void FUN_00d12420() { DAT_01101764.FUN_009b08a0(&DAT_00e4536c,&DAT_01101854,0,0,
 }
 
 // @f3 0x00d0ee00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDefaultBrakeWheelBrakingPropertiesClass''
 namespace Sa140 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe4dc;
@@ -14860,6 +15093,7 @@ void FUN_00d0ee00() {
 }
 
 // @f3 0x00d12450
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpListShapeChildInfoClass''
 namespace uc163 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101794;
@@ -14869,6 +15103,7 @@ void FUN_00d12450() { DAT_01101794.FUN_009b08a0(&DAT_00e45110,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d0edd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleBrakeClass''
 namespace Sa141 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe4ac;
@@ -14972,6 +15207,7 @@ void FUN_00d0ade0()
 }
 
 // @f3 0x00d124b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMeshMaterialClass''
 namespace uc165 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011017f4;
@@ -14981,6 +15217,7 @@ void FUN_00d124b0() { DAT_011017f4.FUN_009b08a0(&DAT_00e45138,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d0ed70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleAerodynamicsClass''
 namespace Sa143 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_010fe44c;
@@ -14991,6 +15228,7 @@ void FUN_00d0ed70() {
 }
 
 // @f3 0x00d124f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMeshShapeSubpartClass''
 namespace uc166 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_01101824;
@@ -15001,6 +15239,7 @@ void FUN_00d124f0() { DAT_01101824.FUN_009b08a0(&DAT_00e45390,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d0ed10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleInstanceWheelInfoClass''
 namespace Sa144 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe3ec;
@@ -15048,6 +15287,7 @@ void __cdecl FUN_00d0bf90() {
 }
 
 // @f3 0x00d12570
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleMeshShapeTriangleClass''
 namespace uc168 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101884;
@@ -15057,6 +15297,7 @@ void FUN_00d12570() { DAT_01101884.FUN_009b08a0(&DAT_00e45148,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d0ecb0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDataWheelComponentParamsClass''
 namespace Sa146 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe38c;
@@ -15217,6 +15458,7 @@ void FUN_00d0ae40()
 }
 
 // @f3 0x00d126d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBvTreeShapeClass''
 namespace uc175 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_011019d4;
@@ -15237,6 +15479,7 @@ void FUN_00d0eb30() {
 }
 
 // @f3 0x00d12700
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkMoppBvTreeShapeBaseClass''
 namespace uc176 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101a04;
@@ -15267,6 +15510,7 @@ void FUN_00d12730() { DAT_01101a34.FUN_009b08a0(&DAT_00e4521c,&DAT_01101a04,0,0,
 }
 
 // @f3 0x00d0eac0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSerializedSubTrack1nInfoClass''
 namespace Sa155 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe1ac;
@@ -15289,6 +15533,7 @@ void FUN_00d12770() { DAT_01101a64.FUN_009b08a0(&DAT_00e4c9b0,&DAT_01101a04,0,0,
 }
 
 // @f3 0x00d0ea90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSerializedTrack1nInfoClass''
 namespace Sa156 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe17c;
@@ -15319,6 +15564,7 @@ void FUN_00d0ea60() {
 }
 
 // @f3 0x00d127d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexShapeClass''
 namespace uc180 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101ac4;
@@ -15484,6 +15730,7 @@ void FUN_00d0afe0()
 }
 
 // @f3 0x00d0e9a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainMapperLinkInfoClass''
 namespace Sa161 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe08c;
@@ -15568,6 +15815,7 @@ void FUN_00d0b130()
 }
 
 // @f3 0x00d0e970
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainMapperTargetClass''
 namespace Sa162 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fe05c;
@@ -15770,6 +16018,7 @@ void FUN_00d0b3d0()
 }
 
 // @f3 0x00d128c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexVerticesShapeFourVectorsClass''
 namespace uc185 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101bb4;
@@ -15822,6 +16071,7 @@ void FUN_00d0e8e0() {
 }
 
 // @f3 0x00d0b490
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkMultiThreadCheckClass''
 extern char Arg_00d0b490_0[];
 extern char Arg_00d0b490_5[];
 extern char Arg_00d0b490_7[];
@@ -15877,6 +16127,7 @@ void FUN_00d0b4f0()
 }
 
 // @f3 0x00d1e620
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHeightFieldShapeClass''
 namespace f3_00d1e620 {
 struct Obj_0110cec4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -15903,6 +16154,7 @@ void FUN_00d0b5c0()
 }
 
 // @f3 0x00d0e8b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCharacterProxyCinfoClass''
 namespace Sa166 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdf9c;
@@ -15972,6 +16224,7 @@ void FUN_00d0b6c0()
 }
 
 // @f3 0x00d0b6f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkCustomAttributesAttributeClass''
 extern char Arg_00d0b6f0_0[];
 extern char Arg_00d0b6f0_7[];
 struct Shim_00d0b6f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -15992,6 +16245,7 @@ void FUN_00d0e880() {
 }
 
 // @f3 0x00d0b720
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkCustomAttributesClass''
 extern char Arg_00d0b720_0[];
 extern char Arg_00d0b720_7[];
 struct Shim_00d0b720 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16039,6 +16293,7 @@ void FUN_00d0b750()
 }
 
 // @f3 0x00d0b780
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkAabbUint32Class''
 extern char Arg_00d0b780_0[];
 extern char Arg_00d0b780_7[];
 struct Shim_00d0b780 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -16060,6 +16315,7 @@ void FUN_00d0b7b0()
 }
 
 // @f3 0x00d07120
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngConstraintAtomClass''
 namespace f3m_00d07120 {
 struct Obj010f6ea4 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010f6ea4 DAT_010f6ea4;
@@ -16182,6 +16438,7 @@ void __cdecl FUN_00d10080()
 }
 
 // @f3 0x00d139f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallSocketChainDataConstraintInfoClass''
 namespace f3m_00d139f0 {
 struct Obj01102c64 { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj01102c64 DAT_01102c64;
@@ -16278,6 +16535,7 @@ void __cdecl FUN_00d1e5b0()
 }
 
 // @f3 0x00d06eb0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBridgeConstraintAtomClass''
 // 0x00d06eb0, __cdecl, 44 bytes: registers the hkpBridgeConstraintAtom class with the Havok
 // class-registry constructor at 0x009b08a0. The whole body is one call, so the shape is taken from
 // the sibling registrants already present in this unit, such as the one at line 76 of the pack,
@@ -16339,6 +16597,7 @@ void __cdecl FUN_00d15350()
 }
 
 // @f3 0x00d0c5f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpListShapeChildInfoClass''
 namespace f3m_00d0c5f0 {
 struct Obj010fbe3c { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010fbe3c DAT_010fbe3c;
@@ -16351,6 +16610,7 @@ void __cdecl FUN_00d0c5f0()
 }
 
 // @f3 0x00d06ee0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBridgeAtomsClass''
 // FUN_00d06ee0 registers one Havok class with the class registry constructor at 0x009b08a0. The body is a
 // single call: eleven pushes and the object in ecx, which is the twelve argument list in reverse. The
 // shape is taken from the matched registrants already in this unit, which declare a struct carrying
@@ -16395,6 +16655,7 @@ void __cdecl FUN_00d06ee0()
 }
 
 // @f3 0x00d07410
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpIgnoreModifierConstraintAtomClass''
 namespace f3m_00d07410 {
 struct Obj010f7174 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11); };
 extern Obj010f7174 DAT_010f7174;
@@ -16433,6 +16694,7 @@ void __cdecl FUN_00d19f90()
 }
 
 // @f3 0x00d1ee90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpViscousSurfaceModifierConstraintAtomClass''
 namespace f3m_00d1ee90 {
 struct Obj0110d704 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11); };
 extern Obj0110d704 DAT_0110d704;
@@ -16445,6 +16707,7 @@ void __cdecl FUN_00d1ee90()
 }
 
 // @f3 0x00d1ef50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpArrayActionClass''
 namespace f3m_00d1ef50 {
 struct Obj0110d7c4 { void FUN_009b08a0(const void* a0, const void* a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj0110d7c4 DAT_0110d7c4;
@@ -16458,6 +16721,7 @@ void __cdecl FUN_00d1ef50()
 }
 
 // @f3 0x00d142d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleShapePhantomCollisionDetailClass''
 namespace f3m_00d142d0 {
 struct Obj01103504 { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj01103504 DAT_01103504;
@@ -16470,6 +16734,7 @@ void __cdecl FUN_00d142d0()
 }
 
 // @f3 0x00d0dd90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpGenericConstraintDataSchemeConstraintInfoClass''
 namespace f3m_00d0dd90 {
 struct Obj010fd51c { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj010fd51c DAT_010fd51c;
@@ -16521,6 +16786,7 @@ void __cdecl FUN_00d08bb0()
 }
 
 // @f3 0x00d14f10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleSuspensionSuspensionWheelParametersClass''
 namespace f3m_00d14f10 {
 struct Obj011040d4 { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, int a4, int a5, int a6, const void* a7, int a8, int a9, int a10, int a11); };
 extern Obj011040d4 DAT_011040d4;
@@ -16906,6 +17172,7 @@ void FUN_00d0e760() {
 }
 
 // @f3 0x00d12a60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHeightFieldShapeClass''
 namespace uc193 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01101d34;
@@ -16949,6 +17216,7 @@ void FUN_00d0bce0()
 }
 
 // @f3 0x00d0e700
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMoppCodeReindexedTerminalClass''
 namespace Sa173 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fddec;
@@ -16971,6 +17239,7 @@ void FUN_00d0bd50()
 }
 
 // @f3 0x00d12a90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSphereRepShapeClass''
 namespace uc194 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01101d64;
@@ -17137,6 +17406,7 @@ void FUN_00d0bf30()
 }
 
 // @f3 0x00d0e6a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBroadPhaseHandleClass''
 namespace Sa175 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdd8c;
@@ -17147,6 +17417,7 @@ void FUN_00d0e6a0() {
 }
 
 // @f3 0x00d12af0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSampledHeightFieldShapeClass''
 namespace uc196 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101dc4;
@@ -17213,6 +17484,7 @@ void FUN_00d0c020()
 }
 
 // @f3 0x00d0e670
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinkedCollidableClass''
 namespace Sa176 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdd5c;
@@ -17277,6 +17549,7 @@ void FUN_00d0c110()
 }
 
 // @f3 0x00d0d080
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalRotationsConstraintAtomClass''
 namespace f3_00d0d080 {
 struct Obj_010fc85c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -17292,6 +17565,7 @@ void __cdecl FUN_00d0d080() {
 }
 
 // @f3 0x00d0e640
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAgent1nSectorClass''
 namespace Sa177 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdd2c;
@@ -17345,6 +17619,7 @@ void FUN_00d0c1a0()
 }
 
 // @f3 0x00d0c1d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableBoundingVolumeDataClass''
 extern char Arg_00d0c1d0_0[];
 extern char Arg_00d0c1d0_7[];
 struct Shim_00d0c1d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17355,6 +17630,7 @@ void FUN_00d0c1d0()
 }
 
 // @f3 0x00d0c2a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollisionFilterClass''
 extern char Arg_00d0c2a0_0[];
 extern char Arg_00d0c2a0_1[];
 extern char Arg_00d0c2a0_5[];
@@ -17367,6 +17643,7 @@ void FUN_00d0c2a0()
 }
 
 // @f3 0x00d0c2d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexListFilterClass''
 extern char Arg_00d0c2d0_0[];
 extern char Arg_00d0c2d0_1[];
 extern char Arg_00d0c2d0_5[];
@@ -17378,6 +17655,7 @@ void FUN_00d0c2d0()
 }
 
 // @f3 0x00d0e5c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkWorldMemoryAvailableWatchDogClass''
 namespace Sa178 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdccc;
@@ -17453,6 +17731,7 @@ void FUN_00d0c420()
 }
 
 // @f3 0x00d0e590
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWorldObjectClass''
 namespace Sa179 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdc9c;
@@ -17484,6 +17763,7 @@ void FUN_00d12be0() { DAT_01101eb4.FUN_009b08a0(&DAT_00e454cc,&DAT_01101ac4,0,0,
 }
 
 // @f3 0x00d0c4b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeCollectionClass''
 extern char Arg_00d0c4b0_0[];
 extern char Arg_00d0c4b0_1[];
 extern char Arg_00d0c4b0_7[];
@@ -17495,6 +17775,7 @@ void FUN_00d0c4b0()
 }
 
 // @f3 0x00d0c500
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeSubpartClass''
 extern char Arg_00d0c500_0[];
 extern char Arg_00d0c500_7[];
 struct Shim_00d0c500 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17505,6 +17786,7 @@ void FUN_00d0c500()
 }
 
 // @f3 0x00d0c540
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeTrianglesSubpartClass''
 extern char Arg_00d0c540_0[];
 extern char Arg_00d0c540_1[];
 extern char Arg_00d0c540_7[];
@@ -17517,6 +17799,7 @@ void FUN_00d0c540()
 }
 
 // @f3 0x00d0c570
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeShapesSubpartClass''
 extern char Arg_00d0c570_0[];
 extern char Arg_00d0c570_1[];
 extern char Arg_00d0c570_7[];
@@ -17562,6 +17845,7 @@ void FUN_00d0c620()
 }
 
 // @f3 0x00d0c650
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMeshMaterialClass''
 extern char Arg_00d0c650_0[];
 extern char Arg_00d0c650_7[];
 struct Shim_00d0c650 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17572,6 +17856,7 @@ void FUN_00d0c650()
 }
 
 // @f3 0x00d0c680
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleMeshShapeTriangleClass''
 extern char Arg_00d0c680_0[];
 extern char Arg_00d0c680_7[];
 struct Shim_00d0c680 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17637,6 +17922,7 @@ void FUN_00d0c750()
 }
 
 // @f3 0x00d0c780
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBvTreeShapeClass''
 extern char Arg_00d0c780_0[];
 extern char Arg_00d0c780_1[];
 struct Shim_00d0c780 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17658,6 +17944,7 @@ void FUN_00d0c7e0()
 }
 
 // @f3 0x00d0c7b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkMoppBvTreeShapeBaseClass''
 extern char Arg_00d0c7b0_0[];
 extern char Arg_00d0c7b0_1[];
 extern char Arg_00d0c7b0_7[];
@@ -17690,6 +17977,7 @@ void FUN_00d0e490() {
 }
 
 // @f3 0x00d12c10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMultiRayShapeRayClass''
 namespace uc201 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01101ee4;
@@ -17699,6 +17987,7 @@ void FUN_00d12c10() { DAT_01101ee4.FUN_009b08a0(&DAT_00e454e0,0,0,0,0,0,0,&DAT_0
 }
 
 // @f3 0x00d0c840
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexShapeClass''
 extern char Arg_00d0c840_0[];
 extern char Arg_00d0c840_1[];
 extern char Arg_00d0c840_5[];
@@ -17757,6 +18046,7 @@ void FUN_00d0c930()
 }
 
 // @f3 0x00d0e460
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleShapePhantomCollisionDetailClass''
 namespace Sa183 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdbac;
@@ -17777,6 +18067,7 @@ void FUN_00d12c40() { DAT_01101f14.FUN_009b08a0(&DAT_00e454f4,&DAT_011015b4,0,0,
 }
 
 // @f3 0x00d0c960
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexVerticesShapeFourVectorsClass''
 extern char Arg_00d0c960_0[];
 extern char Arg_00d0c960_7[];
 struct Shim_00d0c960 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17833,6 +18124,7 @@ void FUN_00d0ca70()
 }
 
 // @f3 0x00d0e430
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapePhantomClass''
 namespace Sa184 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_010fdb7c;
@@ -17888,6 +18180,7 @@ void FUN_00d0cb20()
 }
 
 // @f3 0x00d0cae0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMeshShapeSubpartClass''
 extern char Arg_00d0cae0_0[];
 extern char Arg_00d0cae0_7[];
 extern char Arg_00d0cae0_9[];
@@ -17921,6 +18214,7 @@ void FUN_00d0e400() {
 }
 
 // @f3 0x00d12ca0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPhantomCallbackShapeClass''
 namespace uc204 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01101f74;
@@ -17941,6 +18235,7 @@ void FUN_00d0cbc0()
 }
 
 // @f3 0x00d0cbf0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHeightFieldShapeClass''
 extern char Arg_00d0cbf0_0[];
 extern char Arg_00d0cbf0_1[];
 struct Shim_00d0cbf0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -17962,6 +18257,7 @@ void FUN_00d0cc50()
 }
 
 // @f3 0x00d0cc80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSampledHeightFieldShapeClass''
 extern char Arg_00d0cc80_0[];
 extern char Arg_00d0cc80_1[];
 extern char Arg_00d0cc80_7[];
@@ -18038,6 +18334,7 @@ void FUN_00d0cd70()
 }
 
 // @f3 0x00d0cda0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMultiRayShapeRayClass''
 extern char Arg_00d0cda0_0[];
 extern char Arg_00d0cda0_7[];
 struct Shim_00d0cda0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18075,6 +18372,7 @@ void __cdecl FUN_00d1fbb0() {
 }
 
 // @f3 0x00d0ce00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPhantomCallbackShapeClass''
 extern char Arg_00d0ce00_0[];
 extern char Arg_00d0ce00_1[];
 struct Shim_00d0ce00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18127,6 +18425,7 @@ void FUN_00d0ce90()
 }
 
 // @f3 0x00d0cec0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWeldingUtilityClass''
 extern char Arg_00d0cec0_0[];
 extern char Arg_00d0cec0_5[];
 struct Shim_00d0cec0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18137,6 +18436,7 @@ void FUN_00d0cec0()
 }
 
 // @f3 0x00d0cf00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintAtomClass''
 extern char Arg_00d0cf00_0[];
 extern char Arg_00d0cf00_5[];
 extern char Arg_00d0cf00_7[];
@@ -18148,6 +18448,7 @@ void FUN_00d0cf00()
 }
 
 // @f3 0x00d0cf30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBridgeConstraintAtomClass''
 extern char Arg_00d0cf30_0[];
 extern char Arg_00d0cf30_1[];
 extern char Arg_00d0cf30_7[];
@@ -18184,6 +18485,7 @@ void FUN_00d0e370() {
 }
 
 // @f3 0x00d0cf60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBridgeAtomsClass''
 extern char Arg_00d0cf60_0[];
 extern char Arg_00d0cf60_7[];
 struct Shim_00d0cf60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18194,6 +18496,7 @@ void FUN_00d0cf60()
 }
 
 // @f3 0x00d0cf90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleContactConstraintAtomClass''
 extern char Arg_00d0cf90_0[];
 extern char Arg_00d0cf90_1[];
 extern char Arg_00d0cf90_7[];
@@ -18205,6 +18508,7 @@ void FUN_00d0cf90()
 }
 
 // @f3 0x00d12d60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWeldingUtilityClass''
 namespace uc207 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,int,int,int,int,int); };
 extern Metadata DAT_01102034;
@@ -18214,6 +18518,7 @@ void FUN_00d12d60() { DAT_01102034.FUN_009b08a0(&DAT_00e45568,0,0,0,0,&DAT_00e4b
 }
 
 // @f3 0x00d0cff0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringConstraintAtomClass''
 extern char Arg_00d0cff0_0[];
 extern char Arg_00d0cff0_1[];
 extern char Arg_00d0cff0_7[];
@@ -18225,6 +18530,7 @@ void FUN_00d0cff0()
 }
 
 // @f3 0x00d0cfc0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallSocketConstraintAtomClass''
 extern char Arg_00d0cfc0_0[];
 extern char Arg_00d0cfc0_1[];
 struct Shim_00d0cfc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18235,6 +18541,7 @@ void FUN_00d0cfc0()
 }
 
 // @f3 0x00d0d020
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalTransformsConstraintAtomClass''
 extern char Arg_00d0d020_0[];
 extern char Arg_00d0d020_1[];
 extern char Arg_00d0d020_7[];
@@ -18246,6 +18553,7 @@ void FUN_00d0d020()
 }
 
 // @f3 0x00d0d050
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalTranslationsConstraintAtomClass''
 extern char Arg_00d0d050_0[];
 extern char Arg_00d0d050_1[];
 extern char Arg_00d0d050_7[];
@@ -18268,6 +18576,7 @@ void FUN_00d0e340() {
 }
 
 // @f3 0x00d0d0b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpOverwritePivotConstraintAtomClass''
 extern char Arg_00d0d0b0_0[];
 extern char Arg_00d0d0b0_1[];
 extern char Arg_00d0d0b0_7[];
@@ -18279,6 +18588,7 @@ void FUN_00d0d0b0()
 }
 
 // @f3 0x00d12da0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintAtomClass''
 namespace uc208 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,const void*,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102064;
@@ -18289,6 +18599,7 @@ void FUN_00d12da0() { DAT_01102064.FUN_009b08a0(&DAT_00e4557c,0,0,0,0,&DAT_00e4b
 }
 
 // @f3 0x00d0d0e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinConstraintAtomClass''
 extern char Arg_00d0d0e0_0[];
 extern char Arg_00d0d0e0_1[];
 extern char Arg_00d0d0e0_7[];
@@ -18316,6 +18627,7 @@ void __cdecl FUN_00d1e770() {
 }
 
 // @f3 0x00d0d110
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinSoftConstraintAtomClass''
 extern char Arg_00d0d110_0[];
 extern char Arg_00d0d110_1[];
 extern char Arg_00d0d110_7[];
@@ -18327,6 +18639,7 @@ void FUN_00d0d110()
 }
 
 // @f3 0x00d0d170
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkp2dAngConstraintAtomClass''
 extern char Arg_00d0d170_0[];
 extern char Arg_00d0d170_1[];
 extern char Arg_00d0d170_7[];
@@ -18338,6 +18651,7 @@ void FUN_00d0d170()
 }
 
 // @f3 0x00d0d1d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngLimitConstraintAtomClass''
 extern char Arg_00d0d1d0_0[];
 extern char Arg_00d0d1d0_1[];
 extern char Arg_00d0d1d0_7[];
@@ -18350,6 +18664,7 @@ void FUN_00d0d1d0()
 }
 
 // @f3 0x00d0d200
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTwistLimitConstraintAtomClass''
 extern char Arg_00d0d200_0[];
 extern char Arg_00d0d200_1[];
 extern char Arg_00d0d200_7[];
@@ -18362,6 +18677,7 @@ void FUN_00d0d200()
 }
 
 // @f3 0x00d12dd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBridgeConstraintAtomClass''
 namespace uc209 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102094;
@@ -18372,6 +18688,7 @@ void FUN_00d12dd0() { DAT_01102094.FUN_009b08a0(&DAT_00e45590,&DAT_01102064,0,0,
 }
 
 // @f3 0x00d0d240
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConeLimitConstraintAtomClass''
 extern char Arg_00d0d240_0[];
 extern char Arg_00d0d240_1[];
 extern char Arg_00d0d240_5[];
@@ -18396,6 +18713,7 @@ void FUN_00d0e310() {
 }
 
 // @f3 0x00d0d280
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngFrictionConstraintAtomClass''
 extern char Arg_00d0d280_0[];
 extern char Arg_00d0d280_1[];
 extern char Arg_00d0d280_7[];
@@ -18407,6 +18725,7 @@ void FUN_00d0d280()
 }
 
 // @f3 0x00d0d2e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollMotorConstraintAtomClass''
 extern char Arg_00d0d2e0_0[];
 extern char Arg_00d0d2e0_1[];
 extern char Arg_00d0d2e0_7[];
@@ -18418,6 +18737,7 @@ void FUN_00d0d2e0()
 }
 
 // @f3 0x00d0d310
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinFrictionConstraintAtomClass''
 extern char Arg_00d0d310_0[];
 extern char Arg_00d0d310_1[];
 extern char Arg_00d0d310_7[];
@@ -18429,6 +18749,7 @@ void FUN_00d0d310()
 }
 
 // @f3 0x00d0d340
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinMotorConstraintAtomClass''
 extern char Arg_00d0d340_0[];
 extern char Arg_00d0d340_1[];
 extern char Arg_00d0d340_7[];
@@ -18440,6 +18761,7 @@ void FUN_00d0d340()
 }
 
 // @f3 0x00d0d370
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPulleyConstraintAtomClass''
 extern char Arg_00d0d370_0[];
 extern char Arg_00d0d370_1[];
 extern char Arg_00d0d370_7[];
@@ -18451,6 +18773,7 @@ void FUN_00d0d370()
 }
 
 // @f3 0x00d12e00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBridgeAtomsClass''
 namespace uc210 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011020c4;
@@ -18470,6 +18793,7 @@ void FUN_00d0e2e0() {
 }
 
 // @f3 0x00d0d3a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpModifierConstraintAtomClass''
 extern char Arg_00d0d3a0_0[];
 extern char Arg_00d0d3a0_1[];
 extern char Arg_00d0d3a0_7[];
@@ -18481,6 +18805,7 @@ void FUN_00d0d3a0()
 }
 
 // @f3 0x00d0d3d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSoftContactModifierConstraintAtomClass''
 extern char Arg_00d0d3d0_0[];
 extern char Arg_00d0d3d0_1[];
 extern char Arg_00d0d3d0_7[];
@@ -18492,6 +18817,7 @@ void FUN_00d0d3d0()
 }
 
 // @f3 0x00d0d400
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMassChangerModifierConstraintAtomClass''
 extern char Arg_00d0d400_0[];
 extern char Arg_00d0d400_1[];
 extern char Arg_00d0d400_7[];
@@ -18503,6 +18829,7 @@ void FUN_00d0d400()
 }
 
 // @f3 0x00d0d430
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpViscousSurfaceModifierConstraintAtomClass''
 extern char Arg_00d0d430_0[];
 extern char Arg_00d0d430_1[];
 struct Shim_00d0d430 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18513,6 +18840,7 @@ void FUN_00d0d430()
 }
 
 // @f3 0x00d0d460
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMovingSurfaceModifierConstraintAtomClass''
 extern char Arg_00d0d460_0[];
 extern char Arg_00d0d460_1[];
 extern char Arg_00d0d460_7[];
@@ -18524,6 +18852,7 @@ void FUN_00d0d460()
 }
 
 // @f3 0x00d0d490
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpIgnoreModifierConstraintAtomClass''
 extern char Arg_00d0d490_0[];
 extern char Arg_00d0d490_1[];
 struct Shim_00d0d490 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18534,6 +18863,7 @@ void FUN_00d0d490()
 }
 
 // @f3 0x00d12e60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallSocketConstraintAtomClass''
 namespace uc211 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01102124;
@@ -18553,6 +18883,7 @@ void FUN_00d0e250() {
 }
 
 // @f3 0x00d0d4c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleContactConstraintDataInfoClass''
 extern char Arg_00d0d4c0_0[];
 extern char Arg_00d0d4c0_7[];
 struct Shim_00d0d4c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18575,6 +18906,7 @@ void FUN_00d0d4f0()
 }
 
 // @f3 0x00d0d520
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpArrayActionClass''
 extern char Arg_00d0d520_0[];
 extern char Arg_00d0d520_1[];
 extern char Arg_00d0d520_7[];
@@ -18586,6 +18918,7 @@ void FUN_00d0d520()
 }
 
 // @f3 0x00d0d550
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBinaryActionClass''
 extern char Arg_00d0d550_0[];
 extern char Arg_00d0d550_1[];
 extern char Arg_00d0d550_7[];
@@ -18619,6 +18952,7 @@ void FUN_00d0e220() {
 }
 
 // @f3 0x00d0d5f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPropertyValueClass''
 extern char Arg_00d0d5f0_0[];
 extern char Arg_00d0d5f0_7[];
 struct Shim_00d0d5f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18640,6 +18974,7 @@ void FUN_00d0d620()
 }
 
 // @f3 0x00d0d650
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintDataClass''
 extern char Arg_00d0d650_0[];
 extern char Arg_00d0d650_1[];
 extern char Arg_00d0d650_5[];
@@ -18664,6 +18999,7 @@ void FUN_00d0d690()
 }
 
 // @f3 0x00d0d6c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallAndSocketConstraintDataAtomsClass''
 extern char Arg_00d0d6c0_0[];
 extern char Arg_00d0d6c0_7[];
 struct Shim_00d0d6c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18684,6 +19020,7 @@ void FUN_00d0e1f0() {
 }
 
 // @f3 0x00d0d720
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHingeConstraintDataAtomsClass''
 extern char Arg_00d0d720_0[];
 extern char Arg_00d0d720_5[];
 extern char Arg_00d0d720_7[];
@@ -18717,6 +19054,7 @@ void FUN_00d0d750()
 }
 
 // @f3 0x00d12ec0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalTransformsConstraintAtomClass''
 namespace uc212 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102184;
@@ -18738,6 +19076,7 @@ void FUN_00d0d7b0()
 }
 
 // @f3 0x00d0d780
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLimitedHingeConstraintDataAtomsClass''
 extern char Arg_00d0d780_0[];
 extern char Arg_00d0d780_5[];
 extern char Arg_00d0d780_7[];
@@ -18771,6 +19110,7 @@ void FUN_00d0e1c0() {
 }
 
 // @f3 0x00d0d810
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpParametricCurveClass''
 extern char Arg_00d0d810_0[];
 extern char Arg_00d0d810_1[];
 struct Shim_00d0d810 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18792,6 +19132,7 @@ void FUN_00d0d8b0()
 }
 
 // @f3 0x00d0d880
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPointToPlaneConstraintDataAtomsClass''
 extern char Arg_00d0d880_0[];
 extern char Arg_00d0d880_7[];
 struct Shim_00d0d880 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18802,6 +19143,7 @@ void FUN_00d0d880()
 }
 
 // @f3 0x00d12ef0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalTranslationsConstraintAtomClass''
 namespace uc213 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011021b4;
@@ -18812,6 +19154,7 @@ void FUN_00d12ef0() { DAT_011021b4.FUN_009b08a0(&DAT_00e45638,&DAT_01102064,0,0,
 }
 
 // @f3 0x00d0d8e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPrismaticConstraintDataAtomsClass''
 extern char Arg_00d0d8e0_0[];
 extern char Arg_00d0d8e0_5[];
 extern char Arg_00d0d8e0_7[];
@@ -18845,6 +19188,7 @@ void FUN_00d0e150() {
 }
 
 // @f3 0x00d0d940
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollConstraintDataAtomsClass''
 extern char Arg_00d0d940_0[];
 extern char Arg_00d0d940_5[];
 extern char Arg_00d0d940_7[];
@@ -18868,6 +19212,7 @@ void FUN_00d0d970()
 }
 
 // @f3 0x00d0d9a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringConstraintDataAtomsClass''
 extern char Arg_00d0d9a0_0[];
 extern char Arg_00d0d9a0_7[];
 struct Shim_00d0d9a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18878,6 +19223,7 @@ void FUN_00d0d9a0()
 }
 
 // @f3 0x00d12f20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalRotationsConstraintAtomClass''
 namespace uc214 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011021e4;
@@ -18899,6 +19245,7 @@ void FUN_00d0d9d0()
 }
 
 // @f3 0x00d0da00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWheelConstraintDataAtomsClass''
 extern char Arg_00d0da00_0[];
 extern char Arg_00d0da00_5[];
 extern char Arg_00d0da00_7[];
@@ -18932,6 +19279,7 @@ void FUN_00d0e120() {
 }
 
 // @f3 0x00d0da60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRotationalConstraintDataAtomsClass''
 extern char Arg_00d0da60_0[];
 extern char Arg_00d0da60_7[];
 struct Shim_00d0da60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -18953,6 +19301,7 @@ void FUN_00d0da90()
 }
 
 // @f3 0x00d12f50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpOverwritePivotConstraintAtomClass''
 namespace uc215 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102214;
@@ -18963,6 +19312,7 @@ void FUN_00d12f50() { DAT_01102214.FUN_009b08a0(&DAT_00e45684,&DAT_01102064,0,0,
 }
 
 // @f3 0x00d0daf0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintChainDataClass''
 extern char Arg_00d0daf0_0[];
 extern char Arg_00d0daf0_1[];
 struct Shim_00d0daf0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19016,6 +19366,7 @@ void FUN_00d0dbb0()
 }
 
 // @f3 0x00d0dbe0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHingeLimitsDataAtomsClass''
 extern char Arg_00d0dbe0_0[];
 extern char Arg_00d0dbe0_5[];
 extern char Arg_00d0dbe0_7[];
@@ -19038,6 +19389,7 @@ void FUN_00d0dc10()
 }
 
 // @f3 0x00d1a960
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleInstanceWheelInfoClass''
 namespace f3_00d1a960 {
 struct Obj_0110960c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -19052,6 +19404,7 @@ void __cdecl FUN_00d1a960() {
 }
 
 // @f3 0x00d12f80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinConstraintAtomClass''
 namespace uc216 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102244;
@@ -19074,6 +19427,7 @@ void FUN_00d0dc70()
 }
 
 // @f3 0x00d0dc40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainDataConstraintInfoClass''
 extern char Arg_00d0dc40_0[];
 extern char Arg_00d0dc40_7[];
 struct Shim_00d0dc40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19084,6 +19438,7 @@ void FUN_00d0dc40()
 }
 
 // @f3 0x00d0dca0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollLimitsDataAtomsClass''
 extern char Arg_00d0dca0_0[];
 extern char Arg_00d0dca0_5[];
 extern char Arg_00d0dca0_7[];
@@ -19106,6 +19461,7 @@ void FUN_00d0e0c0() {
 }
 
 // @f3 0x00d0dd00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringChainDataConstraintInfoClass''
 extern char Arg_00d0dd00_0[];
 extern char Arg_00d0dd00_7[];
 struct Shim_00d0dd00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19138,6 +19494,7 @@ void FUN_00d0dd60()
 }
 
 // @f3 0x00d12fb0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinSoftConstraintAtomClass''
 namespace uc217 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102274;
@@ -19159,6 +19516,7 @@ void FUN_00d0ddf0()
 }
 
 // @f3 0x00d0ddc0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpGenericConstraintDataSchemeClass''
 extern char Arg_00d0ddc0_0[];
 extern char Arg_00d0ddc0_7[];
 struct Shim_00d0ddc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19180,6 +19538,7 @@ void FUN_00d0e090() {
 }
 
 // @f3 0x00d0de60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLimitedForceConstraintMotorClass''
 extern char Arg_00d0de60_0[];
 extern char Arg_00d0de60_1[];
 extern char Arg_00d0de60_7[];
@@ -19214,6 +19573,7 @@ void FUN_00d0ded0()
 }
 
 // @f3 0x00d12fe0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinLimitConstraintAtomClass''
 namespace uc218 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011022a4;
@@ -19235,6 +19595,7 @@ void FUN_00d0df30()
 }
 
 // @f3 0x00d0dff0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntitySpuCollisionCallbackClass''
 extern char Arg_00d0dff0_0[];
 extern char Arg_00d0dff0_7[];
 struct Shim_00d0dff0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19245,6 +19606,7 @@ void FUN_00d0dff0()
 }
 
 // @f3 0x00d0dfc0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntitySmallArraySerializeOverrideTypeClass''
 extern char Arg_00d0dfc0_0[];
 extern char Arg_00d0dfc0_7[];
 struct Shim_00d0dfc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19266,6 +19628,7 @@ void FUN_00d0e050() {
 }
 
 // @f3 0x00d0e020
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntityExtendedListenersClass''
 extern char Arg_00d0e020_0[];
 extern char Arg_00d0e020_7[];
 struct Shim_00d0e020 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19292,6 +19655,7 @@ void __cdecl FUN_00d13500() {
 }
 
 // @f3 0x00d13010
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkp2dAngConstraintAtomClass''
 namespace uc219 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011022d4;
@@ -19302,6 +19666,7 @@ void FUN_00d13010() { DAT_011022d4.FUN_009b08a0(&DAT_00e456f4,&DAT_01102064,0,0,
 }
 
 // @f3 0x00d13040
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngConstraintAtomClass''
 namespace uc220 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01102304;
@@ -19312,6 +19677,7 @@ void FUN_00d13040() { DAT_01102304.FUN_009b08a0(&DAT_00e4570c,&DAT_01102064,0,0,
 }
 
 // @f3 0x00d13150
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngMotorConstraintAtomClass''
 extern char Arg_00d13150_0[];
 extern char Arg_00d13150_1[];
 extern char Arg_00d13150_7[];
@@ -19323,6 +19689,7 @@ void FUN_00d13150()
 }
 
 // @f3 0x00d13070
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngLimitConstraintAtomClass''
 extern char Arg_00d13070_0[];
 extern char Arg_00d13070_1[];
 extern char Arg_00d13070_7[];
@@ -19335,6 +19702,7 @@ void FUN_00d13070()
 }
 
 // @f3 0x00d130a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTwistLimitConstraintAtomClass''
 extern char Arg_00d130a0_0[];
 extern char Arg_00d130a0_1[];
 extern char Arg_00d130a0_7[];
@@ -19347,6 +19715,7 @@ void FUN_00d130a0()
 }
 
 // @f3 0x00d131e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinMotorConstraintAtomClass''
 extern char Arg_00d131e0_0[];
 extern char Arg_00d131e0_1[];
 extern char Arg_00d131e0_7[];
@@ -19358,6 +19727,7 @@ void FUN_00d131e0()
 }
 
 // @f3 0x00d13120
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngFrictionConstraintAtomClass''
 extern char Arg_00d13120_0[];
 extern char Arg_00d13120_1[];
 extern char Arg_00d13120_7[];
@@ -19369,6 +19739,7 @@ void FUN_00d13120()
 }
 
 // @f3 0x00d131b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinFrictionConstraintAtomClass''
 extern char Arg_00d131b0_0[];
 extern char Arg_00d131b0_1[];
 extern char Arg_00d131b0_7[];
@@ -19380,6 +19751,7 @@ void FUN_00d131b0()
 }
 
 // @f3 0x00d13210
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPulleyConstraintAtomClass''
 extern char Arg_00d13210_0[];
 extern char Arg_00d13210_1[];
 extern char Arg_00d13210_7[];
@@ -19391,6 +19763,7 @@ void FUN_00d13210()
 }
 
 // @f3 0x00d13240
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpModifierConstraintAtomClass''
 extern char Arg_00d13240_0[];
 extern char Arg_00d13240_1[];
 extern char Arg_00d13240_7[];
@@ -19402,6 +19775,7 @@ void FUN_00d13240()
 }
 
 // @f3 0x00d132a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMassChangerModifierConstraintAtomClass''
 extern char Arg_00d132a0_0[];
 extern char Arg_00d132a0_1[];
 extern char Arg_00d132a0_7[];
@@ -19413,6 +19787,7 @@ void FUN_00d132a0()
 }
 
 // @f3 0x00d13270
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSoftContactModifierConstraintAtomClass''
 extern char Arg_00d13270_0[];
 extern char Arg_00d13270_1[];
 extern char Arg_00d13270_7[];
@@ -19424,6 +19799,7 @@ void FUN_00d13270()
 }
 
 // @f3 0x00d132d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpViscousSurfaceModifierConstraintAtomClass''
 extern char Arg_00d132d0_0[];
 extern char Arg_00d132d0_1[];
 struct Shim_00d132d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19434,6 +19810,7 @@ void FUN_00d132d0()
 }
 
 // @f3 0x00d13300
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMovingSurfaceModifierConstraintAtomClass''
 extern char Arg_00d13300_0[];
 extern char Arg_00d13300_1[];
 extern char Arg_00d13300_7[];
@@ -19445,6 +19822,7 @@ void FUN_00d13300()
 }
 
 // @f3 0x00d13330
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleContactConstraintDataInfoClass''
 extern char Arg_00d13330_0[];
 extern char Arg_00d13330_7[];
 struct Shim_00d13330 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19467,6 +19845,7 @@ void FUN_00d13360()
 }
 
 // @f3 0x00d13390
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpArrayActionClass''
 extern char Arg_00d13390_0[];
 extern char Arg_00d13390_1[];
 extern char Arg_00d13390_7[];
@@ -19478,6 +19857,7 @@ void FUN_00d13390()
 }
 
 // @f3 0x00d133c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBinaryActionClass''
 extern char Arg_00d133c0_0[];
 extern char Arg_00d133c0_1[];
 extern char Arg_00d133c0_7[];
@@ -19489,6 +19869,7 @@ void FUN_00d133c0()
 }
 
 // @f3 0x00d17f10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeCollectionFilterClass''
 namespace f3_00d17f10 {
 struct Obj_01106d8c {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
@@ -19502,6 +19883,7 @@ void __cdecl FUN_00d17f10() {
 }
 
 // @f3 0x00d133f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpUnaryActionClass''
 extern char Arg_00d133f0_0[];
 extern char Arg_00d133f0_1[];
 extern char Arg_00d133f0_7[];
@@ -19513,6 +19895,7 @@ void FUN_00d133f0()
 }
 
 // @f3 0x00d13460
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPropertyValueClass''
 extern char Arg_00d13460_0[];
 extern char Arg_00d13460_7[];
 struct Shim_00d13460 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19534,6 +19917,7 @@ void FUN_00d13490()
 }
 
 // @f3 0x00d134c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintDataClass''
 extern char Arg_00d134c0_0[];
 extern char Arg_00d134c0_1[];
 extern char Arg_00d134c0_5[];
@@ -19546,6 +19930,7 @@ void FUN_00d134c0()
 }
 
 // @f3 0x00d13590
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHingeConstraintDataAtomsClass''
 extern char Arg_00d13590_0[];
 extern char Arg_00d13590_5[];
 extern char Arg_00d13590_7[];
@@ -19557,6 +19942,7 @@ void FUN_00d13590()
 }
 
 // @f3 0x00d13530
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallAndSocketConstraintDataAtomsClass''
 extern char Arg_00d13530_0[];
 extern char Arg_00d13530_7[];
 struct Shim_00d13530 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19578,6 +19964,7 @@ void FUN_00d135c0()
 }
 
 // @f3 0x00d135f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLimitedHingeConstraintDataAtomsClass''
 extern char Arg_00d135f0_0[];
 extern char Arg_00d135f0_5[];
 extern char Arg_00d135f0_7[];
@@ -19623,6 +20010,7 @@ void FUN_00d136c0()
 }
 
 // @f3 0x00d13680
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpParametricCurveClass''
 extern char Arg_00d13680_0[];
 extern char Arg_00d13680_1[];
 struct Shim_00d13680 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19633,6 +20021,7 @@ void FUN_00d13680()
 }
 
 // @f3 0x00d136f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPointToPlaneConstraintDataAtomsClass''
 extern char Arg_00d136f0_0[];
 extern char Arg_00d136f0_7[];
 struct Shim_00d136f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19654,6 +20043,7 @@ void FUN_00d13720()
 }
 
 // @f3 0x00d13750
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPrismaticConstraintDataAtomsClass''
 extern char Arg_00d13750_0[];
 extern char Arg_00d13750_5[];
 extern char Arg_00d13750_7[];
@@ -19676,6 +20066,7 @@ void FUN_00d13780()
 }
 
 // @f3 0x00d137b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollConstraintDataAtomsClass''
 extern char Arg_00d137b0_0[];
 extern char Arg_00d137b0_5[];
 extern char Arg_00d137b0_7[];
@@ -19710,6 +20101,7 @@ void FUN_00d13840()
 }
 
 // @f3 0x00d13810
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringConstraintDataAtomsClass''
 extern char Arg_00d13810_0[];
 extern char Arg_00d13810_7[];
 struct Shim_00d13810 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19720,6 +20112,7 @@ void FUN_00d13810()
 }
 
 // @f3 0x00d13870
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWheelConstraintDataAtomsClass''
 extern char Arg_00d13870_0[];
 extern char Arg_00d13870_5[];
 extern char Arg_00d13870_7[];
@@ -19742,6 +20135,7 @@ void FUN_00d138a0()
 }
 
 // @f3 0x00d138d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRotationalConstraintDataAtomsClass''
 extern char Arg_00d138d0_0[];
 extern char Arg_00d138d0_7[];
 struct Shim_00d138d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19774,6 +20168,7 @@ void FUN_00d13930()
 }
 
 // @f3 0x00d13960
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintChainDataClass''
 extern char Arg_00d13960_0[];
 extern char Arg_00d13960_1[];
 struct Shim_00d13960 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19806,6 +20201,7 @@ void FUN_00d139c0()
 }
 
 // @f3 0x00d13a50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHingeLimitsDataAtomsClass''
 extern char Arg_00d13a50_0[];
 extern char Arg_00d13a50_5[];
 extern char Arg_00d13a50_7[];
@@ -19856,6 +20252,7 @@ void __cdecl FUN_00d1bf20() {
 }
 
 // @f3 0x00d13ab0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainDataConstraintInfoClass''
 extern char Arg_00d13ab0_0[];
 extern char Arg_00d13ab0_7[];
 struct Shim_00d13ab0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19910,6 +20307,7 @@ void FUN_00d13bd0()
 }
 
 // @f3 0x00d13c00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpGenericConstraintDataSchemeConstraintInfoClass''
 extern char Arg_00d13c00_0[];
 extern char Arg_00d13c00_7[];
 struct Shim_00d13c00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19920,6 +20318,7 @@ void FUN_00d13c00()
 }
 
 // @f3 0x00d13c30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpGenericConstraintDataSchemeClass''
 extern char Arg_00d13c30_0[];
 extern char Arg_00d13c30_7[];
 struct Shim_00d13c30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -19941,6 +20340,7 @@ void FUN_00d13c60()
 }
 
 // @f3 0x00d13ca0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintMotorClass''
 extern char Arg_00d13ca0_0[];
 extern char Arg_00d13ca0_1[];
 extern char Arg_00d13ca0_5[];
@@ -19953,6 +20353,7 @@ void FUN_00d13ca0()
 }
 
 // @f3 0x00d13cd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLimitedForceConstraintMotorClass''
 extern char Arg_00d13cd0_0[];
 extern char Arg_00d13cd0_1[];
 extern char Arg_00d13cd0_7[];
@@ -20009,6 +20410,7 @@ void FUN_00d13d70()
 }
 
 // @f3 0x00d13dd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPulleyConstraintDataAtomsClass''
 extern char Arg_00d13dd0_0[];
 extern char Arg_00d13dd0_7[];
 struct Shim_00d13dd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20030,6 +20432,7 @@ void FUN_00d13e00()
 }
 
 // @f3 0x00d13e30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntitySmallArraySerializeOverrideTypeClass''
 extern char Arg_00d13e30_0[];
 extern char Arg_00d13e30_7[];
 struct Shim_00d13e30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20040,6 +20443,7 @@ void FUN_00d13e30()
 }
 
 // @f3 0x00d13e60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntitySpuCollisionCallbackClass''
 extern char Arg_00d13e60_0[];
 extern char Arg_00d13e60_7[];
 struct Shim_00d13e60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20050,6 +20454,7 @@ void FUN_00d13e60()
 }
 
 // @f3 0x00d13e90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntityExtendedListenersClass''
 extern char Arg_00d13e90_0[];
 extern char Arg_00d13e90_7[];
 struct Shim_00d13e90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20139,6 +20544,7 @@ void FUN_00d14060()
 }
 
 // @f3 0x00d19a80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintMotorClass''
 namespace f3_00d19a80 {
 struct Obj_011087cc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -20261,6 +20667,7 @@ void FUN_00d14270()
 }
 
 // @f3 0x00d142a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapePhantomClass''
 extern char Arg_00d142a0_0[];
 extern char Arg_00d142a0_1[];
 extern char Arg_00d142a0_7[];
@@ -20308,6 +20715,7 @@ void FUN_00d143c0()
 }
 
 // @f3 0x00d14400
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWorldObjectClass''
 extern char Arg_00d14400_0[];
 extern char Arg_00d14400_1[];
 extern char Arg_00d14400_5[];
@@ -20335,6 +20743,7 @@ void __cdecl FUN_00d18930() {
 }
 
 // @f3 0x00d14430
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkWorldMemoryAvailableWatchDogClass''
 extern char Arg_00d14430_0[];
 extern char Arg_00d14430_1[];
 extern char Arg_00d14430_7[];
@@ -20346,6 +20755,7 @@ void FUN_00d14430()
 }
 
 // @f3 0x00d144b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAgent1nSectorClass''
 extern char Arg_00d144b0_0[];
 extern char Arg_00d144b0_7[];
 struct Shim_00d144b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20367,6 +20777,7 @@ void FUN_00d14540()
 }
 
 // @f3 0x00d14510
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBroadPhaseHandleClass''
 extern char Arg_00d14510_0[];
 extern char Arg_00d14510_7[];
 struct Shim_00d14510 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20377,6 +20788,7 @@ void FUN_00d14510()
 }
 
 // @f3 0x00d14570
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMoppCodeReindexedTerminalClass''
 extern char Arg_00d14570_0[];
 extern char Arg_00d14570_7[];
 struct Shim_00d14570 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20387,6 +20799,7 @@ void FUN_00d14570()
 }
 
 // @f3 0x00d145a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMoppCodeCodeInfoClass''
 extern char Arg_00d145a0_0[];
 extern char Arg_00d145a0_7[];
 struct Shim_00d145a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20503,6 +20916,7 @@ void FUN_00d146f0()
 }
 
 // @f3 0x00d14720
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCharacterProxyCinfoClass''
 extern char Arg_00d14720_0[];
 extern char Arg_00d14720_7[];
 extern char Arg_00d14720_9[];
@@ -20536,6 +20950,7 @@ void FUN_00d14780()
 }
 
 // @f3 0x00d147e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainMapperTargetClass''
 extern char Arg_00d147e0_0[];
 extern char Arg_00d147e0_7[];
 struct Shim_00d147e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20558,6 +20973,7 @@ void FUN_00d147b0()
 }
 
 // @f3 0x00d18030
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeContainerClass''
 namespace uc222 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,int,int,int,int,int); };
 extern Metadata DAT_01106eac;
@@ -20566,6 +20982,7 @@ void FUN_00d18030() { DAT_01106eac.FUN_009b08a0(&DAT_00e44f80,0,0,0,1,0,0,0,0,0,
 }
 
 // @f3 0x00d14810
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainMapperLinkInfoClass''
 extern char Arg_00d14810_0[];
 extern char Arg_00d14810_7[];
 struct Shim_00d14810 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20624,6 +21041,7 @@ void FUN_00d148d0()
 }
 
 // @f3 0x00d14900
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSerializedTrack1nInfoClass''
 extern char Arg_00d14900_0[];
 extern char Arg_00d14900_7[];
 struct Shim_00d14900 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20699,6 +21117,7 @@ void FUN_00d14a60()
 }
 
 // @f3 0x00d18090
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeCollectionClass''
 namespace uc224 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01106f0c;
@@ -20720,6 +21139,7 @@ void FUN_00d14a90()
 }
 
 // @f3 0x00d14ac0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSerializedDisplayRbTransformsDisplayTransformPairClass''
 extern char Arg_00d14ac0_0[];
 extern char Arg_00d14ac0_7[];
 struct Shim_00d14ac0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20741,6 +21161,7 @@ void FUN_00d14af0()
 }
 
 // @f3 0x00d14be0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleAerodynamicsClass''
 extern char Arg_00d14be0_0[];
 extern char Arg_00d14be0_1[];
 struct Shim_00d14be0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20751,6 +21172,7 @@ void FUN_00d14be0()
 }
 
 // @f3 0x00d14c40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleBrakeClass''
 extern char Arg_00d14c40_0[];
 extern char Arg_00d14c40_1[];
 struct Shim_00d14c40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20771,6 +21193,7 @@ void FUN_00d180c0() { DAT_01106f3c.FUN_009b08a0(&DAT_00e45354,&DAT_01106f0c,0,0,
 }
 
 // @f3 0x00d14c70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDefaultBrakeWheelBrakingPropertiesClass''
 extern char Arg_00d14c70_0[];
 extern char Arg_00d14c70_7[];
 struct Shim_00d14c70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20792,6 +21215,7 @@ void FUN_00d14ca0()
 }
 
 // @f3 0x00d14cd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDriverInputStatusClass''
 extern char Arg_00d14cd0_0[];
 extern char Arg_00d14cd0_1[];
 struct Shim_00d14cd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20802,6 +21226,7 @@ void FUN_00d14cd0()
 }
 
 // @f3 0x00d14d00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDriverInputClass''
 extern char Arg_00d14d00_0[];
 extern char Arg_00d14d00_1[];
 struct Shim_00d14d00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20812,6 +21237,7 @@ void FUN_00d14d00()
 }
 
 // @f3 0x00d18110
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeSubpartClass''
 namespace uc226 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01106f6c;
@@ -20843,6 +21269,7 @@ void FUN_00d14d60()
 }
 
 // @f3 0x00d14d90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleEngineClass''
 extern char Arg_00d14d90_0[];
 extern char Arg_00d14d90_1[];
 struct Shim_00d14d90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20864,6 +21291,7 @@ void FUN_00d14dc0()
 }
 
 // @f3 0x00d14df0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionDescriptionAxisDescriptionClass''
 extern char Arg_00d14df0_0[];
 extern char Arg_00d14df0_7[];
 struct Shim_00d14df0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20874,6 +21302,7 @@ void FUN_00d14df0()
 }
 
 // @f3 0x00d18180
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeShapesSubpartClass''
 namespace uc227 {
 struct Metadata { void FUN_009b08a0(const void*,const void*,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_01106fcc;
@@ -20884,6 +21313,7 @@ void FUN_00d18180() { DAT_01106fcc.FUN_009b08a0(&DAT_00e450a8,&DAT_01106f6c,0,0,
 }
 
 // @f3 0x00d14e80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionStatusClass''
 extern char Arg_00d14e80_0[];
 extern char Arg_00d14e80_7[];
 struct Shim_00d14e80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20894,6 +21324,7 @@ void FUN_00d14e80()
 }
 
 // @f3 0x00d14e20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionDescriptionClass''
 extern char Arg_00d14e20_0[];
 extern char Arg_00d14e20_7[];
 struct Shim_00d14e20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20915,6 +21346,7 @@ void FUN_00d14ee0()
 }
 
 // @f3 0x00d14eb0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleSteeringClass''
 extern char Arg_00d14eb0_0[];
 extern char Arg_00d14eb0_1[];
 struct Shim_00d14eb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20937,6 +21369,7 @@ void FUN_00d181c0() { DAT_01106ffc.FUN_009b08a0(&DAT_00e450f8,&DAT_01106f0c,0,0,
 }
 
 // @f3 0x00d14f40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleSuspensionClass''
 extern char Arg_00d14f40_0[];
 extern char Arg_00d14f40_1[];
 extern char Arg_00d14f40_7[];
@@ -20948,6 +21381,7 @@ void FUN_00d14f40()
 }
 
 // @f3 0x00d14f70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass''
 extern char Arg_00d14f70_0[];
 extern char Arg_00d14f70_7[];
 struct Shim_00d14f70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20969,6 +21403,7 @@ void FUN_00d14fa0()
 }
 
 // @f3 0x00d14fd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleTransmissionClass''
 extern char Arg_00d14fd0_0[];
 extern char Arg_00d14fd0_1[];
 struct Shim_00d14fd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -20999,6 +21434,7 @@ void FUN_00d18200() { DAT_0110702c.FUN_009b08a0(&DAT_00e4536c,&DAT_0110711c,0,0,
 }
 
 // @f3 0x00d15030
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTyremarkPointClass''
 extern char Arg_00d15030_0[];
 extern char Arg_00d15030_7[];
 struct Shim_00d15030 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21031,6 +21467,7 @@ void FUN_00d15090()
 }
 
 // @f3 0x00d150c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleVelocityDamperClass''
 extern char Arg_00d150c0_0[];
 extern char Arg_00d150c0_1[];
 struct Shim_00d150c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21041,6 +21478,7 @@ void FUN_00d150c0()
 }
 
 // @f3 0x00d18230
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpListShapeChildInfoClass''
 namespace uc230 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_0110705c;
@@ -21073,6 +21511,7 @@ void FUN_00d15150()
 }
 
 // @f3 0x00d15120
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleWheelCollideClass''
 extern char Arg_00d15120_0[];
 extern char Arg_00d15120_1[];
 extern char Arg_00d15120_7[];
@@ -21106,6 +21545,7 @@ void FUN_00d151e0()
 }
 
 // @f3 0x00d15250
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnnotationTrackAnnotationClass''
 extern char Arg_00d15250_0[];
 extern char Arg_00d15250_7[];
 struct Shim_00d15250 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21116,6 +21556,7 @@ void FUN_00d15250()
 }
 
 // @f3 0x00d18290
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMeshMaterialClass''
 namespace uc231 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_011070bc;
@@ -21165,6 +21606,7 @@ void FUN_00d152c0()
 }
 
 // @f3 0x00d15280
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnnotationTrackClass''
 extern char Arg_00d15280_0[];
 extern char Arg_00d15280_7[];
 struct Shim_00d15280 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21175,6 +21617,7 @@ void FUN_00d15280()
 }
 
 // @f3 0x00d182d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMeshShapeSubpartClass''
 namespace uc232 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,const void*,int,int); };
 extern Metadata DAT_011070ec;
@@ -21231,6 +21674,7 @@ void FUN_00d153e0()
 }
 
 // @f3 0x00d15410
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaMeshBindingMappingClass''
 extern char Arg_00d15410_0[];
 extern char Arg_00d15410_7[];
 struct Shim_00d15410 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21263,6 +21707,7 @@ void FUN_00d18310() { DAT_0110711c.FUN_009b08a0(&DAT_00e453a4,&DAT_01106f0c,0,0,
 }
 
 // @f3 0x00d154a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataSimpleMappingClass''
 extern char Arg_00d154a0_0[];
 extern char Arg_00d154a0_7[];
 struct Shim_00d154a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21273,6 +21718,7 @@ void FUN_00d154a0()
 }
 
 // @f3 0x00d154d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataChainMappingClass''
 extern char Arg_00d154d0_0[];
 extern char Arg_00d154d0_7[];
 struct Shim_00d154d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21283,6 +21729,7 @@ void FUN_00d154d0()
 }
 
 // @f3 0x00d15500
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataClass''
 extern char Arg_00d15500_0[];
 extern char Arg_00d15500_7[];
 struct Shim_00d15500 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21293,6 +21740,7 @@ void FUN_00d15500()
 }
 
 // @f3 0x00d1ffc0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWorldObjectClass''
 namespace f3_00d1ffc0 {
 struct Obj_0110e784 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -21309,6 +21757,7 @@ void __cdecl FUN_00d1ffc0() {
 }
 
 // @f3 0x00d15530
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnimatedReferenceFrameClass''
 extern char Arg_00d15530_0[];
 extern char Arg_00d15530_1[];
 struct Shim_00d15530 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -21330,6 +21779,7 @@ void FUN_00d15560()
 }
 
 // @f3 0x00d18350
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleMeshShapeTriangleClass''
 namespace uc234 {
 struct Metadata { void FUN_009b08a0(const void*,int,int,int,int,int,int,const void*,int,int,int,int); };
 extern Metadata DAT_0110714c;
@@ -21349,6 +21799,7 @@ void FUN_00d155c0()
 }
 
 // @f3 0x00d15620
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaKeyFrameHierarchyUtilityControlDataClass''
 extern char Arg_00d15620_0[];
 extern char Arg_00d15620_7[];
 extern char Arg_00d15620_9[];
@@ -22800,6 +23251,7 @@ void FUN_00d17010()
 }
 
 // @f3 0x00d17070
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkMultiThreadCheckClass''
 extern char Arg_00d17070_0[];
 extern char Arg_00d17070_5[];
 extern char Arg_00d17070_7[];
@@ -22915,6 +23367,7 @@ void FUN_00d172a0()
 }
 
 // @f3 0x00d172d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkCustomAttributesAttributeClass''
 extern char Arg_00d172d0_0[];
 extern char Arg_00d172d0_7[];
 struct Shim_00d172d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22925,6 +23378,7 @@ void FUN_00d172d0()
 }
 
 // @f3 0x00d17300
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkCustomAttributesClass''
 extern char Arg_00d17300_0[];
 extern char Arg_00d17300_7[];
 struct Shim_00d17300 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -22946,6 +23400,7 @@ void FUN_00d17330()
 }
 
 // @f3 0x00d17360
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkAabbUint32Class''
 extern char Arg_00d17360_0[];
 extern char Arg_00d17360_7[];
 struct Shim_00d17360 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23450,6 +23905,7 @@ void FUN_00d17d50()
 }
 
 // @f3 0x00d17db0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableBoundingVolumeDataClass''
 extern char Arg_00d17db0_0[];
 extern char Arg_00d17db0_7[];
 struct Shim_00d17db0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23471,6 +23927,7 @@ void FUN_00d17d80()
 }
 
 // @f3 0x00d17de0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableClass''
 extern char Arg_00d17de0_0[];
 extern char Arg_00d17de0_1[];
 extern char Arg_00d17de0_5[];
@@ -23483,6 +23940,7 @@ void FUN_00d17de0()
 }
 
 // @f3 0x00d17e40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableCollidableFilterClass''
 extern char Arg_00d17e40_0[];
 struct Shim_00d17e40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d17e40 Obj_00d17e40;
@@ -23492,6 +23950,7 @@ void FUN_00d17e40()
 }
 
 // @f3 0x00d17eb0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexListFilterClass''
 extern char Arg_00d17eb0_0[];
 extern char Arg_00d17eb0_1[];
 extern char Arg_00d17eb0_5[];
@@ -23503,6 +23962,7 @@ void FUN_00d17eb0()
 }
 
 // @f3 0x00d17e80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollisionFilterClass''
 extern char Arg_00d17e80_0[];
 extern char Arg_00d17e80_1[];
 extern char Arg_00d17e80_5[];
@@ -23515,6 +23975,7 @@ void FUN_00d17e80()
 }
 
 // @f3 0x00d17ee0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRayCollidableFilterClass''
 extern char Arg_00d17ee0_0[];
 struct Shim_00d17ee0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d17ee0 Obj_00d17ee0;
@@ -23588,6 +24049,7 @@ void FUN_00d18450()
 }
 
 // @f3 0x00d184b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBvTreeShapeClass''
 extern char Arg_00d184b0_0[];
 extern char Arg_00d184b0_1[];
 struct Shim_00d184b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23622,6 +24084,7 @@ void FUN_00d18510()
 }
 
 // @f3 0x00d185b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexShapeClass''
 extern char Arg_00d185b0_0[];
 extern char Arg_00d185b0_1[];
 extern char Arg_00d185b0_5[];
@@ -23668,6 +24131,7 @@ void FUN_00d18670()
 }
 
 // @f3 0x00d186a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexVerticesShapeFourVectorsClass''
 extern char Arg_00d186a0_0[];
 extern char Arg_00d186a0_7[];
 struct Shim_00d186a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23759,6 +24223,7 @@ void FUN_00d18810()
 }
 
 // @f3 0x00d18840
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHeightFieldShapeClass''
 extern char Arg_00d18840_0[];
 extern char Arg_00d18840_1[];
 struct Shim_00d18840 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23769,6 +24234,7 @@ void FUN_00d18840()
 }
 
 // @f3 0x00d18870
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSphereRepShapeClass''
 extern char Arg_00d18870_0[];
 extern char Arg_00d18870_1[];
 struct Shim_00d18870 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23790,6 +24256,7 @@ void FUN_00d188a0()
 }
 
 // @f3 0x00d188d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSampledHeightFieldShapeClass''
 extern char Arg_00d188d0_0[];
 extern char Arg_00d188d0_1[];
 extern char Arg_00d188d0_7[];
@@ -23862,6 +24329,7 @@ void FUN_00d189c0()
 }
 
 // @f3 0x00d189f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMultiRayShapeRayClass''
 extern char Arg_00d189f0_0[];
 extern char Arg_00d189f0_7[];
 struct Shim_00d189f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23883,6 +24351,7 @@ void FUN_00d18a50()
 }
 
 // @f3 0x00d18a80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPhantomCallbackShapeClass''
 extern char Arg_00d18a80_0[];
 extern char Arg_00d18a80_1[];
 struct Shim_00d18a80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23904,6 +24373,7 @@ void FUN_00d18ab0()
 }
 
 // @f3 0x00d18ae0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRayShapeCollectionFilterClass''
 extern char Arg_00d18ae0_0[];
 struct Shim_00d18ae0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d18ae0 Obj_00d18ae0;
@@ -23913,6 +24383,7 @@ void FUN_00d18ae0()
 }
 
 // @f3 0x00d18b80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintAtomClass''
 extern char Arg_00d18b80_0[];
 extern char Arg_00d18b80_5[];
 extern char Arg_00d18b80_7[];
@@ -23924,6 +24395,7 @@ void FUN_00d18b80()
 }
 
 // @f3 0x00d18bb0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBridgeConstraintAtomClass''
 extern char Arg_00d18bb0_0[];
 extern char Arg_00d18bb0_1[];
 extern char Arg_00d18bb0_7[];
@@ -23935,6 +24407,7 @@ void FUN_00d18bb0()
 }
 
 // @f3 0x00d18be0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBridgeAtomsClass''
 extern char Arg_00d18be0_0[];
 extern char Arg_00d18be0_7[];
 struct Shim_00d18be0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23945,6 +24418,7 @@ void FUN_00d18be0()
 }
 
 // @f3 0x00d18c10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleContactConstraintAtomClass''
 extern char Arg_00d18c10_0[];
 extern char Arg_00d18c10_1[];
 extern char Arg_00d18c10_7[];
@@ -23956,6 +24430,7 @@ void FUN_00d18c10()
 }
 
 // @f3 0x00d18c40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallSocketConstraintAtomClass''
 extern char Arg_00d18c40_0[];
 extern char Arg_00d18c40_1[];
 struct Shim_00d18c40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -23966,6 +24441,7 @@ void FUN_00d18c40()
 }
 
 // @f3 0x00d18c70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringConstraintAtomClass''
 extern char Arg_00d18c70_0[];
 extern char Arg_00d18c70_1[];
 extern char Arg_00d18c70_7[];
@@ -23977,6 +24453,7 @@ void FUN_00d18c70()
 }
 
 // @f3 0x00d18ca0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalTransformsConstraintAtomClass''
 extern char Arg_00d18ca0_0[];
 extern char Arg_00d18ca0_1[];
 extern char Arg_00d18ca0_7[];
@@ -23988,6 +24465,7 @@ void FUN_00d18ca0()
 }
 
 // @f3 0x00d18e50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngLimitConstraintAtomClass''
 namespace f3_00d18e50 {
 struct Obj_01107bfc {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -24004,6 +24482,7 @@ void __cdecl FUN_00d18e50() {
 }
 
 // @f3 0x00d18d00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalRotationsConstraintAtomClass''
 extern char Arg_00d18d00_0[];
 extern char Arg_00d18d00_1[];
 extern char Arg_00d18d00_7[];
@@ -24015,6 +24494,7 @@ void FUN_00d18d00()
 }
 
 // @f3 0x00d18d30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpOverwritePivotConstraintAtomClass''
 extern char Arg_00d18d30_0[];
 extern char Arg_00d18d30_1[];
 extern char Arg_00d18d30_7[];
@@ -24026,6 +24506,7 @@ void FUN_00d18d30()
 }
 
 // @f3 0x00d18d90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinSoftConstraintAtomClass''
 extern char Arg_00d18d90_0[];
 extern char Arg_00d18d90_1[];
 extern char Arg_00d18d90_7[];
@@ -24037,6 +24518,7 @@ void FUN_00d18d90()
 }
 
 // @f3 0x00d18d60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinConstraintAtomClass''
 extern char Arg_00d18d60_0[];
 extern char Arg_00d18d60_1[];
 extern char Arg_00d18d60_7[];
@@ -24048,6 +24530,7 @@ void FUN_00d18d60()
 }
 
 // @f3 0x00d18dc0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinLimitConstraintAtomClass''
 extern char Arg_00d18dc0_0[];
 extern char Arg_00d18dc0_1[];
 extern char Arg_00d18dc0_7[];
@@ -24059,6 +24542,7 @@ void FUN_00d18dc0()
 }
 
 // @f3 0x00d18e20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngConstraintAtomClass''
 extern char Arg_00d18e20_0[];
 extern char Arg_00d18e20_1[];
 extern char Arg_00d18e20_7[];
@@ -24070,6 +24554,7 @@ void FUN_00d18e20()
 }
 
 // @f3 0x00d18e80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTwistLimitConstraintAtomClass''
 extern char Arg_00d18e80_0[];
 extern char Arg_00d18e80_1[];
 extern char Arg_00d18e80_7[];
@@ -24082,6 +24567,7 @@ void FUN_00d18e80()
 }
 
 // @f3 0x00d18ec0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConeLimitConstraintAtomClass''
 extern char Arg_00d18ec0_0[];
 extern char Arg_00d18ec0_1[];
 extern char Arg_00d18ec0_5[];
@@ -24095,6 +24581,7 @@ void FUN_00d18ec0()
 }
 
 // @f3 0x00d18f30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngMotorConstraintAtomClass''
 extern char Arg_00d18f30_0[];
 extern char Arg_00d18f30_1[];
 extern char Arg_00d18f30_7[];
@@ -24106,6 +24593,7 @@ void FUN_00d18f30()
 }
 
 // @f3 0x00d18f00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngFrictionConstraintAtomClass''
 extern char Arg_00d18f00_0[];
 extern char Arg_00d18f00_1[];
 extern char Arg_00d18f00_7[];
@@ -24117,6 +24605,7 @@ void FUN_00d18f00()
 }
 
 // @f3 0x00d18f90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinFrictionConstraintAtomClass''
 extern char Arg_00d18f90_0[];
 extern char Arg_00d18f90_1[];
 extern char Arg_00d18f90_7[];
@@ -24128,6 +24617,7 @@ void FUN_00d18f90()
 }
 
 // @f3 0x00d18fc0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinMotorConstraintAtomClass''
 extern char Arg_00d18fc0_0[];
 extern char Arg_00d18fc0_1[];
 extern char Arg_00d18fc0_7[];
@@ -24139,6 +24629,7 @@ void FUN_00d18fc0()
 }
 
 // @f3 0x00d18ff0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPulleyConstraintAtomClass''
 extern char Arg_00d18ff0_0[];
 extern char Arg_00d18ff0_1[];
 extern char Arg_00d18ff0_7[];
@@ -24150,6 +24641,7 @@ void FUN_00d18ff0()
 }
 
 // @f3 0x00d19020
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpModifierConstraintAtomClass''
 extern char Arg_00d19020_0[];
 extern char Arg_00d19020_1[];
 extern char Arg_00d19020_7[];
@@ -24161,6 +24653,7 @@ void FUN_00d19020()
 }
 
 // @f3 0x00d19050
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSoftContactModifierConstraintAtomClass''
 extern char Arg_00d19050_0[];
 extern char Arg_00d19050_1[];
 extern char Arg_00d19050_7[];
@@ -24172,6 +24665,7 @@ void FUN_00d19050()
 }
 
 // @f3 0x00d19080
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMassChangerModifierConstraintAtomClass''
 extern char Arg_00d19080_0[];
 extern char Arg_00d19080_1[];
 extern char Arg_00d19080_7[];
@@ -24183,6 +24677,7 @@ void FUN_00d19080()
 }
 
 // @f3 0x00d190b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpViscousSurfaceModifierConstraintAtomClass''
 extern char Arg_00d190b0_0[];
 extern char Arg_00d190b0_1[];
 struct Shim_00d190b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24193,6 +24688,7 @@ void FUN_00d190b0()
 }
 
 // @f3 0x00d190e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMovingSurfaceModifierConstraintAtomClass''
 extern char Arg_00d190e0_0[];
 extern char Arg_00d190e0_1[];
 extern char Arg_00d190e0_7[];
@@ -24204,6 +24700,7 @@ void FUN_00d190e0()
 }
 
 // @f3 0x00d19110
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleContactConstraintDataInfoClass''
 extern char Arg_00d19110_0[];
 extern char Arg_00d19110_7[];
 struct Shim_00d19110 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24226,6 +24723,7 @@ void FUN_00d19140()
 }
 
 // @f3 0x00d191a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBinaryActionClass''
 extern char Arg_00d191a0_0[];
 extern char Arg_00d191a0_1[];
 extern char Arg_00d191a0_7[];
@@ -24237,6 +24735,7 @@ void FUN_00d191a0()
 }
 
 // @f3 0x00d19170
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpArrayActionClass''
 extern char Arg_00d19170_0[];
 extern char Arg_00d19170_1[];
 extern char Arg_00d19170_7[];
@@ -24248,6 +24747,7 @@ void FUN_00d19170()
 }
 
 // @f3 0x00d191d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpUnaryActionClass''
 extern char Arg_00d191d0_0[];
 extern char Arg_00d191d0_1[];
 extern char Arg_00d191d0_7[];
@@ -24282,6 +24782,7 @@ void FUN_00d19270()
 }
 
 // @f3 0x00d192a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintDataClass''
 extern char Arg_00d192a0_0[];
 extern char Arg_00d192a0_1[];
 extern char Arg_00d192a0_5[];
@@ -24294,6 +24795,7 @@ void FUN_00d192a0()
 }
 
 // @f3 0x00d19310
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallAndSocketConstraintDataAtomsClass''
 extern char Arg_00d19310_0[];
 extern char Arg_00d19310_7[];
 struct Shim_00d19310 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24327,6 +24829,7 @@ void FUN_00d19340()
 }
 
 // @f3 0x00d19370
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHingeConstraintDataAtomsClass''
 extern char Arg_00d19370_0[];
 extern char Arg_00d19370_5[];
 extern char Arg_00d19370_7[];
@@ -24360,6 +24863,7 @@ void FUN_00d19430()
 }
 
 // @f3 0x00d19460
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpParametricCurveClass''
 extern char Arg_00d19460_0[];
 extern char Arg_00d19460_1[];
 struct Shim_00d19460 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24382,6 +24886,7 @@ void FUN_00d194a0()
 }
 
 // @f3 0x00d194d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPointToPlaneConstraintDataAtomsClass''
 extern char Arg_00d194d0_0[];
 extern char Arg_00d194d0_7[];
 struct Shim_00d194d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24403,6 +24908,7 @@ void FUN_00d19560()
 }
 
 // @f3 0x00d19590
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollConstraintDataAtomsClass''
 extern char Arg_00d19590_0[];
 extern char Arg_00d19590_5[];
 extern char Arg_00d19590_7[];
@@ -24426,6 +24932,7 @@ void FUN_00d195c0()
 }
 
 // @f3 0x00d195f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringConstraintDataAtomsClass''
 extern char Arg_00d195f0_0[];
 extern char Arg_00d195f0_7[];
 struct Shim_00d195f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24447,6 +24954,7 @@ void FUN_00d19620()
 }
 
 // @f3 0x00d19650
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWheelConstraintDataAtomsClass''
 extern char Arg_00d19650_0[];
 extern char Arg_00d19650_5[];
 extern char Arg_00d19650_7[];
@@ -24469,6 +24977,7 @@ void FUN_00d19680()
 }
 
 // @f3 0x00d196b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRotationalConstraintDataAtomsClass''
 extern char Arg_00d196b0_0[];
 extern char Arg_00d196b0_7[];
 struct Shim_00d196b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24490,6 +24999,7 @@ void FUN_00d196e0()
 }
 
 // @f3 0x00d19740
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintChainDataClass''
 extern char Arg_00d19740_0[];
 extern char Arg_00d19740_1[];
 struct Shim_00d19740 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24511,6 +25021,7 @@ void FUN_00d19770()
 }
 
 // @f3 0x00d197d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallSocketChainDataConstraintInfoClass''
 extern char Arg_00d197d0_0[];
 extern char Arg_00d197d0_7[];
 struct Shim_00d197d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24532,6 +25043,7 @@ void FUN_00d19800()
 }
 
 // @f3 0x00d19830
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHingeLimitsDataAtomsClass''
 extern char Arg_00d19830_0[];
 extern char Arg_00d19830_5[];
 extern char Arg_00d19830_7[];
@@ -24554,6 +25066,7 @@ void FUN_00d19860()
 }
 
 // @f3 0x00d19890
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainDataConstraintInfoClass''
 extern char Arg_00d19890_0[];
 extern char Arg_00d19890_7[];
 struct Shim_00d19890 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24576,6 +25089,7 @@ void FUN_00d198c0()
 }
 
 // @f3 0x00d198f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollLimitsDataAtomsClass''
 extern char Arg_00d198f0_0[];
 extern char Arg_00d198f0_5[];
 extern char Arg_00d198f0_7[];
@@ -24587,6 +25101,7 @@ void FUN_00d198f0()
 }
 
 // @f3 0x00d19950
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringChainDataConstraintInfoClass''
 extern char Arg_00d19950_0[];
 extern char Arg_00d19950_7[];
 struct Shim_00d19950 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24619,6 +25134,7 @@ void FUN_00d199b0()
 }
 
 // @f3 0x00d199e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpGenericConstraintDataSchemeConstraintInfoClass''
 extern char Arg_00d199e0_0[];
 extern char Arg_00d199e0_7[];
 struct Shim_00d199e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24629,6 +25145,7 @@ void FUN_00d199e0()
 }
 
 // @f3 0x00d19a10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpGenericConstraintDataSchemeClass''
 extern char Arg_00d19a10_0[];
 extern char Arg_00d19a10_7[];
 struct Shim_00d19a10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24650,6 +25167,7 @@ void FUN_00d19a40()
 }
 
 // @f3 0x00d19ab0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLimitedForceConstraintMotorClass''
 extern char Arg_00d19ab0_0[];
 extern char Arg_00d19ab0_1[];
 extern char Arg_00d19ab0_7[];
@@ -24706,6 +25224,7 @@ void FUN_00d19b50()
 }
 
 // @f3 0x00d19bb0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPulleyConstraintDataAtomsClass''
 extern char Arg_00d19bb0_0[];
 extern char Arg_00d19bb0_7[];
 struct Shim_00d19bb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24716,6 +25235,7 @@ void FUN_00d19bb0()
 }
 
 // @f3 0x00d19c10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntitySmallArraySerializeOverrideTypeClass''
 extern char Arg_00d19c10_0[];
 extern char Arg_00d19c10_7[];
 struct Shim_00d19c10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24726,6 +25246,7 @@ void FUN_00d19c10()
 }
 
 // @f3 0x00d19c40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntitySpuCollisionCallbackClass''
 extern char Arg_00d19c40_0[];
 extern char Arg_00d19c40_7[];
 struct Shim_00d19c40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24934,6 +25455,7 @@ void FUN_00d1a050()
 }
 
 // @f3 0x00d1a080
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapePhantomClass''
 extern char Arg_00d1a080_0[];
 extern char Arg_00d1a080_1[];
 extern char Arg_00d1a080_7[];
@@ -24945,6 +25467,7 @@ void FUN_00d1a080()
 }
 
 // @f3 0x00d1a0b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleShapePhantomCollisionDetailClass''
 extern char Arg_00d1a0b0_0[];
 extern char Arg_00d1a0b0_7[];
 struct Shim_00d1a0b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -24991,6 +25514,7 @@ void FUN_00d1a1a0()
 }
 
 // @f3 0x00d1a1e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWorldObjectClass''
 extern char Arg_00d1a1e0_0[];
 extern char Arg_00d1a1e0_1[];
 extern char Arg_00d1a1e0_5[];
@@ -25003,6 +25527,7 @@ void FUN_00d1a1e0()
 }
 
 // @f3 0x00d1a210
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkWorldMemoryAvailableWatchDogClass''
 extern char Arg_00d1a210_0[];
 extern char Arg_00d1a210_1[];
 extern char Arg_00d1a210_7[];
@@ -25014,6 +25539,7 @@ void FUN_00d1a210()
 }
 
 // @f3 0x00d1a290
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAgent1nSectorClass''
 extern char Arg_00d1a290_0[];
 extern char Arg_00d1a290_7[];
 struct Shim_00d1a290 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25024,6 +25550,7 @@ void FUN_00d1a290()
 }
 
 // @f3 0x00d1a2c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinkedCollidableClass''
 extern char Arg_00d1a2c0_0[];
 extern char Arg_00d1a2c0_1[];
 extern char Arg_00d1a2c0_7[];
@@ -25035,6 +25562,7 @@ void FUN_00d1a2c0()
 }
 
 // @f3 0x00d1a2f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBroadPhaseHandleClass''
 extern char Arg_00d1a2f0_0[];
 extern char Arg_00d1a2f0_7[];
 struct Shim_00d1a2f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25056,6 +25584,7 @@ void FUN_00d1a320()
 }
 
 // @f3 0x00d1a350
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMoppCodeReindexedTerminalClass''
 extern char Arg_00d1a350_0[];
 extern char Arg_00d1a350_7[];
 struct Shim_00d1a350 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25066,6 +25595,7 @@ void FUN_00d1a350()
 }
 
 // @f3 0x00d1a380
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMoppCodeCodeInfoClass''
 extern char Arg_00d1a380_0[];
 extern char Arg_00d1a380_7[];
 struct Shim_00d1a380 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25155,6 +25685,7 @@ void FUN_00d1a4d0()
 }
 
 // @f3 0x00d1a500
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCharacterProxyCinfoClass''
 extern char Arg_00d1a500_0[];
 extern char Arg_00d1a500_7[];
 extern char Arg_00d1a500_9[];
@@ -25166,6 +25697,7 @@ void FUN_00d1a500()
 }
 
 // @f3 0x00d1ec30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngLimitConstraintAtomClass''
 namespace f3_00d1ec30 {
 struct Obj_0110d4c4 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -25193,6 +25725,7 @@ void FUN_00d1a530()
 }
 
 // @f3 0x00d1a5c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainMapperTargetClass''
 extern char Arg_00d1a5c0_0[];
 extern char Arg_00d1a5c0_7[];
 struct Shim_00d1a5c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25226,6 +25759,7 @@ void FUN_00d1a590()
 }
 
 // @f3 0x00d1a5f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainMapperLinkInfoClass''
 extern char Arg_00d1a5f0_0[];
 extern char Arg_00d1a5f0_7[];
 struct Shim_00d1a5f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25295,6 +25829,7 @@ void FUN_00d1a6b0()
 }
 
 // @f3 0x00d1a6e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSerializedTrack1nInfoClass''
 extern char Arg_00d1a6e0_0[];
 extern char Arg_00d1a6e0_7[];
 struct Shim_00d1a6e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25305,6 +25840,7 @@ void FUN_00d1a6e0()
 }
 
 // @f3 0x00d1a710
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSerializedSubTrack1nInfoClass''
 extern char Arg_00d1a710_0[];
 extern char Arg_00d1a710_1[];
 extern char Arg_00d1a710_7[];
@@ -25381,6 +25917,7 @@ void FUN_00d1a870()
 }
 
 // @f3 0x00d1a8a0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSerializedDisplayRbTransformsDisplayTransformPairClass''
 extern char Arg_00d1a8a0_0[];
 extern char Arg_00d1a8a0_7[];
 struct Shim_00d1a8a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25391,6 +25928,7 @@ void FUN_00d1a8a0()
 }
 
 // @f3 0x00d1a900
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDataWheelComponentParamsClass''
 extern char Arg_00d1a900_0[];
 extern char Arg_00d1a900_7[];
 struct Shim_00d1a900 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25424,6 +25962,7 @@ void FUN_00d1a990()
 }
 
 // @f3 0x00d1a9c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleAerodynamicsClass''
 extern char Arg_00d1a9c0_0[];
 extern char Arg_00d1a9c0_1[];
 struct Shim_00d1a9c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25445,6 +25984,7 @@ void FUN_00d1a9f0()
 }
 
 // @f3 0x00d1aa20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleBrakeClass''
 extern char Arg_00d1aa20_0[];
 extern char Arg_00d1aa20_1[];
 struct Shim_00d1aa20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25455,6 +25995,7 @@ void FUN_00d1aa20()
 }
 
 // @f3 0x00d1aa50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDefaultBrakeWheelBrakingPropertiesClass''
 extern char Arg_00d1aa50_0[];
 extern char Arg_00d1aa50_7[];
 struct Shim_00d1aa50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25476,6 +26017,7 @@ void FUN_00d1aa80()
 }
 
 // @f3 0x00d1aab0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDriverInputStatusClass''
 extern char Arg_00d1aab0_0[];
 extern char Arg_00d1aab0_1[];
 struct Shim_00d1aab0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25486,6 +26028,7 @@ void FUN_00d1aab0()
 }
 
 // @f3 0x00d1aae0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDriverInputClass''
 extern char Arg_00d1aae0_0[];
 extern char Arg_00d1aae0_1[];
 struct Shim_00d1aae0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25529,6 +26072,7 @@ void FUN_00d1aba0()
 }
 
 // @f3 0x00d1ab70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleEngineClass''
 extern char Arg_00d1ab70_0[];
 extern char Arg_00d1ab70_1[];
 struct Shim_00d1ab70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25539,6 +26083,7 @@ void FUN_00d1ab70()
 }
 
 // @f3 0x00d1ac00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionDescriptionClass''
 extern char Arg_00d1ac00_0[];
 extern char Arg_00d1ac00_7[];
 struct Shim_00d1ac00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25549,6 +26094,7 @@ void FUN_00d1ac00()
 }
 
 // @f3 0x00d1abd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionDescriptionAxisDescriptionClass''
 extern char Arg_00d1abd0_0[];
 extern char Arg_00d1abd0_7[];
 struct Shim_00d1abd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25559,6 +26105,7 @@ void FUN_00d1abd0()
 }
 
 // @f3 0x00d1ac30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionStatusAxisStatusClass''
 extern char Arg_00d1ac30_0[];
 extern char Arg_00d1ac30_7[];
 struct Shim_00d1ac30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25569,6 +26116,7 @@ void FUN_00d1ac30()
 }
 
 // @f3 0x00d1ac60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleFrictionStatusClass''
 extern char Arg_00d1ac60_0[];
 extern char Arg_00d1ac60_7[];
 struct Shim_00d1ac60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25579,6 +26127,7 @@ void FUN_00d1ac60()
 }
 
 // @f3 0x00d1ac90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleSteeringClass''
 extern char Arg_00d1ac90_0[];
 extern char Arg_00d1ac90_1[];
 struct Shim_00d1ac90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25600,6 +26149,7 @@ void FUN_00d1acc0()
 }
 
 // @f3 0x00d1ad20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleSuspensionClass''
 extern char Arg_00d1ad20_0[];
 extern char Arg_00d1ad20_1[];
 extern char Arg_00d1ad20_7[];
@@ -25611,6 +26161,7 @@ void FUN_00d1ad20()
 }
 
 // @f3 0x00d1acf0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleSuspensionSuspensionWheelParametersClass''
 extern char Arg_00d1acf0_0[];
 extern char Arg_00d1acf0_7[];
 struct Shim_00d1acf0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25621,6 +26172,7 @@ void FUN_00d1acf0()
 }
 
 // @f3 0x00d1ad50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass''
 extern char Arg_00d1ad50_0[];
 extern char Arg_00d1ad50_7[];
 struct Shim_00d1ad50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25631,6 +26183,7 @@ void FUN_00d1ad50()
 }
 
 // @f3 0x00d1adb0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleTransmissionClass''
 extern char Arg_00d1adb0_0[];
 extern char Arg_00d1adb0_1[];
 struct Shim_00d1adb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25652,6 +26205,7 @@ void FUN_00d1ade0()
 }
 
 // @f3 0x00d1ae10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTyremarkPointClass''
 extern char Arg_00d1ae10_0[];
 extern char Arg_00d1ae10_7[];
 struct Shim_00d1ae10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25684,6 +26238,7 @@ void FUN_00d1ae70()
 }
 
 // @f3 0x00d1aea0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleVelocityDamperClass''
 extern char Arg_00d1aea0_0[];
 extern char Arg_00d1aea0_1[];
 struct Shim_00d1aea0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25694,6 +26249,7 @@ void FUN_00d1aea0()
 }
 
 // @f3 0x00d1af00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpVehicleWheelCollideClass''
 extern char Arg_00d1af00_0[];
 extern char Arg_00d1af00_1[];
 extern char Arg_00d1af00_7[];
@@ -25739,6 +26295,7 @@ void FUN_00d1afc0()
 }
 
 // @f3 0x00d1b030
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnnotationTrackAnnotationClass''
 extern char Arg_00d1b030_0[];
 extern char Arg_00d1b030_7[];
 struct Shim_00d1b030 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25762,6 +26319,7 @@ void FUN_00d1b0a0()
 }
 
 // @f3 0x00d1b060
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaAnnotationTrackClass''
 extern char Arg_00d1b060_0[];
 extern char Arg_00d1b060_7[];
 struct Shim_00d1b060 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25829,6 +26387,7 @@ void FUN_00d1b1c0()
 }
 
 // @f3 0x00d1b1f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaMeshBindingMappingClass''
 extern char Arg_00d1b1f0_0[];
 extern char Arg_00d1b1f0_7[];
 struct Shim_00d1b1f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25839,6 +26398,7 @@ void FUN_00d1b1f0()
 }
 
 // @f3 0x00d1b280
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataSimpleMappingClass''
 extern char Arg_00d1b280_0[];
 extern char Arg_00d1b280_7[];
 struct Shim_00d1b280 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25859,6 +26419,7 @@ void FUN_00d1b220()
 }
 
 // @f3 0x00d1b2e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataClass''
 extern char Arg_00d1b2e0_0[];
 extern char Arg_00d1b2e0_7[];
 struct Shim_00d1b2e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25880,6 +26441,7 @@ void FUN_00d1b340()
 }
 
 // @f3 0x00d1f7c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpGenericConstraintDataSchemeConstraintInfoClass''
 namespace f3_00d1f7c0 {
 struct Obj_0110e004 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -25894,6 +26456,7 @@ void __cdecl FUN_00d1f7c0() {
 }
 
 // @f3 0x00d1b2b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaSkeletonMapperDataChainMappingClass''
 extern char Arg_00d1b2b0_0[];
 extern char Arg_00d1b2b0_7[];
 struct Shim_00d1b2b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -25904,6 +26467,7 @@ void FUN_00d1b2b0()
 }
 
 // @f3 0x00d1b400
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaKeyFrameHierarchyUtilityControlDataClass''
 extern char Arg_00d1b400_0[];
 extern char Arg_00d1b400_7[];
 extern char Arg_00d1b400_9[];
@@ -25925,6 +26489,7 @@ void FUN_00d1b3a0()
 }
 
 // @f3 0x00d1b430
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaKeyFrameHierarchyUtilityClass''
 extern char Arg_00d1b430_0[];
 struct Shim_00d1b430 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d1b430 Obj_00d1b430;
@@ -27291,6 +27856,7 @@ void FUN_00d1cdc0()
 }
 
 // @f3 0x00d1ce50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkMultiThreadCheckClass''
 extern char Arg_00d1ce50_0[];
 extern char Arg_00d1ce50_5[];
 extern char Arg_00d1ce50_7[];
@@ -27405,6 +27971,7 @@ void FUN_00d1d080()
 }
 
 // @f3 0x00d1d0b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkCustomAttributesAttributeClass''
 extern char Arg_00d1d0b0_0[];
 extern char Arg_00d1d0b0_7[];
 struct Shim_00d1d0b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27415,6 +27982,7 @@ void FUN_00d1d0b0()
 }
 
 // @f3 0x00d1d0e0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkCustomAttributesClass''
 extern char Arg_00d1d0e0_0[];
 extern char Arg_00d1d0e0_7[];
 struct Shim_00d1d0e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27436,6 +28004,7 @@ void FUN_00d1d110()
 }
 
 // @f3 0x00d1d140
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkAabbUint32Class''
 extern char Arg_00d1d140_0[];
 extern char Arg_00d1d140_7[];
 struct Shim_00d1d140 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27961,6 +28530,7 @@ void FUN_00d1db30()
 }
 
 // @f3 0x00d1db90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableBoundingVolumeDataClass''
 extern char Arg_00d1db90_0[];
 extern char Arg_00d1db90_7[];
 struct Shim_00d1db90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -27971,6 +28541,7 @@ void FUN_00d1db90()
 }
 
 // @f3 0x00d1dbc0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableClass''
 extern char Arg_00d1dbc0_0[];
 extern char Arg_00d1dbc0_1[];
 extern char Arg_00d1dbc0_5[];
@@ -27983,6 +28554,7 @@ void FUN_00d1dbc0()
 }
 
 // @f3 0x00d1dbf0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpTypedBroadPhaseHandleClass''
 extern char Arg_00d1dbf0_0[];
 extern char Arg_00d1dbf0_1[];
 extern char Arg_00d1dbf0_7[];
@@ -27994,6 +28566,7 @@ void FUN_00d1dbf0()
 }
 
 // @f3 0x00d1dc20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollidableCollidableFilterClass''
 extern char Arg_00d1dc20_0[];
 struct Shim_00d1dc20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d1dc20 Obj_00d1dc20;
@@ -28003,6 +28576,7 @@ void FUN_00d1dc20()
 }
 
 // @f3 0x00d1dc60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpCollisionFilterClass''
 extern char Arg_00d1dc60_0[];
 extern char Arg_00d1dc60_1[];
 extern char Arg_00d1dc60_5[];
@@ -28015,6 +28589,7 @@ void FUN_00d1dc60()
 }
 
 // @f3 0x00d1dc90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexListFilterClass''
 extern char Arg_00d1dc90_0[];
 extern char Arg_00d1dc90_1[];
 extern char Arg_00d1dc90_5[];
@@ -28036,6 +28611,7 @@ void FUN_00d1dd20()
 }
 
 // @f3 0x00d1dcc0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRayCollidableFilterClass''
 extern char Arg_00d1dcc0_0[];
 struct Shim_00d1dcc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d1dcc0 Obj_00d1dcc0;
@@ -28078,6 +28654,7 @@ void FUN_00d1dde0()
 }
 
 // @f3 0x00d1de10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeContainerClass''
 extern char Arg_00d1de10_0[];
 struct Shim_00d1de10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d1de10 Obj_00d1de10;
@@ -28098,6 +28675,7 @@ void FUN_00d1de40()
 }
 
 // @f3 0x00d1de70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapeCollectionClass''
 extern char Arg_00d1de70_0[];
 extern char Arg_00d1de70_1[];
 extern char Arg_00d1de70_7[];
@@ -28120,6 +28698,7 @@ void FUN_00d1dea0()
 }
 
 // @f3 0x00d1def0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeSubpartClass''
 extern char Arg_00d1def0_0[];
 extern char Arg_00d1def0_7[];
 struct Shim_00d1def0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28130,6 +28709,7 @@ void FUN_00d1def0()
 }
 
 // @f3 0x00d1df30
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeTrianglesSubpartClass''
 extern char Arg_00d1df30_0[];
 extern char Arg_00d1df30_1[];
 extern char Arg_00d1df30_7[];
@@ -28142,6 +28722,7 @@ void FUN_00d1df30()
 }
 
 // @f3 0x00d1df60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpExtendedMeshShapeShapesSubpartClass''
 extern char Arg_00d1df60_0[];
 extern char Arg_00d1df60_1[];
 extern char Arg_00d1df60_7[];
@@ -28163,6 +28744,7 @@ void FUN_00d1dfe0()
 }
 
 // @f3 0x00d1e010
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpListShapeChildInfoClass''
 extern char Arg_00d1e010_0[];
 extern char Arg_00d1e010_7[];
 struct Shim_00d1e010 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28184,6 +28766,7 @@ void FUN_00d1e040()
 }
 
 // @f3 0x00d1e0b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMeshShapeSubpartClass''
 extern char Arg_00d1e0b0_0[];
 extern char Arg_00d1e0b0_7[];
 extern char Arg_00d1e0b0_9[];
@@ -28195,6 +28778,7 @@ void FUN_00d1e0b0()
 }
 
 // @f3 0x00d1e070
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMeshMaterialClass''
 extern char Arg_00d1e070_0[];
 extern char Arg_00d1e070_7[];
 struct Shim_00d1e070 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28218,6 +28802,7 @@ void FUN_00d1e0f0()
 }
 
 // @f3 0x00d1e130
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleMeshShapeTriangleClass''
 extern char Arg_00d1e130_0[];
 extern char Arg_00d1e130_7[];
 struct Shim_00d1e130 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28295,6 +28880,7 @@ void FUN_00d1e260()
 }
 
 // @f3 0x00d1e290
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBvTreeShapeClass''
 extern char Arg_00d1e290_0[];
 extern char Arg_00d1e290_1[];
 struct Shim_00d1e290 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28305,6 +28891,7 @@ void FUN_00d1e290()
 }
 
 // @f3 0x00d1e2c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkMoppBvTreeShapeBaseClass''
 extern char Arg_00d1e2c0_0[];
 extern char Arg_00d1e2c0_1[];
 extern char Arg_00d1e2c0_7[];
@@ -28340,6 +28927,7 @@ void FUN_00d1e330()
 }
 
 // @f3 0x00d1e390
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexShapeClass''
 extern char Arg_00d1e390_0[];
 extern char Arg_00d1e390_1[];
 extern char Arg_00d1e390_5[];
@@ -28409,6 +28997,7 @@ void FUN_00d1e450()
 }
 
 // @f3 0x00d1e480
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConvexVerticesShapeFourVectorsClass''
 extern char Arg_00d1e480_0[];
 extern char Arg_00d1e480_7[];
 struct Shim_00d1e480 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28478,6 +29067,7 @@ void FUN_00d1e580()
 }
 
 // @f3 0x00d1e650
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSphereRepShapeClass''
 extern char Arg_00d1e650_0[];
 extern char Arg_00d1e650_1[];
 struct Shim_00d1e650 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28488,6 +29078,7 @@ void FUN_00d1e650()
 }
 
 // @f3 0x00d1e6b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSampledHeightFieldShapeClass''
 extern char Arg_00d1e6b0_0[];
 extern char Arg_00d1e6b0_1[];
 extern char Arg_00d1e6b0_7[];
@@ -28554,6 +29145,7 @@ void FUN_00d1e800()
 }
 
 // @f3 0x00d1e7d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMultiRayShapeRayClass''
 extern char Arg_00d1e7d0_0[];
 extern char Arg_00d1e7d0_7[];
 struct Shim_00d1e7d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28564,6 +29156,7 @@ void FUN_00d1e7d0()
 }
 
 // @f3 0x00d1e860
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPhantomCallbackShapeClass''
 extern char Arg_00d1e860_0[];
 extern char Arg_00d1e860_1[];
 struct Shim_00d1e860 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28596,6 +29189,7 @@ void FUN_00d1e890()
 }
 
 // @f3 0x00d1e8c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRayShapeCollectionFilterClass''
 extern char Arg_00d1e8c0_0[];
 struct Shim_00d1e8c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d1e8c0 Obj_00d1e8c0;
@@ -28616,6 +29210,7 @@ void FUN_00d1e8f0()
 }
 
 // @f3 0x00d1e920
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWeldingUtilityClass''
 extern char Arg_00d1e920_0[];
 extern char Arg_00d1e920_5[];
 struct Shim_00d1e920 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28626,6 +29221,7 @@ void FUN_00d1e920()
 }
 
 // @f3 0x00d1e990
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBridgeConstraintAtomClass''
 extern char Arg_00d1e990_0[];
 extern char Arg_00d1e990_1[];
 extern char Arg_00d1e990_7[];
@@ -28637,6 +29233,7 @@ void FUN_00d1e990()
 }
 
 // @f3 0x00d1e960
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintAtomClass''
 extern char Arg_00d1e960_0[];
 extern char Arg_00d1e960_5[];
 extern char Arg_00d1e960_7[];
@@ -28648,6 +29245,7 @@ void FUN_00d1e960()
 }
 
 // @f3 0x00d1e9c0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBridgeAtomsClass''
 extern char Arg_00d1e9c0_0[];
 extern char Arg_00d1e9c0_7[];
 struct Shim_00d1e9c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28658,6 +29256,7 @@ void FUN_00d1e9c0()
 }
 
 // @f3 0x00d1e9f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleContactConstraintAtomClass''
 extern char Arg_00d1e9f0_0[];
 extern char Arg_00d1e9f0_1[];
 extern char Arg_00d1e9f0_7[];
@@ -28669,6 +29268,7 @@ void FUN_00d1e9f0()
 }
 
 // @f3 0x00d1ea20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallSocketConstraintAtomClass''
 extern char Arg_00d1ea20_0[];
 extern char Arg_00d1ea20_1[];
 struct Shim_00d1ea20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28679,6 +29279,7 @@ void FUN_00d1ea20()
 }
 
 // @f3 0x00d1ea50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringConstraintAtomClass''
 extern char Arg_00d1ea50_0[];
 extern char Arg_00d1ea50_1[];
 extern char Arg_00d1ea50_7[];
@@ -28690,6 +29291,7 @@ void FUN_00d1ea50()
 }
 
 // @f3 0x00d1ea80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalTransformsConstraintAtomClass''
 extern char Arg_00d1ea80_0[];
 extern char Arg_00d1ea80_1[];
 extern char Arg_00d1ea80_7[];
@@ -28701,6 +29303,7 @@ void FUN_00d1ea80()
 }
 
 // @f3 0x00d1eab0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalTranslationsConstraintAtomClass''
 extern char Arg_00d1eab0_0[];
 extern char Arg_00d1eab0_1[];
 extern char Arg_00d1eab0_7[];
@@ -28712,6 +29315,7 @@ void FUN_00d1eab0()
 }
 
 // @f3 0x00d1eae0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSetLocalRotationsConstraintAtomClass''
 extern char Arg_00d1eae0_0[];
 extern char Arg_00d1eae0_1[];
 extern char Arg_00d1eae0_7[];
@@ -28723,6 +29327,7 @@ void FUN_00d1eae0()
 }
 
 // @f3 0x00d1eb10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpOverwritePivotConstraintAtomClass''
 extern char Arg_00d1eb10_0[];
 extern char Arg_00d1eb10_1[];
 extern char Arg_00d1eb10_7[];
@@ -28734,6 +29339,7 @@ void FUN_00d1eb10()
 }
 
 // @f3 0x00d1eb40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinConstraintAtomClass''
 extern char Arg_00d1eb40_0[];
 extern char Arg_00d1eb40_1[];
 extern char Arg_00d1eb40_7[];
@@ -28745,6 +29351,7 @@ void FUN_00d1eb40()
 }
 
 // @f3 0x00d1eb70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinSoftConstraintAtomClass''
 extern char Arg_00d1eb70_0[];
 extern char Arg_00d1eb70_1[];
 extern char Arg_00d1eb70_7[];
@@ -28756,6 +29363,7 @@ void FUN_00d1eb70()
 }
 
 // @f3 0x00d1eba0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinLimitConstraintAtomClass''
 extern char Arg_00d1eba0_0[];
 extern char Arg_00d1eba0_1[];
 extern char Arg_00d1eba0_7[];
@@ -28767,6 +29375,7 @@ void FUN_00d1eba0()
 }
 
 // @f3 0x00d1ebd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkp2dAngConstraintAtomClass''
 extern char Arg_00d1ebd0_0[];
 extern char Arg_00d1ebd0_1[];
 extern char Arg_00d1ebd0_7[];
@@ -28778,6 +29387,7 @@ void FUN_00d1ebd0()
 }
 
 // @f3 0x00d1ec00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngConstraintAtomClass''
 extern char Arg_00d1ec00_0[];
 extern char Arg_00d1ec00_1[];
 extern char Arg_00d1ec00_7[];
@@ -28789,6 +29399,7 @@ void FUN_00d1ec00()
 }
 
 // @f3 0x00d1ed40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollMotorConstraintAtomClass''
 extern char Arg_00d1ed40_0[];
 extern char Arg_00d1ed40_1[];
 extern char Arg_00d1ed40_7[];
@@ -28800,6 +29411,7 @@ void FUN_00d1ed40()
 }
 
 // @f3 0x00d1ece0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpAngFrictionConstraintAtomClass''
 extern char Arg_00d1ece0_0[];
 extern char Arg_00d1ece0_1[];
 extern char Arg_00d1ece0_7[];
@@ -28811,6 +29423,7 @@ void FUN_00d1ece0()
 }
 
 // @f3 0x00d1edd0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPulleyConstraintAtomClass''
 extern char Arg_00d1edd0_0[];
 extern char Arg_00d1edd0_1[];
 extern char Arg_00d1edd0_7[];
@@ -28822,6 +29435,7 @@ void FUN_00d1edd0()
 }
 
 // @f3 0x00d1ed70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLinFrictionConstraintAtomClass''
 extern char Arg_00d1ed70_0[];
 extern char Arg_00d1ed70_1[];
 extern char Arg_00d1ed70_7[];
@@ -28833,6 +29447,7 @@ void FUN_00d1ed70()
 }
 
 // @f3 0x00d1ee00
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpModifierConstraintAtomClass''
 extern char Arg_00d1ee00_0[];
 extern char Arg_00d1ee00_1[];
 extern char Arg_00d1ee00_7[];
@@ -28844,6 +29459,7 @@ void FUN_00d1ee00()
 }
 
 // @f3 0x00d1ee60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpMassChangerModifierConstraintAtomClass''
 extern char Arg_00d1ee60_0[];
 extern char Arg_00d1ee60_1[];
 extern char Arg_00d1ee60_7[];
@@ -28855,6 +29471,7 @@ void FUN_00d1ee60()
 }
 
 // @f3 0x00d1eef0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleContactConstraintDataInfoClass''
 extern char Arg_00d1eef0_0[];
 extern char Arg_00d1eef0_7[];
 struct Shim_00d1eef0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28865,6 +29482,7 @@ void FUN_00d1eef0()
 }
 
 // @f3 0x00d1ef80
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBinaryActionClass''
 extern char Arg_00d1ef80_0[];
 extern char Arg_00d1ef80_1[];
 extern char Arg_00d1ef80_7[];
@@ -28888,6 +29506,7 @@ void FUN_00d1eff0()
 }
 
 // @f3 0x00d1f020
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPropertyValueClass''
 extern char Arg_00d1f020_0[];
 extern char Arg_00d1f020_7[];
 struct Shim_00d1f020 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28909,6 +29528,7 @@ void FUN_00d1f050()
 }
 
 // @f3 0x00d1f080
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintDataClass''
 extern char Arg_00d1f080_0[];
 extern char Arg_00d1f080_1[];
 extern char Arg_00d1f080_5[];
@@ -28933,6 +29553,7 @@ void FUN_00d1f0c0()
 }
 
 // @f3 0x00d1f0f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallAndSocketConstraintDataAtomsClass''
 extern char Arg_00d1f0f0_0[];
 extern char Arg_00d1f0f0_7[];
 struct Shim_00d1f0f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -28954,6 +29575,7 @@ void FUN_00d1f120()
 }
 
 // @f3 0x00d1f150
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpHingeConstraintDataAtomsClass''
 extern char Arg_00d1f150_0[];
 extern char Arg_00d1f150_5[];
 extern char Arg_00d1f150_7[];
@@ -28976,6 +29598,7 @@ void FUN_00d1f180()
 }
 
 // @f3 0x00d1f1b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLimitedHingeConstraintDataAtomsClass''
 extern char Arg_00d1f1b0_0[];
 extern char Arg_00d1f1b0_5[];
 extern char Arg_00d1f1b0_7[];
@@ -29009,6 +29632,7 @@ void FUN_00d1f210()
 }
 
 // @f3 0x00d1f240
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpParametricCurveClass''
 extern char Arg_00d1f240_0[];
 extern char Arg_00d1f240_1[];
 struct Shim_00d1f240 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -29042,6 +29666,7 @@ void FUN_00d1f2e0()
 }
 
 // @f3 0x00d1f310
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPrismaticConstraintDataAtomsClass''
 extern char Arg_00d1f310_0[];
 extern char Arg_00d1f310_5[];
 extern char Arg_00d1f310_7[];
@@ -29064,6 +29689,7 @@ void FUN_00d1f340()
 }
 
 // @f3 0x00d1f370
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollConstraintDataAtomsClass''
 extern char Arg_00d1f370_0[];
 extern char Arg_00d1f370_5[];
 extern char Arg_00d1f370_7[];
@@ -29087,6 +29713,7 @@ void FUN_00d1f3a0()
 }
 
 // @f3 0x00d1f3d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringConstraintDataAtomsClass''
 extern char Arg_00d1f3d0_0[];
 extern char Arg_00d1f3d0_7[];
 struct Shim_00d1f3d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -29108,6 +29735,7 @@ void FUN_00d1f400()
 }
 
 // @f3 0x00d1f430
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWheelConstraintDataAtomsClass''
 extern char Arg_00d1f430_0[];
 extern char Arg_00d1f430_5[];
 extern char Arg_00d1f430_7[];
@@ -29152,6 +29780,7 @@ void FUN_00d1f4f0()
 }
 
 // @f3 0x00d1f520
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintChainDataClass''
 extern char Arg_00d1f520_0[];
 extern char Arg_00d1f520_1[];
 struct Shim_00d1f520 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -29184,6 +29813,7 @@ void FUN_00d1f580()
 }
 
 // @f3 0x00d1f5b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpBallSocketChainDataConstraintInfoClass''
 extern char Arg_00d1f5b0_0[];
 extern char Arg_00d1f5b0_7[];
 struct Shim_00d1f5b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -29216,6 +29846,7 @@ void FUN_00d1f640()
 }
 
 // @f3 0x00d1f670
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPoweredChainDataConstraintInfoClass''
 extern char Arg_00d1f670_0[];
 extern char Arg_00d1f670_7[];
 struct Shim_00d1f670 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -29238,6 +29869,7 @@ void FUN_00d1f6a0()
 }
 
 // @f3 0x00d1f6d0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollLimitsDataAtomsClass''
 extern char Arg_00d1f6d0_0[];
 extern char Arg_00d1f6d0_5[];
 extern char Arg_00d1f6d0_7[];
@@ -29282,6 +29914,7 @@ void FUN_00d1f790()
 }
 
 // @f3 0x00d1f7f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpGenericConstraintDataSchemeClass''
 extern char Arg_00d1f7f0_0[];
 extern char Arg_00d1f7f0_7[];
 struct Shim_00d1f7f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -29303,6 +29936,7 @@ void FUN_00d1f820()
 }
 
 // @f3 0x00d1f860
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpConstraintMotorClass''
 extern char Arg_00d1f860_0[];
 extern char Arg_00d1f860_1[];
 extern char Arg_00d1f860_5[];
@@ -29315,6 +29949,7 @@ void FUN_00d1f860()
 }
 
 // @f3 0x00d1f890
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpLimitedForceConstraintMotorClass''
 extern char Arg_00d1f890_0[];
 extern char Arg_00d1f890_1[];
 extern char Arg_00d1f890_7[];
@@ -29382,6 +30017,7 @@ void FUN_00d1f9c0()
 }
 
 // @f3 0x00d1f990
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPulleyConstraintDataAtomsClass''
 extern char Arg_00d1f990_0[];
 extern char Arg_00d1f990_7[];
 struct Shim_00d1f990 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -29392,6 +30028,7 @@ void FUN_00d1f990()
 }
 
 // @f3 0x00d1f9f0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntitySmallArraySerializeOverrideTypeClass''
 extern char Arg_00d1f9f0_0[];
 extern char Arg_00d1f9f0_7[];
 struct Shim_00d1f9f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -29402,6 +30039,7 @@ void FUN_00d1f9f0()
 }
 
 // @f3 0x00d1fa20
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntitySpuCollisionCallbackClass''
 extern char Arg_00d1fa20_0[];
 extern char Arg_00d1fa20_7[];
 struct Shim_00d1fa20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -29412,6 +30050,7 @@ void FUN_00d1fa20()
 }
 
 // @f3 0x00d1fa50
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpEntityExtendedListenersClass''
 extern char Arg_00d1fa50_0[];
 extern char Arg_00d1fa50_7[];
 struct Shim_00d1fa50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -29596,6 +30235,7 @@ void FUN_00d1fe00()
 }
 
 // @f3 0x00d1fe60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpShapePhantomClass''
 extern char Arg_00d1fe60_0[];
 extern char Arg_00d1fe60_1[];
 extern char Arg_00d1fe60_7[];
@@ -29607,6 +30247,7 @@ void FUN_00d1fe60()
 }
 
 // @f3 0x00d1fe90
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpSimpleShapePhantomCollisionDetailClass''
 extern char Arg_00d1fe90_0[];
 extern char Arg_00d1fe90_7[];
 struct Shim_00d1fe90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
@@ -29666,6 +30307,7 @@ void FUN_00d1ff80()
 }
 
 // @f3 0x00d1fff0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkWorldMemoryAvailableWatchDogClass''
 extern char Arg_00d1fff0_0[];
 extern char Arg_00d1fff0_1[];
 extern char Arg_00d1fff0_7[];
@@ -29677,6 +30319,7 @@ void FUN_00d1fff0()
 }
 
 // @f3 0x00d13b10
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpRagdollLimitsDataAtomsClass''
 namespace f3m_00d13b10 {
 // thiscall constructor (0x009b08a0, hkClass) run on a global by its dynamic initializer
 struct Ctor009b08a0 {
@@ -29694,6 +30337,7 @@ void __cdecl FUN_00d13b10()
 }
 
 // @f3 0x00d13b70
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpStiffSpringChainDataConstraintInfoClass''
 namespace f3m_00d13b70 {
 // thiscall constructor (0x009b08a0, hkClass) run on a global by its dynamic initializer
 struct Ctor009b08a0 {
@@ -29744,6 +30388,7 @@ void __cdecl FUN_00d1b370()
 }
 
 // @f3 0x00d095b0
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkaMeshBindingMappingClass''
 namespace f3m_00d095b0 {
 struct ClassReg
 {
@@ -29787,6 +30432,7 @@ void __cdecl FUN_00d0ac20()
 }
 
 // @f3 0x00d0df60
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpPulleyConstraintDataAtomsClass''
 namespace f3m_00d0df60 {
 struct ClassReg
 {
@@ -29844,6 +30490,7 @@ void __cdecl FUN_00d18b10()
 }
 
 // @f3 0x00d18b40
+// Proposed name (inferred, medium confidence): `dynamic initializer for 'hkpWeldingUtilityClass''
 namespace f3m_00d18b40 {
 struct ClassReg
 {

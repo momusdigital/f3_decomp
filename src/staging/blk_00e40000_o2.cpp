@@ -562,6 +562,7 @@ struct FUN_00e531a0_struct {
 
 // Adds the four float components of other into this object's components and returns this.
 // @f3 0x00432b70
+// Proposed name (inferred, low confidence): NiPoint3::operator+=
 FUN_00e531a0_struct* FUN_00e531a0_struct::FUN_00e531a0(const FUN_00e531a0_struct* other) {
     m_00 = other->m_00 + m_00;
     m_04 = other->m_04 + m_04;

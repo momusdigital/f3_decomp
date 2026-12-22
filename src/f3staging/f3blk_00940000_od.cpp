@@ -84,6 +84,7 @@ void Owner::FUN_00950780(Arr* a)
 }   // namespace f3m_00950780
 
 // @f3 0x00957110
+// Proposed name (inferred, low confidence): hkQuaternion::setShortestRotationDamped
 #include <math.h>
 namespace f3m_00957110 {
 namespace f3m_00957110 {
@@ -2172,6 +2173,7 @@ void* __cdecl FUN_00942350(void *v)
 }
 
 // @f3 0x00940e70
+// Proposed name (inferred, medium confidence): hkVersionUtil::generateCppClassList
 // FUN_00940e70 = Havok 5.5.0 hkVersionUtil::generateCppClassList (hkSerialize.lib, hkVersionUtil.obj).
 // Written from the SDK headers and the library objects' debug records (the .cpp is not shipped); reduced from
 // sdk_final.cpp with hktrim.py. generateEnum (record lines 114-125) is the file-local callee from the same .cpp.

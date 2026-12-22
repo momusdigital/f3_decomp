@@ -5,6 +5,7 @@ int __cdecl hkString_strLen(const char* s);
 char* __cdecl AllocateWithHeader(void* alloc, int size);
 
 // @f3 0x00923640
+// Proposed name (inferred, medium confidence): hkString::strDup
 typedef void* (__stdcall *TlsGetter385)(unsigned long index);
 namespace Heap385 {
 extern unsigned long DAT_010f3170;

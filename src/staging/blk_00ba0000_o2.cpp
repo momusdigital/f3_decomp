@@ -13324,6 +13324,7 @@ class FUN_00bbe650_Class
 
 // Reads DAT_011f91e4 and, unless it is 0x1e0, 0x1e1, 0xe or 0xf, calls virtual slots 79 and 80 with that value and args[3], then slot 67.
 // @f3 0x00b40cd0
+// Proposed name (inferred, medium confidence): Lighting30Shader::SetupGeometryTextures
 void __thiscall FUN_00bbe650_Class::FUN_00bbe650(int* args)
 {
     int a = args[3];
@@ -19668,6 +19669,7 @@ struct P368Shader
 
 // Selects and builds the P368PassArray for a given pass index, updating lights, distance, and blend state based on shader flags and context.
 // @f3 0x00b368e0
+// Proposed name (inferred, medium confidence): Lighting30ShaderProperty::GetRenderPasses
 bool FUN_00530bb0();
 
 extern const float DAT_0116f248;

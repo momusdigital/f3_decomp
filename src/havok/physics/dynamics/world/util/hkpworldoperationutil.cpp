@@ -219,6 +219,7 @@ void hkpWorldConstraintUtil_removeConstraint(void* p);
 
 // If ctx->unk144 is nonzero, calls NotifyTargets with ctx and p, then always calls hkpWorldConstraintUtil_removeConstraint on p.
 // @f3 0x00926480
+// Proposed name (inferred, medium confidence): hkpWorldOperationUtil::removeConstraintFromCriticalLockedIsland
 void FUN_00cb3da0(S_00cb3da0_Ctx* context, void* record)
 {
     if (context->unk118)

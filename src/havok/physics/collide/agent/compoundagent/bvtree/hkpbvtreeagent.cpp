@@ -659,6 +659,7 @@ class ShapeCollectionAgent
 
 // Iterates m_pAgents, creating or cleaning up collision agents per shape key based on filter results, and processes contact points when enabled.
 // @f3 0x009b7fa0
+// Proposed name (inferred, medium confidence): hkpBvTreeAgent::updateShapeCollectionFilter
 namespace Native1495 {
 CollisionAgent* __cdecl FUN_00990590();
 struct Collection:HkShape{virtual void v04();virtual void v08();virtual void v0c();virtual void v10();virtual const ShapeContainer* GetShapeContainer()const;};

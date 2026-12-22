@@ -496,6 +496,7 @@ struct FUN_00c983e0_Class {
 
 // Locks the critical section, calls the second virtual method of each object in the array with the five arguments, then unlocks.
 // @f3 0x00909470
+// Proposed name (inferred, low confidence): hkDebugDisplay::displayTriangle
 
 void FUN_00c983e0_Class::ForEachCall(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
 {
@@ -529,6 +530,7 @@ struct FUN_00c984a0_Class {
 
 // Locks the critical section, calls virtual method slot 3 on each of unk0C objects in the unk08 array with a1, a2, a3, then unlocks.
 // @f3 0x00909210
+// Proposed name (inferred, medium confidence): hkDebugDisplay::setGeometryColor
 struct FUN_00908a00_Class
 {
     unsigned int unk00;
@@ -1803,6 +1805,7 @@ struct FUN_00c936a0_World : hkpWorld {
 };
 
 // @f3 0x00903980
+// Proposed name (inferred, medium confidence): hkpWorld::addPhantom
 // stand-in layout of the world as this function sees it
 struct W29Array { hkpPhantom** data; int count; unsigned int capState; };
 struct W29Ref { void FUN_009316e0(); };
@@ -3127,6 +3130,7 @@ public:
 };
 
 // @f3 0x00909330
+// Proposed name (inferred, medium confidence): hkDebugDisplay::updateCamera
 struct MyLock {
     char pad[0x18];
     int unk18;
@@ -12182,6 +12186,7 @@ struct World_RemovePhantomBatch : hkpWorld {
 
 // Removes a batch of phantoms from the world, updating broad-phase and phantom lists, and defers if a critical lock is held.
 // @f3 0x009078c0
+// Proposed name (inferred, medium confidence): hkpWorld::removePhantomBatch
 namespace f3m_009078c0 {
 struct Q78Router {
     virtual void s00() throw(); virtual void s04() throw(); virtual void s08() throw();
@@ -12335,6 +12340,7 @@ struct Cls_00c98780 {
 
 // Builds two vectors from a and b with tr via FUN_00c7f7a0, then passes them with x, y and z to FUN_00c986c0.
 // @f3 0x009094d0
+// Proposed name (inferred, low confidence): hkDebugDisplay::displayLineModelSpace
 struct __declspec(align(16)) Vec7 { __m128 q; void FUN_008d2b00(const hkTransform& tr, const hkVector4& v); };
 struct Cls7 { void FUN_00909410(Vec7* a, Vec7* b, int x, int y); };
 

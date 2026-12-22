@@ -174,6 +174,7 @@ struct FUN_00a8ff50 {
 };
 
 // @fnv 0x00a8ff50
+// Proposed name (inferred, medium confidence): NiScreenGeometryData::ScreenElement::ScreenElement
 FUN_00a8ff50::FUN_00a8ff50()
 {
     m_p = (int)&DAT_0109f814;
@@ -720,6 +721,7 @@ struct FUN_00a8f810_class {
 };
 
 // @f3 0x0085b870
+// Proposed name (inferred, medium confidence): NiMaterial::~NiMaterial
 void FUN_00a8f810_class::FUN_00a8f810()
 {
     *(const void**)this = &DAT_0109f73c;

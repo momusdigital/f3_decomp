@@ -248,6 +248,7 @@ class FUN_00d4a180 : public FUN_00d56f10
 };
 
 // @f3 0x009d5090
+// Proposed name (inferred, medium confidence): hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape
 struct ArrD4A1F3
 {
     void* m_data;

@@ -1403,6 +1403,7 @@ Assembler::Assembler(const Settings& settings,CodeGenerator* code,Mediator* sour
 }
 
 // @f3 0x00a81010
+// Proposed name (inferred, medium confidence): hkXmlParser::ParseTree
 namespace f3m_00a81010 {
 namespace na81010 {
 struct Token { virtual ~Token(); int f4; int type; const char* name; };
@@ -1548,6 +1549,7 @@ bool SSNode::BSOcclusionPlane_WithinFrustumDistFirst(void* planes, const NiPoint
 }   // namespace f3m_00a9eea0
 
 // @f3 0x00a9e5d0
+// Proposed name (inferred, medium confidence): BSOcclusionPlane::TestIntersection
 #include <math.h>
 namespace f3m_00a9e5d0 {
 namespace task2136 {
@@ -1806,6 +1808,7 @@ int na81200::Owner::FUN_00a81200(int arg)
 }   // namespace f3m_00a81200
 
 // @f3 0x00a803e0
+// Proposed name (inferred, medium confidence): hkPackfileData::getContentsPointer
 namespace Arrays601
 {
 struct Pair { unsigned first, second; };
@@ -2953,6 +2956,7 @@ f3m_00a9f370::FUN_00a9f1e0* __cdecl FUN_00a9f370()
 }   // namespace f3m_00a9f370
 
 // @f3 0x00a82ad0
+// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::ScalarDeletingDestructor
 namespace f3m_00a82ad0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3048,6 +3052,7 @@ D00a8a290* D00a8a290::FUN_00a8a290(unsigned int flags)
 }
 
 // @f3 0x00a84da0
+// Proposed name (inferred, medium confidence): hkXmlObjectReader::ScalarDeletingDestructor
 namespace f3m_00a84da0 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3071,6 +3076,7 @@ D00a84da0* D00a84da0::FUN_00a84da0(unsigned int flags)
 }
 
 // @f3 0x00a82650
+// Proposed name (inferred, medium confidence): StartElement@hkXmlParser::ScalarDeletingDestructor
 namespace f3m_00a82650 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3453,6 +3459,7 @@ int __stdcall FUN_00a826d0(A826dList* list)
 }   // namespace f3m_00a826d0
 
 // @f3 0x00a82a90
+// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::~hkLineNumberStreamReader
 namespace f3m_00a82a90 {
 extern void* DAT_00e88428[];
 extern void* DAT_00dcc494[];
@@ -3485,6 +3492,7 @@ void A82a9Obj::FUN_00a82a90()
 }
 
 // @f3 0x00a82b10
+// Proposed name (inferred, medium confidence): hkXmlObjectReader::~hkXmlObjectReader
 namespace f3m_00a82b10 {
 extern void* DAT_00e8845c[];
 extern void* DAT_00dcc494[];
@@ -3846,6 +3854,7 @@ void A9f31Obj::FUN_00a9f310(A9f31Target* a, int b)
 }   // namespace f3m_00a9f310
 
 // @f3 0x00a82e30
+// Proposed name (inferred, medium confidence): hkXmlObjectReader::hkXmlObjectReader
 namespace f3m_00a82e30 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
@@ -3888,6 +3897,7 @@ A82e3Obj* A82e3Obj::FUN_00a82e30(FUN_00a81370* r)
 }
 
 // @f3 0x00a82490
+// Proposed name (inferred, low confidence): hkXmlParser::EndElement::ScalarDeletingDestructor
 namespace f3m_00a82490 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index);
 extern unsigned long DAT_010f3170;
@@ -4637,6 +4647,7 @@ SettingS* SettingS::FUN_00a9da90(const char* apString)
 }
 
 // @f3 0x00a82a60
+// Proposed name (inferred, medium confidence): hkLineNumberStreamReader::hkLineNumberStreamReader
 namespace f3m_00a82a60 {
 namespace f3m_00a82a60 {
 struct Shared
@@ -4672,6 +4683,7 @@ FUN_00a82a60::FUN_00a82a60(f3m_00a82a60::Shared* shared)
 }   // namespace f3m_00a82a60
 
 // @f3 0x00a81370
+// Proposed name (inferred, medium confidence): hkXmlParser::hkXmlParser
 namespace f3m_00a81370 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex) throw();
 extern unsigned long DAT_010f3170;
@@ -4916,6 +4928,7 @@ void Parser34::Skip(void* stream) {
 }   // namespace f3m_00a82b80
 
 // @f3 0x00a813d0
+// Proposed name (inferred, medium confidence): hkXmlParser::~hkXmlParser
 #include <windows.h>
 extern const char DAT_00e883bc;
 extern const char DAT_00dcc494;
@@ -4962,6 +4975,7 @@ void ParserStorage36::FUN_00a813d0() {
 }   // namespace f3m_00a813d0
 
 // @f3 0x00a82570
+// Proposed name (inferred, medium confidence): hkXmlParser::StartElement::~StartElement
 #include <windows.h>
 extern const char DAT_00dcc494;
 namespace f3m_00a82570 {
@@ -5272,6 +5286,7 @@ FUN_00a97f50_cls* FUN_00a97f50_cls::FUN_00a97f50(int flags) {
 }   // namespace f3m_00a97f50
 
 // @f3 0x00a82310
+// Proposed name (inferred, medium confidence): hkXmlParser::Characters::Characters
 namespace f3m_00a82310 {
 namespace f3m_00a82310 {
 void FUN_00901e90(void* array, int n, int elemSize);
@@ -5415,6 +5430,7 @@ void* BufWrapA84::FUN_00a84d20(int size, int align) throw()
 }   // namespace f3m_00a84d20
 
 // @f3 0x00a824f0
+// Proposed name (inferred, medium confidence): hkXmlParser::StartElement::StartElement
 extern void* const DAT_00e883d8[];
 namespace f3m_00a824f0 {
 void __cdecl FUN_00901e90(void* array, int numElements, int sizeOfElement);

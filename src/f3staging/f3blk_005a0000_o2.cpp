@@ -13555,6 +13555,7 @@ FUN_00b988c0::~FUN_00b988c0()
 }   // namespace f3m_005b9440
 
 // @f3 0x005af560
+// Proposed name (inferred, medium confidence): BSTempEffect::ScalarDeletingDestructor
 namespace f3m_005af560 {
 class FUN_005af560 : public FUN_00825800 {
 public:
@@ -36401,6 +36402,7 @@ bool NavMesh::FUN_005b97f0(int)
 } // namespace nav_validate_5b97f0
 
 // @f3 0x005bd410
+// Proposed name (inferred, medium confidence): NavMesh::FindClosestOpenEdgeForLocation
 #include <float.h>
 namespace f3m_005bd410 {
 

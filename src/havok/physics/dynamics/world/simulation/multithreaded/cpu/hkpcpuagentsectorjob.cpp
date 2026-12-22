@@ -264,6 +264,7 @@ __forceinline void storeResults(Statistics *s, Owner &owner) {
     }
 }
 // @f3 0x00a22660
+// Proposed name (inferred, medium confidence): hkCpuAgentSectorJob
 struct AgentCommandBuffer { AgentCommandBuffer *FUN_00a225f0(); };
 extern int DAT_00e85540;
 struct EventLock {

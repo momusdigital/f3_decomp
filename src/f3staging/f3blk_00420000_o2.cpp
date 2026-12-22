@@ -3244,6 +3244,7 @@ Link* __cdecl FUN_00423640()
 }
 
 // @f3 0x00426c60
+// Proposed name (inferred, medium confidence): QueuedFileLoad::QueuedFileLoad
 namespace f3m_00426c60 {
 struct Base426c60 {
     int unk04[11];
@@ -5781,6 +5782,7 @@ void F3Obj421010::FUN_00421010()
 }   // namespace f3m_00421010
 
 // @f3 0x00432ce0
+// Proposed name (inferred, low confidence): HK2NI
 namespace f3m_00432ce0 {
 struct Vec860 { float x,y,z; };
 Vec860* __cdecl FUN_00432ce0(Vec860* output, const Vec860* source) {
@@ -6298,6 +6300,7 @@ float FUN_00432bd0_Owner::FUN_00432bd0() {
 }   // namespace f3m_00432bd0
 
 // @f3 0x00432cb0
+// Proposed name (inferred, medium confidence): NiFrustumPlanes::NiFrustumPlanes
 namespace f3m_00432cb0 {
 struct Entry946 {
     int unk00, unk04, unk08, unk0C;
@@ -6970,6 +6973,7 @@ Item995* Owner995::FUN_0043ea90(int key, unsigned int occurrence) {
 }   // namespace f3m_0043ea90
 
 // @f3 0x00426d80
+// Proposed name (inferred, medium confidence): QueuedFileLoad::QueuedFileLoad
 namespace f3m_00426d80 {
 struct FUN_00426d80 : Base4258e0 {
     SmartPtr4258e0<RefObj4258e0> unk30;
@@ -12983,6 +12987,7 @@ QueuedModel::QueuedModel(ModelSource425da0* source, void* entry, int formType, b
 }   // namespace f3m_00425da0
 
 // @f3 0x00428020
+// Proposed name (inferred, medium confidence): QueuedKF::ScalarDeletingDestructor
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 
 namespace f3m_00428020 {
@@ -39863,6 +39868,7 @@ const char* SmallStringB::FUN_004249b0() const
 }   // namespace f3m_004249b0
 
 // @f3 0x00423f30
+// Proposed name (inferred, medium confidence): std::bad_alloc::~bad_alloc
 namespace f3_00423f30 {
 extern const void* DAT_00db774c;
 struct Obj {
@@ -47051,6 +47057,7 @@ void S43a040_TES::FUN_0043a040(S43a040_Cell* cell, const float* position)
 }
 
 // @f3 0x0042a750
+// Proposed name (inferred, medium confidence): std::basic_string<char,std::char_traits<char>,std::allocator<char> >::_Copy
 #include <string.h>
 namespace f3m_0042f100 {
 struct StringHeap42a750 { void FUN_0086ba60(void* memory); };
@@ -47511,6 +47518,7 @@ void SimpleArray::FUN_004215e0() {
 }   // namespace f3m_004215e0
 
 // @f3 0x00427140
+// Proposed name (inferred, medium confidence): LockFreeMap<char const *,Model *>::LockFreeMapIterator::~LockFreeMapIterator
 extern char DAT_00db7874;
 namespace f3m_00427140 {
 namespace f3m_00427140 {

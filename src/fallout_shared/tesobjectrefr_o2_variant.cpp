@@ -2386,6 +2386,7 @@ struct FUN_00ccdbc0 : FUN_00c9fb00
 };
 
 // @fnv 0x00ccdbc0
+// Proposed name (inferred, medium confidence): bhkCylinderShape::~bhkCylinderShape
 FUN_00ccdbc0::~FUN_00ccdbc0()
 {
     FUN_00c876a0();

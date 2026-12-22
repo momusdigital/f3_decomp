@@ -6323,6 +6323,7 @@ static __forceinline void WriteClock(const char* name) {
     }
 }
 // @f3 0x0098dae0
+// Proposed name (inferred, medium confidence): hkpContinuousSimulation::collideIslandNarrowPhaseContinuous
 namespace Task2273 {
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d2e4[],DAT_00e32798[];

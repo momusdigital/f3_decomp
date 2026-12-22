@@ -695,6 +695,7 @@ class FUN_00ca4fd0_cls
 };
 
 // @f3 0x00911010
+// Proposed name (inferred, medium confidence): bhkBvTreeShape::BuildDisplayGeometry
 struct FUN_00ca4fd0_Node
 {
     virtual void f00();

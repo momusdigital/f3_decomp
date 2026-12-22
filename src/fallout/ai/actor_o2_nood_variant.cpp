@@ -2018,6 +2018,7 @@ struct C74QsTransform {
 };
 
 // @f3 0x008db970
+// Proposed name (inferred, medium confidence): NI2HK
 struct FUN_00837260_quat
 {
     float m_fVectorX;

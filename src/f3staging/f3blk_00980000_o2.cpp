@@ -288,6 +288,7 @@ FUN_00990390* FUN_00990390::Assign(const FUN_00990390& source) {
 }
 
 // @f3 0x009985d0
+// Proposed name (inferred, medium confidence): hkAgentNnMachine_InvalidateTimInAgent
 typedef void (__cdecl* Handler511)(void*,void*,void*);
 struct TableEntry511 {
     Handler511 fn;
@@ -346,6 +347,7 @@ Owner517* Owner517::FUN_0098d900(Source517* source) {
 }
 
 // @f3 0x00996ad0
+// Proposed name (inferred, medium confidence): hkp3AxisSweep::calcAabbCacheInternal
 #include <new>
 namespace f3m_00996ad0 {
 
@@ -1122,6 +1124,7 @@ void Obj989ff0::hkpPhysicsSystem_addConstraint(Ref989ff0* p)
 }   // namespace f3m_00989ff0
 
 // @f3 0x0099f620
+// Proposed name (inferred, medium confidence): hkpTriangleShape::calcContentStatistics
 extern const char DAT_00e7de84[];
 namespace f3m_0099f620 {
 struct Writer99f620 {
@@ -3639,6 +3642,7 @@ void FUN_00989b30_c::FUN_00989b30()
 }   // namespace f3m_00989b30
 
 // @f3 0x0098a960
+// Proposed name (inferred, medium confidence): hkSmallArrayUtil::_reserve
 namespace n98a960 {
 extern unsigned long DAT_010f3170;
 struct Alloc {
@@ -3752,6 +3756,7 @@ Obj9814b0* Obj9814b0::FUN_009814b0(unsigned int flags)
 }
 
 // @f3 0x0099efe0
+// Proposed name (inferred, medium confidence): hkpShapeCollection::calcContentStatistics
 namespace f3m_0099efe0 {
 namespace n99efe0 {
 struct Collector {
@@ -4450,6 +4455,7 @@ void __cdecl FUN_0098d4e0(float time, SrcD4E0* src, unsigned char** flags, ArrD4
 }   // namespace f3m_0098d4e0
 
 // @f3 0x0099e540
+// Proposed name (inferred, medium confidence): hkpCharacterMotion::getProjectedPointVelocity
 namespace f3m_0099e540 {
 struct Vec4f { float x, y, z, w; };
 
@@ -5015,6 +5021,7 @@ void hkpWorldCallbackUtil_fireContactProcess(Owner* owner,Out* out){List* list=&
 }   // namespace f3m_00988dc0
 
 // @f3 0x0098c180
+// Proposed name (inferred, medium confidence): hkpContinuousSimulation::calcStatistics
 namespace f3m_0098c180 {
 namespace Q98C { struct Owner; struct Factory; extern char DAT_00e7dad0; struct FactoryOps { void* unk00; void (__thiscall *begin)(Factory*,void*,int,Owner*); void* unk08; void* unk0c; void* unk10; void* unk14; void (__thiscall *finish)(Factory*); }; struct OwnerOps { void* unk00; void* unk04; void (__thiscall *load)(Owner*,Factory*,int); }; struct Factory {FactoryOps* ops;}; struct Owner {OwnerOps* ops; void FUN_0098c180(Factory*);};
 void Owner::FUN_0098c180(Factory* f) { f->ops->begin(f,&DAT_00e7dad0,2,this); ops->load(this,f,0); f->ops->finish(f); } }
@@ -5905,6 +5912,7 @@ Header* Header::FUN_00986c10(unsigned int flags){bool release=(flags&1)!=0;vtabl
 }
 
 // @f3 0x0098b560
+// Proposed name (inferred, medium confidence): hkpConstraintOwner::ScalarDeletingDestructor
 namespace deletion_0098b560 {
 extern unsigned int DAT_010f3170;extern "C" void* (__stdcall* DAT_00d9b080)(unsigned int);
 extern const void* const DAT_00dcc494[];
@@ -6456,6 +6464,7 @@ void FUN_00989940_Obj::hkpPhantom_removePhantomOverlapListener(int value)
 }   // namespace f3m_00989940
 
 // @f3 0x0099d7d0
+// Proposed name (inferred, medium confidence): hkpSphereMotion::getProjectedPointVelocity
 namespace f3m_0099d7d0 {
 struct FUN_0099d7d0_Obj {
     int unk00;
@@ -7698,6 +7707,7 @@ void Ce1b0::FUN_0099e1b0(MXe1b0& out)
 }   // namespace f3m_0099e1b0
 
 // @f3 0x0099d6a0
+// Proposed name (inferred, medium confidence): hkpSphereMotion::applyPointImpulse
 namespace f3m_0099d6a0 {
 struct __declspec(align(16)) Vd6a0
 {
@@ -8028,6 +8038,7 @@ void DiagonalMatrixOwner::FUN_0099daa0(ThreeByThreeMatrix* out)
 }   // namespace f3m_0099daa0
 
 // @f3 0x0099fea0
+// Proposed name (inferred, low confidence): hkpTriangleShape::convertVertexIdsToVerticesImpl
 extern int DAT_01060f20[];
 extern float DAT_01060ef4[];
 namespace f3m_0099fea0 {
@@ -8334,6 +8345,7 @@ void __cdecl FUN_0098d5c0(S98d5c0_Context* context, const unsigned char** kindMa
 }   // namespace f3m_0098d5c0
 
 // @f3 0x00992dc0
+// Proposed name (inferred, low confidence): hkp3AxisSweep::shiftAllObjects
 namespace f3m_00992dc0 {
 namespace f3m_00992dc0 {
 
@@ -8467,6 +8479,7 @@ void Motion_9fd60::FUN_0099fd60(const Vec4_9fd60& v, Vec4_9fd60& out)
 }   // namespace f3m_0099fd60
 
 // @f3 0x0099f850
+// Proposed name (inferred, medium confidence): hkpTriangleShape::getAabbImpl
 namespace f3m_0099f850 {
 // Matches only under /MT,/O2,/GS,/EHsc,/Gy (pack lists /Od).
 // Needed for the match (measured): helpers are __forceinline (plain inline leaves them as calls);
@@ -9757,6 +9770,7 @@ void Sweep::FUN_00991450(int first, const hkAabb& aabb, int third)
 }
 
 // @f3 0x0099ebd0
+// Proposed name (inferred, medium confidence): hkpSimpleShapePhantom::setPositionAndLinearCast
 #include <math.h>
 namespace f3m_0099ebd0 {
 
@@ -10675,6 +10689,7 @@ void __cdecl FUN_0098cf90(f3m_0098cf90::SolverResources& solverResources, f3m_00
 }   // namespace f3m_0098cf90
 
 // @f3 0x009874f0
+// Proposed name (inferred, medium confidence): hkpSimpleConstraintContactMgr::processContactImpl
 namespace f3m_009874f0 {
 namespace n_009874f0 {
 struct hkVector4 { float x, y, z, w; void operator=(const hkVector4& v) { x = v.x; y = v.y; z = v.z; w = v.w; } };
@@ -11058,6 +11073,7 @@ void caller() { FUN_00998e30((Entry*)callEntry,callOffset,*callInput,callCounter
 }   // namespace f3m_00998e30
 
 // @f3 0x00997830
+// Proposed name (inferred, medium confidence): hkp3AxisSweep::removeObjectBatch
 namespace f3m_00997830 {
 // 0x00997830: removes a batch of objects from the sweep-and-prune broad phase (hkp3AxisSweep::removeObjectBatch in
 // Havok terms). The pairs the objects were part of are collected first; then their nodes are marked, the node array
@@ -11460,6 +11476,7 @@ void CallTriangleNormal() {
 }   // namespace f3m_0099f710
 
 // @f3 0x00992f80
+// Proposed name (inferred, medium confidence): hkp3AxisSweep::updateAabbs
 // FUN_00992f80: Havok 3-axis sweep broad phase, batch AABB update. Per object the float AABB is quantised to
 // 16-bit end-point values (offset, scale, clip against DAT_01060dd0 and zero, magic add DAT_01060db0, bits >> 7),
 // then the node's six end points are moved through the three sorted axes: x through the marker-aware
@@ -13169,6 +13186,7 @@ void __stdcall FUN_0099d400(Matrix3* m)
 }   // namespace f3m_0099d400
 
 // @f3 0x0099d4a0
+// Proposed name (inferred, medium confidence): hkpSphereMotion::getInertiaWorld
 namespace f3m_0099d4a0 {
 namespace c_0099d4a0 {
 struct __declspec(align(16)) Vec4 {
@@ -13196,6 +13214,7 @@ void Motion::FUN_0099d4a0(Matrix3* out)
 }   // namespace f3m_0099d4a0
 
 // @f3 0x0099d830
+// Proposed name (inferred, medium confidence): hkpSphereMotion::applyForce
 namespace f3m_0099d830 {
 struct __declspec(align(16)) Vec4_9d830 {
     float x;
@@ -13278,6 +13297,7 @@ void Obj9d830::FUN_0099d830(float s, const float* v)
 }   // namespace f3m_0099d830
 
 // @f3 0x0099d8c0
+// Proposed name (inferred, medium confidence): hkpSphereMotion::applyForce
 namespace f3m_0099d8c0 {
 namespace c_0099d8c0 {
 __declspec(align(16)) struct Vec { float x,y,z,w; };
@@ -13291,6 +13311,7 @@ void Owner::FUN_0099d8c0(float scale, Vec* in, void* q) { Vec out; out.x=in->x*s
 }   // namespace f3m_0099d8c0
 
 // @f3 0x0099d910
+// Proposed name (inferred, medium confidence): hkpSphereMotion::applyTorque
 namespace f3m_0099d910 {
 namespace f3m_0099d910 {
 struct __declspec(align(16)) Vec4 { float x, y, z, w;
@@ -13355,6 +13376,7 @@ void Cdd30::FUN_0099dd30(float s, const Vdd30& v, void* p)
 }   // namespace f3m_0099dd30
 
 // @f3 0x0099dd80
+// Proposed name (inferred, medium confidence): hkpBoxMotion::applyForce
 namespace f3m_0099dd80 {
 namespace task99dd80 {
 __declspec(align(16)) struct Vec { float x,y,z,w; };
@@ -13478,12 +13500,14 @@ void f3m_0099e410::Body::FUN_0099e410(const Vec4& imp, const Vec4& pos)
 }   // namespace f3m_0099e410
 
 // @f3 0x0099e5a0
+// Proposed name (inferred, medium confidence): hkpCharacterMotion::applyForce
 namespace f3m_0099e5a0 {
 namespace VectorTemplate0099e5a0 { struct V { float x,y,z,w; }; struct C { unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;unsigned unk1c;unsigned unk20;unsigned unk24;unsigned unk28;unsigned unk2c;unsigned unk30;unsigned unk34;unsigned unk38;unsigned unk3c;unsigned unk40;unsigned unk44;unsigned unk48;unsigned unk4c;unsigned unk50;unsigned unk54;unsigned unk58;unsigned unk5c;unsigned unk60;unsigned unk64;unsigned unk68;unsigned unk6c;unsigned unk70;unsigned unk74;unsigned unk78;unsigned unk7c;unsigned unk80;unsigned unk84;unsigned unk88;unsigned unk8c;unsigned unk90;unsigned unk94;unsigned unk98;unsigned unk9c;unsigned unka0;unsigned unka4;unsigned unka8;unsigned unkac;unsigned unkb0;unsigned unkb4;unsigned unkb8;unsigned unkbc;unsigned unkc0;unsigned unkc4;unsigned unkc8; float factor; V output; void FUN_0099e5a0(float,const V*); };
 void C::FUN_0099e5a0(float s,const V* v) { __declspec(align(16)) V t; t.x=v->x*s; t.y=v->y*s; t.z=v->z*s; t.w=v->w*s; float f=factor; output.x += f*t.x; output.y += f*t.y; output.z += f*t.z; output.w += f*t.w; } }
 }   // namespace f3m_0099e5a0
 
 // @f3 0x0099e630
+// Proposed name (inferred, medium confidence): hkpCharacterMotion::applyForce
 namespace f3m_0099e630 {
 namespace f3m_0099e630 {
 
@@ -13519,6 +13543,7 @@ void Body::FUN_0099e630(float s, const Vec4& v, int arg) {
 }   // namespace f3m_0099e630
 
 // @f3 0x0099e680
+// Proposed name (inferred, medium confidence): hkpCharacterMotion::applyTorque
 namespace f3m_0099e680 {
 namespace task99e680 {
 __declspec(align(16)) struct Vec { float x,y,z,w; };
@@ -16015,6 +16040,7 @@ void __cdecl hkEntityAabbUtil::FUN_0099a2d0(const hkpCollisionInput* collisionIn
 }  // namespace f3m_0099a2d0
 
 // @f3 0x00997b90
+// Proposed name (inferred, medium confidence): hkp3AxisSweep::calcAabbCache
 // 0x00997b90: hkp3AxisSweep::calcAabbCache(const hkAabb& aabb, char* AabbCacheOut) const of Havok 5.5.0
 // (hkpInternal, hkp3AxisSweep.cpp, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-). Collects the nodes whose boxes
 // overlap the query box into a local array (the file's force-inlined _querySingleAabb with the node query type)

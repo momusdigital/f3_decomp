@@ -6723,6 +6723,7 @@ struct FUN_00c90e00
 
 // If flag is set and m_24 equals DAT_01012060, sets m_24 to 1.0f.
 // @f3 0x0090ab60
+// Proposed name (inferred, medium confidence): hkpWorldCinfo::hkpWorldCinfo
 extern const double DAT_00db38b0;
 extern float DAT_00de6e60;
 extern void* DAT_00e35170[];
@@ -9635,6 +9636,7 @@ class ObstacleManagerC9A
 
 // Removes the given obstacle from m_kObstacles when pkData is non-null and its ref count is above zero.
 // @f3 0x0090a750
+// Proposed name (inferred, medium confidence): bhkEntityListener::RemoveEntity
 void ObstacleManagerC9A::FUN_00c9a520(ObstacleDataC9A* pkData)
 {
     if (pkData && pkData->m_uiRefCount > 0)
@@ -12833,6 +12835,7 @@ struct FUN_00d53200_class
 };
 // Calls NiStream_ReadMultipleLinkIDs on kStream, calls vfn10, then calls ReadBinaryValue(&kStream, unk08).
 // @f3 0x008fc580
+// Proposed name (inferred, medium confidence): hkConstraintCinfo::LoadBinary
 struct W30FileCtx
 {
     void FUN_0082b620();
@@ -13079,6 +13082,7 @@ struct FUN_00c9a520_shell
 };
 
 // @f3 0x0090a7e0
+// Proposed name (inferred, medium confidence): bhkEntityListener::entityRemovedCallback
 struct NativeView1468 {
     virtual void v0();
     virtual void v1();

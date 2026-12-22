@@ -100,6 +100,7 @@ struct NiD3DHLSLPixelShader : NiD3DPixelShader
 
 // Calls FUN_00e96c90, frees this with operator delete when flags has bit 0 set, and returns this.
 // @fnv 0x00e95cd0
+// Proposed name (inferred, medium confidence): NiLookAtController::ScalarDeletingDestructor
 void* __thiscall NiD3DHLSLPixelShader::FUN_00e95cd0(unsigned int flags)
 {
     FUN_00e96c90();

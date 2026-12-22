@@ -728,6 +728,7 @@ inline void* operator new(unsigned int, void* p)
 }
 
 // @f3 0x009f29e0
+// Proposed name (inferred, medium confidence): hkpShapeDisplayViewer::entityAddedCallback
 struct DisplayValue
 {
     unsigned __int64 bits;

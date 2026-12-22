@@ -176,6 +176,7 @@ unsigned int __stdcall UpdateEntryFromKey(FUN_00e82ac0_e* pEntry)
 void __fastcall FUN_00e81c00(void*);
 void __cdecl __Dummy_00b6fef0(void*, unsigned int);
 // @fnv 0x00e83630
+// Proposed name (inferred, medium confidence): NiShaderConstantMapEntry::ScalarDeletingDestructor
 void* __fastcall FUN_00e83630(void* self, int unused, unsigned int flags)
 {
     FUN_00e81c00(self);

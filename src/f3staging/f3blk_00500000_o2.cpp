@@ -250,6 +250,7 @@ bool __cdecl Script_SetActionFlag(void* arg1, Source* source, void* arg3)
 }   // namespace f3m_00518df0
 
 // @f3 0x00501730
+// Proposed name (inferred, medium confidence): TESWorldSpace::InitItem
 class TESForm { public:
 virtual void v0();
 virtual void v1();
@@ -9257,6 +9258,7 @@ bool __cdecl FUN_0051f480()
 }   // namespace f3m_0051f480
 
 // @f3 0x0050adc0
+// Proposed name (inferred, medium confidence): BGSMenuIcon::~BGSMenuIcon
 namespace f3m_0050adc0 {
 // FNV 24280: real multiple-inheritance destructor, adjusted for FO3 layout.
 namespace task0307 {
@@ -10347,6 +10349,7 @@ bool __cdecl FUN_0051f140()
 }
 
 // @f3 0x00506000
+// Proposed name (inferred, medium confidence): BGSAcousticSpace::InitItem
 namespace f3m_00506000 {
 class TESSound:public TESForm{};
 class TESRegion:public TESForm{};
@@ -16305,6 +16308,7 @@ bool FUN_00515110(Actor5151* actor,void* form,int unused,double* result){if(!for
 }   // namespace f3m_00515110
 
 // @f3 0x00515410
+// Proposed name (inferred, medium confidence): Script::GetFriendHitConditionFunction
 namespace f3m_00515410 {
 struct Part5154 {int FUN_0040dd50();};struct Actor5154;typedef bool (__thiscall *Active5154)(Actor5154*);struct Table5154 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; Active5154 unk100;};struct Actor5154 {Table5154* unk00;int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; Part5154 unk40;};struct Name5154 {int unk00;const char* unk04;};extern int DAT_00f46134,DAT_00f46078;extern Name5154* __cdecl FUN_00c0050a(void*,int,void*,void*,int);namespace Player5154 {extern void* DAT_0107a104;}extern char DAT_00db3438[],DAT_00dd35a4[];extern __declspec(thread) bool DAT_0117c250;extern void __cdecl FUN_006195d0(const char*,...);__forceinline const char* NameOf5154(void* input){Name5154* name=FUN_00c0050a(input,0,&DAT_00f46078,&DAT_00f46134,0);if(name){const char* text=name->unk04;if(!text)text=DAT_00db3438;return text;}return DAT_00db3438;}
 bool FUN_00515410(Actor5154* actor,int a,int b,double* result){*result=0.0;if(actor&&actor->unk00->unk100(actor)){*result=actor->unk40.FUN_0040dd50();if(DAT_0117c250){const char* actorName=NameOf5154(actor);const char* playerName=NameOf5154(Player5154::DAT_0107a104);FUN_006195d0(DAT_00dd35a4,playerName,actorName,*result);}}return true;}
@@ -23608,6 +23612,7 @@ bool __cdecl Script_GetLockLevelConditionFunction(Ref5050* ref, void* arg1, void
 }
 
 // @f3 0x00508d90
+// Proposed name (inferred, medium confidence): BGSDefaultObjectManager::ScalarDeletingDestructor
 // Scalar deleting destructor of a class deriving from an unnamed base.
 // Body: install own vftable, call base dtor, then free via the component heap.
 
@@ -43574,6 +43579,7 @@ void Owner_508c90::BGSDefaultObjectManager_InitItem()
 }
 
 // @f3 0x00506220
+// Proposed name (inferred, medium confidence): BGSAcousticSpace::Save
 namespace f3m_00506220 {
 
 namespace f3m_00506220 {

@@ -13,6 +13,7 @@ struct FUN_00cf45d0_class
 };
 
 // @fnv 0x00cf45d0
+// Proposed name (inferred, medium confidence): NiTransformController::NiTransformController
 FUN_00cf45d0_class::FUN_00cf45d0_class()
 {
     FUN_00d86220();

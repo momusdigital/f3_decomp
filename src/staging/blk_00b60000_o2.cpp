@@ -12421,7 +12421,6 @@ extern NiRefObject* DAT_011fa024[10];
 
 extern "C" B6B330Renderer* DAT_011f4748;
 
-// Proposed name (inferred, low confidence): BSRenderedTexture::PopSavedRenderTarget
 void __cdecl FUN_00b6b0b0()
 {
     if (DAT_011fa020)

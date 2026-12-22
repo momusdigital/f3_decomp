@@ -2108,7 +2108,6 @@ struct S00eb4de0_Box
 
 // Clamps a point into a box along a direction, accumulating squared distance and computing the line parameter.
 // @fnv 0x00eb4de0
-// Proposed name (inferred, medium confidence): NiSqrDistance::Case0
 static void FUN_00eb4de0(const S00eb4de0_Box& rkBox, int aiAxis0, int aiAxis1, int aiAxis2,
                                               S00eb4de0_V& rkPnt, const S00eb4de0_V& rkDir, float* pfLParam,
                                               float& rfSqrDistance)

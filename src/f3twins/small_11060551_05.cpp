@@ -101,6 +101,7 @@ void* C_008caa20::FUN_008caa20(unsigned char f)
 }
 
 struct C_009455a0 { void* FUN_009455a0(unsigned char f); };
+// Proposed name (inferred, medium confidence): bhkExtraData::ScalarDeletingDestructor
 void* C_009455a0::FUN_009455a0(unsigned char f)
 {
     FUN_009454b0(this);

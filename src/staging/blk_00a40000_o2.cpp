@@ -135,6 +135,7 @@ struct FUN_00a51af0_class
 
 // Calls FUN_00a57f80 on this, then frees this with _delete when bit 0 of flags is set, and returns this.
 // @fnv 0x00a51af0
+// Proposed name (inferred, medium confidence): NiInterpController::ScalarDeletingDestructor
 void* __thiscall FUN_00a51af0_class::FUN_00a51af0(unsigned char flags)
 {
     FUN_00a57f80(this);

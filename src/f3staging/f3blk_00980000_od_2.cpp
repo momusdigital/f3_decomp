@@ -5,6 +5,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00981e50
+// Proposed name (inferred, medium confidence): hkpMultiThreadedSimulation::stepBeginSt
 namespace f3m_00981e50 {
 extern unsigned long DAT_0126835c;
 namespace f3m_00981e50 {

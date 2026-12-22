@@ -17,6 +17,7 @@
 #include "../../include/fnv_asm_helpers.h"
 
 // @f3 0x0058dc00
+// Proposed name (inferred, medium confidence): FR2MatrixVTC<float>::FR2MatrixVTC<float>
 #include <vector>
 
 struct FUN_0058dc00 {
@@ -1730,6 +1731,7 @@ void TreeCollisionSetup::FUN_0059f650(TreeSource* source)
 }
 
 // @f3 0x00589500
+// Proposed name (inferred, low confidence): std::vector<>::erase
 namespace f3m_00589500 {
 struct Iterator_00589500 {
     void* owner;
@@ -3748,6 +3750,7 @@ float FUN_00583920(ActorValue583920* actor, Scale583920* data, float amount) {
 }   // namespace f3m_00583920
 
 // @f3 0x005837c0
+// Proposed name (inferred, low confidence): CombatFormulas::GetWeaponConditionRateOfFireMult
 struct ScaleSetting5837 {
     int unk00;
     float value;
@@ -10089,6 +10092,7 @@ char* __cdecl FUN_0058caf0(Str* out, int mode, unsigned char percent, const char
 }
 
 // @f3 0x00582c90
+// Proposed name (inferred, low confidence): CombatFormulas::GetGunSpread
 #include <math.h>
 #include <string.h>
 extern float DAT_00f603cc;
@@ -17878,6 +17882,7 @@ int __cdecl FUN_00580d50(int unused0,int kind,float distance,int percent,int ski
 }   // namespace f3m_00580d50
 
 // @f3 0x005946e0
+// Proposed name (inferred, low confidence): std::vector<>::operator=
 #include <memory>
 namespace f3m_005946e0 {
 namespace sol5946 {
@@ -25861,6 +25866,7 @@ int Owner::FUN_00585e00(Quaternion* rotation) const
 }   // namespace f3m_00585e00
 
 // @f3 0x005974a0
+// Proposed name (inferred, medium confidence): BSFaceGenMorphStatistical::ApplyMorph
 namespace f3m_005974a0 {
 struct MorphPointC10 {
     float x,y,z;
@@ -37466,6 +37472,7 @@ Entry* FUN_00594cc0(Entry* first, Entry* last, Entry* dest, EntryAllocator& al)
 }   // namespace f3m_00594cc0
 
 // @f3 0x005945d0
+// Proposed name (inferred, low confidence): std::vector<>::operator=
 #include <vector>
 #include <memory>
 namespace f3m_005945d0 {

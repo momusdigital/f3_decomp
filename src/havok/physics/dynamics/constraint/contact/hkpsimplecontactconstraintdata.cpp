@@ -64,6 +64,7 @@ struct S_00d92690
 S_00d92690* hkpSimpleContactConstraintAtomUtil_allocateAtom(int cap, int a, int b, int maxCap);
 
 // @f3 0x00a26b70
+// Proposed name (inferred, medium confidence): hkpSimpleContactConstraintAtomUtil::expandOne
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct HeapD926F3

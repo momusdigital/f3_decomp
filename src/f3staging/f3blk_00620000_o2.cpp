@@ -5485,6 +5485,7 @@ int __stdcall FUN_0063f720(unsigned short value,char* out){*(unsigned short*)out
 }   // namespace f3m_0063f720
 
 // @f3 0x00634820
+// Proposed name (inferred, medium confidence): BarterMenu::DoIdle
 namespace Clear6348 {
 extern unsigned char DAT_01075e88;
 struct Target {void BarterMenu_UpdateLists(int);};
@@ -11498,6 +11499,7 @@ FUN_0062dc00::~FUN_0062dc00() {
 }   // namespace f3m_0062dc00
 
 // @f3 0x0062dd40
+// Proposed name (inferred, medium confidence): TextEditMenu::~TextEditMenu
 namespace f3m_0062dd40 {
 namespace f3_0624 {
 struct FUN_00625590 {
@@ -16372,6 +16374,7 @@ void __stdcall FUN_00623bd0(int value)
 }
 
 // @f3 0x0062dca0
+// Proposed name (inferred, medium confidence): TextEditMenu::TextEditMenu
 #include <string.h>
 namespace Ctordca0 {
 struct Heap { void FUN_0086ba60(void*); };

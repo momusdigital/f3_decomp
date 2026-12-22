@@ -2442,6 +2442,7 @@ void CB28::FUN_00bb3070()
 }   // namespace f3m_00bb3070
 
 // @f3 0x00bae3d0
+// Proposed name (inferred, medium confidence): CLightingEngine::CLightingEngine
 #include <string.h>
 namespace f3m_00bae3d0 {
 namespace fo3_00bae3d0 {
@@ -2630,6 +2631,7 @@ UIntVector& UIntVector::FUN_00bb6160(const UIntVector& source)
 }   // namespace f3m_00bb6160
 
 // @f3 0x00bb95b0
+// Proposed name (inferred, low confidence): std::_Unguarded_partition
 namespace f3m_00bb95b0 {
 struct Entry_bb95b0 { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20; float priority; unsigned int unk28,unk2c; };
 extern void __cdecl FUN_00bb9080(Entry_bb95b0*,Entry_bb95b0*,Entry_bb95b0*,int);
@@ -2681,6 +2683,7 @@ void __cdecl FUN_00bb95b0(Entry_bb95b0** result,Entry_bb95b0* first,Entry_bb95b0
 }   // namespace f3m_00bb95b0
 
 // @f3 0x00bafc60
+// Proposed name (inferred, low confidence): std::vector<>::operator=
 #include <vector>
 #include <algorithm>
 namespace f3m_00bafc60 {
@@ -3576,7 +3579,6 @@ struct QObjectList {
     QCollisionObject& FUN_00ba1990(unsigned index);
 };
 
-// Proposed name (inferred, medium confidence): IdvFormatString
 static QText FUN_00bb56f0(const char* format, ...)
 {
     char text[1024];
@@ -3616,6 +3618,7 @@ void QTree::FUN_00ba4560(unsigned index, int* id, QVec3* a, QVec3* b)
 }
 
 // @f3 0x00ba5630
+// Proposed name (inferred, low confidence): std::vector<unsigned int>::_Insert_n
 namespace InsertUInt683 {
 struct Iterator { void* owner; unsigned int* ptr; };
 struct Heap { void FUN_0086ba60(void*); };
@@ -3827,6 +3830,7 @@ void Stream::std_ios_base_clear(int value,bool reraise) {
 }   // namespace f3m_00bbd8d0
 
 // @f3 0x00ba9890
+// Proposed name (inferred, medium confidence): CRotTransform::RotateAxis
 #include <math.h>
 extern const double DAT_00e31f80;
 namespace f3m_00ba9890 {
@@ -4344,6 +4348,7 @@ Vector& Vector::FUN_00bb5fe0(const Vector& other) {
 }   // namespace f3m_00bb5fe0
 
 // @f3 0x00bb6720
+// Proposed name (inferred, low confidence): std::_Push_heap
 namespace f3m_00bb6720 {
 namespace task1840 {
 
@@ -4358,6 +4363,7 @@ void FUN_00bb6720(Entry* first,int hole,int top,Entry value,Less pred){
 }   // namespace f3m_00bb6720
 
 // @f3 0x00baf000
+// Proposed name (inferred, medium confidence): CIndexedGeometry::Transform
 #include <vector>
 namespace f3m_00baf000 {
 
@@ -4489,6 +4495,7 @@ Tree::Tree(unsigned int source):scaleX(1.0f),scaleY(1.0f),threshold(-1.0f),phase
 }   // namespace f3m_00bbeb20
 
 // @f3 0x00bba8a0
+// Proposed name (inferred, low confidence): std::_Sort
 namespace f3m_00bba8a0 {
 namespace SortBBA {
 struct Element {unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;};
@@ -5685,6 +5692,7 @@ void BranchLoader5b0::CTreeEngine_ParseBranchInfo(BinaryReader5b0* reader)
 }   // namespace f3m_00bbf5b0
 
 // @f3 0x00bb1460
+// Proposed name (inferred, low confidence): std::vector<>::operator=
 namespace f3m_00bb1460 {
 namespace vec16_bb1460 {
 
@@ -5739,6 +5747,7 @@ Vec16& Vec16::FUN_00bb1460(const Vec16& right)
 }   // namespace f3m_00bb1460
 
 // @f3 0x00bac000
+// Proposed name (inferred, medium confidence): CIdvBranch::BuildBlossomVectors
 #include <vector>
 
 namespace split_bac000 {
@@ -5765,6 +5774,7 @@ void __cdecl FUN_00bac000()
 }
 
 // @f3 0x00bba9f0
+// Proposed name (inferred, low confidence): std::vector<>::operator=
 #include <vector>
 namespace f3m_00bba9f0 {
 
@@ -6324,6 +6334,7 @@ object=new FUN_00bc4810(String(DAT_00ea7d00,153));
 }   // namespace f3m_00bbc300
 
 // @f3 0x00bafa00
+// Proposed name (inferred, low confidence): std::vector<unsigned short>::_Insert_n
 namespace f3m_00bafa00 {
 namespace w_bafa00 {
 class WordVector : public std::vector<unsigned short>
@@ -8399,6 +8410,7 @@ Owner_00bbd270* Owner_00bbd270::FUN_00bbd270()
 }   // namespace f3m_00bbd270
 
 // @f3 0x00ba3300
+// Proposed name (inferred, medium confidence): std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append
 #include <string>
 namespace f3m_00ba3300 {
 namespace f3m_00ba3300 {
@@ -9957,6 +9969,7 @@ f3m_00ba3850::String __cdecl FUN_00ba3850(const f3m_00ba3850::String& left, cons
 }
 
 // @f3 0x00ba3b70
+// Proposed name (inferred, medium confidence): std::runtime_error::~runtime_error
 #include <string>
 
 namespace f3m_00ba3b70 {
@@ -11227,6 +11240,7 @@ void __cdecl FUN_00baf710(Elem16* first, Elem16* last, Vec16& alloc, vec16_bb146
 }   // namespace f3m_00baf710
 
 // @f3 0x00ba2e70
+// Proposed name (inferred, medium confidence): std::basic_string<char,std::char_traits<char>,std::allocator<char> >::append
 namespace f3m_00ba2e70 {
 namespace Task2499 {
 extern "C" char* __cdecl FUN_00c01c20(char* pcDst, unsigned int uiDstSize, const char* pcSrc, unsigned int uiCount);
@@ -12704,6 +12718,7 @@ void S00bbda40::FUN_00bbda40(float a, float b)
 }   // namespace f3m_00bbda40
 
 // @f3 0x00baa4e0
+// Proposed name (inferred, medium confidence): CVec3::AngleBetween
 #include <math.h>
 namespace f3m_00baa4e0 {
 namespace task2888 {
@@ -14524,6 +14539,7 @@ void Vector::FUN_00bb1fd0(unsigned count,Entry value) {
 }   // namespace f3m_00bb1fd0
 
 // @f3 0x00bb36a0
+// Proposed name (inferred, low confidence): CLeafGeometry::InitLods
 namespace f3m_00bb36a0 {
 namespace Group3094 {
 void FUN_00c01e8b();
@@ -15221,6 +15237,7 @@ void FrondGeometryB2a70::FUN_00bb2a70(unsigned short n)
 }   // namespace f3m_00bb2a70
 
 // @f3 0x00bae4f0
+// Proposed name (inferred, medium confidence): CLightingEngine::ComputeLeafStaticLighting
 #include <vector>
 #include <math.h>
 
@@ -16535,6 +16552,7 @@ Iter Vec::FUN_00bb9c60(Iter where)
 }   // namespace f3m_00bb9c60
 
 // @f3 0x00ba2a00
+// Proposed name (inferred, medium confidence): CIndexedGeometry::GetNumStrips
 namespace f3m_00ba2a00 {
 namespace f3m_00ba2a00 {
 struct Owner {
@@ -16890,6 +16908,7 @@ FUN_00bb0700::FUN_00bb0700(void* s, unsigned char k) : Header(s,k) { try { } cat
 }   // namespace f3m_00bb0700
 
 // @f3 0x00bbd770
+// Proposed name (inferred, medium confidence): std::runtime_error::~runtime_error
 namespace f3m_00bbd770 {
 extern char off_00ea7084;                 // value ORIG stores at +0x00
 
@@ -17092,6 +17111,7 @@ void Ctx00ba9ed0::FUN_00ba9ed0()
 }   // namespace f3m_00ba9ed0
 
 // @f3 0x00bae210
+// Proposed name (inferred, medium confidence): CRotTransform::RotateY
 #include <math.h>
 extern double FUN_00e31f80;
 namespace f3m_00bae210 {
@@ -18809,6 +18829,7 @@ void QMesh::FUN_00bb2d40(const QMatrix& m)
 }   // namespace f3m_00bb2d40
 
 // @f3 0x00bb6e70
+// Proposed name (inferred, low confidence): std::_Adjust_heap
 namespace f3m_00bb6e70 {
 struct FUN_00bb5880
 {
@@ -19219,6 +19240,7 @@ void BranchNode::FUN_00baa6d0(BranchEntry* entry, float position, float factor, 
 }
 
 // @f3 0x00ba8680
+// Proposed name (inferred, medium confidence): CSpeedTreeRT::CSpeedTreeRT
 struct W474Vec3 { float x, y, z; };
 struct W474Shape { int f00; W474Vec3 vec; int f10; float f14; };
 struct W474Ref { void* owner; W474Vec3 vec; float f10; };
@@ -19536,6 +19558,7 @@ void Tree::FUN_00ba50e0(Output* out) {
 }   // namespace f3m_00ba50e0
 
 // @f3 0x00bab8d0
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <memory>
 namespace f3m_00bab8d0 {
 namespace sol_bab8 {
@@ -19599,6 +19622,7 @@ void Vector::FUN_00bab8d0(Iterator where,unsigned count,const Element& value){
 }   // namespace f3m_00bab8d0
 
 // @f3 0x00ba57f0
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 namespace sol_ba57 {
 struct Elem28 { int unk00, unk04, unk08, unk0C, unk10, unk14, unk18; };
 struct Iter28 { void* cont; Elem28* ptr; };
@@ -19725,6 +19749,7 @@ void FUN_00ba7d10(const float* position,const float* direction) {
 }
 
 // @f3 0x00ba6f70
+// Proposed name (inferred, medium confidence): CSpeedTreeRT::NotifyAllTreesOfEvent
 #include <vector>
 #include <string>
 #include <exception>
@@ -20355,6 +20380,7 @@ CSpeedTreeRT::CSpeedTreeRT()
 }
 
 // @f3 0x00bb19c0
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <memory>
 namespace f3m_00bb19c0 {
 namespace NativeInsert650 {
@@ -20976,6 +21002,7 @@ Element* __cdecl FUN_00bb0540(Element* first, Element* last, Element* dest, Allo
 }   // namespace f3m_00bb0540
 
 // @f3 0x00bbbc90
+// Proposed name (inferred, low confidence): std::_Uninit_move
 #include <vector>
 #include <memory>
 namespace f3m_00bbbc90 {
@@ -21025,6 +21052,7 @@ Outer* __cdecl FUN_00bbbc90(Outer* first, Outer* last, Outer* dest, Alloc& al,
 }   // namespace f3m_00bbbc90
 
 // @f3 0x00ba4f80
+// Proposed name (inferred, medium confidence): CSpeedTreeRT::GetLeafLodSizeAdjustments
 #include <string.h>
 #include <stdio.h>
 #include <stdarg.h>
@@ -21152,6 +21180,7 @@ const float* CSpeedTreeRT::FUN_00ba4f80()
 }
 
 // @f3 0x00bab620
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bab620 {
@@ -21231,6 +21260,7 @@ void Vec::FUN_00bab620(iterator _Where, size_type _Count, const Elem& _Val)
 }   // namespace f3m_00bab620
 
 // @f3 0x00bb5950
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bb5950 {
@@ -21310,6 +21340,7 @@ void Vec::FUN_00bb5950(iterator _Where, size_type _Count, const Elem& _Val)
 }   // namespace f3m_00bb5950
 
 // @f3 0x00bba4e0
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bba4e0 {
@@ -22349,6 +22380,7 @@ void CSpeedTreeRT::FUN_00ba6500(int method)
 }
 
 // @f3 0x00ba67f0
+// Proposed name (inferred, medium confidence): CSpeedTreeRT::SetNumWindMatrices
 #include <string>
 #include <exception>
 #include <stdio.h>
@@ -22673,6 +22705,7 @@ void Tree::CSpeedTreeRT_ComputeLodLevel() {
 }   // namespace f3m_00ba6a30
 
 // @f3 0x00bb9a30
+// Proposed name (inferred, low confidence): std::vector<>::vector
 #include <memory>
 namespace f3m_00bb9a30 {
 void __cdecl FUN_00c01e8b();
@@ -22843,6 +22876,7 @@ bool Tree::FUN_00ba8fd0(const char* filename) {
 }
 
 // @f3 0x00bb9260
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <string>
 #include <memory>
 #include <iterator>

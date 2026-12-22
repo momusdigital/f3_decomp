@@ -1931,6 +1931,7 @@ struct bhkUnaryActionS
     void FUN_00c86940(hkpActionS* action);
 };
 // @f3 0x008f8a00
+// Proposed name (inferred, medium confidence): bhkUnaryAction::ProcessEntity
 struct F3ActionView
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;

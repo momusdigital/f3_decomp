@@ -8062,6 +8062,7 @@ void FUN_0066e530() {
 }   // namespace f3m_0066e530
 
 // @f3 0x0066a6c0
+// Proposed name (inferred, medium confidence): PlayerNameEntryMenu::DoIdle
 namespace PendingString {
 extern char* DAT_01077410;
 extern unsigned short DAT_01077414;
@@ -18724,6 +18725,7 @@ void MenuAction6798::FUN_00679820()
 }   // namespace f3m_00679820
 
 // @f3 0x0066d560
+// Proposed name (inferred, low confidence): RaceSexMenu::OnFaceSliderChange
 extern const double DAT_00dc2d10;
 namespace f3m_0066d560 {
 namespace Slot1State66 {
@@ -43326,7 +43328,7 @@ void __cdecl FUN_0067d410(Tile67d* tile, Item67d* item)
 }
 
 // @f3 0x0067f3e0
-// Only jumps to ListBox<StartMenu::Option *>::~ListBox<StartMenu::Option *> (0x0067f130).
+// Only jumps to 0x0067f130.
 namespace f3m_0067f3e0 {
 namespace f3m_0067f3e0 {
 struct Obj {

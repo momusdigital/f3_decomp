@@ -710,6 +710,7 @@ struct S00d454c0_Owner
     void FUN_00d454c0(CdBody* bodyA, CdBody* bodyB, S00d454c0_Input* input, S00d454c0_Result* result);
 };
 // @f3 0x009d3610
+// Proposed name (inferred, medium confidence): hkpBvAgent::processCollision
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0116913c;
 

@@ -2942,6 +2942,7 @@ void Effect::FUN_006ba9d0(void* argument)
 }   // namespace f3m_006ba9d0
 
 // @f3 0x006a8f30
+// Proposed name (inferred, medium confidence): MobileObject::DeleteCurrentProcess
 namespace f3m_006a8f30 {
 namespace f3_006a8f30 {
 struct Owner {
@@ -4170,6 +4171,7 @@ public:
 void BSSimpleArray<NiPointer<ParticleShaderProperty>,1024>::FUN_006b5840(){this->BSSimpleArray::~BSSimpleArray();}
 
 // @f3 0x006b9db0
+// Proposed name (inferred, medium confidence): ScriptEffect::ScriptEffect
 extern char DAT_00e0c0fc;
 namespace f3m_006b9db0 {
 namespace Task0558 {
@@ -5285,6 +5287,7 @@ unsigned short Owner::FUN_006b9fe0(int arg){
 }
 
 // @f3 0x006a8d30
+// Proposed name (inferred, medium confidence): bhkCharacterControllerCinfo::SetPosition
 namespace f3m_006a8d30 {
 struct Vector8d30 { float x; float y; float z; void FUN_006a8d30(const Vector8d30*); };
 void Vector8d30::FUN_006a8d30(const Vector8d30* source) { x=(float)(source->x*0.1428767293691635); y=(float)(source->y*0.1428767293691635); z=(float)(source->z*0.1428767293691635); }
@@ -11442,6 +11445,7 @@ void Owner::FUN_006a7130(void* arg){ActiveEffect_LoadGame(arg);DAT_01079ca4->FUN
 }   // namespace f3m_006a7130
 
 // @f3 0x006ad910
+// Proposed name (inferred, medium confidence): bhkCharacterController::GetCollisionGroup
 namespace f3m_006ad910 {
 struct FlagsRecord {
  int unk00;
@@ -17655,6 +17659,7 @@ void ActiveEffect::FUN_006a85b0(ActiveEffect* apTarget)
 }   // namespace f3m_006a85b0
 
 // @f3 0x006a8f80
+// Proposed name (inferred, medium confidence): bhkCharacterController::SetQuickSimulate
 namespace f3m_006a8f80 {
 namespace F3_6a8f80 {
 struct Obj { char pad[0x294]; unsigned flags; void FUN_006a8f80(bool); };

@@ -41031,6 +41031,7 @@ void Owner::FUN_00456f20() {
 }   // namespace f3m_00456f20
 
 // @f3 0x00458950
+// Proposed name (inferred, medium confidence): NiFixedString::NiFixedString
 extern char* DAT_00e207a8;
 namespace f3m_00458950 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);

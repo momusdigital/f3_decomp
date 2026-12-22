@@ -719,6 +719,7 @@ FUN_005fd6d0::FUN_005fd6d0(PVRef* apObj)
 }   // namespace f3m_005fd6d0
 
 // @f3 0x005ebf90
+// Proposed name (inferred, medium confidence): PathingSolution::AddVirtualPathingNode
 inline void* operator new(unsigned int, void* where) { return where; }
 inline void operator delete(void*, void*) {}
 
@@ -1862,6 +1863,7 @@ void CodexFortyArray::FUN_005ecef0(CodexFortyArray* destination) {
 }   // namespace f3m_005ecef0
 
 // @f3 0x005e4ce0
+// Proposed name (inferred, medium confidence): NavMeshObstacleManager::GetTaskForNavMesh
 namespace f3m_005e4ce0 {
 namespace match5e4ce0 {
 struct Input5e4ce0 {unsigned key;};
@@ -2082,6 +2084,7 @@ void Obj::FUN_005e6170() {
 }   // namespace f3m_005e6170
 
 // @f3 0x005f8210
+// Proposed name (inferred, medium confidence): Pathing::Pathfind
 namespace f3m_005f8210 {
 namespace match5f8210 {
 struct Temporary5f8210 {
@@ -3101,6 +3104,7 @@ void Owner::FUN_005fe150(Stream* stream){stream->FUN_006e1830(this,1,0);stream->
 }   // namespace f3m_005fe150
 
 // @f3 0x005ebf20
+// Proposed name (inferred, medium confidence): PathingSolution::AddVirtualPathingNode
 namespace f3m_005ebf20 {
 typedef unsigned size_t;
 inline void* operator new(size_t,void* destination){return destination;}
@@ -3893,6 +3897,7 @@ FUN_005e6ef0::~FUN_005e6ef0()
 }   // namespace f3m_005e6ef0
 
 // @f3 0x005f3bc0
+// Proposed name (inferred, low confidence): BSSimpleArray<PathingCoverLocation,1024>::Clear
 extern int DAT_00dc4dc0;
 namespace f3m_005f3bc0 {
 
@@ -4577,6 +4582,7 @@ bool Cls005ead50::FUN_005ead50(int a1, int a2, int a3, PV005ead50* pv, unsigned 
 }   // namespace f3m_005ead50
 
 // @f3 0x005f24b0
+// Proposed name (inferred, medium confidence): BSSimpleArray<PathingCoverLocation,1024>::_DestructItems
 extern int DAT_00dc4dc0;
 namespace f3m_005f24b0 {
 void __stdcall FUN_005f24b0(void* apFirst, unsigned int aiCount) {
@@ -5228,6 +5234,7 @@ void FNVStandin::FUN_005f1490(int newValue)
 }   // namespace f3m_005f1490
 
 // @f3 0x005f1300
+// Proposed name (inferred, medium confidence): NiPointer<PathingAvoidNodeArray>::operator=
 #include <windows.h>
 namespace f3m_005f1300 {
 
@@ -6050,6 +6057,7 @@ FUN_005ffa60::FUN_005ffa60(int value): unk10(0) {
 }   // namespace f3m_005ffa60
 
 // @f3 0x005f43c0
+// Proposed name (inferred, medium confidence): BSScrapArray<PathingNode *,1024>::BSScrapArray<PathingNode *,1024>
 namespace f3m_005f43c0 {
 namespace Scrap43C0 {
 struct Heap { void* FUN_0086bcb0(); }; extern Heap DAT_01090a78;
@@ -6344,6 +6352,7 @@ FUN_005e7610::FUN_005e7610() {
 }
 
 // @f3 0x005fd3e0
+// Proposed name (inferred, medium confidence): BSScrapArray<NavMeshInfo const *,1024>::BSScrapArray<NavMeshInfo const *,1024>
 namespace f3m_005fd3e0 {
 namespace Task1584 {
 struct Heap {void* FUN_0086bcb0();};extern Heap DAT_01090a78;
@@ -8953,6 +8962,7 @@ bool FUN_005f3f90(Loc* a1, Loc* a2, PathBuildObj* out, int a4, float f, int a6, 
 }   // namespace f3m_005f3f90
 
 // @f3 0x005fc160
+// Proposed name (inferred, medium confidence): PathingAvoidNodeArray::ComputeCenter
 struct NormalProxy {
     float FUN_00457910();
 };
@@ -9267,6 +9277,7 @@ bool ThisCls::FUN_005ee080(ArgObj* a0, ArgObj* a1, PathingLocation* apOutLocatio
 }
 
 // @f3 0x005e4890
+// Proposed name (inferred, medium confidence): NavMeshObstacleManager::CreateBoundingBox3DNode
 namespace f3m_005e4890 {
 namespace f3m_005e4890 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -13857,6 +13868,7 @@ void Builder::FUN_005e1810() {
 }   // namespace f3m_005e1810
 
 // @f3 0x005fb040
+// Proposed name (inferred, medium confidence): Pathing::BuildFleePath
 namespace f3m_005fb040 {
 namespace path3108 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
@@ -20143,6 +20155,7 @@ bool Owner::FUN_005fe3c0(GridOwner* owner)
 }   // namespace f3m_005fe3c0
 
 // @f3 0x005eada0
+// Proposed name (inferred, medium confidence): PathBuilder::FindNavMeshRoute
 namespace f3m_005eada0 {
 namespace nav5eada0 {
 struct RefCounted {
@@ -24514,6 +24527,7 @@ f3m_005f27d0::Vec3 __cdecl FUN_005f27d0(float angle, const f3m_005f27d0::PathPoi
 }   // namespace f3m_005f27d0
 
 // @f3 0x005efdd0
+// Proposed name (inferred, medium confidence): PathBuilder::BuildPathFromNavMeshSearchGoal
 namespace f3m_005efdd0 {
 extern void* DAT_00dc4dc0[];
 extern const float DAT_00e01370 = -64.0f;
@@ -26421,6 +26435,7 @@ bool FUN_005f8280(FullRequest* request,Output* output) {
 }
 
 // @f3 0x005eee90
+// Proposed name (inferred, medium confidence): PathBuilder::BuildPathBetweenNodes
 namespace f3m_005eee90 {
 
 extern bool DAT_01074858;

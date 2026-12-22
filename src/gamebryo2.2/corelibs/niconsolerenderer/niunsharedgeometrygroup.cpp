@@ -444,6 +444,7 @@ class NiUnsharedGeometryGroupE94
 
 // Creates a D3D vertex buffer sized for the stream and returns a new NiVBChipE94 wrapping it with the given size and owning stream.
 // @f3 0x0089a4e0
+// Proposed name (inferred, medium confidence): NiUnsharedGeometryGroup::CreateChip
 NiVBChipE94* NiUnsharedGeometryGroupE94::FUN_00e94e30(NiBuffDataE94* pkBuffData, unsigned int uiStream)
 {
     unsigned int uiVertexCount = pkBuffData->m_uiVertexCount;

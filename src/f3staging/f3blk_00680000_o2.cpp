@@ -3052,6 +3052,7 @@ fail:
 }
 
 // @f3 0x00689650
+// Proposed name (inferred, medium confidence): SurgeryMenu::IsCursorInFlesh
 #include <math.h>
 
 extern const char* DAT_00e207a8;
@@ -6072,6 +6073,7 @@ void __thiscall FUN_00697300_Obj::FUN_00697300(unsigned int* values) {
 }   // namespace f3m_00697300
 
 // @f3 0x0069b330
+// Proposed name (inferred, medium confidence): FORenderedMenuRaceSex::UpdateFakeDistort
 #include <stdlib.h>
 namespace f3m_0069b330 {
 namespace N69B330 {extern float DAT_01077844;extern int DAT_0107781c;struct Owner{
@@ -6870,6 +6872,7 @@ void Object::FUN_006973f0(int axis,float lo,float hi){lower[axis]=lo;upper[axis]
 }   // namespace f3m_006973f0
 
 // @f3 0x006862f0
+// Proposed name (inferred, medium confidence): StatsMenu::DoIdle
 namespace f3m_006862f0 {
 extern unsigned long (__stdcall* const DAT_00d9b090)();
 namespace UpdateTerminal{struct Tile{float FUN_00becf40(unsigned);};struct State{
@@ -8939,6 +8942,7 @@ void Q68de70::FUN_0068de70(int mode, int unused)
 }   // namespace f3m_0068de70
 
 // @f3 0x0068ce90
+// Proposed name (inferred, medium confidence): TextEditMenu::DoClick
 namespace q116 {
 struct QT { void FUN_00bee190(unsigned int id, float value, bool propagate); };
 struct QM { int vtbl; QT* tile; void FUN_00bfc470(); };
@@ -13333,6 +13337,7 @@ Tile* ListBox::FUN_00694bf0(void* data, const char* text, void* after, const cha
 }
 
 // @f3 0x006849e0
+// Proposed name (inferred, medium confidence): StatsMenu::SetIconAndDescription
 extern char DAT_00e06884[], DAT_00e03f88[], DAT_00e04748[], DAT_00e0473c[];
 namespace f3m_006849e0 {
 struct TileX {
@@ -17655,6 +17660,7 @@ void StartMenu::FUN_00682fd0(int reason, Tile* clicked)
 }
 
 // @f3 0x0068eb40
+// Proposed name (inferred, medium confidence): VATSMenu::GetScreenPlaneProjectionMatrix
 namespace n68eb40 {
 struct Vec3 {
     float x, y, z;
@@ -21029,6 +21035,7 @@ void VATSEffect::FUN_0069f8d0()
 }
 
 // @f3 0x00684b50
+// Proposed name (inferred, medium confidence): StatsMenu::SetIconAndDescription
 #include <math.h>
 namespace f3m_00684b50 {
 namespace w684b50 {
@@ -21463,6 +21470,7 @@ void __cdecl FUN_00680ee0()
 }   // namespace f3m_00680ee0
 
 // @f3 0x0068daa0
+// Proposed name (inferred, medium confidence): bhkPickData::SetFrom
 extern const double DAT_00dbe7c0;
 namespace f3m_0068daa0 {
 namespace SetHavokVectorA {
@@ -32713,6 +32721,7 @@ if(DAT_010772f8 && !DAT_010772f8->disabled)FUN_00619330(normalized(x,DAT_00f4cc4
 }
 
 // @f3 0x0068ce20
+// Proposed name (inferred, medium confidence): TextEditMenu::DoKey
 namespace f3m_0068ce20 {
 namespace Event68ce20 {
 struct Tile {bool FUN_00becf80(int);};struct Controller {bool FUN_0061e7a0();void FUN_00625640(unsigned);};

@@ -1382,6 +1382,7 @@ int ShaderSelector::FUN_00b5c2c0(NiGeometry* geom, ShadowSceneLight* light, unsi
 }   // namespace f3m_00b5c2c0
 
 // @f3 0x00b50e50
+// Proposed name (inferred, medium confidence): ParallaxShader::LoadPixelShaders
 extern int DAT_0116efb0;
 namespace f3m_00b50e50 {
 extern "C" void* __cdecl memset(void*, int, unsigned int);
@@ -4558,6 +4559,7 @@ int Shader::FUN_00b5f310(NiGeometry* geom, ShadowSceneLight* light, unsigned sho
 }   // namespace f3m_00b5f310
 
 // @f3 0x00b583a0
+// Proposed name (inferred, low confidence): SpeedTreeBranchShader::CreateConstantMaps
 namespace f3m_00b583a0 {
 namespace task0250 {
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -4992,6 +4994,7 @@ FUN_00b45d40::FUN_00b45d40(Source* src, int argValue, bool flag)
 }
 
 // @f3 0x00b5a2a0
+// Proposed name (inferred, medium confidence): BSCubeMapCamera::~BSCubeMapCamera
 namespace f3m_00b5a2a0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -12701,6 +12704,7 @@ FUN_00b472a0_cls* FUN_00b47a30()
 }   // namespace f3m_00b47a30
 
 // @f3 0x00b440d0
+// Proposed name (inferred, medium confidence): BoltShaderProperty::CreateClone
 namespace f3m_00b440d0 {
 void* FUN_0089eb90(unsigned int size);
 

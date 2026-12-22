@@ -1053,6 +1053,7 @@ void BvTreeAgent::hkpBvTreeAgent_processCollision( const CdBody& bodyA, const Cd
 }   // namespace f3m_009b8ba0
 
 // @f3 0x009a2680
+// Proposed name (inferred, medium confidence): hkpCapsuleShape::getAabbImpl
 namespace f3m_009a2680 {
 typedef float hkReal;
 namespace n9a2680 {
@@ -1642,6 +1643,7 @@ void ListAgent::hkpListAgent_processCollision(const CdBody& bodyA, const CdBody&
 }   // namespace f3m_009bede0
 
 // @f3 0x009a3110
+// Proposed name (inferred, medium confidence): hkDisplayCapsule::buildGeometry
 #include <math.h>
 namespace f3m_009a3110 {
 // 0x009a3110: display capsule, build geometry (x87 build of the visualisation library).
@@ -5647,6 +5649,7 @@ void f3m_009a4d00_call( hkSimplexSolverInfo& info, const hkpSurfaceConstraintInf
 }   // namespace f3m_009a4d00
 
 // @f3 0x009a0160
+// Proposed name (inferred, medium confidence): hkpTriangleShape::weldContactPointImpl
 // 0x009a0160: Havok 5.5.0 hkpTriangleShape::weldContactPointImpl (hkpCollide.lib, hkpTriangleShape.obj).
 // Written from the SDK's hybrid records on the SDK's own FPU inline definitions; the unmodified source gives the
 // release library's 2141 bytes (hkcheck MATCH). The game's copy differs from that SDK build in one statement:

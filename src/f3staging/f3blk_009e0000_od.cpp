@@ -718,6 +718,7 @@ void hkpTransformShape::FUN_009ed620(const unsigned short* ids, int numIds, hkVe
 }   // namespace f3m_009ed620
 
 // @f3 0x009e3e00
+// Proposed name (inferred, medium confidence): hkpExtendedMeshShape::getChildShape
 #include <stddef.h>
 extern float DAT_00f7ad9c;
 extern int DAT_00e35ff4;
@@ -1024,6 +1025,7 @@ const EmsShape* ExtendedMeshShape::FUN_009e3e00(unsigned int key, void* buffer) 
 }   // namespace f3m_009e3e00
 
 // @f3 0x009fa0a0
+// Proposed name (inferred, low confidence): buildJacobianFromTwistLimitAtom
 #include <math.h>
 namespace f3m_009fa0a0 {
 // Havok 5.5 bulidJacobianFromTwistLimitAtom (hkpBuildJacobianFromAtoms.cpp, static). Layouts from the Havok 5.5
@@ -1578,6 +1580,7 @@ void S009f6cd0_Self::FUN_009f6cd0(S009f6cd0_Param* param)
 }   // namespace f3m_009f6cd0
 
 // @f3 0x009eaf10
+// Proposed name (inferred, medium confidence): getMeanAndCovariance
 // 0x009eaf10: getMeanAndCovariance(const hkReal* vertexArray, int numVertices, int striding, hkMatrix3& cov,
 // hkVector4& mu, hkBool perturb) of Havok 5.5.0 (hkpInternal, hkpGeometryUtility.cpp; compiled with /MT /Ox /Ob1
 // /Oi /Ot /GF /GS-), a file-local (static) function.
@@ -2879,6 +2882,7 @@ void S9f1730_Self::FUN_009f1730(S9f1730_World* world)
 }   // namespace f3m_009f1730
 
 // @f3 0x009fac30
+// Proposed name (inferred, low confidence): buildJacobianFromRagdollMotorAtom
 namespace f3m_009fac30 {
 // 0x009fac30: buildJacobianFromRagdollMotorAtom(const hkpRagdollMotorConstraintAtom& atom, const hkpConstraintQueryIn& in,
 // const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out) of Havok 5.5.0 (hkpConstraintSolver,

@@ -71,6 +71,7 @@ void* C_008be140::FUN_008be140(unsigned char f)
 }
 
 struct C_008c1530 { void* FUN_008c1530(unsigned char f); };
+// Proposed name (inferred, medium confidence): NiSequenceStreamHelper::ScalarDeletingDestructor
 void* C_008c1530::FUN_008c1530(unsigned char f)
 {
     FUN_00824ed0(this);
@@ -88,6 +89,7 @@ void* C_008e8b10::FUN_008e8b10(unsigned char f)
 }
 
 struct C_00945050 { void* FUN_00945050(unsigned char f); };
+// Proposed name (inferred, medium confidence): bhkPoseArray::ScalarDeletingDestructor
 void* C_00945050::FUN_00945050(unsigned char f)
 {
     FUN_00944de0(this);

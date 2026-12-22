@@ -2941,6 +2941,7 @@ hkBool hkpGeomConvexHullBuilder::PlaneAndPoints::findPair( hkpGeomEdge* edgeBase
 }
 
 // @f3 0x00a5a490
+// Proposed name (inferred, medium confidence): hkpGeomConvexHullBuilder::generateHullFromPlanarPoints
 // FUN_00a5a490 = Havok 5.5.0 hkpGeomConvexHullBuilder::generateHullFromPlanarPoints (hkpInternal.lib, hkpGeomConvexHullBuilder.obj).
 // Written from the Havok 5.5.0 SDK headers, the pdb type records and the hybrid library object's debug records,
 // cut to one file with hktrim.py. The one same-object callee, getPseudoAngle (line 229),

@@ -117,7 +117,7 @@ void __cdecl FUN_00a48560()
 
 void __cdecl FUN_00a57ad0();
 // @fnv 0x00a48570
-// Only jumps to BSSimpleArrayRefCounted<PathingAvoidNode>::~BSSimpleArrayRefCounted (0x006018f0).
+// Only jumps to 0x006018f0.
 void __cdecl FUN_00a48570()
 {
     FUN_00a57ad0();

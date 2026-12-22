@@ -1259,6 +1259,7 @@ FUN_00886df0::FUN_00886df0(unsigned int a)
 }   // namespace f3m_00886df0
 
 // @f3 0x008866f0
+// Proposed name (inferred, medium confidence): NiD3DPass::SetVertexShader
 namespace f3m_008866f0 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
@@ -1378,6 +1379,7 @@ bool __stdcall FUN_0089ba60(Obj89ba60* object) {
 }
 
 // @f3 0x0088b900
+// Proposed name (inferred, low confidence): NiDX9TextureManager::PrepareTextureForRendering
 namespace f3m_0088b900 {
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);

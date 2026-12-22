@@ -1784,6 +1784,7 @@ empty:
 }
 
 // @f3 0x004932b0
+// Proposed name (inferred, medium confidence): BSRenderState::RestoreUserClipPlaneEnables
 namespace Counter301 { extern unsigned int DAT_01175a9c; }
 void __cdecl FUN_00b0ded0(unsigned int a, unsigned int b, unsigned int c, unsigned int d,
                          unsigned int e, unsigned int f, unsigned int g);
@@ -12494,6 +12495,7 @@ bool Region::FUN_0049eb40(File* file)
 }
 
 // @f3 0x0049ffc0
+// Proposed name (inferred, medium confidence): TESRegionDataManager::LoadRegionData
 #include <string.h>
 namespace f3m_0049ffc0 {
 

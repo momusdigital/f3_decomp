@@ -1454,6 +1454,7 @@ FUN_00b30b60::FUN_00b30b60() : m_7c(3)
 }   // namespace f3m_00b30b60
 
 // @f3 0x00b20210
+// Proposed name (inferred, medium confidence): ShadowSceneLight::CubeFaceFrustumFrustumIntersection
 extern __declspec(thread) int g_tls_298;
 namespace f3m_00b20210 {
 namespace task1269 {

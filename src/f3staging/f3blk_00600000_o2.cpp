@@ -5478,6 +5478,7 @@ FUN_00610040::FUN_00610040(const FUN_005fc3f0& other) {
 }   // namespace f3m_00610040
 
 // @f3 0x006100c0
+// Proposed name (inferred, medium confidence): VirtualPathingNode::VirtualPathingNode
 namespace f3m_006100c0 {
 namespace Path0544 {
 struct FUN_005fc3f0 {
@@ -5574,6 +5575,7 @@ void __cdecl FUN_00619d60()
 }
 
 // @f3 0x006176d0
+// Proposed name (inferred, medium confidence): AnimatingText::Initialize
 extern int DAT_00f6a210, DAT_00f6a214, DAT_00f6a218;
 namespace f3m_006176d0 {
 struct Init6176 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; unsigned char unk28; unsigned char unk29; void FUN_006176d0(); };
@@ -8871,6 +8873,7 @@ void FUN_0061b6d0(int key) {
 }   // namespace f3m_0061b6d0
 
 // @f3 0x00604ec0
+// Proposed name (inferred, medium confidence): PathingSolution::GetSegmentLength
 #include <math.h>
 namespace f3m_00604ec0 {
 struct Point604EC0 {float x,y,z;Point604EC0 operator-(Point604EC0 other) const {Point604EC0 a=*this;Point604EC0 result;result.x=a.x-other.x;result.y=a.y-other.y;result.z=a.z-other.z;return result;} };

@@ -308,6 +308,7 @@ void __cdecl FUN_006d1930(unsigned int first, unsigned int last) {
 }
 
 // @f3 0x006d47a0
+// Proposed name (inferred, low confidence): BGSSaveLoadManager::GetFullPath
 extern "C" int __cdecl strcat_s(char*,unsigned int,const char*);
 extern const char DAT_00e0f198[];
 struct FUN_006d47a0 {
@@ -5372,6 +5373,7 @@ void* __cdecl FUN_006d2af0(q96b::QStream* stream, int value, unsigned int width,
 }
 
 // @f3 0x006c0c00
+// Proposed name (inferred, medium confidence): CBSAStream::Read
 namespace f3m_006c0c00 {
 namespace f3m_6c0c00 {
 extern "C" __declspec(dllimport) void __stdcall fnv_EnterCriticalSection(void* section);
@@ -10353,6 +10355,7 @@ void FUN_006db460_Class::FUN_006db460(const void* param2, unsigned param3) {
 }   // namespace f3m_006db460
 
 // @f3 0x006c0b30
+// Proposed name (inferred, medium confidence): CBSAStream::CBSAStream
 namespace f3m_006c0b30 {
 namespace task1740 {
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(void*);

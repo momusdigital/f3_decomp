@@ -3,6 +3,7 @@
 #include "../../include/layout_support.h"
 
 // @f3 0x00a02bf0
+// Proposed name (inferred, medium confidence): calcComPoseUsingHierarchy
 namespace f3m_00a02bf0 {
 // 0x00a02bf0: per body of a keyframed ragdoll hierarchy, the desired world transform from the parent's desired
 // transform and the local pose, blended toward the parent's actual rigid body by the control data's hierarchy gain,

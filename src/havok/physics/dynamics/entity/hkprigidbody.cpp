@@ -2245,6 +2245,7 @@ extern void __cdecl NotifyEntityRemoved(World* world, Entity* entity);
 
 // Processes an entity by dispatching an operation, updating the world manager, and handling post-processing callbacks based on world state.
 // @f3 0x0090d520
+// Proposed name (inferred, medium confidence): hkpRigidBody::updateBroadphaseAndResetCollisionInformationOfWarpedBody
 struct ManagerFix;
 struct FlagByte
 {

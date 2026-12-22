@@ -15,6 +15,7 @@ extern int DAT_0109b72c;
 
 // Allocates a 0x1c-byte NiProperty, constructs it, sets a short field at offset 0x18 to 8 and installs the vtable, returning the object or null.
 // @f3 0x008260d0
+// Proposed name (inferred, medium confidence): NiAlphaProperty::CreateObject
 extern int FUN_00db7534;
 NiProperty* FUN_00a5f280()
 {

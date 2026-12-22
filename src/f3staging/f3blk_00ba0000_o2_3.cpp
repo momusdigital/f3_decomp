@@ -55,6 +55,7 @@ void Light::FUN_00baea20(Parser* p) {
 }   // namespace f3m_00baea20
 
 // @f3 0x00bb1730
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bb1730 {

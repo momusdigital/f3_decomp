@@ -163,6 +163,7 @@ void NiPSysAirFieldModifier::FUN_00ad0800(ViewerStrings* strings)
 }   // namespace f3m_00ad0800
 
 // @f3 0x00adec60
+// Proposed name (inferred, low confidence): TallGrassShaderProperty::GetRenderPasses
 #include <intrin.h>
 extern volatile unsigned int DAT_01179af4;
 extern unsigned char DAT_0116f43c, DAT_0116f217, DAT_0116f20e;
@@ -627,6 +628,7 @@ void NiPSysModifierShell::FUN_00ac60d0(ViewerStrings* strings)
 }   // namespace f3m_00ac60d0
 
 // @f3 0x00adbe10
+// Proposed name (inferred, medium confidence): BSShaderManager::RenderDebugTexture
 #include <intrin.h>
 extern "C" const unsigned int _tls_index;
 struct State23 {

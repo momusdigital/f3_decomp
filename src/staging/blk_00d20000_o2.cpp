@@ -1363,6 +1363,7 @@ struct FUN_00d21930 : Base {
 };
 // Constructs the object by forwarding a and b to the Base constructor and setting m_8 to 6.
 // @f3 0x0099e130
+// Proposed name (inferred, medium confidence): hkpFixedRigidMotion::hkpFixedRigidMotion
 extern int DAT_012698ec;
 FUN_00d21930::FUN_00d21930(int a, int b) : Base(a, b)
 {
@@ -1390,6 +1391,7 @@ struct FUN_00d219e0_cls
 };
 // Walks both linked lists to their tails, stores each tail and the head's unk04 in the object, and sets unk04 to 1.
 // @fnv 0x00d219e0
+// Proposed name (inferred, medium confidence): hkpFirstCdBodyPairCollector::addCdBodyPair
 void __thiscall FUN_00d219e0_cls::SetLists(FUN_00d219e0_node* pFirstList, FUN_00d219e0_node* pSecondList)
 {
     FUN_00d219e0_node* pTail = pFirstList;

@@ -9793,6 +9793,7 @@ void Ref4e7fa0::FUN_004e7fa0()
 }   // namespace f3m_004e7fa0
 
 // @f3 0x004e6300
+// Proposed name (inferred, medium confidence): bhkRigidBody::SethkMaxLinearVelocity
 namespace f3m_004e6300 {
 struct Value893 { void FUN_0090aba0(float* value); };
 struct Child893 {
@@ -10557,6 +10558,7 @@ FUN_004e91f0::~FUN_004e91f0()
 }   // namespace f3m_004e91f0
 
 // @f3 0x004e5db0
+// Proposed name (inferred, medium confidence): NI2HK
 namespace f3m_004e5db0 {
 namespace f3m_004e5db0 {
 struct V3 { float x, y, z; };
@@ -45978,6 +45980,7 @@ const char* Form_4e6770::FUN_004e6770()
 }
 
 // @f3 0x004e7e60
+// Proposed name (inferred, medium confidence): TESObjectREFR::GetDeltaForAngle
 namespace f3m_004e7e60 {
 float __cdecl FUN_00475910(float value);
 

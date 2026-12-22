@@ -4305,6 +4305,7 @@ void WaveController::FUN_00bea370(int channel, short* output, unsigned int delta
 }   // namespace f3m_00bea370
 
 // @f3 0x00be11a0
+// Proposed name (inferred, low confidence): std::vector<unsigned int>::operator=
 namespace Task0588 {
 struct Heap { void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -4344,6 +4345,7 @@ UIntVector& UIntVector::FUN_00be11a0(const UIntVector& right) {
 }
 
 // @f3 0x00be1040
+// Proposed name (inferred, low confidence): std::vector<>::operator=
 #include <vector>
 namespace f3m_00be1040 {
 namespace f3m_00be1040 {
@@ -6704,6 +6706,7 @@ FUN_00ab54f0* FontAtlasFactory::FUN_00bf57d0() {
 }   // namespace f3m_00bf57d0
 
 // @f3 0x00be8d40
+// Proposed name (inferred, medium confidence): Controls::SaveControls
 extern char DAT_0116d880[];
 extern const char* DAT_0106ce10;
 extern const char* FUN_00f6dd94;
@@ -11689,6 +11692,7 @@ FUN_00bfb3a0::FUN_00bfb3a0(){
 }   // namespace f3m_00bfb3a0
 
 // @f3 0x00be6ea0
+// Proposed name (inferred, medium confidence): std::use_facet<std::ctype<char> >
 #include <locale>
 namespace f3m_00be6ea0 {
 const std::ctype<char>& FUN_00be6ea0(const std::locale& loc) {
@@ -17914,6 +17918,7 @@ LayoutLine* FUN_00bf60e0::FUN_00bf65f0(LayoutItem* apItem, bool start) {
 }
 
 // @f3 0x00be9e80
+// Proposed name (inferred, medium confidence): Controls::Controls
 #include <windows.h>
 #include <string.h>
 namespace task1968 {
@@ -27826,6 +27831,7 @@ void FUN_00be1b40(Entry* first,Entry* last,const Entry& value){for(;first!=last;
 }   // namespace f3m_00be1b40
 
 // @f3 0x00bfe890
+// Proposed name (inferred, medium confidence): TileText::Init
 namespace f3m_00bfe890 {
 namespace Worker2518 {
 struct Tile;
@@ -28414,6 +28420,7 @@ FUN_00bf0f90::~FUN_00bf0f90()
 }
 
 // @f3 0x00bfc100
+// Proposed name (inferred, medium confidence): TileMenu::Init
 namespace f3m_00bfc100 {
 struct MenuTile2535 {
 unsigned int unk00;
@@ -39486,6 +39493,7 @@ void TileValue::FUN_00beaf40(int type, float val) {
 }
 
 // @f3 0x00be32c0
+// Proposed name (inferred, low confidence): std::vector<>::resize
 #include <vector>
 namespace f3m_00be32c0 {
 
@@ -40536,6 +40544,7 @@ bool Tile::FUN_00beaca0(int trait)
 }
 
 // @f3 0x00be55d0
+// Proposed name (inferred, medium confidence): std::ios_base::~ios_base
 namespace f3m_00be55d0 {
 extern const void* DAT_00ea9244;
 void __cdecl FUN_00bff70a(void* obj);
@@ -41295,6 +41304,7 @@ void FUN_00bf1040::FUN_00bef620()
 }
 
 // @f3 0x00be31a0
+// Proposed name (inferred, low confidence): std::vector<>::resize
 namespace f3m_00be31a0 {
 namespace f3m_00be31a0
 {
@@ -42081,6 +42091,7 @@ NiNode* TileImage::FUN_00bfd920()
 }
 
 // @f3 0x00be97a0
+// Proposed name (inferred, medium confidence): Controls::GetUserAction
 namespace f3m_00be97a0 {
 extern bool DAT_011795c0;
 extern volatile int DAT_011795a4;
@@ -44132,6 +44143,7 @@ bool FUN_00bfbad0(S00bfbad0_NiNode* node, const char* text, int offset, float li
 }
 
 // @f3 0x00be2450
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 namespace f3m_00be2450 {
@@ -44223,6 +44235,7 @@ void EntryVector::FUN_00be2450(iterator where, size_type count, const Entry& val
 }   // namespace f3m_00be2450
 
 // @f3 0x00be0a80
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 namespace f3m_00be0a80 {
 namespace f3m_00be0a80 {
@@ -44310,6 +44323,7 @@ void EntryVector::FUN_00be0a80(iterator where, size_type count, const Entry& val
 }   // namespace f3m_00be0a80
 
 // @f3 0x00be0810
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 namespace f3m_00be0810 {
 namespace insert_be0810 {
@@ -44482,6 +44496,7 @@ void __cdecl FUN_00be0f20(Elem* first, unsigned n, const Elem& value, Alloc& al)
 }
 
 // @f3 0x00be2b80
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 #include <stdexcept>
@@ -44712,6 +44727,7 @@ Vector12::Vector12(const Vector12& _Right)
 }   // namespace f3m_00be0cf0
 
 // @f3 0x00be2e90
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 #include <memory>
@@ -44796,6 +44812,7 @@ void Vec::FUN_00be2e90(iterator _Where, size_type _Count, const Elem& _Val)
 }   // namespace f3m_00be2e90
 
 // @f3 0x00be2180
+// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
 #include <vector>
 #include <string>
 #include <memory>

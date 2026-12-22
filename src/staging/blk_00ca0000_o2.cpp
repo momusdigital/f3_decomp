@@ -14431,6 +14431,7 @@ struct FUN_00cb86f0_class
 
 // Allocates a cb86f0_obj, calls v50 on it with a1, and returns the new object.
 // @f3 0x0092c160
+// Proposed name (inferred, medium confidence): bhkOrientHingedBodyAction::CreateClone
 extern int DAT_010f3194;
 extern int DAT_00dc050c;
 extern int DAT_00dc05d4;

@@ -5455,6 +5455,7 @@ bool __cdecl Script_GetScaleFunction(unsigned int unused1,unsigned int unused2,v
 }   // namespace f3m_00523270
 
 // @f3 0x00525340
+// Proposed name (inferred, medium confidence): Script::GetInCell
 namespace f3m_00525340 {
 struct ParamInfo;
 struct Script;
@@ -17603,6 +17604,7 @@ bool __cdecl FUN_0052e030(int a,int b,int c,int d,int e,int f,double* out) {
 }   // namespace f3m_0052e030
 
 // @f3 0x00537d60
+// Proposed name (inferred, medium confidence): Script::ToggleDecalRendering
 namespace f3m_00537d60 {
 // 0x00537d60 - toggles decal rendering and logs the new state; always true.
 struct DecalOptions537d60 {
@@ -35968,6 +35970,7 @@ bool __cdecl FUN_005377f0(void* a, void* b, Actor5377f0* obj, void* d, void* e, 
 }
 
 // @f3 0x0053e440
+// Proposed name (inferred, medium confidence): Script::SaveIniFiles
 namespace f3m_0053e440 {
 
 struct Heap53e440 {

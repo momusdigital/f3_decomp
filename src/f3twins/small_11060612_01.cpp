@@ -143,13 +143,6 @@ Derived::Derived()
 
 
 
-// Compiler-made: moves this by -0x48 and jumps to 0x004ad6f0.
-// Compiler-made: moves this by -0x8c and jumps to TESObjectLIGH::SaveGame (0x004b0ba0).
-// Compiler-made: moves this by -0x84 and jumps to TESObjectBOOK::SaveGame (0x004b6000).
-// Compiler-made: moves this by -0x24 and jumps to 0x00544c90.
-// Compiler-made: moves this by -0x1c and jumps to 0x00571bc0.
-// Compiler-made: moves this by -4 and jumps to bhkTelekinesisListener::`scalar deleting destructor' (0x006a3750).
-// Compiler-made: moves this by +0xf8 and jumps to 0x0089cf50.
 struct B0_004ad6d0 { virtual void f() {} char pad[68]; };
 struct B1_004ad6d0 { virtual void f() {} };
 struct D_004ad6d0 : B0_004ad6d0, B1_004ad6d0 { virtual void f(); D_004ad6d0();};

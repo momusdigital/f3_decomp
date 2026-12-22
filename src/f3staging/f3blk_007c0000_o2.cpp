@@ -2227,6 +2227,7 @@ void ReferenceOwnerFO3::FUN_007c7270()
 }   // namespace f3m_007c7270
 
 // @f3 0x007ca820
+// Proposed name (inferred, medium confidence): Projectile::Update
 extern int DAT_0108d0a0;
 extern float DAT_01090bac;
 extern InitOwner* DAT_0108d014;
@@ -3464,6 +3465,7 @@ void __cdecl FUN_007c4280(Menu* m, Info* info)
 }
 
 // @f3 0x007c91f0
+// Proposed name (inferred, medium confidence): Projectile::UpdateLight
 extern double DAT_00db38a8;
 extern double DAT_00db38b0;
 namespace f3m_007c91f0 {
@@ -5176,6 +5178,7 @@ void Procedure::FUN_007d26e0(LoadBuffer* buffer) {
 }   // namespace f3m_007d26e0
 
 // @f3 0x007c1090
+// Proposed name (inferred, medium confidence): FlameProjectile::FlameProjectile
 namespace f3m_007c1090 {
 namespace n7c1090 {
 struct A { virtual void a0(); unsigned char flags; char pad[0x13]; };
@@ -8201,6 +8204,7 @@ void FUN_007c4590_T::FUN_007c4590(int a) {
 }   // namespace f3m_007c4590
 
 // @f3 0x007c4f60
+// Proposed name (inferred, medium confidence): hkHingeConstraintCinfo::hkHingeConstraintCinfo
 namespace f3m_007c4f60 {
 class Base_7c4f60 {
 public:
@@ -28655,6 +28659,7 @@ void Owner7dc2c0::FUN_007dc2c0()
 }   // namespace f3m_007dc2c0
 
 // @f3 0x007c45e0
+// Proposed name (inferred, medium confidence): hkConstraintCinfo::SetEntities
 namespace f3m_007c45e0 {
 struct Base7c45e0 { char unk00[8]; int m_field8; };
 struct Class7c45e0 {

@@ -3379,6 +3379,7 @@ struct DCAAOwner
 };
 // If key is non-null, removes a matching entry; if GetIteratorKey returns non-null, inserts the object under that key.
 // @f3 0x00a480f0
+// Proposed name (inferred, low confidence): hkPackfileObjectUpdateTracker::objectPointedBy
 struct DCAAObjectF3
 {
     void* m_pKey;

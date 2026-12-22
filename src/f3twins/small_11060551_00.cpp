@@ -492,6 +492,7 @@ void* C_008d1e00::FUN_008d1e00(unsigned char f)
 }
 
 struct C_0092dc70 { void* FUN_0092dc70(unsigned char); };
+// Proposed name (inferred, medium confidence): bhkRagdollTemplate::ScalarDeletingDestructor
 void* C_0092dc70::FUN_0092dc70(unsigned char f)
 {
     FUN_0092da70(this);

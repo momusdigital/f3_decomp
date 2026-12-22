@@ -894,6 +894,7 @@ static __forceinline __m128 Normalize172(__m128 vector)
     return _mm_mul_ps(_mm_shuffle_ps(inverse, inverse, 0), vector);
 }
 // @f3 0x009e0a70
+// Proposed name (inferred, low confidence): hkpHingeLimitsData::setInBodySpace
 #include <math.h>
 __forceinline float Abs53(float v) { return (float)fabs((double)v); }
 __forceinline float InvSqrt53(float v) { if(v!=0) return 1.0f/(float)sqrt(v); return 0.0f; }

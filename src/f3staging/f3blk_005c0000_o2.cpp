@@ -1912,6 +1912,7 @@ void* FUN_005df800_owner::FUN_005df800(int a2, int a3, int a4)
 }   // namespace f3m_005df800
 
 // @f3 0x005c45e0
+// Proposed name (inferred, medium confidence): AStarOpenList::PopBest
 namespace f3m_005c45e0 {
 struct CodexBucketNode {
     int unk00;
@@ -2390,6 +2391,7 @@ void* Array5D::FUN_005dbd60(int flag)
 }
 
 // @f3 0x005c4340
+// Proposed name (inferred, low confidence): AngleSinCosArc::AngleSinCosArc
 namespace f3m_005c4340 {
 struct CodexFloatCopy {
     float first;
@@ -2953,6 +2955,7 @@ bool FUN_005dd180(const NiPoint3& kP0, const NiPoint3& kP1, const NiPoint3& kP2,
 }   // namespace f3m_005dd180
 
 // @f3 0x005d0d10
+// Proposed name (inferred, low confidence): BSSimpleArray<PathingLocation,1024>::_DestructItems
 extern int DAT_00dc4dc0;
 namespace f3m_005d0d10 {
 struct Entry5d0d10 { void* table; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; };
@@ -3219,6 +3222,7 @@ struct Vector5C6F { float x,y,z; }; struct Item5C6F { int unk00; float score; Ve
 }   // namespace f3m_005c6fb0
 
 // @f3 0x005d3d70
+// Proposed name (inferred, medium confidence): BSSimpleArray<>::BSSimpleArray
 extern void* DAT_00e01334[];
 namespace f3m_005d3d70 {
 struct Heap5D3D { void* FUN_0086bcb0(); };
@@ -3944,6 +3948,7 @@ Owner5c4e20* Owner5c4e20::FUN_005c4e20() { table=&DAT_00e00e58; member.FUN_0086c
 }   // namespace f3m_005c4e20
 
 // @f3 0x005c39f0
+// Proposed name (inferred, medium confidence): BSSimpleArray<unsigned short,1024>::VectorDeletingDestructor
 namespace heap5c39f0 {struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;}
 template<> class BSSimpleArray<unsigned short,1024>;
 typedef BSSimpleArray<unsigned short,1024> Array5c39f0;
@@ -4532,6 +4537,7 @@ void* FUN_005df910_cls::FUN_005df910(void* data, unsigned int count) {
 }
 
 // @f3 0x005d0e10
+// Proposed name (inferred, medium confidence): NavMeshSearchSLPoint::NavMeshSearchSLPoint
 namespace f3m_005d0e10 {
 struct Base {
     void* vptr;
@@ -5536,6 +5542,7 @@ void* Owner110::FUN_005d01d0(unsigned int flags){vtable=&DAT_00e011cc;FUN_005cc4
 }
 
 // @f3 0x005c4280
+// Proposed name (inferred, medium confidence): FastNavMeshEdgeLocation::operator=
 namespace f3m_005c4280 {
 struct Vec136{unsigned int x,y,z;};
 struct Owner136{
@@ -6111,6 +6118,7 @@ template<>class BSSimpleArray<NavMesh*,1024>{public:virtual __forceinline ~BSSim
 void Array5d3a::FUN_005d3a60(){this->BSSimpleArray::~BSSimpleArray();}
 
 // @f3 0x005d0d40
+// Proposed name (inferred, low confidence): BSSimpleArray<PathingLocation,1024>::Clear
 extern int DAT_00dc4dc0;
 namespace f3m_005d0d40 {
 // FUN_005d0d40: release an array of 0x28-byte elements held by a polymorphic
@@ -6657,6 +6665,7 @@ bool Owner::FUN_005df730(Vec* point)
 }   // namespace f3m_005df730
 
 // @f3 0x005c4570
+// Proposed name (inferred, low confidence): PathSmootherPOVLink::operator=
 namespace f3m_005c4570 {
 struct CopyTail {unsigned first,second,third;};
 struct CopyRecord64 {
@@ -6677,6 +6686,7 @@ CopyRecord64* CopyRecord64::FUN_005c4570(const CopyRecord64* source) {
 }   // namespace f3m_005c4570
 
 // @f3 0x005c86f0
+// Proposed name (inferred, low confidence): BSSimpleArray<NiColorA,1024>::_ConstructItems
 #include <new>
 namespace f3m_005c86f0 {
 struct ZeroVector4 {float x,y,z,w;ZeroVector4():x(0.0f),y(0.0f),z(0.0f),w(0.0f) {}};
@@ -9037,6 +9047,7 @@ bool Self::FUN_005df580(VertexRef* v0, VertexRef* v1, VertexRef* v2)
 }   // namespace f3m_005df580
 
 // @f3 0x005ded10
+// Proposed name (inferred, medium confidence): NavMeshMath::CheckArcAgainstCircle
 #include <math.h>
 namespace f3m_005ded10 {
 
@@ -9177,6 +9188,7 @@ FUN_005d0540::FUN_005d0540():FUN_005d0230(){
 }
 
 // @f3 0x005cc9d0
+// Proposed name (inferred, low confidence): AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::ComputePath
 namespace f3m_005cc9d0 {
 namespace slot25cc9d0 {
 extern void (__stdcall* const DAT_00d9b074)(unsigned);
@@ -10961,6 +10973,7 @@ void Object_5d8d70::FUN_005d8d70(unsigned int* p,EndianFile* file,int version) {
 }   // namespace f3m_005d8d70
 
 // @f3 0x005d1d10
+// Proposed name (inferred, low confidence): NavMeshSearchSLPoint::FindStraightLinePath
 namespace f3m_005d1d10 {
 struct MemoryManager1d10 {
     void* FUN_0086bcb0();
@@ -12342,6 +12355,7 @@ FUN_005df350::FUN_005df350(int a, int b, int c) {
 }   // namespace f3m_005df350
 
 // @f3 0x005de1b0
+// Proposed name (inferred, medium confidence): Geometry::IsPointWithinRadiusOfSegment
 namespace f3m_005de1b0 {
 namespace n5de1b0 {
 class NiPoint3 {
@@ -12484,6 +12498,7 @@ unsigned short* p = &unk9C[index];
 }   // namespace f3m_005c2490
 
 // @f3 0x005d5490
+// Proposed name (inferred, medium confidence): PathSmootherPOVSearch::AddNavMeshPOVs
 namespace N5d5490 {
 
 class NiPoint3
@@ -13519,6 +13534,7 @@ bool Picker5cf640::NavMeshSearchLOS_IsGoalNode(n5cf640::Pick* pick)
 }   // namespace f3m_005cf640
 
 // @f3 0x005d4880
+// Proposed name (inferred, medium confidence): PathSmootherPOVSearch::RunAStar
 namespace f3m_005d4880 {
 namespace n5d4880 {
 extern void (__stdcall* const DAT_00d9b074)(unsigned);
@@ -13672,6 +13688,7 @@ unsigned OwnerC5c::FUN_005c5cf0(void* a,void* b) { const unsigned i = entries.FU
 }   // namespace f3m_005c5cf0
 
 // @f3 0x005ce9e0
+// Proposed name (inferred, medium confidence): NavMeshSearchFlee::BuildNodePath
 namespace n5ce9e0 {
 
 struct Pt3
@@ -14290,6 +14307,7 @@ int FUN_005dccb0(f3m_005dccb0::V3d* p1, f3m_005dccb0::V3d* p2, f3m_005dccb0::V3d
 }   // namespace f3m_005dccb0
 
 // @f3 0x005d73e0
+// Proposed name (inferred, medium confidence): PathSmootherPOVSearch::AddIntersectingPOVsAsBadNodes
 namespace f3m_005d73e0 {
 namespace NarrowPortal5d73 {
     struct SearchNode;
@@ -15518,6 +15536,7 @@ bool q5ce230::Self::NavMeshSearchFlee_IsGoalNode(Target* t)
 }   // namespace f3m_005ce230
 
 // @f3 0x005d3410
+// Proposed name (inferred, medium confidence): PathSmootherPOVSearch::CheckSegmentAgainstAvoidNodes
 #include <math.h>
 extern float DAT_01074660;
 extern double DAT_01020758;
@@ -17823,6 +17842,7 @@ void Object::FUN_005d20e0(Record& out,Item* item,int value){out.item=item;out.va
 }   // namespace f3m_005d20e0
 
 // @f3 0x005d1bd0
+// Proposed name (inferred, medium confidence): BSScrapArray<NavMeshSearchNode,1024>::BSScrapArray<NavMeshSearchNode,1024>
 namespace f3m_005d1bd0 {
 struct Heap1bd0 { void* FUN_0086bcb0(); };
 extern Heap1bd0 DAT_01090a78;
@@ -17867,6 +17887,7 @@ FUN_005d1bd0::FUN_005d1bd0(unsigned int maxSize, unsigned int size, void* alloca
 }
 
 // @f3 0x005cd590
+// Proposed name (inferred, medium confidence): AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::Search
 namespace f3m_005cd590 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetCurrentThreadId();
 namespace n5cd590 {
@@ -18751,6 +18772,7 @@ void PathSmootherPOVSearch::FUN_005d7510()
 }   // namespace f3m_005d7510
 
 // @f3 0x005c5410
+// Proposed name (inferred, medium confidence): NavMeshPOVSearch::DrawArc
 #include <math.h>
 namespace f3m_005c5410 {
 
@@ -19047,6 +19069,7 @@ void Owner::FUN_005d01a0()
 }   // namespace f3m_005d01a0
 
 // @f3 0x005d7000
+// Proposed name (inferred, medium confidence): PathSmootherPOVSearch::CheckForLastNode
 namespace f3m_005d7000 {
 namespace work_005d7000 {
 struct P { float x,y,z; void FUN_00468d00(); __forceinline void Scale(float f) { x*=f; y*=f; z*=f; } };
@@ -21029,6 +21052,7 @@ S5dda30_Vec3 __cdecl FUN_005dda30(const S5dda30_Vec3* a, const S5dda30_Vec3* b, 
 }   // namespace f3m_005dda30
 
 // @f3 0x005d4250
+// Proposed name (inferred, medium confidence): PathSmootherPOVSearch::AddPointsAlongSegment
 namespace sol4250 {
 struct TriangleIndex { unsigned short value; operator unsigned short() const { return value; } };
 struct Point {
@@ -21848,6 +21872,7 @@ void Owner5DFA::FUN_005dfa80()
 }   // namespace f3m_005dfa80
 
 // @f3 0x005c4370
+// Proposed name (inferred, medium confidence): CircularArc::ContainsAngle
 namespace f3m_005c4370 {
 // A direction kept as cosine and sine. FUN_005c42b0 orders two of them by quadrant, then by sine.
 struct Angle5c4370 {
@@ -22690,6 +22715,7 @@ finish:
 }
 
 // @f3 0x005c50a0
+// Proposed name (inferred, medium confidence): NavMeshPOVSearch::CheckArcAgainstNavMesh2
 #include <math.h>
 extern const float DAT_00e00ea0,DAT_00e00ea4;
 namespace f3m_005c50a0 {
@@ -26172,6 +26198,7 @@ bool QueryVolume::FUN_005d0f30(const NiPoint3* point, const NiPoint3* center, Na
 }   // namespace f3m_005d0f30
 
 // @f3 0x005de360
+// Proposed name (inferred, medium confidence): Geometry::IntersectSphereSegment
 #include <math.h>
 namespace f3m_005de360 {
 namespace f3m_005de360 {
