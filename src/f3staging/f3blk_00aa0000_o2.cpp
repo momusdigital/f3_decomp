@@ -29985,8 +29985,7 @@ extern double FUN_00db38a8;
 namespace f3m_00ab5730 {
 
 
-// pdb: hkStringPtr::printf | hkStringPtr.obj | fnv360_0822_retail, uconst + skyrim(uconst), high
-float hkStringPtr_printf(float x)
+float FUN_00ab5730(float x)
 {
     if (DAT_0116eb30 == 0.0f) {
         int i;

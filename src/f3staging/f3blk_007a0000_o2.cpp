@@ -24526,8 +24526,7 @@ int unk214;
 int unk218;
 Task* task;
 int state;
-// pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-bool hkClassMember_isNotOwner(int bit){return (*(volatile unsigned*)&flags>>bit)&1;}void FUN_007b3c70();void FUN_007aec10();void FUN_007b0540();void FUN_007b3180();bool FUN_007ae5e0(bool);void FUN_007acba0();bool FUN_007ac9b0();};
+bool HasFlag(int bit){return (*(volatile unsigned*)&flags>>bit)&1;}void FUN_007b3c70();void FUN_007aec10();void FUN_007b0540();void FUN_007b3180();bool FUN_007ae5e0(bool);void FUN_007acba0();bool FUN_007ac9b0();};
 // pdb: CombatState::UpdatePeriodicData | CombatState.obj | fnv360_0822_retail, caller_sim, low
 void State::FUN_007b3c70(){
 Actor* actor=owner->GetActor();Actor* target=owner->GetTarget();
@@ -24565,7 +24564,7 @@ if(state==-1 && task){task->ref14.Release();task=0;}
 else if((flags&3)&&target){
 if(t1.duration==0.0f){t1.start=DAT_0108cba0;t1.duration=DAT_00db954c;}
 if(t1.Expired()){
-if(!hkClassMember_isNotOwner(1)||!FUN_007ae5e0(true))FUN_007ae5e0(false);
+if(!HasFlag(1)||!FUN_007ae5e0(true))FUN_007ae5e0(false);
 t1.start=DAT_0108cba0;t1.duration=DAT_00db954c;
 }}
 else t1.duration=0.0f;

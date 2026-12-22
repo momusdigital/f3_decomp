@@ -46226,15 +46226,14 @@ unsigned int unk180;
 unsigned int unk184;
 unsigned int unk188;
 Command* cached;
-// pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-bool hkClassMember_isNotOwner() const {return (flags>>11)&1;}
+bool HasFlag() const {return (flags>>11)&1;}
  bool FUN_004eb8f0();void FUN_004e8710(float);void FUN_006f71b0();void FUN_006fc9a0(bool);
 };
 }
 // pdb: Actor::InitPackageLocations | Actor.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: abUseInitialPackage
 void Notify6fc::Owner::FUN_006fc9a0(bool useCache) {
- if(hkClassMember_isNotOwner()) return;
+ if(HasFlag()) return;
  if(!useCache) {
   parent->Slot028();
   if(FUN_004eb8f0()) parent->Slot014(this,0);

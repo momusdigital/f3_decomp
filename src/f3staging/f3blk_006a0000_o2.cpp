@@ -53476,8 +53476,7 @@ struct Table { void* unk00; void* unk04; Node* (__thiscall* list)(Owner*); };
 struct Owner { Table* table; bool FUN_006b6e50(); };
 
 
-// pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-inline bool hkClassMember_isNotOwner(Sub2* f) { return f->unk58 >> 2 & 1; }
+inline bool HasFlag(Sub2* f) { return f->unk58 >> 2 & 1; }
 
 // pdb: MagicTarget::HasDamageHealthEffect | MagicTarget.obj | fnv360_0822_retail, call_gap_sim, low
 bool Owner::FUN_006b6e50()
@@ -53495,7 +53494,7 @@ bool Owner::FUN_006b6e50()
             Sub2*& form = sub->unk14;
             if (form->UsesValue())
                 if (sub->ValueType()==0x10)
-                    if (hkClassMember_isNotOwner(form))
+                    if (HasFlag(form))
                         result = true;
         }
         node = node->next;
