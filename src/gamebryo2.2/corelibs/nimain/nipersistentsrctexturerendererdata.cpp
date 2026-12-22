@@ -456,14 +456,14 @@ struct ViewerArray
     unsigned short size;
     unsigned short used;
     unsigned short grow;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, char* const*);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char* const*);
     void NiTArray_Add(char* const*);
     void SetAtGrow(unsigned int index, char* const& value)
     {
         if (index >= capacity)
-            NiTArray_SetSize_3(index + grow);
-        NiTArray_SetAt(index, &value);
+            NiTArray_SetSize(index + grow);
+        NiTArray_SetAt_4(index, &value);
     }
     unsigned int Add(char* const& value)
     {
@@ -477,8 +477,8 @@ struct ViewerBase
     void AppendCameraPathEntries(ViewerArray*);
 };
 char* __cdecl NiGetViewerString_2(const char*);
-char* __cdecl NiGetViewerString_7(const char*, unsigned int);
-char* __cdecl FUN_00a7d5e0(const char*, const char*);
+char* __cdecl NiGetViewerString_9(const char*, unsigned int);
+char* __cdecl NiGetViewerString_12(const char*, const char*);
 extern const char* DAT_011f5f04;
 struct ViewerData : PSTRData_s
 {
@@ -517,42 +517,42 @@ void ViewerData::AppendToStrings(ViewerArray* strings)
     ((ViewerBase*)this)->AppendCameraPathEntries(strings);
     char* value = NiGetViewerString_2(DAT_011f5f04);
     strings->Add(value);
-    value = NiGetViewerString_7("Width", GetWidth());
+    value = NiGetViewerString_9("Width", GetWidth());
     strings->Add(value);
-    value = NiGetViewerString_7("Height", GetHeight());
+    value = NiGetViewerString_9("Height", GetHeight());
     strings->Add(value);
-    value = NiGetViewerString_7("MipmapLevels", GetMipmapLevels());
+    value = NiGetViewerString_9("MipmapLevels", GetMipmapLevels());
     strings->Add(value);
-    value = NiGetViewerString_7("Faces", GetFaces());
+    value = NiGetViewerString_9("Faces", GetFaces());
     strings->Add(value);
-    value = NiGetViewerString_7("TotalSizeInBytes", GetTotalSizeInBytes());
+    value = NiGetViewerString_9("TotalSizeInBytes", GetTotalSizeInBytes());
     strings->Add(value);
-    value = NiGetViewerString_7("FaceSizeInBytes", GetFaceSizeInBytes());
+    value = NiGetViewerString_9("FaceSizeInBytes", GetFaceSizeInBytes());
     strings->Add(value);
     switch (m_iPaletteFormat)
     {
     case 0: {
-        value = FUN_00a7d5e0("TargetPlatform", "NI_ANY - Generic (default)");
+        value = NiGetViewerString_12("TargetPlatform", "NI_ANY - Generic (default)");
         strings->NiTArray_Add(&value);
         break;
     }
     case 3: {
-        value = FUN_00a7d5e0("TargetPlatform", "NI_DX9");
+        value = NiGetViewerString_12("TargetPlatform", "NI_DX9");
         strings->NiTArray_Add(&value);
         break;
     }
     case 1: {
-        value = FUN_00a7d5e0("TargetPlatform", "NI_XENON");
+        value = NiGetViewerString_12("TargetPlatform", "NI_XENON");
         strings->NiTArray_Add(&value);
         break;
     }
     case 2: {
-        value = FUN_00a7d5e0("TargetPlatform", "NI_PS3");
+        value = NiGetViewerString_12("TargetPlatform", "NI_PS3");
         strings->NiTArray_Add(&value);
         break;
     }
     default:
-        value = FUN_00a7d5e0("TargetPlatform", "UNKNOWN!");
+        value = NiGetViewerString_12("TargetPlatform", "UNKNOWN!");
         strings->Add(value);
         break;
     }

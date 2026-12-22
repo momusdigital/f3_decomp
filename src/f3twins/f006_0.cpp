@@ -286,7 +286,7 @@ void __cdecl FUN_00d95390();
 extern S_0043b8a0 DAT_010756fc;
 extern char DAT_00e0296c;
 void __cdecl FUN_00d95420();
-struct S_0061d5f0 { void INIPrefSetting_Constructor(char*, int); };
+struct S_0061d5f0 { void INIPrefSetting_Constructor_2(char*, int); };
 extern S_0061d5f0 DAT_01075a24;
 extern char DAT_00e036b0;
 void __cdecl FUN_00d95750();
@@ -1314,7 +1314,7 @@ void InitSetting_bDrawPathBounds_Pathfinding()
 // name: invented
 void InitSetting_bGeneralSubtitles_GamePlay()
 {
-    DAT_01075a24.INIPrefSetting_Constructor(&DAT_00e036b0, 0);
+    DAT_01075a24.INIPrefSetting_Constructor_2(&DAT_00e036b0, 0);
     FUN_00c00d1f(FUN_00d95750);
 }
 
@@ -1322,7 +1322,7 @@ void InitSetting_bGeneralSubtitles_GamePlay()
 // name: invented
 void InitSetting_bDisableDynamicCrosshair_GamePlay()
 {
-    DAT_01075abc.INIPrefSetting_Constructor(&DAT_00e03750, 0);
+    DAT_01075abc.INIPrefSetting_Constructor_2(&DAT_00e03750, 0);
     FUN_00c00d1f(FUN_00d957b0);
 }
 
@@ -1346,7 +1346,7 @@ void InitSetting_bEnableMenuRenderDebugMode_InterfaceFX()
 // name: invented
 void InitSetting_bDisable360Controller_Interface()
 {
-    DAT_01075ca8.INIPrefSetting_Constructor(&DAT_00e03ed8, 0);
+    DAT_01075ca8.INIPrefSetting_Constructor_2(&DAT_00e03ed8, 0);
     FUN_00c00d1f(FUN_00d95970);
 }
 
@@ -1754,7 +1754,7 @@ void InitSetting_bShowGunTarget_General()
 // name: invented
 void InitSetting_bInvertYValues_Controls()
 {
-    DAT_0107bccc.INIPrefSetting_Constructor(&DAT_00e18d00, 0);
+    DAT_0107bccc.INIPrefSetting_Constructor_2(&DAT_00e18d00, 0);
     FUN_00c00d1f(FUN_00d97b60);
 }
 

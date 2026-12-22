@@ -1256,7 +1256,7 @@ extern int DAT_01076140,DAT_01076130,DAT_01076128,DAT_0107612c;
 extern bool DAT_0107903a;
 extern const float DAT_00e04a78,DAT_00e00d5c,DAT_00e03784;
 extern const double DAT_00e04a70;
-struct DistanceSetting { float* CombatController_SetActualMoveMode(); };
+struct DistanceSetting { float* Setting_GetFloat(); };
 extern DistanceSetting DAT_00f6326c;
 struct SubtitleSetting { unsigned char* FUN_00405070(); };
 extern SubtitleSetting DAT_01075a30;
@@ -1310,7 +1310,7 @@ Tile* __cdecl DialogMenu_Create(DialogSpeaker* speaker,int state,DialogSpeaker* 
         if(DAT_01076138->unk02c!=2) { DAT_0107a104->PlayerCharacter_Show1stPerson(1); DAT_0107a104->PlayerCharacter_FocusOnActor(speaker,0.0f,1); }
         if(!DAT_01076138->effect) {
             float distance=speaker->Position()->FUN_004229a0(*DAT_0107a104->Position()).FUN_00432bd0();
-            DAT_01076138->effect=ImageSpaceModifierInstanceDOF_Constructor(distance,*DAT_00f6326c.CombatController_SetActualMoveMode(),2,0.0f,0.0f,0.0f);
+            DAT_01076138->effect=ImageSpaceModifierInstanceDOF_Constructor(distance,*DAT_00f6326c.Setting_GetFloat(),2,0.0f,0.0f,0.0f);
             DAT_01076138->effect->flags|=1;
         }
         DAT_0107a104->Actor_SetIronSights(0,0,0);
@@ -3243,12 +3243,12 @@ struct ListBoxL {
 
     ListNodeL* Head() { return &items; }
     bool ListBox_IsEnabled_8();
-    TileL* ListBox_GetHighlightTarget_2(int key);
+    TileL* ListBox_GetHighlightTarget_8(int key);
 };
 
 // pdb: ListBox<int>::GetHighlightTarget | DialogMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-TileL* ListBoxL::ListBox_GetHighlightTarget_2(int key)
+TileL* ListBoxL::ListBox_GetHighlightTarget_8(int key)
 {
     int delta = 0;
     switch (key) {
@@ -4802,10 +4802,10 @@ struct QueueNode62 {QueueNode62* next; QueueNode62* prev; Text62 value;};
 struct Queue62 {
     QueueNode62* first; QueueNode62* last; int count;
     void FUN_0062afd0(QueueNode62*);
-    Text62 NiTPointerListBase_RemoveHead();
+    Text62 NiTPointerListBase_RemoveHead_2();
 };
 // pdb: NiTPointerListBase<DFALL<NiTListItem<BSStringT<char> > >,BSStringT<char> >::RemoveHead | MenuConsole.obj | fnv360_0822_retail, objrun, medium
-Text62 Queue62::NiTPointerListBase_RemoveHead() {
+Text62 Queue62::NiTPointerListBase_RemoveHead_2() {
     QueueNode62* node=first;
     first=node->next;
     if(first) first->prev=0; else last=0;
@@ -5018,8 +5018,8 @@ int Countee0::FUN_00629ee0() { int result=0; for(CountNodeee0* node=Head();node;
 // @f3 0x0062fa20
 // name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_0062fa20 {
-struct Arrayfa20; extern int DAT_00e04808; extern void (__thiscall* DAT_00e04810)(Arrayfa20*,void*); struct Arrayfa20 { void* table; void* data; unsigned size; unsigned capacity; void BSSimpleArray_Destructor_2(); };
-void Arrayfa20::BSSimpleArray_Destructor_2() { table=&DAT_00e04808; if(data) { DAT_00e04810(this,data); data=0; capacity=0; size=0; } }
+struct Arrayfa20; extern int DAT_00e04808; extern void (__thiscall* DAT_00e04810)(Arrayfa20*,void*); struct Arrayfa20 { void* table; void* data; unsigned size; unsigned capacity; void BSSimpleArray_Destructor_69(); };
+void Arrayfa20::BSSimpleArray_Destructor_69() { table=&DAT_00e04808; if(data) { DAT_00e04810(this,data); data=0; capacity=0; size=0; } }
 }   // namespace f3m_0062fa20
 
 // @f3 0x0063df40
@@ -6193,10 +6193,10 @@ struct Array {
  void* data;
  unsigned size;
  unsigned capacity;
- Array* BSSimpleArray_ScalarDeletingDestructor_2(unsigned flags);
+ Array* BSSimpleArray_ScalarDeletingDestructor_77(unsigned flags);
 };
 // pdb: BSSimpleArray<SPECIALBookMenu::SpecialBookButton *,1024>::`scalar deleting destructor' | MenuManager.obj | fnv360_0822_retail, vtable, medium
-Array* Array::BSSimpleArray_ScalarDeletingDestructor_2(unsigned flags) {
+Array* Array::BSSimpleArray_ScalarDeletingDestructor_77(unsigned flags) {
  this->Array::~Array();
  if(flags & 1) DAT_01090a78.MemoryManager_Deallocate(this);
  return this;
@@ -6413,10 +6413,10 @@ public:
     int unk04;
     int unk08;
     int unk0C;
-    void BSSimpleArray_Destructor_3();
+    void BSSimpleArray_Destructor_70();
 };
 
-void FUN_0062fa50_Class::BSSimpleArray_Destructor_3() {
+void FUN_0062fa50_Class::BSSimpleArray_Destructor_70() {
     this->unk00 = 0xe0481c;
     if (this->unk04) {
         g_FUN_00E04824(this->unk04);
@@ -7538,8 +7538,8 @@ void __cdecl CharGenMenu_Close(){
 namespace f3m_00624270 {
 namespace SmallBufferCleanup {
 struct Owner;extern int DAT_00e038ac;extern void (__thiscall *DAT_00e038b4)(Owner*,void*);
-struct Owner {int* table;void* data;unsigned size;unsigned capacity;void BSSimpleArray_Destructor();};
-void Owner::BSSimpleArray_Destructor(){table=&DAT_00e038ac;if(data){DAT_00e038b4(this,data);data=0;capacity=0;size=0;}}
+struct Owner {int* table;void* data;unsigned size;unsigned capacity;void BSSimpleArray_Destructor_68();};
+void Owner::BSSimpleArray_Destructor_68(){table=&DAT_00e038ac;if(data){DAT_00e038b4(this,data);data=0;capacity=0;size=0;}}
 }
 }   // namespace f3m_00624270
 
@@ -11956,7 +11956,7 @@ struct QRng {
 };
 
 struct QSetting {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 
 extern QActor* DAT_0107a104;
@@ -12053,7 +12053,7 @@ bool QMenu::FUN_006399e0(QActor* actor, int amount)
         }
         int r = TESActorBaseData_GetAlignmentForKarma(actor->unk1C->avOwner.GetActorValue(0x17));
         if (r != 2 && r != 4)
-            DAT_0107a104->PlayerCharacter_RewardKarma((int)*DAT_00f5eeb0.CombatController_SetActualMoveMode());
+            DAT_0107a104->PlayerCharacter_RewardKarma((int)*DAT_00f5eeb0.Setting_GetFloat());
     }
     return result;
 }
@@ -14911,7 +14911,7 @@ struct SsArr {
  int a,b;
 };
 // pdb: BSSimpleArray<SPECIALBookMenu::SpecialBookTextItem *,1024>::`scalar deleting destructor' | MenuManager.obj | fnv360_0822_retail, vtable, medium
-SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor(SsArr* p,int,unsigned flags) {
+SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor_76(SsArr* p,int,unsigned flags) {
  p->SsArr::~SsArr();
  if(flags&1) DAT_01090a78.MemoryManager_Deallocate(p);
  return p;
@@ -16335,11 +16335,11 @@ struct LNode63 {
     int unk04;
     int unk08;
     LNode63* next;
-    void BSSimpleList_RemoveAll();
+    void BSSimpleList_RemoveAll_2();
 };
 
 // pdb: BSSimpleList<BSSoundHandle>::RemoveAll | HackingMenu.obj | fnv360_0822_retail, call_seq, low
-void LNode63::BSSimpleList_RemoveAll()
+void LNode63::BSSimpleList_RemoveAll_2()
 {
     while (next) {
         LNode63* n = next;
@@ -16347,7 +16347,7 @@ void LNode63::BSSimpleList_RemoveAll()
         n->next = 0;
         LNode63* p = next;
         if (p) {
-            p->BSSimpleList_RemoveAll();
+            p->BSSimpleList_RemoveAll_2();
             ((Heap_63fda0&)::DAT_01090a78).MemoryManager_Deallocate(p);
         }
         next = nn;
@@ -16363,7 +16363,7 @@ void LNode63::BSSimpleList_RemoveAll()
 namespace F3_623bd0 {
 struct Array {
     int unused; int* data; unsigned count;
-    void BSSimpleArray__MoveItems_7(int*,int*,unsigned);
+    void FUN_005e30b0(int*,int*,unsigned);
     unsigned Find(const int& value) const
     {
         for (unsigned i = 0; i < count; ++i)
@@ -16375,7 +16375,7 @@ struct Array {
     {
         unsigned remaining = count - i - 1;
         unsigned moved = remaining < 1 ? remaining : 1;
-        BSSimpleArray__MoveItems_7(data + i, data + count - moved, moved);
+        FUN_005e30b0(data + i, data + count - moved, moved);
         --count;
     }
 };
@@ -16956,12 +16956,12 @@ struct ListBoxL2 {
 
     ListNodeL2* Head() { return &items; }
     bool ListBox_IsEnabled_4();
-    TileL2* ListBox_GetHighlightTarget(int key);
+    TileL2* ListBox_GetHighlightTarget_4(int key);
 };
 
 // pdb: ListBox<StatsMenu::StatusEffect *>::GetHighlightTarget | MenuManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-TileL2* ListBoxL2::ListBox_GetHighlightTarget(int key)
+TileL2* ListBoxL2::ListBox_GetHighlightTarget_4(int key)
 {
     int delta = 0;
     switch (key) {
@@ -18570,7 +18570,7 @@ struct UIManager {
 };
 
 struct Setting {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 
 }
@@ -18646,14 +18646,14 @@ void DialogMenu63f::DialogMenu_DoIdle()
     case 0:
         if (suppressText && time == 0.0)
         {
-            suppressText = N::DAT_01075b24->tutorial.InterfaceManager_TutorialManager_ShowMessage(17, 0x3f1, (unsigned int)*N::DAT_00f63248.CombatController_SetActualMoveMode() * 1400);
+            suppressText = N::DAT_01075b24->tutorial.InterfaceManager_TutorialManager_ShowMessage(17, 0x3f1, (unsigned int)*N::DAT_00f63248.Setting_GetFloat() * 1400);
             if (!suppressText)
                 DialogMenu_LoadNextScreen(0);
         }
         else if (!suppressText && alpha >= N::DAT_00e05248)
             tile->FUN_00bee190(N::DAT_01076130, 1.0f, true);
         time += N::DAT_01090bac;
-        alpha = FUN_00c9e0f0(time / *N::DAT_00f63248.CombatController_SetActualMoveMode(), 1.0f);
+        alpha = FUN_00c9e0f0(time / *N::DAT_00f63248.Setting_GetFloat(), 1.0f);
         if (alpha == 1.0)
         {
             if (!suppressText)
@@ -18713,7 +18713,7 @@ void DialogMenu63f::DialogMenu_DoIdle()
         break;
     case 4:
         time += N::DAT_01090bac;
-        alpha = 1.0f - FUN_00c9e0f0(time / *N::DAT_00f63254.CombatController_SetActualMoveMode(), 1.0f);
+        alpha = 1.0f - FUN_00c9e0f0(time / *N::DAT_00f63254.Setting_GetFloat(), 1.0f);
         if (alpha == 0.0)
         {
             N::DAT_0108d018 = true;
@@ -25350,7 +25350,7 @@ struct History {
         ++count;head=n;
     }
     __forceinline HistoryNode* At(int i) { HistoryNode* n=head; if(i>0) { do { n=n?n->next:0; } while(--i); } return n; }
-    Text8 NiTPointerListBase_RemoveHead();
+    Text8 NiTPointerListBase_RemoveHead_2();
     void FUN_0062b030(const Text8&);
 };
 struct ConsoleText { void NiTPointerListBase_RemoveAll(); int u00,u04; int lines; };
@@ -26015,7 +26015,7 @@ bool ConsoleState::MenuConsole_Idle(int key) {
 cursor_found:
     { Text8 edited(text);
     if(!history.Size())history.FUN_0062b030(edited);
-    else {{Text8 removed=history.NiTPointerListBase_RemoveHead();}history.FUN_0062b030(edited);}
+    else {{Text8 removed=history.NiTPointerListBase_RemoveHead_2();}history.FUN_0062b030(edited);}
     DebugText_Instance(true)->DebugText_Print(text,(float)x,(float)y,1,-1,c62b620::DAT_00db38b8,DAT_01075d58,0);
     }
     }
@@ -33100,8 +33100,7 @@ struct Speaker {
     virtual bool v100();
     unsigned int unk004, unk008, unk00c, unk010, unk014, unk018;
     Base1c* unk1c;
-    // pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-    bool hkClassMember_isNotOwner(int value) { Base1c* base=unk1c; return base->flags.TESAIForm_GetOffersService(value); }
+    bool HasFlag(int value) { Base1c* base=unk1c; return base->flags.TESAIForm_GetOffersService(value); }
 };
 struct Menu { unsigned int unk000, unk004, unk008, unk00c, unk010, unk014, unk018, unk01c, unk020, unk024, unk028, unk02c, unk030, unk034, unk038, unk03c, unk040, unk044, unk048, unk04c, unk050, unk054, unk058, unk05c, unk060, unk064, unk068; Speaker* unk6c; };
 extern Menu* DAT_01075e6c;
@@ -33135,30 +33134,30 @@ bool __cdecl FUN_006323a0(Param* param)
         switch (param->form->type) {
         case 0x28:
         case 0x29:
-            result = !sp->hkClassMember_isNotOwner(1);
+            result = !sp->HasFlag(1);
             break;
         case 0x18:
-            result = !sp->hkClassMember_isNotOwner(2);
+            result = !sp->HasFlag(2);
             break;
         case 0x2e:
             result = true;
             break;
         case 0x31:
-            result = (form && TESValueForm_GetFormValue(form) > 0) ? !sp->hkClassMember_isNotOwner(0x400) : true;
+            result = (form && TESValueForm_GetFormValue(form) > 0) ? !sp->HasFlag(0x400) : true;
             break;
         case 0x1f:
         case 0x32:
-            result = !sp->hkClassMember_isNotOwner(0x400);
+            result = !sp->HasFlag(0x400);
             break;
         case 0x19:
-            result = !sp->hkClassMember_isNotOwner(8);
+            result = !sp->HasFlag(8);
             break;
         case 0x2f:
             switch (FUN_0044cf60(param->form)) {
-            case 10: result = !sp->hkClassMember_isNotOwner(0x20); break;
-            case 11: result = !sp->hkClassMember_isNotOwner(0x40); break;
-            case 12: result = !sp->hkClassMember_isNotOwner(0x10); break;
-            case 13: result = !sp->hkClassMember_isNotOwner(4); break;
+            case 10: result = !sp->HasFlag(0x20); break;
+            case 11: result = !sp->HasFlag(0x40); break;
+            case 12: result = !sp->HasFlag(0x10); break;
+            case 13: result = !sp->HasFlag(4); break;
             }
             break;
         }
@@ -35641,8 +35640,8 @@ struct Queue90 {
         ++count;
         tail = n;
     }
-    Str90 NiTPointerListBase_RemoveHead();
-    Str90 PopFront() { return NiTPointerListBase_RemoveHead(); }
+    Str90 NiTPointerListBase_RemoveHead_2();
+    Str90 PopFront() { return NiTPointerListBase_RemoveHead_2(); }
 };
 struct Font90 { int Font_LineBreakText(Str90* text, int* width, int* unk, int a, int b); };
 struct FontManager90 {
@@ -35847,7 +35846,7 @@ struct World {
 };
 
 struct Setting {
-    float* GetFloat();                       // CombatController_SetActualMoveMode
+    float* GetFloat();                       // Setting_GetFloat
 };
 
 struct MenuMode {
@@ -38021,7 +38020,7 @@ extern bool DAT_01075b28;
 extern bool DAT_01075cac;
 extern unsigned int DAT_01090bb0;
 
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_01075bc8;
 extern Setting DAT_01075b44;
 
@@ -38276,7 +38275,7 @@ int InterfaceManager::FUN_00622a80(bool abVertical, bool abHorizontal, bool* apR
             repeatKey = result;
             if ((abVertical && bUpPressed + bDownPressed + bUpHeld + bDownHeld) ||
                 (abHorizontal && bLeftPressed + bRightPressed + bLeftHeld + bRightHeld))
-                repeatTime = (unsigned int)(DAT_01090bb0 + *DAT_01075bc8.CombatController_SetActualMoveMode());
+                repeatTime = (unsigned int)(DAT_01090bb0 + *DAT_01075bc8.Setting_GetFloat());
             else
                 repeatTime = DAT_01090bb0 * 2;
         }
@@ -38287,7 +38286,7 @@ int InterfaceManager::FUN_00622a80(bool abVertical, bool abHorizontal, bool* apR
                 (abHorizontal && bLeftPressed + bRightPressed + bLeftHeld + bRightHeld))
             {
                 unsigned int uiTime = DAT_01090bb0;
-                repeatTime = (unsigned int)(uiTime + *DAT_01075b44.CombatController_SetActualMoveMode());
+                repeatTime = (unsigned int)(uiTime + *DAT_01075b44.Setting_GetFloat());
             }
         }
         else if (repeatKey != iHeldKey)
@@ -38811,7 +38810,7 @@ extern GamepadState DAT_01075b04;
 extern GamepadState DAT_01075b14;
 extern unsigned int DAT_01090bb0;
 
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_01075bc8;
 extern Setting DAT_01075b44;
 
@@ -39044,7 +39043,7 @@ int InterfaceManager::GetGamepadInput(bool abVertical, bool abHorizontal, bool* 
             repeatKey = result;
             if ((abVertical && bUpPressed + bDownPressed + bUpHeld + bDownHeld) ||
                 (abHorizontal && bLeftPressed + bRightPressed + bLeftHeld + bRightHeld))
-                repeatTime = (unsigned int)(DAT_01090bb0 + *DAT_01075bc8.CombatController_SetActualMoveMode());
+                repeatTime = (unsigned int)(DAT_01090bb0 + *DAT_01075bc8.Setting_GetFloat());
             else
                 repeatTime = DAT_01090bb0 * 2;
         }
@@ -39055,7 +39054,7 @@ int InterfaceManager::GetGamepadInput(bool abVertical, bool abHorizontal, bool* 
                 (abHorizontal && bLeftPressed + bRightPressed + bLeftHeld + bRightHeld))
             {
                 unsigned int uiTime = DAT_01090bb0;
-                repeatTime = (unsigned int)(uiTime + *DAT_01075b44.CombatController_SetActualMoveMode());
+                repeatTime = (unsigned int)(uiTime + *DAT_01075b44.Setting_GetFloat());
             }
         }
         else if (repeatKey != iHeldKey)
@@ -39358,7 +39357,7 @@ struct Tile {
 };
 struct Selected { bool FUN_0051dfb0(unsigned actorValue); };
 struct Player { Selected* Actor_GetClass(); };
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 struct SelectionList {
     unsigned ListBox_GetDataFor(Tile* tile);
     bool ListBox_IsSelected(Tile* tile);
@@ -39402,7 +39401,7 @@ void Menu::CharGenMenu_DoClick(int id, Tile* tile)
             if (onlyAdd && DAT_0107a104->Actor_GetClass()->FUN_0051dfb0(actorValue)) return;
         }
         list.FUN_00635c80(tile, 2);
-        float value = list.ListBox_IsSelected(tile) ? *DAT_00f5f154.CombatController_SetActualMoveMode() : 0.0f;
+        float value = list.ListBox_IsSelected(tile) ? *DAT_00f5f154.Setting_GetFloat() : 0.0f;
         tile->FUN_00bee190(DAT_01075f74, value, true);
         Interface_PlayMenuSound(3);
         assigned += tagged ? -1 : 1;

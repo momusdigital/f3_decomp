@@ -372,12 +372,12 @@ struct Node96 {
     unsigned short m_max0;
 };
 
-void hkAlgorithm_quickSortRecursive_2(Ep96* first, int lo, int hi, Less96 cmp);
+void hkAlgorithm_quickSortRecursive_5(Ep96* first, int lo, int hi, Less96 cmp);
 
 static void SortAxis96(Arr96<Ep96>& axis, Less96 cmp)
 {
     int n = axis.m_iElementCount - 1;
-    if (n > 1) hkAlgorithm_quickSortRecursive_2(axis.m_data + 1, 0, n - 1, cmp);
+    if (n > 1) hkAlgorithm_quickSortRecursive_5(axis.m_data + 1, 0, n - 1, cmp);
 }
 
 struct SweepClass96 {
@@ -6808,7 +6808,7 @@ struct Arr988 { Item988** data; int count; };
 struct Arr988b { Item988** data; unsigned short count; unsigned short unk06; };
 struct Child988 { int unk0; int unk4; int unk8; int unkC; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; Arr988b* cont; };
 static void FUN_00988440(Arr988* a) { for (int i = a->count - 1; i >= 0; --i) if (a->data[i] == 0) { --a->count; for (int j = i; j < a->count; ++j) a->data[j] = a->data[j + 1]; } }
-static void worldCallbackUtil_cleanupNullPointers(Arr988b* a) { for (int i = a->count - 1; i >= 0; --i) if (a->data[i] == 0) { --a->count; for (int j = i; j < a->count; ++j) a->data[j] = a->data[j + 1]; } }
+static void worldCallbackUtil_cleanupNullPointers_2(Arr988b* a) { for (int i = a->count - 1; i >= 0; --i) if (a->data[i] == 0) { --a->count; for (int j = i; j < a->count; ++j) a->data[j] = a->data[j + 1]; } }
 struct Owner988 {
     int unk0; int unk4; int unk8; int unkC; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C;
     int unk80; int refs; int unk88; char unk8c;
@@ -6880,7 +6880,7 @@ void __cdecl hkpWorldCallbackUtil_fireIslandActivated(Owner988* o, Self988* sp)
                     }
                 }
             }
-            worldCallbackUtil_cleanupNullPointers(c);
+            worldCallbackUtil_cleanupNullPointers_2(c);
         }
     }
     Owner988* oe = o;
@@ -6946,7 +6946,7 @@ static void FUN_00988440(WorldList* list)
         }
     }
 }
-static void worldCallbackUtil_cleanupNullPointers(EntityList* list)
+static void worldCallbackUtil_cleanupNullPointers_2(EntityList* list)
 {
     for (int i = list->count - 1; i >= 0; i--) {
         if (list->data[i] == 0) {
@@ -7077,7 +7077,7 @@ void __cdecl hkpWorldCallbackUtil_fireIslandDeactivated(World* game, Event* scen
                     }
                 }
             }
-            worldCallbackUtil_cleanupNullPointers(callbacks);
+            worldCallbackUtil_cleanupNullPointers_2(callbacks);
         }
     }
     game->Unlock();
@@ -7476,7 +7476,7 @@ struct Pair { BroadPhaseHandle* a; BroadPhaseHandle* b; };
 struct Array { Pair* data; int count; };
 typedef bool (__cdecl* Compare)(const Pair&, const Pair&);
 bool __cdecl FUN_00981680(const Pair&, const Pair&);
-void __cdecl hkAlgorithm_quickSortRecursive(Pair*, int, int, Compare);
+void __cdecl hkAlgorithm_quickSortRecursive_3(Pair*, int, int, Compare);
 
 // pdb: sortPairList | hkpMultithreadedSimulation.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(call_gap), high
 void __cdecl sortPairList(Array* array)
@@ -7498,7 +7498,7 @@ void __cdecl sortPairList(Array* array)
     } while (p < end);
 
     if (array->count > 1)
-        hkAlgorithm_quickSortRecursive(array->data, 0, array->count - 1, FUN_00981680);
+        hkAlgorithm_quickSortRecursive_3(array->data, 0, array->count - 1, FUN_00981680);
 }
 }
 
@@ -10626,7 +10626,7 @@ struct ProcessInput;
 
 void __cdecl hkArrayUtil__reserveMore(void* array, int elementSize);
 int __cdecl FUN_00a27c00(void* solverInfo, void* schema, char* accumulators, int maxVelocities, float* velocities);
-int __cdecl hkLs_areVelocitiesOk_3(float deltaTime, SchemaInfo* info, float* velocities, int numVelocities, ProcessInput& input);
+int __cdecl FUN_0098ce40(float deltaTime, SchemaInfo* info, float* velocities, int numVelocities, ProcessInput& input);
 
 template <class T> __forceinline void swap(T& a, T& b)
 {
@@ -10687,7 +10687,7 @@ void __cdecl FUN_0098cf90(f3m_0098cf90::SolverResources& solverResources, f3m_00
             continue;
         }
         int numVelocities = FUN_00a27c00(solverResources.solverInfo, info.schema, solverResources.accumulators, 256, velocities);
-        if (hkLs_areVelocitiesOk_3(solverResources.stepInfo->deltaTime, &info, velocities, numVelocities, processInput) != -1)
+        if (FUN_0098ce40(solverResources.stepInfo->deltaTime, &info, velocities, numVelocities, processInput) != -1)
         {
             entityState[entity->storageIndex] |= 4;
             pushBack(toBeActivated, entity);

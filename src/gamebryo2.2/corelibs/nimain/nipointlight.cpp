@@ -638,8 +638,8 @@ struct S_00a7d960_arg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void NiTArray_SetSize_3(unsigned int n);
-    void NiTArray_SetAt(unsigned int idx, char* const& v);
+    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetAt_4(unsigned int idx, char* const& v);
 };
 
 extern unsigned int DAT_011f4a98;
@@ -647,16 +647,16 @@ extern const char str_0109de00[];
 extern const char str_0109ddf4[];
 extern const char str_0109dde8[];
 char* __cdecl NiGetViewerString_2(unsigned int v);
-char* __cdecl NiGetViewerString_8(const char* fmt, float v);
+char* __cdecl NiGetViewerString_10(const char* fmt, float v);
 
 inline void S_Push(S_00a7d960_arg* p, char* s)
 {
     unsigned int n = p->m_0a;
     if (n >= p->m_08)
     {
-        p->NiTArray_SetSize_3(n + p->m_0e);
+        p->NiTArray_SetSize(n + p->m_0e);
     }
-    p->NiTArray_SetAt(n, s);
+    p->NiTArray_SetAt_4(n, s);
 }
 
 struct S_00a7d960_base : NiPointLightLayout
@@ -676,9 +676,9 @@ void FUN_00a7d960_cls::NiPointLight_GetViewerStrings(S_00a7d960_arg* pBuffer)
 {
     AppendEffectProperties(pBuffer);
     S_Push(pBuffer, NiGetViewerString_2(DAT_011f4a98));
-    S_Push(pBuffer, NiGetViewerString_8(str_0109de00, unkF0));
-    S_Push(pBuffer, NiGetViewerString_8(str_0109ddf4, unkF4));
-    S_Push(pBuffer, NiGetViewerString_8(str_0109dde8, unkF8));
+    S_Push(pBuffer, NiGetViewerString_10(str_0109de00, unkF0));
+    S_Push(pBuffer, NiGetViewerString_10(str_0109ddf4, unkF4));
+    S_Push(pBuffer, NiGetViewerString_10(str_0109dde8, unkF8));
 }
 
 void __cdecl FUN_00a71f50();

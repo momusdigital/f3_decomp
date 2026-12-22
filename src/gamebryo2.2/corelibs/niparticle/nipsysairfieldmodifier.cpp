@@ -961,7 +961,7 @@ inline AirPoint3 operator*(float s, const AirPoint3& v)
 struct AirMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    AirPoint3 NiMatrix3_OperatorMultiply_3(const AirPoint3*) const;
+    AirPoint3 NiMatrix3_OperatorMultiply_2(const AirPoint3*) const;
 };
 struct AirTransform
 {
@@ -1045,7 +1045,7 @@ void AirModifier::NiPSysAirFieldModifier_Update(float time, AirParticles* apPart
     inverseTransform.FUN_0062c250(&ownerWorld, &sourceWorld);
     AirPoint3 fieldDirection;
     if (inheritRotation)
-        fieldDirection = ownerWorld.rotation.NiMatrix3_OperatorMultiply_3(&direction);
+        fieldDirection = ownerWorld.rotation.NiMatrix3_OperatorMultiply_2(&direction);
     else
         fieldDirection = direction;
     AirPoint3 unitVelocity = NiPoint3_ZERO;

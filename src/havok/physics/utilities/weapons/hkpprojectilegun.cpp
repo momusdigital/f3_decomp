@@ -63,19 +63,19 @@ extern void __cdecl FUN_00e45040();
 
 struct CallTarget_00e44eb0
 {
-    int ActorPackage_Clear();
+    int ActorPackage_Clear_2();
 };
 struct SearchObject
 {
     int GetCallResult(unsigned int arg0);
 };
-// Calls ActorPackage_Clear on this object and returns its result as an int.
+// Calls ActorPackage_Clear_2 on this object and returns its result as an int.
 // @fnv 0x00e44f50
 // pdb: ActorPackage::Revert | ActorPackage.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apLoadGameBuffer
 int SearchObject::GetCallResult(unsigned int auiUnused)
 {
-    unsigned int callResult0 = (unsigned int)((CallTarget_00e44eb0*)this)->ActorPackage_Clear();
+    unsigned int callResult0 = (unsigned int)((CallTarget_00e44eb0*)this)->ActorPackage_Clear_2();
     return (int)callResult0;
 }
 
@@ -486,14 +486,14 @@ class FUN_00e45040 : public FUN_00e466e0
   public:
     hkArrayE450<void*> m_items;
 
-    void ActorPackage_Clear() throw();
+    void ActorPackage_Clear_2() throw();
     virtual ~FUN_00e45040() throw();
 };
 
 // @fnv 0x00e45040
 FUN_00e45040::~FUN_00e45040() throw()
 {
-    ActorPackage_Clear();
+    ActorPackage_Clear_2();
 }
 
 struct hkFinishLoadedObjectFlagE46F
@@ -616,12 +616,12 @@ struct FUN_00e44eb0_cls
     char m_auiShapeKeys[0x2c];
     void* m_pProjectiles;
     int m_iProjectileCount;
-    void ActorPackage_Clear();
+    void ActorPackage_Clear_2();
 };
 
 // Calls InitOnce and removeReference on each projectile in m_pProjectiles, then resets m_iProjectileCount to 0.
 // @fnv 0x00e44eb0
-void FUN_00e44eb0_cls::ActorPackage_Clear()
+void FUN_00e44eb0_cls::ActorPackage_Clear_2()
 {
     int count = m_iProjectileCount;
     for (int i = 0; i < count; ++i)

@@ -65,7 +65,7 @@ struct StrArr
     void SetAt(unsigned int, char*&);
 };
 
-char* __cdecl NiGetViewerString_4(void*);
+char* __cdecl _FUN_00a7d330(void*);
 
 // @f3 0x00825cd0
 void __stdcall NiObjectNET_GetViewerStrings(StrArr* pkStrings);
@@ -74,7 +74,7 @@ void __stdcall NiObjectNET_GetViewerStrings(StrArr* pkStrings);
 void __stdcall NiProperty_GetViewerStrings(StrArr* pkStrings)
 {
     NiObjectNET_GetViewerStrings(pkStrings);
-    char* pcString = NiGetViewerString_4(g_011f3ec8);
+    char* pcString = _FUN_00a7d330(g_011f3ec8);
     unsigned int uiIndex = *(unsigned short*)((char*)pkStrings + 0xa);
     unsigned int uiSize = *(unsigned short*)((char*)pkStrings + 8);
     if (uiIndex >= uiSize)

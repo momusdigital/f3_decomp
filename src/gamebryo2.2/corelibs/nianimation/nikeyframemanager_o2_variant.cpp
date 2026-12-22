@@ -365,7 +365,7 @@ struct FUN_00a47bd0 : RefD810
 };
 struct MapD810
 {
-    void NiTStringTemplateMap_SetAt(int, SmartD810);
+    void NiTStringTemplateMap_SetAt_3(int, SmartD810);
 };
 template <class T, int* VTBL> struct ArrD810
 {
@@ -429,7 +429,7 @@ void TargetD810::NiKeyframeManager_LinkObject(StreamD810& akStream)
                 NiFree(pvLink);
             }
             int id = pkItem->id;
-            map.NiTStringTemplateMap_SetAt(id, pkItem);
+            map.NiTStringTemplateMap_SetAt_3(id, pkItem);
         }
         delete DAT_011f3fb0;
         DAT_011f3fb0 = 0;
@@ -441,7 +441,7 @@ void TargetD810::NiKeyframeManager_LinkObject(StreamD810& akStream)
         {
             RefD810* pkItem = akStream.FUN_00a63430();
             int id = pkItem->id;
-            map.NiTStringTemplateMap_SetAt(id, pkItem);
+            map.NiTStringTemplateMap_SetAt_3(id, pkItem);
         }
     }
 }
@@ -491,7 +491,7 @@ struct S_00a4dac0_Arg
 struct S_00a4dac0_Map
 {
     int unk00;
-    void __thiscall NiTStringTemplateMap_SetAt(const char* key, S_00a4dac0_Arg value) throw();
+    void __thiscall NiTStringTemplateMap_SetAt_3(const char* key, S_00a4dac0_Arg value) throw();
 };
 void __cdecl CreateOrReleaseRef(int a, int b, S_00a4dac0_Obj** out, const char* name) throw();
 struct S_00a4dac0
@@ -524,7 +524,7 @@ bool __thiscall S_00a4dac0::FUN_00a4dac0(int a, const char* name, int b) throw()
     if (name)
         obj->SetString(name);
     const char* key = obj->m_name;
-    map34.NiTStringTemplateMap_SetAt(key, obj);
+    map34.NiTStringTemplateMap_SetAt_3(key, obj);
     if (obj)
         obj->DecRefCount();
     return true;

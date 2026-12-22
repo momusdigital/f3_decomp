@@ -270,13 +270,13 @@ struct FUN_00a540d0_class : NiTMapBaseStub
     int vtbl;
     int pad;
     void* p;
-    void* __thiscall NiTMapBase_ScalarDeletingDestructor(unsigned char flags);
+    void* __thiscall NiTMapBase_ScalarDeletingDestructor_3(unsigned char flags);
 };
 
 // Sets the vtable, removes all entries, frees the p buffer, and optionally deallocates this object.
 // @fnv 0x00a540d0
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,TESFile *>::`scalar deleting destructor' | TESFile.obj | fnv360_0822_retail, vtable, high
-void* __thiscall FUN_00a540d0_class::NiTMapBase_ScalarDeletingDestructor(unsigned char flags)
+void* __thiscall FUN_00a540d0_class::NiTMapBase_ScalarDeletingDestructor_3(unsigned char flags)
 {
     *reinterpret_cast<int**>(this) = &DAT_0109a264;
     RemoveAll();
@@ -392,7 +392,7 @@ void __cdecl FUN_00a57500(NiFixedString* apString)
 extern int DAT_0109b00c;
 struct FUN_004a4650_ListBase
 {
-    void NiTPointerListBase_RemoveAll();
+    void NiTPointerListBase_RemoveAll_2();
 };
 struct FUN_00a5a390_shell
 {
@@ -411,7 +411,7 @@ void FUN_00a5a390_shell::NiAVObject_Destructor()
         _g_memoryManager.Deallocate(old);
     *(unsigned int*)(p + 0x30) &= 0xfff7ffff;
     *(void**)(p + 0x20) = 0;
-    ((FUN_004a4650_ListBase*)(p + 0x24))->NiTPointerListBase_RemoveAll();
+    ((FUN_004a4650_ListBase*)(p + 0x24))->NiTPointerListBase_RemoveAll_2();
     char* obj = (char*)*(void**)(p + 0x1c);
     if (obj)
     {
@@ -419,7 +419,7 @@ void FUN_00a5a390_shell::NiAVObject_Destructor()
             (*(void(__thiscall*)(void*))(*(void***)obj)[1])(obj);
         *(void**)(p + 0x1c) = 0;
     }
-    ((FUN_004a4650_ListBase*)(p + 0x24))->NiTPointerListBase_RemoveAll();
+    ((FUN_004a4650_ListBase*)(p + 0x24))->NiTPointerListBase_RemoveAll_2();
     obj = (char*)*(void**)(p + 0x1c);
     if (obj)
     {
@@ -1147,7 +1147,7 @@ struct RefArray
     }
     SP* data;
     unsigned short maxSize, size, used, grow;
-    SP NiTMapBase_RemoveAt(unsigned) throw();
+    SP NiTMapBase_RemoveAt_2(unsigned) throw();
 };
 struct NiRefObjectStandIn
 {
@@ -1172,7 +1172,7 @@ FUN_00a478f0::~FUN_00a478f0() throw()
     _NiFreeAlias(raw);
     for (unsigned i = 0; i < refArray.size; ++i)
     {
-        refArray.NiTMapBase_RemoveAt(i) = (RefItem*)0;
+        refArray.NiTMapBase_RemoveAt_2(i) = (RefItem*)0;
         _NiFreeAlias(rawArray.RemoveAt(i));
     }
 }
@@ -1409,7 +1409,7 @@ struct FUN_00a575b0_Object
 // @fnv 0x00a575b0
 // pdb: NiStreamLoadBinary<unsigned int> | NiD3DGPUProgramCache.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: binstream, value
-void __cdecl NiStreamLoadBinary(FUN_00a575b0_Object* object, int value)
+void __cdecl NiStreamLoadBinary_5(FUN_00a575b0_Object* object, int value)
 {
     int result = 4;
     object->unk04 += object->unk08(object, value, 4, &result, 1);
@@ -2951,14 +2951,14 @@ struct Arr
     virtual ~Arr() throw();
     Ptr* m_pBase;
     unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-    Ptr NiTMapBase_RemoveAt(unsigned int i) throw();
+    Ptr NiTMapBase_RemoveAt_2(unsigned int i) throw();
 };
 // Returns the element at index i and clears it, decrementing m_usESize if non-null and m_usSize if i is the last index.
 // @fnv 0x00a47540
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,char const *,NiControllerSequence *>::RemoveAt | NiControllerManager.obj | fnv360_0721_beta, call_gap_sim, low, conflict (skyrim: NiTArray<class NiPointer<class NiAVObject>,class NiTNewInterface<class NiPointer<class NiAVObject> > >::RemoveAt)
 // pdb params: key
-Ptr Arr::NiTMapBase_RemoveAt(unsigned int uiIndex) throw()
+Ptr Arr::NiTMapBase_RemoveAt_2(unsigned int uiIndex) throw()
 {
     if (uiIndex >= m_usSize)
         return Ptr(0);
@@ -3269,9 +3269,9 @@ struct A5D6E0This : FUN_00a5d3d0
     void AppendCameraPathEntries(NiTArray<BGSCameraPath*, NiTMallocInterface<BGSCameraPath*> >*);
 };
 extern void* __cdecl NiGetViewerString_2(int);
-extern void* __cdecl NiGetViewerString(const char*, void*);
-extern void* __cdecl NiGetViewerString_7(const char*, unsigned int);
-// Appends three values obtained from NiGetViewerString_2, NiGetViewerString and NiGetViewerString_7 to the array, growing it via SetSize when full.
+extern void* __cdecl NiGetViewerString_11(const char*, void*);
+extern void* __cdecl NiGetViewerString_9(const char*, unsigned int);
+// Appends three values obtained from NiGetViewerString_2, NiGetViewerString_11 and NiGetViewerString_9 to the array, growing it via SetSize when full.
 // @fnv 0x00a5d6e0
 // pdb: NiObject::GetViewerStrings | NiObject.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pStrings
@@ -3291,7 +3291,7 @@ void A5D6E0This::AppendCameraPathEntries(NiTArray<BGSCameraPath*, NiTMallocInter
         entries->SetAt(size, &firstValue);
     }
     {
-        BGSCameraPath* currentValue = (BGSCameraPath*)NiGetViewerString("this", this);
+        BGSCameraPath* currentValue = (BGSCameraPath*)NiGetViewerString_11("this", this);
         size = entries->m_usSize;
         maxSize = entries->m_usMaxSize;
         if (size >= maxSize)
@@ -3301,7 +3301,7 @@ void A5D6E0This::AppendCameraPathEntries(NiTArray<BGSCameraPath*, NiTMallocInter
     }
     {
         unsigned int referenceCount = m_uiRefCount;
-        BGSCameraPath* currentValue = (BGSCameraPath*)NiGetViewerString_7("m_uiRefCount", referenceCount);
+        BGSCameraPath* currentValue = (BGSCameraPath*)NiGetViewerString_9("m_uiRefCount", referenceCount);
         size = entries->m_usSize;
         maxSize = entries->m_usMaxSize;
         if (size >= maxSize)
@@ -3419,7 +3419,7 @@ struct NP
 struct S654
 {
     NiTListItem<GO633>* m_pkHead;
-    NP NiTPointerListBase_Remove(GO633& item) throw();
+    NP NiTPointerListBase_Remove_2(GO633& item) throw();
 };
 
 struct ExtraOwner
@@ -3461,7 +3461,7 @@ void ExtraOwner::FUN_00a5aac0(int type, NiPointer<AnimIdle>& output)
             InterlockedIncrement((volatile long*)&p->m_uiRefCount);
             if (p->Type() == type)
             {
-                NP removed = list.NiTPointerListBase_Remove(current);
+                NP removed = list.NiTPointerListBase_Remove_2(current);
                 AnimIdle* q = removed.m_pObject;
                 _ReadWriteBarrier();
                 if (q)
@@ -3655,7 +3655,7 @@ struct FnvSourceTexture
 // @fnv 0x00a5fe30
 // pdb: NiSourceTexture::Create | NiSourceTexture.obj | fnv360_0822_retail, call_gap, high
 // pdb params: pFile, apFileName, kPrefs, bLoadDirectToRendererHint
-FnvSourceTexture* __cdecl NiSourceTexture_Create(int source, const char* name, const int* size, unsigned char flags)
+FnvSourceTexture* __cdecl NiSourceTexture_Create_2(int source, const char* name, const int* size, unsigned char flags)
 {
     FnvSourceTexture* object = (FnvSourceTexture*)NiMemObject_OperatorNew(0x48);
     if (object)
@@ -3788,7 +3788,7 @@ struct OwnerTriple
 // @fnv 0x00a5ff10
 // pdb: NiSourceTexture::Create | NiSourceTexture.obj | fnv360_0822_retail, call_seq, high
 // pdb params: pkPixelData, apName, kPrefs
-Texture* __cdecl NiSourceTexture_Create_2(RefCounted* parent, void* filename, const OwnerTriple* apOwnerFields)
+Texture* __cdecl NiSourceTexture_Create_3(RefCounted* parent, void* filename, const OwnerTriple* apOwnerFields)
 {
     void* memory = NiMemObject_OperatorNew(0x48);
     Texture* object = memory ? static_cast<Texture*>(((FUN_00a5fc10_class*)memory)->NiSourceTexture_Constructor()) : 0;
@@ -4091,7 +4091,7 @@ struct FUN_00a5b790_cls
     unsigned short m_0a;
     unsigned short m_0c;
 
-    void NiTArray_SetSize_2(unsigned int newSize);
+    void NiTArray_SetSize_4(unsigned int newSize);
 };
 
 void* __cdecl FUN_00aa1070(unsigned int size);
@@ -4109,7 +4109,7 @@ template <class T> struct Alloc
 // @fnv 0x00a5b790
 // pdb: NiTArray<unsigned short,NiTMallocInterface<unsigned short> >::SetSize | bhkPackedNiTriStripsShape.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: uiMaxSize
-void FUN_00a5b790_cls::NiTArray_SetSize_2(unsigned int newSize)
+void FUN_00a5b790_cls::NiTArray_SetSize_4(unsigned int newSize)
 {
     if (newSize == m_08)
         return;
@@ -5070,10 +5070,10 @@ class PixelDataHolderFFE0
   public:
     PixelDataFFE0* m_pObject;
 
-    __declspec(noinline) void NiPointer_OperatorAssign_2(PixelDataFFE0** value) throw();
+    __declspec(noinline) void NiPointer_OperatorAssign_9(PixelDataFFE0** value) throw();
 };
 
-void PixelDataHolderFFE0::NiPointer_OperatorAssign_2(PixelDataFFE0** value) throw()
+void PixelDataHolderFFE0::NiPointer_OperatorAssign_9(PixelDataFFE0** value) throw()
 {
     m_pObject = *value;
 }
@@ -5121,11 +5121,11 @@ void SourceTextureFFE0::LoadPixelData()
         if (pixelData->m_pObject != 0)
         {
             if (result != pixelData->m_pObject)
-                pixelData->NiPointer_OperatorAssign_2(&result);
+                pixelData->NiPointer_OperatorAssign_9(&result);
         }
         else
         {
-            pixelData->NiPointer_OperatorAssign_2(&result);
+            pixelData->NiPointer_OperatorAssign_9(&result);
         }
 
         if (result && InterlockedDecrement(&result->m_uiRefCount) == 0)
@@ -5193,7 +5193,7 @@ struct NiSequenceNameArray
         m_pBase = 0;
         m_vft = &DAT_01021024;
     }
-    void NiTArray_SetSize_3(unsigned int uiSize);  // SetSize
+    void NiTArray_SetSize(unsigned int uiSize);  // SetSize
 };
 
 // NiTObjectArray<NiPointer<NiTransformController> >
@@ -5215,7 +5215,7 @@ struct NiSequenceControllerArray
         m_pBase = 0;
         m_vft = DAT_010984e4;
     }
-    void NiTArray_SetSize(unsigned int uiSize);  // SetSize
+    void NiTArray_SetSize_6(unsigned int uiSize);  // SetSize
 };
 
 struct NiSequence
@@ -5254,9 +5254,9 @@ NiSequence* NiSequence::FUN_00a47bd0(const char* pcName, unsigned int uiArraySiz
         m_pcName = 0;
     }
 
-    m_kNameArray.NiTArray_SetSize_3(uiArraySize);
+    m_kNameArray.NiTArray_SetSize(uiArraySize);
     m_kNameArray.m_usGrowBy = (unsigned short)uiArrayGrowBy;
-    m_kControllerArray.NiTArray_SetSize(uiArraySize);
+    m_kControllerArray.NiTArray_SetSize_6(uiArraySize);
     m_kControllerArray.m_usGrowBy = (unsigned short)uiArrayGrowBy;
 
     // m_spTextKeyData = 0 (NiPointer assignment)

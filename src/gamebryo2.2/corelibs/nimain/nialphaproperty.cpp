@@ -402,8 +402,8 @@ struct GlobalObjectO2_00a7b610
 extern GlobalObjectO2_00a7b610 g_011f4408;
 
 char* __cdecl NiGetViewerString_2(const char*);
-char* __cdecl NiGetViewerString(const char*, bool);
-char* __cdecl NiGetViewerString_3(const char*, unsigned char);
+char* __cdecl NiGetViewerString_3(const char*, bool);
+char* __cdecl NiGetViewerString_5(const char*, unsigned char);
 char* __cdecl GetAlphaBlendFuncName(const char*, unsigned int);
 char* __cdecl FormatTestCondition(const char*, unsigned int);
 
@@ -490,13 +490,13 @@ void A5D080Property::AppendPropertyStrings(StrArr* pkStrings)
 {
     ((FUN_00a81600_cls*)this)->AppendString((NiArr*)pkStrings);
     pkStrings->Add(NiGetViewerString_2(g_011f4408.m_name));
-    pkStrings->Add(NiGetViewerString("m_bAlpha", GetAlphaBlending()));
+    pkStrings->Add(NiGetViewerString_3("m_bAlpha", GetAlphaBlending()));
     pkStrings->Add(GetAlphaBlendFuncName("m_eSrcBlend", GetSrcBlend()));
     pkStrings->Add(GetAlphaBlendFuncName("m_eDestBlend", GetDestBlend()));
-    pkStrings->Add(NiGetViewerString("m_bAlphaTest", GetAlphaTesting()));
+    pkStrings->Add(NiGetViewerString_3("m_bAlphaTest", GetAlphaTesting()));
     pkStrings->Add(FormatTestCondition("m_eTestMode", GetTestMode()));
-    pkStrings->Add(NiGetViewerString_3("m_ucTestRef", GetTestRef()));
-    pkStrings->Add(NiGetViewerString("m_bNoSorter", GetNoSorter()));
+    pkStrings->Add(NiGetViewerString_5("m_ucTestRef", GetTestRef()));
+    pkStrings->Add(NiGetViewerString_3("m_bNoSorter", GetNoSorter()));
 }
 
 

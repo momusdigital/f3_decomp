@@ -91,21 +91,21 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize_3(unsigned int uiMaxSize);
-    void NiTArray_SetAt(unsigned int uiIndex, char* const& element);
+    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, char* const& element);
     unsigned int Add(char* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_3(uiIndex + m_usGrowBy);
-        NiTArray_SetAt(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
         return uiIndex;
     }
     __forceinline unsigned int AddInline(char* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_3(uiIndex + m_usGrowBy);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
         if (uiIndex >= m_usSize)
         {
             m_usSize = (unsigned short)(uiIndex + 1);
@@ -130,9 +130,9 @@ struct StrArray
     }
 };
 char* NiGetViewerString_2(const char* s);
-char* NiGetViewerString_7(const char* s, unsigned int v);
-char* NiGetViewerString_8(const char* s, float v);
-char* FUN_00a7d5e0(const char* s, const char* v);
+char* NiGetViewerString_9(const char* s, unsigned int v);
+char* NiGetViewerString_10(const char* s, float v);
+char* NiGetViewerString_12(const char* s, const char* v);
 void* NiMalloc(unsigned int size);
 void NiFree(void* p);
 int NiSprintf(char* buf, unsigned int size, const char* fmt, ...);

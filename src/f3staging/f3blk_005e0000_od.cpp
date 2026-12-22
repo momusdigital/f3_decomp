@@ -187,7 +187,7 @@ public:
     void FUN_005d04d0();
     void FUN_005d0260();
     void FUN_007ad4b0(unsigned, unsigned);
-    void BSSimpleArray__MoveItems_2(NavMeshSearchNode*, NavMeshSearchNode*, unsigned);
+    void BSSimpleArray__MoveItems_11(NavMeshSearchNode*, NavMeshSearchNode*, unsigned);
     void Clear() { if (pBuffer) iSize = 0; }
     __forceinline void Reserve(unsigned n) {
         if (GetCapacity() < n) {
@@ -199,7 +199,7 @@ public:
     void Erase(unsigned start, unsigned count) {
         if (count >= iSize) Clear();
         else {
-            BSSimpleArray__MoveItems_2(pBuffer+start, pBuffer+start+count, iSize-count-start);
+            BSSimpleArray__MoveItems_11(pBuffer+start, pBuffer+start+count, iSize-count-start);
             iSize -= count;
         }
     }

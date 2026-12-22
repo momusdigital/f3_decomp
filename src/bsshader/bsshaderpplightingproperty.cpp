@@ -1820,12 +1820,12 @@ struct StrArr
     }
 };
 char* __cdecl NiGetViewerString_2(const char*);
-char* __cdecl NiGetViewerString(const char*, bool);
-char* __cdecl NiGetViewerString_5(const char*, unsigned short);
-char* __cdecl NiGetViewerString_6(const char*, int);
-char* __cdecl NiGetViewerString_8(const char*, float);
-char* __cdecl NiGetViewerString_3(const char*, void*);
-char* __cdecl FUN_00a7d5e0(const char*, const char*);
+char* __cdecl NiGetViewerString_3(const char*, bool);
+char* __cdecl NiGetViewerString_7(const char*, unsigned short);
+char* __cdecl NiGetViewerString_8(const char*, int);
+char* __cdecl NiGetViewerString_10(const char*, float);
+char* __cdecl NiGetViewerString_11(const char*, void*);
+char* __cdecl NiGetViewerString_12(const char*, const char*);
 const char* __cdecl FUN_00c4bb40(void*);
 struct Extra
 {
@@ -2020,28 +2020,28 @@ void Target::BSShaderPPLightingProperty_GetViewerStrings(StrArr* apStrings)
         if (name = FUN_00aabd00(unkac[0]))
         {
             {
-                value = FUN_00a7d5e0("base diff", name);
+                value = NiGetViewerString_12("base diff", name);
                 apStrings->Add(value);
             }
         }
         else
         {
             {
-                value = NiGetViewerString_3("base diff", unkac[0]);
+                value = NiGetViewerString_11("base diff", unkac[0]);
                 apStrings->Add(value);
             }
         }
         if (name = FUN_00aabd00(unkb0[0]))
         {
             {
-                value = FUN_00a7d5e0("base normal", name);
+                value = NiGetViewerString_12("base normal", name);
                 apStrings->Add(value);
             }
         }
         else
         {
             {
-                value = NiGetViewerString_3("base normal", unkb0[0]);
+                value = NiGetViewerString_11("base normal", unkb0[0]);
                 apStrings->Add(value);
             }
         }
@@ -2049,12 +2049,12 @@ void Target::BSShaderPPLightingProperty_GetViewerStrings(StrArr* apStrings)
         {
             if (name = FUN_00aabd00(unkac[1]))
             {
-                value = FUN_00a7d5e0("multi diff", name);
+                value = NiGetViewerString_12("multi diff", name);
                 apStrings->AddFirstEmpty(value);
             }
             else
             {
-                value = NiGetViewerString_3("multi diff", unkac[1]);
+                value = NiGetViewerString_11("multi diff", unkac[1]);
                 apStrings->AddFirstEmpty(value);
             }
         }
@@ -2062,12 +2062,12 @@ void Target::BSShaderPPLightingProperty_GetViewerStrings(StrArr* apStrings)
         {
             if (name = FUN_00aabd00(unkb0[1]))
             {
-                value = FUN_00a7d5e0("multi normal", name);
+                value = NiGetViewerString_12("multi normal", name);
                 apStrings->AddFirstEmpty(value);
             }
             else
             {
-                value = NiGetViewerString_3("multi normal", unkb0[1]);
+                value = NiGetViewerString_11("multi normal", unkb0[1]);
                 apStrings->AddFirstEmpty(value);
             }
         }
@@ -2075,11 +2075,11 @@ void Target::BSShaderPPLightingProperty_GetViewerStrings(StrArr* apStrings)
     else
     {
         {
-            value = NiGetViewerString("landscape texturing", true);
+            value = NiGetViewerString_3("landscape texturing", true);
             apStrings->Add(value);
         }
         {
-            value = NiGetViewerString_5("landscape textures", unkA8);
+            value = NiGetViewerString_7("landscape textures", unkA8);
             apStrings->Add(value);
         }
         for (int i = 0; i < 9; ++i)
@@ -2089,14 +2089,14 @@ void Target::BSShaderPPLightingProperty_GetViewerStrings(StrArr* apStrings)
                 if (name = FUN_00aabd00(unkac[i]))
                 {
                     {
-                        value = FUN_00a7d5e0("base tex", name);
+                        value = NiGetViewerString_12("base tex", name);
                         apStrings->Add(value);
                     }
                 }
                 else
                 {
                     {
-                        value = NiGetViewerString_3("base tex", unkac[i]);
+                        value = NiGetViewerString_11("base tex", unkac[i]);
                         apStrings->Add(value);
                     }
                 }
@@ -2104,30 +2104,30 @@ void Target::BSShaderPPLightingProperty_GetViewerStrings(StrArr* apStrings)
                 {
                     if (name = FUN_00aabd00(unkb0[i]))
                     {
-                        value = FUN_00a7d5e0(" normal map", name);
+                        value = NiGetViewerString_12(" normal map", name);
                         apStrings->AddFirstEmpty(value);
                     }
                     else
                     {
-                        value = NiGetViewerString_3(" normal map", unkb0[i]);
+                        value = NiGetViewerString_11(" normal map", unkb0[i]);
                         apStrings->AddFirstEmpty(value);
                     }
                 }
                 if (unkcc[i])
                 {
-                    value = NiGetViewerString(" specular", true);
+                    value = NiGetViewerString_3(" specular", true);
                     apStrings->Add(value);
                 }
                 if (unkb4[i])
                 {
                     if (name = FUN_00aabd00(unkb4[i]))
                     {
-                        value = FUN_00a7d5e0(" glow map", name);
+                        value = NiGetViewerString_12(" glow map", name);
                         apStrings->AddFirstEmpty(value);
                     }
                     else
                     {
-                        value = NiGetViewerString_3(" glow map", unkb4[i]);
+                        value = NiGetViewerString_11(" glow map", unkb4[i]);
                         apStrings->AddFirstEmpty(value);
                     }
                 }
@@ -2139,14 +2139,14 @@ void Target::BSShaderPPLightingProperty_GetViewerStrings(StrArr* apStrings)
         if (name = FUN_00aabd00(unkb8[0]))
         {
             {
-                value = FUN_00a7d5e0("heightmap texture", name);
+                value = NiGetViewerString_12("heightmap texture", name);
                 apStrings->Add(value);
             }
         }
         else
         {
             {
-                value = NiGetViewerString_3("heightmap texture", unkb8[0]);
+                value = NiGetViewerString_11("heightmap texture", unkb8[0]);
                 apStrings->Add(value);
             }
         }
@@ -2156,14 +2156,14 @@ void Target::BSShaderPPLightingProperty_GetViewerStrings(StrArr* apStrings)
         if (name = FUN_00aabd00(unkb4[0]))
         {
             {
-                value = FUN_00a7d5e0("glow/skin sst/hair layer texture", name);
+                value = NiGetViewerString_12("glow/skin sst/hair layer texture", name);
                 apStrings->Add(value);
             }
         }
         else
         {
             {
-                value = NiGetViewerString_3("glow/skin sst/hair layer texture", unkb4[0]);
+                value = NiGetViewerString_11("glow/skin sst/hair layer texture", unkb4[0]);
                 apStrings->Add(value);
             }
         }
@@ -2173,14 +2173,14 @@ void Target::BSShaderPPLightingProperty_GetViewerStrings(StrArr* apStrings)
         if (name = FUN_00aabd00(unkbc[0]))
         {
             {
-                value = FUN_00a7d5e0("envmap texture", name);
+                value = NiGetViewerString_12("envmap texture", name);
                 apStrings->Add(value);
             }
         }
         else
         {
             {
-                value = NiGetViewerString_3("envmap texture", unkbc[0]);
+                value = NiGetViewerString_11("envmap texture", unkbc[0]);
                 apStrings->Add(value);
             }
         }
@@ -2190,89 +2190,89 @@ void Target::BSShaderPPLightingProperty_GetViewerStrings(StrArr* apStrings)
         if (name = FUN_00aabd00(unkc0[0]))
         {
             {
-                value = FUN_00a7d5e0("envmap mask texture", name);
+                value = NiGetViewerString_12("envmap mask texture", name);
                 apStrings->Add(value);
             }
         }
         else
         {
             {
-                value = NiGetViewerString_3("envmap mask texture", unkc0[0]);
+                value = NiGetViewerString_11("envmap mask texture", unkc0[0]);
                 apStrings->Add(value);
             }
         }
     }
     if (!ve0())
     {
-        value = NiGetViewerString("clamp", true);
+        value = NiGetViewerString_3("clamp", true);
         apStrings->Add(value);
     }
     if ((unk20 & 0x8000) > 0)
     {
-        value = NiGetViewerString_8("refraction power", unke0);
+        value = NiGetViewerString_10("refraction power", unke0);
         apStrings->Add(value);
     }
     else if ((unk20 & 0x10000) > 0)
     {
         {
-            value = NiGetViewerString_8("refraction power", unke0);
+            value = NiGetViewerString_10("refraction power", unke0);
             apStrings->Add(value);
         }
         {
-            value = NiGetViewerString_6("refraction period", unke4);
+            value = NiGetViewerString_8("refraction period", unke4);
             apStrings->Add(value);
         }
     }
     if ((unk20 & 1) > 0)
     {
-        value = NiGetViewerString_8("specular lod", ((CurrentHelpers*)this)->BSShaderPPLightingProperty_GetSpecularLODFade());
+        value = NiGetViewerString_10("specular lod", ((CurrentHelpers*)this)->BSShaderPPLightingProperty_GetSpecularLODFade());
         apStrings->Add(value);
     }
     if ((unk20 & 128) > 0)
     {
-        value = NiGetViewerString_8("envmap lod", ((CurrentHelpers*)this)->BSShaderPPLightingProperty_GetEnvMapLODFade());
+        value = NiGetViewerString_10("envmap lod", ((CurrentHelpers*)this)->BSShaderPPLightingProperty_GetEnvMapLODFade());
         apStrings->Add(value);
     }
     if (unkdc)
     {
         {
-            value = NiGetViewerString_3("spTexEffectData", unkdc.object);
+            value = NiGetViewerString_11("spTexEffectData", unkdc.object);
             apStrings->Add(value);
         }
         {
-            value = NiGetViewerString_8("Fill Color R", unkdc->unk0c);
+            value = NiGetViewerString_10("Fill Color R", unkdc->unk0c);
             apStrings->Add(value);
         }
         {
-            value = NiGetViewerString_8("Fill Color G", unkdc->unk10);
+            value = NiGetViewerString_10("Fill Color G", unkdc->unk10);
             apStrings->Add(value);
         }
         {
-            value = NiGetViewerString_8("Fill Color R", unkdc->unk14);
+            value = NiGetViewerString_10("Fill Color R", unkdc->unk14);
             apStrings->Add(value);
         }
         {
-            value = NiGetViewerString_8("Fill Color A", unkdc->unk18);
+            value = NiGetViewerString_10("Fill Color A", unkdc->unk18);
             apStrings->Add(value);
         }
         {
-            value = NiGetViewerString_8("Edge Color R", unkdc->unk1c);
+            value = NiGetViewerString_10("Edge Color R", unkdc->unk1c);
             apStrings->Add(value);
         }
         {
-            value = NiGetViewerString_8("Edge Color G", unkdc->unk20);
+            value = NiGetViewerString_10("Edge Color G", unkdc->unk20);
             apStrings->Add(value);
         }
         {
-            value = NiGetViewerString_8("Edge Color R", unkdc->unk24);
+            value = NiGetViewerString_10("Edge Color R", unkdc->unk24);
             apStrings->Add(value);
         }
         {
-            value = NiGetViewerString_8("Edge Color A", unkdc->unk28);
+            value = NiGetViewerString_10("Edge Color A", unkdc->unk28);
             apStrings->Add(value);
         }
         {
-            value = NiGetViewerString_8("Edge Falloff", unkdc->unk54);
+            value = NiGetViewerString_10("Edge Falloff", unkdc->unk54);
             apStrings->Add(value);
         }
     }

@@ -113,7 +113,7 @@ struct StrArr
     void SetAt(unsigned int, char*&);
 };
 
-char* NiGetViewerString_4(void*);
+char* _FUN_00a7d330(void*);
 
 struct Base00c319e0
 {
@@ -134,7 +134,7 @@ struct FUN_00c2d2a0_Class : NiPSysColorModifier
 void FUN_00c2d2a0_Class::NiPSysColorModifier_GetViewerStrings(StrArr* pkStrings)
 {
     ((Base00c319e0*)this)->NiPSysModifier_GetViewerStrings(pkStrings);
-    char* str = NiGetViewerString_4(_g_01202778);
+    char* str = _FUN_00a7d330(_g_01202778);
     unsigned int idx = *(unsigned short*)((char*)pkStrings + 0xa);
     unsigned int size = *(unsigned short*)((char*)pkStrings + 8);
     if (idx >= size)

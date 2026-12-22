@@ -119,8 +119,8 @@ struct S_00c28a90_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 struct S_00c28a90_Base
 {
@@ -140,7 +140,7 @@ struct S_00c28a90_Base
 };
 extern const char* DAT_012026b0;
 char* __cdecl NiGetViewerString_2(const char* s);
-char* __cdecl NiGetViewerString_8(const char* name, float value);
+char* __cdecl NiGetViewerString_10(const char* name, float value);
 struct S_00c28a90 : S_00c28a90_Base
 {
     float m30;
@@ -150,8 +150,8 @@ __forceinline void S_00c28a90_Add(S_00c28a90_Arr* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->NiTArray_SetSize_3(i + a->growBy);
-    a->NiTArray_SetAt(i, s);
+        a->NiTArray_SetSize(i + a->growBy);
+    a->NiTArray_SetAt_4(i, s);
 }
 // @fnv 0x00c28a90
 // pdb: NiPSysRadialFieldModifier::GetViewerStrings | NiPSysRadialFieldModifier.obj | fnv360_0822_retail, ustr, medium
@@ -160,7 +160,7 @@ void S_00c28a90::WriteToArray(S_00c28a90_Arr* pArray)
 {
     NiPSysFieldModifier_GetViewerStrings(pArray);
     S_00c28a90_Add(pArray, NiGetViewerString_2(DAT_012026b0));
-    S_00c28a90_Add(pArray, NiGetViewerString_8("RadialType", m30));
+    S_00c28a90_Add(pArray, NiGetViewerString_10("RadialType", m30));
 }
 
 struct NiPoint3

@@ -87,7 +87,7 @@ class RayWorld
 class RayCaster
 {
   public:
-    void hkpWorldRayCaster_castRay(RayWorld* world, RayInput* input, char* source, int a4);
+    void hkpWorldRayCaster_castRay_2(RayWorld* world, RayInput* input, char* source, int a4);
 
     int unk00;
     RayInput* m_pInput;
@@ -134,7 +134,7 @@ struct RayCaster44
     int unk34, unk38, unk3C, unk40;
     char* m_pSource10;
 };
-void RayCaster::hkpWorldRayCaster_castRay(RayWorld* world, RayInput* input, char* source, int a4)
+void RayCaster::hkpWorldRayCaster_castRay_2(RayWorld* world, RayInput* input, char* source, int a4)
 {
     volatile DWORD tick;
     ProfBuf* pBuf = (ProfBuf*)TlsGetValue(DAT_0126835c);

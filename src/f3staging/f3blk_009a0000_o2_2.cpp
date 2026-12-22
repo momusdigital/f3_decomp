@@ -791,7 +791,7 @@ void __cdecl hkpHeightFieldAgent_staticLinearCast(void* a1, void* a2, void* a3, 
 
 // pdb: hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::staticLinearCast | hkpHeightFieldAgent.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_2(void* a1, void* a2, F3CastInput* input, int a4, int a5)
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_3(void* a1, void* a2, F3CastInput* input, int a4, int a5)
 {
     F3CastInput copiedInput;
 
@@ -858,7 +858,7 @@ struct F3CastInput
 void hkpBvTreeAgent_staticLinearCast(void*, void*, void*, void*, void*);
 
 // pdb: hkpSymmetricAgentLinearCast<class hkpBvTreeAgent>::staticLinearCast | hkpBvTreeStreamAgent.obj | tesv_win, caller_sim, low
-void hkpSymmetricAgentLinearCast_staticLinearCast(void* a1, void* a2, F3CastInput* p, int a4, int a5)
+void hkpSymmetricAgentLinearCast_staticLinearCast_2(void* a1, void* a2, F3CastInput* p, int a4, int a5)
 {
     F3CastInput in = *p;
     in.m_dir.x = -p->m_dir.x;
@@ -948,7 +948,7 @@ HK_ASSERT_OBJECT_SIZE_OK_FUNC_t& HK_ASSERT_OBJECT_SIZE_OK_FUNC_t::FUN_009bd090(c
 namespace f3m_009be8a0 {
 // pdb: hkpSymmetricAgentLinearCast<hkpConvexListAgent>::staticLinearCast | hkpConvexListAgent.obj | fnv360_0822_retail, objrun, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-namespace Task9be8{struct Vector{__declspec(align(16)) float x;float y,z,w;};struct Transform{Vector v00,v10,v20,v30,v40,v50,v60;};extern float DAT_00de6e60;extern int DAT_00e7e9c8;struct Query{void*methods;float tolerance;int unk08;int unk0c;Vector position;void*target;int unk24;int unk28;int unk2c;Query(const Vector&v,void*p):methods(&DAT_00e7e9c8),tolerance(DAT_00de6e60),position(v),target(p){}};void __cdecl hkpConvexListAgent_staticLinearCast(void*,void*,Transform*,Query*,Query*);void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_4(void*a,void*b,const Transform*source,void*first,void*second){Transform inverse=*source;inverse.v50.x=-source->v50.x;inverse.v50.y=-source->v50.y;inverse.v50.z=-source->v50.z;inverse.v50.w=-source->v50.w;Query left(source->v50,first);if(second){Query right(source->v50,second);hkpConvexListAgent_staticLinearCast(b,a,&inverse,&left,&right);}else hkpConvexListAgent_staticLinearCast(b,a,&inverse,&left,0);}}
+namespace Task9be8{struct Vector{__declspec(align(16)) float x;float y,z,w;};struct Transform{Vector v00,v10,v20,v30,v40,v50,v60;};extern float DAT_00de6e60;extern int DAT_00e7e9c8;struct Query{void*methods;float tolerance;int unk08;int unk0c;Vector position;void*target;int unk24;int unk28;int unk2c;Query(const Vector&v,void*p):methods(&DAT_00e7e9c8),tolerance(DAT_00de6e60),position(v),target(p){}};void __cdecl hkpConvexListAgent_staticLinearCast(void*,void*,Transform*,Query*,Query*);void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_5(void*a,void*b,const Transform*source,void*first,void*second){Transform inverse=*source;inverse.v50.x=-source->v50.x;inverse.v50.y=-source->v50.y;inverse.v50.z=-source->v50.z;inverse.v50.w=-source->v50.w;Query left(source->v50,first);if(second){Query right(source->v50,second);hkpConvexListAgent_staticLinearCast(b,a,&inverse,&left,&right);}else hkpConvexListAgent_staticLinearCast(b,a,&inverse,&left,0);}}
 }   // namespace f3m_009be8a0
 
 // @f3 0x009be680
@@ -960,7 +960,7 @@ struct __declspec(align(16)) Shape{void*vtable;float radius;unsigned int unk08,u
 void __cdecl hkpShapeCollectionAgent_staticLinearCast(void*,void*,Input*,Shape*,Shape*);
 // pdb: hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent>::staticLinearCast | hkpConvexListAgent.obj | fnv360_0822_retail, call_seq, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_3(void*a,void*b,Input*input,void*object,void*optional){Input copy=*input;copy.vector.x=-input->vector.x;copy.vector.y=-input->vector.y;copy.vector.z=-input->vector.z;copy.vector.w=-input->vector.w;Shape first(input->vector,object);if(optional){Shape second(input->vector,optional);hkpShapeCollectionAgent_staticLinearCast(b,a,&copy,&first,&second);}else hkpShapeCollectionAgent_staticLinearCast(b,a,&copy,&first,0);}
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_4(void*a,void*b,Input*input,void*object,void*optional){Input copy=*input;copy.vector.x=-input->vector.x;copy.vector.y=-input->vector.y;copy.vector.z=-input->vector.z;copy.vector.w=-input->vector.w;Shape first(input->vector,object);if(optional){Shape second(input->vector,optional);hkpShapeCollectionAgent_staticLinearCast(b,a,&copy,&first,&second);}else hkpShapeCollectionAgent_staticLinearCast(b,a,&copy,&first,0);}
 }
 
 
@@ -5400,7 +5400,7 @@ struct hkAabb
     hkVector4 m_max;
 };
 
-void __cdecl hkAabbUtil_calcAabb(const hkTransform& localToWorld, const hkVector4& halfExtents, const hkVector4& center, hkReal extraRadius, hkAabb& aabbOut)
+void __cdecl hkAabbUtil_calcAabb_3(const hkTransform& localToWorld, const hkVector4& halfExtents, const hkVector4& center, hkReal extraRadius, hkAabb& aabbOut)
 {
     hkVector4 he0;
     he0.setBroadcast(halfExtents, 0);
@@ -13663,7 +13663,7 @@ struct __declspec(align(16)) hkVector4 {
 struct hkTransform;
 struct hkAabb;
 struct hkAabbUtil {
-    static void __cdecl hkAabbUtil_calcAabb(const hkTransform& localToWorld, const hkVector4& halfExtents, const hkVector4& center, hkReal tolerance, hkAabb& aabbOut);
+    static void __cdecl hkAabbUtil_calcAabb_3(const hkTransform& localToWorld, const hkVector4& halfExtents, const hkVector4& center, hkReal tolerance, hkAabb& aabbOut);
 };
 namespace hkMath {
     template <typename T> __forceinline T min2(T a, T b) { return a < b ? a : b; }
@@ -13725,7 +13725,7 @@ void hkpSampledHeightFieldShape::hkpSampledHeightFieldShape_getAabbImpl(const hk
     center.setMul4(0.5f, m_extents);
     hkVector4 halfExtents = center;
     center.y = m_heightCenter;
-    hkAabbUtil::hkAabbUtil_calcAabb(localToWorld, halfExtents, center, tolerance, out);
+    hkAabbUtil::hkAabbUtil_calcAabb_3(localToWorld, halfExtents, center, tolerance, out);
 }
 }
 }   // namespace f3m_009a60f0

@@ -7,7 +7,7 @@ extern P_0086b930 DAT_01090a78;
 
 // pdb: BSSimpleArray<BGSBodyPart *,1024>::_Allocate | HitData.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* __stdcall BSSimpleArray__Allocate(unsigned int n)
+void* __stdcall BSSimpleArray__Allocate_8(unsigned int n)
 {
     return DAT_01090a78.MemoryManager_Allocate(n * 4);
 }

@@ -63,14 +63,14 @@ struct NiPSysGravityModifier : NiPSysModifier
     bool m_bFieldFlag;
     void* operator new(unsigned int);
     NiPSysGravityModifier* InitDefaults();
-    NiPSysGravityModifier* NiPSysBombModifier_CreateClone(CloningProcess&);
+    NiPSysGravityModifier* NiPSysBombModifier_CreateClone_2(CloningProcess&);
 };
 // Allocates and constructs a copy of this gravity modifier, copies its fields, runs the base clone step with process, and returns the clone.
 // @fnv 0x00c22b00
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysBombModifier::CreateClone | NiPSysBombModifier.obj | fnv360_0822_retail, objopen_prop, low, conflict (skyrim: NiPSysGravityModifier::CreateClone)
 // pdb params: kCloning
-NiPSysGravityModifier* NiPSysGravityModifier::NiPSysBombModifier_CreateClone(CloningProcess& process)
+NiPSysGravityModifier* NiPSysGravityModifier::NiPSysBombModifier_CreateClone_2(CloningProcess& process)
 {
     NiPSysGravityModifier* clone = static_cast<NiPSysGravityModifier*>(operator new(0x40));
     if (clone)
@@ -444,14 +444,14 @@ struct NiViewerStringsArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void NiTArray_SetSize_3(unsigned int uiMaxSize);
-    void NiTArray_SetAt(unsigned int uiIndex, char* const& element);
+    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, char* const& element);
     unsigned int Add(char* const& element)
     {
         unsigned int usIndex = m_usSize;
         if (usIndex >= m_usMaxSize)
-            NiTArray_SetSize_3(usIndex + m_usGrowBy);
-        NiTArray_SetAt(usIndex, element);
+            NiTArray_SetSize(usIndex + m_usGrowBy);
+        NiTArray_SetAt_4(usIndex, element);
         return usIndex;
     }
 };
@@ -463,9 +463,9 @@ struct NiRTTIStandIn
 extern NiRTTIStandIn g_kGravityModifierRTTI_01202548;
 
 char* __cdecl NiGetViewerString_2(const char* pcName);
-char* __cdecl FUN_00a7d5e0(const char* pcPrefix, const char* pcValue);
-char* __cdecl NiGetViewerString_8(const char* pcPrefix, float fValue);
-char* __cdecl NiGetViewerString(const char* pcPrefix, bool bValue);
+char* __cdecl NiGetViewerString_12(const char* pcPrefix, const char* pcValue);
+char* __cdecl NiGetViewerString_10(const char* pcPrefix, float fValue);
+char* __cdecl NiGetViewerString_3(const char* pcPrefix, bool bValue);
 
 struct NiPoint3StandIn
 {
@@ -509,12 +509,12 @@ void NiPSysGravityModifierImpl::AddViewerStrings(NiViewerStringsArray* pkStrings
         pcGravityObjName = m_pkGravityObject->m_kName;
     else
         pcGravityObjName = "None";
-    pkStrings->Add(FUN_00a7d5e0("Gravity Object", pcGravityObjName));
+    pkStrings->Add(NiGetViewerString_12("Gravity Object", pcGravityObjName));
     pkStrings->Add(m_kGravityDirection.NiPoint3_GetViewerString("Gravity Axis"));
-    pkStrings->Add(NiGetViewerString_8("Decay", m_fDistanceDecay));
-    pkStrings->Add(NiGetViewerString_8("Strength", m_fValue));
-    pkStrings->Add(NiGetViewerString_8("Turbulence", m_fTurbulenceAmount));
-    pkStrings->Add(NiGetViewerString_8("TurbulenceScale", m_fTurbulenceScale));
+    pkStrings->Add(NiGetViewerString_10("Decay", m_fDistanceDecay));
+    pkStrings->Add(NiGetViewerString_10("Strength", m_fValue));
+    pkStrings->Add(NiGetViewerString_10("Turbulence", m_fTurbulenceAmount));
+    pkStrings->Add(NiGetViewerString_10("TurbulenceScale", m_fTurbulenceScale));
     const char* pcForceTypeName;
     if (m_eForceType == 0)
         pcForceTypeName = "FORCE_PLANAR";
@@ -522,8 +522,8 @@ void NiPSysGravityModifierImpl::AddViewerStrings(NiViewerStringsArray* pkStrings
         pcForceTypeName = "FORCE_SPHERICAL";
     else
         pcForceTypeName = "Unknown";
-    pkStrings->Add(FUN_00a7d5e0("Force Type", pcForceTypeName));
-    pkStrings->Add(NiGetViewerString("WorldAligned", m_bFieldFlag));
+    pkStrings->Add(NiGetViewerString_12("Force Type", pcForceTypeName));
+    pkStrings->Add(NiGetViewerString_3("WorldAligned", m_bFieldFlag));
 }
 
 struct Node18
@@ -726,7 +726,7 @@ struct MatrixC22
 
     float xx, xy, xz, yx, yy, yz, zx, zy, zz;
 
-    VectorC22 NiMatrix3_OperatorMultiply_3(const VectorC22* source) const;
+    VectorC22 NiMatrix3_OperatorMultiply_2(const VectorC22* source) const;
 };
 
 struct TransformC22
@@ -874,9 +874,9 @@ struct EffectC22
     {
         VectorC22 result;
         if (useSource)
-            result = directionSource->localTransform.rotation.NiMatrix3_OperatorMultiply_3(&location);
+            result = directionSource->localTransform.rotation.NiMatrix3_OperatorMultiply_2(&location);
         else
-            result = local.rotation.NiMatrix3_OperatorMultiply_3(&location);
+            result = local.rotation.NiMatrix3_OperatorMultiply_2(&location);
         return result;
     }
 
@@ -1019,7 +1019,7 @@ struct DirectTransformC22
 
 
     DirectTransformC22* NiTransform_Invert(DirectTransformC22* destination);
-    void NiPointer_OperatorAssign(const DirectTransformC22* lhs, const DirectTransformC22* rhs);
+    void NiPointer_OperatorAssign_3(const DirectTransformC22* lhs, const DirectTransformC22* rhs);
 };
 
 struct DirectParticleC22
@@ -1165,7 +1165,7 @@ void EffectC22::NiPSysGravityModifier_Update(float elapsed, EmitterC22* emitter)
 
     static_cast<DirectTransformC22&>(pForm).NiTransform_Invert(&ptr);
 
-    static_cast<DirectTransformC22&>(ptr).NiPointer_OperatorAssign(&pForm, &x);
+    static_cast<DirectTransformC22&>(ptr).NiPointer_OperatorAssign_3(&pForm, &x);
 
     DirectVectorC22 vForceDirection;
     {

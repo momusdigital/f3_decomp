@@ -2125,18 +2125,18 @@ struct FUN_00c1b850_list
 };
 struct C_0096ad30
 {
-    void __thiscall NiTArray_SetSize_3(unsigned int n);
+    void __thiscall NiTArray_SetSize(unsigned int n);
 };
 struct C_0096ae90
 {
-    void __thiscall NiTArray_SetAt(unsigned int idx, unsigned int* p);
+    void __thiscall NiTArray_SetAt_4(unsigned int idx, unsigned int* p);
 };
 
 extern unsigned int g_012024e0;
 unsigned int __cdecl NiGetViewerString_2(unsigned int v);
-unsigned int __cdecl NiGetViewerString(const char* s, unsigned int v);
+unsigned int __cdecl NiGetViewerString_3(const char* s, unsigned int v);
+unsigned int __cdecl NiGetViewerString_9(const char* s, unsigned int v);
 unsigned int __cdecl NiGetViewerString_7(const char* s, unsigned int v);
-unsigned int __cdecl NiGetViewerString_5(const char* s, unsigned int v);
 
 struct FUN_00c1b850_cls
 {
@@ -2198,7 +2198,7 @@ struct FUN_00c1b850_cls
     void WriteParticleSystemInfo(FUN_00c1b850_list* a1);
 };
 
-// Appends World Space, NumMods, NumParticles and MaxParticles entries to the list via NiParticles_GetViewerStrings and NiTArray_SetAt, growing it when full.
+// Appends World Space, NumMods, NumParticles and MaxParticles entries to the list via NiParticles_GetViewerStrings and NiTArray_SetAt_4, growing it when full.
 // @fnv 0x00c1b850
 // pdb: NiParticleSystem::GetViewerStrings | NiParticleSystem.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
@@ -2209,44 +2209,44 @@ void FUN_00c1b850_cls::WriteParticleSystemInfo(FUN_00c1b850_list* pList)
     unsigned int uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->NiTArray_SetSize_3(uiIndex + pList->m_0e);
+        ((C_0096ad30*)pList)->NiTArray_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->NiTArray_SetAt(uiIndex, &v);
+    ((C_0096ae90*)pList)->NiTArray_SetAt_4(uiIndex, &v);
 
-    v = NiGetViewerString("World Space", m_c4);
+    v = NiGetViewerString_3("World Space", m_c4);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->NiTArray_SetSize_3(uiIndex + pList->m_0e);
+        ((C_0096ad30*)pList)->NiTArray_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->NiTArray_SetAt(uiIndex, &v);
+    ((C_0096ae90*)pList)->NiTArray_SetAt_4(uiIndex, &v);
 
     unsigned int uiNumMods = m_d0;
-    v = NiGetViewerString_7("NumMods", uiNumMods);
+    v = NiGetViewerString_9("NumMods", uiNumMods);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->NiTArray_SetSize_3(uiIndex + pList->m_0e);
+        ((C_0096ad30*)pList)->NiTArray_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->NiTArray_SetAt(uiIndex, &v);
+    ((C_0096ae90*)pList)->NiTArray_SetAt_4(uiIndex, &v);
 
     unsigned int uiNumParticles = m_b8->m_50;
-    v = NiGetViewerString_5("NumParticles", uiNumParticles);
+    v = NiGetViewerString_7("NumParticles", uiNumParticles);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->NiTArray_SetSize_3(uiIndex + pList->m_0e);
+        ((C_0096ad30*)pList)->NiTArray_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->NiTArray_SetAt(uiIndex, &v);
+    ((C_0096ae90*)pList)->NiTArray_SetAt_4(uiIndex, &v);
 
     unsigned int uiMaxParticles = m_b8->m_08;
-    v = NiGetViewerString_5("MaxParticles", uiMaxParticles);
+    v = NiGetViewerString_7("MaxParticles", uiMaxParticles);
     uiIndex = pList->m_0a;
     if (uiIndex >= pList->m_08)
     {
-        ((C_0096ad30*)pList)->NiTArray_SetSize_3(uiIndex + pList->m_0e);
+        ((C_0096ad30*)pList)->NiTArray_SetSize(uiIndex + pList->m_0e);
     }
-    ((C_0096ae90*)pList)->NiTArray_SetAt(uiIndex, &v);
+    ((C_0096ae90*)pList)->NiTArray_SetAt_4(uiIndex, &v);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
@@ -2316,8 +2316,8 @@ struct PointerList
     Node* m_pkHead;
     Node* m_pkTail;
     unsigned int m_uiCount;
-    void __thiscall NiTPointerListBase_AddHead(NiPointer const* ptr);
-    void __thiscall NiTPointerListBase_InsertBefore(Node* node, NiPointer const* ptr);
+    void __thiscall NiTPointerListBase_AddHead_2(NiPointer const* ptr);
+    void __thiscall NiTPointerListBase_InsertBefore_2(Node* node, NiPointer const* ptr);
     void __thiscall FUN_00a5a310(NiPointer const* ptr);
 };
 
@@ -2391,7 +2391,7 @@ void C_00c1b610::InsertSorted(Bound* pkBound)
         temp.m_object = pBound;
         if (pBound != 0)
             InterlockedIncrement(&pBound->m_lRefCount);
-        list->NiTPointerListBase_AddHead(&temp);
+        list->NiTPointerListBase_AddHead_2(&temp);
         if (pBound != 0 && InterlockedDecrement(&pBound->m_lRefCount) == 0)
             pBound->DeleteThis();
     }
@@ -2406,7 +2406,7 @@ void C_00c1b610::InsertSorted(Bound* pkBound)
             {
                 temp.m_object = pBound;
                 InterlockedIncrement(&pBound->m_lRefCount);
-                list->NiTPointerListBase_InsertBefore(node, &temp);
+                list->NiTPointerListBase_InsertBefore_2(node, &temp);
                 if (InterlockedDecrement(&pBound->m_lRefCount) == 0)
                     pBound->DeleteThis();
                 bFound = true;
@@ -2484,12 +2484,12 @@ struct Self
     Node* unk00;
     int unk04;
     Pool unk08;
-    Node* __thiscall NiTPointerListBase_InsertBefore(Anchor* anchor, Ptr& ref);
+    Node* __thiscall NiTPointerListBase_InsertBefore_2(Anchor* anchor, Ptr& ref);
 };
 
 // @fnv 0x00c1b520
 // pdb: NiTPointerListBase<class NiTPointerAllocator<unsigned int>,class NiPointer<class NiPSysModifier> >::InsertBefore | NiParticleSystem.obj | tesv_win, call_seq, medium
-Node* __thiscall Self::NiTPointerListBase_InsertBefore(Anchor* anchor, Ptr& ref)
+Node* __thiscall Self::NiTPointerListBase_InsertBefore_2(Anchor* anchor, Ptr& ref)
 {
     Node* node = unk08.FUN_0043a010();
     node->unk08 = ref;
@@ -3236,13 +3236,13 @@ struct RefObjectList
     ListNode* m_pkTail;
     NodePoolView m_kItemCount;
 
-    void NiTPointerListBase_AddHead(const NiRefObjectPtr& element);
+    void NiTPointerListBase_AddHead_2(const NiRefObjectPtr& element);
 };
 
 // @fnv 0x00c1b4a0
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiPointer<NiProperty> >::AddHead | MultiBoundMarkerData.obj | fnv360_0822_retail, call_seq, high
 // pdb params: element
-void RefObjectList::NiTPointerListBase_AddHead(const NiRefObjectPtr& element)
+void RefObjectList::NiTPointerListBase_AddHead_2(const NiRefObjectPtr& element)
 {
     ListNode* pkNode = (ListNode*)m_kItemCount.AddHead();
     pkNode->m_element = element;

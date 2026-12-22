@@ -1258,13 +1258,13 @@ struct Target3 {
     int value3c;
     int FUN_004e8880(float time, int flags);
 };
-struct Owner3 { void ActorMover_SetGoal(int); void ActorMover_SetGoal_2(Target3*, float, int); };
+struct Owner3 { void ActorMover_SetGoal_2(int); void ActorMover_SetGoal_3(Target3*, float, int); };
 // pdb: ActorMover::SetGoal | ActorMover.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apReference, afTargetRadius, apAvoidNodes
-void Owner3::ActorMover_SetGoal_2(Target3* target, float time, int flags) {
+void Owner3::ActorMover_SetGoal_3(Target3* target, float time, int flags) {
     int oldValue = target->value3c;
     int newValue = target->FUN_004e8880(time, flags);
-    ActorMover_SetGoal(target->Replace(oldValue, newValue));
+    ActorMover_SetGoal_2(target->Replace(oldValue, newValue));
 }
 }   // namespace f3m_007e0140
 
@@ -3014,7 +3014,7 @@ struct Map {
                 return m_ppkHashTable[i];
         return 0;
     }
-    void NiTMapBase_GetNext_2(void*& pos, unsigned int& key, Item*& val);
+    void NiTMapBase_GetNext_7(void*& pos, unsigned int& key, Item*& val);
     void FUN_006bd950();
 };
 struct Obj {
@@ -3030,7 +3030,7 @@ void Obj::MoviePlayer_DeleteBinkPaths()
     while (pos) {
         unsigned int key;
         Item* val = 0;
-        map.NiTMapBase_GetNext_2(pos, key, val);
+        map.NiTMapBase_GetNext_7(pos, key, val);
         DAT_01090a78.MemoryManager_Deallocate(val);
     }
     }
@@ -3329,12 +3329,12 @@ struct ActorMoverRequest {
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24;
     void* actor;
     bool ActorMover_BackGroundBuildPath(FUN_00600eb0* request);
-    bool ActorMover_SetGoal(int a, int b, int c, float d, int e);
+    bool ActorMover_SetGoal_2(int a, int b, int c, float d, int e);
 };
 void __cdecl FUN_007ddc90(void* actor, FUN_00600eb0* request, int a, int b, int c, float d, int e);
 // pdb: ActorMover::SetGoal | ActorMover.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aGoalLocation, apCell, apWorldSpace, afTargetRadius, apAvoidNodes
-bool ActorMoverRequest::ActorMover_SetGoal(int a, int b, int c, float d, int e) {
+bool ActorMoverRequest::ActorMover_SetGoal_2(int a, int b, int c, float d, int e) {
     FUN_00600eb0 request;
     FUN_007ddc90(actor, &request, a, b, c, d, e);
     return ActorMover_BackGroundBuildPath(&request);
@@ -3419,12 +3419,12 @@ struct FUN_007f2960_shell : AllocationBase {
     CombatTarget* m_buffer;
     unsigned int m_iElementCount;
     unsigned int m_pRayCursor;
-    void BSSimpleArray_SetSize_2(unsigned int, bool);
+    void BSSimpleArray_SetSize_24(unsigned int, bool);
 };
 // @fnv 0x0098ed80
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::SetSize | SpectatorPackage.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: BSTArray<class SpectatorThreatInfo,class BSTArrayHeapAllocator>::SetSize)
 // pdb params: aiNewSize, abFreeMemory
-void __thiscall FUN_007f2960_shell::BSSimpleArray_SetSize_2(unsigned int auiCount, bool abShrink)
+void __thiscall FUN_007f2960_shell::BSSimpleArray_SetSize_24(unsigned int auiCount, bool abShrink)
 {
     if (auiCount == 0)
     {
@@ -3913,7 +3913,7 @@ struct Array {
     void* data;
     unsigned int count;
     unsigned int capacity;
-    void BSSimpleArray__MoveItems(void*,void*,unsigned int);
+    void BSSimpleArray__MoveItems_12(void*,void*,unsigned int);
     void FUN_007f17c0(unsigned int,unsigned int);
 };
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::_ReallocateBuffer | SpectatorPackage.obj | fnv360_0822_retail, call_dedup, low
@@ -3924,7 +3924,7 @@ void Array::FUN_007f17c0(unsigned int newSize,unsigned int copyCount) {
             data=Reallocate(data,newSize);
         } else {
             void* replacement=Allocate(newSize);
-            BSSimpleArray__MoveItems(replacement,data,copyCount);
+            BSSimpleArray__MoveItems_12(replacement,data,copyCount);
             Free(data);
             data=replacement;
         }
@@ -3960,11 +3960,11 @@ namespace f3m_007f1490 {
 void* __cdecl FUN_00c01530(void* destination, const void* source, unsigned int size);
 struct ArrayCopy0832
 {
-    void BSSimpleArray__MoveItems(char* dst, char* src, unsigned int count);
+    void BSSimpleArray__MoveItems_12(char* dst, char* src, unsigned int count);
 };
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::_MoveItems | SpectatorPackage.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apDestAddr, apSrcAddr, aiCount
-void ArrayCopy0832::BSSimpleArray__MoveItems(char* dst, char* src, unsigned int count)
+void ArrayCopy0832::BSSimpleArray__MoveItems_12(char* dst, char* src, unsigned int count)
 {
     if (!(count > 0))
     {
@@ -5504,7 +5504,7 @@ namespace f3m_007f2600 {
 struct Heap_7f2600 { void MemoryManager_Reallocate(void* p, unsigned int n); };
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::_Reallocate | SpectatorPackage.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void __stdcall BSSimpleArray__Reallocate(void* p, int n) { ((Heap_7f2600*)&DAT_01090a78)->MemoryManager_Reallocate(p, n * 0x34); }
+void __stdcall BSSimpleArray__Reallocate_18(void* p, int n) { ((Heap_7f2600*)&DAT_01090a78)->MemoryManager_Reallocate(p, n * 0x34); }
 }   // namespace f3m_007f2600
 
 // @f3 0x007e1260
@@ -5627,10 +5627,10 @@ float Centering907::MoviePlayer_CalculateYOffset(float value, unsigned int count
 
 // @f3 0x007f25e0
 namespace f3m_007f25e0 {
-struct Cls7f25e0 { void* BSSimpleArray__Allocate(unsigned int size); };
+struct Cls7f25e0 { void* BSSimpleArray__Allocate_19(unsigned int size); };
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::_Allocate | SpectatorPackage.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* Cls7f25e0::BSSimpleArray__Allocate(unsigned int size)
+void* Cls7f25e0::BSSimpleArray__Allocate_19(unsigned int size)
 {
     size *= 0x34;
     return DAT_01090a78.MemoryManager_Allocate(size);
@@ -5875,7 +5875,7 @@ struct SsArr {
  ~SsArr() { vtable=&DAT_00e1ea74; if(data) { DAT_00e1ea7c(data); data=0; b=0; a=0; } }
 };
 // pdb: BSSimpleArray<DetailedActorPathHandler::ActorAvoidanceData,1024>::`scalar deleting destructor' | DetailedActorPathHandler.obj | fnv360_0822_retail, vtable, medium
-SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor(SsArr* p, int, unsigned flags) {
+SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor_107(SsArr* p, int, unsigned flags) {
  p->SsArr::~SsArr();
  if(flags & 1) DAT_01090a78.MemoryManager_Deallocate(p);
  return p;
@@ -5919,11 +5919,11 @@ int FUN_007f1720_T::FUN_007f1720() {
 namespace f3m_007fadb0 {
 struct Hash956 {
     unsigned int unk00, buckets;
-    unsigned int BSTCaseInsensitiveStringMap_KeyToHashIndex(const char*);
+    unsigned int BSTCaseInsensitiveStringMap_KeyToHashIndex_2(const char*);
 };
 // pdb: BSTCaseInsensitiveStringMap<NiPointer<BSFaceGenModelMap::Entry> >::KeyToHashIndex | BSFaceGenManager.obj | fnv360_0822_retail, vtable, high
 // pdb params: apKey
-unsigned int Hash956::BSTCaseInsensitiveStringMap_KeyToHashIndex(const char* key)
+unsigned int Hash956::BSTCaseInsensitiveStringMap_KeyToHashIndex_2(const char* key)
 {
     unsigned int hash = 0;
     while (*key) {
@@ -6017,7 +6017,7 @@ struct Elem { char b[0x34]; void SpectatorThreatInfo_LoadGame(Stream* s); };
 struct ElemArray {
     void* vptr;
     Elem* data;
-    void BSSimpleArray_SetSize_2(unsigned int n, int flag);
+    void BSSimpleArray_SetSize_24(unsigned int n, int flag);
 };
 extern int DAT_01090bb0;
 }
@@ -6044,7 +6044,7 @@ void FUN_007f2eb0_c::SpectatorPackage_LoadGame(n7f2eb0::Stream* s)
     s->FUN_006e0750(&m90, 1);
     s->FUN_006e0750(m94, 0xc);
     unsigned int n = s->BGSLoadGameBuffer_LoadVariableSizedValue();
-    elems.BSSimpleArray_SetSize_2(n, 1);
+    elems.BSSimpleArray_SetSize_24(n, 1);
     for (unsigned int i = 0; i < n; i++)
         elems.data[i].SpectatorThreatInfo_LoadGame(s);
 }
@@ -6274,9 +6274,9 @@ FUN_007e6130::~FUN_007e6130() { Clear(true); }
 namespace f3m_007fae00 {
 namespace task1053 {
 extern void* DAT_00e20180;struct Memory{void MemoryManager_Deallocate(void*);};extern Memory DAT_01090a78;
-struct Object{void* table;void FUN_007f9ed0();Object* BSTCaseInsensitiveStringMap_ScalarDeletingDestructor(unsigned char);};
+struct Object{void* table;void FUN_007f9ed0();Object* BSTCaseInsensitiveStringMap_ScalarDeletingDestructor_5(unsigned char);};
 // pdb: BSTCaseInsensitiveStringMap<char *>::`scalar deleting destructor' | MoviePlayer_Xenon.obj | fnv360_0822_retail, vtable, medium
-Object* Object::BSTCaseInsensitiveStringMap_ScalarDeletingDestructor(unsigned char f){table=&DAT_00e20180;FUN_007f9ed0();if(f&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Object* Object::BSTCaseInsensitiveStringMap_ScalarDeletingDestructor_5(unsigned char f){table=&DAT_00e20180;FUN_007f9ed0();if(f&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 }   // namespace f3m_007fae00
 
@@ -6635,9 +6635,9 @@ struct Table {void* slot0;void* allocate;void (__thiscall *free)(Array*,void*);}
 extern Table DAT_00e1f754;
 struct Array {
  Table* table;void* data;unsigned int size,capacity;
- void BSSimpleArray_Destructor();
+ void BSSimpleArray_Destructor_88();
 };
-void Array::BSSimpleArray_Destructor(){
+void Array::BSSimpleArray_Destructor_88(){
  table=&DAT_00e1f754;
  if(data){table->free(this,data);data=0;capacity=0;size=0;}
 }
@@ -6778,11 +6778,11 @@ struct Owner7f25a0 {
     n7f25a0::Elem* elems;
     unsigned int count;
     void TESPackage_InitLoadGame_2(void* arg);
-    void SpectatorPackage_InitLoadGame(void* arg);
+    void SpectatorPackage_InitLoadGame_2(void* arg);
 };
 // pdb: SpectatorPackage::InitLoadGame | SpectatorPackage.obj | fnv360_0822_debug, caller_sim, low
 // pdb params: apLoadGameBuffer
-void Owner7f25a0::SpectatorPackage_InitLoadGame(void* arg)
+void Owner7f25a0::SpectatorPackage_InitLoadGame_2(void* arg)
 {
     TESPackage_InitLoadGame_2(arg);
     unsigned int n = count;
@@ -9070,7 +9070,7 @@ struct QArr7f {
     QElem7f* data;    // +0x04
     int count;        // +0x08
     int capacity;     // +0x0c
-    void BSSimpleArray_SetSize_2(int n, bool flag);
+    void BSSimpleArray_SetSize_24(int n, bool flag);
 };
 
 struct QSub7f {
@@ -9112,7 +9112,7 @@ void QHost7f::SpectatorPackage_Copy(void* p)
     sub.s1c = src->sub.s1c;
     sub.s10 = src->sub.s10;
     int n = src->arr.count;
-    arr.BSSimpleArray_SetSize_2(n, true);
+    arr.BSSimpleArray_SetSize_24(n, true);
     for (int i = 0; i < n; i++) {
         arr.data[i].SpectatorThreatInfo_OperatorAssign(&src->arr.data[i]);
     }
@@ -9228,12 +9228,12 @@ struct ElementArray {
 
     void FUN_005b8620(unsigned int newSize, unsigned int oldSize);
     void FUN_007ef740(Element375* first, unsigned int count);
-    void BSSimpleArray_SetSize(unsigned int newSize, bool bFree);
+    void BSSimpleArray_SetSize_23(unsigned int newSize, bool bFree);
 };
 
 // pdb: BSSimpleArray<SandBoxChoiceListItem,1024>::SetSize | SandBoxPackage.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiNewSize, abFreeMemory
-void ElementArray::BSSimpleArray_SetSize(unsigned int newSize, bool bFree)
+void ElementArray::BSSimpleArray_SetSize_23(unsigned int newSize, bool bFree)
 {
     if (newSize == 0) {
         if (data) {
@@ -12725,7 +12725,7 @@ FUN_007f35e0::FUN_007f35e0(Ref*ref,int a,int b,int c){value=0;unk84=0;unk88=a;un
 namespace task1860 {
 struct Buffer {void FUN_006e0750(void*,unsigned);void BGSLoadGameBuffer_LoadFormID_2(void*);unsigned BGSLoadGameBuffer_LoadVariableSizedValue();};
 struct Item {unsigned ref,a,b,c;void Load(Buffer* p){p->FUN_006e0750(&a,4);p->FUN_006e0750(&b,4);p->FUN_006e0750(&c,4);p->BGSLoadGameBuffer_LoadFormID_2(&ref);}};
-struct Array {unsigned unk00;Item* data;unsigned unk08,unk0c;void BSSimpleArray_SetSize(unsigned,bool);Item& At(unsigned i){return data[i];}};
+struct Array {unsigned unk00;Item* data;unsigned unk08,unk0c;void BSSimpleArray_SetSize_23(unsigned,bool);Item& At(unsigned i){return data[i];}};
 extern unsigned DAT_01090bb0;
 struct Owner {unsigned unk00,state,procedure;float procedureTime;unsigned location;float lastHour,nextHour;unsigned lastDay;Array items;unsigned index;bool update,food,chair,bed;int serialized;unsigned target;unsigned char procedureIndex,unk41,unk42,unk43;unsigned furniture,startDay,endDay;float startHour,endHour;unsigned activity;unsigned char flags[6];void SandBoxActorPackageData_LoadGame(Buffer*);};
 // pdb: SandBoxActorPackageData::LoadGame | SandBoxPackage.obj | fnv360_0822_retail, vtable, medium
@@ -12738,7 +12738,7 @@ p->FUN_006e0750(&update,1);p->FUN_006e0750(&food,1);p->FUN_006e0750(&chair,1);p-
 stamp=0;p->FUN_006e0750(&stamp,4);startDay=DAT_01090bb0-stamp;
 p->FUN_006e0750(&endDay,4);p->FUN_006e0750(&startHour,4);p->FUN_006e0750(&endHour,4);p->FUN_006e0750(&activity,4);p->FUN_006e0750(flags,6);
 p->BGSLoadGameBuffer_LoadFormID_2(&location);p->BGSLoadGameBuffer_LoadFormID_2(&target);p->BGSLoadGameBuffer_LoadFormID_2(&furniture);
-count=p->BGSLoadGameBuffer_LoadVariableSizedValue();items.BSSimpleArray_SetSize(count,true);
+count=p->BGSLoadGameBuffer_LoadVariableSizedValue();items.BSSimpleArray_SetSize_23(count,true);
 for(unsigned i=0;i<count;i++){Item* item=&items.At(i);item->Load(p);}
 }
 }
@@ -13279,12 +13279,12 @@ struct Array7f27 {
     void* vtbl;
     Elem7f27* data;
     unsigned int count;
-    void BSSimpleArray__MoveItems(Elem7f27* dst, Elem7f27* src, unsigned int n);
+    void BSSimpleArray__MoveItems_12(Elem7f27* dst, Elem7f27* src, unsigned int n);
     void RemoveAt(unsigned int idx) {
         unsigned int tail = count - idx - 1;
         unsigned int n = tail < 1 ? tail : 1;
         data[idx].FUN_007f15d0();
-        BSSimpleArray__MoveItems(&data[idx], &data[count - n], n);
+        BSSimpleArray__MoveItems_12(&data[idx], &data[count - n], n);
         count += -1;
     }
 };
@@ -13953,12 +13953,12 @@ struct FUN_007f00c0_Owner {
     FUN_007f00c0_Entry* unk04;
 
     int FUN_005b90b0();
-    int __thiscall BSSimpleArray_Add_2(unsigned int* source);
+    int __thiscall BSSimpleArray_Add_11(unsigned int* source);
 };
 
 // pdb: BSSimpleArray<SandBoxChoiceListItem,1024>::Add | SandBoxPackage.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aValue
-int __thiscall FUN_007f00c0_Owner::BSSimpleArray_Add_2(unsigned int* source) {
+int __thiscall FUN_007f00c0_Owner::BSSimpleArray_Add_11(unsigned int* source) {
     int index = FUN_005b90b0();
     FUN_007f00c0_Entry* target = unk04 + index;
 
@@ -14421,7 +14421,7 @@ unsigned unk010;
 unsigned unk014;unsigned short data;unsigned short GetData(){return data;}};
 ChoiceFurniture* __cdecl BSFurnitureMarker_Find(void*);
 struct FUN_007eece0 {ChoiceTargetRef* target;int category,state;unsigned unk0c;FUN_007eece0(ChoiceTargetRef*,int,int);};
-struct ChoiceCollection {unsigned unk00;unsigned BSSimpleArray_Add_2(const FUN_007eece0&);};
+struct ChoiceCollection {unsigned unk00;unsigned BSSimpleArray_Add_11(const FUN_007eece0&);};
 struct ChoicePlannerView {
 unsigned unk000;
 unsigned unk004;
@@ -14463,13 +14463,13 @@ bool __cdecl FUN_007f0140(ChoiceTargetRef* target, ChoiceContext* pContext)
             unsigned markerFlags = markerBase->markers.FUN_0044d470();
             bool markerUsed = false;
             if (markerBase->markers.FUN_0044d540(actor, target))
-                planner->choices.BSSimpleArray_Add_2(FUN_007eece0(reinterpret_cast<ChoiceTargetRef*>(target), 4, 1));
+                planner->choices.BSSimpleArray_Add_11(FUN_007eece0(reinterpret_cast<ChoiceTargetRef*>(target), 4, 1));
         }
         break;
     case 42:
     case 43:
         if (permissions->IsFlag4Clear() && target->IsActorSlot() && target != DAT_0107a104 && target != actor)
-            planner->choices.BSSimpleArray_Add_2(FUN_007eece0(reinterpret_cast<ChoiceTargetRef*>(target), 5, 1));
+            planner->choices.BSSimpleArray_Add_11(FUN_007eece0(reinterpret_cast<ChoiceTargetRef*>(target), 5, 1));
         break;
     case 39: {
         void* object8 = target->GetFurnitureSlot();
@@ -14485,19 +14485,19 @@ bool __cdecl FUN_007f0140(ChoiceTargetRef* target, ChoiceContext* pContext)
         if (permissions->IsFlag2Clear() && furnitureBase2->TESFurniture_CanSleepOn() &&
             (!target->TESObjectREFR_GetOwner() || target->TESObjectREFR_IsAnOwner(actor, 1)))
         {
-            planner->choices.BSSimpleArray_Add_2(FUN_007eece0(reinterpret_cast<ChoiceTargetRef*>(target), 1, 1));
+            planner->choices.BSSimpleArray_Add_11(FUN_007eece0(reinterpret_cast<ChoiceTargetRef*>(target), 1, 1));
             planner->flag37 = true;
         }
         else if (permissions->FUN_009f4620() && furnitureBase2->TESFurniture_CanSitOn() &&
                  (!target->TESObjectREFR_GetOwner() || target->TESObjectREFR_IsAnOwner(actor, 1)))
         {
-            planner->choices.BSSimpleArray_Add_2(FUN_007eece0(reinterpret_cast<ChoiceTargetRef*>(target), 0, 1));
+            planner->choices.BSSimpleArray_Add_11(FUN_007eece0(reinterpret_cast<ChoiceTargetRef*>(target), 0, 1));
             planner->flag36 = true;
         }
         else if (permissions->FUN_009f4620() && !furnitureBase2->TESFurniture_CanSitOn() && !furnitureBase2->TESFurniture_CanSleepOn() &&
                  (!target->TESObjectREFR_GetOwner() || target->TESObjectREFR_IsAnOwner(actor, 1)))
         {
-            planner->choices.BSSimpleArray_Add_2(FUN_007eece0(reinterpret_cast<ChoiceTargetRef*>(target), 0, 1));
+            planner->choices.BSSimpleArray_Add_11(FUN_007eece0(reinterpret_cast<ChoiceTargetRef*>(target), 0, 1));
             planner->flag36 = true;
         }
         break;
@@ -14506,7 +14506,7 @@ bool __cdecl FUN_007f0140(ChoiceTargetRef* target, ChoiceContext* pContext)
     case 47:
         if (permissions->IsFlagBit0Clear() && (!target->TESObjectREFR_GetOwner() || target->TESObjectREFR_IsAnOwner(actor, 1)))
         {
-            planner->choices.BSSimpleArray_Add_2(FUN_007eece0(reinterpret_cast<ChoiceTargetRef*>(target), 2, 1));
+            planner->choices.BSSimpleArray_Add_11(FUN_007eece0(reinterpret_cast<ChoiceTargetRef*>(target), 2, 1));
             planner->flag35 = true;
         }
         break;
@@ -15784,7 +15784,7 @@ struct UpdatePlayer
 extern UpdatePlayer* DAT_0107a104;
 struct UpdateFloatSetting
 {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 struct UpdateBoolSetting
 {
@@ -16025,7 +16025,7 @@ int UpdateHandler::DetailedActorPathHandler_Update(float afDeltaTime)
                 return 1;
             }
             else
-                avoidanceTimer = *DAT_0108d7b0.CombatController_SetActualMoveMode();
+                avoidanceTimer = *DAT_0108d7b0.Setting_GetFloat();
         }
         else
         {
@@ -16365,7 +16365,7 @@ struct ItemArr {
     void* data;
     int size;
     int cap;
-    void BSSimpleArray_Add_2(Item* it);
+    void BSSimpleArray_Add_11(Item* it);
     void Clear()
     {
         if (data)
@@ -16430,14 +16430,14 @@ void Self::FUN_007f0470(Actor* a)
         if (e && e->f8)
         {
             Item it(2);
-            arr.BSSimpleArray_Add_2(&it);
+            arr.BSSimpleArray_Add_11(&it);
             f35 = true;
         }
     }
     if (NBit(c->f24, 5))
     {
         Item it(3);
-        arr.BSSimpleArray_Add_2(&it);
+        arr.BSSimpleArray_Add_11(&it);
     }
 }
 }
@@ -18750,7 +18750,7 @@ namespace task2175 {
 struct Point { float x,y,z; Point() {} Point(float a,float b,float c):x(a),y(b),z(c){} Point operator-(const Point& b) const { return Point(x-b.x,y-b.y,z-b.z); } float SquaredXY() const { return (float)((double)x*x+(double)y*y); } };
 extern const Point DAT_0108ec68;
 extern const float DAT_00e1e888,DAT_00e1e9dc;
-struct Setting {float* CombatController_SetActualMoveMode();};
+struct Setting {float* Setting_GetFloat();};
 extern Setting DAT_0108d74c,DAT_0108d760,DAT_0108d794,DAT_0108d86c,DAT_00f5eac0;
 struct Base {bool FUN_0054a910();};
 struct Actor {
@@ -19198,11 +19198,11 @@ int Handler::DetailedActorPathHandler_NoPathUpdate(float afDeltaT)
                     }
                     float frotateMax = actor->GetTurnSpeed() * 0.01745329238474369 * afDeltaT;
                     if (!actor->IsPlayerRef())
-                        frotateMax *= actor->combat ? *DAT_0108d74c.CombatController_SetActualMoveMode()
-                                                                                                : *DAT_0108d760.CombatController_SetActualMoveMode();
+                        frotateMax *= actor->combat ? *DAT_0108d74c.Setting_GetFloat()
+                                                                                                : *DAT_0108d760.Setting_GetFloat();
                     else
-                        frotateMax *= actor->combat ? *DAT_0108d794.CombatController_SetActualMoveMode()
-                                                                                                : *DAT_0108d86c.CombatController_SetActualMoveMode();
+                        frotateMax *= actor->combat ? *DAT_0108d794.Setting_GetFloat()
+                                                                                                : *DAT_0108d86c.Setting_GetFloat();
                     float fclampedAngleDelta = fangleDelta;
                     if (fclampedAngleDelta > frotateMax)
                         fclampedAngleDelta = frotateMax;
@@ -19215,7 +19215,7 @@ int Handler::DetailedActorPathHandler_NoPathUpdate(float afDeltaT)
                     else if (fangleDelta > 0.01745329238474369f)
                     {
                         if (!bimmobile)
-                            rotateTimer = *DAT_00f5eac0.CombatController_SetActualMoveMode() - afDeltaT;
+                            rotateTimer = *DAT_00f5eac0.Setting_GetFloat() - afDeltaT;
                         if (fdir == 1.0)
                         {
                             inewMoveMode = (mover->mode & 0xff00) | 0x20;
@@ -19287,8 +19287,8 @@ struct RefArray {
     unsigned short size;
     unsigned short emptySize;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int count);
-    void NiTArray_SetAt_5(unsigned int index, Ref* const& item);
+    void NiTArray_SetSize(unsigned int count);
+    void NiTArray_SetAt_4(unsigned int index, Ref* const& item);
     void RemoveAll() {
         for (unsigned short i = 0; i < size; ++i)
             data[i] = 0;
@@ -19298,8 +19298,8 @@ struct RefArray {
     void Add(Ref* const& item) {
         unsigned int index = size;
         if (index >= maxSize)
-            NiTArray_SetSize_4(index + growBy);
-        NiTArray_SetAt_5(index, item);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, item);
     }
 };
 extern RefArray DAT_00f70e88;
@@ -19316,7 +19316,7 @@ bool __cdecl FUN_007e6840() {
         if (node->item)
             ++count;
     DAT_0108d728 = count;
-    DAT_00f70e88.NiTArray_SetSize_4(count);
+    DAT_00f70e88.NiTArray_SetSize(count);
     DAT_0108d72c = 0;
     for (; head; head = head->next) {
         Ref* ref = head->item;
@@ -19351,7 +19351,7 @@ struct World {Cell* TESWorldSpace_GetCellFromWorldCoord(const Vec&);};
 struct Ref {virtual void v0();virtual void v4();virtual void v8();virtual void vc();virtual void v10();virtual void v14();virtual void v18();virtual void v1c();virtual void v20();virtual void v24();virtual void v28();virtual void v2c();virtual void v30();virtual void v34();virtual void v38();virtual void v3c();virtual void v40();virtual void v44();virtual void v48();virtual void v4c();virtual void v50();virtual void v54();virtual void v58();virtual void v5c();virtual void v60();virtual void v64();virtual void v68();virtual void v6c();virtual void v70();virtual void v74();virtual void v78();virtual void v7c();virtual void v80();virtual void v84();virtual void v88();virtual void v8c();virtual void v90();virtual void v94();virtual void v98();virtual void v9c();virtual void va0();virtual void va4();virtual void va8();virtual void vac();virtual void vb0();virtual void vb4();virtual void vb8();virtual void vbc();virtual void vc0();virtual void vc4();virtual void vc8();virtual void vcc();virtual void vd0();virtual void vd4();virtual void vd8();virtual void vdc();virtual void ve0();virtual void ve4();virtual void ve8();virtual void vec();virtual void vf0();virtual void vf4();virtual void vf8();virtual void vfc();virtual void v100();virtual void v104();virtual void v108();virtual void v10c();virtual void v110();virtual void v114();virtual void v118();virtual void v11c();virtual void v120();virtual void v124();virtual void v128();virtual void v12c();virtual void v130();virtual void v134();virtual void v138();virtual void v13c();virtual void v140();virtual void v144();virtual void v148();virtual void v14c();virtual void v150();virtual void v154();virtual void v158();virtual void v15c();virtual void v160();virtual void v164();virtual void v168();virtual void v16c();virtual void v170();virtual void v174();virtual void v178();virtual void v17c();virtual void v180();virtual void v184();virtual void v188();virtual void v18c();virtual void v190();virtual void v194();virtual void v198();virtual void v19c();virtual void v1a0();virtual void v1a4();virtual void v1a8();virtual void v1ac();virtual void v1b0();virtual void v1b4();virtual void v1b8();virtual void v1bc();virtual void v1c0();virtual void v1c4();virtual void v1c8();virtual void v1cc();virtual void v1d0();virtual void v1d4();virtual void v1d8();virtual void v1dc();virtual void v1e0();virtual void v1e4();virtual void v1e8();virtual void v1ec();virtual void v1f0();virtual Vec* GetPos();
 unsigned u04;unsigned u08;unsigned u0c;unsigned u10;unsigned u14;unsigned u18;unsigned u1c;unsigned u20;unsigned u24;unsigned u28;unsigned u2c;unsigned u30;unsigned u34;unsigned u38;Cell* cell; Cell* GetParentCell(){return cell;} World* FUN_004e8880(); float FUN_006f9ec0();};
 struct Player{bool PlayerCharacter_IsSleepingorResting();};extern Player* DAT_0107a104;
-struct Setting {float* CombatController_SetActualMoveMode();};extern Setting DAT_0108d7d8;
+struct Setting {float* Setting_GetFloat();};extern Setting DAT_0108d7d8;
 struct Location {
  Vec point;void* mesh;void* array;Cell* cell;World* world;unsigned flags;unsigned short triangle;unsigned char bits;
  Location(Ref*);Location(const Vec&,Ref*);virtual ~Location(){}
@@ -19418,9 +19418,9 @@ void Handler::DetailedActorPathHandler_SetWaitForUpdatedPath(Request* apRequest)
         float fnewLen = (apRequest->GetOrigin()->GetLocation() -
                          apRequest->GetDestination()->GetLocation())
                             .FUN_005a3b00();
-        float fwaitDist = *DAT_0108d7d8.CombatController_SetActualMoveMode();
+        float fwaitDist = *DAT_0108d7d8.Setting_GetFloat();
         if (this->flags & 0x200)
-            fwaitDist += *DAT_0108d7d8.CombatController_SetActualMoveMode();
+            fwaitDist += *DAT_0108d7d8.Setting_GetFloat();
         fwaitDist *= 2.0f;
         if (fnewLen < fwaitDist)
             fwaitDist = fnewLen * DAT_00db7de8;
@@ -19579,7 +19579,7 @@ bool BinkManager::MoviePlayer_Play(int a1, int a2, int a3, int a4, int a5, int a
 namespace n7f2360 {
 struct Rng { unsigned int BSRandom_UnsignedInt(int max); };
 Rng* __cdecl FUN_0044a2d0();
-struct Setting { const float* CombatController_SetActualMoveMode(); };
+struct Setting { const float* Setting_GetFloat(); };
 extern Setting DAT_00f5e5b0;
 extern Setting DAT_00f5e604;
 extern float DAT_01090bac;
@@ -19635,12 +19635,12 @@ void n7f2360::Self::FUN_007f2360(Actor* actor, bool active)
         Item* item = holder->item;
         if (item && item->vtbl->v100(item)) {
             Process* p = actor->process;
-            if (p && !p->vtbl->v308(p) && roll < *DAT_00f5e5b0.CombatController_SetActualMoveMode() && timer <= 0.0f) {
+            if (p && !p->vtbl->v308(p) && roll < *DAT_00f5e5b0.Setting_GetFloat() && timer <= 0.0f) {
                 int x = TESTopic_GetTopic(6, 0);
                 if (x) {
                     actor->target = item;
                     actor->process->vtbl->v2a0(actor->process, actor, x, 0, 0, 1, 0);
-                    timer = *DAT_00f5e604.CombatController_SetActualMoveMode();
+                    timer = *DAT_00f5e604.Setting_GetFloat();
                 }
             }
             timer -= DAT_01090bac;
@@ -21028,7 +21028,7 @@ struct Loc11 {void* vtable;Point position;void* nav;void* navArray;void* cell;vo
 struct Node11 {int unk00;Loc11 location;int unk2c;Loc11* GetLocation(){return &location;}};
 struct Sol11 {void* vt;int refs,unk08;Node11* nodes;unsigned count,capacity;int unk18,index;bool FUN_007ddc70();int GetIndex(){return index;}unsigned GetCount(){return count;}Node11* GetNode(unsigned i){return &nodes[i];}};
 struct Req11 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;unsigned char unk98,unk99,unk9a,flag;bool GetByteAtOffset9B(){return flag!=0;}};
-struct PathSlot {Sol11* p;operator Sol11*()const{return p;}PathSlot& NiPointer_OperatorAssign_4(const PathSlot&);PathSlot& operator=(const PathSlot& s){return NiPointer_OperatorAssign_4(s);}};
+struct PathSlot {Sol11* p;operator Sol11*()const{return p;}PathSlot& NiPointer_OperatorAssign_9(const PathSlot&);PathSlot& operator=(const PathSlot& s){return NiPointer_OperatorAssign_9(s);}};
 struct Msg11 {int m_type;PathSlot m_sol;void FUN_00607040();void FUN_00607340();Msg11(){FUN_00607040();}~Msg11(){FUN_00607340();}};
 struct Proc11 {
  virtual void v000();
@@ -23989,7 +23989,7 @@ struct AvoidSetting
 {
     void* vtbl;
     float value;
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
     float* Float()
     {
         return &value;
@@ -24129,7 +24129,7 @@ int AvoidHandler::DetailedActorPathHandler_UpdateActorAvoidance(float deltaTime)
                 else if (!actor->Actor_HasFollower(obstacle))
                 {
                     blocked = true;
-                    if (detectionValue >= *DAT_0108d7a0.CombatController_SetActualMoveMode())
+                    if (detectionValue >= *DAT_0108d7a0.Setting_GetFloat())
                         break;
                 }
             }
@@ -24171,9 +24171,9 @@ int AvoidHandler::DetailedActorPathHandler_UpdateActorAvoidance(float deltaTime)
         if (!nearbyActors.IsEmpty())
         {
             if (avoidState != 4 && !includesPlayer && !(moveMode & 0x200))
-                avoidTimer = *DAT_0108d7bc.CombatController_SetActualMoveMode();
+                avoidTimer = *DAT_0108d7bc.Setting_GetFloat();
             else
-                avoidTimer = FUN_00401e20(avoidTimer, *DAT_0108d834.CombatController_SetActualMoveMode());
+                avoidTimer = FUN_00401e20(avoidTimer, *DAT_0108d834.Setting_GetFloat());
             AvoidArray* avoidNodes = new AvoidArray;
             unsigned int count = nearbyActors.GetSize();
             for (unsigned int j = 0; j < count; ++j)
@@ -25133,7 +25133,7 @@ struct SelectedRecord {
     unsigned unk00, unk04, unk08, unk0c, unk10;
     unsigned value14;
 };
-extern SelectedRecord* __cdecl NiDynamicCast(void*, void*);
+extern SelectedRecord* __cdecl NiDynamicCast_2(void*, void*);
 struct Notifier {
     virtual void __stdcall Slot000();
     virtual void __stdcall Slot004();
@@ -25205,7 +25205,7 @@ bool Owner::Movie_Play(void* arg1, void* arg2, void* arg3, void* arg4, void* arg
         DAT_0108ebbc->BeforeFirst();
     if (second)
         DAT_0108ebbc->BeforeSecond();
-    SelectedRecord* selected = NiDynamicCast(&DAT_0109181c, DAT_0108f048->GetSelection()->GetValue(0));
+    SelectedRecord* selected = NiDynamicCast_2(&DAT_0109181c, DAT_0108f048->GetSelection()->GetValue(0));
     if (selected)
         notifier->Notify(0, selected->value14);
     void* fourth = arg4;
@@ -28793,7 +28793,7 @@ struct RefPairArray
     RefPair* data;
     int count;
     int capacity;
-    void BSSimpleArray_SetSize_2(int n, bool flag);
+    void BSSimpleArray_SetSize_24(int n, bool flag);
 };
 
 struct RefPairOwner
@@ -28824,7 +28824,7 @@ void RefPairOwner::FUN_007f2cc0(Ref* ref)
     }
     if (!found)
     {
-        pairs.BSSimpleArray_SetSize_2(n + 1, true);
+        pairs.BSSimpleArray_SetSize_24(n + 1, true);
         pair = &pairs.data[n];
     }
     pair->ref = ref;
@@ -29066,7 +29066,7 @@ struct Ref {
 };
 struct RefArray {
  void* vtable; Ref** data; unsigned short capacity,size,count,growBy;
- void NiTArray_Compact();
+ void NiTArray_Compact_2();
  void RemoveAt(unsigned index) {
   if(index<size) {
    Ref* old=data[index]; data[index]=0;
@@ -29145,7 +29145,7 @@ void Owner::DetailedActorPathHandler_HandleDeletedReference(Ref* ref) {
  if(ref==second) { first=0; second=0; }
  if(ref->IsActor()) {
   for(unsigned i=0;i<DAT_0108d72c;++i) {
-   if(DAT_00f70e88.data[i]==ref) { DAT_00f70e88.RemoveAt(i); DAT_00f70e88.NiTArray_Compact(); --DAT_0108d72c; }
+   if(DAT_00f70e88.data[i]==ref) { DAT_00f70e88.RemoveAt(i); DAT_00f70e88.NiTArray_Compact_2(); --DAT_0108d72c; }
   }
   if(list.Contains(ref)) {
    Ref* value=ref;
@@ -29818,13 +29818,13 @@ struct Array {
     Entry* data;
     int count;
     unsigned int capacity;
-    int BSSimpleArray_AddUninitialized();
-    int BSSimpleArray_Add(const Entry&);
+    int BSSimpleArray_AddUninitialized_3();
+    int BSSimpleArray_Add_10(const Entry&);
 };
 // pdb: BSSimpleArray<DetailedActorPathHandler::ActorAvoidanceData,1024>::Add | DetailedActorPathHandler.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: aValue
-int Array::BSSimpleArray_Add(const Entry& value) {
-    int index = BSSimpleArray_AddUninitialized();
+int Array::BSSimpleArray_Add_10(const Entry& value) {
+    int index = BSSimpleArray_AddUninitialized_3();
     new (&data[index]) Entry;
     data[index] = value;
     return index;
@@ -30310,9 +30310,9 @@ struct ScanArray {
   ++size;
   return size-1;
  }
- void BSSimpleArray_Add(const ScanHit& h);
+ void BSSimpleArray_Add_10(const ScanHit& h);
 };
-void ScanArray::BSSimpleArray_Add(const ScanHit& h) {
+void ScanArray::BSSimpleArray_Add_10(const ScanHit& h) {
   unsigned int index=AppendSlot();
   new(&data[index]) ScanHit;
   data[index]=h;
@@ -30374,10 +30374,10 @@ void __cdecl DetailedActorPathHandler_BuildAvoidanceList(ScanActor* source,ScanC
   float range=base + length;
   if(range<DAT_0108d800)range=DAT_0108d800;
   if(T::DetailedActorPathHandler_CheckDetection((T::Ref*)source,(T::Group*)query,(T::Ref*)candidate,*(const T::Pt3*)&origin,*(const T::Pt3*)&projected,range,mode,&hitScore,false))
-   out->BSSimpleArray_Add(ScanHit(candidate,hitScore));
+   out->BSSimpleArray_Add_10(ScanHit(candidate,hitScore));
  }
  if(T::DetailedActorPathHandler_CheckDetection((T::Ref*)source,(T::Group*)query,(T::Ref*)DAT_0107a104,*(const T::Pt3*)&origin,*(const T::Pt3*)&transformed,initialRange,mode,&hitScore,false))
-  out->BSSimpleArray_Add(ScanHit((ScanActor*)DAT_0107a104,hitScore));
+  out->BSSimpleArray_Add_10(ScanHit((ScanActor*)DAT_0107a104,hitScore));
 }
 
 // @f3 0x007e92d0

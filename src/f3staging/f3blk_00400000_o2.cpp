@@ -656,11 +656,10 @@ struct Counted { virtual void v0(); virtual void dispose(); long count; void FUN
 void Counted::FUN_00401e70() {if (!InterlockedDecrement(&count)) dispose();}
 
 // @f3 0x00401eb0
+// name: invented. Returns the address of the setting's float value.
 extern float DAT_0116d104;
-struct ValueOwner {int unk00; float value; float* CombatController_SetActualMoveMode();};
-// pdb: CombatController::SetActualMoveMode | CombatController.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-// pdb params: aiMoveMode
-float* ValueOwner::CombatController_SetActualMoveMode() {if(this) return &value; DAT_0116d104=0.0f; return &DAT_0116d104;}
+struct ValueOwner {int unk00; float value; float* Setting_GetFloat();};
+float* ValueOwner::Setting_GetFloat() {if(this) return &value; DAT_0116d104=0.0f; return &DAT_0116d104;}
 
 // @f3 0x00401f10
 // Proposed name (inferred, low confidence): EffectItem::GetActorValue
@@ -18647,8 +18646,7 @@ struct LinkFlags {
 struct LinkObject {
     int unk00; int unk04; int unk08; int unk0C; int unk10;
     LinkFlags* data;
-    // pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-    bool hkClassMember_isNotOwner() { return (data->flags >> 22) & 1; }
+    bool HasFlag() { return (data->flags >> 22) & 1; }
 };
 
 struct LinkHead { int unk00; };
@@ -18668,7 +18666,7 @@ bool LinkNode::FUN_00403690()
     if (IsEmpty())
         return result;
     for (LinkNode* node = this; node && !result; node = node->Next()) {
-        if (node->object && node->object->hkClassMember_isNotOwner())
+        if (node->object && node->object->HasFlag())
             result = true;
     }
     return result;
@@ -26458,7 +26456,7 @@ struct FUN_00413430_Sub {
     unsigned int count;
     int* items;
 
-    void NiTMapBase_GetNext_2(int* a, int* b, int* c);
+    void NiTMapBase_GetNext_7(int* a, int* b, int* c);
 };
 
 struct FUN_00413430_Holder {
@@ -26499,7 +26497,7 @@ int __cdecl FUN_00413430()
             Result413430 result;
             result.first = FindFirst(s);
             if (result.first) {
-                s->NiTMapBase_GetNext_2(&result.first, &result.value, &result.third);
+                s->NiTMapBase_GetNext_7(&result.first, &result.value, &result.third);
                 return result.value;
             }
         }
@@ -27284,7 +27282,7 @@ class FormArray
     }
     void BSSimpleArray_SetSize(unsigned int count, int flag);  // Resize
     void BSSimpleArray_SetSize_2(unsigned int count, int flag);  // Resize2
-    void BSSimpleArray__MoveItems_7(void** dst, void** src, unsigned int count);  // Move
+    void FUN_005e30b0(void** dst, void** src, unsigned int count);  // Move
     void Resize(unsigned int count, int flag) { BSSimpleArray_SetSize(count, flag); }
     void Resize2(unsigned int count, int flag) { BSSimpleArray_SetSize_2(count, flag); }
     void** GetAt(unsigned int i) { return &pBuffer[i]; }
@@ -27300,7 +27298,7 @@ class FormArray
     {
         unsigned int iitemsToMove = Min(iSize - aiIndex - aiHowMany, aiHowMany);
         ReleaseElements(pBuffer + aiIndex, aiHowMany);
-        BSSimpleArray__MoveItems_7(pBuffer + aiIndex, pBuffer + (iSize - iitemsToMove), iitemsToMove);
+        FUN_005e30b0(pBuffer + aiIndex, pBuffer + (iSize - iitemsToMove), iitemsToMove);
         iSize -= aiHowMany;
     }
 };
@@ -33250,7 +33248,7 @@ struct Map {
                 return buckets[i];
         return 0;
     }
-    void NiTMapBase_GetNext_2(Item*& position, unsigned int& key, Entry*& value) const;
+    void NiTMapBase_GetNext_7(Item*& position, unsigned int& key, Entry*& value) const;
 };
 struct Owner {
     virtual void slot00(); virtual void slot04(); virtual void slot08();
@@ -33334,7 +33332,7 @@ bool Owner::SettingCollectionMap_ReadSettings() {
         while (position) {
             unsigned int key;
             Entry* value;
-            entries.NiTMapBase_GetNext_2(position, key, value);
+            entries.NiTMapBase_GetNext_7(position, key, value);
             if (value)
                 result &= Process(value);
         }
@@ -33369,9 +33367,7 @@ int PendingOwner::EffectItemList_GetUsageMonitorEffect() {
 
 // @f3 0x0040a1a0
 namespace f3m_0040a1a0 {
-// pdb: BaseExtraList::GetLastExtra | ExtraDataList.obj | fnv360_0822_retail, call_seq, medium
-// pdb params: apList, aeType
-void BaseExtraList_GetLastExtra(){
+void FUN_0040a1a0(){
  unsigned int generation=DAT_0106c964;
  if(DAT_0117c000.count!=generation){DAT_0117c000.current=0;memset(DAT_0117c000.buffer,0,sizeof(DAT_0117c000.buffer));DAT_0117c000.count=generation;}
 }
@@ -33799,10 +33795,10 @@ struct ItemMap {
         }
         return false;
     }
-    void NiTMapBase_SetAt_4(void* key, int value);
+    void NiTMapBase_SetAt_11(void* key, int value);
     void FUN_00899cf0(void* key);
     Position FUN_004d4210() const;
-    void NiTMapBase_GetNext_2(Position& position, Item*& key, int& value) const {
+    void NiTMapBase_GetNext_7(Position& position, Item*& key, int& value) const {
         MapEntry* entry = static_cast<MapEntry*>(position);
         key = entry->key;
         value = entry->value;
@@ -33834,7 +33830,7 @@ void Extra::ExtraWaterZoneMap_SetInWaterZone(void* item, bool add) {
     if (add) {
         int count;
         map.FUN_00bea7b0(item, count);
-        map.NiTMapBase_SetAt_4(item, 1);
+        map.NiTMapBase_SetAt_11(item, 1);
         if (static_cast<Item*>(item)->priority > -FLT_MAX)
             best = static_cast<Item*>(item);
     } else {
@@ -33848,14 +33844,14 @@ void Extra::ExtraWaterZoneMap_SetInWaterZone(void* item, bool add) {
             while (item) {
                 Item* key;
                 int value;
-                map.NiTMapBase_GetNext_2(item, key, value);
+                map.NiTMapBase_GetNext_7(item, key, value);
                 if (key->priority > highest) {
                     highest = key->priority;
                     best = key;
                 }
             }
         } else {
-            map.NiTMapBase_SetAt_4(item, count - 1);
+            map.NiTMapBase_SetAt_11(item, count - 1);
         }
     }
 }
@@ -33987,9 +33983,9 @@ struct Extra7440 {
 struct Arg7440 {
     int unk00, unk04, unk08, unk0c;
     Arg7440(int capacity) { NiTMap_Constructor(capacity); }
-    ~Arg7440() { NiTMap_Destructor(); }
+    ~Arg7440() { NiTMap_Destructor_2(); }
     void NiTMap_Constructor(int capacity);
-    void NiTMap_Destructor();
+    void NiTMap_Destructor_2();
 };
 struct ExtraList7440 {
     Extra7440* BaseExtraList_GetExtraData(unsigned char type);
@@ -34537,7 +34533,7 @@ class ExtraDataList40a4c0;
 extern __declspec(thread) ExtraDataList40a4c0* DAT_0117c008;
 extern __declspec(thread) BSExtraData40a4c0* DAT_0117c010[0x8D];
 
-void BaseExtraList_GetLastExtra();
+void FUN_0040a1a0();
 void BaseExtraList_SetLastExtra(ExtraDataList40a4c0* list, BSExtraData40a4c0* extra);
 
 inline BSExtraData40a4c0* GetCachedType40a4c0(ExtraDataList40a4c0* list, unsigned int type)
@@ -34545,7 +34541,7 @@ inline BSExtraData40a4c0* GetCachedType40a4c0(ExtraDataList40a4c0* list, unsigne
     BSExtraData40a4c0* cached = 0;
     if (list == DAT_0117c008)
     {
-        BaseExtraList_GetLastExtra();
+        FUN_0040a1a0();
         if (type <= 0x8C)
             cached = DAT_0117c010[type];
     }

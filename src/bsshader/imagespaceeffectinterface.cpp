@@ -135,7 +135,7 @@ struct PipboyPass : PipboyParamBase
         PipboyFree(pvMem);
     }
 
-    void ImageSpaceTexture_SetTexture(NiTextureStandIn* pkTexture);
+    void ImageSpaceTexture_SetTexture_2(NiTextureStandIn* pkTexture);
 
     void NonActorMagicCaster_SetCurrentSpell(int iValue);
 
@@ -219,9 +219,9 @@ template <class T> struct PipboyArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void NiTArray_SetSize_2(unsigned int uiSize);
+    void NiTArray_SetSize(unsigned int uiSize);
 
-    void NiTArray_SetAt(unsigned int uiIndex, T const& kElem)
+    void NiTArray_SetAt_4(unsigned int uiIndex, T const& kElem)
     {
         if (uiIndex >= m_usSize)
         {
@@ -241,7 +241,7 @@ template <class T> struct PipboyArray
 
     __forceinline void Assign(unsigned int index, T value)
     {
-        NiTArray_SetAt(index, value);
+        NiTArray_SetAt_4(index, value);
     }
     T GetAt(unsigned int uiIndex) const
     {
@@ -404,7 +404,7 @@ void PipboyShader::SetupScanlineDistortion(PipboyGeometry* pkGeometry, int iUnus
 
     SetTextureArraySize(2);
 
-    m_kPasses.NiTArray_SetSize_2(5);
+    m_kPasses.NiTArray_SetSize(5);
 
     BSShaderManager_GetTexture(s_szScanlines, 1, &g_pkScanlines_01200810, 0, 0);
 
@@ -422,31 +422,31 @@ void PipboyShader::SetupScanlineDistortion(PipboyGeometry* pkGeometry, int iUnus
 
     {
         PipboyParamBase* pPass = new PipboyPass;
-        m_kPasses.NiTArray_SetAt(3, pPass);
+        m_kPasses.NiTArray_SetAt_4(3, pPass);
     }
 
-    static_cast<PipboyPass*>(m_kPasses.GetAt(3))->ImageSpaceTexture_SetTexture(pkScanlines);
+    static_cast<PipboyPass*>(m_kPasses.GetAt(3))->ImageSpaceTexture_SetTexture_2(pkScanlines);
 
     static_cast<PipboyPass*>(m_kPasses.GetAt(3))->NonActorMagicCaster_SetCurrentSpell(3);
 
     {
         PipboyParamBase* pPass = new PipboyPass;
-        m_kPasses.NiTArray_SetAt(4, pPass);
+        m_kPasses.NiTArray_SetAt_4(4, pPass);
     }
 
     NiTextureStandIn* pkDistort = distortion.pointer;
-    static_cast<PipboyPass*>(m_kPasses.m_pBase[4])->ImageSpaceTexture_SetTexture(pkDistort);
+    static_cast<PipboyPass*>(m_kPasses.m_pBase[4])->ImageSpaceTexture_SetTexture_2(pkDistort);
 
     static_cast<PipboyPass*>(m_kPasses.GetAt(4))->NonActorMagicCaster_SetCurrentSpell(0);
 
     {
         PipboyParamBase* pPass = new PipboyPass;
-        m_kPasses.NiTArray_SetAt(2, pPass);
+        m_kPasses.NiTArray_SetAt_4(2, pPass);
     }
 
     static_cast<PipboyPass*>(m_kPasses.GetAt(2))->NonActorMagicCaster_SetCurrentSpell(0);
 
-    static_cast<PipboyPass*>(m_kPasses.GetAt(2))->ImageSpaceTexture_SetTexture(0);
+    static_cast<PipboyPass*>(m_kPasses.GetAt(2))->ImageSpaceTexture_SetTexture_2(0);
 
     if (g_spPipboyTexture_01200818)
     {

@@ -405,8 +405,8 @@ struct Stream0
     unsigned short size0a;
     unsigned short unk0c;
     unsigned short grow0e;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, char**);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char**);
 };
 struct StringPart0
 {
@@ -433,21 +433,21 @@ void Display0::AppendFormattedText(char* text, Stream0* out)
     FUN_00a305b0(text, bytes, str_010f18a4, original);
     unsigned int size = out->size0a;
     if (size >= out->capacity08)
-        out->NiTArray_SetSize_3(size + out->grow0e);
-    out->NiTArray_SetAt(size, &text);
+        out->NiTArray_SetSize(size + out->grow0e);
+    out->NiTArray_SetAt_4(size, &text);
     text = child04.NiPoint3_GetViewerString(str_010f1898);
     size = out->size0a;
     if (size >= out->capacity08)
-        out->NiTArray_SetSize_3(size + out->grow0e);
-    out->NiTArray_SetAt(size, &text);
+        out->NiTArray_SetSize(size + out->grow0e);
+    out->NiTArray_SetAt_4(size, &text);
     bytes = strlen(original) + 30;
     text = (char*)FUN_00aa1070(bytes);
     int scaled = (int)(rate10 * DAT_01017a40);
     FUN_00a305b0(text, bytes, str_010f1884, (float)scaled / DAT_01017a40);
     size = out->size0a;
     if (size >= out->capacity08)
-        out->NiTArray_SetSize_3(size + out->grow0e);
-    out->NiTArray_SetAt(size, &text);
+        out->NiTArray_SetSize(size + out->grow0e);
+    out->NiTArray_SetAt_4(size, &text);
 }
 
 struct Triangle3

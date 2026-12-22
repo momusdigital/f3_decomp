@@ -806,7 +806,7 @@ struct ShortArray
         m_pBase = 0;
         m_ppVirtualMethodTable = &DAT_0109b2d4;
     }
-    void NiTArray_SetSize_2(unsigned int);
+    void NiTArray_SetSize_4(unsigned int);
     void SetEntry(unsigned int, const unsigned short&);
     unsigned short GetAt(unsigned int u) const
     {
@@ -816,12 +816,12 @@ struct ShortArray
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            NiTArray_SetSize_2(index + m_usGrowBy);
+            NiTArray_SetSize_4(index + m_usGrowBy);
         SetEntry(index, x);
     }
 };
 
-void ShortArray::NiTArray_SetSize_2(unsigned int uiMaxSize)
+void ShortArray::NiTArray_SetSize_4(unsigned int uiMaxSize)
 {
     if (uiMaxSize == m_usMaxSize)
         return;
@@ -1070,13 +1070,13 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize_3(unsigned int uiMaxSize);
-    void NiTArray_SetAt(unsigned int uiIndex, char*& element);
+    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, char*& element);
     void SetAtGrow(unsigned int uiIndex, char*& element)
     {
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_3(uiIndex + m_usGrowBy);
-        NiTArray_SetAt(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
     }
     void Add(char*& element)
     {
@@ -1085,7 +1085,7 @@ struct StrArray
 };
 extern int DAT_011f4304;
 char* NiGetViewerString_2(int);
-char* FUN_00a7d5e0(const char*, ...);
+char* NiGetViewerString_12(const char*, ...);
 struct S
 {
     void* vtbl;
@@ -1107,7 +1107,7 @@ void S::NiObjectNET_GetViewerStrings(StrArray* apArray)
     AppendCameraPathEntries(apArray);
     char* str = NiGetViewerString_2(DAT_011f4304);
     apArray->Add(str);
-    str = FUN_00a7d5e0("m_kName", GetUnk08());
+    str = NiGetViewerString_12("m_kName", GetUnk08());
     apArray->Add(str);
 }
 

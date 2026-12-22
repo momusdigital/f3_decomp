@@ -1938,7 +1938,7 @@ struct RendObj
     RendObj* f5c;
     int unk60;
     int refs;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void IncRefCount()
     {
         ++refs;
@@ -1946,7 +1946,7 @@ struct RendObj
     void DecRefCount()
     {
         if (--refs == 0)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
 };
 extern void* DAT_010af2f8;
@@ -3344,22 +3344,22 @@ extern const char DAT_00e953b4[];
 namespace f3m_00af4060 {
 
 
-char* __cdecl NiGetViewerString_3(const char* label);
-char* __cdecl NiGetViewerString_4(const char* label, unsigned int value);
-char* __cdecl NiGetViewerString_9(const char* label, unsigned int value);
+char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl NiGetViewerString_7(const char* label, unsigned int value);
+char* __cdecl FUN_00847d80(const char* label, unsigned int value);
 
 class ViewerStrings
 {
 public:
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, char* const& value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            NiTArray_SetSize_4(growBy + index);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(growBy + index);
+        NiTArray_SetAt_4(index, value);
     }
 
     void** table;
@@ -3384,12 +3384,12 @@ public:
 void Owner::BSShaderLightingProperty_GetViewerStrings(ViewerStrings* strings)
 {
     BSShaderProperty_GetViewerStrings(strings);
-    strings->Add(NiGetViewerString_3(DAT_011702e0));
+    strings->Add(FUN_00847b50(DAT_011702e0));
     unsigned int v68 = unk68;
-    strings->Add(NiGetViewerString_4(DAT_00e953d4, v68));
-    strings->Add(NiGetViewerString_4(DAT_00e953c4, FUN_00af3450()));
+    strings->Add(NiGetViewerString_7(DAT_00e953d4, v68));
+    strings->Add(NiGetViewerString_7(DAT_00e953c4, FUN_00af3450()));
     unsigned int v70 = unk70;
-    strings->Add(NiGetViewerString_9(DAT_00e953b4, v70));
+    strings->Add(FUN_00847d80(DAT_00e953b4, v70));
 }
 }   // namespace f3m_00af4060
 
@@ -4502,20 +4502,20 @@ void ShaderOwner::BSTextureManager_ClearShadowDepthBuffer()
 // @f3 0x00aeda10
 extern const char* DAT_0116fda0;
 namespace f3m_00aeda10 {
-char* __cdecl NiGetViewerString_3(const char* label);
+char* __cdecl FUN_00847b50(const char* label);
 
 class ViewerStrings
 {
 public:
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, char* const& value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            NiTArray_SetSize_4(growBy + index);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(growBy + index);
+        NiTArray_SetAt_4(index, value);
     }
 
     void** table;
@@ -4535,7 +4535,7 @@ public:
 void Owner::WaterShaderProperty_GetViewerStrings(ViewerStrings* strings)
 {
     BSShaderProperty_GetViewerStrings(strings);
-    strings->Add(NiGetViewerString_3(DAT_0116fda0));
+    strings->Add(FUN_00847b50(DAT_0116fda0));
 }
 }   // namespace f3m_00aeda10
 
@@ -4641,14 +4641,14 @@ void FUN_00ae9b70_Cls::FUN_00ae9b70(FUN_00ae9b70_Arg* arg)
 namespace f3m_00af1470 {
 struct W06_RenderManager {
     void BSTextureManager_LookupTextureParameters(unsigned int renderer, unsigned int kind, unsigned int* width, unsigned int* height, unsigned int* format, unsigned int* extra, unsigned int* flags, unsigned int* samples);
-    void* BSTextureManager_BorrowRenderedTexture_2(unsigned int renderer, unsigned int width, unsigned int height, unsigned int flags, unsigned int format, unsigned int extra, unsigned int kind, unsigned int samples, int zero, unsigned int last);
-    void* BSTextureManager_BorrowRenderedTexture(unsigned int renderer, unsigned int kind, unsigned int flags, unsigned int noReuse, unsigned int last);
+    void* BSTextureManager_BorrowRenderedTexture(unsigned int renderer, unsigned int width, unsigned int height, unsigned int flags, unsigned int format, unsigned int extra, unsigned int kind, unsigned int samples, int zero, unsigned int last);
+    void* BSTextureManager_BorrowRenderedTexture_2(unsigned int renderer, unsigned int kind, unsigned int flags, unsigned int noReuse, unsigned int last);
 };
-void* W06_RenderManager::BSTextureManager_BorrowRenderedTexture(unsigned int renderer, unsigned int kind, unsigned int flags, unsigned int noReuse, unsigned int last) {
+void* W06_RenderManager::BSTextureManager_BorrowRenderedTexture_2(unsigned int renderer, unsigned int kind, unsigned int flags, unsigned int noReuse, unsigned int last) {
     if (noReuse) return 0;
     unsigned int width, height, format, extra, outFlags, samples;
     BSTextureManager_LookupTextureParameters(renderer, kind, &width, &height, &format, &extra, &outFlags, &samples);
-    return BSTextureManager_BorrowRenderedTexture_2(renderer, width, height, outFlags | flags, format, extra, kind, samples, 0, last);
+    return BSTextureManager_BorrowRenderedTexture(renderer, width, height, outFlags | flags, format, extra, kind, samples, 0, last);
 }
 }   // namespace f3m_00af1470
 
@@ -5026,7 +5026,7 @@ struct LinkArray
     unsigned int* data;
     unsigned int count, capacity;
     unsigned int FindFirstMatch(const RefPtr_b9fcc0*, unsigned int, int(__cdecl*)(int*, int*));
-    void BSSimpleArray_Remove(unsigned int, bool);
+    void BSSimpleArray_Remove_3(unsigned int, bool);
 };
 struct GeometryLinks
 {
@@ -5721,7 +5721,7 @@ void Self::ShadowSceneNode_RemoveQueuedLight(RefPtr_b9fcc0& value, void*& positi
             {
                 unsigned int index = geometry->objects.FindFirstMatch(&value, 0, FUN_00b5a980);
                 if (index != ~0u)
-                    geometry->objects.BSSimpleArray_Remove(index, true);
+                    geometry->objects.BSSimpleArray_Remove_3(index, true);
             }
             item = value;
         }
@@ -5741,7 +5741,7 @@ void Self::ShadowSceneNode_RemoveQueuedLight(RefPtr_b9fcc0& value, void*& positi
                     }
                 }
                 if (index != ~0u)
-                    data->links.BSSimpleArray_Remove(index, true);
+                    data->links.BSSimpleArray_Remove_3(index, true);
             }
             item = value;
         }

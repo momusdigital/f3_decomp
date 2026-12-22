@@ -739,7 +739,7 @@ class S_00dd7d00_Bool
 };
 struct S_00dd7d00_Item;
 typedef S_00dd7d00_Bool(__cdecl* S_00dd7d00_Less)(S_00dd7d00_Item* a, S_00dd7d00_Item* b);
-void hkAlgorithm_quickSortRecursive(S_00dd7d00_Item** apItems, int aiLow, int aiHigh, S_00dd7d00_Less apfnLess);
+void hkAlgorithm_quickSortRecursive_4(S_00dd7d00_Item** apItems, int aiLow, int aiHigh, S_00dd7d00_Less apfnLess);
 struct S_00c6aca0_Tls
 {
     int unk000;

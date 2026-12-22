@@ -47,7 +47,7 @@ NiObject* NiSpecularProperty::CreateClone(CloningProcess& kCloning)
 extern unsigned int DAT_011f5ecc;
 
 unsigned int __cdecl NiGetViewerString_2(unsigned int key);
-unsigned int __cdecl NiGetViewerString(const char* name, unsigned int value);
+unsigned int __cdecl NiGetViewerString_3(const char* name, unsigned int value);
 
 struct FUN_00a951f0_list
 {
@@ -57,8 +57,8 @@ struct FUN_00a951f0_list
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void NiTArray_SetSize_3(unsigned int newCapacity);
-    void NiTArray_SetAt(unsigned int index, void* item);
+    void NiTArray_SetSize(unsigned int newCapacity);
+    void NiTArray_SetAt_4(unsigned int index, void* item);
 };
 
 struct FUN_00a951f0_cls
@@ -83,17 +83,17 @@ void FUN_00a951f0_cls::NiDitherProperty_GetViewerStrings(FUN_00a951f0_list* list
     unsigned int item = NiGetViewerString_2(DAT_011f5ecc);
     unsigned int count = list->m_0a;
     if (count >= list->m_08)
-        list->NiTArray_SetSize_3(count + list->m_0e);
-    list->NiTArray_SetAt(count, &item);
+        list->NiTArray_SetSize(count + list->m_0e);
+    list->NiTArray_SetAt_4(count, &item);
 
     unsigned char ucSpecFlag = m_18;
     ucSpecFlag &= 1;
     *(unsigned char*)&item = ucSpecFlag;
-    unsigned int result = NiGetViewerString("m_bSpec", *(unsigned int*)&item);
+    unsigned int result = NiGetViewerString_3("m_bSpec", *(unsigned int*)&item);
     *(unsigned int*)&item = result;
 
     count = list->m_0a;
     if (count >= list->m_08)
-        list->NiTArray_SetSize_3(count + list->m_0e);
-    list->NiTArray_SetAt(count, &item);
+        list->NiTArray_SetSize(count + list->m_0e);
+    list->NiTArray_SetAt_4(count, &item);
 }

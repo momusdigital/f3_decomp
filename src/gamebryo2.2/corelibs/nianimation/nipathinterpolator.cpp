@@ -254,20 +254,20 @@ struct FUN_00a3cbf0_shell
 {
     void __thiscall NiGeometry_GetViewerStrings(StrArr*);
 };
-char* __cdecl NiGetViewerString_4(const char*);
+char* __cdecl _FUN_00a7d330(const char*);
 extern const char* _g_011f3e48;
 struct TargetHolder : FUN_00a3cbf0_shell
 {
     void __thiscall AppendString(StrArr*);
 };
-// Appends the string returned by NiGetViewerString_4(_g_011f3e48) to pkStrings, growing the array if the size limit is reached.
+// Appends the string returned by _FUN_00a7d330(_g_011f3e48) to pkStrings, growing the array if the size limit is reached.
 // @fnv 0x00a3f4d0
 // pdb: NiParticles::GetViewerStrings | NiParticles.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pStrings
 void __thiscall TargetHolder::AppendString(StrArr* pkStrings)
 {
     NiGeometry_GetViewerStrings(pkStrings);
-    char* pcString = NiGetViewerString_4(_g_011f3e48);
+    char* pcString = _FUN_00a7d330(_g_011f3e48);
     unsigned int uiIndex = pkStrings->m_usSize;
     if (uiIndex >= pkStrings->m_usMaxSize)
         pkStrings->SetSize(uiIndex + pkStrings->m_usGrowBy);
@@ -1737,7 +1737,7 @@ struct FM3
     FM3()
     {}
     void __thiscall NiMatrix3_MakeRotation(float, float, float, float);
-    FM3 __thiscall NiMatrix3_OperatorMultiply_2(const FM3&) const;
+    FM3 __thiscall NiMatrix3_OperatorMultiply(const FM3&) const;
     void SetCol(int c, const FV3& v)
     {
         values[0][c] = v.x;
@@ -1955,7 +1955,7 @@ void __thiscall PathMotion::NiPathInterpolator_CalcRefFrame(unsigned int aiFirst
             }
             FM3 rotation;
             rotation.NiMatrix3_MakeRotation(otherCurvature, vPosition.x, vPosition.y, vPosition.z);
-            transform = rotation.NiMatrix3_OperatorMultiply_2(transform);
+            transform = rotation.NiMatrix3_OperatorMultiply(transform);
         }
     }
     *out = transform;

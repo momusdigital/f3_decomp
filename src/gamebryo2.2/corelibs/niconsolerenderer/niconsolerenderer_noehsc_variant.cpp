@@ -493,7 +493,7 @@ struct S_00e6e8f0
     void* f00;
     int f04;
     void* f08;
-    S_00e6e8f0* __thiscall NiTMapBase_ScalarDeletingDestructor(unsigned int);
+    S_00e6e8f0* __thiscall NiTMapBase_ScalarDeletingDestructor_10(unsigned int);
 };
 extern int DAT_010edaf4;
 extern MemoryManager g_memoryManager;
@@ -501,7 +501,7 @@ struct S00e72e20
 {
     void* vf;
     void* ptr;
-    void* __thiscall NiTArray_ScalarDeletingDestructor(unsigned int);
+    void* __thiscall NiTArray_ScalarDeletingDestructor_21(unsigned int);
 };
 struct BSBatchRenderer__GeometryGroup;
 struct BSBatchRenderer__AlphaList
@@ -4879,7 +4879,7 @@ struct RenderResource : RefObject
     unsigned int dataOffset;
     unsigned int unk54, unk58;
     unsigned char** dataBase;
-    RenderResource* NiPixelData_Constructor(int a, int b, ResourceDescriptor* d, int c, int e);
+    RenderResource* NiPixelData_Constructor_2(int a, int b, ResourceDescriptor* d, int c, int e);
 };
 struct ResourceParameters
 {
@@ -4891,7 +4891,7 @@ extern const char DAT_010edbb8[];
 extern const char* DAT_0109b220;
 void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 const char* __cdecl FUN_00a5b690(const char* name);
-RefObject* __cdecl NiSourceTexture_Create_2(RenderResource* resource, const char* name, ResourceParameters* parameters);
+RefObject* __cdecl NiSourceTexture_Create_3(RenderResource* resource, const char* name, ResourceParameters* parameters);
 struct RendererBridge
 {
     RendererStateSlot* State(unsigned int idx)

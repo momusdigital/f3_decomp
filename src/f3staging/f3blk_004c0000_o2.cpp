@@ -705,7 +705,7 @@ struct FNV_Item {
 
 struct FNV_InnerBase {
     __declspec(noinline) FNV_Item* FUN_004d4210();
-    __declspec(noinline) void NiTMapBase_GetNext_2(FNV_Item** current, FNV_Item** result, FNV_Item** scratch);
+    __declspec(noinline) void NiTMapBase_GetNext_7(FNV_Item** current, FNV_Item** result, FNV_Item** scratch);
 };
 
 struct FNV_Inner {
@@ -933,7 +933,7 @@ __declspec(noinline) FNV_Item* FNV_InnerBase::FUN_004d4210() {
     return &FNV_GlobalItem;
 }
 
-__declspec(noinline) void FNV_InnerBase::NiTMapBase_GetNext_2(
+__declspec(noinline) void FNV_InnerBase::NiTMapBase_GetNext_7(
     FNV_Item** current,
     FNV_Item** result,
     FNV_Item** scratch) {
@@ -954,7 +954,7 @@ void __thiscall FNV_Owner::TESObjectCELL_RunAnimations() {
         FNV_Item* result = 0;
         FNV_Item* scratch = 0;
 
-        unkC4->inner.NiTMapBase_GetNext_2(
+        unkC4->inner.NiTMapBase_GetNext_7(
             (FNV_Item**)&current,
             (FNV_Item**)&result,
             (FNV_Item**)&scratch);
@@ -4067,10 +4067,10 @@ struct FUN_004cf010_Obj {
     int unk04;
     void* unk08;
     int unk0C;
-    void NiTPointerMap_Constructor();
+    void NiTPointerMap_Constructor_2();
 };
 
-void FUN_004cf010_Obj::NiTPointerMap_Constructor() {
+void FUN_004cf010_Obj::NiTPointerMap_Constructor_2() {
     vtable = &DAT_00dcc4cc;
     unk04 = 0x25;
     unk0C = 0;
@@ -6797,7 +6797,7 @@ using namespace f3m_004ddf20;
 
 // pdb: NiTMapBase<DFALL<NiTMapItem<NiAVObject *,TESObjectCELL::QUEUED_ATTACH> >,NiAVObject *,TESObjectCELL::QUEUED_ATTACH>::SetValue | TESObjectCELL.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkItem, key, val
-void __stdcall NiTMapBase_SetValue(Holder* holder, int id, Value value)
+void __stdcall NiTMapBase_SetValue_4(Holder* holder, int id, Value value)
 {
     holder->unk04 = id;
     holder->unk08.FUN_004d9180(value);
@@ -7936,7 +7936,7 @@ struct C4c0210 {
     int unk10;
     int unk14;
     bool FUN_00bea7b0(int a, int* b);
-    void NiTMapBase_SetAt_4(int a, Param4c0210* b);
+    void NiTMapBase_SetAt_11(int a, Param4c0210* b);
     bool FUN_004c0210(Param4c0210* edi);
 };
 // pdb: LoadedReferenceMap::AddReference | BGSLoadedReferenceCollection.obj | fnv360_0822_retail, call_gap_sim, low
@@ -7948,7 +7948,7 @@ bool C4c0210::FUN_004c0210(Param4c0210* edi)
     if (this->FUN_00bea7b0(eax, &out)) {
         return false;
     }
-    this->NiTMapBase_SetAt_4(edi->unk0C, edi);
+    this->NiTMapBase_SetAt_11(edi->unk0C, edi);
     eax = 1;
     this->unk10 += eax;
     int ecx = DAT_01090bb0;
@@ -9993,7 +9993,7 @@ struct Obj48
 
 struct Sub2C
 {
-    void NiTMapBase_SetAt_4(void* p1, void* p2);
+    void NiTMapBase_SetAt_11(void* p1, void* p2);
 };
 
 struct Inner
@@ -10090,7 +10090,7 @@ void Owner4fe0::TESObjectCELL_AddEmittanceRef(Arg* a)
     if (a->unk1C->unk04 == 0x1e)
     {
         unsigned int v = n->vf0C();
-        ((Sub2C*)&unkC4->unk2C)->NiTMapBase_SetAt_4(a, (void*)v);
+        ((Sub2C*)&unkC4->unk2C)->NiTMapBase_SetAt_11(a, (void*)v);
         return;
     }
     BSShaderManager_CloneMaterialPropertyRecurse(n);
@@ -10106,7 +10106,7 @@ void Owner4fe0::TESObjectCELL_AddEmittanceRef(Arg* a)
     if (r == 0) return;
     n->FUN_00826590(2);
     BSShaderManager_SetExternalEmittanceRecurse(n, r);
-    ((Sub2C*)&unkC4->unk1C)->NiTMapBase_SetAt_4(d, a);
+    ((Sub2C*)&unkC4->unk1C)->NiTMapBase_SetAt_11(d, a);
 }
 
 // @f3 0x004ca500
@@ -12829,7 +12829,7 @@ struct Lock4dc {
 };
 struct Holder4dc {
     NiRefObject* unk00;
-    __declspec(noinline) void BSSimpleList_AddHead(const NiPointer<NiRefObject>& value) { FUN_00401000x(value.m_pObject); }
+    __declspec(noinline) void BSSimpleList_AddHead_3(const NiPointer<NiRefObject>& value) { FUN_00401000x(value.m_pObject); }
 };
 extern Lock4dc DAT_010715c0;
 extern Holder4dc DAT_010715b0;
@@ -12839,7 +12839,7 @@ extern Holder4dc DAT_010715b0;
 void TESObjectCELL_QueueParticleUpdate(NiRefObject* value)
 {
     DAT_010715c0.FUN_00409a80(0);
-    DAT_010715b0.BSSimpleList_AddHead(value);
+    DAT_010715b0.BSSimpleList_AddHead_3(value);
     DAT_010715c0.Unlock();
 }
 }
@@ -14849,10 +14849,10 @@ struct CleanupObjectFO3
     int* vtbl;
     int unk04;
     void* owned08;
-    void* BSMapBase_ScalarDeletingDestructor(unsigned int flags);
+    void* BSMapBase_ScalarDeletingDestructor_3(unsigned int flags);
 };
 // pdb: BSMapBase<TESObjectREFR *,bool>::`scalar deleting destructor' | TESObjectCELL.obj | fnv360_0822_retail, vtable, high
-void* CleanupObjectFO3::BSMapBase_ScalarDeletingDestructor(unsigned int flags)
+void* CleanupObjectFO3::BSMapBase_ScalarDeletingDestructor_3(unsigned int flags)
 {
     vtbl = &DAT_00dcd244;
     if (owned08)
@@ -15047,7 +15047,7 @@ struct QForm {
 };
 struct QMap {
     bool FUN_00899cf0(void* o);
-    void NiTMapBase_SetAt(QObj* o, FUN_004d5ed0 s);
+    void NiTMapBase_SetAt_2(QObj* o, FUN_004d5ed0 s);
 };
 extern QMap DAT_00f4fa88;
 extern __declspec(thread) QObj* tlsObj248;
@@ -15080,7 +15080,7 @@ void TESObjectCELL_QueueAttachChild(QForm* form, void* key) {
             FUN_004d5ed0 s;
             s.b.FUN_008e9650(key);
             s.a.FUN_008e9650(o);
-            DAT_00f4fa88.NiTMapBase_SetAt(o, s);
+            DAT_00f4fa88.NiTMapBase_SetAt_2(o, s);
         }
         lock.Signal();
     }
@@ -21481,12 +21481,12 @@ struct Map_4ddd
     unsigned int hashSize;
     Item_4ddd** table;
     unsigned int count;
-    void NiTMapBase_SetAt(Key_4ddd* key, Value_4ddd value);
+    void NiTMapBase_SetAt_2(Key_4ddd* key, Value_4ddd value);
 };
 
 // pdb: NiTMapBase<DFALL<NiTMapItem<NiAVObject *,TESObjectCELL::QUEUED_ATTACH> >,NiAVObject *,TESObjectCELL::QUEUED_ATTACH>::SetAt | TESObjectCELL.obj | fnv360_0822_retail, call_gap, low
 // pdb params: key, val
-void Map_4ddd::NiTMapBase_SetAt(Key_4ddd* key, Value_4ddd value)
+void Map_4ddd::NiTMapBase_SetAt_2(Key_4ddd* key, Value_4ddd value)
 {
     unsigned int index = KeyToHashIndex(key);
     for (Item_4ddd* item = table[index]; item; item = item->next)
@@ -25824,14 +25824,14 @@ struct LoadedReferenceMap {
     unsigned int iCount;
     unsigned int lastUpdateTime;
     bool FUN_00bea7b0(unsigned int key, TESObjectREFR*& out);
-    void NiTMapBase_SetAt_4(unsigned int key, TESObjectREFR* value);
+    void NiTMapBase_SetAt_11(unsigned int key, TESObjectREFR* value);
     bool FUN_004c0210(TESObjectREFR* ref);
     __forceinline bool Add(TESObjectREFR* ref)
     {
         TESObjectREFR* existing;
         if (FUN_00bea7b0(ref->GetFormID(), existing))
             return false;
-        NiTMapBase_SetAt_4(ref->GetFormID(), ref);
+        NiTMapBase_SetAt_11(ref->GetFormID(), ref);
         iCount++;
         lastUpdateTime = DAT_01090bb0;
         return true;
@@ -26483,7 +26483,7 @@ struct Map4cfbe0 {
         return 0;
     }
 
-    void NiTMapBase_GetNext_2(void** pos, unsigned int* key, void** value);
+    void NiTMapBase_GetNext_7(void** pos, unsigned int* key, void** value);
     void FUN_006bd950();
 };
 
@@ -26570,7 +26570,7 @@ bool Self4cfbe0::TESObjectLAND_UnLoadVertices()
                 void* pos = data->maps[i].First();
                 while (pos) {
                     unsigned int key;
-                    data->maps[i].NiTMapBase_GetNext_2(&pos, &key, &value);
+                    data->maps[i].NiTMapBase_GetNext_7(&pos, &key, &value);
                     Node4cfbe0* node = (Node4cfbe0*)value;
                     if (node) {
                         for (int j = 0; j < 16; j++) {
@@ -27363,12 +27363,12 @@ namespace f3m_004da620 {
 namespace Add4da620 {
 struct Info {float TESBoundObject_GetBoundSize();};struct Result {virtual void a();virtual void b();virtual void c();virtual int get();};
 struct Item {virtual void v000(); virtual void v004(); virtual void v008(); virtual void v00c(); virtual void v010(); virtual void v014(); virtual void v018(); virtual void v01c(); virtual void v020(); virtual void v024(); virtual void v028(); virtual void v02c(); virtual void v030(); virtual void v034(); virtual void v038(); virtual void v03c(); virtual void v040(); virtual void v044(); virtual void v048(); virtual void v04c(); virtual void v050(); virtual void v054(); virtual void v058(); virtual void v05c(); virtual void v060(); virtual void v064(); virtual void v068(); virtual void v06c(); virtual void v070(); virtual void v074(); virtual void v078(); virtual void v07c(); virtual void v080(); virtual void v084(); virtual void v088(); virtual void v08c(); virtual void v090(); virtual void v094(); virtual void v098(); virtual void v09c(); virtual void v0a0(); virtual void v0a4(); virtual void v0a8(); virtual void v0ac(); virtual void v0b0(); virtual void v0b4(); virtual void v0b8(); virtual void v0bc(); virtual void v0c0(); virtual void v0c4(); virtual void v0c8(); virtual void v0cc(); virtual void v0d0(); virtual void v0d4(); virtual void v0d8(); virtual void v0dc(); virtual void v0e0(); virtual void v0e4(); virtual void v0e8(); virtual void v0ec(); virtual void v0f0(); virtual void v0f4(); virtual void v0f8(); virtual void v0fc(); virtual void v100(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual Result* query();int unk04,unk08,unk0c,unk10,unk14,unk18;Info* info;};
-struct FUN_0049fac0 {void insert(Item**);};struct Collection {void NiTMapBase_SetAt_4(Item*,int);};
+struct FUN_0049fac0 {void insert(Item**);};struct Collection {void NiTMapBase_SetAt_11(Item*,int);};
 struct Data {int unk00;FUN_0049fac0 list;int unk08;Collection collection;};extern float DAT_00dcd5f4;
 struct Object {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; int unkbc; int unkc0; Data* data;void FUN_004da620(Item*);};
 // pdb: TESObjectCELL::AddAnimatedRef | TESObjectCELL.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apRef
-void Object::FUN_004da620(Item* input){if(data){Item* item=*(Item* volatile*)&input;if(item&&item->query()){data->collection.NiTMapBase_SetAt_4(item,item->query()->get());if(item->info->TESBoundObject_GetBoundSize()>3000.0f)data->list.insert(&input);}}}
+void Object::FUN_004da620(Item* input){if(data){Item* item=*(Item* volatile*)&input;if(item&&item->query()){data->collection.NiTMapBase_SetAt_11(item,item->query()->get());if(item->info->TESBoundObject_GetBoundSize()>3000.0f)data->list.insert(&input);}}}
 }
 
 
@@ -28609,7 +28609,7 @@ struct F3Holder {
 
 struct F3Slot {
     int unk00;
-    void NiTArray_SetAt_5(int a, F3Item** b);
+    void NiTArray_SetAt_4(int a, F3Item** b);
 };
 
 struct F3Sub {
@@ -28763,7 +28763,7 @@ void TESObjectLAND_InitializeStatics()
     F3Obj* g = DAT_010714d0;
     if (d != cur) {
         if (cur) cur->vf00(1);
-        g->unk1C.NiTArray_SetAt_5(0, &tmp);
+        g->unk1C.NiTArray_SetAt_4(0, &tmp);
     }
     }
 
@@ -29699,7 +29699,7 @@ struct Holder { int unk00[7]; Target* unk1c; };
 struct Root { int unk00[40]; Holder* unka0; };
 struct Map {
     void* FUN_004d4210();
-    __declspec(noalias) void NiTMapBase_GetNext_3(void** pos, unsigned int* key, NiPointer<Entry>* value);
+    __declspec(noalias) void NiTMapBase_GetNext_8(void** pos, unsigned int* key, NiPointer<Entry>* value);
 };
 struct Data {
     Root* unk00;
@@ -29723,7 +29723,7 @@ void Owner::TESObjectCELL_AttachMultiBoundNodes()
     while (pos) {
         unsigned int key;
         NiPointer<Entry> entry;
-        unkc4->map.NiTMapBase_GetNext_3(&pos, &key, &entry);
+        unkc4->map.NiTMapBase_GetNext_8(&pos, &key, &entry);
         if (entry && !entry->unk18)
             target->vf0dc(entry, true);
     }
@@ -30063,7 +30063,7 @@ struct Map {
             if (buckets[i]) return buckets[i];
         return 0;
     }
-    void NiTMapBase_GetNext_2(void** position, unsigned* key, Node** item);
+    void NiTMapBase_GetNext_7(void** position, unsigned* key, Node** item);
 };
 struct State {
     First* first;
@@ -30140,7 +30140,7 @@ void Owner::TESObjectCELL_UpdateManagedNodeTransforms() {
         while (position) {
             unsigned key;
             Node* item=0;
-            state->map.NiTMapBase_GetNext_2(&position,&key,&item);
+            state->map.NiTMapBase_GetNext_7(&position,&key,&item);
             if (item && item->parent != root)
                 item->table->notify(item,&context);
         }
@@ -30619,7 +30619,7 @@ struct Arr_004de010 {
     unsigned short f0e;
     Arr_004de010() { f08=0; f0e=1; m0a=0; len0c=0; f04=0; f00=DAT_00dcd39c; }
     ~Arr_004de010() { FUN_0089e890(f04); }
-    void NiTArray_SetSize_4(unsigned capacity) {
+    void NiTArray_SetSize(unsigned capacity) {
         if (capacity == f08) return;
         if (capacity < m0a) {
             for (unsigned short i=(unsigned short)capacity; i < m0a; ++i) {
@@ -30636,7 +30636,7 @@ struct Arr_004de010 {
         } else f04=0;
         FUN_0089e890(old);
     }
-    void NiTArray_Compact() {
+    void NiTArray_Compact_2() {
         if (len0c == m0a) return;
         if (len0c) {
             unsigned short from=0;
@@ -30653,7 +30653,7 @@ struct Arr_004de010 {
         } else f04=0;
         FUN_0089e890(old);
     }
-    void NiTArray_SetAt_5(unsigned index, ItemQ_004de010** value) {
+    void NiTArray_SetAt_4(unsigned index, ItemQ_004de010** value) {
         if (index >= m0a) { m0a = (unsigned short)(index + 1); if (*value) ++len0c; }
         else if (*value) { if (!f04[index]) ++len0c; }
         else if (f04[index]) --len0c;
@@ -30665,8 +30665,8 @@ struct Arr_004de010 {
             if (!f04[i]) { f04[i] = *value; ++len0c; return i; }
         }
         unsigned index = m0a;
-        if (index >= f08) NiTArray_SetSize_4(index + f0e);
-        NiTArray_SetAt_5(index, value);
+        if (index >= f08) NiTArray_SetSize(index + f0e);
+        NiTArray_SetAt_4(index, value);
         return index;
     }
 };
@@ -30686,7 +30686,7 @@ struct Cls_004de010 {
 void Cls_004de010::TESObjectCELL_SaveReferences(int arg)
 {
     Arr_004de010 arr;
-    arr.NiTArray_SetSize_4(50);
+    arr.NiTArray_SetSize(50);
     arr.f0e = 50;
     {
     Lock* lock = &lock80;
@@ -30716,7 +30716,7 @@ void Cls_004de010::TESObjectCELL_SaveReferences(int arg)
         DAT_00d9b06c(&lock->owner, 0, owner);
     }
     }
-    arr.NiTArray_Compact();
+    arr.NiTArray_Compact_2();
     int total = arr.len0c;
     int i = 0;
     ItemQ_004de010** base = arr.f04;
@@ -33070,10 +33070,10 @@ struct CellMap
     MapItem** table;
     int count;
     void* FUN_004d4210();
-    void NiTMapBase_GetNext_2(void** position, void** key, void** val) const;
+    void NiTMapBase_GetNext_7(void** position, void** key, void** val) const;
 };
 
-void CellMap::NiTMapBase_GetNext_2(void** position, void** key, void** val) const
+void CellMap::NiTMapBase_GetNext_7(void** position, void** key, void** val) const
 {
     MapItem* item = (MapItem*)*position;
     *key = item->key;
@@ -33360,7 +33360,7 @@ void CellUpdateView::TESObjectCELL_UpdateManagedNodes(float time, bool skipLoade
         {
             ActorKey* key = 0;
             SceneNode* nodeOut = 0;
-            loadedC4->actors0C.NiTMapBase_GetNext_2(&position, (void**)&key, (void**)&nodeOut);
+            loadedC4->actors0C.NiTMapBase_GetNext_7(&position, (void**)&key, (void**)&nodeOut);
             SceneNode* node = nodeOut;
             if (node && node->root18 != holder.node)
             {
@@ -33399,7 +33399,7 @@ void CellUpdateView::TESObjectCELL_UpdateManagedNodes(float time, bool skipLoade
             {
                 FormView4df9a0* formOut = 0;
                 void* unused;
-                loadedC4->colors1C.NiTMapBase_GetNext_2(&position, (void**)&formOut, &unused);
+                loadedC4->colors1C.NiTMapBase_GetNext_7(&position, (void**)&formOut, &unused);
                 form = formOut;
                 
             }
@@ -33447,7 +33447,7 @@ void CellUpdateView::TESObjectCELL_UpdateManagedNodes(float time, bool skipLoade
             void* light;
             {
                 void* lightData = 0;
-                loadedC4->lights2C.NiTMapBase_GetNext_2(&position, (void**)&refOut, &lightData);
+                loadedC4->lights2C.NiTMapBase_GetNext_7(&position, (void**)&refOut, &lightData);
                 light = lightData;
             }
             if (light)
@@ -36636,7 +36636,7 @@ struct GrassSample  : GrassSampleBase
 struct GrassMap
 {
     int unk00, unk04, unk08, unk0c;
-    void NiTMapBase_SetAt_4(unsigned int key, GrassSample** samples);
+    void NiTMapBase_SetAt_11(unsigned int key, GrassSample** samples);
 };
 
 struct GrassData
@@ -36810,7 +36810,7 @@ bool TESLand::TESObjectLAND_CalculateGrasParams()
                     }
                 }
                 if (samples[0])
-                    data->maps[quad].NiTMapBase_SetAt_4(vertex, samples);
+                    data->maps[quad].NiTMapBase_SetAt_11(vertex, samples);
                 else
                     delete[] samples;
                 count = 0;
@@ -37590,7 +37590,7 @@ struct S004dd7d0_Point {
     S004dd7d0_Point(float fx, float fy, float fz) : x(fx), y(fy), z(fz) {}
     bool NiPoint3_OperatorNotEquals(const S004dd7d0_Point& other) const;
 };
-struct S004dd7d0_Setting { float* CombatController_SetActualMoveMode(); const float& Get() { return *CombatController_SetActualMoveMode(); } };
+struct S004dd7d0_Setting { float* Setting_GetFloat(); const float& Get() { return *Setting_GetFloat(); } };
 struct S004dd7d0_Cell;
 struct S004dd7d0_World { S004dd7d0_Cell* TESWorldSpace_GetCellFromCellCoord(int x, int y); };
 struct S004dd7d0_Cell {
@@ -38005,7 +38005,7 @@ struct FUN_00aa5160 {
 
 struct TextureListHolder {
     FUN_00aa5160* object;
-    void NiPointer_OperatorAssign_5(FUN_00aa5160* value);
+    void NiPointer_OperatorAssign_10(FUN_00aa5160* value);
 };
 
 struct LandTextureChunk {
@@ -38272,7 +38272,7 @@ bool LandRecordObject::TESObjectLAND_Load(SubrecordFile* file) {
                     hasError = true;
                 } else {
                     if (!textureHolder.object)
-                        textureHolder.NiPointer_OperatorAssign_5(new FUN_00aa5160(5));
+                        textureHolder.NiPointer_OperatorAssign_10(new FUN_00aa5160(5));
                     data->defQuadTextures[rec.quadrant]->FUN_004d2af0(5, textureHolder.object);
                 }
             }
@@ -38315,7 +38315,7 @@ bool LandRecordObject::TESObjectLAND_Load(SubrecordFile* file) {
                 data->quadTextures[rec.quadrant][rec.layer] = texture;
                 if (texture) {
                     if (!textureHolder.object)
-                        textureHolder.NiPointer_OperatorAssign_5(new FUN_00aa5160(5));
+                        textureHolder.NiPointer_OperatorAssign_10(new FUN_00aa5160(5));
                     texture->FUN_004d2af0(5, textureHolder.object);
                 }
                 quad = rec.quadrant;
@@ -38362,10 +38362,10 @@ struct Obj {
     int unk04;
     void* unk08;
     void FUN_006bd950();
-    void NiTMap_NewItem();
+    void NiTMap_NewItem_2();
 };
 // pdb: NiTMap<unsigned int,TESObjectREFR *>::NewItem | BGSLoadedReferenceCollection.obj | fnv360_0721_beta, objrun, medium
-void Obj::NiTMap_NewItem() {
+void Obj::NiTMap_NewItem_2() {
     vtable = &DAT_00dcb954;
     FUN_006bd950();
     FUN_0089e890(unk08);
@@ -38428,10 +38428,10 @@ struct MemoryHeap {
 };
 struct Target {
     ~Target();
-    void* NiTPointerMap_ScalarDeletingDestructor(unsigned int flags);
+    void* NiTPointerMap_ScalarDeletingDestructor_10(unsigned int flags);
 };
 // pdb: NiTPointerMap<unsigned int,TESGrassAreaParam * *>::`scalar deleting destructor' | TESLand.obj | fnv360_0822_debug, vtable, medium
-void* Target::NiTPointerMap_ScalarDeletingDestructor(unsigned int flags) {
+void* Target::NiTPointerMap_ScalarDeletingDestructor_10(unsigned int flags) {
     this->~Target();
     if (flags & 1) {
         reinterpret_cast<MemoryHeap&>(g_heap_004ce390).Free(this);
@@ -38677,10 +38677,10 @@ struct LoadedReferenceMap
     unsigned int lastChanged;
 
     MapItem* FUN_004d4210();
-    void NiTMapBase_GetNext_2(MapItem*& position, unsigned int& key, Ref*& value);
+    void NiTMapBase_GetNext_7(MapItem*& position, unsigned int& key, Ref*& value);
 };
 
-void LoadedReferenceMap::NiTMapBase_GetNext_2(MapItem*& position, unsigned int& key, Ref*& value)
+void LoadedReferenceMap::NiTMapBase_GetNext_7(MapItem*& position, unsigned int& key, Ref*& value)
 {
     MapItem* item = position;
     key = item->key;
@@ -38788,7 +38788,7 @@ bool BGSLoadedReferenceCollection::BGSLoadedReferenceCollection_GetNextObject(St
         {
             unsigned int key = 0;
             Ref* ref = 0;
-            arIterator->map->NiTMapBase_GetNext_2(arIterator->pos, key, ref);
+            arIterator->map->NiTMapBase_GetNext_7(arIterator->pos, key, ref);
             if (ref->IsDisabled() || ref->IsDeleted())
                 continue;
             if (ref->IsExcluded() || ref->GetBaseObject()->IsSpecial())

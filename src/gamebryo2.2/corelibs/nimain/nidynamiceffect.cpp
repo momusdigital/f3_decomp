@@ -121,7 +121,7 @@ struct FUN_00a5ea70_t
 };
 int NiSprintf(char*, unsigned int, const char*, ...);
 char* NiGetViewerString_2(const char*);
-char* __cdecl NiGetViewerString(const char*, void*);
+char* __cdecl NiGetViewerString_11(const char*, void*);
 extern const char* const g_011f4a28_arg1;
 struct NiNode;
 struct Zx3ListNode
@@ -166,7 +166,7 @@ void Zx3Effect::NiDynamicEffect_GetViewerStrings(StrArr* pkStrings)
             NiNode* pkNode = Zx3GetNext(kPos);
             char acPrefix[64];
             NiSprintf(acPrefix, 64, "affected node[%d]", i);
-            pkStrings->AddInline(NiGetViewerString(acPrefix, pkNode));
+            pkStrings->AddInline(NiGetViewerString_11(acPrefix, pkNode));
             i++;
         }
         kPos = m_pkUnaffectedHead;
@@ -175,7 +175,7 @@ void Zx3Effect::NiDynamicEffect_GetViewerStrings(StrArr* pkStrings)
             NiNode* pkNode = Zx3GetNext(kPos);
             char acPrefix[64];
             NiSprintf(acPrefix, 64, "unaffected node[%d]", i);
-            pkStrings->AddInline(NiGetViewerString(acPrefix, pkNode));
+            pkStrings->AddInline(NiGetViewerString_11(acPrefix, pkNode));
             i++;
         }
     }

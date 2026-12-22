@@ -120,7 +120,7 @@ struct S00d6e280_Rec
 extern "C" void hk1dLinearFrictionBuildJacobian(S00d6e280_Call* p, S00d6e280_Other* o, S00d6e280_Rec** cursor);
 extern const double FUN_00e20408;
 // pdb: buildJacobianFromLinFrictionAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static void buildJacobianFromLinFrictionAtom(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
+static void buildJacobianFromLinFrictionAtom_2(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
                                               S00d6e280_Other* other, const S00d6e280_Arg* a1)
 {
     if (self->m_flag2 != 0)
@@ -159,7 +159,7 @@ int g_in2; int g_out2;
 S00d6e280_Rec** g_c; __m128* g_t; S00d6e280_Obj* g_s; S00d6e280_Other* g_o; const S00d6e280_Arg* g_a;
 void caller_of_FUN_00d6e280()
 {
-    buildJacobianFromLinFrictionAtom(g_c, g_t, g_s, g_o, g_a); g_out2 = g_in2;
+    buildJacobianFromLinFrictionAtom_2(g_c, g_t, g_s, g_o, g_a); g_out2 = g_in2;
 }
 
 
@@ -167,7 +167,7 @@ void __fastcall S00d6e280_Wrap(S00d6e280_Obj* self, S00d6e280_Other* other, S00d
 {
     S00d6e280_Rec* cur = 0;
     __m128* tab = 0;
-    buildJacobianFromLinFrictionAtom(&cur, tab, self, other, a1);
+    buildJacobianFromLinFrictionAtom_2(&cur, tab, self, other, a1);
 }
 
 struct FourFloatVector
@@ -487,7 +487,7 @@ struct S00d6f300_Vec
 
 
 // pdb: buildJacobianFromLinMotorAtom | hkpBuildJacobianFromAtoms.obj | tesv_win, caller_sim, low
-static void buildJacobianFromLinMotorAtom(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
+static void buildJacobianFromLinMotorAtom_2(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
                                               S00d6f300_Cmd** p)
 {
     unsigned char* base = reinterpret_cast<f3m_009fcb60::S00d6f300_OView*>(o)->m_4c;
@@ -531,6 +531,6 @@ static void buildJacobianFromLinMotorAtom(S00d6f300_A* s, S00d6f300_O* o, S00d6f
 
 void S00d6f300_caller(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3, S00d6f300_Cmd** p)
 {
-    buildJacobianFromLinMotorAtom(s, o, a2, a3, p);
-    buildJacobianFromLinMotorAtom(s + 1, o, a2, a3, p);
+    buildJacobianFromLinMotorAtom_2(s, o, a2, a3, p);
+    buildJacobianFromLinMotorAtom_2(s + 1, o, a2, a3, p);
 }

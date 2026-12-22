@@ -122,7 +122,7 @@ struct NiPoint3
     char* NiPoint3_GetViewerString(char const*);
 };
 
-char* __cdecl NiGetViewerString_4(void*);
+char* __cdecl _FUN_00a7d330(void*);
 
 extern void* _g_01202688;
 
@@ -142,7 +142,7 @@ struct FUN_00c27060_shell : C27A30Base
 void FUN_00c27060_shell::AppendNameAndDirection(StrArr* pkStrings)
 {
     NiPSysFieldModifier_GetViewerStrings(pkStrings);
-    char* pcStr = NiGetViewerString_4(_g_01202688);
+    char* pcStr = _FUN_00a7d330(_g_01202688);
     unsigned int uiIdx = pkStrings->m_usSize;
     if (uiIdx >= pkStrings->m_usCapacity)
         pkStrings->SetSize(pkStrings->m_usGrowBy + uiIdx);
@@ -624,7 +624,7 @@ struct NiTransform
     float scale;
     void FUN_004b4880(NiTransform& result);
     void FUN_0062c250(NiTransform& result, const NiTransform& right) const;
-    AirVector NiMatrix3_OperatorMultiply_3(const AirVector&);
+    AirVector NiMatrix3_OperatorMultiply_2(const AirVector&);
 };
 struct AirNode
 {
@@ -688,7 +688,7 @@ void AirField::NiPSysDragModifier_Update(float time, const AirParticles* apParti
     transform.FUN_004b4880(inverse);
     inverse.FUN_0062c250(transform, fieldWorld);
     AirVector axis;
-    axis = transform.NiMatrix3_OperatorMultiply_3(direction);
+    axis = transform.NiMatrix3_OperatorMultiply_2(direction);
     axis.FUN_004a0c10();
     float axisSquared = axis.SquaredLength();
     float range = farDistance - nearDistance;

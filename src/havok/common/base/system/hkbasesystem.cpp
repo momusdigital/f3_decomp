@@ -102,7 +102,7 @@ struct ObjA : RefObj
 struct ObjB : RefObj
 {
     int pad[5];
-    ObjB* hkBufferedStreamWriter_Constructor(ObjA*, int);
+    ObjB* hkBufferedStreamWriter_Constructor_2(ObjA*, int);
 };
 
 inline void* hkAlloc(int n)
@@ -129,7 +129,7 @@ ObjB* __stdcall hkNativeFileSystem_openWriter(int name) {
  Source92* source=object->hkStdioStreamWriter_Constructor(DAT_010611a0(name,&buffer));
  Heap92* secondHeap=(Heap92*)FUN_00d9b080(DAT_010f3170);
  ObjB* result=(ObjB*)secondHeap->FUN_008f6d30(0x1c,0x1a); result->m_usMemSizeAndFlags=0x1c;
- result=result->hkBufferedStreamWriter_Constructor((ObjA*)source,0x1000);
+ result=result->hkBufferedStreamWriter_Constructor_2((ObjA*)source,0x1000);
  if(source->size!=0) { if(--source->references==0) source->methods->destroy(source,1); }
  if(!(buffer.capacity & 0x80000000)) {int capacity=buffer.capacity&0x3fffffff; Heap92* cleanup=(Heap92*)FUN_00d9b080(DAT_010f3170); cleanup->hkThreadMemory_deallocateChunk(buffer.data,capacity,0x17);}
  return result;

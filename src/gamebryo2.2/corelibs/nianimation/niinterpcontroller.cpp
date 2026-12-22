@@ -66,7 +66,7 @@ struct BaseCall
 };
 extern const char* g_011f36bc_arg1;
 extern char* __cdecl NiGetViewerString_2(const char*);
-extern "C" char* __cdecl NiGetViewerString(const char*, int);
+extern "C" char* __cdecl NiGetViewerString_3(const char*, int);
 struct BaseWrap : BaseCall
 {
     unsigned char flags;
@@ -87,7 +87,7 @@ void BaseWrap::WriteManagerControlledFlag(StrArr* stream)
     }
     stream->SetAt(index, &value);
     *(unsigned char*)&value = (flags >> 5) & 1;
-    value = NiGetViewerString("IsManagerControlled", *(int*)&value);
+    value = NiGetViewerString_3("IsManagerControlled", *(int*)&value);
     index = stream->unk0a;
     if (index >= stream->unk08)
     {

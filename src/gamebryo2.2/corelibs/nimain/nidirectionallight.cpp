@@ -134,7 +134,7 @@ struct GlobalObjectO2_00a7b610
     const char* p;
 };
 extern GlobalObjectO2_00a7b610 g_011f4a68;
-char* NiGetViewerString_4(const char*);
+char* _FUN_00a7d330(const char*);
 struct LightDerived : BaseLight
 {
     void NiColorExtraDataController_GetViewerStrings(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >*);
@@ -146,7 +146,7 @@ struct LightDerived : BaseLight
 void LightDerived::NiColorExtraDataController_GetViewerStrings(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >* apArray)
 {
     AppendEffectProperties(apArray);
-    char* s = NiGetViewerString_4(g_011f4a68.p);
+    char* s = _FUN_00a7d330(g_011f4a68.p);
     unsigned int sz = apArray->m_usSize;
     if (sz >= apArray->m_usMax)
         apArray->SetSize(sz + apArray->m_usGrow);

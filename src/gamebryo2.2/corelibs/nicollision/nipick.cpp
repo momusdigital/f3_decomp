@@ -421,15 +421,15 @@ class TexturePoolE993
     unsigned short m_usGrowBy;
     unsigned int m_uiNext;
 
-    void NiTArray_SetSize_2(unsigned int uiMaxSize);
-    void NiTArray_SetAt(unsigned int uiIndex, ImageSpaceTextureE993* const& pkElement);
+    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, ImageSpaceTextureE993* const& pkElement);
 
     unsigned int Add(ImageSpaceTextureE993* pkElement)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_2(uiIndex + m_usGrowBy);
-        NiTArray_SetAt(uiIndex, pkElement);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, pkElement);
         return uiIndex;
     }
 

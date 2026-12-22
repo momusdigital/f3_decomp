@@ -1116,7 +1116,7 @@ class Arr18
     int m_04;
     int m_08;
     int m_0c;
-    __declspec(noalias) void NiTArray_SetAt(int idx, ImageSpaceEffectParam* const& p);
+    __declspec(noalias) void NiTArray_SetAt_4(int idx, ImageSpaceEffectParam* const& p);
 };
 class Arr28
 {
@@ -1125,7 +1125,7 @@ class Arr28
     int m_04;
     int m_08;
     int m_0c;
-    void NiTArray_SetSize_2(int n);
+    void NiTArray_SetSize(int n);
 };
 class ImageSpaceEffect
 {
@@ -1149,14 +1149,14 @@ class ImageSpaceEffect
 void ImageSpaceEffect::InitFromConfig(Src* config, int unused)
 {
     SetTextureArraySize(9);
-    m_28.NiTArray_SetSize_2(2);
+    m_28.NiTArray_SetSize(2);
     {
         ImageSpaceShaderParam* param;
         param = new ImageSpaceShaderParam;
         param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
         param->FUN_00b8a7c0();
-        m_18.NiTArray_SetAt(0, param);
+        m_18.NiTArray_SetAt_4(0, param);
         int value = config->m_08->f1a4;
         ImageSpaceEffect_SetEffect(0, value, param, 0);
     }
@@ -1166,7 +1166,7 @@ void ImageSpaceEffect::InitFromConfig(Src* config, int unused)
         param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
         param->FUN_00b8a7c0();
-        m_18.NiTArray_SetAt(1, param);
+        m_18.NiTArray_SetAt_4(1, param);
         int value = config->m_08->f1a8;
         ImageSpaceEffect_SetEffect(1, value, param, 0);
     }
@@ -1176,7 +1176,7 @@ void ImageSpaceEffect::InitFromConfig(Src* config, int unused)
         param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
 
-        m_18.NiTArray_SetAt(2, param);
+        m_18.NiTArray_SetAt_4(2, param);
         int value = config->m_08->f1ac;
         ImageSpaceEffect_SetEffect(2, value, param, 0);
     }
@@ -1186,7 +1186,7 @@ void ImageSpaceEffect::InitFromConfig(Src* config, int unused)
         param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
 
-        m_18.NiTArray_SetAt(3, param);
+        m_18.NiTArray_SetAt_4(3, param);
         int value = config->m_08->f1b0;
         ImageSpaceEffect_SetEffect(3, value, param, 0);
     }
@@ -1196,7 +1196,7 @@ void ImageSpaceEffect::InitFromConfig(Src* config, int unused)
         param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
 
-        m_18.NiTArray_SetAt(4, param);
+        m_18.NiTArray_SetAt_4(4, param);
         int value = config->m_08->f1b4;
         ImageSpaceEffect_SetEffect(4, value, param, 0);
     }
@@ -1206,7 +1206,7 @@ void ImageSpaceEffect::InitFromConfig(Src* config, int unused)
         param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
 
-        m_18.NiTArray_SetAt(5, param);
+        m_18.NiTArray_SetAt_4(5, param);
         int value = config->m_08->f1b8;
         ImageSpaceEffect_SetEffect(5, value, param, 0);
     }
@@ -1216,7 +1216,7 @@ void ImageSpaceEffect::InitFromConfig(Src* config, int unused)
         param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
         param->FUN_00b8a7c0();
-        m_18.NiTArray_SetAt(6, param);
+        m_18.NiTArray_SetAt_4(6, param);
         int value = config->m_08->f1bc;
         ImageSpaceEffect_SetEffect(6, value, param, 0);
     }
@@ -1226,7 +1226,7 @@ void ImageSpaceEffect::InitFromConfig(Src* config, int unused)
         param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
         param->FUN_00b8a7c0();
-        m_18.NiTArray_SetAt(7, param);
+        m_18.NiTArray_SetAt_4(7, param);
         int value = config->m_08->f1c0;
         ImageSpaceEffect_SetEffect(7, value, param, 0);
     }
@@ -1236,7 +1236,7 @@ void ImageSpaceEffect::InitFromConfig(Src* config, int unused)
         param->ImageSpaceShaderParam_InitConstantMap(2, 6);
         param->m_55 = 0;
         param->FUN_00b8a7c0();
-        m_18.NiTArray_SetAt(8, param);
+        m_18.NiTArray_SetAt_4(8, param);
         int value = config->m_08->f1c4;
         ImageSpaceEffect_SetEffect(8, value, param, 0);
     }

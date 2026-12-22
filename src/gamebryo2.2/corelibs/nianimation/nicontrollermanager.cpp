@@ -525,7 +525,7 @@ struct BSFadeNode
 };
 struct FUN_00a2eed0_tgt
 {
-    FUN_00a2eed0_tgt* NiControllerManager_Constructor_2();
+    FUN_00a2eed0_tgt* NiControllerManager_Constructor();
 };
 struct FUN_00a2f380_shell
 {
@@ -540,7 +540,7 @@ NiObject* FUN_00a2f850_shell::NiControllerManager_CreateClone(CloningProcess* kC
     NiObject* pkObject;
     if (mem)
     {
-        pkObject = (NiObject*)mem->NiControllerManager_Constructor_2();
+        pkObject = (NiObject*)mem->NiControllerManager_Constructor();
     }
     else
     {
@@ -674,7 +674,7 @@ void* FUN_00a2e510_Stub::DestroyNiTMapBase(unsigned int auiFlags)
 struct BSFadeNode
 {
     void* operator new(unsigned int);
-    void* NiControllerManager_Constructor_2();
+    void* NiControllerManager_Constructor();
 };
 // @fnv 0x00a2f6c0
 // pdb: NiControllerManager::CreateObject | NiControllerManager.obj | fnv360_0822_retail, objrun_prop, medium
@@ -682,7 +682,7 @@ void* __cdecl NiControllerManager_CreateObject()
 {
     BSFadeNode* p = (BSFadeNode*)BSFadeNode::operator new(0x7c);
     if (p)
-        return p->NiControllerManager_Constructor_2();
+        return p->NiControllerManager_Constructor();
     return 0;
 }
 
@@ -701,12 +701,12 @@ struct NiTFixedStringMap_NiAVObject___
     unsigned int m_uiHashSize;  // src: FNV360_PDB NiTMapBase +0x4
     void* m_ppkHashTable;  // src: FNV360_PDB NiTMapBase +0x8
     void RemoveAll();
-    void* NiTMapBase_ScalarDeletingDestructor_2(unsigned int);
+    void* NiTMapBase_ScalarDeletingDestructor_77(unsigned int);
 };
 // @fnv 0x00a2eb40
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,char const *,NiObject * (__cdecl*)(void)>::`scalar deleting destructor' | NiStream.obj | fnv360_0721_beta, objrun_open, low, conflict (skyrim: NiTPointerMap<char const *,class NiObject * (__cdecl*)(void)>::`scalar deleting destructor')
-void* NiTFixedStringMap_NiAVObject___::NiTMapBase_ScalarDeletingDestructor_2(unsigned int auiFlags)
+void* NiTFixedStringMap_NiAVObject___::NiTMapBase_ScalarDeletingDestructor_77(unsigned int auiFlags)
 {
     *(void**)this = &DAT_0109618c;
     RemoveAll();
@@ -845,13 +845,13 @@ struct S00a2efa0
     char pad69[3];
     NiListStandin m_kList;
     CtrlPtr m_spObjectPalette;  // src: FNV360_PDB +0x78 (old: m_spControllerManager)
-    S00a2efa0* NiControllerManager_Constructor(NiObjectNET* pkTarget, bool bCumulative);
+    S00a2efa0* NiControllerManager_Constructor_2(NiObjectNET* pkTarget, bool bCumulative);
 };
 
 // @fnv 0x00a2efa0
 // pdb: NiControllerManager::NiControllerManager | NiControllerManager.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: pkTarget, bCumulativeAnimations
-S00a2efa0* S00a2efa0::NiControllerManager_Constructor(NiObjectNET* pkTarget, bool bCumulative)
+S00a2efa0* S00a2efa0::NiControllerManager_Constructor_2(NiObjectNET* pkTarget, bool bCumulative)
 {
     FUN_00a6d220(this);
     m_ppVirtualMethodTable = (void**)&DAT_0109619c;
@@ -2157,7 +2157,7 @@ class S00a2f170_SeqArray
     S00a2f170_Ptr<S00a2f170_Seq>* m_pBase;
     unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
     unsigned FUN_00a2ec90(const S00a2f170_Ptr<S00a2f170_Seq>&) throw();
-    void NiTArray_SetSize(unsigned) throw();
+    void NiTArray_SetSize_6(unsigned) throw();
     void NiTArray_SetAt(unsigned, const S00a2f170_Ptr<S00a2f170_Seq>&) throw();
 };
 class S00a2f170_ActSet
@@ -2285,7 +2285,7 @@ inline unsigned S00a2f170_SeqArray::FUN_00a2ec90(const S00a2f170_Ptr<S00a2f170_S
     }
     unsigned index = m_usSize;
     if (index >= m_usMaxSize)
-        NiTArray_SetSize(index + m_usGrowBy);
+        NiTArray_SetSize_6(index + m_usGrowBy);
     NiTArray_SetAt(index, value);
     return index;
 }

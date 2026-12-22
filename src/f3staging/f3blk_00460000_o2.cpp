@@ -2154,7 +2154,7 @@ struct AFLinkEntry {
 
 struct AFLinkMap {
     bool FUN_00bea7b0(AFLinkKey* key, AFLinkEntry*& entry);
-    void NiTMapBase_SetAt_4(AFLinkKey* key, AFLinkEntry* entry);
+    void NiTMapBase_SetAt_11(AFLinkKey* key, AFLinkEntry* entry);
 };
 
 struct AFLinkRegistry {
@@ -2175,7 +2175,7 @@ void AFLinkRegistry::BGSTextureUseMap_AddTexUse(AFLinkKey* key, int value, AFLin
         entry = found;
     } else {
         entry = new AFLinkEntry;
-        map.NiTMapBase_SetAt_4(key, entry);
+        map.NiTMapBase_SetAt_11(key, entry);
         entry->FUN_008e9650(key);
         entry->value = value;
     }
@@ -3954,7 +3954,7 @@ struct Payload850 { int x, y, z; };
 struct Node850 { int unk00, key04; Payload850 values08; };
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,VertexDist> >,unsigned int,VertexDist>::SetValue | GlobalFunc.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkItem, key, val
-Node850* __stdcall NiTMapBase_SetValue(Node850* node, int key, Payload850 values) {
+Node850* __stdcall NiTMapBase_SetValue_3(Node850* node, int key, Payload850 values) {
     node->key04 = key;
     node->values08 = values;
     return node;
@@ -5124,9 +5124,9 @@ struct Owner972 {
     void* vtable00;
     void* data04;
     int size08, capacity0C;
-    void BSSimpleArray_Destructor();
+    void BSSimpleArray_Destructor_5();
 };
-void Owner972::BSSimpleArray_Destructor() {
+void Owner972::BSSimpleArray_Destructor_5() {
     vtable00 = &DAT_00dbe764;
     void* memory = data04;
     if (memory) {
@@ -6061,8 +6061,8 @@ struct Owner1020 {
     int unk00;
     void** items04;
     unsigned short capacity08, size0A, unk0C, growth0E;
-    void NiTArray_SetSize(unsigned int capacity);
-    void NiTArray_SetAt_4(unsigned int index, void* value);
+    void NiTArray_SetSize_2(unsigned int capacity);
+    void NiTArray_SetAt(unsigned int index, void* value);
     unsigned int FUN_004721c0(void* value);
 };
 // pdb: NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >::Add | BipedAnim.obj | fnv360_0822_retail, caller_sim, low
@@ -6070,8 +6070,8 @@ struct Owner1020 {
 unsigned int Owner1020::FUN_004721c0(void* value) {
     unsigned int capacity = capacity08;
     unsigned int index = size0A;
-    if (index >= capacity) NiTArray_SetSize(index + growth0E);
-    NiTArray_SetAt_4(index, value);
+    if (index >= capacity) NiTArray_SetSize_2(index + growth0E);
+    NiTArray_SetAt(index, value);
     return index;
 }
 }   // namespace f3m_004721c0
@@ -7389,7 +7389,7 @@ extern float DAT_00f4c824;
 namespace f3m_00475210 {
 // pdb: NiASin | GlobalFunc.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: fValue
-float __cdecl NiASin(float value) {
+float __cdecl NiASin_2(float value) {
     if (value > FUN_00dc0438) {
         if (value < 1.0f) return (float)asin(value); return DAT_00f4c824;
     }
@@ -10138,7 +10138,7 @@ struct FUN_0046f420_Class {
     int unk08;
     int unk0C;
 
-    FUN_0046f420_Class* BSSimpleArray_ScalarDeletingDestructor(unsigned char flag);
+    FUN_0046f420_Class* BSSimpleArray_ScalarDeletingDestructor_6(unsigned char flag);
 };
 
 class a43840_Mem {
@@ -10151,7 +10151,7 @@ extern void (__stdcall* DAT_00dbf328)(void*);
 extern a43840_Mem DAT_01090a78;
 
 // pdb: BSSimpleArray<SCENE_INFO_DATA_STRUCT,1024>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_retail, vtable, medium
-FUN_0046f420_Class* FUN_0046f420_Class::BSSimpleArray_ScalarDeletingDestructor(unsigned char flag) {
+FUN_0046f420_Class* FUN_0046f420_Class::BSSimpleArray_ScalarDeletingDestructor_6(unsigned char flag) {
     unk00 = (int)(void*)&FUN_00dbf320;
 
     if (unk04) {
@@ -10241,14 +10241,14 @@ struct Array
     unsigned int unk00;
     Pair** data;
     unsigned short capacity, count, unk0C, growth;
-    void NiTArray_SetSize_4(unsigned int count);
-    void NiTArray_SetAt_5(unsigned int index, Pair* const* value);
+    void NiTArray_SetSize(unsigned int count);
+    void NiTArray_SetAt_4(unsigned int index, Pair* const* value);
     __forceinline void Append(Pair* value)
     {
         unsigned int index = count;
         if (index >= capacity)
-            NiTArray_SetSize_4(growth + index);
-        NiTArray_SetAt_5(index, &value);
+            NiTArray_SetSize(growth + index);
+        NiTArray_SetAt_4(index, &value);
     }
 };
 struct Owner
@@ -11962,12 +11962,12 @@ struct Map
         }
         return 0;
     }
-    void NiTMapBase_GetNext_2(Node*& pos, int& key, Item*& value);
+    void NiTMapBase_GetNext_7(Node*& pos, int& key, Item*& value);
     Item* GetNextValue(Node*& pos)
     {
         int key;
         Item* value = 0;
-        NiTMapBase_GetNext_2(pos, key, value);
+        NiTMapBase_GetNext_7(pos, key, value);
         return value;
     }
     void FUN_006bd950();
@@ -11986,7 +11986,7 @@ __forceinline void DeleteAll(Map& map)
     while (pos) {
         int key;
         Item* value = 0;
-        map.NiTMapBase_GetNext_2(pos, key, value);
+        map.NiTMapBase_GetNext_7(pos, key, value);
         Item* item = *(Item* volatile*)&value;
         if (item) {
             item->FUN_0046ffe0();
@@ -12067,7 +12067,7 @@ struct List46ff60 {
     unsigned int count;
     Node46ff60** items;
     void* First() { for (unsigned int i = 0; i < count; ++i) if (items[i]) return items[i]; return 0; }
-    void NiTMapBase_GetNext_2(Node46ff60** cur, int* tmp, Node46ff60** out);
+    void NiTMapBase_GetNext_7(Node46ff60** cur, int* tmp, Node46ff60** out);
 };
 
 struct Owner46ff60 {
@@ -12084,7 +12084,7 @@ int Owner46ff60::FUN_0046ff60()
     while (cur) {
         Node46ff60* out = 0;
         int tmp;
-        list.NiTMapBase_GetNext_2(&cur, &tmp, &out);
+        list.NiTMapBase_GetNext_7(&cur, &tmp, &out);
         if (out) sum += out->unk04;
     }
     return sum;
@@ -15170,7 +15170,7 @@ struct SceneObject {
     void FUN_00ad2840(unsigned);
 };
 struct ModelForm {
-    SceneObject* NiObject_Clone(LoadOptions*);
+    SceneObject* NiObject_Clone_2(LoadOptions*);
 };
 struct SceneRoot {
     void TESModelTextureSwap_SwapTextures(SceneObject*);
@@ -15276,7 +15276,7 @@ SceneObject* Owner::BipedAnim_CloneHelmet(const void* enabled,ModelForm* model,u
         retained.FUN_008e9650(DAT_0107a0d8->FUN_00435e70(model,&options));
         scene=retained.object;
     } else {
-        scene=model->NiObject_Clone(&options);
+        scene=model->NiObject_Clone_2(&options);
     }
     if (scene) {
         if (FUN_00424d20(DAT_0116eeec,scene))
@@ -15317,7 +15317,7 @@ public:
     {
         return capacity > 0x400 ? capacity + 0x400 : capacity * 2;
     }
-    unsigned BSSimpleArray_AddUninitialized_2();
+    unsigned BSSimpleArray_AddUninitialized();
     void BSSimpleArray__MoveItems(Element* destination, Element* source, unsigned count);
     void BSSimpleArray_Insert_3(unsigned index, const Element& value);
 };
@@ -15327,7 +15327,7 @@ void ElementArray::BSSimpleArray_Insert_3(unsigned index, const Element& value)
 {
     unsigned destination;
     if (index == size) {
-        destination = BSSimpleArray_AddUninitialized_2();
+        destination = BSSimpleArray_AddUninitialized();
         new (data + destination) Element();
     } else {
         if (size == capacity) {
@@ -16454,7 +16454,7 @@ struct NiFrustumPlanes {
     NiPlane m_akCullingPlanes[6];
     unsigned int m_uiActivePlanes;
     NiFrustumPlanes();
-    void NiFrustumPlanes_Set(NiCamera* cam);
+    void NiFrustumPlanes_Set_2(NiCamera* cam);
     NiPlane GetPlane(unsigned int i) const { return m_akCullingPlanes[i]; }
 };
 // pdb: BoundInFrustum | GlobalFunc.obj | fnv360_0822_retail, call_seq, medium
@@ -16467,7 +16467,7 @@ bool BoundInFrustum(const NiBound* bound, NiCamera* cam)
     static NiCamera* lastCam;
     static unsigned int lastFrame = 0xFFFFFFFF;
     if (lastCam != cam || lastFrame != DAT_01090bb0) {
-        planes.NiFrustumPlanes_Set(cam);
+        planes.NiFrustumPlanes_Set_2(cam);
         lastFrame = DAT_01090bb0;
         lastCam = cam;
     }
@@ -18795,7 +18795,7 @@ struct Scene {
     unsigned unk1c,unk20,unk24,unk28,unk2c,unk30;
     Matrix rotation;
     Point translation;
-    Scene* NiObject_Clone(CloneContext*);
+    Scene* NiObject_Clone_2(CloneContext*);
     Scene* FUN_00824a50(const void*);
     void NiObjectNET_RemoveAllExtraData();
     void NiObjectNET_AddExtraData(const void*,Scene*);
@@ -18860,7 +18860,7 @@ Scene* __cdecl BipedAnim_LoadAndAttachAddOn(Form* form,Model* model,int slot,Act
     if(HasMorpherController_2(loaded)) {
         copy.FUN_008e9650(DAT_0107a0d8->FUN_00435e70(loaded,&context));
         result=copy.object;
-    } else result=loaded->NiObject_Clone(&context);
+    } else result=loaded->NiObject_Clone_2(&context);
     TextureSwap* swap=model->GetAsModelTextureSwap();
     if(swap) swap->TESModelTextureSwap_SwapTextures(result);
     if(form && form->CheckUpdate()) SwapPlatformLanguageTextures(result);
@@ -20003,7 +20003,7 @@ public:
 };
 
 struct GameSettingF {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 extern GameSettingF g_settingF;
 
@@ -20071,7 +20071,7 @@ float CostOwner::FUN_0047d610(bool applyPerks, Actor* actor, bool isPlayer)
                             EffectSetting* setting = item->setting;
                             int mag;
                             if (setting->IsFlag8())
-                                mag = (int)*g_settingF.CombatController_SetActualMoveMode();
+                                mag = (int)*g_settingF.Setting_GetFloat();
                             else
                                 mag = item->EffectItem_GetMagnitude();
                             result += setting->cost * mag;
@@ -22349,12 +22349,12 @@ struct Owner {
         unk68[i].unk00 = -1;
     }
     void Animation_PlayGroup(int id, int a, int b, int c);
-    void Animation_SetLipTime(float t);
+    void Animation_SetLipTime_2(float t);
 };
 
 // pdb: Animation::SetLipTime | Animation.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: afPercent
-void Owner::Animation_SetLipTime(float t)
+void Owner::Animation_SetLipTime_2(float t)
 {
     if (t == 0.0f) {
         if (anims[0].anim) {
@@ -24569,7 +24569,7 @@ struct Property {
     unsigned int FUN_00af3450(); Texture* BSShaderLightingProperty_GetFirstActiveLight(void** iterator); Texture* FUN_00af3360(void** iterator);
 };
 static __forceinline Property* UsableProperty(Property* property) { return property && property->kind != -1 ? property : 0; }
-struct TextureUses { bool FUN_00bea7b0(Texture* texture,unsigned int* count); void NiTMapBase_SetAt_4(Texture* texture,unsigned int count); };
+struct TextureUses { bool FUN_00bea7b0(Texture* texture,unsigned int* count); void NiTMapBase_SetAt_11(Texture* texture,unsigned int count); };
 extern TextureUses DAT_00f4bfa8; extern unsigned int DAT_0106e14c;
 struct AdditionalData { unsigned int FUN_0083cb50(); unsigned int NiAdditionalGeometryData_GetDataBlock(unsigned int index,unsigned int* bytes); __forceinline bool ReadBytes(unsigned int i,unsigned int& bytes) {if(i>=FUN_0083cb50())return false;bytes=0;NiAdditionalGeometryData_GetDataBlock(i,&bytes);return true;} };
 struct GeometryData {
@@ -24728,7 +24728,7 @@ void Statistics::BGSSceneInfo_CollectSceneDataRecursive(SceneObject* object, Cou
                         unsigned int count = 0;
                         DAT_00f4bfa8.FUN_00bea7b0(texture, &count);
                         unsigned int newCount = count + 1;
-                        DAT_00f4bfa8.NiTMapBase_SetAt_4(texture, newCount);
+                        DAT_00f4bfa8.NiTMapBase_SetAt_11(texture, newCount);
                         if (newCount == DAT_0106e14c)
                             stats->values[13] += 1;
                         texture = textured->FUN_00af3360(&iterator);
@@ -26756,9 +26756,9 @@ struct Array {
     unsigned int size;
     unsigned int capacity;
     void FUN_0079e680(Element* destination, const Element* source, unsigned int count);
-    void BSSimpleArray_Remove(unsigned int index, unsigned int count, bool shrink);
+    void BSSimpleArray_Remove_2(unsigned int index, unsigned int count, bool shrink);
 };
-void Array::BSSimpleArray_Remove(unsigned int index, unsigned int count, bool shrink) {
+void Array::BSSimpleArray_Remove_2(unsigned int index, unsigned int count, bool shrink) {
     if (count >= size) {
         if (data) {
             if (shrink) {
@@ -27492,10 +27492,10 @@ struct UsageMap {
         }
         return 0;
     }
-    void NiTMapBase_GetNext_2(UsageEntry*&, Texture*&, Usage*&);
+    void NiTMapBase_GetNext_7(UsageEntry*&, Texture*&, Usage*&);
 };
 
-void UsageMap::NiTMapBase_GetNext_2(UsageEntry*& position, Texture*& texture, Usage*& usage)
+void UsageMap::NiTMapBase_GetNext_7(UsageEntry*& position, Texture*& texture, Usage*& usage)
 {
     UsageEntry* entry=position;
     texture=entry->texture;
@@ -27566,7 +27566,7 @@ bool TextureUseMap::BGSTextureUseMap_WriteToFile(const char* path)
         while (position) {
             Texture* entry = 0;
             Usage* usage = 0;
-            reports->NiTMapBase_GetNext_2(position, entry, usage);
+            reports->NiTMapBase_GetNext_7(position, entry, usage);
             Texture* texture = 0;
             if (entry) texture = DynCastT(entry);
             if (texture && usage)
@@ -27758,7 +27758,7 @@ struct ManagerPtr
 };
 struct NiControllerManager
 {
-    void NiControllerManager_RemoveSequence(BSAnimGroupSequence* seq);
+    void NiControllerManager_RemoveSequence_2(BSAnimGroupSequence* seq);
     bool FUN_008a9420(BSAnimGroupSequence* seq, const char* name, bool unk);
     int FUN_0045c830();
 };
@@ -27961,7 +27961,7 @@ bool Animation::Animation_AddAnimation(KFModel* model, bool queue)
             {
                 if (base->GetSequence(-1) == unk100)
                     unk100 = 0;
-                controllerManager->NiControllerManager_RemoveSequence(base->GetSequence(-1));
+                controllerManager->NiControllerManager_RemoveSequence_2(base->GetSequence(-1));
             }
             BSAnimGroupSequence* old = base->GetSequence(-1);
             if (old)
@@ -28022,7 +28022,7 @@ bool Animation::Animation_AddAnimation(KFModel* model, bool queue)
                 DAT_0116d6bc = 0;
             if (seq == unk100)
                 unk100 = 0;
-            controllerManager->NiControllerManager_RemoveSequence(seq);
+            controllerManager->NiControllerManager_RemoveSequence_2(seq);
             if (base->Remove(seq, true))
             {
                 sequences->NiTMapBase_RemoveAt(code);
@@ -28393,7 +28393,7 @@ struct Manager {
 };
 
 struct Form {
-    RefObj* NiObject_Clone(CopyInfo& info);
+    RefObj* NiObject_Clone_2(CopyInfo& info);
 };
 
 }
@@ -28426,7 +28426,7 @@ void w52::Manager::BSClonePools_MakeClones(Form* form, unsigned int count)
         unsigned int i = count;
         do {
         CopyInfo info(0x101);
-        RefObj* clone = form->NiObject_Clone(info);
+        RefObj* clone = form->NiObject_Clone_2(info);
         RefPtr hold(clone);
         if (clone) {
             if (found->holder.object != 0) {
@@ -28937,7 +28937,7 @@ struct Object {
  void NiObjectNET_RemoveExtraData(const char*);
  void NiObjectNET_AddExtraData(const char*,Object*);
  void NiObject_CreateDeepCopy(Ptr*);
- int NiObject_Clone_2();
+ int NiObject_Clone();
  void NiObjectNET_SetControllers(Object*);
  void FUN_00470b70(int);
 };
@@ -28963,11 +28963,11 @@ struct ArrayStorage {
 }
 struct BC21890ObjectArray : z473360::ArrayStorage {
  void NiTArray_Compact(); void NiTArray_UpdateSize();
- __declspec(noinline) void NiTArray_SetSize(unsigned);
- __declspec(noinline) void NiTArray_SetAt_4(unsigned,z473360::Object* const*);
- void Add(z473360::Object* const* p) { unsigned i=size; if(i>=capacity) NiTArray_SetSize(i+grow); NiTArray_SetAt_4(i,p); }
+ __declspec(noinline) void NiTArray_SetSize_2(unsigned);
+ __declspec(noinline) void NiTArray_SetAt(unsigned,z473360::Object* const*);
+ void Add(z473360::Object* const* p) { unsigned i=size; if(i>=capacity) NiTArray_SetSize_2(i+grow); NiTArray_SetAt(i,p); }
 };
-__declspec(noinline) void BC21890ObjectArray::NiTArray_SetAt_4(unsigned i,z473360::Object* const* value) {
+__declspec(noinline) void BC21890ObjectArray::NiTArray_SetAt(unsigned i,z473360::Object* const* value) {
  static const z473360::Ptr empty;
  if(i>=size) { size=(unsigned short)(i+1); if(*value!=empty.p) ++count; }
  else if(*value!=empty.p) { if(data[i].p==empty.p) ++count; }
@@ -28988,7 +28988,7 @@ static inline void AssignPtr(z473360::Ptr& dst,z473360::Object* value) {
   if(value) ::InterlockedIncrement(&value->refs);
  }
 }
-__declspec(noinline) void BC21890ObjectArray::NiTArray_SetSize(unsigned n) {
+__declspec(noinline) void BC21890ObjectArray::NiTArray_SetSize_2(unsigned n) {
  if(n==capacity) return;
  if(n<size) {
   for(unsigned short i=(unsigned short)n;i<size;++i) {
@@ -29295,7 +29295,7 @@ Object* Owner::BipedAnim_AttachSkinnedObject(Node* model,Node* dest,int slot,boo
    child->unkB8->NiObject_CreateDeepCopy(&retained); hold.FUN_008e9650(retained.p); child->ve4(hold.p);
    if(child->skin && child->skin->unk0C) {
     Object* src=child->skin->unk0C; src->NiObject_CreateDeepCopy(&retained); FUN_0045c640 p(retained.p);
-    child->FUN_00470b70(((Object*)child->skin)->NiObject_Clone_2());
+    child->FUN_00470b70(((Object*)child->skin)->NiObject_Clone());
     ((Object*)child->skin)->NiObjectNET_SetControllers(p.p);
    }
    form->TESNPC_GetFaceCoord(maps);
@@ -30572,7 +30572,7 @@ struct DProp
 };
 struct DList
 {
-    void BSSimpleList_AddHead(const FUN_0045c640&);
+    void BSSimpleList_AddHead_3(const FUN_0045c640&);
 };
 struct FUN_0049c870 : DArray
 {
@@ -30902,7 +30902,7 @@ bool DWork::BGSDecalManager_AddProjectedDecalRecurse(DArg* arg)
                             }
                             arg->skin->Virtualdc(decalObject->Virtual98(true));
                             decalObject->FUN_00886600((DObj*)arg->skin);
-                            selected->effects->BSSimpleList_AddHead(decalObject);
+                            selected->effects->BSSimpleList_AddHead_3(decalObject);
                             DUpdate update(0.0f, false, false);
                             selected->FUN_008264c0(update);
                             DAT_0107c0a0.ProcessLists_AddTempEffect(decalObject);
@@ -31209,7 +31209,7 @@ struct FUN_00bd12d0 {
     S46ad40_Count m_kAllocator;
     FUN_00bd12d0() { m_pkHead = 0; m_pkTail = 0; }
     __declspec(nothrow) ~FUN_00bd12d0();
-    void NiTPointerListBase_AddHead_2(S46ad40_Obj* const& element);
+    void NiTPointerListBase_AddHead(S46ad40_Obj* const& element);
     S46ad40_Obj*& GetNext(S46ad40_Node*& kPos) const
     {
         S46ad40_Obj*& element = kPos->m_element;
@@ -31343,7 +31343,7 @@ void S46ad40_DecalManager::BGSDecalManager_AddDecal(S46ad40_Request* apRequest, 
                         apRequest->kDir = kNormal;
                         apRequest->pGeom = pObj;
                         BGSDecalManager_AddGeometryDecalRecurse(apRequest);
-                        kHit.NiTPointerListBase_AddHead_2(pHitTmp);
+                        kHit.NiTPointerListBase_AddHead(pHitTmp);
                     }
                 }
             }
@@ -31805,7 +31805,7 @@ struct RenderedTexture47 : RefObject47 {
     Texture47* FUN_0047b7b0(int index);
 };
 struct TextureManager47 {
-    RenderedTexture47* BSTextureManager_BorrowRenderedTexture(void* renderer, int format, int a, int b, int c);
+    RenderedTexture47* BSTextureManager_BorrowRenderedTexture_2(void* renderer, int format, int a, int b, int c);
 };
 struct Renderer47 {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
@@ -32044,7 +32044,7 @@ void Grid47::FUN_0047bc90()
     root->NiAVObject_AttachProperty(stencil);
 
     if (texture == 0)
-        texture = DAT_0116ef98->BSTextureManager_BorrowRenderedTexture(DAT_0108f048, 0x16, 0, 0, 0);
+        texture = DAT_0116ef98->BSTextureManager_BorrowRenderedTexture_2(DAT_0108f048, 0x16, 0, 0, 0);
     CurrentRenderer()->vb4(background);
     CurrentRenderer()->vac(DAT_00f73210);
     root->FUN_008268a0();
@@ -32152,7 +32152,7 @@ struct LoadOptions {
 };
 struct Extra { unsigned unk00, unk04, unk08; unsigned unk0c; bool IsFlag4() const { return (unk0c >> 4) & 1; } };
 struct ModelForm {
-    Obj* NiObject_Clone(LoadOptions*);
+    Obj* NiObject_Clone_2(LoadOptions*);
     Extra* FUN_00824a50(void* key);
 };
 struct Model {
@@ -32476,7 +32476,7 @@ void Owner::BipedAnim_LoadBipedParts(bool deferred)
             retained.FUN_008e9650(DAT_0107a0d8->FUN_00435e70(model, &options));
             scene = retained.object;
         } else {
-            scene = model->NiObject_Clone(&options);
+            scene = model->NiObject_Clone_2(&options);
         }
         Obj* node = scene->GetAsNode();
         if (node) {
@@ -33040,7 +33040,7 @@ struct PointArray {
     void FUN_0079ecc0(unsigned int aiNewSize, unsigned int aiCount);                       // _Reallocate
     unsigned int FUN_007a1650();                                                           // AddUninitialized
     void BSSimpleArray_Insert(unsigned int aiIndex, const NiPoint3& aValue);                    // Insert
-    void BSSimpleArray_Remove(unsigned int aiIndex, unsigned int aiCount, bool abShrink);         // RemoveRange
+    void BSSimpleArray_Remove_2(unsigned int aiIndex, unsigned int aiCount, bool abShrink);         // RemoveRange
     void FUN_0079e680(NiPoint3* apDst, const NiPoint3* apSrc, unsigned int aiCount);  // _CopyItems
     unsigned int GetSize() { return size; }
     NiPoint3& GetAt(int i) { return buffer[i]; }
@@ -33237,7 +33237,7 @@ void __cdecl BGSAutoWater_GeneratePolygons(TESObjectCELL* apCell)
         PointArray* poutline = new PointArray;
         poutline->AddItem(DAT_0106dedc->GetAt(0));
         poutline->AddItem(DAT_0106dedc->GetAt(1));
-        DAT_0106dedc->BSSimpleArray_Remove(0, 2, true);
+        DAT_0106dedc->BSSimpleArray_Remove_2(0, 2, true);
         bool bfound = true;
         bool bclosed = false;
         while (bfound) {
@@ -33249,28 +33249,28 @@ void __cdecl BGSAutoWater_GeneratePolygons(TESObjectCELL* apCell)
                 if (CloseTo(v0, poutline->GetLast(), DAT_00db75c8) && !CloseTo(v1, poutline->GetFirst(), DAT_00db75c8) &&
                     !CloseTo(v1, poutline->GetAt(poutline->GetSize() - 2), DAT_00db75c8)) {
                     poutline->AddItem(v1);
-                    DAT_0106dedc->BSSimpleArray_Remove(i, 2, true);
+                    DAT_0106dedc->BSSimpleArray_Remove_2(i, 2, true);
                     bfound = true;
                     break;
                 } else if (CloseTo(v1, poutline->GetLast(), DAT_00db75c8) &&
                            !CloseTo(v0, poutline->GetFirst(), DAT_00db75c8) &&
                            !CloseTo(v0, poutline->GetAt(poutline->GetSize() - 2), DAT_00db75c8)) {
                     poutline->AddItem(v0);
-                    DAT_0106dedc->BSSimpleArray_Remove(i, 2, true);
+                    DAT_0106dedc->BSSimpleArray_Remove_2(i, 2, true);
                     bfound = true;
                     break;
                 } else if (CloseTo(v0, poutline->GetFirst(), DAT_00db75c8) &&
                            !CloseTo(v1, poutline->GetLast(), DAT_00db75c8) &&
                            !CloseTo(v1, poutline->GetAt(1), DAT_00db75c8)) {
                     poutline->BSSimpleArray_Insert(0, v1);
-                    DAT_0106dedc->BSSimpleArray_Remove(i, 2, true);
+                    DAT_0106dedc->BSSimpleArray_Remove_2(i, 2, true);
                     bfound = true;
                     break;
                 } else if (CloseTo(v1, poutline->GetFirst(), DAT_00db75c8) &&
                            !CloseTo(v0, poutline->GetLast(), DAT_00db75c8) &&
                            !CloseTo(v0, poutline->GetAt(1), DAT_00db75c8)) {
                     poutline->BSSimpleArray_Insert(0, v0);
-                    DAT_0106dedc->BSSimpleArray_Remove(i, 2, true);
+                    DAT_0106dedc->BSSimpleArray_Remove_2(i, 2, true);
                     bfound = true;
                     break;
                 } else if ((CloseTo(v0, poutline->GetLast(), DAT_00db75c8) &&

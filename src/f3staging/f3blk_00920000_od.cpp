@@ -274,7 +274,7 @@ __declspec(noinline) void __cdecl hkDataObjectNative_hasMember_3(Variant& oldObj
 
 }
 
-void __cdecl hkDataObjectNative_hasMember_2(o55_0093cb50::Variant& oldObj, o55_0093cb50::Variant& newObj, o55_0093cb50::Tracker& tracker)
+void __cdecl hkDataObjectNative_hasMember_4(o55_0093cb50::Variant& oldObj, o55_0093cb50::Variant& newObj, o55_0093cb50::Tracker& tracker)
 {
     using namespace o55_0093cb50;
     MemberView oldWheels;

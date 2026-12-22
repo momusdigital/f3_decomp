@@ -665,7 +665,7 @@ struct StubCalleeD60E
 };
 struct StubFactoryD60E
 {
-    EntryD60E* hkProcessFactory_createProcess_2(int aiSoundId, void* pvParam);
+    EntryD60E* hkProcessFactory_createProcess(int aiSoundId, void* pvParam);
 };
 struct StubEntryListD60E
 {
@@ -684,7 +684,7 @@ int OwnerD60E::hkServerProcessHandler_createProcess(int aiSoundId)
     }
     else
     {
-        EntryD60E* pkEntry = ((StubFactoryD60E*)DAT_0116c490)->hkProcessFactory_createProcess_2(aiId, &m_unk44);
+        EntryD60E* pkEntry = ((StubFactoryD60E*)DAT_0116c490)->hkProcessFactory_createProcess(aiId, &m_unk44);
         if (pkEntry)
         {
             EntryD60E* const receiver = pkEntry;

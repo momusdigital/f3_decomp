@@ -93,7 +93,7 @@ struct hkOstreamCD0D
     char* m_pString;
     int m_uiLogicalSize;
     void FUN_00cc00e0() throw();
-    hkOstreamCD0D& hkOstream_OperatorShiftLeft_2(const char* pcString) throw();
+    hkOstreamCD0D& hkOstream_OperatorShiftLeft_3(const char* pcString) throw();
     hkOstreamCD0D& WriteInt(int iValue) throw();
 };
 
@@ -123,9 +123,9 @@ void hkVisualDebuggerCD0D::CreateServer(int iListenPort)
             m_pkServer->listen(iListenPort);
             unsigned int auiReportBuf[0x80];
             FUN_00cb1600 kReportStream((char*)auiReportBuf, sizeof(auiReportBuf));
-            kReportStream.hkOstream_OperatorShiftLeft_2("Server created and will poll for new client(s) on port ")
+            kReportStream.hkOstream_OperatorShiftLeft_3("Server created and will poll for new client(s) on port ")
                 .WriteInt(iListenPort)
-                .hkOstream_OperatorShiftLeft_2(" every frame");
+                .hkOstream_OperatorShiftLeft_3(" every frame");
             DAT_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 107);
             kReportStream.FUN_00cc00e0();
         }
@@ -133,7 +133,7 @@ void hkVisualDebuggerCD0D::CreateServer(int iListenPort)
         {
             unsigned int auiReportBuf[0x80];
             FUN_00cb1600 kReportStream((char*)auiReportBuf, sizeof(auiReportBuf));
-            kReportStream.hkOstream_OperatorShiftLeft_2(
+            kReportStream.hkOstream_OperatorShiftLeft_3(
                 "Server could not be created, please check that you platform supports sockets with the hkBase library");
             DAT_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 111);
             kReportStream.FUN_00cc00e0();
@@ -143,7 +143,7 @@ void hkVisualDebuggerCD0D::CreateServer(int iListenPort)
     {
         unsigned int auiReportBuf[0x80];
         FUN_00cb1600 kReportStream((char*)auiReportBuf, sizeof(auiReportBuf));
-        kReportStream.hkOstream_OperatorShiftLeft_2(
+        kReportStream.hkOstream_OperatorShiftLeft_3(
             "Server has already been created, only one server allowed per visual debugger instance");
         DAT_01268360->message(0, -1, (char*)auiReportBuf, ".\\hkVisualDebugger.cpp", 116);
         kReportStream.FUN_00cc00e0();
@@ -348,7 +348,7 @@ struct hkOstreamCD11
     char* m_pString;
     int m_uiLogicalSize;
     void FUN_00cc00e0() throw();
-    hkOstreamCD11& hkOstream_OperatorShiftLeft_2(const char* pcString) throw();
+    hkOstreamCD11& hkOstream_OperatorShiftLeft_3(const char* pcString) throw();
     hkOstreamCD11& WriteInt(int iValue) throw();
 };
 

@@ -716,7 +716,7 @@ QQuatOps* __cdecl FUN_00a6dc00(QQuatOps*, const QQuatOps&);
 struct MatrixAccum
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    NiPoint3 NiMatrix3_OperatorMultiply_3(const NiPoint3*);
+    NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3*);
 };
 struct QXform
 {
@@ -859,7 +859,7 @@ void AccumTarget::FUN_00a39f60(unsigned char index, float time, NiObjectNET* tar
         state->value.InvertTransform(inverse);
         state->delta = inverse.NiQuatTransform_OperatorMultiply(last);
         if (state->delta.translate.x != -3.4028234663852886e38)
-            state->delta.translate = state->rotation.NiMatrix3_OperatorMultiply_3(&state->delta.translate);
+            state->delta.translate = state->rotation.NiMatrix3_OperatorMultiply_2(&state->delta.translate);
         {
             QQuatOps secondRotation = DAT_011a9ea4;
             if (accumulated.rotate.x != -3.4028234663852886e38)
@@ -877,7 +877,7 @@ void AccumTarget::FUN_00a39f60(unsigned char index, float time, NiObjectNET* tar
         first.InvertTransform(inverse);
         state->value = inverse.NiQuatTransform_OperatorMultiply(current);
         if (state->value.translate.x != -3.4028234663852886e38)
-            state->value.translate = state->rotation.NiMatrix3_OperatorMultiply_3(&state->value.translate);
+            state->value.translate = state->rotation.NiMatrix3_OperatorMultiply_2(&state->value.translate);
         state->delta = state->delta.NiQuatTransform_OperatorMultiply(state->value);
         state->value = current;
     }
@@ -891,7 +891,7 @@ void AccumTarget::FUN_00a39f60(unsigned char index, float time, NiObjectNET* tar
         state->value.InvertTransform(inverse);
         state->delta = inverse.NiQuatTransform_OperatorMultiply(current);
         if (state->delta.translate.x != -3.4028234663852886e38)
-            state->delta.translate = state->rotation.NiMatrix3_OperatorMultiply_3(&state->delta.translate);
+            state->delta.translate = state->rotation.NiMatrix3_OperatorMultiply_2(&state->delta.translate);
         state->value = current;
     }
     reset = false;

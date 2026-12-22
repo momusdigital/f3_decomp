@@ -78,7 +78,7 @@ class LightTransformOps : public NiTransform
 {
 public:
     NiPoint3* NiTransform_OperatorMultiply(NiPoint3*, const NiPoint3&) const;
-    NiTransform* NiPointer_OperatorAssign(NiTransform*, const NiTransform&) const;
+    NiTransform* NiPointer_OperatorAssign_3(NiTransform*, const NiTransform&) const;
 };
 extern "C" void __cdecl FUN_00873cd0(float*, const char*);
 extern "C" bool __cdecl FUN_00424d20(const NiRTTI*, void*);
@@ -414,12 +414,12 @@ bool __cdecl NiD3DShaderConstantMap_GetDynamicEffectData(void* apConstantData, u
                 point.z = (float)(DAT_00e2b598 * apTargetLight->m_kWorldLocation.z);
                 work.lightWorld.m_kTranslation = point;
                 FUN_00873cd0((float*)&work.matrix,
-                             (const char*)((LightTransformOps*)&work.inverse)->NiPointer_OperatorAssign(&work.modelLightWorld, work.lightWorld));
+                             (const char*)((LightTransformOps*)&work.inverse)->NiPointer_OperatorAssign_3(&work.modelLightWorld, work.lightWorld));
             }
             else
             {
                 FUN_00873cd0((float*)&work.matrix,
-                             (const char*)((LightTransformOps*)&work.inverse)->NiPointer_OperatorAssign((NiTransform*)&work.identity, apTargetLight->m_kWorldSpaceTransform));
+                             (const char*)((LightTransformOps*)&work.inverse)->NiPointer_OperatorAssign_3((NiTransform*)&work.identity, apTargetLight->m_kWorldSpaceTransform));
             }
             FillDataArray(apConstantData, &work.matrix);
             return true;

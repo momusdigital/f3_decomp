@@ -34,7 +34,7 @@ struct S_00d79f90_Opts
 struct S_00d79f90_Result
 {
     virtual ~S_00d79f90_Result();
-    void InitHkClass_hkxMaterialTextureStage_8(float f, const S_00d79f90_Opts& opts);
+    void InitHkClass_hkxMaterialTextureStage_26(float f, const S_00d79f90_Opts& opts);
 };
 struct S_00d79f90_World
 {
@@ -215,7 +215,7 @@ struct SortRec12 {
     unsigned int m4;
     float key;
 };
-void __cdecl InitHkClass_hkxNode_9(SortRec12* base, int lo, int hi, int unkArg);
+void __cdecl InitHkClass_hkxNode_27(SortRec12* base, int lo, int hi, int unkArg);
 extern "C" {
 __m128 __cdecl _mm_sub_ps(__m128, __m128);
 __m128 __cdecl _mm_mul_ps(__m128, __m128);
@@ -257,7 +257,7 @@ struct DistanceLess {
         return values.first<values.second;
     }
 };
-void InitHkClass_hkTyremarksWheel_8(DistanceVector* pa,int lo,int hi,DistanceLess less);
+void InitHkClass_hkTyremarksWheel_21(DistanceVector* pa,int lo,int hi,DistanceLess less);
 struct S00d7d1c0_M08 {
     int f00;
     int f04;
@@ -361,13 +361,13 @@ struct FUN_00cc02d0_cls {
     int m_04;
     Cc0080Stream* m_08;
 
-    FUN_00cc02d0_cls* hkOstream_OperatorShiftLeft(int arg);
+    FUN_00cc02d0_cls* hkOstream_OperatorShiftLeft_5(int arg);
 };
 
 // @fnv 0x00cc02d0
 // pdb: hkOstream::operator<< | hkOStream.obj | fnv360_0822_debug, objrun, high
 // pdb params: u
-FUN_00cc02d0_cls* FUN_00cc02d0_cls::hkOstream_OperatorShiftLeft(int arg) {
+FUN_00cc02d0_cls* FUN_00cc02d0_cls::hkOstream_OperatorShiftLeft_5(int arg) {
     char buf[0x2728];
     hkString_snprintf(buf, 0x2728, str_010c1a98, arg);
     FUN_00cc0080(m_08, buf);
@@ -421,8 +421,8 @@ struct S00d756a0_Ostream {
     int m_04;
     int m_08;
     void FUN_00cb1600(char* buf, int size);
-    S00d756a0_Ostream* hkOstream_OperatorShiftLeft_2(const char* s);
-    S00d756a0_Ostream* hkOstream_OperatorShiftLeft(int v);
+    S00d756a0_Ostream* hkOstream_OperatorShiftLeft_3(const char* s);
+    S00d756a0_Ostream* hkOstream_OperatorShiftLeft_5(int v);
     void FUN_00cc00e0();
     S00d756a0_Ostream(char* buf, int size) { FUN_00cb1600(buf, size); }
     ~S00d756a0_Ostream() { FUN_00cc00e0(); }
@@ -895,9 +895,9 @@ extern "C" void _mm_store_ss(float*, __m128);
 struct ExportStream {
     int unk00,unk04,unk08;
     void FUN_00cb1600(char*,int);
-    ExportStream* hkOstream_OperatorShiftLeft_2(const char*,int,char*);
-    ExportStream* hkOstream_OperatorShiftLeft();
-    void hkOstream_OperatorShiftLeft_2();
+    ExportStream* hkOstream_OperatorShiftLeft_3(const char*,int,char*);
+    ExportStream* hkOstream_OperatorShiftLeft_5();
+    void hkOstream_OperatorShiftLeft_3();
     void FUN_00cc00e0();
 };
 struct OffsetArray {
@@ -1002,7 +1002,7 @@ struct CharBuffer
     char* end;
     unsigned int capacity;
     void FUN_00cb1600(char*, unsigned int);
-    CharBuffer* hkOstream_OperatorShiftLeft_2(const char*);
+    CharBuffer* hkOstream_OperatorShiftLeft_3(const char*);
     void FUN_00cc00e0();
 };
 
@@ -1137,7 +1137,7 @@ struct CharBuffer
     char* end;
     unsigned int capacity;
     void FUN_00cb1600(char*, unsigned int);
-    CharBuffer* hkOstream_OperatorShiftLeft_2(const char*);
+    CharBuffer* hkOstream_OperatorShiftLeft_3(const char*);
     void FUN_00cc00e0();
 };
 
@@ -1242,7 +1242,7 @@ struct ProjectionHull {
         if(cached.m_iElementCount==0) build();
         FUN_00dea810(&cached,&dir,&out);
     }
-    float InitHkClass_hkPointToPlaneConstraintData_9(const D76250Vector4& direction,float& lower,float& upper);
+    float InitHkClass_hkPointToPlaneConstraintData_22(const D76250Vector4& direction,float& lower,float& upper);
 };
 static __forceinline float dot3(const D76250Vector4& a,const D76250Vector4& b) {
     __m128 p=_mm_mul_ps(a.m_vComponents,b.m_vComponents);
@@ -1256,9 +1256,9 @@ extern const char str_010d3574[];
 struct ExportStream {
     int unk00,unk04,unk08;
     void FUN_00cb1600(char*,int);
-    ExportStream* hkOstream_OperatorShiftLeft_2(const char*,int,char*);
-    ExportStream* hkOstream_OperatorShiftLeft();
-    void hkOstream_OperatorShiftLeft_2();
+    ExportStream* hkOstream_OperatorShiftLeft_3(const char*,int,char*);
+    ExportStream* hkOstream_OperatorShiftLeft_5();
+    void hkOstream_OperatorShiftLeft_3();
     void FUN_00cc00e0();
 };
 
@@ -1741,7 +1741,7 @@ struct S00d79ab0_RadialSort {
     __forceinline S00d79ab0_RadialSort(const S00d79ab0_Vector4& c) : m_kCenterPosition(c) {}
     const S00d79ab0_Vector4& m_kCenterPosition;
 };
-void __cdecl InitHkClass_hkTyremarksWheel_8(S00d79ab0_Vector4* pArr, int d, int h, S00d79ab0_RadialSort cmpLess);
+void __cdecl InitHkClass_hkTyremarksWheel_21(S00d79ab0_Vector4* pArr, int d, int h, S00d79ab0_RadialSort cmpLess);
 
 class S00d79ab0_Bool {
 public:
@@ -2047,7 +2047,7 @@ struct S00d7cf00_Hull {
         for (const S00d7cf00_Vertex* v = m_firstVertex; v; v = v->m_next)
             *p++ = v->m_pObservedSource;
     }
-    float InitHkClass_hkDashpotAction_9() const;
+    float InitHkClass_hkDashpotAction_22() const;
 };
 
 extern "C" __m128 __cdecl _mm_mul_ps(__m128 a, __m128 b);
@@ -2177,7 +2177,7 @@ struct S00d82ad0_Less {
 };
 
 void __cdecl InitSetting_iMaxArrowsInQuiver(void* alloc, void* arr, int n, int elemSize);
-void __cdecl InitHkClass_hkxNode_9(S00d82ad0_Edge* data, int lo, int hi, S00d82ad0_Less cmp);
+void __cdecl InitHkClass_hkxNode_27(S00d82ad0_Edge* data, int lo, int hi, S00d82ad0_Less cmp);
 
 struct S00d82ad0_Alloc {
     virtual void v00();
@@ -2405,9 +2405,9 @@ struct S00d82ad0_Hull {
     }
 
     bool Init_iPostProcessTaskWarningMilliseconds(int numVerticesToKeep, bool abOptionalVertexReduction);
-    void Init_hkpSimpleContactConstraintDataInfoClass(S00d82ad0_VecArr& v);
+    void Init_hkpSimpleContactConstraintDataInfoClass_6(S00d82ad0_VecArr& v);
     void FUN_00d7d2a0();
-    void InitHkClass_hkRootLevelContainer_9();
+    void InitHkClass_hkRootLevelContainer_27();
     int FUN_00d81510(S00d82ad0_Vec* p, int n, int a, int b);
 };
 
@@ -2679,7 +2679,7 @@ struct SampleTransform {
 struct SampleStream {
     int unk00,unk04,unk08;
     void FUN_00cb1600(char*,int);
-    void hkOstream_OperatorShiftLeft_2(const char*);
+    void hkOstream_OperatorShiftLeft_3(const char*);
     void FUN_00cc00e0();
 };
 struct SampleTrivialVector { __m128 m_vComponents; };
@@ -2788,8 +2788,8 @@ struct PlanePointArray: D76250VectorArray {
     }
 };
 struct PlaneHull: ::PlaneHull {
-    int InitHkClass_hkSphereMotion_7(const PlaneVector*,int,int);
-    int InitHkClass_hkLinkedCollidable_7(const PlaneVector*,int,int);
+    int InitHkClass_hkSphereMotion_20(const PlaneVector*,int,int);
+    int InitHkClass_hkLinkedCollidable_20(const PlaneVector*,int,int);
 };
 
 }
@@ -3298,7 +3298,7 @@ struct BoxIterator {
     BoxFace* m_tri;
     int m_uiEdgeIndex;
     void FUN_00d7d220(BoxEdge e);
-    void InitHkClass_hkEntityDeactivator_9();
+    void InitHkClass_hkEntityDeactivator_22();
     operator const void*() const { return m_tri ? this : 0; }
 };
 
@@ -3578,7 +3578,7 @@ public:
     void FUN_00d7ac40(bool planar);
     bool FUN_00d7fb80();
     void FUN_00d7d2a0();
-    void InitHkClass_hkRootLevelContainer_9();
+    void InitHkClass_hkRootLevelContainer_27();
     int FUN_00d81510(const S00d81510_Vector4* points, int numPoints, bool planar, const S00d81510_Hull* domainSource);
 
     __forceinline S00d81510_Vertex transformChecked(const S00d81510_Vector4& x, bool& outOfRange) const

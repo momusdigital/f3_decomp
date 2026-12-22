@@ -1654,7 +1654,7 @@ struct TargetType
 // @f3 0x00979830
 // pdb: bhkStream::SaveBinary | bhkStream.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arStream, apMoppCode
-unsigned int bhkStream_SaveBinary(CF4BC0Stream& stream, TargetType* obj)
+unsigned int bhkStream_SaveBinary_2(CF4BC0Stream& stream, TargetType* obj)
 {
     unsigned int size = 0;
     if (obj)

@@ -154,14 +154,14 @@ void FUN_00c28490_shell::NiPSysResetOnLoopCtlr_Update(float* pfValue)
     }
 }
 
-void __cdecl TESBoundObject_ReplaceModel();
+void __cdecl TESBoundObject_ReplaceModel_2();
 
 // @fnv 0x00a2f8b0
 // pdb: TESBoundAnimObject::ReplaceModel | TESObject.obj | fnv360_0822_retail, vtable, low
 // pdb params: pfilename
 void __cdecl FUN_00a2f8b0()
 {
-    TESBoundObject_ReplaceModel();
+    TESBoundObject_ReplaceModel_2();
 }
 
 struct NiStream

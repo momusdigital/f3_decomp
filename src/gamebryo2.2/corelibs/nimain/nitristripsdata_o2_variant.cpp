@@ -11,7 +11,7 @@ NiTriBasedGeomData* __fastcall InitializeTriBasedGeomData(NiTriBasedGeomData* p)
 
 // @fnv 0x00a75e20
 // pdb: NiTriStripsData::NiTriStripsData | NiTriStripsData.obj | fnv360_0822_retail, objrun, high
-NiTriBasedGeomData* __fastcall NiTriStripsData_Constructor(NiTriBasedGeomData* self)
+NiTriBasedGeomData* __fastcall NiTriStripsData_Constructor_2(NiTriBasedGeomData* self)
 {
     InitializeTriBasedGeomData(self);
     unsigned int v = 0;
@@ -477,8 +477,8 @@ class NiStream
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize_3(unsigned int size);
-    void NiTArray_SetAt(unsigned int index, const unsigned int* value);
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index, const unsigned int* value);
 };
 
 extern "C" const NiRTTI DAT_011f4a70;
@@ -486,8 +486,8 @@ extern "C" const char str_0109d984[];
 extern "C" const char str_0109d970[];
 extern "C" const char str_0109d960[];
 unsigned int NiGetViewerString_2(const NiRTTI*);
-unsigned int NiGetViewerString_5(const void*, unsigned short);
-unsigned int NiGetViewerString(const void*, const void*);
+unsigned int NiGetViewerString_7(const void*, unsigned short);
+unsigned int NiGetViewerString_11(const void*, const void*);
 
 struct NiTriStripsSerializer : NiTriStripsData
 {
@@ -505,33 +505,33 @@ void NiTriStripsSerializer::NiTriStripsData_GetViewerStrings(NiStream& stream)
     unsigned int count = stream.m_usSize;
     if (count >= (unsigned int)stream.m_usMaxSize)
     {
-        stream.NiTArray_SetSize_3(count + stream.m_usGrowBy);
+        stream.NiTArray_SetSize(count + stream.m_usGrowBy);
     }
-    stream.NiTArray_SetAt(count, &entry);
+    stream.NiTArray_SetAt_4(count, &entry);
 
-    entry = NiGetViewerString_5(str_0109d984, m_usStrips);
+    entry = NiGetViewerString_7(str_0109d984, m_usStrips);
     count = stream.m_usSize;
     if (count >= (unsigned int)stream.m_usMaxSize)
     {
-        stream.NiTArray_SetSize_3(count + stream.m_usGrowBy);
+        stream.NiTArray_SetSize(count + stream.m_usGrowBy);
     }
-    stream.NiTArray_SetAt(count, &entry);
+    stream.NiTArray_SetAt_4(count, &entry);
 
-    entry = NiGetViewerString(str_0109d970, m_pusStripLengths);
+    entry = NiGetViewerString_11(str_0109d970, m_pusStripLengths);
     count = stream.m_usSize;
     if (count >= (unsigned int)stream.m_usMaxSize)
     {
-        stream.NiTArray_SetSize_3(count + stream.m_usGrowBy);
+        stream.NiTArray_SetSize(count + stream.m_usGrowBy);
     }
-    stream.NiTArray_SetAt(count, &entry);
+    stream.NiTArray_SetAt_4(count, &entry);
 
-    entry = NiGetViewerString(str_0109d960, m_pusStripLists);
+    entry = NiGetViewerString_11(str_0109d960, m_pusStripLists);
     count = stream.m_usSize;
     if (count >= (unsigned int)stream.m_usMaxSize)
     {
-        stream.NiTArray_SetSize_3(count + stream.m_usGrowBy);
+        stream.NiTArray_SetSize(count + stream.m_usGrowBy);
     }
-    stream.NiTArray_SetAt(count, &entry);
+    stream.NiTArray_SetAt_4(count, &entry);
 }
 
 namespace fnv_00a761c0 {

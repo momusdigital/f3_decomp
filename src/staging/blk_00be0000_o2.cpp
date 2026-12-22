@@ -235,7 +235,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* GetState()
     {
@@ -252,14 +252,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->NiPointer_OperatorAssign();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->NiPointer_OperatorAssign();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -540,7 +540,7 @@ struct ShaderPassEntry
     {
         return unk18;
     }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int index, StageReturn* stage);
     void IncRefCount()
     {
@@ -549,7 +549,7 @@ struct ShaderPassEntry
     void DecRefCount()
     {
         if (--unk64 == 0)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
 };
 void __cdecl ConfigureBeamStage(StageReturn*, unsigned int, unsigned int, unsigned int, unsigned int);

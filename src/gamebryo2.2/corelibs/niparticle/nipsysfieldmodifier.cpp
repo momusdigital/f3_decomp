@@ -550,8 +550,8 @@ struct S_00c322b0_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 struct S_00c322b0_Named
 {
@@ -571,9 +571,9 @@ struct S_00c322b0_Base
 };
 extern const char* DAT_012027e0;
 char* __cdecl NiGetViewerString_2(const char* s);
-char* __cdecl NiGetViewerString(const char* fmt, ...);
-char* __cdecl NiGetViewerString_8(const char* name, float value);
-char* __cdecl FUN_00a7d5e0(const char* name, const char* value);
+char* __cdecl NiGetViewerString_3(const char* fmt, ...);
+char* __cdecl NiGetViewerString_10(const char* name, float value);
+char* __cdecl NiGetViewerString_12(const char* name, const char* value);
 struct S_00c322b0 : S_00c322b0_Base
 {
     S_00c322b0_Named* m18;
@@ -587,8 +587,8 @@ __forceinline void S_00c322b0_Add(S_00c322b0_Arr* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->NiTArray_SetSize_3(i + a->growBy);
-    a->NiTArray_SetAt(i, s);
+        a->NiTArray_SetSize(i + a->growBy);
+    a->NiTArray_SetAt_4(i, s);
 }
 // @fnv 0x00c322b0
 // pdb: NiPSysFieldModifier::GetViewerStrings | NiPSysFieldModifier.obj | fnv360_0822_retail, ustr, medium
@@ -597,9 +597,9 @@ void S_00c322b0::NiPSysFieldModifier_GetViewerStrings(S_00c322b0_Arr* a)
 {
     NiPSysModifier_GetViewerStrings(a);
     S_00c322b0_Add(a, NiGetViewerString_2(DAT_012027e0));
-    S_00c322b0_Add(a, FUN_00a7d5e0("Field Object", m18 ? m18->name : "None"));
-    S_00c322b0_Add(a, NiGetViewerString_8("Magnitude", m1c));
-    S_00c322b0_Add(a, NiGetViewerString_8("Attenuation", m20));
-    S_00c322b0_Add(a, NiGetViewerString("Use Max Distance", m24));
-    S_00c322b0_Add(a, NiGetViewerString_8("Max Distance", m28));
+    S_00c322b0_Add(a, NiGetViewerString_12("Field Object", m18 ? m18->name : "None"));
+    S_00c322b0_Add(a, NiGetViewerString_10("Magnitude", m1c));
+    S_00c322b0_Add(a, NiGetViewerString_10("Attenuation", m20));
+    S_00c322b0_Add(a, NiGetViewerString_3("Use Max Distance", m24));
+    S_00c322b0_Add(a, NiGetViewerString_10("Max Distance", m28));
 }

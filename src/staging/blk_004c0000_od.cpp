@@ -298,10 +298,10 @@ struct Node7
     virtual void v24(void*);
     void* FUN_006fa820();
 };
-struct FUN_004d9100
+struct NiTMapBase_ScalarDeletingDestructor_22
 {
-    FUN_004d9100(int, int);
-    virtual ~FUN_004d9100();
+    NiTMapBase_ScalarDeletingDestructor_22(int, int);
+    virtual ~NiTMapBase_ScalarDeletingDestructor_22();
     char pad[12];
     unsigned GetShortAtOffsetA();
     char** FUN_00877a30(unsigned);
@@ -313,13 +313,13 @@ const char* __fastcall FUN_00559450(void*);
 void __cdecl TESFurniture_GetMarkerEnabled(char*, const char*, unsigned);
 
 namespace fnv_004d80b0 {
-struct FUN_004d9100
+struct NiTMapBase_ScalarDeletingDestructor_22
 {
-    virtual ~FUN_004d9100();
+    virtual ~NiTMapBase_ScalarDeletingDestructor_22();
     unsigned int length;
     unsigned int capacity;
     void* elements;
-    FUN_004d9100(unsigned int initialCapacity, unsigned int growthCapacity);
+    NiTMapBase_ScalarDeletingDestructor_22(unsigned int initialCapacity, unsigned int growthCapacity);
     unsigned int GetShortAtOffsetA();
     void** FUN_00877a30(unsigned int index);
     void FUN_005e03d0();
@@ -341,10 +341,10 @@ namespace fnv_004d8a40 {
 
 const char* PrepareScriptMessage(const char* pcText, bool bFlag);
 
-struct FUN_004d9100
+struct NiTMapBase_ScalarDeletingDestructor_22
 {
-    FUN_004d9100(int aiInitialSize, int iGrowBy);
-    virtual ~FUN_004d9100();
+    NiTMapBase_ScalarDeletingDestructor_22(int aiInitialSize, int iGrowBy);
+    virtual ~NiTMapBase_ScalarDeletingDestructor_22();
     unsigned int GetShortAtOffsetA();
     const char** FUN_00877a30(unsigned int uiIndex);
     void FUN_005e03d0();

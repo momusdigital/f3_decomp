@@ -35,9 +35,9 @@ void FUN_00d452a0::Method(float afValue, float agValue, void* arg)
         p2->v10(afValue, agValue, arg);
 }
 
-void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_2();
-void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations();
-void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints();
+void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_8();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_12();
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_12();
 void __cdecl FUN_00d45dd0();
 void __cdecl hkpBvAgent_staticGetClosestPoints();
 void __cdecl hkpBvAgent_staticLinearCast();
@@ -230,7 +230,7 @@ void __cdecl FUN_00d45dd0(int a, int b, int c, Functor_d46010* f);
 // @fnv 0x00d46010
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::staticGetPenetrations | hkpMultiSphereAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations(int aiArg1, int aiArg2, int aiArg3, int aiValue)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_12(int aiArg1, int aiArg2, int aiArg3, int aiValue)
 {
     Functor_d46010 f;
     f.m_uiFilterValue = aiValue;
@@ -428,7 +428,7 @@ struct FUN_00d46050_cls
 // @fnv 0x00d46050
 // pdb: hkpSymmetricAgentLinearCast<hkpBvAgent>::staticGetClosestPoints | hkpBvAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints(int aiArg1, int aiArg2, int aiArg3, int aiValue)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_12(int aiArg1, int aiArg2, int aiArg3, int aiValue)
 {
     FUN_00d46050_cls local;
     local.f = DAT_0104da48;
@@ -443,12 +443,12 @@ struct CallTarget_00d45350
 };
 struct SearchObject
 {
-    int hkpSymmetricAgentLinearCast_updateShapeCollectionFilter(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+    int hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_6(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 // @fnv 0x00d46180
 // pdb: hkpSymmetricAgentLinearCast<hkpBvAgent>::updateShapeCollectionFilter | hkpBvAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, constraintOwner
-int SearchObject::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
+int SearchObject::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_6(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
 {
     unsigned int callResult0 =
         (unsigned int)((CallTarget_00d45350*)this)->hkpBvAgent_updateShapeCollectionFilter((int)arg1, (int)arg0, (int)arg2, (int)arg3);
@@ -502,14 +502,14 @@ struct Rec
 struct FUN_00d461e0_Cls
 {
     void GetPenetrations(int, int, int, Rec*);
-    void hkpSymmetricAgentLinearCast_getClosestPoints(int a1, int a2, int a3, int a4);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_12(int a1, int a2, int a3, int a4);
 };
 
 // Builds a Rec from a4, DAT_0104da48 and DAT_010ce7fc, then calls GetPenetrations with a2, a1, a3 and the Rec.
 // @fnv 0x00d461e0
 // pdb: hkpSymmetricAgentLinearCast<hkpBvAgent>::getClosestPoints | hkpBvAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void FUN_00d461e0_Cls::hkpSymmetricAgentLinearCast_getClosestPoints(int aiArg1, int aiArg2, int aiArg3, int aiValue)
+void FUN_00d461e0_Cls::hkpSymmetricAgentLinearCast_getClosestPoints_12(int aiArg1, int aiArg2, int aiArg3, int aiValue)
 {
     Rec rec;
     rec.m_i = aiValue;
@@ -1959,7 +1959,7 @@ void Agent228::hkpBvAgent_linearCast(BvA* a1, BvB* a2, BvC* a3, DWORD a4, DWORD 
 
 
 namespace fnv_00d45f30 {
-// InitHkClass_hkInterleavedSkeletalAnimation_2 : cdecl 4-arg factory. Gets the global allocator holder,
+// InitHkClass_hkInterleavedSkeletalAnimation_8 : cdecl 4-arg factory. Gets the global allocator holder,
 // allocates a 0x14 byte block through the allocator's virtual Alloc slot,
 // stamps a 16-bit size at +4, runs the out-of-line base constructor with the
 // four arguments, stores the derived vtable and returns the block.
@@ -2002,7 +2002,7 @@ inline void* __cdecl operator new(unsigned int, void* p) throw()
 
 // Allocates a SpawnedObject via the holder's allocator, sets its size field to 0x14, and constructs it in place with the given arguments.
 // @fnv 0x00d45f30
-void* __cdecl InitHkClass_hkInterleavedSkeletalAnimation_2(int a1, int a2, int a3, int a4)
+void* __cdecl InitHkClass_hkInterleavedSkeletalAnimation_8(int a1, int a2, int a3, int a4)
 {
     SpawnedHolder* pHolder = FUN_00c85750();
     SpawnedAllocator* pAlloc = pHolder->m_pAllocator;

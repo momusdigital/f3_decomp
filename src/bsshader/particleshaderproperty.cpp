@@ -704,7 +704,7 @@ struct PickShape
 
 struct PickMover
 {
-    PickVector* NiMatrix3_OperatorMultiply_3(PickVector*, const PickVector*);
+    PickVector* NiMatrix3_OperatorMultiply_2(PickVector*, const PickVector*);
     __declspec(noalias) PickVector* NiTransform_OperatorMultiply(PickVector*, const PickVector*);
 };
 
@@ -811,7 +811,7 @@ void EmitterPick::PickParticle(int aiIndex)
             scratch.work.vector.y = 0.0f;
             scratch.work.vector.z = dz;
             PickVector* __restrict r = reinterpret_cast<PickMover*>(&e->unk68_mover)
-                                           ->NiMatrix3_OperatorMultiply_3(&scratch.other.point(), scratch.work.point().Normalized());
+                                           ->NiMatrix3_OperatorMultiply_2(&scratch.other.point(), scratch.work.point().Normalized());
             b = *r;
             goto L_0353;
         }
@@ -862,7 +862,7 @@ void EmitterPick::PickParticle(int aiIndex)
                     a = *r;
                 }
                 {
-                    PickVector* __restrict r = pMover->NiMatrix3_OperatorMultiply_3(&scratch.work.point(), &b);
+                    PickVector* __restrict r = pMover->NiMatrix3_OperatorMultiply_2(&scratch.work.point(), &b);
                     b = *r;
                 }
             }
@@ -1046,7 +1046,7 @@ inline SpawnVector operator+(const SpawnVector& a, const SpawnVector& b)
 struct M_004b4500
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    SpawnVector __declspec(noalias) NiMatrix3_OperatorMultiply_3(const SpawnVector*);
+    SpawnVector __declspec(noalias) NiMatrix3_OperatorMultiply_2(const SpawnVector*);
 };
 struct EmitterNode
 {
@@ -1088,7 +1088,7 @@ void ParticleSpawner::FUN_00ba7860(unsigned int index)
             float z = RandomSigned();
             direction = SpawnVector(RandomLast(), 0.0f, z);
             direction.FUN_004a0c10();
-            direction = node->rotation.NiMatrix3_OperatorMultiply_3(&direction);
+            direction = node->rotation.NiMatrix3_OperatorMultiply_2(&direction);
         }
         else
         {
@@ -1130,7 +1130,7 @@ struct Point71 : NiPoint3
 struct Transform71
 {
     Point71* NiTransform_OperatorMultiply(Point71*, const Point71*);
-    Point71* NiMatrix3_OperatorMultiply_3(Point71*, const Point71*);
+    Point71* NiMatrix3_OperatorMultiply_2(Point71*, const Point71*);
 };
 struct Object71
 {
@@ -1282,7 +1282,7 @@ void Target71::FUN_00ba71d0(unsigned int index)
                 Point71 result;
                 const Point71* __restrict p = object->transform.NiTransform_OperatorMultiply(&result, &position);
                 position = *p;
-                const Point71* __restrict q = object->transform.NiMatrix3_OperatorMultiply_3(&result, &direction);
+                const Point71* __restrict q = object->transform.NiMatrix3_OperatorMultiply_2(&result, &direction);
                 direction = *q;
             }
         }

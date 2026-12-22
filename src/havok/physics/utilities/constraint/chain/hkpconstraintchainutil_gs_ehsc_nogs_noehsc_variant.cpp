@@ -395,7 +395,7 @@ struct Stream
 {
     int unk00, unk04, unk08;
     void FUN_00cb1600(void*, int);
-    void hkOstream_OperatorShiftLeft_2(const char*);
+    void hkOstream_OperatorShiftLeft_3(const char*);
     void FUN_00cc00e0();
 };
 struct Reporter;
@@ -1009,10 +1009,10 @@ struct S5ba30_ErrStream
     void* m_pStreamWriter;
     S5ba30_ErrStream(void* buf, int bufSize);
     ~S5ba30_ErrStream();
-    S5ba30_ErrStream& hkOstream_OperatorShiftLeft_2(const char* str);
+    S5ba30_ErrStream& hkOstream_OperatorShiftLeft_3(const char* str);
     __forceinline S5ba30_ErrStream& operator<<(const char* str)
     {
-        return hkOstream_OperatorShiftLeft_2(str);
+        return hkOstream_OperatorShiftLeft_3(str);
     }
 };
 

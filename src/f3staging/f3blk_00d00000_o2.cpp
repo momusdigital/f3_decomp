@@ -11042,7 +11042,7 @@ extern Metadata DAT_010ff664;
 extern const char DAT_00e319d8;
 extern const char DAT_010ff3c4;
 extern const char DAT_00f97188;
-void InitHkClass_hkbHandIkModifier_2() { DAT_010ff664.FUN_009b08a0(&DAT_00e319d8,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f97188,3,0,0,0); }
+void InitHkClass_hkbHandIkModifier_3() { DAT_010ff664.FUN_009b08a0(&DAT_00e319d8,&DAT_010ff3c4,0,0,0,0,0,&DAT_00f97188,3,0,0,0); }
 }
 
 // @f3 0x00d070c0
@@ -22304,7 +22304,7 @@ extern char Arg_00d15ec0_1[];
 extern char Arg_00d15ec0_7[];
 struct Shim_00d15ec0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d15ec0 Obj_00d15ec0;
-void InitHkClass_hkbHandIkModifier_3()
+void InitHkClass_hkbHandIkModifier_4()
 {
     Obj_00d15ec0.FUN_009b08a0(Arg_00d15ec0_0, Arg_00d15ec0_1, 0, 0, 0, 0, 0, Arg_00d15ec0_7, 3, 0, 0, 0);
 }
@@ -26986,7 +26986,7 @@ extern char Arg_00d1bc70_1[];
 extern char Arg_00d1bc70_7[];
 struct Shim_00d1bc70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d1bc70 Obj_00d1bc70;
-void InitHkClass_hkbHandIkModifier_4()
+void InitHkClass_hkbHandIkModifier_5()
 {
     Obj_00d1bc70.FUN_009b08a0(Arg_00d1bc70_0, Arg_00d1bc70_1, 0, 0, 0, 0, 0, Arg_00d1bc70_7, 3, 0, 0, 0);
 }

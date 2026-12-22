@@ -176,7 +176,7 @@ struct StringBuf {
     int unk84;
     int unk88;
 
-    void InitHkClass_hkListShape(const char* s);
+    void InitHkClass_hkListShape_14(const char* s);
     void FUN_00d61fc0(int from, int len);
     int FUN_00d616e0(const char* other);
     void FUN_00cbbd40();
@@ -795,7 +795,7 @@ struct StructB {
     int unk74;
 };
 struct LocalFlag { unsigned char value; };
-void __cdecl hkSimpleContactConstraintDataBuildJacobian(short* a1, StructB* a2, LocalFlag a3, int** a4);
+void __cdecl FUN_00d72190(short* a1, StructB* a2, LocalFlag a3, int** a4);
 void __cdecl FUN_00d6f460(short* a1, unsigned short a2, StructB* a3, int** a4);
 template <typename ENUM, typename STORAGE> struct hkEnum {
     STORAGE m_kStorage;
@@ -1203,7 +1203,7 @@ struct S00d94a80_Bool {
     bool m_cBooleanValue;
     S00d94a80_Bool(bool v) { m_cBooleanValue = v; }
 };
-void __cdecl hkSimpleContactConstraintDataBuildJacobian(char* atom, S00d94a80_Local* ctx, S00d94a80_Bool bCopy, int** cursor);
+void __cdecl FUN_00d72190(char* atom, S00d94a80_Local* ctx, S00d94a80_Bool bCopy, int** cursor);
 inline S00d94a80_Bool S00d94a80_True() { S00d94a80_Bool r(true); return r; }
 struct S00d94a80_A0 {
     SubObj* unk00;
@@ -1288,7 +1288,7 @@ static __forceinline void S00d94a80_Process(Arg0* a1, Arg2* p)
         char* atom = r->unk00;
         if (*(unsigned short*)atom == 0x16) {
             S00d94a80_Bool b(true);
-            hkSimpleContactConstraintDataBuildJacobian(atom, &base, b, &cursor);
+            FUN_00d72190(atom, &base, b, &cursor);
         } else {
             FUN_00d6f460(atom, w14, &base, &cursor);
         }
@@ -1322,7 +1322,7 @@ struct TypeNameD86 {
 extern "C" char str_010d3b50[], str_010d3a88[], str_010d3b48[], str_010d3b40[], str_010d3b34[], str_010d3b28[], str_010d3b18[], str_010d3b10[], str_010d3b00[], str_010d3af0[], str_010d3ae0[], str_010d3ad0[], str_010d3abc[], str_010d3a74[];
 struct TextD86 : StringBuf {
     void InitBuffer() throw();
-    void InitHkClass_hkPlaneShape(const char*) throw();
+    void InitHkClass_hkPlaneShape_14(const char*) throw();
 };
 extern "C" void __cdecl FUN_00d61d00(TextD86*, const char*, ...);
 static unsigned char FUN_00d868b0(int t) {
@@ -1356,7 +1356,7 @@ struct Text93 {
   m_fRestLength=1; m_iCapacityState=1; *m_kStringBuffer=0;
  }
  __forceinline void SetLength(int n);
- __forceinline void InitHkClass_hkPlaneShape(const char* s) throw();
+ __forceinline void InitHkClass_hkPlaneShape_14(const char* s) throw();
 };
 extern "C" void __cdecl hkArrayUtil__reserve(Text93*,int,int);
 __forceinline void Text93::SetLength(int n) {
@@ -1364,7 +1364,7 @@ __forceinline void Text93::SetLength(int n) {
  if(cap<n) hkArrayUtil__reserve(this,n<2*cap?2*cap:n,1);
  m_fRestLength=n;
 }
-__forceinline void Text93::InitHkClass_hkPlaneShape(const char* s) throw() {
+__forceinline void Text93::InitHkClass_hkPlaneShape_14(const char* s) throw() {
  if (s && *s) {
   const int n=hkString_strLen_2(s);
   SetLength(n+1);
@@ -1380,7 +1380,7 @@ __forceinline void Text93::InitHkClass_hkPlaneShape(const char* s) throw() {
 extern "C" void __cdecl hkStringBuf_printf(Text93*,const char*,...);
 extern "C" void __cdecl FUN_009233d0(char*,const char*,int);
 static __declspec(noinline) void FormatPrimitive93(int t, Text93* text, int extent) {
- if (!extent) text->InitHkClass_hkPlaneShape(DAT_011b6ab4[t].name);
+ if (!extent) text->InitHkClass_hkPlaneShape_14(DAT_011b6ab4[t].name);
  else hkStringBuf_printf(text,str_010d3a74,DAT_011b6ab4[t].name,extent);
 }
 // pdb: hkClassMember::getTypeName | hkClassMember.obj | fnv360_0822_retail, ustr, high
@@ -1395,8 +1395,8 @@ extern "C" int __fastcall hkClassMember_getTypeName(MemberD86* self, void*, char
     if (!(t < 20 || t == 27 || t == 29)) {
     if (t == 20) {
         if (self->classType) hkStringBuf_printf(&text, str_00e797fc, self->classType->hkClass_getName());
-        else if (self->subType == 2) text.InitHkClass_hkPlaneShape(str_00e797f4);
-        else text.InitHkClass_hkPlaneShape("void*");
+        else if (self->subType == 2) text.InitHkClass_hkPlaneShape_14(str_00e797f4);
+        else text.InitHkClass_hkPlaneShape_14("void*");
     } else if (t == 22 || t == 26) {
         int st = self->FUN_00d86b30();
         const char* container = t == 22 ? str_00e797b4 : str_00e797a4;

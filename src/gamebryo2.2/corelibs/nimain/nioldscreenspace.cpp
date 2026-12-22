@@ -292,7 +292,7 @@ struct StrArr
         return m_usGrow;
     }
 };
-char* __cdecl NiGetViewerString_4(const char*);
+char* __cdecl _FUN_00a7d330(const char*);
 
 namespace fnv_00a91890 {
 struct StrArr
@@ -300,7 +300,7 @@ struct StrArr
     void SetSize(unsigned int);
     void SetAt(unsigned int, char*&);
 };
-char* __cdecl NiGetViewerString_4(const char*);
+char* __cdecl _FUN_00a7d330(const char*);
 }  // namespace fnv_00a91890
 
 void __cdecl _delete(void*, unsigned int);
@@ -1200,8 +1200,8 @@ struct ViewerStrings
 
 void __stdcall AppendCameraPathEntries(ViewerStrings* apViewerStrings);
 char* __cdecl NiGetViewerString_2(const char* pcText);
-char* __cdecl NiGetViewerString_5(const char* pcPrefix, unsigned short usValue);
-char* __cdecl NiGetViewerString(const char* pcPrefix, const void* pvValue);
+char* __cdecl NiGetViewerString_7(const char* pcPrefix, unsigned short usValue);
+char* __cdecl NiGetViewerString_11(const char* pcPrefix, const void* pvValue);
 
 extern NiRTTI ms_RTTI_ScreenPolygon;
 
@@ -1231,15 +1231,15 @@ void NiScreenPolygonOld::AppendToStrings(ViewerStrings* apViewerStrings)
 {
     AppendCameraPathEntries(apViewerStrings);
     apViewerStrings->Add(NiGetViewerString_2(ms_RTTI_ScreenPolygon.m_pcName));
-    apViewerStrings->Add(NiGetViewerString_5("m_usVertices", m_usVertices));
-    apViewerStrings->Add(NiGetViewerString("m_pkVertex", m_pkVertex));
-    apViewerStrings->Add(NiGetViewerString("m_pkTexture", m_pkTexture));
-    apViewerStrings->Add(NiGetViewerString("m_pkColor", m_pkColor));
+    apViewerStrings->Add(NiGetViewerString_7("m_usVertices", m_usVertices));
+    apViewerStrings->Add(NiGetViewerString_11("m_pkVertex", m_pkVertex));
+    apViewerStrings->Add(NiGetViewerString_11("m_pkTexture", m_pkTexture));
+    apViewerStrings->Add(NiGetViewerString_11("m_pkColor", m_pkColor));
     for (unsigned int i = 0; i < 7; i++)
     {
         NiProperty* pkProp = m_pGeometryBuffer->m_spProperties[i];
         const char* pcRTTIName = pkProp->GetRTTI()->m_pcName;
-        apViewerStrings->Add(NiGetViewerString(pcRTTIName, pkProp));
+        apViewerStrings->Add(NiGetViewerString_11(pcRTTIName, pkProp));
     }
 }
 
@@ -1973,14 +1973,14 @@ void __cdecl DestroyGlobalPool()
     DestroyPool(DAT_011f5e50);
 }
 
-void __cdecl Actor_InitLoadGame();
+void __cdecl Actor_InitLoadGame_2();
 
 // @fnv 0x00a90000
 // pdb: Character::InitLoadGame | Character.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: apLoadGameBuffer
-void __cdecl Character_InitLoadGame()
+void __cdecl Character_InitLoadGame_2()
 {
-    Actor_InitLoadGame();
+    Actor_InitLoadGame_2();
 }
 
 void Actor_FinishLoadGame();
@@ -2133,8 +2133,8 @@ class A72BB0_DataStreamArray
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void __thiscall NiTArray_SetSize_2(unsigned int uiMaxSize);
-    void __thiscall NiTArray_SetAt(unsigned int uiIndex, A72BB0_DataStream* const& pkElement);
+    void __thiscall NiTArray_SetSize(unsigned int uiMaxSize);
+    void __thiscall NiTArray_SetAt_4(unsigned int uiIndex, A72BB0_DataStream* const& pkElement);
     unsigned int GetSize() const
     {
         return m_usSize;
@@ -2142,8 +2142,8 @@ class A72BB0_DataStreamArray
     unsigned int SetAtGrow(unsigned int uiIndex, A72BB0_DataStream* const& element)
     {
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_2(uiIndex + m_usGrowBy);
-        NiTArray_SetAt(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
         return uiIndex;
     }
 
@@ -2206,7 +2206,7 @@ class A72BB0_DataStreamOwner
     bool __thiscall NiAdditionalGeometryData_SetDataBlock(unsigned int uiIndex, void* pvData, unsigned int uiSize, bool bCopy);
 };
 
-void A72BB0_DataStreamArray::NiTArray_SetAt(unsigned int index, A72BB0_DataStream* const& value)
+void A72BB0_DataStreamArray::NiTArray_SetAt_4(unsigned int index, A72BB0_DataStream* const& value)
 {
     if (index < m_usSize)
     {
@@ -2721,11 +2721,11 @@ struct Array91950
     Element91950** data;
     unsigned short capacity, size, filled, grow;
 
-    void NiTArray_SetSize_2(unsigned int);
-    void NiTArray_SetAt(unsigned int, Element91950*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, Element91950*&);
     void Put(unsigned int i, Element91950* p)
     {
-        NiTArray_SetAt(i, p);
+        NiTArray_SetAt_4(i, p);
     }
 };
 struct Point91950
@@ -2823,7 +2823,7 @@ void Host91950::NiScreenGeometryData_LoadBinary(LoadStream91950& stream)
     Load91950(stream, count);
     if (count)
     {
-        this->m60.NiTArray_SetSize_2(count);
+        this->m60.NiTArray_SetSize(count);
         for (unsigned int i = 0; i < count; ++i)
         {
             unsigned short vertices = 0;
@@ -2868,13 +2868,13 @@ void Host91950::NiScreenGeometryData_LoadBinary(LoadStream91950& stream)
                 g_011f6238.MemoryManager_Deallocate(element->m10);
                 element->m10 = textures;
                 element->m06 = sets;
-                this->m60.NiTArray_SetAt(i, element);
+                this->m60.NiTArray_SetAt_4(i, element);
             }
         }
     }
 }
 
-void Array91950::NiTArray_SetAt(unsigned int i, Element91950*& p)
+void Array91950::NiTArray_SetAt_4(unsigned int i, Element91950*& p)
 {
     if (i >= size)
     {

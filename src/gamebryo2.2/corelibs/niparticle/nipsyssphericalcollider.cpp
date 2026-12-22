@@ -533,8 +533,8 @@ struct StrArr
     }
 };
 char* __cdecl NiGetViewerString_2(const void*);
-char* __cdecl FUN_00a7d5e0(const char*, const char*);
-char* __cdecl NiGetViewerString_8(const char*, float);
+char* __cdecl NiGetViewerString_12(const char*, const char*);
+char* __cdecl NiGetViewerString_10(const char*, float);
 extern const char DAT_010be8cc[];
 extern const char DAT_01015a9c[];
 extern const char DAT_0102909c[];
@@ -569,8 +569,8 @@ void ColliderInfo::NiPSysSphericalCollider_GetViewerStrings(StrArr* strings)
 {
     AppendProperties(strings);
     strings->Add(NiGetViewerString_2(g_012026a0));
-    strings->Add(FUN_00a7d5e0(DAT_010be8cc, info ? info->name : DAT_0102909c));
-    strings->Add(NiGetViewerString_8(DAT_01015a9c, radius));
+    strings->Add(NiGetViewerString_12(DAT_010be8cc, info ? info->name : DAT_0102909c));
+    strings->Add(NiGetViewerString_10(DAT_01015a9c, radius));
 }
 
 

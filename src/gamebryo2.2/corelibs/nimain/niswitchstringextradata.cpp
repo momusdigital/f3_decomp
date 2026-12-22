@@ -92,11 +92,11 @@ struct S_00a918e0
 {
     void* f0;
     void* f4;
-    void* __thiscall NiTArray_ScalarDeletingDestructor(unsigned int);
+    void* __thiscall NiTArray_ScalarDeletingDestructor_11(unsigned int);
 };
 // @fnv 0x00a918e0
 // pdb: NiTArray<FaceGenUndo *,NiTMallocInterface<FaceGenUndo *> >::`scalar deleting destructor' | TESNPC.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall S_00a918e0::NiTArray_ScalarDeletingDestructor(unsigned int auiFlags)
+void* __thiscall S_00a918e0::NiTArray_ScalarDeletingDestructor_11(unsigned int auiFlags)
 {
     void* v = f4;
     f0 = (void*)&DAT_0109f9b4;
@@ -126,10 +126,10 @@ struct A89C70Base
     void __thiscall GetViewerStrings(A89C70StringArray* strings);
 };
 
-char* __cdecl NiGetViewerString_4(void* object);
-char* __cdecl NiGetViewerString_7(char const* name, char const* value);
-char* __cdecl FUN_00a7d5e0(char const* name, char const* value);
-char* __cdecl NiGetViewerString_6(char const* name, int value);
+char* __cdecl _FUN_00a7d330(void* object);
+char* __cdecl NiGetViewerString_9(char const* name, char const* value);
+char* __cdecl NiGetViewerString_12(char const* name, char const* value);
+char* __cdecl NiGetViewerString_8(char const* name, int value);
 
 struct FUN_00a93a60_shell
 {
@@ -153,7 +153,7 @@ void FUN_00a93a60_shell::NiSwitchStringExtraData_GetViewerStrings(StrArr* apView
     reinterpret_cast<A89C70Base*>(this)->GetViewerStrings(apViewerStrings);
 
     {
-        char* value = NiGetViewerString_4(*(void**)&g_011f5eac);
+        char* value = _FUN_00a7d330(*(void**)&g_011f5eac);
         unsigned int index = apViewerStrings->m_uiSize;
         if (index >= apViewerStrings->m_uiCapacity)
         {
@@ -161,7 +161,7 @@ void FUN_00a93a60_shell::NiSwitchStringExtraData_GetViewerStrings(StrArr* apView
         }
         apViewerStrings->SetAt(index, value);
 
-        value = NiGetViewerString_7("m_uiSize", reinterpret_cast<char const*>(m_uiSize));
+        value = NiGetViewerString_9("m_uiSize", reinterpret_cast<char const*>(m_uiSize));
         index = apViewerStrings->m_uiSize;
         if (index >= apViewerStrings->m_uiCapacity)
         {
@@ -171,7 +171,7 @@ void FUN_00a93a60_shell::NiSwitchStringExtraData_GetViewerStrings(StrArr* apView
 
         for (unsigned int i = 0; i < m_uiSize; ++i)
         {
-            value = FUN_00a7d5e0("m_ppcValue[i]", m_ppcValue[i]);
+            value = NiGetViewerString_12("m_ppcValue[i]", m_ppcValue[i]);
             index = apViewerStrings->m_uiSize;
             if (index >= apViewerStrings->m_uiCapacity)
             {
@@ -208,7 +208,7 @@ void FUN_00a93a60_shell::NiSwitchStringExtraData_GetViewerStrings(StrArr* apView
     }
 
     {
-        char* value = NiGetViewerString_6("m_iIndex", m_iIndex);
+        char* value = NiGetViewerString_8("m_iIndex", m_iIndex);
         unsigned int index = apViewerStrings->m_uiSize;
         if (index >= apViewerStrings->m_uiCapacity)
         {

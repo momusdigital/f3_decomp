@@ -18,7 +18,7 @@ double FUN_00e47c20_s::hkpLinearParametricCurve_getEnd() const
 
 struct Vec : public hkVector4
 {
-    void hkVector4_setTransformedPos_3(void const*, hkVector4 const&);
+    void hkVector4_setTransformedPos_2(void const*, hkVector4 const&);
 };
 
 struct FUN_00e47e50_class
@@ -30,7 +30,7 @@ struct FUN_00e47e50_class
     void BGSTextureSet_QueueTextureSet(void const*, void*, void*);
 };
 
-// Applies hkVector4_setTransformedPos_3 to each of the m_iPointCount points in m_pPoints, passing data and the point itself.
+// Applies hkVector4_setTransformedPos_2 to each of the m_iPointCount points in m_pPoints, passing data and the point itself.
 // @f3 0x0050c990
 struct SingletonTarget
 {

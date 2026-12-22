@@ -31,7 +31,7 @@ const void* __cdecl NiDirectionalLight_GetRTTI()
 
 // @fnv 0x00a82600
 // pdb: NiTMapBase<class NiTPointerAllocator<unsigned int>,unsigned int,float>::SetValue | NiSkinPartition.obj | tesv_win, vtable, medium
-void __stdcall NiTMapBase_SetValue(int pTarget, int b, float c)
+void __stdcall NiTMapBase_SetValue_14(int pTarget, int b, float c)
 {
     *(float*)(pTarget + 8) = c;
     *(int*)(pTarget + 4) = b;
@@ -255,12 +255,12 @@ struct MemoryManager
 extern MemoryManager g_memoryManager;
 struct S_00a82cf0
 {
-    void* NiTPointerMap_ScalarDeletingDestructor(unsigned int);
+    void* NiTPointerMap_ScalarDeletingDestructor_27(unsigned int);
 };
 // Resets two vtable pointers, clears both maps, frees the pointer at offset 8, and deallocates this when f has bit 0 set.
 // @fnv 0x00a82cf0
 // name: inferred, medium confidence: NiTPointerMap::ScalarDeletingDestructor
-void* S_00a82cf0::NiTPointerMap_ScalarDeletingDestructor(unsigned int auiFlags)
+void* S_00a82cf0::NiTPointerMap_ScalarDeletingDestructor_27(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_0109e52c;
     ((NiTMapBaseStub*)this)->RemoveAll();
@@ -459,7 +459,7 @@ struct S_00a82050_Class : S_00a82050_Base
     virtual void Unknown();
     virtual S_00a82050_Node* __thiscall GetNode();
 
-    void __thiscall NiTMapBase_SetAt(int, float);
+    void __thiscall NiTMapBase_SetAt_9(int, float);
 };
 
 S_00a82050_Base::~S_00a82050_Base()
@@ -468,7 +468,7 @@ S_00a82050_Base::~S_00a82050_Base()
 // Looks up the node matching iArg in the bucket at GetIndex(iArg) and sets its fValue to fArg, or inserts a new node at the bucket head and increments uCount.
 // @fnv 0x00a82050
 // pdb: NiTMapBase<class NiTPointerAllocator<unsigned int>,unsigned int,float>::SetAt | NiSkinPartition.obj | tesv_win, call_seq, medium
-void __thiscall S_00a82050_Class::NiTMapBase_SetAt(int aiKey, float afValue)
+void __thiscall S_00a82050_Class::NiTMapBase_SetAt_9(int aiKey, float afValue)
 {
     int iIndex;
     S_00a82050_Node* pNode;
@@ -700,7 +700,7 @@ struct WeightedMap
     virtual bool KeysEqual(void* left, void* right);
     unsigned int unk04;
     WeightedMapNode** buckets;
-    void NiTMapBase_SetAt(void* key, float weight);
+    void NiTMapBase_SetAt_9(void* key, float weight);
 };
 // For each of three group indices, inserts each entry's key and weight into the map only if the key is absent or its stored weight is lower.
 // @fnv 0x00a82530
@@ -727,7 +727,7 @@ void __stdcall MergeGroupWeights(WeightedMap* map, const unsigned short* groupIn
                 }
                 node = node->next;
             }
-            map->NiTMapBase_SetAt(key, group->entries[itemIndex].weight);
+            map->NiTMapBase_SetAt_9(key, group->entries[itemIndex].weight);
         nextItem:;
         }
     }

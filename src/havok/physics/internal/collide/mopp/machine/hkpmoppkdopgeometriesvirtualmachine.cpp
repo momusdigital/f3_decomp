@@ -535,7 +535,7 @@ struct MoppErrorStream
 
     void FUN_00cb1600(char*, int);
 
-    void hkOstream_OperatorShiftLeft_2(const char*);
+    void hkOstream_OperatorShiftLeft_3(const char*);
 
     void FUN_00cc00e0();
 };
@@ -799,7 +799,7 @@ void hkpMoppFindAllVirtualMachine::hkpMoppFindAllVirtualMachine_queryOnTree(cons
 
             errorStream.FUN_00cb1600(reinterpret_cast<char*>(errorBuffer), sizeof(errorBuffer));
 
-            errorStream.hkOstream_OperatorShiftLeft_2(
+            errorStream.hkOstream_OperatorShiftLeft_3(
                 "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
 
             reinterpret_cast<MoppError*>(DAT_01268360)
@@ -1442,7 +1442,7 @@ void S_00e65140_VM::hkpMoppKDopGeometriesVirtualMachine_queryMoppKDopGeometriesR
             unsigned int assertBuf[128];
             MoppErrorStream ostr;
             ostr.FUN_00cb1600((char*)assertBuf, 0x200);
-            ostr.hkOstream_OperatorShiftLeft_2(
+            ostr.hkOstream_OperatorShiftLeft_3(
                 "Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
             reinterpret_cast<MoppError*>(DAT_01268360)
                     ->message(3, 0x1298fedd, (const char*)assertBuf,

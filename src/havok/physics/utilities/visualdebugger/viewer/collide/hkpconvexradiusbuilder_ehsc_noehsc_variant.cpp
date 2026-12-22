@@ -39,7 +39,7 @@ struct hkVector4
     float z;
     float w;
 
-    void hkVector4_setTransformedPos_3(const hkTransform& t, const hkVector4& v);
+    void hkVector4_setTransformedPos_2(const hkTransform& t, const hkVector4& v);
 };
 
 template <typename T> struct hkArray

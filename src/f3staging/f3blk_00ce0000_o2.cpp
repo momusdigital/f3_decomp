@@ -6,7 +6,7 @@
 
 // @f3 0x00cf4f80
 struct FUN_006ed270_Stand {
-    void SettingT_Constructor(const char* name, const char* def);
+    void SettingT_Constructor_7(const char* name, const char* def);
 };
 extern FUN_006ed270_Stand g_settings;
 extern char g_d973b0;
@@ -14,7 +14,7 @@ void FUN_00ec658f(void* p);
 
 // pdb: `dynamic initializer for 'sBasePathS'' | Main.obj | fnv360_0822_debug, ustr, high
 void Init_sBasePathS() {
-    g_settings.SettingT_Constructor("sBasePath", ".\\");
+    g_settings.SettingT_Constructor_7("sBasePath", ".\\");
     FUN_00ec658f(&g_d973b0);
 }
 

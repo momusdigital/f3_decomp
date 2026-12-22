@@ -939,7 +939,7 @@ struct Seed_cf { unsigned short unk0; unsigned short idx; };
 float FUN_00a58460(void* a1, Vertex_cf* v, void* a3, void* a6, void* a7);
 void hkGeomConvexHullBuilder_removeCoPlanarNeighbours(void* a1, Src_cf* s, void* a3, Seed_cf* seed, void* a6, void* a7, EntArray_cf* out);
 void hkArrayUtil__reserve(void* arr, int newcap, int elem);
-void hkAlgorithm_quickSortRecursive_2(Ent_cf* data, int lo, int hi, void* cmp);
+void hkAlgorithm_quickSortRecursive_12(Ent_cf* data, int lo, int hi, void* cmp);
 void FUN_00a58ad0();
 
 // pdb: hkGeomConvexHullBuilder::findWeightedNeighbours | hkGeomConvexHullBuilder.obj | tesv_win, caller_sim, low
@@ -973,7 +973,7 @@ void FUN_00a5e610(void* a1, Src_cf* s, void* a3, unsigned short a4, Seed_cf* see
         it = edges + edges[it->link].alt;
     } while (it != first);
     if (out->size > 1)
-        hkAlgorithm_quickSortRecursive_2(out->data, 0, out->size - 1, (void*)FUN_00a58ad0);
+        hkAlgorithm_quickSortRecursive_12(out->data, 0, out->size - 1, (void*)FUN_00a58ad0);
     hkGeomConvexHullBuilder_removeCoPlanarNeighbours(a1, s, a3, seed, a6, a7, out);
 }
 }   // namespace f3m_00a5e610
@@ -4058,14 +4058,14 @@ int This::FUN_00a47f60()
 // Compiler-made: moves this by +0x28 and jumps to 0x00922d30.
 namespace f3m_00a47f70 {
 struct Other {
-    int FUN_00922d30();
+    int hkMapBase_remove_3();
 };
 struct This {
     int FUN_00a47f70();
 };
 int This::FUN_00a47f70()
 {
-    return reinterpret_cast<Other*>((char*)this + 0x28)->FUN_00922d30();
+    return reinterpret_cast<Other*>((char*)this + 0x28)->hkMapBase_remove_3();
 }
 }   // namespace f3m_00a47f70
 
@@ -7014,7 +7014,7 @@ struct S4bac0_Indent {
 };
 
 struct S4bac0_Out {
-    void hkOstream_OperatorShiftLeft(int c);
+    void hkOstream_OperatorShiftLeft_2(int c);
     void hkOstream_OperatorShiftLeft_3(const char* text);
     void hkOstream_write(const char* text, int length);
 };
@@ -7114,7 +7114,7 @@ void __cdecl hkXmlObjectWriter_writeArray(f3m_00a4bac0_cand::S4bac0_Indent* inde
         int step = ((unsigned int)(kind - 12) > 6) ? 16 : 1;
         for (int i = 0; i < a->m_count; ++i) {
             if (i % step != 0 && kind != 29)
-                out->hkOstream_OperatorShiftLeft(' ');
+                out->hkOstream_OperatorShiftLeft_2(' ');
             else
                 hkOstream_printf(out, DAT_00e867a4, indent->m_data);
             FUN_00a4b2c0(kind, out, p, ctx);
@@ -8443,7 +8443,7 @@ struct Output {
     int unk04;
     StreamWriter* writer;
     StreamWriter* getStreamWriter() throw() { return writer; }
-    Output* hkOstream_OperatorShiftLeft(char c) throw();
+    Output* hkOstream_OperatorShiftLeft_2(char c) throw();
     Output* hkOstream_OperatorShiftLeft_3(const char* text) throw();
     void hkOstream_write(const char* text, int length) throw();
 };
@@ -8725,7 +8725,7 @@ void __cdecl hkXmlObjectWriter_writeMember(Array<char>* indent, const Member* me
         }
         FUN_00a4b800(indent, -1);
         const char* text = indent->data;
-        output->hkOstream_OperatorShiftLeft('\n')->hkOstream_OperatorShiftLeft_3(text);
+        output->hkOstream_OperatorShiftLeft_2('\n')->hkOstream_OperatorShiftLeft_3(text);
         break;
     }
     case 27: {

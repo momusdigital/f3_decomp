@@ -62,11 +62,11 @@ struct Struct00a47ba0
 {
     int _0;
     void* _4;
-    void* NiTArray_ScalarDeletingDestructor(unsigned int);
+    void* NiTArray_ScalarDeletingDestructor_2(unsigned int);
 };
 // @fnv 0x00a47ba0
 // pdb: NiTArray<unsigned int,NiTMallocInterface<unsigned int> >::`scalar deleting destructor' | TESFile.obj | fnv360_0822_retail, vtable, medium
-void* Struct00a47ba0::NiTArray_ScalarDeletingDestructor(unsigned int auiFlags)
+void* Struct00a47ba0::NiTArray_ScalarDeletingDestructor_2(unsigned int auiFlags)
 {
     void* p = _4;
     ((void**)this)[0] = (void*)&DAT_0109844c;

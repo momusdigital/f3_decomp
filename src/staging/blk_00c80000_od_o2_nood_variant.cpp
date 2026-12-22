@@ -429,8 +429,8 @@ class MemoryManager
 extern MemoryManager g_memoryManager;
 
 // @f3 0x009152c0
-extern "C" char* __cdecl NiGetViewerString_3(const char*);
-extern "C" char* __cdecl NiGetViewerString_9(const char*, unsigned);
+extern "C" char* __cdecl FUN_00847b50(const char*);
+extern "C" char* __cdecl FUN_00847d80(const char*, unsigned);
 struct ExactBaseCall : BaseCall { void NiTimeController_GetViewerStrings(StrArr*); };
 extern char* DAT_010f32f8;
 extern char FUN_00e363f8[];
@@ -440,10 +440,10 @@ extern char FUN_00e363e0[];
 void KeyData::bhkBlendController_GetViewerStrings(StrArr* strings)
 {
     ((ExactBaseCall*)this)->NiTimeController_GetViewerStrings(strings);
-    char* first = NiGetViewerString_3(DAT_010f32f8);
+    char* first = FUN_00847b50(DAT_010f32f8);
     strings->Add(first);
     unsigned n = count;
-    char* second = NiGetViewerString_9(FUN_00e363f8, n);
+    char* second = FUN_00847d80(FUN_00e363f8, n);
     strings->Add(second);
     for (unsigned i = 0; i < count; ++i)
     {
@@ -1665,7 +1665,7 @@ struct HingeData
     void SetStrength(float value) { strength = value; }
     int unkc0;
     float tau, damping;
-    void hkpLimitedHingeConstraintData_setInBodySpace(hkTransformf*, hkTransformf*, hkVector4f*, hkVector4f*);
+    void hkpLimitedHingeConstraintData_setInBodySpace_2(hkTransformf*, hkTransformf*, hkVector4f*, hkVector4f*);
 };
 class SerializableCinfo
 {
@@ -1805,7 +1805,7 @@ void __cdecl WeaponObject_Constrain(bool create, Filter filter, SceneNode* first
     axis.x = direction.x;
     axis.z = direction.z;
     axis.Normalize3();
-    info.data->hkpLimitedHingeConstraintData_setInBodySpace(&sourceTransform, &targetTransform, &sourceTransform.translation, &axis);
+    info.data->hkpLimitedHingeConstraintData_setInBodySpace_2(&sourceTransform, &targetTransform, &sourceTransform.translation, &axis);
     FUN_008fa290* constraint = new FUN_008fa290(&info);
     sourceBody->bhkRigidBody_AddActCon(constraint);
     unsigned int bits;
@@ -2188,7 +2188,7 @@ struct NativeKeys
     void* vtable;
     NiInterpControllerTriple* data;
     unsigned int capacity, size, effectiveSize, growBy;
-    void NiTLargeArray_SetSize_2(unsigned int count);
+    void NiTLargeArray_SetSize_5(unsigned int count);
 };
 class NativeTime : public NativeVirtual
 {
@@ -2280,7 +2280,7 @@ void __cdecl bhkBlendController_DoKnockDown(NiAVObject* argument, const NiPoint3
                         values[1].value = 0.0f;
                         values[1].tangent = 0.0f;
                         values[1].time = speed;
-                        controller->keys.NiTLargeArray_SetSize_2(2);
+                        controller->keys.NiTLargeArray_SetSize_5(2);
                         NiInterpControllerTriple* key = values;
                         do { controller->bhkBlendController_AddKey(*key); ++key; } while (--count != 0);
                         unsigned short flags = controller->flags;

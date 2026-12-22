@@ -4357,12 +4357,12 @@ void AFListOwner::FUN_00450a80(AFListOwner* other)
 struct AFShortKeyMap {
     int unk00;
     unsigned int m_uiHashSize;
-    unsigned int NiTMapBase_KeyToHashIndex(unsigned short key);
+    unsigned int NiTMapBase_KeyToHashIndex_2(unsigned short key);
 };
 
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned short,NiPointer<ObstacleData> > >,unsigned short,NiPointer<ObstacleData> >::KeyToHashIndex | NavMesh.obj | fnv360_0822_retail, vtable, medium
 // pdb params: key
-unsigned int AFShortKeyMap::NiTMapBase_KeyToHashIndex(unsigned short key)
+unsigned int AFShortKeyMap::NiTMapBase_KeyToHashIndex_2(unsigned short key)
 {
     return key % m_uiHashSize;
 }
@@ -7984,10 +7984,10 @@ struct FUN_0044be10_Class {
     int unk08;
     int unk0C;
 
-    void __thiscall BSSimpleArray_Destructor();
+    void __thiscall BSSimpleArray_Destructor_4();
 };
 
-void FUN_0044be10_Class::BSSimpleArray_Destructor() {
+void FUN_0044be10_Class::BSSimpleArray_Destructor_4() {
     int callback = unk04;
 
     unk00 = reinterpret_cast<int>(&FUN_00dbb4ac);
@@ -11046,7 +11046,7 @@ public:
         }
         return 0;
     }
-    void NiTMapBase_GetNext_2(MapItem8dd0*& pos, unsigned int& key, File8dd0*& val);
+    void NiTMapBase_GetNext_7(MapItem8dd0*& pos, unsigned int& key, File8dd0*& val);
     void FUN_006bd950();
 };
 struct Owner8dd0 {
@@ -11063,7 +11063,7 @@ void Owner8dd0::TESFile_ClearThreadSafeFiles()
         while (pos) {
             unsigned int key;
             File8dd0* file = 0;
-            map->NiTMapBase_GetNext_2(pos, key, file);
+            map->NiTMapBase_GetNext_7(pos, key, file);
             File8dd0* f = *(File8dd0* volatile*)&file;
             if (f) {
                 f->FUN_00448970();
@@ -11447,13 +11447,13 @@ extern int DAT_00dbd304;
 namespace f3m_00456040 {
 struct Owner886 {
     void* vtable00;
-    void NiTStringTemplateMap_Destructor_3();
-    Owner886* BSTCaseInsensitiveStringMap_ScalarDeletingDestructor(unsigned int flags);
+    void NiTStringTemplateMap_Destructor_2();
+    Owner886* BSTCaseInsensitiveStringMap_ScalarDeletingDestructor_2(unsigned int flags);
 };
 // pdb: BSTCaseInsensitiveStringMap<TESForm *>::`scalar deleting destructor' | TESForm.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: TESFileContainer::RemoveNonMasters)
-Owner886* Owner886::BSTCaseInsensitiveStringMap_ScalarDeletingDestructor(unsigned int flags) {
+Owner886* Owner886::BSTCaseInsensitiveStringMap_ScalarDeletingDestructor_2(unsigned int flags) {
     vtable00 = &DAT_00dbd304;
-    NiTStringTemplateMap_Destructor_3();
+    NiTStringTemplateMap_Destructor_2();
     if (flags & 1) DAT_01090a78.MemoryManager_Deallocate((int)this);
     return this;
 }
@@ -11994,7 +11994,7 @@ class Tracker {
 public:
     int unk00; int unk04; int unk08; int unk0C;
     Tracker(int capacity);
-    void NiTMapBase_SetAt_4(void* key, struct Record* record);
+    void NiTMapBase_SetAt_11(void* key, struct Record* record);
     static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void* memory) { DAT_01090a78.MemoryManager_Deallocate(memory); }
 };
@@ -12078,7 +12078,7 @@ struct Record {
 // pdb params: aiID, apFile
 void __cdecl TESFile_SetTempIDOwnedByFile(void* key, Record* record)
 {
-    GetTracker()->NiTMapBase_SetAt_4(key, record);
+    GetTracker()->NiTMapBase_SetAt_11(key, record);
     if (!(record->flags3E8 & 0x20)) {
         record->flags3E8 |= 0x20;
         ++DAT_0106cf30;
@@ -21574,7 +21574,7 @@ struct CleanupArray1520 {
     unsigned int unk00;
     CleanupForm1520** data04;
     unsigned short capacity08, count0A, used0C, grow0E;
-    void NiTArray_SetSize_4(unsigned int);
+    void NiTArray_SetSize(unsigned int);
     void Clear() {
         for (unsigned short i=0; i<count0A; ++i) data04[i]=0;
         count0A=0;
@@ -21631,7 +21631,7 @@ struct CleanupMap1520 {
         for (++i; i<bucketCount04; i++) { item=buckets08[i]; if (item) { pos=item; return; } }
         pos=0;
     }
-    void NiTMapBase_SetAt_4(unsigned int, CleanupForm1520*);
+    void NiTMapBase_SetAt_11(unsigned int, CleanupForm1520*);
 };
 struct CleanupTypeName1520 { const char* name; unsigned int unk04, unk08; };
 extern const char DAT_00db6d50[], DAT_00dba468[], DAT_00dba418[];
@@ -21769,7 +21769,7 @@ bool CleanupOwner1520::TESDataHandler_ClearData()
         CleanupForm1520* form=array168.data04[i];
         if (form) form->DeleteThis(true);
     }
-    array168.NiTArray_SetSize_4(0);
+    array168.NiTArray_SetSize(0);
     DeleteList1520(list00C);
     GarbageCollector_ClearAll();
     DeleteList1520(list094);
@@ -21826,7 +21826,7 @@ bool CleanupOwner1520::TESDataHandler_ClearData()
                     unsigned int formId = form->formId0C;
                     const char* displayName = form->GetName();
                     FUN_00887da0(DAT_00dba468, displayName, formId, typeName, filename);
-                    FormMap1520()->NiTMapBase_SetAt_4(key,0);
+                    FormMap1520()->NiTMapBase_SetAt_11(key,0);
                     leftovers=true;
                 } else {
                     CleanupNode1520* refs=form->GetReferenceList();
@@ -23049,14 +23049,14 @@ void Owner855::TESValueForm_LoadGame(unsigned int flags, int unused) {
 namespace f3m_0044b950 {
 struct Manager924 {
     void FUN_00899cf0(void* object);
-    void NiTMapBase_SetAt_4(void* first, void* second);
+    void NiTMapBase_SetAt_11(void* first, void* second);
 };
 extern Manager924 DAT_00f49bb8;
 // pdb: BGSDestructibleObjectForm::SetSelfDamage | BGSDestructibleObjectForm.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apRef, aiSelfDamage
 void __cdecl FUN_0044b950(void* first, void* second) {
     if (!second) DAT_00f49bb8.FUN_00899cf0(first);
-    else DAT_00f49bb8.NiTMapBase_SetAt_4(first, second);
+    else DAT_00f49bb8.NiTMapBase_SetAt_11(first, second);
 }
 }   // namespace f3m_0044b950
 
@@ -24729,7 +24729,7 @@ struct SsArr1427 {
  unsigned int capacity;
 };
 // pdb: BSSimpleArray<NiNode *,1024>::`scalar deleting destructor' | BGSDestructibleObjectForm.obj | fnv360_0822_retail, vtable, medium
-SsArr1427* __fastcall BSSimpleArray_ScalarDeletingDestructor(SsArr1427* object, int, unsigned int flags) {
+SsArr1427* __fastcall BSSimpleArray_ScalarDeletingDestructor_4(SsArr1427* object, int, unsigned int flags) {
  object->SsArr1427::~SsArr1427();
  if (flags & 1) task1427::DAT_01090a78.MemoryManager_Deallocate(object);
  return object;
@@ -27851,7 +27851,7 @@ Obj455* __cdecl TESDataHandler_CreateFormOfType(unsigned char type);
 
 class Tracker455 {
 public:
-    void __thiscall NiTMapBase_SetAt_4(Outer455* owner, Obj455* object);
+    void __thiscall NiTMapBase_SetAt_11(Outer455* owner, Obj455* object);
 };
 
 class Outer455 {
@@ -27902,7 +27902,7 @@ Obj455* __thiscall Outer455::TESForm_CreateDuplicateForm(int unused, Tracker455*
                 v134(str.data);
         }
         if (tracker)
-            tracker->NiTMapBase_SetAt_4(this, result);
+            tracker->NiTMapBase_SetAt_11(this, result);
     }
 
     return result;
@@ -28926,8 +28926,8 @@ template<class T> struct TypedList444 {
 struct InteriorCells444 {
     void* unk00; Cell444** data04;
     unsigned short capacity08,firstFree0A,count0C,grow0E;
-    void NiTArray_SetSize_4(unsigned int size);
-    void NiTArray_SetAt_5(unsigned int index,Cell444* const& element)
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index,Cell444* const& element)
     {
         if(index>=firstFree0A) {
             firstFree0A=(unsigned short)(index+1);
@@ -28939,8 +28939,8 @@ struct InteriorCells444 {
     }
     unsigned int FUN_0043eac0(unsigned int index,Cell444* const& element)
     {
-        if(index>=capacity08) NiTArray_SetSize_4(index+grow0E);
-        NiTArray_SetAt_5(index,element);
+        if(index>=capacity08) NiTArray_SetSize(index+grow0E);
+        NiTArray_SetAt_4(index,element);
         return index;
     }
 };
@@ -31808,7 +31808,7 @@ extern FormTypeEntry DAT_00f4a748[0x67];
 struct FUN_00456190;
 struct FormMap {
     void FUN_00899cf0(unsigned int id);
-    void NiTMapBase_SetAt_4(unsigned int id, FUN_00456190* form);
+    void NiTMapBase_SetAt_11(unsigned int id, FUN_00456190* form);
 };
 extern FormMap* DAT_0106dd14;
 
@@ -31845,7 +31845,7 @@ struct FUN_00456190 {
                     DAT_0106dd14->FUN_00899cf0(formID);
                 if (formID)
                     DAT_0106cdcc->TESDataHandler_RemoveIDFromDataHandler(formID);
-                DAT_0106dd14->NiTMapBase_SetAt_4(id, this);
+                DAT_0106dd14->NiTMapBase_SetAt_11(id, this);
             }
             formID = id;
         }
@@ -31890,7 +31890,7 @@ n456190::FUN_00456190::FUN_00456190()
             SetFormID(0x800);
     }
     if (formID)
-        DAT_0106dd14->NiTMapBase_SetAt_4(formID, this);
+        DAT_0106dd14->NiTMapBase_SetAt_11(formID, this);
 }
 
 // @f3 0x00453e00
@@ -34622,7 +34622,7 @@ struct KeyArray {
         vtable = &DAT_00dbace0;
     }
     ~KeyArray() { FUN_0089e890(m_pBase); }
-    void NiTArray_SetSize_4(unsigned int maxSize)
+    void NiTArray_SetSize(unsigned int maxSize)
     {
         if (maxSize == m_usMaxSize) return;
         if (maxSize < m_usSize) {
@@ -34643,7 +34643,7 @@ struct KeyArray {
         }
         FUN_0089e890(old);
     }
-    void NiTArray_SetAt_5(unsigned int index, void* const& element)
+    void NiTArray_SetAt_4(unsigned int index, void* const& element)
     {
         if (index >= m_usSize) {
             m_usSize = (unsigned short)(index + 1);
@@ -34655,8 +34655,8 @@ struct KeyArray {
     }
     __forceinline void SetAtGrow(unsigned int index, void* const& element)
     {
-        if (index >= m_usMaxSize) NiTArray_SetSize_4(index + m_usGrowBy);
-        NiTArray_SetAt_5(index, element);
+        if (index >= m_usMaxSize) NiTArray_SetSize(index + m_usGrowBy);
+        NiTArray_SetAt_4(index, element);
     }
 };
 
@@ -34666,7 +34666,7 @@ class Map {
 public:
     virtual ~Map();
     void* FUN_004d4210();
-    void NiTMapBase_GetNext_2(void*& pos, void*& key, Record*& val);
+    void NiTMapBase_GetNext_7(void*& pos, void*& key, Record*& val);
     void FUN_00899cf0(void* key);
     void FUN_006bd950();
 };
@@ -34696,7 +34696,7 @@ void Record::TESFile_RemoveFromOwnedIDMap()
             while (pos) {
                 Record* val = 0;
                 void* key = 0;
-                DAT_0106cf2c->NiTMapBase_GetNext_2(pos, key, val);
+                DAT_0106cf2c->NiTMapBase_GetNext_7(pos, key, val);
                 if (val == this) {
                     keys.SetAtGrow(count, key);
                     ++count;
@@ -37620,7 +37620,7 @@ struct FUN_00447ad0 {
     unsigned unk0c;
     FUN_00447ad0(unsigned capacity);
     bool FUN_00bea7b0(void* key, FUN_004498c0*& result);
-    void NiTMapBase_SetAt_4(void* key, FUN_004498c0* result);
+    void NiTMapBase_SetAt_11(void* key, FUN_004498c0* result);
     static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
     static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
@@ -37921,7 +37921,7 @@ FUN_004498c0* FUN_004498c0::FUN_00449ae0(void* key) {
     result->unk004=reinterpret_cast<int>(tail);
     result->TESFile_OpenTES(reinterpret_cast<char*>(&result->unk124),reinterpret_cast<char*>(&result->unk020),0,0);
     if(!Cache()) Cache()=new FUN_00447ad0(0x25);
-    Cache()->NiTMapBase_SetAt_4(key,result);
+    Cache()->NiTMapBase_SetAt_11(key,result);
     return result;
 }
 }
@@ -38700,7 +38700,7 @@ read_stream:
 namespace f3m_00455e90 {
 struct Mgr455e90 {
     void FUN_00899cf0(void* value);
-    void NiTMapBase_SetAt_4(void* key, void* record);
+    void NiTMapBase_SetAt_11(void* key, void* record);
 };
 
 struct Glob455e90 {
@@ -38730,7 +38730,7 @@ void Holder455e90::TESForm_SetFormID(void* value, bool flag)
         if (flag && unk0C)
             ((Glob455e90*)DAT_0106cdcc)->TESDataHandler_RemoveIDFromDataHandler(unk0C);
         if (value)
-            ((Mgr455e90*)DAT_0106dd14)->NiTMapBase_SetAt_4(value, this);
+            ((Mgr455e90*)DAT_0106dd14)->NiTMapBase_SetAt_11(value, this);
     }
     unk0C = value;
 }
@@ -40762,12 +40762,12 @@ struct FormArray {
         }
         unsigned int index = size;
         if (index >= capacity)
-            NiTArray_SetSize_4(index + grow);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(index + grow);
+        NiTArray_SetAt_4(index, value);
         return index;
     }
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, Form* const& value) {
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, Form* const& value) {
         if (index >= size) {
             size = static_cast<unsigned short>(index + 1);
             if (value)
@@ -40899,8 +40899,8 @@ void Owner::TESDataHandler_AddAddonNode(Form* form) {
         } else {
             FormArray& array = forms;
             if (index >= array.capacity)
-                array.NiTArray_SetSize_4(index + array.grow);
-            array.NiTArray_SetAt_5(index, form);
+                array.NiTArray_SetSize(index + array.grow);
+            array.NiTArray_SetAt_4(index, form);
         }
     }
 }
@@ -41497,7 +41497,7 @@ public:
 
 class ObjPtrAL_44b : public NiPointer<ObjAL_44b> {
 public:
-    void NiPointer_OperatorAssign_5(ObjAL_44b* object);
+    void NiPointer_OperatorAssign_10(ObjAL_44b* object);
 };
 
 struct DataAL_44b {
@@ -41523,7 +41523,7 @@ void OwnerAL_44b::BGSDestructibleObjectForm_PreloadReplacementModels(int arg)
     if (!m_data)
         return;
     if (!m_data->m_obj.m_pObject) {
-        m_data->m_obj.NiPointer_OperatorAssign_5(new ObjAL_44b(5));
+        m_data->m_obj.NiPointer_OperatorAssign_10(new ObjAL_44b(5));
         BGSDestructibleObjectForm_QueueFiles(arg, 5, m_data->m_obj.m_pObject);
         DataAL_44b* data = m_data;
         ObjAL_44b* obj = data->m_obj.m_pObject;
@@ -49732,7 +49732,7 @@ struct QTable {
 };
 
 struct QD8 {
-    void NiControllerManager_RemoveSequence(QRef* ref);
+    void NiControllerManager_RemoveSequence_2(QRef* ref);
 };
 
 void AnimIdle_FreeAnimIdleData(QObj* obj);
@@ -49785,11 +49785,11 @@ void QOwner::Animation_AnimIdleFree(NiPointer<QObj>& pp)
             if (entry->GetRef(-1) == unk100)
                 unk100 = 0;
             QD8* d = unkD8;
-            d->NiControllerManager_RemoveSequence(entry->GetRef(-1));
+            d->NiControllerManager_RemoveSequence_2(entry->GetRef(-1));
         } else if (ref) {
             if (ref == unk100)
                 unk100 = 0;
-            unkD8->NiControllerManager_RemoveSequence(ref);
+            unkD8->NiControllerManager_RemoveSequence_2(ref);
         }
     }
     AnimIdle_FreeAnimIdleData(pp);
@@ -51612,7 +51612,7 @@ struct BlendManager {
 struct BlendSettings {
     int unk00;
     float value;
-    __declspec(noinline) const float* CombatController_SetActualMoveMode() { return &value; }
+    __declspec(noinline) const float* Setting_GetFloat() { return &value; }
 };
 struct BlendGame {
     bool FUN_008257f0();
@@ -51828,7 +51828,7 @@ BlendSequence* BlendAnimation::Animation_StartGroup(BlendSequence* apSequence, u
         if (priority)
             duration = priority / DAT_00dbe1e8;
         if ((Interface_IsInMenuMode() && node.Equals(DAT_0107a104->GetFirstPersonNode())) || Interface_IsMenuIDVisible(1036, 0))
-            duration = *DAT_0106de7c.CombatController_SetActualMoveMode();
+            duration = *DAT_0106de7c.Setting_GetFloat();
         if (type4 >= 142 && type4 <= 152 && previous2)
         {
             if (owner2 != DAT_0107a104 && duration < 0.5)
@@ -52052,8 +52052,8 @@ struct NodeArray
 {
     void* vtbl; Node3D** items; unsigned int size,capacity;
     NodeArray():vtbl((void*)&DAT_00dbb4ac),items(0),size(0),capacity(0) {}
-    void BSSimpleArray_Destructor();
-    ~NodeArray(){BSSimpleArray_Destructor();}
+    void BSSimpleArray_Destructor_4();
+    ~NodeArray(){BSSimpleArray_Destructor_4();}
     unsigned int Size(){return size;}
     Node3D*& At(int which){return items[which];}
 };
@@ -52330,12 +52330,12 @@ struct Obj0107a0d8
 };
 struct Obj00f49bb8
 {
-    void NiTMapBase_SetAt_4(WorldRef*, unsigned int);
+    void NiTMapBase_SetAt_11(WorldRef*, unsigned int);
     bool FUN_00899cf0(WorldRef*);
 };
 struct Setting
 {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 struct Obj7b7070
 {
@@ -52685,7 +52685,7 @@ void Owner::BGSDestructibleObjectForm_DamageObject(WorldRef* reference, float am
         }
         if (effectId && remaining > 0.0)
         {
-            DAT_00f49bb8.NiTMapBase_SetAt_4(reference, effectId);
+            DAT_00f49bb8.NiTMapBase_SetAt_11(reference, effectId);
             pendingId = effectId;
         }
         else
@@ -52749,7 +52749,7 @@ void Owner::BGSDestructibleObjectForm_DamageObject(WorldRef* reference, float am
     {
         float byRank = BGSDestructibleObjectForm_CalculateDangerousExplosionHealth(newLevel, DAT_00f5f3c4, DAT_00f5f3b8, &chosen);
         if (byRank != -1.0 && remaining - byRank < DAT_00f5fa3c)
-            delay = *DAT_00f5fa2c.CombatController_SetActualMoveMode();
+            delay = *DAT_00f5fa2c.Setting_GetFloat();
     }
     if (delay != -1.0)
         DAT_0108c988->Get14()->CombatThreatMap_AddThreat_3(reference, chosen, delay);

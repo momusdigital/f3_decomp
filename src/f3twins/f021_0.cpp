@@ -13,7 +13,7 @@ extern char DAT_00e2026c;
 extern char DAT_00e211a4;
 void __cdecl FUN_0082b060(void*);
 extern char DAT_00e211c8;
-void __cdecl NiTNewInterface_Deallocate(void*);
+void __cdecl NiTNewInterface_Deallocate_2(void*);
 extern char DAT_00e21ae0;
 extern char DAT_00e2537c;
 extern char DAT_00e2538c;
@@ -26,7 +26,7 @@ extern char DAT_00e29b0c;
 extern char DAT_00e29b54;
 extern char DAT_00e2a414;
 extern char DAT_00e2a640;
-void __cdecl NiTNewInterface_Deallocate_2(void*);
+void __cdecl NiTNewInterface_Deallocate_3(void*);
 extern char DAT_00e2bdb8;
 extern char DAT_00e2bdc0;
 extern char DAT_00e2be70;
@@ -47,9 +47,9 @@ extern char DAT_00e8f700;
 extern char DAT_00ea3374;
 extern char DAT_00eaa918;
 
-struct C_0053a170 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor(unsigned char f); };
+struct C_0053a170 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_6(unsigned char f); };
 // pdb: NiTArray<TESModel *,NiTMallocInterface<TESModel *> >::`scalar deleting destructor' | TESScriptFunctions.obj | fnv360_0822_retail, vtable, medium
-void* C_0053a170::NiTArray_ScalarDeletingDestructor(unsigned char f)
+void* C_0053a170::NiTArray_ScalarDeletingDestructor_6(unsigned char f)
 {
     vt = &DAT_00dd8f00;
     FUN_0089e890(f4);
@@ -57,9 +57,9 @@ void* C_0053a170::NiTArray_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_005b4820 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_2(unsigned char f); };
+struct C_005b4820 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_14(unsigned char f); };
 // pdb: NiTArray<NiAVObject *,NiTMallocInterface<NiAVObject *> >::`scalar deleting destructor' | BSTempEffectParticle.obj | fnv360_0822_retail, vtable, medium
-void* C_005b4820::NiTArray_ScalarDeletingDestructor_2(unsigned char f)
+void* C_005b4820::NiTArray_ScalarDeletingDestructor_14(unsigned char f)
 {
     vt = &DAT_00dffc4c;
     FUN_0089e890(f4);
@@ -67,9 +67,9 @@ void* C_005b4820::NiTArray_ScalarDeletingDestructor_2(unsigned char f)
     return this;
 }
 
-struct C_00617b40 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_3(unsigned char f); };
+struct C_00617b40 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_15(unsigned char f); };
 // pdb: NiTArray<BGSMenuPacker::PackedMenu *,NiTMallocInterface<BGSMenuPacker::PackedMenu *> >::`scalar deleting destructor' | BGSMenuPacker.obj | fnv360_0822_retail, vtable, medium
-void* C_00617b40::NiTArray_ScalarDeletingDestructor_3(unsigned char f)
+void* C_00617b40::NiTArray_ScalarDeletingDestructor_15(unsigned char f)
 {
     vt = &DAT_00e033c8;
     FUN_0089e890(f4);
@@ -77,9 +77,9 @@ void* C_00617b40::NiTArray_ScalarDeletingDestructor_3(unsigned char f)
     return this;
 }
 
-struct C_007e6160 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_4(unsigned char f); };
+struct C_007e6160 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_19(unsigned char f); };
 // pdb: NiTArray<Actor *,NiTMallocInterface<Actor *> >::`scalar deleting destructor' | DetailedActorPathHandler.obj | fnv360_0822_retail, vtable, medium
-void* C_007e6160::NiTArray_ScalarDeletingDestructor_4(unsigned char f)
+void* C_007e6160::NiTArray_ScalarDeletingDestructor_19(unsigned char f)
 {
     vt = &DAT_00e1e9d8;
     FUN_0089e890(f4);
@@ -87,9 +87,9 @@ void* C_007e6160::NiTArray_ScalarDeletingDestructor_4(unsigned char f)
     return this;
 }
 
-struct C_007fb670 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_5(unsigned char f); };
+struct C_007fb670 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_20(unsigned char f); };
 // name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
-void* C_007fb670::NiTArray_ScalarDeletingDestructor_5(unsigned char f)
+void* C_007fb670::NiTArray_ScalarDeletingDestructor_20(unsigned char f)
 {
     vt = &DAT_00e2026c;
     FUN_0089e890(f4);
@@ -114,14 +114,14 @@ struct C_0082c2e0 { void* vt; void* f4; void* NiTStringPointerMap_ScalarDeleting
 void* C_0082c2e0::NiTStringPointerMap_ScalarDeletingDestructor(unsigned char f)
 {
     vt = &DAT_00e211c8;
-    NiTNewInterface_Deallocate(f4);
+    NiTNewInterface_Deallocate_2(f4);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00833bb0 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_6(unsigned char f); };
+struct C_00833bb0 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_22(unsigned char f); };
 // name: inferred, medium confidence: NiTArray<NiTexturingProperty::Map *>::ScalarDeletingDestructor
-void* C_00833bb0::NiTArray_ScalarDeletingDestructor_6(unsigned char f)
+void* C_00833bb0::NiTArray_ScalarDeletingDestructor_22(unsigned char f)
 {
     vt = &DAT_00e21ae0;
     FUN_0089e890(f4);
@@ -129,9 +129,9 @@ void* C_00833bb0::NiTArray_ScalarDeletingDestructor_6(unsigned char f)
     return this;
 }
 
-struct C_0085c140 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_7(unsigned char f); };
+struct C_0085c140 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_24(unsigned char f); };
 // name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
-void* C_0085c140::NiTArray_ScalarDeletingDestructor_7(unsigned char f)
+void* C_0085c140::NiTArray_ScalarDeletingDestructor_24(unsigned char f)
 {
     vt = &DAT_00e2537c;
     FUN_0089e890(f4);
@@ -139,12 +139,12 @@ void* C_0085c140::NiTArray_ScalarDeletingDestructor_7(unsigned char f)
     return this;
 }
 
-struct C_0085cf50 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_8(unsigned char f); };
+struct C_0085cf50 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_25(unsigned char f); };
 // name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
-void* C_0085cf50::NiTArray_ScalarDeletingDestructor_8(unsigned char f)
+void* C_0085cf50::NiTArray_ScalarDeletingDestructor_25(unsigned char f)
 {
     vt = &DAT_00e2538c;
-    NiTNewInterface_Deallocate(f4);
+    NiTNewInterface_Deallocate_2(f4);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -154,14 +154,14 @@ struct C_008663c0 { void* vt; void* f4; void* NiTArray_VectorDeletingDestructor(
 void* C_008663c0::NiTArray_VectorDeletingDestructor(unsigned char f)
 {
     vt = &DAT_00e26d58;
-    NiTNewInterface_Deallocate(f4);
+    NiTNewInterface_Deallocate_2(f4);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00877f30 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_9(unsigned char f); };
+struct C_00877f30 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_27(unsigned char f); };
 // name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
-void* C_00877f30::NiTArray_ScalarDeletingDestructor_9(unsigned char f)
+void* C_00877f30::NiTArray_ScalarDeletingDestructor_27(unsigned char f)
 {
     vt = &DAT_00e28278;
     FUN_0089e890(f4);
@@ -169,9 +169,9 @@ void* C_00877f30::NiTArray_ScalarDeletingDestructor_9(unsigned char f)
     return this;
 }
 
-struct C_00877f60 { void* vt; void* f4; void* FUN_00877f60(unsigned char f); };
-// Proposed name (inferred, medium confidence): NiTArray::ScalarDeletingDestructor
-void* C_00877f60::FUN_00877f60(unsigned char f)
+struct C_00877f60 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_28(unsigned char f); };
+// name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
+void* C_00877f60::NiTArray_ScalarDeletingDestructor_28(unsigned char f)
 {
     vt = &DAT_00e28280;
     FUN_0089e890(f4);
@@ -179,9 +179,9 @@ void* C_00877f60::FUN_00877f60(unsigned char f)
     return this;
 }
 
-struct C_0087c8b0 { void* vt; void* f4; void* FUN_0087c8b0(unsigned char f); };
-// Proposed name (inferred, medium confidence): NiTArray::ScalarDeletingDestructor
-void* C_0087c8b0::FUN_0087c8b0(unsigned char f)
+struct C_0087c8b0 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_29(unsigned char f); };
+// name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
+void* C_0087c8b0::NiTArray_ScalarDeletingDestructor_29(unsigned char f)
 {
     vt = &DAT_00e29688;
     FUN_0089e890(f4);
@@ -199,9 +199,9 @@ void* C_0087df30::NiD3DShaderDeclaration_ScalarDeletingDestructor(unsigned char 
     return this;
 }
 
-struct C_00881280 { void* vt; void* f4; void* FUN_00881280(unsigned char f); };
-// Proposed name (inferred, medium confidence): NiTArray::ScalarDeletingDestructor
-void* C_00881280::FUN_00881280(unsigned char f)
+struct C_00881280 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_30(unsigned char f); };
+// name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
+void* C_00881280::NiTArray_ScalarDeletingDestructor_30(unsigned char f)
 {
     vt = &DAT_00e29b0c;
     FUN_0089e890(f4);
@@ -209,9 +209,9 @@ void* C_00881280::FUN_00881280(unsigned char f)
     return this;
 }
 
-struct C_00881420 { void* vt; void* f4; void* FUN_00881420(unsigned char f); };
-// Proposed name (inferred, medium confidence): NiTArray::ScalarDeletingDestructor
-void* C_00881420::FUN_00881420(unsigned char f)
+struct C_00881420 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_31(unsigned char f); };
+// name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
+void* C_00881420::NiTArray_ScalarDeletingDestructor_31(unsigned char f)
 {
     vt = &DAT_00e29b54;
     FUN_0089e890(f4);
@@ -225,24 +225,25 @@ struct C_00886f00 { void* vt; void* f4; void* hkpRayHitCollector_ScalarDeletingD
 void* C_00886f00::hkpRayHitCollector_ScalarDeletingDestructor(unsigned char f)
 {
     vt = &DAT_00e2a414;
-    NiTNewInterface_Deallocate(f4);
-    if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
-    return this;
-}
-
-struct C_00888920 { void* vt; void* f4; void* FUN_00888920(unsigned char f); };
-// pdb: NiTArray<NiPointer<NiD3DTextureStage>,NiTNewInterface<NiPointer<NiD3DTextureStage> > >::`scalar deleting destructor' | NiD3DPass.obj | fnv360_0822_retail, caller_sim, low
-void* C_00888920::FUN_00888920(unsigned char f)
-{
-    vt = &DAT_00e2a640;
     NiTNewInterface_Deallocate_2(f4);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00899810 { void* vt; void* f4; void* FUN_00899810(unsigned char f); };
-// Proposed name (inferred, medium confidence): NiTArray::ScalarDeletingDestructor
-void* C_00899810::FUN_00899810(unsigned char f)
+struct C_00888920 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_32(unsigned char f); };
+// pdb: NiTArray<NiPointer<NiD3DTextureStage>,NiTNewInterface<NiPointer<NiD3DTextureStage> > >::`scalar deleting destructor' | NiD3DPass.obj | fnv360_0822_retail, caller_sim, low
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_00888920::NiTArray_ScalarDeletingDestructor_32(unsigned char f)
+{
+    vt = &DAT_00e2a640;
+    NiTNewInterface_Deallocate_3(f4);
+    if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
+    return this;
+}
+
+struct C_00899810 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_33(unsigned char f); };
+// name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
+void* C_00899810::NiTArray_ScalarDeletingDestructor_33(unsigned char f)
 {
     vt = &DAT_00e2bdb8;
     FUN_0089e890(f4);
@@ -260,9 +261,9 @@ void* C_00899f70::FUN_00899f70(unsigned char f)
     return this;
 }
 
-struct C_0089a740 { void* vt; void* f4; void* FUN_0089a740(unsigned char f); };
-// Proposed name (inferred, medium confidence): NiTArray::ScalarDeletingDestructor
-void* C_0089a740::FUN_0089a740(unsigned char f)
+struct C_0089a740 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_34(unsigned char f); };
+// name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
+void* C_0089a740::NiTArray_ScalarDeletingDestructor_34(unsigned char f)
 {
     vt = &DAT_00e2be70;
     FUN_0089e890(f4);
@@ -276,17 +277,17 @@ struct C_008a8f80 { void* vt; void* f4; void* FUN_008a8f80(unsigned char f); };
 void* C_008a8f80::FUN_008a8f80(unsigned char f)
 {
     vt = &DAT_00e2cdcc;
-    NiTNewInterface_Deallocate(f4);
+    NiTNewInterface_Deallocate_2(f4);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_008af0f0 { void* vt; void* f4; void* FUN_008af0f0(unsigned char f); };
-// Proposed name (inferred, medium confidence): NiTArray::ScalarDeletingDestructor
-void* C_008af0f0::FUN_008af0f0(unsigned char f)
+struct C_008af0f0 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_35(unsigned char f); };
+// name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
+void* C_008af0f0::NiTArray_ScalarDeletingDestructor_35(unsigned char f)
 {
     vt = &DAT_00e2d0fc;
-    NiTNewInterface_Deallocate(f4);
+    NiTNewInterface_Deallocate_2(f4);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -306,14 +307,14 @@ struct C_008c1b40 { void* vt; void* f4; void* NiTObjectArray_ScalarDeletingDestr
 void* C_008c1b40::NiTObjectArray_ScalarDeletingDestructor(unsigned char f)
 {
     vt = &DAT_00e2eeb4;
-    NiTNewInterface_Deallocate(f4);
+    NiTNewInterface_Deallocate_2(f4);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_008cda90 { void* vt; void* f4; void* FUN_008cda90(unsigned char f); };
+struct C_008cda90 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_36(unsigned char f); };
 // pdb: NiTArray<NiTPrimitiveSet<NiNode *> *,NiTMallocInterface<NiTPrimitiveSet<NiNode *> *> >::`scalar deleting destructor' | NiBSBoneLODController.obj | fnv360_0822_retail, vtable, high
-void* C_008cda90::FUN_008cda90(unsigned char f)
+void* C_008cda90::NiTArray_ScalarDeletingDestructor_36(unsigned char f)
 {
     vt = &DAT_00e30c8c;
     FUN_0089e890(f4);
@@ -321,9 +322,9 @@ void* C_008cda90::FUN_008cda90(unsigned char f)
     return this;
 }
 
-struct C_008cdac0 { void* vt; void* f4; void* NiTPrimitiveArray_ScalarDeletingDestructor(unsigned char f); };
+struct C_008cdac0 { void* vt; void* f4; void* NiTPrimitiveArray_ScalarDeletingDestructor_2(unsigned char f); };
 // pdb: NiTPrimitiveArray<class NiTPrimitiveSet<class NiBoneLODController::SkinInfo *> *>::`scalar deleting destructor' | NiBoneLODController.obj | tesv_win, vtable, medium
-void* C_008cdac0::NiTPrimitiveArray_ScalarDeletingDestructor(unsigned char f)
+void* C_008cdac0::NiTPrimitiveArray_ScalarDeletingDestructor_2(unsigned char f)
 {
     vt = &DAT_00e30c94;
     FUN_0089e890(f4);
@@ -331,9 +332,9 @@ void* C_008cdac0::NiTPrimitiveArray_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00910380 { void* vt; void* f4; void* NiTLargeArray_ScalarDeletingDestructor(unsigned char f); };
+struct C_00910380 { void* vt; void* f4; void* NiTLargeArray_ScalarDeletingDestructor_2(unsigned char f); };
 // name: inferred, medium confidence: NiTLargeArray::ScalarDeletingDestructor
-void* C_00910380::NiTLargeArray_ScalarDeletingDestructor(unsigned char f)
+void* C_00910380::NiTLargeArray_ScalarDeletingDestructor_2(unsigned char f)
 {
     vt = &DAT_00e36038;
     FUN_0089e890(f4);
@@ -341,9 +342,9 @@ void* C_00910380::NiTLargeArray_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00914af0 { void* vt; void* f4; void* NiTLargeArray_ScalarDeletingDestructor_2(unsigned char f); };
+struct C_00914af0 { void* vt; void* f4; void* NiTLargeArray_ScalarDeletingDestructor_3(unsigned char f); };
 // name: inferred, medium confidence: NiTLargeArray::ScalarDeletingDestructor
-void* C_00914af0::NiTLargeArray_ScalarDeletingDestructor_2(unsigned char f)
+void* C_00914af0::NiTLargeArray_ScalarDeletingDestructor_3(unsigned char f)
 {
     vt = &DAT_00e3631c;
     FUN_0089e890(f4);
@@ -351,9 +352,9 @@ void* C_00914af0::NiTLargeArray_ScalarDeletingDestructor_2(unsigned char f)
     return this;
 }
 
-struct C_00945300 { void* vt; void* f4; void* NiTLargeArray_ScalarDeletingDestructor_3(unsigned char f); };
+struct C_00945300 { void* vt; void* f4; void* NiTLargeArray_ScalarDeletingDestructor_4(unsigned char f); };
 // name: inferred, medium confidence: NiTLargeArray::ScalarDeletingDestructor
-void* C_00945300::NiTLargeArray_ScalarDeletingDestructor_3(unsigned char f)
+void* C_00945300::NiTLargeArray_ScalarDeletingDestructor_4(unsigned char f)
 {
     vt = &DAT_00e7a348;
     FUN_0089e890(f4);
@@ -361,9 +362,9 @@ void* C_00945300::NiTLargeArray_ScalarDeletingDestructor_3(unsigned char f)
     return this;
 }
 
-struct C_00ab70a0 { void* vt; void* f4; void* FUN_00ab70a0(unsigned char f); };
+struct C_00ab70a0 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_38(unsigned char f); };
 // pdb: NiTArray<NiParticles *,NiTMallocInterface<NiParticles *> >::`scalar deleting destructor' | BSMasterParticleSystem.obj | fnv360_0822_retail, vtable, medium
-void* C_00ab70a0::FUN_00ab70a0(unsigned char f)
+void* C_00ab70a0::NiTArray_ScalarDeletingDestructor_38(unsigned char f)
 {
     vt = &DAT_00e8b65c;
     FUN_0089e890(f4);
@@ -371,9 +372,9 @@ void* C_00ab70a0::FUN_00ab70a0(unsigned char f)
     return this;
 }
 
-struct C_00ab7e10 { void* vt; void* f4; void* FUN_00ab7e10(unsigned char f); };
+struct C_00ab7e10 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_39(unsigned char f); };
 // pdb: NiTArray<NiPointer<NiAVObject>,NiTMallocInterface<NiPointer<NiAVObject> > >::`scalar deleting destructor' | BSPSysArrayEmitter.obj | fnv360_0822_retail, vtable, medium
-void* C_00ab7e10::FUN_00ab7e10(unsigned char f)
+void* C_00ab7e10::NiTArray_ScalarDeletingDestructor_39(unsigned char f)
 {
     vt = &DAT_00e8b840;
     FUN_0089e890(f4);
@@ -386,7 +387,7 @@ struct C_00abd5a0 { void* vt; void* f4; void* NiTObjectArray_VectorDeletingDestr
 void* C_00abd5a0::NiTObjectArray_VectorDeletingDestructor(unsigned char f)
 {
     vt = &DAT_00e8c328;
-    NiTNewInterface_Deallocate(f4);
+    NiTNewInterface_Deallocate_2(f4);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -396,7 +397,7 @@ struct C_00abd5d0 { void* vt; void* f4; void* NiTArray_VectorDeletingDestructor_
 void* C_00abd5d0::NiTArray_VectorDeletingDestructor_3(unsigned char f)
 {
     vt = &DAT_00e8c330;
-    NiTNewInterface_Deallocate(f4);
+    NiTNewInterface_Deallocate_2(f4);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -429,9 +430,9 @@ void* C_00b84b70::FUN_00b84b70(unsigned char f)
     return this;
 }
 
-struct C_00bfcfb0 { void* vt; void* f4; void* FUN_00bfcfb0(unsigned char f); };
+struct C_00bfcfb0 { void* vt; void* f4; void* NiTArray_ScalarDeletingDestructor_40(unsigned char f); };
 // pdb: NiTArray<Tile *,NiTMallocInterface<Tile *> >::`scalar deleting destructor' | Menu.obj | fnv360_0822_retail, vtable, medium
-void* C_00bfcfb0::FUN_00bfcfb0(unsigned char f)
+void* C_00bfcfb0::NiTArray_ScalarDeletingDestructor_40(unsigned char f)
 {
     vt = &DAT_00eaa918;
     FUN_0089e890(f4);

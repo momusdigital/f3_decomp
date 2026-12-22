@@ -616,7 +616,7 @@ extern unsigned char _DAT_010996bc;
 extern unsigned char _DAT_010996ac;
 extern unsigned char _DAT_01099698;
 unsigned int __cdecl NiGetViewerString_2(unsigned int);
-unsigned int __cdecl NiGetViewerString_7(const unsigned char*, unsigned int);
+unsigned int __cdecl NiGetViewerString_9(const unsigned char*, unsigned int);
 
 struct BinaryStreamPosition
 {
@@ -626,8 +626,8 @@ struct BinaryStreamPosition
     unsigned short unk0A;
     unsigned short unk0C;
     unsigned short unk0E;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, unsigned int*);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, unsigned int*);
 };
 struct BSplineBaseCalls : NiBSplineInterpolator
 {
@@ -652,27 +652,27 @@ void BSplineTransformLoad::LoadBSplineTransform(NiStream& stream)
     unsigned int value = NiGetViewerString_2(_DAT_011f3fe4);
     unsigned int index = pos.unk0A;
     if (index >= pos.unk08)
-        pos.NiTArray_SetSize_3(index + pos.unk0E);
-    pos.NiTArray_SetAt(index, &value);
+        pos.NiTArray_SetSize(index + pos.unk0E);
+    pos.NiTArray_SetAt_4(index, &value);
 
     reinterpret_cast<QuatLoadCalls&>(m_kTransform).NiQuatTransform_GetViewerStrings(stream);
-    value = NiGetViewerString_7(&_DAT_010996bc, m_uiTranslationHandle);
+    value = NiGetViewerString_9(&_DAT_010996bc, m_uiTranslationHandle);
     index = pos.unk0A;
     if (index >= pos.unk08)
-        pos.NiTArray_SetSize_3(index + pos.unk0E);
-    pos.NiTArray_SetAt(index, &value);
+        pos.NiTArray_SetSize(index + pos.unk0E);
+    pos.NiTArray_SetAt_4(index, &value);
 
-    value = NiGetViewerString_7(&_DAT_010996ac, m_uiRotationHandle);
+    value = NiGetViewerString_9(&_DAT_010996ac, m_uiRotationHandle);
     index = pos.unk0A;
     if (index >= pos.unk08)
-        pos.NiTArray_SetSize_3(index + pos.unk0E);
-    pos.NiTArray_SetAt(index, &value);
+        pos.NiTArray_SetSize(index + pos.unk0E);
+    pos.NiTArray_SetAt_4(index, &value);
 
-    value = NiGetViewerString_7(&_DAT_01099698, m_uiScaleHandle);
+    value = NiGetViewerString_9(&_DAT_01099698, m_uiScaleHandle);
     index = pos.unk0A;
     if (index >= pos.unk08)
-        pos.NiTArray_SetSize_3(index + pos.unk0E);
-    pos.NiTArray_SetAt(index, &value);
+        pos.NiTArray_SetSize(index + pos.unk0E);
+    pos.NiTArray_SetAt_4(index, &value);
 }
 
 extern float g_fInitA;

@@ -442,23 +442,23 @@ struct Quat { float w, x, y, z; int NiQuaternion_GetViewerString(const char* n);
 struct Vec3 { float x, y, z; int FUN_00823dc0(const char* n); };
 struct Obj { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c; float unk20, unk24, unk28, unk2c, unk30, unk34, unk38; void bhkRigidBodyT_GetViewerStrings(Arr* a); };
 struct Stream : Arr {
-    void NiTArray_SetSize_4(unsigned int n);
-    void NiTArray_SetAt_5(unsigned int idx, int* v);
+    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetAt_4(unsigned int idx, int* v);
     void Add(int v) {
         unsigned int n = unk0a;
-        if (n >= unk08) NiTArray_SetSize_4(n + unk0e);
-        NiTArray_SetAt_5(n, &v);
+        if (n >= unk08) NiTArray_SetSize(n + unk0e);
+        NiTArray_SetAt_4(n, &v);
     }
 };
 struct Thing { int bhkRigidBody_GetViewerStrings(Stream* s); };
-int __cdecl NiGetViewerString_3(int);
+int __cdecl FUN_00847b50(int);
 // pdb: bhkRigidBodyT::GetViewerStrings | bhkRigidBodyT.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
 void Obj::bhkRigidBodyT_GetViewerStrings(Arr* a)
 {
     Stream* s = (Stream*)a;
     ((Thing*)this)->bhkRigidBody_GetViewerStrings(s);
-    s->Add(NiGetViewerString_3(DAT_010f33b4));
+    s->Add(FUN_00847b50(DAT_010f33b4));
     Quat q; q.x = unk20; q.y = unk24; q.z = unk28; q.w = unk2c;
     Vec3 v; v.x = unk30 * DAT_00db88e8; v.y = unk34 * DAT_00db88e8; v.z = unk38 * DAT_00db88e8;
     s->Add(q.NiQuaternion_GetViewerString("Local Rot"));
@@ -755,8 +755,8 @@ struct Out {
     void SetAt(int idx, void* const& v);
 };
 struct Vec3 { float x; float y; float z; void* FUN_00823dc0(char* s); };
-void* __cdecl NiGetViewerString_3(void* a);
-void* __cdecl NiGetViewerString_5(const char* s, int n);
+void* __cdecl FUN_00847b50(void* a);
+void* __cdecl NiGetViewerString_8(const char* s, int n);
 void* __cdecl FUN_00847dd0(char* s, float f);
 int __cdecl FUN_00403230(char* buf, int n, const char* fmt, int i);
 
@@ -779,10 +779,10 @@ static inline void Push(Out* o, void* v)
 void Dump::bhkMultiSphereShape_GetViewerStrings(Out* o)
 {
     FUN_0090c3e0(o);
-    void* t = NiGetViewerString_3(DAT_010f33c8);
+    void* t = FUN_00847b50(DAT_010f33c8);
     Push(o, t);
     int count = (this && inner) ? inner->count : 0;
-    t = NiGetViewerString_5("Num Spheres", count);
+    t = NiGetViewerString_8("Num Spheres", count);
     Push(o, t);
     if (this && inner) {
         Entry* p = inner->entries;
@@ -1360,7 +1360,7 @@ public:
     int unk04;
     int unk08;
     void FUN_00cb1600(void* buf, int size);
-    hkOstreamD734& hkOstream_OperatorShiftLeft_2(const char* text);
+    hkOstreamD734& hkOstream_OperatorShiftLeft_3(const char* text);
     void FUN_00cc00e0();
 };
 
@@ -1381,7 +1381,7 @@ void __cdecl FUN_00932f00()
     int assertBuf[128];
     hkOstreamD734 ostr;
     ostr.FUN_00cb1600(assertBuf, sizeof(assertBuf));
-    ostr.hkOstream_OperatorShiftLeft_2("This function should never be called.");
+    ostr.hkOstream_OperatorShiftLeft_3("This function should never be called.");
     DAT_01268360->message(3, 0x2d9a6f3e, (const char*)assertBuf,
                           ".\\hkCompat_hk510r1_hk550b1.cpp", 0xc0);
     ostr.FUN_00cc00e0();
@@ -1969,11 +1969,11 @@ void __cdecl FUN_00934a90(void* oldObj, void* newObj)
 // @f3 0x00931cf0
 namespace f3m_00931cf0 {
 namespace Append312{
-struct Array312{void*vtable;void**data;unsigned short capacity,size,unk0c,grow;void NiTArray_SetSize_4(unsigned int);void NiTArray_SetAt_5(unsigned int,void*const&);};
-void __stdcall FUN_0090e750(Array312*);void* __cdecl NiGetViewerString_3(void*);extern void* DAT_010f3430;
+struct Array312{void*vtable;void**data;unsigned short capacity,size,unk0c,grow;void NiTArray_SetSize(unsigned int);void NiTArray_SetAt_4(unsigned int,void*const&);};
+void __stdcall FUN_0090e750(Array312*);void* __cdecl FUN_00847b50(void*);extern void* DAT_010f3430;
 // pdb: bhkCollisionBox::GetViewerStrings | bhkCollisionBox.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apStrings
-void __stdcall FUN_00931cf0(Array312*array){FUN_0090e750(array);void*value=NiGetViewerString_3(DAT_010f3430);unsigned int size=array->size;if(size>=array->capacity)array->NiTArray_SetSize_4(size+array->grow);array->NiTArray_SetAt_5(size,value);}
+void __stdcall FUN_00931cf0(Array312*array){FUN_0090e750(array);void*value=FUN_00847b50(DAT_010f3430);unsigned int size=array->size;if(size>=array->capacity)array->NiTArray_SetSize(size+array->grow);array->NiTArray_SetAt_4(size,value);}
 }
 }   // namespace f3m_00931cf0
 
@@ -2173,11 +2173,11 @@ void Obj9302a0::bhkLiquidAction_Init(n9302a0::Src* s)
 // @f3 0x00929e70
 namespace f3m_00929e70 {
 namespace Append334{
-struct Array334{void*vtable;void**data;unsigned short capacity,size,unk0c,grow;void NiTArray_SetSize_4(unsigned int);void NiTArray_SetAt_5(unsigned int,void*const&);};
-void __stdcall FUN_008f9880(Array334*);void* __cdecl NiGetViewerString_3(void*);extern void* DAT_010f33bc;
+struct Array334{void*vtable;void**data;unsigned short capacity,size,unk0c,grow;void NiTArray_SetSize(unsigned int);void NiTArray_SetAt_4(unsigned int,void*const&);};
+void __stdcall FUN_008f9880(Array334*);void* __cdecl FUN_00847b50(void*);extern void* DAT_010f33bc;
 // pdb: bhkSPCollisionObject::AddViewerStrings | bhkSPCollisionObject.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apStrings
-void __stdcall FUN_00929e70(Array334*array){FUN_008f9880(array);void*value=NiGetViewerString_3(DAT_010f33bc);unsigned int size=array->size;if(size>=array->capacity)array->NiTArray_SetSize_4(size+array->grow);array->NiTArray_SetAt_5(size,value);}
+void __stdcall FUN_00929e70(Array334*array){FUN_008f9880(array);void*value=FUN_00847b50(DAT_010f33bc);unsigned int size=array->size;if(size>=array->capacity)array->NiTArray_SetSize(size+array->grow);array->NiTArray_SetAt_4(size,value);}
 }
 }   // namespace f3m_00929e70
 
@@ -2396,7 +2396,7 @@ struct Object;
 struct Table { void* slot00; void* slot04; void (__thiscall *Free)(Object*,void*); };
 struct Object {
  Table* vtable; void* data; unsigned int size,capacity;
- void BSSimpleArray__DestructItems_2(void*,unsigned int);
+ void BSSimpleArray__DestructItems(void*,unsigned int);
  Object* FUN_0092d610(unsigned char);
 };
 // pdb: BSSimpleArray<NiPointer<bhkRagdollTemplateData>,1024>::`scalar deleting destructor' | bhkRagdollTemplate.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
@@ -2404,7 +2404,7 @@ Object* Object::FUN_0092d610(unsigned char flags) {
  void* oldData=data;
  vtable=reinterpret_cast<Table*>(&DAT_00e3714c);
  if(oldData) {
-  BSSimpleArray__DestructItems_2(oldData,size);
+  BSSimpleArray__DestructItems(oldData,size);
   vtable->Free(this,data);
   data=0; capacity=0; size=0;
  }
@@ -2512,18 +2512,18 @@ void FUN_00931740_Object::hkpWorldObject_addProperty(int key, int value3, int va
 extern void* DAT_010f335c;
 namespace f3m_00922500 {
 namespace task0915 {
-struct StrArr {void* field00;void* field04; unsigned short capacity,size,field0c,grow; void NiTArray_SetSize_4(unsigned int); void NiTArray_SetAt_5(unsigned int,char*&);};
+struct StrArr {void* field00;void* field04; unsigned short capacity,size,field0c,grow; void NiTArray_SetSize(unsigned int); void NiTArray_SetAt_4(unsigned int,char*&);};
 void __stdcall bhkBvTreeShape_GetViewerStrings(StrArr*);
-char* __cdecl NiGetViewerString_3(void*);
+char* __cdecl FUN_00847b50(void*);
 // pdb: bhkTriSampledHeightFieldBvTreeShape::GetViewerStrings | bhkTriSampledHeightFieldBvTreeShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apStrings
 void __stdcall FUN_00922500(StrArr* a) {
  bhkBvTreeShape_GetViewerStrings(a);
- char* s=NiGetViewerString_3(DAT_010f335c);
+ char* s=FUN_00847b50(DAT_010f335c);
  unsigned int i=a->size;
  unsigned int n=a->capacity;
- if(i>=n) a->NiTArray_SetSize_4(a->grow+i);
- a->NiTArray_SetAt_5(i,s);
+ if(i>=n) a->NiTArray_SetSize(a->grow+i);
+ a->NiTArray_SetAt_4(i,s);
 }
 }
 }   // namespace f3m_00922500
@@ -2646,16 +2646,16 @@ struct FUN_0092d5d0
     unsigned int m_uiItemCount;
     unsigned int m_pRayCursor;
 
-    void BSSimpleArray__DestructItems_2(void* items, unsigned int count);
+    void BSSimpleArray__DestructItems(void* items, unsigned int count);
 };
-// Destructor that releases the m_items array via BSSimpleArray__DestructItems_2 and releaseItem, then nulls m_items and the two counters.
+// Destructor that releases the m_items array via BSSimpleArray__DestructItems and releaseItem, then nulls m_items and the two counters.
 // @fnv 0x00cbadb0
 // pdb: BSSimpleArray<NiPointer<bhkRagdollTemplateData>,1024>::~BSSimpleArray<NiPointer<bhkRagdollTemplateData>,1024> | bhkRagdollTemplate.obj | fnv360_0822_retail, objrun_open, low
 FUN_0092d5d0::~FUN_0092d5d0()
 {
     if (m_items)
     {
-        BSSimpleArray__DestructItems_2(m_items, m_uiItemCount);
+        BSSimpleArray__DestructItems(m_items, m_uiItemCount);
         reinterpret_cast<FUN_00cbadb0_Dispatch*>(this)->releaseItem(m_items);
         m_items = 0;
         m_pRayCursor = 0;
@@ -3174,7 +3174,7 @@ namespace f3m_0093cd80 {
 struct Ref93cd80 {
     int unk00;
     int unk04;
-    void hkClassMemberAccessor_Constructor_2(int first, int second, const char* name);
+    void hkClassMemberAccessor_Constructor_3(int first, int second, const char* name);
     bool* FUN_0093d640(bool* out);
     float* FUN_0093d6a0(int index);
 };
@@ -3188,7 +3188,7 @@ struct Pair93cd80 {
 void __cdecl FUN_0093cd80(int unused, Pair93cd80* pair)
 {
     Ref93cd80 ref;
-    ref.hkClassMemberAccessor_Constructor_2(pair->first, pair->second, "contactRestingVelocity");
+    ref.hkClassMemberAccessor_Constructor_3(pair->first, pair->second, "contactRestingVelocity");
     if (*ref.FUN_0093d640((bool*)&pair))
         *ref.FUN_0093d6a0(0) = DAT_0104da48;
 }
@@ -3278,12 +3278,12 @@ struct Map922b {
     __int64* m_table;
     int m_flags;
     int m_mask;
-    int hkMapBase_findKey(unsigned __int64 key);
+    int hkMapBase_findKey_2(unsigned __int64 key);
 };
 
 // pdb: hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::findKey | hkMap.obj | fnv360_0822_retail, call_gap, high
 // pdb params: key
-int Map922b::hkMapBase_findKey(unsigned __int64 key)
+int Map922b::hkMapBase_findKey_2(unsigned __int64 key)
 {
     unsigned __int64 i;
     for (i = ((key >> 4) * 2654435761U) & m_mask; m_table[i] != -1; i = (i + 1) & m_mask)
@@ -4671,8 +4671,8 @@ void __cdecl FUN_00934270()
 namespace f3m_0092c060 {
 struct ConstraintSource {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; float unk20; float unk24; float unk28; float unk2C; float unk30; float unk34; float unk38; float unk3C; int unk40,unk44,unk48,unk4C;float unk50,unk54;};
 struct ConstraintOutput {int unk00,unk04,unk08,unk0C;float unk10; float unk14; float unk18; float unk1C; float unk20; float unk24; float unk28; float unk2C; float unk30; float unk34; };
-struct ConstraintOwner {int unk00,unk04;ConstraintSource* data;void bhkLiquidAction_CopyCinfo(ConstraintOutput*);void bhkOrientHingedBodyAction_CopyCinfo(ConstraintOutput*);};
-void ConstraintOwner::bhkOrientHingedBodyAction_CopyCinfo(ConstraintOutput* out){bhkLiquidAction_CopyCinfo(out);ConstraintSource* source=this?data:0;out->unk10=source->unk20;out->unk14=source->unk24;out->unk18=source->unk28;out->unk1C=source->unk2C;out->unk20=source->unk30;out->unk24=source->unk34;out->unk28=source->unk38;out->unk2C=source->unk3C;out->unk30=source->unk50;out->unk34=source->unk54;}
+struct ConstraintOwner {int unk00,unk04;ConstraintSource* data;void bhkLiquidAction_CopyCinfo(ConstraintOutput*);void bhkOrientHingedBodyAction_CopyCinfo_2(ConstraintOutput*);};
+void ConstraintOwner::bhkOrientHingedBodyAction_CopyCinfo_2(ConstraintOutput* out){bhkLiquidAction_CopyCinfo(out);ConstraintSource* source=this?data:0;out->unk10=source->unk20;out->unk14=source->unk24;out->unk18=source->unk28;out->unk1C=source->unk2C;out->unk20=source->unk30;out->unk24=source->unk34;out->unk28=source->unk38;out->unk2C=source->unk3C;out->unk30=source->unk50;out->unk34=source->unk54;}
 }   // namespace f3m_0092c060
 
 // @f3 0x00935fc0
@@ -6359,11 +6359,11 @@ void Map::FUN_00922680(){int n=hashMod+1;Clear(n*2);count&=0x80000000u;}
 
 // @f3 0x0092f170
 namespace f3m_0092f170 {
-struct Array {void FUN_00922d30(int);void hkMapBase_insert(int,int);};
+struct Array {void hkMapBase_remove_3(int);void hkMapBase_insert(int,int);};
 struct Owner {unsigned int unk00,unk04;Array values;void hkDefaultError_setEnabled(int,bool);};
 // pdb: hkDefaultError::setEnabled | hkDefaultError.obj | fnv360_0822_retail, vtable, medium
 // pdb params: id, enabled
-void Owner::hkDefaultError_setEnabled(int count,bool fast){if(fast)values.FUN_00922d30(count);else values.hkMapBase_insert(count,1);}
+void Owner::hkDefaultError_setEnabled(int count,bool fast){if(fast)values.hkMapBase_remove_3(count);else values.hkMapBase_insert(count,1);}
 }   // namespace f3m_0092f170
 
 // @f3 0x0092b3f0
@@ -6386,11 +6386,11 @@ struct NiStream {void NiStream_ReadLinkID_2();};
 
 struct Result {unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;unsigned int unk30;unsigned int unk34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;void* value48;};
 
-struct Object {virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual void f16();virtual void f17();virtual void f18();virtual void f19();virtual void f20();virtual void f21();virtual void f22();virtual void f23();virtual void f24();virtual void f25();virtual void f26();virtual void f27();virtual void f28();virtual void f29();virtual void f30();virtual void f31();virtual void f32();virtual void f33();virtual void f34();virtual void f35();virtual void f36();virtual void f37();virtual void f38();virtual void f39();virtual void f40();virtual void f41();virtual void f42();virtual void f43();virtual void f44();virtual Result* Resolve(int*);void bhkSerializable_LoadBinary(NiStream*);void bhkCharacterProxy_LoadBinary(NiStream*);};
+struct Object {virtual void f0();virtual void f1();virtual void f2();virtual void f3();virtual void f4();virtual void f5();virtual void f6();virtual void f7();virtual void f8();virtual void f9();virtual void f10();virtual void f11();virtual void f12();virtual void f13();virtual void f14();virtual void f15();virtual void f16();virtual void f17();virtual void f18();virtual void f19();virtual void f20();virtual void f21();virtual void f22();virtual void f23();virtual void f24();virtual void f25();virtual void f26();virtual void f27();virtual void f28();virtual void f29();virtual void f30();virtual void f31();virtual void f32();virtual void f33();virtual void f34();virtual void f35();virtual void f36();virtual void f37();virtual void f38();virtual void f39();virtual void f40();virtual void f41();virtual void f42();virtual void f43();virtual void f44();virtual Result* Resolve(int*);void bhkSerializable_LoadBinary(NiStream*);void bhkCharacterProxy_LoadBinary_2(NiStream*);};
 
 // pdb: bhkCharacterProxy::LoadBinary | bhkCharacterProxy.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: arStream
-void Object::bhkCharacterProxy_LoadBinary(NiStream* stream){stream->NiStream_ReadLinkID_2();bhkSerializable_LoadBinary(stream);int tmp;Result* result=Resolve(&tmp);if(result)result->value48=0;}
+void Object::bhkCharacterProxy_LoadBinary_2(NiStream* stream){stream->NiStream_ReadLinkID_2();bhkSerializable_LoadBinary(stream);int tmp;Result* result=Resolve(&tmp);if(result)result->value48=0;}
 
 }   // namespace f3m_0092aa80
 
@@ -6651,8 +6651,8 @@ struct FUN_009303a0_Stream
     unsigned short unk0C;
     unsigned short unk0E;
 
-    void NiTArray_SetSize_4(unsigned int count);
-    void NiTArray_SetAt_5(unsigned int index, int* value);
+    void NiTArray_SetSize(unsigned int count);
+    void NiTArray_SetAt_4(unsigned int index, int* value);
 };
 
 struct FUN_009303a0_Data
@@ -6666,7 +6666,7 @@ struct FUN_009303a0_Data
 };
 
 
-int __cdecl NiGetViewerString_3(int value);
+int __cdecl FUN_00847b50(int value);
 
 class FUN_009303a0_Obj
 {
@@ -6683,15 +6683,15 @@ void FUN_009303a0_Obj::bhkLiquidAction_GetViewerStrings(int param)
     FUN_009303a0_Stream* stream = (FUN_009303a0_Stream*)param;
 
     bhkUnaryAction_GetViewerStrings(stream);
-    int value = NiGetViewerString_3(DAT_010f3410);
+    int value = FUN_00847b50(DAT_010f3410);
 
     unsigned int index = stream->unk0A;
     unsigned int count = stream->unk08;
 
     if (index >= count)
-        stream->NiTArray_SetSize_4((unsigned int)stream->unk0E + index);
+        stream->NiTArray_SetSize((unsigned int)stream->unk0E + index);
 
-    stream->NiTArray_SetAt_5(index, &value);
+    stream->NiTArray_SetAt_4(index, &value);
 
     FUN_009303a0_Data data;
     data.zero0 = 0;
@@ -7963,7 +7963,7 @@ struct Node92 {
 
 struct Map92 {
     void FUN_00bea7b0(void* key, void** out);
-    void NiTMapBase_SetAt_4(void* key, Node92* node);
+    void NiTMapBase_SetAt_11(void* key, Node92* node);
 };
 
 extern Map92 DAT_00f7b6a8;
@@ -7986,7 +7986,7 @@ void Owner92::FUN_0092f910(void* arg)
     Node92* node = (Node92*)arg;
     if (node == 0) {
         node = new Node92;
-        DAT_00f7b6a8.NiTMapBase_SetAt_4(f10, node);
+        DAT_00f7b6a8.NiTMapBase_SetAt_11(f10, node);
         if (node == 0) return;
     }
     arg = this;
@@ -8032,7 +8032,7 @@ void __cdecl FUN_0093e480(void* a, const char* fa, void* b, const char* fb);
 struct Arr { void** data; int size; };
 struct DArr { float* data; int size; };
 struct Member { char pad[0x12]; unsigned short offset; };
-struct Klass { Member* hkClass_getMemberByName(); };
+struct Klass { Member* hkClass_getMemberByName_2(); };
 struct R1 { Klass* FUN_0093d890(); };
 struct Listener { virtual void v0(); virtual void v1(); virtual void v2(); virtual void Add(void* p); };
 struct Acc {
@@ -8060,7 +8060,7 @@ void __cdecl FUN_0093d310(void* from, void* to, n93d310::Listener* l)
     Alloc* al = FUN_00d9b080(n93d310::DAT_010f3170);
     dst->data = al->FUN_008f6f60(n * 0x30, 0x3b);
     l->Add(dst->data);
-    unsigned int off = a.FUN_0093d790("initialTransform")->FUN_0093d890()->hkClass_getMemberByName()->offset;
+    unsigned int off = a.FUN_0093d790("initialTransform")->FUN_0093d890()->hkClass_getMemberByName_2()->offset;
     for (int i = 0; i < src->size; i++)
     {
         const float* s = (const float*)((char*)src->data[i] + off);
@@ -8078,12 +8078,12 @@ struct Vec3_931450 { float x, y, z; int FUN_00823dc0(const char* n); };
 struct Stream_931450 {
     int unk00; int unk04;
     unsigned short unk08; unsigned short unk0a; unsigned short unk0c; unsigned short unk0e;
-    void NiTArray_SetSize_4(unsigned int n);
-    void NiTArray_SetAt_5(unsigned int idx, int* v);
+    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetAt_4(unsigned int idx, int* v);
     void Add(int v) {
         unsigned int n = unk0a;
-        if (n >= unk08) NiTArray_SetSize_4(n + unk0e);
-        NiTArray_SetAt_5(n, &v);
+        if (n >= unk08) NiTArray_SetSize(n + unk0e);
+        NiTArray_SetAt_4(n, &v);
     }
 };
 struct HingeData_931450 {
@@ -9099,12 +9099,12 @@ struct Map {
     unsigned __int64* m_table;
     int m_count;
     int m_mask;
-    void hkMapBase_remove(int index);
+    void hkMapBase_remove_2(int index);
 };
 
 // pdb: hkMapBase<unsigned __int64,unsigned __int64,hkMapOperations<unsigned __int64> >::remove | hkMap.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: it
-void Map::hkMapBase_remove(int index)
+void Map::hkMapBase_remove_2(int index)
 {
     unsigned __int64 i = index;
     --m_count;
@@ -9149,12 +9149,12 @@ struct V3 { float x, y, z; };
 struct Arr { int unk00; int unk04; unsigned short unk08; unsigned short unk0a; unsigned short unk0c; unsigned short unk0e; };
 struct Vec3 { float x, y, z; int FUN_00823dc0(const char* n); };
 struct Stream : Arr {
-    void NiTArray_SetSize_4(unsigned int n);
-    void NiTArray_SetAt_5(unsigned int idx, int* v);
+    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetAt_4(unsigned int idx, int* v);
     void Add(int v) {
         unsigned int n = unk0a;
-        if (n >= unk08) NiTArray_SetSize_4(n + unk0e);
-        NiTArray_SetAt_5(n, &v);
+        if (n >= unk08) NiTArray_SetSize(n + unk0e);
+        NiTArray_SetAt_4(n, &v);
     }
 };
 struct Inner { V3* FUN_0091dd60(); V3* hkpCharacterProxy_getLinearVelocity(); };
@@ -9164,13 +9164,13 @@ struct Obj {
     int bhkSerializable_GetViewerStrings(Stream* s);
     void bhkCharacterProxy_GetViewerStrings(Stream* s);
 };
-int __cdecl NiGetViewerString_3(int);
+int __cdecl FUN_00847b50(int);
 // pdb: bhkCharacterProxy::GetViewerStrings | bhkCharacterProxy.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apStrings
 void Obj::bhkCharacterProxy_GetViewerStrings(Stream* s)
 {
     bhkSerializable_GetViewerStrings(s);
-    s->Add(NiGetViewerString_3(DAT_010f33d4));
+    s->Add(FUN_00847b50(DAT_010f33d4));
     V3* p = (this && unk08) ? unk08->FUN_0091dd60() : &DAT_01092a50;
     Vec3 v;
     v.x = p->x * DAT_00db88e8; v.y = p->y * DAT_00db88e8; v.z = p->z * DAT_00db88e8;
@@ -9434,7 +9434,7 @@ struct CopyClass
 {
     int hkClass_getNumMembers_2();
     CopyMember* hkClass_getMember_2(int index);
-    CopyMember* hkClass_getMemberByName(const char* name);
+    CopyMember* hkClass_getMemberByName_2(const char* name);
 };
 
 struct CopyObject
@@ -9462,7 +9462,7 @@ void FUN_0093ba60(CopyObject* dst, CopyObject* src)
     {
         CopyMember* mem = dstClass->hkClass_getMember_2(i);
         const char* name = mem->m_name;
-        CopyMember* other = srcClass->hkClass_getMemberByName(name);
+        CopyMember* other = srcClass->hkClass_getMemberByName_2(name);
         if (other == 0)
             continue;
         if (mem->m_type != other->m_type)
@@ -11856,8 +11856,8 @@ namespace Small551 {
 struct Heap {void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;extern float DAT_00dbe1e0,DAT_00dbe8fc;
 struct Vector {float x,y,z,w;};
 struct Node {unsigned unk00,unk04,unk08,unk0c;Vector a,b;float scale,other;unsigned unk38,unk3c;};
-struct Owner {unsigned unk00,unk04;void* source;Node* node;void bhkOrientHingedBodyAction_CopyCinfo(Node*);Node* bhkOrientHingedBodyAction_CreateCinfo(bool*);};
-Node* Owner::bhkOrientHingedBodyAction_CreateCinfo(bool* created){if(!node){unsigned char* raw=(unsigned char*)DAT_01090a78.MemoryManager_Allocate(sizeof(Node)+16);double scale=DAT_00dbe1e0;unsigned char low=(unsigned char)(unsigned)raw;low&=15;unsigned char padding=16;padding-=low;raw+=padding;raw[-1]=padding;Node* p=(Node*)raw;p->unk00=0;p->unk04=0;p->scale=scale;p->other=DAT_00dbe8fc;p->a.x=p->a.y=p->a.z=p->a.w=0.0f;p->b.x=p->b.y=p->b.z=p->b.w=0.0f;node=p;if(source)bhkOrientHingedBodyAction_CopyCinfo(p);*created=true;}else *created=false;return node;}
+struct Owner {unsigned unk00,unk04;void* source;Node* node;void bhkOrientHingedBodyAction_CopyCinfo_2(Node*);Node* bhkOrientHingedBodyAction_CreateCinfo(bool*);};
+Node* Owner::bhkOrientHingedBodyAction_CreateCinfo(bool* created){if(!node){unsigned char* raw=(unsigned char*)DAT_01090a78.MemoryManager_Allocate(sizeof(Node)+16);double scale=DAT_00dbe1e0;unsigned char low=(unsigned char)(unsigned)raw;low&=15;unsigned char padding=16;padding-=low;raw+=padding;raw[-1]=padding;Node* p=(Node*)raw;p->unk00=0;p->unk04=0;p->scale=scale;p->other=DAT_00dbe8fc;p->a.x=p->a.y=p->a.z=p->a.w=0.0f;p->b.x=p->b.y=p->b.z=p->b.w=0.0f;node=p;if(source)bhkOrientHingedBodyAction_CopyCinfo_2(p);*created=true;}else *created=false;return node;}
 }
 
 }   // namespace f3m_0092c3b0

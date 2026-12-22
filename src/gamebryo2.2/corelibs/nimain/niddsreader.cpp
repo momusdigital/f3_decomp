@@ -329,8 +329,8 @@ struct ClsImage
     unsigned int* m_p5c;
     int i60;
     int m_64;
-    ClsImage* NiPixelData_Constructor(int w, int h, NiPixelFormat* fmt, int a, int b);
-    void NiPointer_OperatorAssign(ClsSub* sub);
+    ClsImage* NiPixelData_Constructor_2(int w, int h, NiPixelFormat* fmt, int a, int b);
+    void NiPointer_OperatorAssign_7(ClsSub* sub);
 };
 extern void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 extern void __cdecl FUN_00aa10f0(void* p);
@@ -430,7 +430,7 @@ ClsImage* ClsReader::ReadImage(ClsStream* stream, ClsImage* image)
         if (pImageMem != 0)
         {
             result = ((ClsImage*)pImageMem)
-                         ->NiPixelData_Constructor((int)(unsigned short)w10e, (int)(unsigned short)w110, &m_eFormat, 1, 1);
+                         ->NiPixelData_Constructor_2((int)(unsigned short)w10e, (int)(unsigned short)w110, &m_eFormat, 1, 1);
         }
         else
         {
@@ -450,7 +450,7 @@ ClsImage* ClsReader::ReadImage(ClsStream* stream, ClsImage* image)
         {
             sub = 0;
         }
-        image->NiPointer_OperatorAssign(sub);
+        image->NiPointer_OperatorAssign_7(sub);
     }
     if (m_pRayCursor < (unsigned int)count)
     {
@@ -534,7 +534,7 @@ inline void ReadBinaryValue(NiBinaryStream& kStream, unsigned int& uiValue)
     NiBinaryStreamLoad(kStream, &uiValue, 1);
 }
 
-void __cdecl NiStreamLoadBinary(NiBinaryStream& kStream, unsigned int& uiValue);
+void __cdecl NiStreamLoadBinary_5(NiBinaryStream& kStream, unsigned int& uiValue);
 NiPixelFormat __cdecl CreateFromMasks(unsigned int uiBitsPerPixel, unsigned int uiRedMask, unsigned int uiGreenMask,
                                       unsigned int uiBlueMask, unsigned int uiAlphaMask);
 
@@ -699,11 +699,11 @@ bool NiDDSReader::NiDDSReader_ReadHeader(NiBinaryStream& kIst, unsigned int& uiW
         unsigned int uiGBitMask;
         unsigned int uiBBitMask;
         unsigned int uiABitMask;
-        NiStreamLoadBinary(kIst, uiRGBBitCount);
-        NiStreamLoadBinary(kIst, uiRBitMask);
-        NiStreamLoadBinary(kIst, uiGBitMask);
-        NiStreamLoadBinary(kIst, uiBBitMask);
-        NiStreamLoadBinary(kIst, uiABitMask);
+        NiStreamLoadBinary_5(kIst, uiRGBBitCount);
+        NiStreamLoadBinary_5(kIst, uiRBitMask);
+        NiStreamLoadBinary_5(kIst, uiGBitMask);
+        NiStreamLoadBinary_5(kIst, uiBBitMask);
+        NiStreamLoadBinary_5(kIst, uiABitMask);
         if (!(uiPFFlags & 0x1))
             uiABitMask = 0;
         if (!IsValidBitDepth(uiRBitMask, uiGBitMask, uiBBitMask, uiABitMask, uiRGBBitCount))
@@ -722,7 +722,7 @@ bool NiDDSReader::NiDDSReader_ReadHeader(NiBinaryStream& kIst, unsigned int& uiW
     }
 
     unsigned int uiCaps1;
-    NiStreamLoadBinary(kIst, uiCaps1);
+    NiStreamLoadBinary_5(kIst, uiCaps1);
     if (!(uiCaps1 & 0x8) && !(uiCaps1 & 0x401000))
     {
         Unlock();
@@ -730,7 +730,7 @@ bool NiDDSReader::NiDDSReader_ReadHeader(NiBinaryStream& kIst, unsigned int& uiW
     }
 
     unsigned int uiCaps2;
-    NiStreamLoadBinary(kIst, uiCaps2);
+    NiStreamLoadBinary_5(kIst, uiCaps2);
     if (uiCaps2 & 0x200000)
     {
         Unlock();

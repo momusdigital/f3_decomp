@@ -10,7 +10,7 @@ extern P_005cbfb0 DAT_01090a78;
 
 // pdb: NiTMap<unsigned int,NiPointer<ReferenceObstacleArray> >::DeleteItem | NavMeshObstacleManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkItem
-void __stdcall NiTMap_DeleteItem(O_005cbfb0* o)
+void __stdcall NiTMap_DeleteItem_5(O_005cbfb0* o)
 {
     RC_005cbfb0** pp = &o->sp;
     RC_005cbfb0* p = *pp;

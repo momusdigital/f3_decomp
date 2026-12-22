@@ -723,10 +723,10 @@ struct StrArr
 
 extern char* DAT_011f4884;
 char* __cdecl NiGetViewerString_2(char* pName);
-char* __cdecl NiGetViewerString_5(const char* pName, unsigned short usValue);
-char* __cdecl NiGetViewerString(const char* pName, void* pValue);
-char* __cdecl NiGetViewerString_6(const char* pName, int iValue);
-char* __cdecl NiGetViewerString_3(const char* pName, unsigned char ucValue);
+char* __cdecl NiGetViewerString_7(const char* pName, unsigned short usValue);
+char* __cdecl NiGetViewerString_11(const char* pName, void* pValue);
+char* __cdecl NiGetViewerString_8(const char* pName, int iValue);
+char* __cdecl NiGetViewerString_5(const char* pName, unsigned char ucValue);
 
 struct BoundVal
 {
@@ -812,29 +812,29 @@ void GeomData::RegisterFields(StrArr* arr)
     char* pValue;
     pValue = NiGetViewerString_2(DAT_011f4884);
     AppendValue(arr, pValue);
-    pValue = NiGetViewerString_5("m_usVertices", m_usVertices);
+    pValue = NiGetViewerString_7("m_usVertices", m_usVertices);
     AppendValue(arr, pValue);
-    pValue = NiGetViewerString("m_pkVertex", m_pkVertex);
+    pValue = NiGetViewerString_11("m_pkVertex", m_pkVertex);
     AppendValue(arr, pValue);
-    pValue = NiGetViewerString("m_pkNormal", m_pkNormal);
+    pValue = NiGetViewerString_11("m_pkNormal", m_pkNormal);
     AppendValue(arr, pValue);
     int iNBTMethod = m_usTrianglePoints & 0xf000;
-    pValue = NiGetViewerString_6("NormalBinormalTangent", iNBTMethod);
+    pValue = NiGetViewerString_8("NormalBinormalTangent", iNBTMethod);
     AppendValue(arr, pValue);
     pValue = m_kBound.NiBound_GetViewerString("m_kBound");
     AppendValue(arr, pValue);
-    pValue = NiGetViewerString("m_pkColor", m_pkColor);
+    pValue = NiGetViewerString_11("m_pkColor", m_pkColor);
     AppendValue(arr, pValue);
     unsigned short usNumTextureSets = (unsigned short)(m_usTrianglePoints & 1);
-    pValue = NiGetViewerString_5("Num Texture Sets", usNumTextureSets);
+    pValue = NiGetViewerString_7("Num Texture Sets", usNumTextureSets);
     AppendValue(arr, pValue);
-    pValue = NiGetViewerString("m_pkTexture", m_pkTexture);
+    pValue = NiGetViewerString_11("m_pkTexture", m_pkTexture);
     AppendValue(arr, pValue);
-    pValue = NiGetViewerString_5("m_usDirtyFlags", m_usDirtyFlags);
+    pValue = NiGetViewerString_7("m_usDirtyFlags", m_usDirtyFlags);
     AppendValue(arr, pValue);
-    pValue = NiGetViewerString_3("m_ucKeepFlags", m_ucKeepFlags);
+    pValue = NiGetViewerString_5("m_ucKeepFlags", m_ucKeepFlags);
     AppendValue(arr, pValue);
-    pValue = NiGetViewerString_3("m_ucCompressFlags", m_ucCompressFlags);
+    pValue = NiGetViewerString_5("m_ucCompressFlags", m_ucCompressFlags);
     AppendValue(arr, pValue);
     AddObj* pAddObj = m_spAdd;
     if (pAddObj)
@@ -843,7 +843,7 @@ void GeomData::RegisterFields(StrArr* arr)
     }
     else
     {
-        pValue = NiGetViewerString_6("m_spAdditionalGeomData", 0);
+        pValue = NiGetViewerString_8("m_spAdditionalGeomData", 0);
         AppendValue(arr, pValue);
     }
 }
@@ -1240,7 +1240,7 @@ struct Owner
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiColorA::SaveBinary | NiGeometryData.obj | fnv360_0822_retail, call_gap_sim, low, conflict (skyrim: NiPoint2::SaveBinary)
 // pdb params: stream, pkValues, uiNumValues
-void __cdecl NiColorA_SaveBinary(Owner* pOwner, unsigned int pData, unsigned int a3)
+void __cdecl NiColorA_SaveBinary_2(Owner* pOwner, unsigned int pData, unsigned int a3)
 {
     Callable* pkCallable = pOwner->m_callable;
     for (unsigned int ui = 0; ui < 3; ++ui)
@@ -1682,7 +1682,7 @@ struct SaveStream : NiStream
     unsigned int FUN_00a634f0(NiObjectGroup* pkGroup);
 };
 
-void NiColorA_SaveBinary(SaveStream& kStream, NiPoint2* pkTexture, unsigned int ItemUpdateArray);
+void NiColorA_SaveBinary_2(SaveStream& kStream, NiPoint2* pkTexture, unsigned int ItemUpdateArray);
 
 // The bounding volume's saving entry point (declared on the real class).
 struct NiBoundSave : NiBound
@@ -1781,7 +1781,7 @@ void NiGeometryDataSave::NiGeometryData_SaveBinary(SaveStream& kStream)
 
     unsigned int uiTextureCount = m_usVertices * (m_usTrianglePoints & NiGeometryData::TEXTURE_SET_MASK);
     if (uiTextureCount && m_pkTexture && m_bVerticesDirty)
-        NiColorA_SaveBinary(kStream, m_pkTexture, uiTextureCount);
+        NiColorA_SaveBinary_2(kStream, m_pkTexture, uiTextureCount);
 
     SerializeValue(kStream, (unsigned short)(m_usDirtyFlags & 0x7000));
 

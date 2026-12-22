@@ -170,7 +170,7 @@ void PointWriterOwner::FUN_00bb0ce0(const StoredPoint3* source) {
 
 // @f3 0x00bbdcb0
 // name: inferred, medium confidence: std::fill
-void __cdecl std_fill_8(unsigned int* first, unsigned int* last, const unsigned int& value) {
+void __cdecl std_fill_9(unsigned int* first, unsigned int* last, const unsigned int& value) {
     for (; first != last; ++first) *first = value;
 }
 
@@ -334,7 +334,7 @@ void __stdcall FUN_00bbad10(Holder_bbad10* self)
 namespace f3m_00bb5830 {
 
 unsigned int __cdecl std_vector__Xlen();
-int __cdecl std_allocator_allocate_7(unsigned int count, unsigned int base);
+int __cdecl std_allocator_allocate_10(unsigned int count, unsigned int base);
 
 struct FUN_00bb5830_Obj {
     int unk00;
@@ -342,10 +342,10 @@ struct FUN_00bb5830_Obj {
     int unk08;
     int unk0C;
 
-    unsigned char __thiscall std_vector__Buy_4(unsigned int count);
+    unsigned char __thiscall std_vector__Buy_7(unsigned int count);
 };
 
-unsigned char __thiscall FUN_00bb5830_Obj::std_vector__Buy_4(unsigned int count) {
+unsigned char __thiscall FUN_00bb5830_Obj::std_vector__Buy_7(unsigned int count) {
     unsigned int base = 0;
 
     this->unk04 = 0;
@@ -358,7 +358,7 @@ unsigned char __thiscall FUN_00bb5830_Obj::std_vector__Buy_4(unsigned int count)
     if (count > 0x5555555)
         base = std_vector__Xlen();
 
-    int result = std_allocator_allocate_7(count, base);
+    int result = std_allocator_allocate_10(count, base);
     this->unk04 = result;
     this->unk08 = result;
     this->unk0C = count * 0x30 + result;
@@ -2558,7 +2558,7 @@ struct UIntVector {
  unsigned int capacity() const { return _Myfirst == 0 ? 0 : _Myend - _Myfirst; }
  void FUN_00bab240();
  unsigned int* FUN_00bab280(unsigned int*,unsigned int*,unsigned int*);
- bool std_vector__Buy(unsigned int);
+ bool std_vector__Buy_4(unsigned int);
  UIntVector& FUN_00bafd80(const UIntVector&);
 };
 // pdb: std::_Move<std::vector<unsigned short,std::allocator<unsigned short> > *,std::vector<unsigned short,std::allocator<unsigned short> > *> | IndexedGeometry.obj | fnv360_0822_retail, call_gap, low
@@ -2575,7 +2575,7 @@ UIntVector& UIntVector::FUN_00bafd80(const UIntVector& r) {
    _Mylast = FUN_00bab280(split,r._Mylast,_Mylast);
   } else {
    if (_Myfirst != 0) ::operator delete(_Myfirst);
-   if (std_vector__Buy(r.size())) _Mylast = FUN_00bab280(r._Myfirst,r._Mylast,_Myfirst);
+   if (std_vector__Buy_4(r.size())) _Mylast = FUN_00bab280(r._Myfirst,r._Mylast,_Myfirst);
   }
  }
  return *this;
@@ -2599,11 +2599,11 @@ struct UIntVector
     void FUN_00bab240();
     unsigned int* FUN_00bab280(unsigned int*, unsigned int*, unsigned int*);
     bool FUN_004315d0(unsigned int);
-    UIntVector& std_vector_OperatorAssign_6(const UIntVector& source);
+    UIntVector& std_vector_OperatorAssign_8(const UIntVector& source);
 };
 // pdb: std::vector<float,std::allocator<float> >::operator= | FrondEngine.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _Right
-UIntVector& UIntVector::std_vector_OperatorAssign_6(const UIntVector& source)
+UIntVector& UIntVector::std_vector_OperatorAssign_8(const UIntVector& source)
 {
     if (this != &source)
     {
@@ -2694,9 +2694,9 @@ namespace f3m_00bafc60 {
 class WordVector0590 : public std::vector<unsigned short>
 {
 public:
-    WordVector0590& std_vector_OperatorAssign(const WordVector0590& _Right);
+    WordVector0590& std_vector_OperatorAssign_3(const WordVector0590& _Right);
 };
-WordVector0590& WordVector0590::std_vector_OperatorAssign(const WordVector0590& _Right)
+WordVector0590& WordVector0590::std_vector_OperatorAssign_3(const WordVector0590& _Right)
 {
     if (this != &_Right)
     {
@@ -2733,8 +2733,8 @@ WordVector0590& WordVector0590::std_vector_OperatorAssign(const WordVector0590& 
 namespace f3m_00baf7f0 {
 void __cdecl FUN_00401010(void* memory);
 __declspec(noreturn) void __cdecl std_vector__Xlen();
-unsigned int* __cdecl FUN_00bbdbe0(unsigned int count, const void* hint);
-void __cdecl std_fill_8(unsigned int* first, unsigned int* last, const unsigned int& value);
+unsigned int* __cdecl std_allocator_allocate_13(unsigned int count, const void* hint);
+void __cdecl std_fill_9(unsigned int* first, unsigned int* last, const unsigned int& value);
 unsigned int* __cdecl FUN_00ba2d80(unsigned int* first, unsigned int* last, unsigned int* end);
 struct WordIterator580 { void* container; unsigned int* pointer; };
 struct WordVector580 {
@@ -2759,7 +2759,7 @@ void WordVector580::FUN_00baf7f0(WordIterator580 where, unsigned int count, cons
     else if (capacityValue < size() + count) {
         capacityValue = 0x3fffffffU - capacityValue / 2 < capacityValue ? 0 : capacityValue + capacityValue / 2;
         if (capacityValue < size() + count) capacityValue = size() + count;
-        unsigned int* newVector = FUN_00bbdbe0(capacityValue, 0);
+        unsigned int* newVector = std_allocator_allocate_13(capacityValue, 0);
         unsigned int* ptr = newVector;
         ptr = FUN_00bab280(first, where.pointer, newVector);
         ptr = std_vector__Ufill_2(ptr, count, temporary);
@@ -2773,12 +2773,12 @@ void WordVector580::FUN_00baf7f0(WordIterator580 where, unsigned int count, cons
         FUN_00bab280(where.pointer, last, where.pointer + count);
         std_vector__Ufill_2(last, count - (last - where.pointer), temporary);
         last += count;
-        std_fill_8(where.pointer, last - count, temporary);
+        std_fill_9(where.pointer, last - count, temporary);
     } else {
         unsigned int* oldEnd = last;
         last = FUN_00bab280(oldEnd - count, oldEnd, last);
         FUN_00ba2d80(where.pointer, oldEnd - count, oldEnd);
-        std_fill_8(where.pointer, where.pointer + count, temporary);
+        std_fill_9(where.pointer, where.pointer + count, temporary);
     }
 }
 }   // namespace f3m_00baf7f0
@@ -3633,7 +3633,7 @@ extern Heap DAT_01090a78;
 unsigned int* __cdecl std_allocator_allocate(unsigned int count, const void* hint);
 __declspec(noreturn) void __cdecl std_vector__Xlen();
 unsigned int* __cdecl FUN_00ba2d80(unsigned int* first, unsigned int* last, unsigned int* dest);
-void __cdecl std_fill_8(unsigned int* first, unsigned int* last, const unsigned int& value);
+void __cdecl std_fill_9(unsigned int* first, unsigned int* last, const unsigned int& value);
 struct UIntVector {
  unsigned int allocator;
  unsigned int* first;
@@ -3649,9 +3649,9 @@ struct UIntVector {
   for(;count;--count,++dest) *dest=value;
   return dest;
  }
- void std_vector__Insert_n(Iterator where,unsigned int count,const unsigned int& value);
+ void std_vector__Insert_n_2(Iterator where,unsigned int count,const unsigned int& value);
 };
-void UIntVector::std_vector__Insert_n(Iterator where,unsigned int count,const unsigned int& value) {
+void UIntVector::std_vector__Insert_n_2(Iterator where,unsigned int count,const unsigned int& value) {
  unsigned int tmp=value;
  unsigned int cap=capacity();
  if(count==0) ;
@@ -3673,12 +3673,12 @@ void UIntVector::std_vector__Insert_n(Iterator where,unsigned int count,const un
   FUN_00bab280(where.ptr,last,where.ptr+count);
   std_vector__Ufill_2(last,count-(last-where.ptr),tmp);
   last+=count;
-  std_fill_8(where.ptr,last-count,tmp);
+  std_fill_9(where.ptr,last-count,tmp);
  } else {
   unsigned int* oldend=last;
   last=FUN_00bab280(oldend-count,oldend,last);
   FUN_00ba2d80(where.ptr,oldend-count,oldend);
-  std_fill_8(where.ptr,where.ptr+count,tmp);
+  std_fill_9(where.ptr,where.ptr+count,tmp);
  }
 }
 }
@@ -4327,11 +4327,11 @@ struct Vector {
     unsigned FUN_00bb4670()const;
     Element* std_vector__Ucopy_3(Element*,Element*,Element*);
     bool FUN_00bb5780(unsigned);
-    Vector& std_vector_OperatorAssign_5(const Vector&);
+    Vector& std_vector_OperatorAssign_7(const Vector&);
 };
 // pdb: std::vector<CVec,std::allocator<CVec> >::operator= | FrondEngine.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _Right
-Vector& Vector::std_vector_OperatorAssign_5(const Vector& other) {
+Vector& Vector::std_vector_OperatorAssign_7(const Vector& other) {
     if(this!=&other) {
         Element* sourceBegin=other.begin;
         unsigned count=sourceBegin?(unsigned)(other.end-sourceBegin):0;
@@ -4360,7 +4360,7 @@ Vector& Vector::std_vector_OperatorAssign_5(const Vector& other) {
 namespace f3m_00bb6720 {
 namespace task1840 {
 
-struct Vector {unsigned allocator;void* begin;void* end;void* capacity;~Vector(){if(begin)f3m_00bbad10::FUN_00401010(begin);}Vector& std_vector_OperatorAssign_4(const Vector&);Vector& operator=(const Vector& other){return std_vector_OperatorAssign_4(other);}};
+struct Vector {unsigned allocator;void* begin;void* end;void* capacity;~Vector(){if(begin)f3m_00bbad10::FUN_00401010(begin);}Vector& std_vector_OperatorAssign_6(const Vector&);Vector& operator=(const Vector& other){return std_vector_OperatorAssign_6(other);}};
 struct Entry {Vector vector;float a,b;bool flag;float c,d,key;int x,y;};
 struct Less {bool operator()(const Entry& a,const Entry& b)const{return a.key>b.key;}};
 void std__Push_heap_2(Entry* first,int hole,int top,Entry value,Less pred){
@@ -5712,7 +5712,7 @@ struct CategoryTag {};
 inline CategoryTag PtrCategory(Elem16*, Elem16*) { CategoryTag cat; return cat; }
 struct Vec16;
 Elem16* __cdecl std__Copy_opt(Elem16* first, Elem16* last, Elem16* dest);
-void __cdecl std__Destroy_range(Elem16* first, Elem16* last, Vec16& alloc, CategoryTag tag);
+void __cdecl std__Destroy_range_5(Elem16* first, Elem16* last, Vec16& alloc, CategoryTag tag);
 
 struct Vec16 {
     char alval;
@@ -5726,17 +5726,17 @@ struct Vec16 {
     Elem16* std_vector__Ucopy_5(Elem16* from, Elem16* to, Elem16* dest);
     void std_vector__Destroy(Elem16* from, Elem16* to);
     bool FUN_00baf750(unsigned int count);
-    Vec16& std_vector_OperatorAssign_3(const Vec16& right);
+    Vec16& std_vector_OperatorAssign_5(const Vec16& right);
 };
 
-Vec16& Vec16::std_vector_OperatorAssign_3(const Vec16& right)
+Vec16& Vec16::std_vector_OperatorAssign_5(const Vec16& right)
 {
     if (this != &right) {
         if (right.size() == 0)
             FUN_00bb0fe0();
         else if (right.size() <= size()) {
             Elem16* ptr = std__Copy_opt(right.first, right.last, first);
-            std__Destroy_range(ptr, last, *this, PtrCategory(ptr, last));
+            std__Destroy_range_5(ptr, last, *this, PtrCategory(ptr, last));
             last = first + right.size();
         } else if (right.size() <= capacity()) {
             Elem16* ptr = right.first + size();
@@ -5799,7 +5799,7 @@ struct Elem48 {
 };
 
 struct Vec48 : std::vector<Elem48> {
-    Vec48& std_vector_OperatorAssign_7(const Vec48& _Right)
+    Vec48& std_vector_OperatorAssign_9(const Vec48& _Right)
     {
         if (this != &_Right) {
             if (_Right.size() == 0)
@@ -5825,7 +5825,7 @@ struct Vec48 : std::vector<Elem48> {
     }
 };
 
-Vec48& (Vec48::*keep)(const Vec48&) = &Vec48::std_vector_OperatorAssign_7;
+Vec48& (Vec48::*keep)(const Vec48&) = &Vec48::std_vector_OperatorAssign_9;
 
 } // namespace vec48_bba9f0
 }   // namespace f3m_00bba9f0
@@ -6159,7 +6159,7 @@ struct Category {};
 inline Category PtrCategory(Element*, Element*) { Category tag; return tag; }
 struct Vector;
 Element* __cdecl FUN_00bb0300(Element* first, Element* last, Element* dest);
-void __cdecl std__Destroy_range(Element* first, Element* last, Vector& alloc, Category tag);
+void __cdecl std__Destroy_range_5(Element* first, Element* last, Vector& alloc, Category tag);
 
 struct Vector {
     char allocator;
@@ -6173,19 +6173,19 @@ struct Vector {
     Element* std_vector__Ucopy_4(Element* from, Element* to, Element* dest);
     void std_vector__Destroy(Element* from, Element* to);
     bool FUN_00baf750(unsigned int count);
-    Vector& std_vector_OperatorAssign_2(const Vector& right);
+    Vector& std_vector_OperatorAssign_4(const Vector& right);
 };
 
 // pdb: std::vector<std::vector<unsigned short,std::allocator<unsigned short> >,std::allocator<std::vector<unsigned short,std::allocator<unsigned short> > > >::operator= | IndexedGeometry.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: _Right
-Vector& Vector::std_vector_OperatorAssign_2(const Vector& right)
+Vector& Vector::std_vector_OperatorAssign_4(const Vector& right)
 {
     if (this != &right) {
         if (right.size() == 0)
             FUN_00bb0fa0();
         else if (right.size() <= size()) {
             Element* ptr = FUN_00bb0300(right.first, right.last, first);
-            std__Destroy_range(ptr, last, *this, PtrCategory(ptr, last));
+            std__Destroy_range_5(ptr, last, *this, PtrCategory(ptr, last));
             last = first + right.size();
         } else if (right.size() <= capacity()) {
             Element* ptr = right.first + size();
@@ -6354,9 +6354,9 @@ namespace w_bafa00 {
 class WordVector : public std::vector<unsigned short>
 {
 public:
-    void std_vector__Insert_n_5(iterator _Where, size_type _Count, const unsigned short& _Val);
+    void std_vector__Insert_n_6(iterator _Where, size_type _Count, const unsigned short& _Val);
 };
-void WordVector::std_vector__Insert_n_5(iterator _Where, size_type _Count, const unsigned short& _Val)
+void WordVector::std_vector__Insert_n_6(iterator _Where, size_type _Count, const unsigned short& _Val)
 {
     unsigned short _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -6522,7 +6522,7 @@ namespace f3m_00bbdd30 {
 struct Node { virtual ~Node(); };
 struct Res { ~Res(); };     // FUN_00bc4e60
 struct Sub { ~Sub(); };     // FUN_00bab4e0
-typedef std::vector<Node*> NodeVec;   // dtor std_vector__Tidy_5
+typedef std::vector<Node*> NodeVec;   // dtor std_vector__Tidy_6
 struct Mgr {
     char pad00[0x21];
     bool active;
@@ -6634,7 +6634,7 @@ struct Elem56 {
 struct Vec56 : std::vector<Elem56> {
     // pdb: std::vector<SFrondVertex,std::allocator<SFrondVertex> >::operator= | FrondEngine.obj | fnv360_0721_beta, objrun_prop, low
     // pdb params: _Right
-    Vec56& std_vector_OperatorAssign_4(const Vec56& _Right)
+    Vec56& std_vector_OperatorAssign_6(const Vec56& _Right)
     {
         if (this != &_Right) {
             if (_Right.size() == 0)
@@ -6660,7 +6660,7 @@ struct Vec56 : std::vector<Elem56> {
     }
 };
 
-Vec56& (Vec56::*keep)(const Vec56&) = &Vec56::std_vector_OperatorAssign_4;
+Vec56& (Vec56::*keep)(const Vec56&) = &Vec56::std_vector_OperatorAssign_6;
 
 } // namespace vec56_bb5d10
 }   // namespace f3m_00bb5d10
@@ -7487,7 +7487,7 @@ FUN_00bb2c70::FUN_00bb2c70(int value)
 // @f3 0x00bb52b0
 // name: inferred, medium confidence: std::fill
 namespace f3m_00bb52b0 {
-void std_fill_4(f3m_00bbe9c0::f3m_00bbe9c0::Triple* first, f3m_00bbe9c0::f3m_00bbe9c0::Triple* last, const f3m_00bbe9c0::f3m_00bbe9c0::Triple& value)
+void std_fill_5(f3m_00bbe9c0::f3m_00bbe9c0::Triple* first, f3m_00bbe9c0::f3m_00bbe9c0::Triple* last, const f3m_00bbe9c0::f3m_00bbe9c0::Triple& value)
 {
     for (; first != last; ++first)
         *first = value;
@@ -7536,14 +7536,14 @@ struct FUN_00bb6160_Obj {
     int unk08;
     int unk0C;
 
-    void __thiscall std_vector_OperatorAssign_6(unsigned int value);
+    void __thiscall std_vector_OperatorAssign_8(unsigned int value);
 };
 
-void __cdecl std_fill_6(FUN_00bb6160_Obj* first, FUN_00bb6160_Obj* last, unsigned int value)
+void __cdecl std_fill_7(FUN_00bb6160_Obj* first, FUN_00bb6160_Obj* last, unsigned int value)
 {
     FUN_00bb6160_Obj* current = first;
     while (current != last) {
-        current->std_vector_OperatorAssign_6(value);
+        current->std_vector_OperatorAssign_8(value);
         ++current;
     }
 }
@@ -7728,7 +7728,7 @@ struct VecBA7470 {
 
     unsigned int size() const { return first == 0 ? 0 : last - first; }
     Iter28 begin() { return Iter28(first, this); }
-    void std_vector__Insert_n_2(Iter28 where, unsigned int count, const Elem28& value);
+    void std_vector__Insert_n_3(Iter28 where, unsigned int count, const Elem28& value);
     Iter28 std_vector_insert_2(Iter28 where, const Elem28& value);
 };
 
@@ -7751,7 +7751,7 @@ Iter28& Iter28::operator+=(int off)
 Iter28 VecBA7470::std_vector_insert_2(Iter28 where, const Elem28& value)
 {
     unsigned int off = size() == 0 ? 0 : where - begin();
-    std_vector__Insert_n_2(where, 1, value);
+    std_vector__Insert_n_3(where, 1, value);
     return begin() + off;
 }
 }   // namespace f3m_00ba7470
@@ -7898,7 +7898,7 @@ struct VecBA7350 {
 
     unsigned int size() const { return first == 0 ? 0 : last - first; }
     Iter1 begin() { return Iter1(first, this); }
-    void FUN_00bde000(Iter1 where, unsigned int count, const Elem1& value);
+    void std_vector__Insert_n_17(Iter1 where, unsigned int count, const Elem1& value);
     Iter1 std_vector_insert(Iter1 where, const Elem1& value);
 };
 
@@ -7921,7 +7921,7 @@ Iter1& Iter1::operator+=(int off)
 Iter1 VecBA7350::std_vector_insert(Iter1 where, const Elem1& value)
 {
     unsigned int off = size() == 0 ? 0 : where - begin();
-    FUN_00bde000(where, 1, value);
+    std_vector__Insert_n_17(where, 1, value);
     return begin() + off;
 }
 }   // namespace f3m_00ba7350
@@ -8019,7 +8019,7 @@ namespace f3m_00baec30 {
 struct Elem16 { int a, b, c, d; };
 // pdb: std::allocator<std::vector<SFrondGuide,std::allocator<SFrondGuide> > >::allocate | FrondEngine.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _Count
-Elem16* __cdecl std_allocator_allocate_4(unsigned int count, Elem16*)
+Elem16* __cdecl std_allocator_allocate_6(unsigned int count, Elem16*)
 {
     if (count <= 0)
         count = 0;
@@ -8079,14 +8079,14 @@ namespace f3m_00bb6b60 {
 struct Elem { int a, b; };
 struct Alloc { };
 struct NonscalarTag { };
-void __cdecl std__Destroy_range_2(Elem* first, Elem* last, Alloc& al, NonscalarTag);
+void __cdecl std__Destroy_range_6(Elem* first, Elem* last, Alloc& al, NonscalarTag);
 inline NonscalarTag PtrCat(Elem*, Elem*) { NonscalarTag cat; return cat; }
 struct Vec : Alloc {
     void std_vector__Destroy_2(Elem* first, Elem* last);
 };
 void Vec::std_vector__Destroy_2(Elem* first, Elem* last)
 {
-    std__Destroy_range_2(first, last, *this, PtrCat(first, last));
+    std__Destroy_range_6(first, last, *this, PtrCat(first, last));
 }
 }
 }   // namespace f3m_00bb6b60
@@ -8162,14 +8162,14 @@ struct Elem { int a, b; };
 struct Alloc { };
 struct NonscalarTag { };
 struct RangeCheckedTag { };
-Elem* __cdecl std__Uninit_copy(Elem* first, Elem* last, Elem* dest, Alloc& al, NonscalarTag, RangeCheckedTag);
+Elem* __cdecl std__Uninit_copy_3(Elem* first, Elem* last, Elem* dest, Alloc& al, NonscalarTag, RangeCheckedTag);
 inline NonscalarTag PtrCat(Elem*, Elem*) { NonscalarTag cat; return cat; }
 struct Vec : Alloc {
     Elem* std_vector__Ucopy(Elem* first, Elem* last, Elem* dest);
 };
 Elem* Vec::std_vector__Ucopy(Elem* first, Elem* last, Elem* dest)
 {
-    return std__Uninit_copy(first, last, dest, *this, PtrCat(first, dest), RangeCheckedTag());
+    return std__Uninit_copy_3(first, last, dest, *this, PtrCat(first, dest), RangeCheckedTag());
 }
 }
 }   // namespace f3m_00ba33f0
@@ -8181,7 +8181,7 @@ namespace f3m_00bb4690 {
 struct Elem24 { int a, b, c, d, e, f; };
 // pdb: std::allocator<SIdvBranchFlare>::allocate | Branch.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _Count
-Elem24* __cdecl std_allocator_allocate_5(unsigned int count, Elem24*)
+Elem24* __cdecl std_allocator_allocate_8(unsigned int count, Elem24*)
 {
     if (count <= 0)
         count = 0;
@@ -8343,14 +8343,14 @@ struct Elem { int a, b; };
 struct Alloc { };
 struct NonscalarTag { };
 struct RangeCheckedTag { };
-Elem* __cdecl std__Uninit_copy_8(Elem* first, Elem* last, Elem* dest, Alloc& al, NonscalarTag, RangeCheckedTag);
+Elem* __cdecl std__Uninit_copy_12(Elem* first, Elem* last, Elem* dest, Alloc& al, NonscalarTag, RangeCheckedTag);
 inline NonscalarTag PtrCat(Elem*, Elem*) { NonscalarTag cat; return cat; }
 struct Vec : Alloc {
     Elem* std_vector__Ucopy_2(Elem* first, Elem* last, Elem* dest);
 };
 Elem* Vec::std_vector__Ucopy_2(Elem* first, Elem* last, Elem* dest)
 {
-    return std__Uninit_copy_8(first, last, dest, *this, PtrCat(first, dest), RangeCheckedTag());
+    return std__Uninit_copy_12(first, last, dest, *this, PtrCat(first, dest), RangeCheckedTag());
 }
 }
 }   // namespace f3m_00bab390
@@ -8548,13 +8548,13 @@ struct Baf9b0Obj {
     int unk08;
     int unk0C;
 
-    unsigned char __thiscall std_vector__Buy_2(unsigned int count);
+    unsigned char __thiscall std_vector__Buy_5(unsigned int count);
 };
 
 unsigned int __cdecl std_vector__Xlen();
 int __cdecl FUN_00baec90(unsigned int count, unsigned int base);
 
-unsigned char __thiscall Baf9b0Obj::std_vector__Buy_2(unsigned int count)
+unsigned char __thiscall Baf9b0Obj::std_vector__Buy_5(unsigned int count)
 {
     this->unk04 = 0;
     this->unk08 = 0;
@@ -8697,8 +8697,8 @@ namespace f3m_00bb6c70 {
 namespace f3m_00bb6c70 {
 struct Header {
     int unk00, unk04, unk08, unk0c;
-    Header& std_vector_OperatorAssign_4(const Header& other);   // operator=
-    Header& operator=(const Header& other) { return std_vector_OperatorAssign_4(other); }
+    Header& std_vector_OperatorAssign_6(const Header& other);   // operator=
+    Header& operator=(const Header& other) { return std_vector_OperatorAssign_6(other); }
 };
 struct Elem {
     Header header;
@@ -8798,7 +8798,7 @@ struct Elem44 {
     int unk28;
 };
 
-void __cdecl std__Destroy_range_2(Elem44* first, Elem44* last) {
+void __cdecl std__Destroy_range_6(Elem44* first, Elem44* last) {
     if (first == last) {
         return;
     }
@@ -8857,7 +8857,7 @@ struct Elem { int v[11]; };   // 0x2c bytes
 }
 
 // std::_Allocate<Elem> (VC8 xmemory body)
-f3m_00bb47c0::Elem* __cdecl std_allocator_allocate_8(unsigned int count, f3m_00bb47c0::Elem*)
+f3m_00bb47c0::Elem* __cdecl std_allocator_allocate_11(unsigned int count, f3m_00bb47c0::Elem*)
 {
     if (count <= 0)
         count = 0;
@@ -8918,11 +8918,11 @@ namespace f3m_00baf7a0 {
 namespace f3m_00baf7a0 {
 // std::vector<int>::_Buy (VC8 release)
 struct List : std::vector<int> {
-    bool std_vector__Buy(size_type capacity);
+    bool std_vector__Buy_4(size_type capacity);
 };
 }
 
-bool f3m_00baf7a0::List::std_vector__Buy(size_type capacity)
+bool f3m_00baf7a0::List::std_vector__Buy_4(size_type capacity)
 {
     _Myfirst = 0;
     _Mylast = 0;
@@ -9486,7 +9486,7 @@ struct Elem { int v[7]; };   // 0x1c bytes
 }
 
 // std::_Uninit_copy for a trivially copyable 0x1c-byte element (VC8 xmemory body)
-f3m_00ba2910::Elem* __cdecl std__Uninit_copy(f3m_00ba2910::Elem* first, f3m_00ba2910::Elem* last, f3m_00ba2910::Elem* dest,
+f3m_00ba2910::Elem* __cdecl std__Uninit_copy_3(f3m_00ba2910::Elem* first, f3m_00ba2910::Elem* last, f3m_00ba2910::Elem* dest,
                                          std::allocator<f3m_00ba2910::Elem>& al, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag)
 {
     f3m_00ba2910::Elem* next = dest;
@@ -9674,10 +9674,10 @@ struct FUN_00bbdcd0_Obj {
     int unk04;
     int unk08;
     int unk0C;
-    void std_vector__Tidy_5();
+    void std_vector__Tidy_6();
 };
 
-void FUN_00bbdcd0_Obj::std_vector__Tidy_5() {
+void FUN_00bbdcd0_Obj::std_vector__Tidy_6() {
     if (this->unk04 != 0) {
         FUN_00401010((void*)this->unk04);
     }
@@ -10689,7 +10689,7 @@ String __cdecl std_OperatorAdd(const String&left,const String&right){return Stri
 namespace Task2449 {
 struct Heap {void* MemoryManager_Allocate(unsigned int);};
 extern Heap DAT_01090a78;
-void* std_allocator_allocate_2(unsigned int count){
+void* std_allocator_allocate_4(unsigned int count){
  if(count<=0){count=0;}
  else if((unsigned int)-1/count<28){const char* msg=0;throw std::bad_alloc(msg);}
  return DAT_01090a78.MemoryManager_Allocate(count*28);
@@ -10730,7 +10730,7 @@ void Matrix::FUN_00ba99a0(float angle, Point axis)
 namespace f3m_00bb46f0 {
 namespace task2448 {
 struct Element {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34;};
-Element* __cdecl std_allocator_allocate_6(unsigned count,Element*){
+Element* __cdecl std_allocator_allocate_9(unsigned count,Element*){
  if(count<=0)count=0;
  else if((unsigned(-1)/count)<sizeof(Element))throw std::bad_alloc(0);
  return (Element*)::operator new(count*sizeof(Element));
@@ -10744,7 +10744,7 @@ Element* __cdecl std_allocator_allocate_6(unsigned count,Element*){
 namespace f3m_00bb4760 {
 namespace task2451 {
 struct Element {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;};
-Element* __cdecl std_allocator_allocate_7(unsigned count,Element*){
+Element* __cdecl std_allocator_allocate_10(unsigned count,Element*){
  if(count<=0)count=0;
  else if((unsigned(-1)/count)<sizeof(Element))throw std::bad_alloc(0);
  return (Element*)::operator new(count*sizeof(Element));
@@ -10759,7 +10759,7 @@ Element* __cdecl std_allocator_allocate_7(unsigned count,Element*){
 namespace f3m_00bbdb80 {
 namespace task2455 {
 struct Element {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50;};
-Element* __cdecl std_allocator_allocate_9(unsigned count,Element*){
+Element* __cdecl std_allocator_allocate_12(unsigned count,Element*){
  if(count<=0)count=0;
  else if((unsigned(-1)/count)<sizeof(Element))throw std::bad_alloc(0);
  return (Element*)::operator new(count*sizeof(Element));
@@ -10791,11 +10791,11 @@ Element* Vector::std_vector__Ufill_4(Element* first,unsigned count,const Element
 }   // namespace f3m_00bb1020
 
 // @f3 0x00bbdbe0
-// Proposed name (inferred, medium confidence): std::allocator<unsigned int>::allocate
+// name: inferred, medium confidence: std::allocator<unsigned int>::allocate
 #include <new>
 namespace f3m_00bbdbe0 {
 void* __cdecl OperatorNew(unsigned int size);
-unsigned int* __cdecl FUN_00bbdbe0(unsigned int count, unsigned int*)
+unsigned int* __cdecl std_allocator_allocate_13(unsigned int count, unsigned int*)
 {
     if (count <= 0)
         count = 0;
@@ -10810,7 +10810,7 @@ unsigned int* __cdecl FUN_00bbdbe0(unsigned int count, unsigned int*)
 #include <new>
 namespace f3m_00baa330 {
 struct Element2450 { int x,y,z; };
-Element2450* std_allocator_allocate_3(unsigned int count,Element2450*) {
+Element2450* std_allocator_allocate_5(unsigned int count,Element2450*) {
  if(count<=0) count=0;
  else if((unsigned int)-1/count<sizeof(Element2450)) { const char* message=0; throw std::bad_alloc(message); }
  return static_cast<Element2450*>(operator new(count*sizeof(Element2450)));
@@ -11019,7 +11019,7 @@ struct Vec {
         Iter it; it.cont = this; it.ptr = p; return it;
     }
     Iter begin() { return mk(first); }
-    void std_vector__Insert_n_5(Iter where, unsigned int n, const short& val);
+    void std_vector__Insert_n_6(Iter where, unsigned int n, const short& val);
     Iter FUN_00bb0110(Iter where, const short& val);
 };
 inline int diff(const Iter& a, const Iter& b) {
@@ -11035,7 +11035,7 @@ inline Iter add(Iter it, int n) {
 Iter Vec::FUN_00bb0110(Iter where, const short& val)
 {
     unsigned int off = size() == 0 ? 0 : diff(where, begin());
-    std_vector__Insert_n_5(where, 1, val);
+    std_vector__Insert_n_6(where, 1, val);
     return add(begin(), off);
 }
 }
@@ -11081,15 +11081,15 @@ namespace f3m_00bb57d0 {
 namespace f3m_00bb57d0 {
 struct Elem56 { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34; };
 __declspec(noreturn) void __cdecl std_vector__Xlen();
-Elem56* __cdecl std_allocator_allocate_6(unsigned int n, Elem56* hint);
+Elem56* __cdecl std_allocator_allocate_9(unsigned int n, Elem56* hint);
 struct Vec {
     int alloc;
     Elem56* first;
     Elem56* last;
     Elem56* end;
-    bool std_vector__Buy_3(unsigned int n);
+    bool std_vector__Buy_6(unsigned int n);
 };
-bool Vec::std_vector__Buy_3(unsigned int n)
+bool Vec::std_vector__Buy_6(unsigned int n)
 {
     first = 0;
     last = 0;
@@ -11098,7 +11098,7 @@ bool Vec::std_vector__Buy_3(unsigned int n)
         return false;
     if (0x4924924 < n)
         std_vector__Xlen();
-    first = std_allocator_allocate_6(n, 0);
+    first = std_allocator_allocate_9(n, 0);
     last = first;
     end = first + n;
     return true;
@@ -11166,7 +11166,7 @@ namespace f3m_00baf750 {
 namespace Worker2471 {
 struct Block { unsigned int a,b,c,d; };
 __declspec(noreturn) void __cdecl std_vector__Xlen();
-Block* __cdecl std_allocator_allocate_4(unsigned int,Block*);
+Block* __cdecl std_allocator_allocate_6(unsigned int,Block*);
 struct Vector {
     unsigned int allocator;
     Block* first;
@@ -11182,7 +11182,7 @@ bool Vector::FUN_00baf750(unsigned int capacity)
     if (capacity==0) return false;
     if (capacity > (unsigned int)(-1)/sizeof(Block))
         std_vector__Xlen();
-    first=std_allocator_allocate_4(capacity,0);
+    first=std_allocator_allocate_6(capacity,0);
     last=first;
     end=first+capacity;
     return true;
@@ -11249,7 +11249,7 @@ extern "C" void __cdecl FUN_00401010(int);
 
 // pdb: std::_Destroy_range<std::allocator<std::vector<float,std::allocator<float> > > > | FrondEngine.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: _First, _Last, _Al
-void __cdecl std__Destroy_range(Elem16* first, Elem16* last, Vec16& alloc, vec16_bb1460::CategoryTag tag) {
+void __cdecl std__Destroy_range_5(Elem16* first, Elem16* last, Vec16& alloc, vec16_bb1460::CategoryTag tag) {
     for (; first != last; first = (Elem16*)((char*)first + 0x10)) {
         if (first->b != 0) {
             FUN_00401010(first->b);
@@ -11525,8 +11525,8 @@ unsigned int __stdcall FUN_00baeba0(const Color2566& color)
 #include <vector>
 namespace f3m_00bb5c30 {
 namespace task2558 {
-struct UIntVector:std::vector<unsigned> {UIntVector* std_vector_Constructor_2(const std::vector<unsigned>&);};
-UIntVector* UIntVector::std_vector_Constructor_2(const std::vector<unsigned>& other){if(_Buy(other.size())) {try{_Mylast=_Ucopy(other.begin(),other.end(),_Myfirst);}catch(...){_Tidy();throw;}}return this;}
+struct UIntVector:std::vector<unsigned> {UIntVector* std_vector_Constructor_3(const std::vector<unsigned>&);};
+UIntVector* UIntVector::std_vector_Constructor_3(const std::vector<unsigned>& other){if(_Buy(other.size())) {try{_Mylast=_Ucopy(other.begin(),other.end(),_Myfirst);}catch(...){_Tidy();throw;}}return this;}
 }
 }   // namespace f3m_00bb5c30
 
@@ -11866,7 +11866,7 @@ RuntimeError::RuntimeError(const std::string& text) : message(text) {}
 // name: inferred, medium confidence: std::_Copy_backward_opt
 namespace f3m_00bb6590 {
 namespace task2657 {
-struct Vector {int allocator;void* first;void* last;void* end; Vector& std_vector_OperatorAssign_4(const Vector&);Vector& operator=(const Vector& r){return std_vector_OperatorAssign_4(r);} };
+struct Vector {int allocator;void* first;void* last;void* end; Vector& std_vector_OperatorAssign_6(const Vector&);Vector& operator=(const Vector& r){return std_vector_OperatorAssign_6(r);} };
 struct Elem {Vector values;float f10,f14;bool b18;float f1c,f20,f24;int i28,i2c;};
 struct ForwardTag {};struct NonScalarTag {};struct RangeCheckedTag {};
 Elem* std__Copy_backward_opt_2(Elem* first,Elem* last,Elem* dest,ForwardTag,NonScalarTag,RangeCheckedTag){while(first!=last)*--dest=*--last;return dest;}
@@ -11877,7 +11877,7 @@ Elem* std__Copy_backward_opt_2(Elem* first,Elem* last,Elem* dest,ForwardTag,NonS
 // Proposed name (inferred, low confidence): std::_Copy_opt
 namespace f3m_00bb6430 {
 namespace task2656 {
-struct List {unsigned unk00;void*first;void*last;void*end;List& std_vector_OperatorAssign_4(const List&);List&operator=(const List&r){return std_vector_OperatorAssign_4(r);}};
+struct List {unsigned unk00;void*first;void*last;void*end;List& std_vector_OperatorAssign_6(const List&);List&operator=(const List&r){return std_vector_OperatorAssign_6(r);}};
 struct Element {List list;float a,b;bool flag;float c,d,e;int f,g;};
 struct ForwardTag{};struct NonscalarTag{};struct RangeCheckedTag{};
 Element* __cdecl FUN_00bb6430(Element*first,Element*last,Element*dest,ForwardTag,NonscalarTag,RangeCheckedTag){for(;first!=last;++dest,++first)*dest=*first;return dest;}
@@ -11891,12 +11891,12 @@ namespace task2682 {
 struct VecTE_00b1d130
 {
     unsigned int allocatorState; void* first; void* last; void* end;
-    VecTE_00b1d130& std_vector_OperatorAssign_5(const VecTE_00b1d130& that);
+    VecTE_00b1d130& std_vector_OperatorAssign_7(const VecTE_00b1d130& that);
 };
 struct VecPI_00b1d5d0
 {
     unsigned int allocatorState; void* first; void* last; void* end;
-    VecPI_00b1d5d0& std_vector_OperatorAssign_6(const VecPI_00b1d5d0& that);
+    VecPI_00b1d5d0& std_vector_OperatorAssign_8(const VecPI_00b1d5d0& that);
 };
 struct FUN_00b1c7a0_cls
 {
@@ -11919,11 +11919,11 @@ FUN_00b1c7a0_cls& FUN_00b1c7a0_cls::CIdvBezierSpline_OperatorAssign(const FUN_00
     f00 = that.f00;
     f04 = that.f04;
     f08 = that.f08;
-    m0c.std_vector_OperatorAssign_5(that.m0c);
-    m24.std_vector_OperatorAssign_5(that.m24);
-    m3c.std_vector_OperatorAssign_6(that.m3c);
-    m54.std_vector_OperatorAssign_5(that.m54);
-    m6c.std_vector_OperatorAssign_5(that.m6c);
+    m0c.std_vector_OperatorAssign_7(that.m0c);
+    m24.std_vector_OperatorAssign_7(that.m24);
+    m3c.std_vector_OperatorAssign_8(that.m3c);
+    m54.std_vector_OperatorAssign_7(that.m54);
+    m6c.std_vector_OperatorAssign_7(that.m6c);
     return *this;
 }
 
@@ -12096,7 +12096,7 @@ namespace f3m_00bb5780 {
 namespace task2733 {
 struct Elem {unsigned int f00,f04,f08,f0c,f10,f14;};
 __declspec(noreturn) void __cdecl std_vector__Xlen();
-Elem* __cdecl std_allocator_allocate_5(unsigned int,const void*);
+Elem* __cdecl std_allocator_allocate_8(unsigned int,const void*);
 struct Vector {unsigned int allocatorState; Elem* first; Elem* last; Elem* limit; bool FUN_00bb5780(unsigned int);};
 // pdb: std::vector<CVec,std::allocator<CVec> >::_Buy | FrondEngine.obj | fnv360_0822_retail, call_gap, low
 // pdb params: _Capacity
@@ -12104,7 +12104,7 @@ bool Vector::FUN_00bb5780(unsigned int capacity) {
  first=0; last=0; limit=0;
  if(capacity==0) return false;
  else if((unsigned int)-1/sizeof(Elem)<capacity) std_vector__Xlen();
- else {first=std_allocator_allocate_5(capacity,0);last=first;limit=first+capacity;}
+ else {first=std_allocator_allocate_8(capacity,0);last=first;limit=first+capacity;}
  return true;
 }
 }
@@ -12179,7 +12179,7 @@ namespace f3m_00baac40 {
 namespace f3_2767 {
 struct Record { int a,b,c,d,e,f; ~Record(); };
 // @fnv 0x00b25a90
-Record* __cdecl std__Uninit_copy_2(Record* pkCurrentObject, Record* pkLast,
+Record* __cdecl std__Uninit_copy_4(Record* pkCurrentObject, Record* pkLast,
                                             Record* pkDest)
 {
     Record* pkNext = pkDest;
@@ -12399,7 +12399,7 @@ int unk4c;
 int unk50;
 };
 __declspec(noreturn) void std_vector__Xlen();
-Row* std_allocator_allocate_9(unsigned int,Row*);
+Row* std_allocator_allocate_12(unsigned int,Row*);
 struct Vector {
 unsigned char allocator; Row* first; Row* last; Row* end;
 bool FUN_00bbe940(unsigned int);
@@ -12411,7 +12411,7 @@ first=0,last=0,end=0;
 if(capacity==0) return false;
 else if((unsigned int)(-1)/sizeof(Row)<capacity) std_vector__Xlen();
 else {
-first=std_allocator_allocate_9(capacity,(Row*)0);
+first=std_allocator_allocate_12(capacity,(Row*)0);
 last=first; end=first+capacity;
 }
 return true;
@@ -12508,11 +12508,11 @@ namespace f3m_00bbbb40 {
 struct Elem16_bbbb40 {
     f3m_00bba9f0::vec48_bba9f0::Vec48 vec;
 };
-void __cdecl std_fill_7(Elem16_bbbb40* first, Elem16_bbbb40* last, const f3m_00bba9f0::vec48_bba9f0::Vec48& value)
+void __cdecl std_fill_8(Elem16_bbbb40* first, Elem16_bbbb40* last, const f3m_00bba9f0::vec48_bba9f0::Vec48& value)
 {
     if (first != last) {
         do {
-            first->vec.std_vector_OperatorAssign_7(value);
+            first->vec.std_vector_OperatorAssign_9(value);
             ++first;
         } while (first != last);
     }
@@ -12687,16 +12687,16 @@ public:
   return Iterator(p,this);
  }
  Iterator FUN_00bb8d50(Iterator,Iterator);
- void std_vector_clear();
+ void std_vector_clear_2();
 };
 // pdb: std::vector<SFrondTexture,std::allocator<SFrondTexture> >::clear | FrondEngine.obj | fnv360_0822_retail, call_seq, medium
-void Vector::std_vector_clear() { FUN_00bb8d50(begin(),end()); }
+void Vector::std_vector_clear_2() { FUN_00bb8d50(begin(),end()); }
 }
 
 }   // namespace f3m_00bb91e0
 
 // @f3 0x00bb9940
-// Proposed name (inferred, medium confidence): std::vector::_Ufill
+// name: inferred, medium confidence: std::vector::_Ufill
 #include <iterator>
 namespace f3m_00bb9940 {
 struct Element2801 { unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; };
@@ -12704,9 +12704,9 @@ struct Allocator2801 {};
 void __cdecl FUN_00bb8ec0(Element2801*,unsigned,const Element2801&,Allocator2801&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
 struct Vector2801 {
  Allocator2801 allocator;
- Element2801* FUN_00bb9940(Element2801*,unsigned,const Element2801&);
+ Element2801* std_vector__Ufill_10(Element2801*,unsigned,const Element2801&);
 };
-Element2801* Vector2801::FUN_00bb9940(Element2801* dest,unsigned count,const Element2801& value) {
+Element2801* Vector2801::std_vector__Ufill_10(Element2801* dest,unsigned count,const Element2801& value) {
  FUN_00bb8ec0(dest,count,value,allocator,std::_Ptr_cat(dest,dest),std::_Range_checked_iterator_tag());
  return dest+count;
 }
@@ -13061,7 +13061,7 @@ State00ba9530* State00ba9530::FUN_00ba9530() {
 // name: inferred, medium confidence: std::vector::_Destroy
 void f3m_00bb1460::vec16_bb1460::Vec16::std_vector__Destroy(Elem16* from, Elem16* to)
 {
-    std__Destroy_range(from, to, *this, PtrCategory(from, to));
+    std__Destroy_range_5(from, to, *this, PtrCategory(from, to));
 }
 
 // @f3 0x00bbf9c0
@@ -13126,7 +13126,7 @@ void RangeOwner_bb54f0::FUN_00bb54f0(Element_bb54f0* first, Element_bb54f0* last
 // name: inferred, medium confidence: std::fill
 namespace f3m_00bb03b0 {
 typedef f3m_00bafd80::fo3_bafd80::UIntVector Vector_bb03b0;
-void __cdecl std_fill_2(Vector_bb03b0* first, Vector_bb03b0* last, const Vector_bb03b0& value)
+void __cdecl std_fill_3(Vector_bb03b0* first, Vector_bb03b0* last, const Vector_bb03b0& value)
 {
     while (first != last) {
         first->FUN_00bafd80(value);
@@ -13242,10 +13242,10 @@ unsigned int Reader00ba9300::FUN_00ba9300() {
 #include <memory>
 namespace f3m_00bb5fe0 {
 namespace Slot1VectorBB {
-Element* __cdecl std__Uninit_copy_2(Element*, Element*, Element*, Vector&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Element* __cdecl std__Uninit_copy_4(Element*, Element*, Element*, Vector&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
 Element* Vector::std_vector__Ucopy_3(Element* first, Element* last, Element* dest)
 {
-    return std__Uninit_copy_2(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+    return std__Uninit_copy_4(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 }
 }
@@ -13335,7 +13335,7 @@ struct Element00bb5280 {
     unsigned int unk30;
     unsigned int unk34;
 };
-void __cdecl std_fill_3(Element00bb5280* first, Element00bb5280* last, const Element00bb5280* value) {
+void __cdecl std_fill_4(Element00bb5280* first, Element00bb5280* last, const Element00bb5280* value) {
     for (; first != last; ++first)
         *first = *value;
 }
@@ -13602,7 +13602,7 @@ struct Vec {
         Iter it; it.cont = this; it.ptr = p; return it;
     }
     Iter begin() { return mk(first); }
-    void FUN_00bba4e0(Iter where, unsigned int n, const Elem48& val);
+    void std_vector__Insert_n_12(Iter where, unsigned int n, const Elem48& val);
     Iter std_vector_insert_6(Iter where, const Elem48& val);
 };
 inline int diff(const Iter& a, const Iter& b) {
@@ -13616,7 +13616,7 @@ inline Iter add(Iter it, int n) {
 Iter Vec::std_vector_insert_6(Iter where, const Elem48& val)
 {
     unsigned int off = size() == 0 ? 0 : diff(where, begin());
-    FUN_00bba4e0(where, 1, val);
+    std_vector__Insert_n_12(where, 1, val);
     return add(begin(), off);
 }
 }
@@ -13864,7 +13864,7 @@ struct Element00bb50f0 {
     unsigned int unk30;
     unsigned int unk34;
 };
-Element00bb50f0* __cdecl std__Uninit_copy_4(Element00bb50f0* first, Element00bb50f0* last, Element00bb50f0* output) {
+Element00bb50f0* __cdecl std__Uninit_copy_6(Element00bb50f0* first, Element00bb50f0* last, Element00bb50f0* output) {
     unsigned int address = reinterpret_cast<unsigned int>(output);
     while (first != last) {
         if (address)
@@ -13917,7 +13917,7 @@ public:
  Element* first;Element* last;Element* endStorage;
  unsigned int size()const{return first==0?0:last-first;}
  Iterator begin(){Element* p=first;if(p>last)FUN_00c01e8b();return Iterator(p,this);}
- void std_vector__Insert_n_8(Iterator,unsigned int,const Element&);
+ void std_vector__Insert_n_9(Iterator,unsigned int,const Element&);
  Iterator std_vector_insert_5(Iterator where,const Element& value);
 };
 Iterator& Iterator::operator+=(int n){
@@ -13927,7 +13927,7 @@ Iterator& Iterator::operator+=(int n){
 }
 Iterator Vector::std_vector_insert_5(Iterator where,const Element& value){
  unsigned int offset=size()==0?0:where-begin();
- std_vector__Insert_n_8(where,1,value);
+ std_vector__Insert_n_9(where,1,value);
  return begin()+offset;
 }
 }
@@ -13940,10 +13940,10 @@ namespace f3m_00babca0 {
 namespace Task2940 {
 struct Element {int values[6];};
 struct Vector:std::vector<Element> {
- void std_vector__Insert_n_4(const_iterator,unsigned int,const Element&);
+ void std_vector__Insert_n_5(const_iterator,unsigned int,const Element&);
  iterator std_vector_insert_4(const_iterator,const Element&);
 };
-Vector::iterator Vector::std_vector_insert_4(const_iterator where,const Element& value){unsigned int offset=size()==0?0:where-begin();std_vector__Insert_n_4(where,1,value);return begin()+offset;}
+Vector::iterator Vector::std_vector_insert_4(const_iterator where,const Element& value){unsigned int offset=size()==0?0:where-begin();std_vector__Insert_n_5(where,1,value);return begin()+offset;}
 }
 }   // namespace f3m_00babca0
 
@@ -13953,12 +13953,12 @@ Vector::iterator Vector::std_vector_insert_4(const_iterator where,const Element&
 namespace f3m_00babbf0 {
 struct Rec2941 { int x,y,z; };
 struct Vec2941 : std::vector<Rec2941> {
-    void std_vector__Insert_n_3(const_iterator where,unsigned count,const Rec2941& value);
+    void std_vector__Insert_n_4(const_iterator where,unsigned count,const Rec2941& value);
     iterator std_vector_insert_3(const_iterator where,const Rec2941& value);
 };
 Vec2941::iterator Vec2941::std_vector_insert_3(const_iterator where,const Rec2941& value) {
     unsigned off=size()==0 ? 0 : where-begin();
-    std_vector__Insert_n_3(where,1,value);
+    std_vector__Insert_n_4(where,1,value);
     return begin()+off;
 }
 }   // namespace f3m_00babbf0
@@ -13969,10 +13969,10 @@ Vec2941::iterator Vec2941::std_vector_insert_3(const_iterator where,const Rec294
 namespace f3m_00bafed0 {
 namespace task2950 {
 struct Element;
-void __cdecl std__Destroy_range(Element*,Element*,std::allocator<Element>&,std::_Nonscalar_ptr_iterator_tag);
+void __cdecl std__Destroy_range_5(Element*,Element*,std::allocator<Element>&,std::_Nonscalar_ptr_iterator_tag);
 void __cdecl FUN_00401010(void*);
-struct Vector {std::allocator<Element> allocator;Element* first;Element* last;Element* end;void std_vector__Tidy();};
-void Vector::std_vector__Tidy(){if(first){std__Destroy_range(first,last,allocator,std::_Ptr_cat(first,last));FUN_00401010(first);}first=0;last=0;end=0;}
+struct Vector {std::allocator<Element> allocator;Element* first;Element* last;Element* end;void std_vector__Tidy_2();};
+void Vector::std_vector__Tidy_2(){if(first){std__Destroy_range_5(first,last,allocator,std::_Ptr_cat(first,last));FUN_00401010(first);}first=0;last=0;end=0;}
 }
 }   // namespace f3m_00bafed0
 
@@ -13983,14 +13983,14 @@ void Vector::std_vector__Tidy(){if(first){std__Destroy_range(first,last,allocato
 namespace f3m_00bb8d10 {
 namespace f3_2951 {
 struct Element { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34; };
-void std__Destroy_range_2(Element*,Element*,std::allocator<Element>&,std::_Nonscalar_ptr_iterator_tag);
+void std__Destroy_range_6(Element*,Element*,std::allocator<Element>&,std::_Nonscalar_ptr_iterator_tag);
 struct Vector {
  std::allocator<Element> allocator;
  Element* first;Element* last;Element* endStorage;
- void Destroy(Element* start,Element* finish){std__Destroy_range_2(start,finish,allocator,std::_Ptr_cat(start,finish));}
- void std_vector__Tidy_2();
+ void Destroy(Element* start,Element* finish){std__Destroy_range_6(start,finish,allocator,std::_Ptr_cat(start,finish));}
+ void std_vector__Tidy_3();
 };
-void Vector::std_vector__Tidy_2(){
+void Vector::std_vector__Tidy_3(){
  if(first){Destroy(first,last);allocator.deallocate(first,endStorage-first);}
  first=0,last=0,endStorage=0;
 }
@@ -14008,8 +14008,8 @@ void __cdecl FUN_00bb8e80(Element*,Element*,Alloc&,Nonscalar);
 void __cdecl FUN_00401010(void*);
 inline Nonscalar category(Element*&,Element*&){Nonscalar tag;return tag;}
 inline void destroy(Element* first,Element* last,Alloc& alloc){FUN_00bb8e80(first,last,alloc,category(first,last));}
-struct Vector {Alloc alloc;Element* first;Element* last;Element* end;void std_vector__Tidy_3();};
-void Vector::std_vector__Tidy_3(){if(first){destroy(first,last,alloc);FUN_00401010(first);}first=0;last=0;end=0;}
+struct Vector {Alloc alloc;Element* first;Element* last;Element* end;void std_vector__Tidy_4();};
+void Vector::std_vector__Tidy_4(){if(first){destroy(first,last,alloc);FUN_00401010(first);}first=0;last=0;end=0;}
 }
 }   // namespace f3m_00bb9900
 
@@ -14031,18 +14031,18 @@ namespace f3m_00bbc230 {
 struct Element2953;
 struct Alloc2953 {};
 struct DestroyTag2953 {};
-void __cdecl std__Destroy_range_3(Element2953*,Element2953*,Alloc2953&,DestroyTag2953);
+void __cdecl std__Destroy_range_7(Element2953*,Element2953*,Alloc2953&,DestroyTag2953);
 struct Vector2953 {
     Alloc2953 allocator;
     Element2953* first;
     Element2953* last;
     Element2953* end;
-    void std_vector__Tidy_4();
+    void std_vector__Tidy_5();
 };
-void Vector2953::std_vector__Tidy_4() {
+void Vector2953::std_vector__Tidy_5() {
     if (first) {
         DestroyTag2953 tag;
-        std__Destroy_range_3(first,last,allocator,tag);
+        std__Destroy_range_7(first,last,allocator,tag);
         ::operator delete(first);
     }
     first=0;last=0;end=0;
@@ -14211,7 +14211,7 @@ namespace f3m_00bbbc20 {
 extern "C" void __cdecl FUN_00401010(void*);
 struct ElementBBBC { int allocator; void* first; void* last; void* end; int unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; };
 struct VectorBBBC { int allocator; ElementBBBC* first; ElementBBBC* last; ElementBBBC* end; };
-void __cdecl std__Destroy_range_3(VectorBBBC* first, VectorBBBC* last) {
+void __cdecl std__Destroy_range_7(VectorBBBC* first, VectorBBBC* last) {
  for (; first != last; ++first) {
   if (first->first) {
    ElementBBBC* end=first->last;
@@ -14330,9 +14330,9 @@ void State1200::CSpeedTreeRT_SGeometry_SLeaf_Destructor() {
 // name: inferred, medium confidence: std::vector::_Ucopy
 #include <memory>
 namespace f3m_00bb1460 { namespace vec16_bb1460 {
-Elem16* __cdecl std__Uninit_copy_3(Elem16*, Elem16*, Elem16*, Vec16&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Elem16* __cdecl std__Uninit_copy_5(Elem16*, Elem16*, Elem16*, Vec16&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
 Elem16* Vec16::std_vector__Ucopy_5(Elem16* first, Elem16* last, Elem16* dest) {
- return std__Uninit_copy_3(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+ return std__Uninit_copy_5(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 } }
 
@@ -14342,9 +14342,9 @@ Elem16* Vec16::std_vector__Ucopy_5(Elem16* first, Elem16* last, Elem16* dest) {
 namespace f3m_00bb5590 {
 struct Entry5590 { unsigned int words[14]; };
 struct Alloc5590 { Entry5590* std_vector__Ucopy_6(Entry5590*, Entry5590*, Entry5590*); };
-Entry5590* __cdecl std__Uninit_copy_4(Entry5590*, Entry5590*, Entry5590*, Alloc5590&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Entry5590* __cdecl std__Uninit_copy_6(Entry5590*, Entry5590*, Entry5590*, Alloc5590&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
 Entry5590* Alloc5590::std_vector__Ucopy_6(Entry5590* first, Entry5590* last, Entry5590* dest) {
- return std__Uninit_copy_4(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+ return std__Uninit_copy_6(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 
 }   // namespace f3m_00bb5590
@@ -14355,9 +14355,9 @@ Entry5590* Alloc5590::std_vector__Ucopy_6(Entry5590* first, Entry5590* last, Ent
 namespace f3m_00bb98b0 {
 struct ElemBB98 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; ~ElemBB98(); };
 struct VecBB98 { ElemBB98* std_vector__Ucopy_8(ElemBB98*,ElemBB98*,ElemBB98*); };
-ElemBB98* __cdecl std__Uninit_copy_6(ElemBB98*,ElemBB98*,ElemBB98*,VecBB98&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+ElemBB98* __cdecl std__Uninit_copy_8(ElemBB98*,ElemBB98*,ElemBB98*,VecBB98&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
 ElemBB98* VecBB98::std_vector__Ucopy_8(ElemBB98* first, ElemBB98* last, ElemBB98* dest) {
- return std__Uninit_copy_6(first,last,dest,*this,std::_Ptr_cat(first,dest),std::_Range_checked_iterator_tag());
+ return std__Uninit_copy_8(first,last,dest,*this,std::_Ptr_cat(first,dest),std::_Range_checked_iterator_tag());
 }
 
 }   // namespace f3m_00bb98b0
@@ -14381,9 +14381,9 @@ Entry9b30* Alloc9b30::std_vector__Umove_2(Entry9b30* first, Entry9b30* last, Ent
 namespace f3m_00bb8e20 {
 struct ElemBB8 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28; ~ElemBB8(); };
 struct VecBB8 { ElemBB8* std_vector__Ucopy_7(ElemBB8*,ElemBB8*,ElemBB8*); };
-ElemBB8* __cdecl std__Uninit_copy_5(ElemBB8*,ElemBB8*,ElemBB8*,VecBB8&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+ElemBB8* __cdecl std__Uninit_copy_7(ElemBB8*,ElemBB8*,ElemBB8*,VecBB8&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
 ElemBB8* VecBB8::std_vector__Ucopy_7(ElemBB8* first, ElemBB8* last, ElemBB8* dest) {
- return std__Uninit_copy_5(first,last,dest,*this,std::_Ptr_cat(first,dest),std::_Range_checked_iterator_tag());
+ return std__Uninit_copy_7(first,last,dest,*this,std::_Ptr_cat(first,dest),std::_Range_checked_iterator_tag());
 }
 
 }   // namespace f3m_00bb8e20
@@ -14464,7 +14464,7 @@ struct Iterator
 };
 extern "C" void __cdecl FUN_00c01e8b();
 Elem* __cdecl FUN_00bb0300(Elem* first, Elem* last, Elem* dest);
-void __cdecl std__Destroy_range(Elem* first, Elem* last, Alloc& al, NonscalarTag tag);
+void __cdecl std__Destroy_range_5(Elem* first, Elem* last, Alloc& al, NonscalarTag tag);
 }
 
 struct FUN_00bb0e80_Vector
@@ -14487,7 +14487,7 @@ f3m_00bb0e80::Iterator FUN_00bb0e80_Vector::FUN_00bb0e80(f3m_00bb0e80::Iterator 
     {
         f3m_00bb0e80::Elem* ptr = f3m_00bb0e80::FUN_00bb0300(last.m_pPtr, m_pLast, first.m_pPtr);
         f3m_00bb0e80::NonscalarTag tag;
-        f3m_00bb0e80::std__Destroy_range(ptr, m_pLast, m_kAlval, tag);
+        f3m_00bb0e80::std__Destroy_range_5(ptr, m_pLast, m_kAlval, tag);
         m_pLast = ptr;
     }
     return first;
@@ -14533,7 +14533,7 @@ short Outer::FUN_00ba1490()
 namespace f3m_00bbbf00 {
 namespace f3m_00bbbf00 {
 class Object_bf00;
-void* __cdecl std__Destroy_range_3(void* a_pFirst, unsigned int a_uiSecond, Object_bf00* a_pThis, unsigned int a_uiFourth);
+void* __cdecl std__Destroy_range_7(void* a_pFirst, unsigned int a_uiSecond, Object_bf00* a_pThis, unsigned int a_uiFourth);
 
 class Object_bf00 {
 public:
@@ -14541,7 +14541,7 @@ public:
 };
 
 void* Object_bf00::std_vector__Destroy_4(void* a_pFirst, volatile unsigned int a_uiCount) {
-    return std__Destroy_range_3(a_pFirst, a_uiCount, this, a_uiCount);
+    return std__Destroy_range_7(a_pFirst, a_uiCount, this, a_uiCount);
 }
 }
 }   // namespace f3m_00bbbf00
@@ -14553,7 +14553,7 @@ namespace f3m_00bb1fd0 {
 namespace Resize3076 {
 struct Entry { unsigned key; void* memory; unsigned unk08,unk0c; ~Entry(){if(memory) ::operator delete(memory);} };
 struct Vector : std::vector<Entry> {
- void std_vector__Insert_n_6(iterator,unsigned,const Entry&);
+ void std_vector__Insert_n_7(iterator,unsigned,const Entry&);
  iterator FUN_00bb0e80(iterator,iterator);
  void std_vector_resize_3(unsigned count,Entry value);
 };
@@ -14868,7 +14868,7 @@ struct FUN_00bb0ee0_Obj {
 void __cdecl FUN_00c01e8b();
 unsigned int __cdecl std__Copy_opt(unsigned int value2, unsigned int context,
                                   unsigned int value);
-void __cdecl std__Destroy_range(unsigned int result, unsigned int context,
+void __cdecl std__Destroy_range_5(unsigned int result, unsigned int context,
                           FUN_00bb0ee0_Obj* self, int* volatile output);
 
 // pdb: std::_Destroy_range<std::allocator<std::vector<unsigned short *,std::allocator<unsigned short *> > > > | IndexedGeometry.obj | fnv360_0721_beta, objopen_prop, low
@@ -14885,7 +14885,7 @@ void __thiscall FUN_00bb0ee0_Obj::FUN_00bb0ee0(int* volatile output,
     if (value != value2)
     {
         unsigned int result = std__Copy_opt(value2, this->unk08, value);
-        std__Destroy_range(result, this->unk08, this, output);
+        std__Destroy_range_5(result, this->unk08, this, output);
         this->unk08 = result;
     }
 
@@ -14907,7 +14907,7 @@ struct FUN_00bb8d50_Obj {
 
 extern "C" void __cdecl FUN_00c01e8b();
 extern "C" int __cdecl FUN_00bb6b80(int other, int allocator, int value);
-extern "C" void __cdecl std__Destroy_range_2(int entry, int allocator, FUN_00bb8d50_Obj* owner, int* output);
+extern "C" void __cdecl std__Destroy_range_6(int entry, int allocator, FUN_00bb8d50_Obj* owner, int* output);
 
 // pdb: std::_Destroy_range<std::allocator<SFrondTexture> > | FrondEngine.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: _First, _Last, _Al, __formal
@@ -14919,7 +14919,7 @@ void __thiscall FUN_00bb8d50_Obj::FUN_00bb8d50(int* volatile output, int key, in
     if (value != other)
     {
         int entry = FUN_00bb6b80(other, unk08, value);
-        std__Destroy_range_2(entry, unk08, this, output);
+        std__Destroy_range_6(entry, unk08, this, output);
         unk08 = entry;
     }
     int* o = output;
@@ -15052,7 +15052,7 @@ struct VecA {
     Elem16* end;
     unsigned int size() const { return first == 0 ? 0 : last - first; }
     IterA begin() { return IterA(first, this); }
-    void FUN_00bb9dd0(IterA where, unsigned int count, const Elem16& value);
+    void std_vector__Insert_n_11(IterA where, unsigned int count, const Elem16& value);
     IterA FUN_00bba810(IterA where, const Elem16& value);
 };
 IterA::IterA(Elem16* p, VecA* c)
@@ -15074,7 +15074,7 @@ IterA& IterA::operator+=(int off)
 IterA VecA::FUN_00bba810(IterA where, const Elem16& value)
 {
     unsigned int off = size() == 0 ? 0 : where - begin();
-    FUN_00bb9dd0(where, 1, value);
+    std_vector__Insert_n_11(where, 1, value);
     return begin() + off;
 }
 }
@@ -15101,7 +15101,7 @@ struct UIntVector {
  unsigned int size() const {return first==0 ? 0 : last-first;}
  unsigned int capacity() const {return first==0 ? 0 : end-first;}
  Iterator begin() {unsigned int* p=first;if(p>last)FUN_00c01e8b();return Iterator(p,this);}
- void std_vector__Insert_n(Iterator where,unsigned int count,const unsigned int& value);
+ void std_vector__Insert_n_2(Iterator where,unsigned int count,const unsigned int& value);
  Iterator FUN_00ba73e0(Iterator where,const unsigned int& value);
 };
 Iterator& Iterator::operator+=(int n) {
@@ -15111,7 +15111,7 @@ Iterator& Iterator::operator+=(int n) {
 }
 Iterator UIntVector::FUN_00ba73e0(Iterator where,const unsigned int& value) {
  unsigned int offset=size()==0?0:where-begin();
- std_vector__Insert_n(where,1,value);
+ std_vector__Insert_n_2(where,1,value);
  return begin()+offset;
 }
 }   // namespace f3m_00ba73e0
@@ -15699,7 +15699,7 @@ struct Record {
  float a,b,c,d;
  Record() : name(),a(.5f),b(1),c(0),d(0) {}
 };
-struct Collection { unsigned unk00,unk04,unk08,unk0C; void std_vector_clear(); void FUN_00bb9cc0(const Record&); };
+struct Collection { unsigned unk00,unk04,unk08,unk0C; void std_vector_clear_2(); void FUN_00bb9cc0(const Record&); };
 struct Target {
  unsigned unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24;
  int unk28,unk2C,unk30,unk34,unk38; bool unk3C;
@@ -15726,7 +15726,7 @@ void Target::CFrondEngine_Parse(Reader* r) {
  case 0x32d4: unk5C=r->FUN_00ba92a0(); break;
  case 0x32d5: unk60=r->FUN_00ba92a0(); break;
  case 0x32d0: {
-  unk40.std_vector_clear();
+  unk40.std_vector_clear_2();
   int count=r->CTreeFileAccess_ParseInt();
   for(int i=0;i<count;++i) {
    Record rec;
@@ -16281,7 +16281,7 @@ struct Elem {
 }
 
 // std::_Fill for a {string, 4 floats} element (VC8 xutility body)
-void __cdecl std_fill_5(f3m_00bb63e0::Elem* first, f3m_00bb63e0::Elem* last, const f3m_00bb63e0::Elem& value)
+void __cdecl std_fill_6(f3m_00bb63e0::Elem* first, f3m_00bb63e0::Elem* last, const f3m_00bb63e0::Elem& value)
 {
     for (; first != last; ++first)
         *first = value;
@@ -16295,8 +16295,8 @@ namespace f3m_00bb0300 {
 namespace f3m_00bb0300 {
 struct Elem {
     int a, b, c, d;
-    Elem& std_vector_OperatorAssign(const Elem& other);   // operator=
-    Elem& operator=(const Elem& other) { return std_vector_OperatorAssign(other); }
+    Elem& std_vector_OperatorAssign_3(const Elem& other);   // operator=
+    Elem& operator=(const Elem& other) { return std_vector_OperatorAssign_3(other); }
 };
 }
 
@@ -17982,8 +17982,8 @@ struct ElemA;
 struct ElemB;
 struct ElemC;
 void __cdecl FUN_00bb8e80(ElemA* first, ElemA* last, Alloc& al, Tag tag) throw();
-void __cdecl std__Destroy_range_3(ElemB* first, ElemB* last, Alloc& al, Tag tag) throw();
-void __cdecl std__Destroy_range_2(ElemC* first, ElemC* last, Alloc& al, Tag tag) throw();
+void __cdecl std__Destroy_range_7(ElemB* first, ElemB* last, Alloc& al, Tag tag) throw();
+void __cdecl std__Destroy_range_6(ElemC* first, ElemC* last, Alloc& al, Tag tag) throw();
 void __cdecl FUN_00401010(void* p) throw();
 
 template <class E, void (__cdecl* Destroy)(E*, E*, Alloc&, Tag) throw()>
@@ -18013,14 +18013,14 @@ struct TreeData {
     int unk00;
     int unk04;
     Vec<ElemA, FUN_00bb8e80> vec08;
-    Vec<ElemB, std__Destroy_range_3> vec18;
+    Vec<ElemB, std__Destroy_range_7> vec18;
     int unk28;
     int unk2C;
     Child* child;
     int unk34;
     int unk38;
     int unk3C;
-    Vec<ElemC, std__Destroy_range_2> vec40;
+    Vec<ElemC, std__Destroy_range_6> vec40;
     ~TreeData();
 };
 
@@ -18874,8 +18874,8 @@ struct FUN_00bb5880
     // capture or write through the source), so the integer loads of the by-value SortEntry copy hoist as in the
     // original. SortEntry itself uses the plain compiler-generated copy.
     __declspec(noalias) FUN_00bb5880(const FUN_00bb5880& other);
-    FUN_00bb5880& std_vector_OperatorAssign_4(const FUN_00bb5880& other);
-    FUN_00bb5880& operator=(const FUN_00bb5880& other) { return std_vector_OperatorAssign_4(other); }
+    FUN_00bb5880& std_vector_OperatorAssign_6(const FUN_00bb5880& other);
+    FUN_00bb5880& operator=(const FUN_00bb5880& other) { return std_vector_OperatorAssign_6(other); }
     ~FUN_00bb5880()
     {
         if (buffer)
@@ -19601,9 +19601,9 @@ struct Vector;
 struct Iterator {void* owner; Element* pointer;};
 void __cdecl FUN_00401010(void*) throw();
 __declspec(noreturn) void __cdecl std_vector__Xlen();
-Element* __cdecl std_allocator_allocate_5(unsigned,Element*);
-Element* __cdecl std__Uninit_copy_2(Element*,Element*,Element*,Vector&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
-void __cdecl std_fill_9(Element*,Element*,const Element&) throw();
+Element* __cdecl std_allocator_allocate_8(unsigned,Element*);
+Element* __cdecl std__Uninit_copy_4(Element*,Element*,Element*,Vector&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+void __cdecl std_fill_11(Element*,Element*,const Element&) throw();
 Element* __cdecl FUN_00bc2900(Element*,Element*,Element*);
 struct Vector {
  int allocator;
@@ -19615,10 +19615,10 @@ struct Vector {
  unsigned FUN_00bb4670()const;
  Element* std_vector__Ucopy_3(Element*,Element*,Element*);
  Element* FUN_00bc29d0(Element*,unsigned,const Element&);
- void std_vector__Insert_n_4(Iterator,unsigned,const Element&);
- __forceinline Element* move_inline(Element* a,Element* b,Element* c){return std__Uninit_copy_2(a,b,c,*this,std::_Ptr_cat(a,c),std::_Range_checked_iterator_tag());}
+ void std_vector__Insert_n_5(Iterator,unsigned,const Element&);
+ __forceinline Element* move_inline(Element* a,Element* b,Element* c){return std__Uninit_copy_4(a,b,c,*this,std::_Ptr_cat(a,c),std::_Range_checked_iterator_tag());}
 };
-void Vector::std_vector__Insert_n_4(Iterator where,unsigned count,const Element& value){
+void Vector::std_vector__Insert_n_5(Iterator where,unsigned count,const Element& value){
  Element temporary=value;
  unsigned capacityValue=capacity();
  if(count==0);
@@ -19626,7 +19626,7 @@ void Vector::std_vector__Insert_n_4(Iterator where,unsigned count,const Element&
  else if(capacityValue<size()+count){
   capacityValue=0xaaaaaaaU-capacityValue/2<capacityValue?0:capacityValue+capacityValue/2;
   if(capacityValue<size()+count)capacityValue=FUN_00bb4670()+count;
-  Element* newVector=std_allocator_allocate_5(capacityValue,0);
+  Element* newVector=std_allocator_allocate_8(capacityValue,0);
   Element* ptr=newVector;
   try{
    ptr=move_inline(begin,where.pointer,newVector);
@@ -19644,12 +19644,12 @@ void Vector::std_vector__Insert_n_4(Iterator where,unsigned count,const Element&
    FUN_00bc29d0(end,count-(end-where.pointer),temporary);
   }catch(...){throw;}
   end+=count;
-  std_fill_9(where.pointer,end-count,temporary);
+  std_fill_11(where.pointer,end-count,temporary);
  }else{
   Element* oldEnd=end;
   end=std_vector__Ucopy_3(oldEnd-count,oldEnd,end);
   FUN_00bc2900(where.pointer,oldEnd-count,oldEnd);
-  std_fill_9(where.pointer,where.pointer+count,temporary);
+  std_fill_11(where.pointer,where.pointer+count,temporary);
  }
 }
 }
@@ -19667,8 +19667,8 @@ inline NonscalarTag PtrCat(Elem28*,Elem28*) { NonscalarTag cat; return cat; }
 struct Heap { void MemoryManager_Deallocate(void*); };
 extern Heap DAT_01090a78;
 __declspec(noreturn) void __cdecl std_vector__Xlen();
-Elem28* __cdecl std_allocator_allocate_2(unsigned int, const void*);
-Elem28* __cdecl std__Uninit_copy(Elem28*, Elem28*, Elem28*, Alloc&, NonscalarTag, RangeCheckedTag);
+Elem28* __cdecl std_allocator_allocate_4(unsigned int, const void*);
+Elem28* __cdecl std__Uninit_copy_3(Elem28*, Elem28*, Elem28*, Alloc&, NonscalarTag, RangeCheckedTag);
 __declspec(nothrow) void __cdecl FUN_00ba2db0(Elem28*, Elem28*, const Elem28&);
 Elem28* __cdecl FUN_00ba2f70(Elem28*, Elem28*, Elem28*);
 struct Vec : Alloc {
@@ -19678,10 +19678,10 @@ struct Vec : Alloc {
  unsigned int FUN_00ba1960();
  Elem28* std_vector__Ufill(Elem28*,unsigned int,const Elem28&);
  Elem28* std_vector__Ucopy(Elem28*,Elem28*,Elem28*);
- void std_vector__Insert_n_2(Iter28 where,unsigned int count,const Elem28& value);
- __forceinline Elem28* copy(Elem28* a,Elem28* b,Elem28* d) { return std__Uninit_copy(a,b,d,*this,PtrCat(a,d),RangeCheckedTag()); }
+ void std_vector__Insert_n_3(Iter28 where,unsigned int count,const Elem28& value);
+ __forceinline Elem28* copy(Elem28* a,Elem28* b,Elem28* d) { return std__Uninit_copy_3(a,b,d,*this,PtrCat(a,d),RangeCheckedTag()); }
 };
-void Vec::std_vector__Insert_n_2(Iter28 where,unsigned int count,const Elem28& value) {
+void Vec::std_vector__Insert_n_3(Iter28 where,unsigned int count,const Elem28& value) {
  Elem28 tmp=value;
  unsigned int cap=capacity();
  if(count==0) ;
@@ -19689,7 +19689,7 @@ void Vec::std_vector__Insert_n_2(Iter28 where,unsigned int count,const Elem28& v
  else if(cap<size()+count) {
   cap=0x9249249u-cap/2<cap?0:cap+cap/2;
   if(cap<size()+count) cap=FUN_00ba1960()+count;
-  Elem28* newvec=std_allocator_allocate_2(cap,0);
+  Elem28* newvec=std_allocator_allocate_4(cap,0);
   Elem28* ptr=newvec;
   try {
    ptr=copy(first,where.ptr,newvec);
@@ -20442,17 +20442,17 @@ struct Vector {
     Record* std_vector__Ufill_5(Record*,unsigned,const Record&);
     void std_vector__Destroy(Record*,Record*) throw();
     Record* copyToRaw(Record* begin,Record* finish,Record* destination);
-    void std_vector__Insert_n_7(Iterator where,unsigned count,const Record& value);
+    void std_vector__Insert_n_8(Iterator where,unsigned count,const Record& value);
 };
-Record* __cdecl std_allocator_allocate_4(unsigned,Record*);
+Record* __cdecl std_allocator_allocate_6(unsigned,Record*);
 Record* __cdecl std__Uninit_move_2(Record*,Record*,Record*,std::allocator<Record>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
-void __cdecl std__Destroy_range(Record*,Record*,std::allocator<Record>&,std::_Nonscalar_ptr_iterator_tag) throw();
-void __cdecl std_fill_2(Record*,Record*,const Record&);
+void __cdecl std__Destroy_range_5(Record*,Record*,std::allocator<Record>&,std::_Nonscalar_ptr_iterator_tag) throw();
+void __cdecl std_fill_3(Record*,Record*,const Record&);
 Record* __cdecl FUN_00bb9b60(Record*,Record*,Record*);
 __declspec(noreturn) void __cdecl std_vector__Xlen();
 inline Record* Vector::copyToRaw(Record* begin,Record* finish,Record* destination)
 { return std__Uninit_move_2(begin,finish,destination,allocator,std::_Ptr_cat(begin,destination),std::_Range_checked_iterator_tag()); }
-void Vector::std_vector__Insert_n_7(Iterator where,unsigned count,const Record& value)
+void Vector::std_vector__Insert_n_8(Iterator where,unsigned count,const Record& value)
 {
     Record saved(value);
     unsigned capacity=this->capacity();
@@ -20463,7 +20463,7 @@ void Vector::std_vector__Insert_n_7(Iterator where,unsigned count,const Record& 
         capacity=max_size()-capacity/2<capacity?0:capacity+capacity/2;
         if(capacity<size()+count)
             capacity=size()+count;
-        Record* newFirst=std_allocator_allocate_4(capacity,0);
+        Record* newFirst=std_allocator_allocate_6(capacity,0);
         Record* constructedEnd=newFirst;
         try {
             constructedEnd=copyToRaw(first,where.position,constructedEnd);
@@ -20476,7 +20476,7 @@ void Vector::std_vector__Insert_n_7(Iterator where,unsigned count,const Record& 
         }
         count+=size();
         if(first) {
-            std__Destroy_range(first,last,allocator,std::_Ptr_cat(first,last));
+            std__Destroy_range_5(first,last,allocator,std::_Ptr_cat(first,last));
             ::operator delete(first);
         }
         end=newFirst+capacity;
@@ -20491,12 +20491,12 @@ void Vector::std_vector__Insert_n_7(Iterator where,unsigned count,const Record& 
             throw;
         }
         last+=count;
-        std_fill_2(where.position,last-count,saved);
+        std_fill_3(where.position,last-count,saved);
     } else {
         Record* oldEnd=last;
         last=std_vector__Umove(oldEnd-count,oldEnd,last);
         FUN_00bb9b60(where.position,oldEnd-count,oldEnd);
-        std_fill_2(where.position,where.position+count,saved);
+        std_fill_3(where.position,where.position+count,saved);
     }
 }
 }
@@ -20964,7 +20964,7 @@ struct Alloc {
     void FUN_00bb5640(Elem* p);
 };
 
-Elem* __cdecl std__Uninit_copy_5(Elem* first, Elem* last, Elem* dest, Alloc& al)
+Elem* __cdecl std__Uninit_copy_7(Elem* first, Elem* last, Elem* dest, Alloc& al)
 {
     Elem* next = dest;
     try {
@@ -21223,10 +21223,10 @@ namespace f3m_00bab620 {
 struct Elem { int a; int b; int c; };
 
 struct Vec : std::vector<Elem> {
-    void std_vector__Insert_n_3(iterator _Where, size_type _Count, const Elem& _Val);
+    void std_vector__Insert_n_4(iterator _Where, size_type _Count, const Elem& _Val);
 };
 
-void Vec::std_vector__Insert_n_3(iterator _Where, size_type _Count, const Elem& _Val)
+void Vec::std_vector__Insert_n_4(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -21303,10 +21303,10 @@ namespace f3m_00bb5950 {
 struct Elem { unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28, unk2c, unk30, unk34; };
 
 struct Vec : std::vector<Elem> {
-    void std_vector__Insert_n_8(iterator _Where, size_type _Count, const Elem& _Val);
+    void std_vector__Insert_n_9(iterator _Where, size_type _Count, const Elem& _Val);
 };
 
-void Vec::std_vector__Insert_n_8(iterator _Where, size_type _Count, const Elem& _Val)
+void Vec::std_vector__Insert_n_9(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -21374,7 +21374,7 @@ void Vec::std_vector__Insert_n_8(iterator _Where, size_type _Count, const Elem& 
 }   // namespace f3m_00bb5950
 
 // @f3 0x00bba4e0
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bba4e0 {
@@ -21390,10 +21390,10 @@ struct Elem {
 };
 
 struct Vec : std::vector<Elem> {
-    void FUN_00bba4e0(iterator _Where, size_type _Count, const Elem& _Val);
+    void std_vector__Insert_n_12(iterator _Where, size_type _Count, const Elem& _Val);
 };
 
-void Vec::FUN_00bba4e0(iterator _Where, size_type _Count, const Elem& _Val)
+void Vec::std_vector__Insert_n_12(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -21595,7 +21595,7 @@ struct Elem {
     int first, last;
 };
 
-Elem* __cdecl std__Uninit_copy_6(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
+Elem* __cdecl std__Uninit_copy_8(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
                           std::_Undefined_move_tag, std::_Range_checked_iterator_tag)
 {
     Elem* _Next = _Dest;
@@ -21664,7 +21664,7 @@ struct Elem {
     Point p30, p3c, p48;
 };
 
-Elem* __cdecl std__Uninit_copy_7(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
+Elem* __cdecl std__Uninit_copy_9(Elem* _First, Elem* _Last, Elem* _Dest, std::allocator<Elem>& _Al,
                           std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag)
 {
     Elem* _Next = _Dest;
@@ -21803,7 +21803,7 @@ namespace f3m_00bb15b0 {
 
 namespace f3m_00bb15b0 {
 typedef ::f3m_00bb03e0::f3m_00bb03e0::Elem Elem;
-Elem* __cdecl std_allocator_allocate_4(unsigned count, Elem*);
+Elem* __cdecl std_allocator_allocate_6(unsigned count, Elem*);
 
 struct VectorE16a {
     std::allocator<Elem> _Alval;
@@ -21824,7 +21824,7 @@ struct VectorE16a {
             ::f3m_00bb19c0::NativeInsert650::std_vector__Xlen();
         else
         {
-            _Myfirst = std_allocator_allocate_4(_Capacity, (Elem*)0);
+            _Myfirst = std_allocator_allocate_6(_Capacity, (Elem*)0);
             _Mylast = _Myfirst;
             _Myend = _Myfirst + _Capacity;
         }
@@ -21838,7 +21838,7 @@ struct VectorE16a {
         return (_Ptr + _Count);
     }
 
-    void std_vector__Tidy();                                                               // _Tidy
+    void std_vector__Tidy_2();                                                               // _Tidy
 };
 
 void VectorE16a::std_vector__Construct_n(unsigned _Count, const Elem& _Val)
@@ -21849,7 +21849,7 @@ void VectorE16a::std_vector__Construct_n(unsigned _Count, const Elem& _Val)
             _Mylast = _Ufill(_Myfirst, _Count, _Val);
         }
         catch (...) {
-            std_vector__Tidy();
+            std_vector__Tidy_2();
             throw;
         }
     }
@@ -22752,16 +22752,16 @@ namespace f3m_00bb9a30 {
 struct Elem48 { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; ~Elem48(); };
 
 struct Alloc9a30 { int unused; };
-Elem48* __cdecl std_allocator_allocate_7(unsigned int count, unsigned int base);
+Elem48* __cdecl std_allocator_allocate_10(unsigned int count, unsigned int base);
 struct FUN_00bb9a30 {
     Alloc9a30 alloc;
     Elem48* first;
     Elem48* last;
     Elem48* end;
     FUN_00bb9a30(const FUN_00bb9a30& right);
-    void std_vector__Tidy_3();
+    void std_vector__Tidy_4();
 };
-Elem48* __cdecl std__Uninit_copy_6(Elem48* f, Elem48* l, Elem48* dest, Alloc9a30& a, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Elem48* __cdecl std__Uninit_copy_8(Elem48* f, Elem48* l, Elem48* dest, Alloc9a30& a, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
 FUN_00bb9a30::FUN_00bb9a30(const FUN_00bb9a30& right)
 {
     unsigned int count = right.first == 0 ? 0 : (unsigned int)(right.last - right.first);
@@ -22771,7 +22771,7 @@ FUN_00bb9a30::FUN_00bb9a30(const FUN_00bb9a30& right)
     if (count != 0) {
         if (count > 0x5555555)
             std_vector__Xlen();
-        Elem48* p = std_allocator_allocate_7(count, 0);
+        Elem48* p = std_allocator_allocate_10(count, 0);
         first = p;
         last = p;
         end = p + count;
@@ -22783,9 +22783,9 @@ FUN_00bb9a30::FUN_00bb9a30(const FUN_00bb9a30& right)
             if (b > right.last)
                 FUN_00c01e8b();
             Elem48* d = first;
-            last = std__Uninit_copy_6(b, e, d, alloc, std::_Ptr_cat(b, d), std::_Range_checked_iterator_tag());
+            last = std__Uninit_copy_8(b, e, d, alloc, std::_Ptr_cat(b, d), std::_Range_checked_iterator_tag());
         } catch (...) {
-            std_vector__Tidy_3();
+            std_vector__Tidy_4();
             throw;
         }
     }
@@ -22930,15 +22930,15 @@ struct Iter : _Iterator_base {
     Elem* _Myptr;
 };
 __declspec(noreturn) void __cdecl std_vector__Xlen();
-Elem* __cdecl std_allocator_allocate_8(unsigned int count, Elem* hint);
-Elem* __cdecl std__Uninit_copy_5(Elem* first, Elem* last, Elem* dest, Vec& al, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Elem* __cdecl std_allocator_allocate_11(unsigned int count, Elem* hint);
+Elem* __cdecl std__Uninit_copy_7(Elem* first, Elem* last, Elem* dest, Vec& al, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
 inline Elem* _Unchecked_uninitialized_move(Elem* first, Elem* last, Elem* dest, Vec& al)
 {
-    return std__Uninit_copy_5(first, last, dest, al, std::_Ptr_cat(dest, dest), std::_Range_checked_iterator_tag());
+    return std__Uninit_copy_7(first, last, dest, al, std::_Ptr_cat(dest, dest), std::_Range_checked_iterator_tag());
 }
-void __cdecl std__Destroy_range_2(Elem* first, Elem* last, Vec& al, std::_Nonscalar_ptr_iterator_tag) throw();
+void __cdecl std__Destroy_range_6(Elem* first, Elem* last, Vec& al, std::_Nonscalar_ptr_iterator_tag) throw();
 Elem* __cdecl FUN_00bb8e50(Elem* first, Elem* last, Elem* dest);
-void __cdecl std_fill_5(Elem* first, Elem* last, const Elem& val);
+void __cdecl std_fill_6(Elem* first, Elem* last, const Elem& val);
 struct Vec {
     unsigned char _Alval;
     Elem* _Myfirst;
@@ -22952,10 +22952,10 @@ struct Vec {
     Elem* std_vector__Ufill_8(Elem* ptr, unsigned int count, const Elem& val);
     Elem* std_vector__Ucopy_7(Elem* first, Elem* last, Elem* dest);
     void std_vector__Destroy_2(Elem* first, Elem* last);
-    void std_vector__Insert_n_9(Iter _Where, unsigned int _Count, const Elem& _Val);
+    void std_vector__Insert_n_10(Iter _Where, unsigned int _Count, const Elem& _Val);
 };
 
-void Vec::std_vector__Insert_n_9(Iter _Where, unsigned int _Count, const Elem& _Val)
+void Vec::std_vector__Insert_n_10(Iter _Where, unsigned int _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     unsigned int _Capacity = capacity();
@@ -22969,7 +22969,7 @@ void Vec::std_vector__Insert_n_9(Iter _Where, unsigned int _Count, const Elem& _
         _Capacity = max_size() - _Capacity / 2 < _Capacity ? 0 : _Capacity + _Capacity / 2;
         if (_Capacity < size() + _Count)
             _Capacity = FUN_00bdfe40() + _Count;
-        Elem* _Newvec = std_allocator_allocate_8(_Capacity, (Elem*)0);
+        Elem* _Newvec = std_allocator_allocate_11(_Capacity, (Elem*)0);
         Elem* _Ptr = _Newvec;
 
         try
@@ -22989,7 +22989,7 @@ void Vec::std_vector__Insert_n_9(Iter _Where, unsigned int _Count, const Elem& _
         if (_Myfirst != 0)
         {
             std::_Nonscalar_ptr_iterator_tag _Tag;
-            std__Destroy_range_2(_Myfirst, _Mylast, *this, _Tag);
+            std__Destroy_range_6(_Myfirst, _Mylast, *this, _Tag);
             ::operator delete(_Myfirst);
         }
         _Myend = _Newvec + _Capacity;
@@ -23011,14 +23011,14 @@ void Vec::std_vector__Insert_n_9(Iter _Where, unsigned int _Count, const Elem& _
         }
 
         _Mylast += _Count;
-        std_fill_5(_Where._Myptr, _Mylast - _Count, _Tmp);
+        std_fill_6(_Where._Myptr, _Mylast - _Count, _Tmp);
     }
     else
     {
         Elem* _Oldend = _Mylast;
         _Mylast = std_vector__Ucopy_7(_Oldend - _Count, _Oldend, _Mylast);
         FUN_00bb8e50(_Where._Myptr, _Oldend - _Count, _Oldend);
-        std_fill_5(_Where._Myptr, _Where._Myptr + _Count, _Tmp);
+        std_fill_6(_Where._Myptr, _Where._Myptr + _Count, _Tmp);
     }
 }
 }
@@ -23032,7 +23032,7 @@ namespace f3m_00bb1670 {
 
 namespace f3m_00bb1670 {
 typedef ::f3m_00bb1060::worker2462::Element Elem;
-Elem* __cdecl std_allocator_allocate_4(unsigned count, Elem*);
+Elem* __cdecl std_allocator_allocate_6(unsigned count, Elem*);
 
 struct VectorE16a {
     ::f3m_00bb1060::worker2462::Allocator _Alval;
@@ -23053,7 +23053,7 @@ struct VectorE16a {
             ::f3m_00bb19c0::NativeInsert650::std_vector__Xlen();
         else
         {
-            _Myfirst = std_allocator_allocate_4(_Capacity, (Elem*)0);
+            _Myfirst = std_allocator_allocate_6(_Capacity, (Elem*)0);
             _Mylast = _Myfirst;
             _Myend = _Myfirst + _Capacity;
         }
@@ -23066,7 +23066,7 @@ struct VectorE16a {
         return (_Ptr + _Count);
     }
 
-    void std_vector__Tidy();                                                               // _Tidy
+    void std_vector__Tidy_2();                                                               // _Tidy
 };
 
 void VectorE16a::std_vector__Construct_n_2(unsigned _Count, const Elem& _Val)
@@ -23077,7 +23077,7 @@ void VectorE16a::std_vector__Construct_n_2(unsigned _Count, const Elem& _Val)
             _Mylast = _Ufill(_Myfirst, _Count, _Val);
         }
         catch (...) {
-            std_vector__Tidy();
+            std_vector__Tidy_2();
             throw;
         }
     }

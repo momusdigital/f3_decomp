@@ -1092,8 +1092,8 @@ struct A4F990Stream
 
 struct A4F990Array
 {
-    void __thiscall NiTArray_SetSize(unsigned int uiSize) throw();
-    void __thiscall NiTArray_SetAt(unsigned int uiIndex, F570RefObject* const& pkObj) throw();
+    void __thiscall NiTArray_SetSize_2(unsigned int uiSize) throw();
+    void __thiscall NiTArray_SetAt_2(unsigned int uiIndex, F570RefObject* const& pkObj) throw();
 };
 
 struct A4F990Base
@@ -1132,14 +1132,14 @@ void A4F990Flip::NiFlipController_LinkObject(A4F990Stream& kStream) throw()
     if (unk2C)
     {
         unsigned int uiSize = kStream.NiStream_GetNumberOfLinkIDs();
-        m_kTextureSwapList.NiTArray_SetSize(uiSize);
+        m_kTextureSwapList.NiTArray_SetSize_2(uiSize);
         for (unsigned int i = 0; i < uiSize; i++)
         {
             F570RefObject* pkTex = kStream.FUN_00a63430();
             F570RefObject* spTex = pkTex;
             if (pkTex)
                 InterlockedIncrement(&pkTex->m_uiRefCount);
-            m_kTextureSwapList.NiTArray_SetAt(i, spTex);
+            m_kTextureSwapList.NiTArray_SetAt_2(i, spTex);
             if (pkTex)
             {
                 if (InterlockedDecrement(&pkTex->m_uiRefCount) == 0)

@@ -334,13 +334,13 @@ extern unsigned char DAT_010ce7fc;
 extern float DAT_0104da48;
 struct Wrapper {
     void hkpTransformAgent_getClosestPoints(void*, void*, unsigned int, CallData*);
-    void hkpSymmetricAgentLinearCast_getClosestPoints(void*, void*, unsigned int, unsigned int);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_10(void*, void*, unsigned int, unsigned int);
 };
 // Builds a CallData from fourth and DAT_0104da48 with descriptor DAT_010ce7fc, then calls hkpTransformAgent_getClosestPoints with second, first and third.
 // @fnv 0x00d434a0
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::getClosestPoints | hkpTransformAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void Wrapper::hkpSymmetricAgentLinearCast_getClosestPoints(void* first, void* second, unsigned int third, unsigned int fourth) {
+void Wrapper::hkpSymmetricAgentLinearCast_getClosestPoints_10(void* first, void* second, unsigned int third, unsigned int fourth) {
     CallData data;
     data.value = fourth;
     data.bound = DAT_0104da48;
@@ -662,12 +662,12 @@ void __cdecl ProcessTransformShapeCollision(
 
 struct CallTarget_00d42fc0 { int hkpTransformAgent_updateShapeCollectionFilter(int, int, int, int); };
 struct SearchObject {
-    int hkpSymmetricAgentLinearCast_updateShapeCollectionFilter(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+    int hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_5(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 // @fnv 0x00d43600
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::updateShapeCollectionFilter | hkpTransformAgent.obj | fnv360_0822_debug, vtable, high
 // pdb params: bodyA, bodyB, input, constraintOwner
-int SearchObject::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
+int SearchObject::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_5(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
 {
     unsigned int uiResult = (unsigned int)((CallTarget_00d42fc0*)this)->hkpTransformAgent_updateShapeCollectionFilter((int)arg1, (int)arg0, (int)arg2, (int)arg3);
     return (int)uiResult;

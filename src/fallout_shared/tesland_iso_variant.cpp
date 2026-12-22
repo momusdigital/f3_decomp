@@ -875,7 +875,7 @@ class MapIteration1973
         return 0;
     }
 
-    void NiTMapBase_GetNext_2(void*& pos, void*& key, UploadBatchItem*& val) const
+    void NiTMapBase_GetNext_7(void*& pos, void*& key, UploadBatchItem*& val) const
     {
         Mgr_e74120_MapItem* pkItem = (Mgr_e74120_MapItem*)pos;
         key = pkItem->m_key;
@@ -910,7 +910,7 @@ void Mgr_e74120::NiXenonRenderer_PerformPrecache()
     {
         void* key;
         UploadBatchItem* val;
-        reinterpret_cast<MapIteration1973*>(&map)->NiTMapBase_GetNext_2(pos, key, val);
+        reinterpret_cast<MapIteration1973*>(&map)->NiTMapBase_GetNext_7(pos, key, val);
         if (!val)
             continue;
         if (key)
@@ -1236,7 +1236,7 @@ void TallGrassShaderProperty_RemoveFromTerrainChunk(const char* key)
         do
         {
             void* mapkey;
-            reinterpret_cast<MapIteration1973*>(TallGrassShaderProperty_GetGrassMap())->NiTMapBase_GetNext_2(pos, mapkey, val);
+            reinterpret_cast<MapIteration1973*>(TallGrassShaderProperty_GetGrassMap())->NiTMapBase_GetNext_7(pos, mapkey, val);
             MyEntry* current = reinterpret_cast<MyEntry*>(val);
             if (current)
             {

@@ -576,7 +576,7 @@ struct Holder
     Entry* m_14;
     Entry2* m_18;
     void AssignInterpolatorRef(unsigned int idx, SmartPtr<RefObj>& out) throw();
-    void NiControllerManager_RemoveSequence(unsigned int idx);
+    void NiControllerManager_RemoveSequence_2(unsigned int idx);
 };
 
 void Holder::AssignInterpolatorRef(unsigned int idx, SmartPtr<RefObj>& out) throw()
@@ -591,7 +591,7 @@ void Holder::AssignInterpolatorRef(unsigned int idx, SmartPtr<RefObj>& out) thro
 // @fnv 0x00a32b80
 // pdb: NiControllerManager::RemoveSequence | NiControllerManager.obj | fnv360_0721_retail, caller, medium
 // pdb params: pkSequence
-void Holder::NiControllerManager_RemoveSequence(unsigned int uiIndex)
+void Holder::NiControllerManager_RemoveSequence_2(unsigned int uiIndex)
 {
     SmartPtr<RefObj> sp;
     AssignInterpolatorRef(uiIndex, sp);

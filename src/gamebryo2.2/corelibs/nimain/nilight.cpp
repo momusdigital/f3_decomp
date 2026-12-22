@@ -159,8 +159,8 @@ struct FUN_00a696c0_shell
     char* GetFormattedString(const char*);
 };
 
-char* __cdecl NiGetViewerString_4(const char*);
-char* __cdecl NiGetViewerString_8(const char*, float);
+char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_10(const char*, float);
 
 struct FUN_00a721e0_shell
 {
@@ -179,7 +179,7 @@ void FUN_00a721e0_shell::AppendEffectProperties(StrArr* pArray)
 
     reinterpret_cast<Zx3Effect*>(this)->NiDynamicEffect_GetViewerStrings(pArray);
 
-    pString = NiGetViewerString_4(g_011f3fbc_arg1);
+    pString = _FUN_00a7d330(g_011f3fbc_arg1);
     {
         unsigned int nIndex = *(unsigned short*)((unsigned char*)pArray + 0x0a);
         unsigned int nCapacity = *(unsigned short*)((unsigned char*)pArray + 0x08);
@@ -191,7 +191,7 @@ void FUN_00a721e0_shell::AppendEffectProperties(StrArr* pArray)
         pArray->SetAt(nIndex, pString);
     }
 
-    pString = NiGetViewerString_8("m_fDimmer", *(float*)((unsigned char*)this + 0xc4));
+    pString = NiGetViewerString_10("m_fDimmer", *(float*)((unsigned char*)this + 0xc4));
     {
         unsigned int nIndex = *(unsigned short*)((unsigned char*)pArray + 0x0a);
         unsigned int nCapacity = *(unsigned short*)((unsigned char*)pArray + 0x08);

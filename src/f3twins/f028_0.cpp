@@ -114,10 +114,10 @@ void* C_0094d4c0::bhkMoppBvTreeShape_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_0094df10 { void* hkScaledMoppBvTreeShape_ScalarDeletingDestructor(unsigned char); };
+struct C_0094df10 { void* hkScaledMoppBvTreeShape_ScalarDeletingDestructor_2(unsigned char); };
 // pdb: hkScaledMoppBvTreeShape::`scalar deleting destructor' | bhkMoppBvTreeShape.obj | tesv_win, objrun_open, low
 // name: medium confidence, the symbol link and a separate reading agree
-void* C_0094df10::hkScaledMoppBvTreeShape_ScalarDeletingDestructor(unsigned char f)
+void* C_0094df10::hkScaledMoppBvTreeShape_ScalarDeletingDestructor_2(unsigned char f)
 {
     FUN_0094de30(this);
     if (f & 1) FUN_0089ec10(this, 20);

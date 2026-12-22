@@ -20,12 +20,12 @@ int __cdecl TESForm_GetFormTypeFromFormString(int);
 struct FUN_00455330_cls {
     int unk00;
     unsigned char unk04;
-    bool TESForm_SavesBefore(FUN_00455330_node* p);
+    bool TESForm_SavesBefore_2(FUN_00455330_node* p);
 };
 
 // pdb: TESForm::SavesBefore | TESForm.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apGroupFORM
-bool FUN_00455330_cls::TESForm_SavesBefore(FUN_00455330_node* p)
+bool FUN_00455330_cls::TESForm_SavesBefore_2(FUN_00455330_node* p)
 {
     bool r = false;
     if (p != 0 && p->vptr == FUN_00f4a768) {

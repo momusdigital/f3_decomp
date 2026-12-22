@@ -495,11 +495,11 @@ struct Buffer393 {
     unsigned int count;
     unsigned int unk0C;
     Allocator393* allocator;
-    void* BSScrapArray__Reallocate(void* oldBuffer, unsigned int newCount);
+    void* BSScrapArray__Reallocate_6(void* oldBuffer, unsigned int newCount);
 };
 // pdb: BSScrapArray<PathSmoother::AvoidNode,1024>::_Reallocate | PathSmoother.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* Buffer393::BSScrapArray__Reallocate(void* oldBuffer, unsigned int newCount) {
+void* Buffer393::BSScrapArray__Reallocate_6(void* oldBuffer, unsigned int newCount) {
     void* result = allocator->ScrapHeap_Allocate(newCount * 16, DAT_00e27ed4);
     FUN_00bffa60(result, oldBuffer, count * 16);
     allocator->ScrapHeap_Deallocate(oldBuffer);
@@ -583,11 +583,11 @@ struct Buffer408 {
     unsigned int count;
     unsigned int unk0C;
     Allocator408* allocator;
-    void* BSScrapArray__Reallocate_2(void* oldBuffer, unsigned int newCount);
+    void* BSScrapArray__Reallocate_7(void* oldBuffer, unsigned int newCount);
 };
 // pdb: BSScrapArray<PathingLocation,1024>::_Reallocate | PathSmoother.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* Buffer408::BSScrapArray__Reallocate_2(void* oldBuffer, unsigned int newCount) {
+void* Buffer408::BSScrapArray__Reallocate_7(void* oldBuffer, unsigned int newCount) {
     void* result = allocator->ScrapHeap_Allocate(newCount * 40, DAT_00e27ed4);
     FUN_00bffa60(result, oldBuffer, count * 40);
     allocator->ScrapHeap_Deallocate(oldBuffer);
@@ -1439,7 +1439,7 @@ template <> class BSSimpleArray<PathingAvoidNode, 1024>
 {
 public:
     virtual ~BSSimpleArray();
-    void BSSimpleArray_SetSize_4(unsigned int size, bool clear);
+    void BSSimpleArray_SetSize_15(unsigned int size, bool clear);
 
     PathingAvoidNode* buffer;
     unsigned int size;
@@ -1526,7 +1526,7 @@ void PathingRequest::PathingRequest_LoadGame(BGSLoadFormBuffer* buffer)
     if (count)
     {
         avoidNodes = new PathingAvoidNodeArray;
-        avoidNodes->BSSimpleArray_SetSize_4(count, true);
+        avoidNodes->BSSimpleArray_SetSize_15(count, true);
         for (unsigned int i = 0; i < count; ++i)
             avoidNodes->buffer[i].PathingAvoidNode_LoadGame(buffer);
     }
@@ -1935,7 +1935,7 @@ void* FUN_00ec7230(void* dst, const void* src, unsigned int n);
 
 // pdb: BSSimpleArray<PathingAvoidNode,1024>::_ReallocateBuffer | PathingRequest.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiNewSize, aiCopyCount
-void __stdcall BSSimpleArray__ReallocateBuffer(Elem36* a, Elem36* b, unsigned int n)
+void __stdcall BSSimpleArray__ReallocateBuffer_2(Elem36* a, Elem36* b, unsigned int n)
 {
     if (n <= 0) return;
     if (a < b)
@@ -1980,7 +1980,7 @@ public:
     virtual void vfunc2(void* arg);
     virtual void* vfunc3(void* a, void* b);
 
-    void BSSimpleArray__ReallocateBuffer(void* a, void* b, void* c);
+    void BSSimpleArray__ReallocateBuffer_2(void* a, void* b, void* c);
 
     void* m4;
     void* m8;
@@ -2000,7 +2000,7 @@ void CachedHandle::FUN_00601480(void* arg1, void* arg2)
             return;
         }
         void* pNew = vfunc1(arg1);
-        BSSimpleArray__ReallocateBuffer(pNew, m4, arg2);
+        BSSimpleArray__ReallocateBuffer_2(pNew, m4, arg2);
         vfunc2(m4);
         m4 = pNew;
     }
@@ -2108,7 +2108,7 @@ public:
     virtual void Deallocate(void* p);
     void FUN_00601480(unsigned int newCapacity, unsigned int newSize);
 
-    void BSSimpleArray_SetSize_4(unsigned int size, bool clear);
+    void BSSimpleArray_SetSize_15(unsigned int size, bool clear);
 
     void* pBuffer;
     unsigned int iSize;
@@ -2117,7 +2117,7 @@ public:
 
 // pdb: BSSimpleArray<PathingAvoidNode,1024>::SetSize | PathingRequest.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiNewSize, abFreeMemory
-void AvoidArray::BSSimpleArray_SetSize_4(unsigned int size, bool clear)
+void AvoidArray::BSSimpleArray_SetSize_15(unsigned int size, bool clear)
 {
     if (size == 0)
     {
@@ -2168,7 +2168,7 @@ extern Allocator _g_memoryManager;
 
 // pdb: BSSimpleArray<PathingAvoidNode,1024>::_Allocate | PathingRequest.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* __stdcall BSSimpleArray__Allocate_2(unsigned int count)
+void* __stdcall BSSimpleArray__Allocate_12(unsigned int count)
 {
     return _g_memoryManager.Allocate(count * 36);
 }
@@ -3523,7 +3523,7 @@ struct LocalizedSetting {
     const char* text;
     __forceinline const char* GetText() const { return this ? text : 0; }
     const unsigned char* FUN_00405070();
-    const float* CombatController_SetActualMoveMode();
+    const float* Setting_GetFloat();
     const int* FUN_004241e0();
 };
 struct SettingNameMap {
@@ -3581,7 +3581,7 @@ bool Interface_TestConstantForGameSettings(const char* expression, char* destina
         FUN_00401e50(destination, name);
         return true;
     } else if (name[0] == 'f' || name[0] == 'F') {
-        FUN_00c00b80(name, DAT_00dc0cdc, static_cast<double>(*setting->CombatController_SetActualMoveMode()));
+        FUN_00c00b80(name, DAT_00dc0cdc, static_cast<double>(*setting->Setting_GetFloat()));
         FUN_00401e50(destination, name);
         return true;
     } else if (name[0] == 'b' || name[0] == 'B') {
@@ -4317,10 +4317,10 @@ namespace f3m_0060aef0 {
 namespace batch12_07 {
 struct Entry {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;void FUN_005fc480(const Entry*);};
 
-struct Owner {virtual void m0();virtual Entry* Allocate(unsigned);virtual void Free(Entry*);Entry* data;unsigned count,capacity;unsigned FUN_005ebec0();void FUN_005eaa60(Entry*,unsigned);void FUN_005eab60(Entry*,Entry*,unsigned);void BSSimpleArray_Insert(unsigned,const Entry*);};
+struct Owner {virtual void m0();virtual Entry* Allocate(unsigned);virtual void Free(Entry*);Entry* data;unsigned count,capacity;unsigned FUN_005ebec0();void FUN_005eaa60(Entry*,unsigned);void FUN_005eab60(Entry*,Entry*,unsigned);void BSSimpleArray_Insert_6(unsigned,const Entry*);};
 // pdb: BSSimpleArray<PathingLocation,1024>::Insert | PathSmoother.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: aiIndex, aValue
-void Owner::BSSimpleArray_Insert(unsigned index,const Entry* value){if(index==count){unsigned i=FUN_005ebec0();FUN_005eaa60(data+i,1);data[i].FUN_005fc480(value);return;}if(count==capacity){unsigned next=capacity>1024?capacity+1024:capacity*2;Entry* replacement=Allocate(next);FUN_005eab60(replacement,data,index);Entry* inserted=replacement+index;FUN_005eaa60(inserted,1);FUN_005eab60(inserted+1,data+index,count-index);Free(data);data=replacement;capacity=next;}else{FUN_005eab60(data+index+1,data+index,count-index);FUN_005eaa60(data+index,1);}++count;data[index].FUN_005fc480(value);}
+void Owner::BSSimpleArray_Insert_6(unsigned index,const Entry* value){if(index==count){unsigned i=FUN_005ebec0();FUN_005eaa60(data+i,1);data[i].FUN_005fc480(value);return;}if(count==capacity){unsigned next=capacity>1024?capacity+1024:capacity*2;Entry* replacement=Allocate(next);FUN_005eab60(replacement,data,index);Entry* inserted=replacement+index;FUN_005eaa60(inserted,1);FUN_005eab60(inserted+1,data+index,count-index);Free(data);data=replacement;capacity=next;}else{FUN_005eab60(data+index+1,data+index,count-index);FUN_005eaa60(data+index,1);}++count;data[index].FUN_005fc480(value);}
 }
 }   // namespace f3m_0060aef0
 
@@ -4537,12 +4537,12 @@ struct ArrayStorage {
     char* pBuffer;
     unsigned int iSize;
     unsigned int SimpleArrayStorage;
-    void BSSimpleArray_SetSize_5(unsigned int aiNewSize, bool abFreeMemory);
+    void BSSimpleArray_SetSize_16(unsigned int aiNewSize, bool abFreeMemory);
 };
 
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::SetSize | PathingSolution.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiNewSize, abFreeMemory
-void ArrayStorage::BSSimpleArray_SetSize_5(unsigned int aiNewSize, bool abFreeMemory)
+void ArrayStorage::BSSimpleArray_SetSize_16(unsigned int aiNewSize, bool abFreeMemory)
 {
     if (aiNewSize == 0)
     {
@@ -4955,14 +4955,14 @@ struct Array {
     unsigned int m_uiCapacity;
     void FUN_005eb3e0(bool freeBuffer);
     void FUN_005c4fa0(unsigned int newCapacity, unsigned int copyCount);
-    void BSSimpleArray__ConstructItems(Item* items, unsigned int count);
+    void BSSimpleArray__ConstructItems_3(Item* items, unsigned int count);
     void FUN_005eb0b0(Item* items, unsigned int count);
-    void BSSimpleArray_SetSize_6(unsigned int newSize, bool shrink);
+    void BSSimpleArray_SetSize_17(unsigned int newSize, bool shrink);
 };
 // @fnv 0x006e9280
 // pdb: BSSimpleArray<PathingNode,1024>::SetSize | PathingSolution.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiNewSize, abFreeMemory
-void Array::BSSimpleArray_SetSize_6(unsigned int uiNewSize, bool bShrink)
+void Array::BSSimpleArray_SetSize_17(unsigned int uiNewSize, bool bShrink)
 {
     if (uiNewSize == 0)
     {
@@ -4980,7 +4980,7 @@ void Array::BSSimpleArray_SetSize_6(unsigned int uiNewSize, bool bShrink)
             FUN_005c4fa0(uiNewSize, m_uiSize);
             m_uiCapacity = uiNewSize;
         }
-        BSSimpleArray__ConstructItems(&m_pBuffer[m_uiSize], uiNewSize - m_uiSize);
+        BSSimpleArray__ConstructItems_3(&m_pBuffer[m_uiSize], uiNewSize - m_uiSize);
         m_uiSize = uiNewSize;
     }
     else if (uiNewSize < m_uiSize)
@@ -4995,7 +4995,7 @@ void Array::BSSimpleArray_SetSize_6(unsigned int uiNewSize, bool bShrink)
     }
     else
     {
-        BSSimpleArray__ConstructItems(&m_pBuffer[m_uiSize], uiNewSize - m_uiSize);
+        BSSimpleArray__ConstructItems_3(&m_pBuffer[m_uiSize], uiNewSize - m_uiSize);
         m_uiSize = uiNewSize;
     }
 }
@@ -5015,12 +5015,12 @@ public:
     void* unk0C;
     Allocator393* allocator;
 
-    void __thiscall BSScrapArray__Allocate_2(unsigned int count);
+    void __thiscall BSScrapArray__Allocate_4(unsigned int count);
 };
 
 // pdb: BSScrapArray<PathSmoother::AvoidNode,1024>::_Allocate | PathSmoother.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void __thiscall LocalBuffer393::BSScrapArray__Allocate_2(unsigned int count)
+void __thiscall LocalBuffer393::BSScrapArray__Allocate_4(unsigned int count)
 {
     unsigned int allocationFlags = DAT_00e27ed4;
     unsigned int byteCount = count << 4;
@@ -5443,10 +5443,10 @@ int unk34;
 int unk38;
 FUN_00600900();
 };
-struct ArrayView { void BSSimpleArray__ConstructItems(int address,unsigned int count); };
+struct ArrayView { void BSSimpleArray__ConstructItems_3(int address,unsigned int count); };
 // pdb: BSSimpleArray<PathingNode,1024>::_ConstructItems | PathingSolution.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apFirstAddr, aiCount
-void ArrayView::BSSimpleArray__ConstructItems(int address,unsigned int count) {
+void ArrayView::BSSimpleArray__ConstructItems_3(int address,unsigned int count) {
  for(unsigned int i=0;i<count;i++) new ((FUN_00600900*)address+i) FUN_00600900;
 }
 }
@@ -6008,10 +6008,10 @@ struct Data {
  void FUN_005fc480(const Data*);
 };
 struct Item { int unk00; Data unk04; int unk2C; void Copy(const Item& s) { unk00=s.unk00; unk04.FUN_005fc480(&s.unk04); unk2C=s.unk2C; } };
-struct Array { int unk00; Item* data; unsigned count; void BSSimpleArray_SetSize_5(unsigned,bool); void FUN_006061c0(Array*); };
+struct Array { int unk00; Item* data; unsigned count; void BSSimpleArray_SetSize_16(unsigned,bool); void FUN_006061c0(Array*); };
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::CopyTo<1024> | PathingSolution.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aDestArray
-void Array::FUN_006061c0(Array* target) { target->BSSimpleArray_SetSize_5(count,true); for (unsigned i=0;i<count;++i) target->data[i].Copy(data[i]); }
+void Array::FUN_006061c0(Array* target) { target->BSSimpleArray_SetSize_16(count,true); for (unsigned i=0;i<count;++i) target->data[i].Copy(data[i]); }
 }
 }   // namespace f3m_006061c0
 
@@ -6505,15 +6505,14 @@ class BGSMessage : public TESForm { public:
  int unk2c;
  int unk30;
  int unk34;
- // pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
- unsigned flags; bool hkClassMember_isNotOwner() const { return (flags >> 1) & 1; } };
+ unsigned flags; bool HasFlag() const { return (flags >> 1) & 1; } };
 namespace N61ED70 {
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned);
 struct Entry { unsigned active:1; unsigned blocked:1; unsigned control:6; unsigned payload:24; };
 struct Map { Entry entries[29]; bool InterfaceManager_TutorialManager_ShowMessage(unsigned,unsigned,unsigned); };
 }
 // pdb: InterfaceManager::TutorialManager::ShowMessage | InterfaceManager.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
-bool N61ED70::Map::InterfaceManager_TutorialManager_ShowMessage(unsigned index,unsigned trait,unsigned payload) { bool active=false; if(index<=28) { entries[index].payload=payload; if(trait>=1001 && trait<=1060) { entries[index].control=trait-1001; TESForm* form=TESForm_GetFormByNumericID(index+0x168); BGSMessage* message=form ? dynamic_cast<BGSMessage*>(form) : 0; active = message && message->hkClassMember_isNotOwner() && !entries[index].blocked; } entries[index].active=active; } return active; }
+bool N61ED70::Map::InterfaceManager_TutorialManager_ShowMessage(unsigned index,unsigned trait,unsigned payload) { bool active=false; if(index<=28) { entries[index].payload=payload; if(trait>=1001 && trait<=1060) { entries[index].control=trait-1001; TESForm* form=TESForm_GetFormByNumericID(index+0x168); BGSMessage* message=form ? dynamic_cast<BGSMessage*>(form) : 0; active = message && message->HasFlag() && !entries[index].blocked; } entries[index].active=active; } return active; }
 
 
 
@@ -8050,9 +8049,9 @@ public:
  AStarNode<ParentSpaceNode,TeleportLink>** buffer;
  unsigned int size;unsigned int storage;
  void Clear(){if(buffer){Free(buffer);buffer=0;storage=0;size=0;}}
- void BSSimpleArray_Destructor_5();
+ void BSSimpleArray_Destructor_64();
 };
-void BSSimpleArray<AStarNode<ParentSpaceNode,TeleportLink>*,1024>::BSSimpleArray_Destructor_5(){this->BSSimpleArray::~BSSimpleArray();}
+void BSSimpleArray<AStarNode<ParentSpaceNode,TeleportLink>*,1024>::BSSimpleArray_Destructor_64(){this->BSSimpleArray::~BSSimpleArray();}
 
 // @f3 0x00607260
 namespace f3m_00607260 {
@@ -8076,7 +8075,7 @@ struct Heap { void* MemoryManager_Reallocate(void*,unsigned int); };
 extern Heap DAT_01090a78;
 // pdb: BSSimpleArray<SandBoxChoiceListItem,1024>::_Reallocate | SandBoxPackage.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* __stdcall BSSimpleArray__Reallocate_4(void* ptr,unsigned int count) { return DAT_01090a78.MemoryManager_Reallocate(ptr,count*16); }
+void* __stdcall BSSimpleArray__Reallocate_15(void* ptr,unsigned int count) { return DAT_01090a78.MemoryManager_Reallocate(ptr,count*16); }
 }
 
 // @f3 0x00619b80
@@ -8087,11 +8086,11 @@ namespace Getter9b80 { struct State { unsigned char active; }; extern State* DAT
 
 // @f3 0x0060baf0
 namespace f3m_0060baf0 {
-struct Itembaf0 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44; unsigned index; }; struct Arraybaf0 { int unk00; Itembaf0** data; unsigned size; void BSSimpleArray_Insert_2(unsigned,Itembaf0**); };
+struct Itembaf0 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44; unsigned index; }; struct Arraybaf0 { int unk00; Itembaf0** data; unsigned size; void BSSimpleArray_Insert_7(unsigned,Itembaf0**); };
 struct Ownerbaf0 {int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c; Arraybaf0 entries; void FUN_0060baf0(unsigned,Itembaf0*); };
 // pdb: PathSmoother::InsertPathEdge | PathSmoother.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: aiInsertIndex, apEdge
-void Ownerbaf0::FUN_0060baf0(unsigned index,Itembaf0* value) { entries.BSSimpleArray_Insert_2(index,&value); for(unsigned i=index;i<entries.size;++i) entries.data[i]->index=i; }
+void Ownerbaf0::FUN_0060baf0(unsigned index,Itembaf0* value) { entries.BSSimpleArray_Insert_7(index,&value); for(unsigned i=index;i<entries.size;++i) entries.data[i]->index=i; }
 }   // namespace f3m_0060baf0
 
 // @f3 0x006102c0
@@ -8404,7 +8403,7 @@ namespace scratchb9 {
 struct Base;
 struct Table { void* unk00; void* (__thiscall *allocate)(Base*,unsigned int); }; extern Table DAT_00e01f00;
 struct Heap { void* MemoryManager_GetThreadScrapHeap(); }; extern Heap DAT_01090a78;
-struct Base { Table* table; void* unk04; unsigned int unk08; unsigned int unk0C; Base(){unk04=0;unk08=0;unk0C=0;} void FUN_005bf4d0(); ~Base(){FUN_005bf4d0();} };
+struct Base { Table* table; void* unk04; unsigned int unk08; unsigned int unk0C; Base(){unk04=0;unk08=0;unk0C=0;} void BSSimpleArray_Destructor_24(); ~Base(){BSSimpleArray_Destructor_24();} };
 struct FUN_0060b9d0 : Base { void* allocator; FUN_0060b9d0(unsigned int); };
 // pdb: BSScrapArray<bool,1024>::BSScrapArray<bool,1024> | PathSmoother.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: aiInitialSize
@@ -8593,8 +8592,8 @@ bool Owner::BSTCommonLLMessageQueue_DoTryPush(Node* value) {
 namespace f3m_0060fe60 {
 namespace SmallBufferCleanup {
 extern int DAT_00e029f4;extern void (__stdcall *DAT_00e029fc)(void*);
-struct Owner {int* table;void* data;unsigned size;unsigned capacity;void BSSimpleArray_Destructor_6();};
-void Owner::BSSimpleArray_Destructor_6() {table=&DAT_00e029f4;if(data){DAT_00e029fc(data);data=0;capacity=0;size=0;}}
+struct Owner {int* table;void* data;unsigned size;unsigned capacity;void BSSimpleArray_Destructor_65();};
+void Owner::BSSimpleArray_Destructor_65() {table=&DAT_00e029f4;if(data){DAT_00e029fc(data);data=0;capacity=0;size=0;}}
 }
 }   // namespace f3m_0060fe60
 
@@ -8634,7 +8633,7 @@ namespace f3m_00605ca0 {
 namespace SmallAllocate60 {struct Heap {void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;}
 // pdb: BSSimpleArray<PathingNode,1024>::_Allocate | PathingSolution.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* __stdcall BSSimpleArray__Allocate_4(unsigned count) {return SmallAllocate60::DAT_01090a78.MemoryManager_Allocate(count*60);}
+void* __stdcall BSSimpleArray__Allocate_14(unsigned count) {return SmallAllocate60::DAT_01090a78.MemoryManager_Allocate(count*60);}
 }   // namespace f3m_00605ca0
 
 // @f3 0x0061b040
@@ -8735,13 +8734,13 @@ struct Element {
 };
 struct Owner {
     int unk00;Element* items;unsigned count;
-    void BSSimpleArray_SetSize_6(unsigned,bool);
+    void BSSimpleArray_SetSize_17(unsigned,bool);
     void FUN_00606230(Owner*);
 };
 // pdb: BSSimpleArray<PathingNode,1024>::CopyTo<1024> | PathingSolution.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aDestArray
 void Owner::FUN_00606230(Owner* output) {
-    output->BSSimpleArray_SetSize_6(count,true);
+    output->BSSimpleArray_SetSize_17(count,true);
     for(unsigned i=0;i<count;++i) output->items[i]=items[i];
 }
 }
@@ -8789,9 +8788,9 @@ bool __cdecl Interface_IsConsoleVisible() {
 namespace f3m_0060b1b0 {
 namespace SmallDeletingBuffer {
 extern int DAT_00e028bc;extern void (__stdcall *DAT_00e028c4)(void*);struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
-struct Owner {int* table;void* data;unsigned size;unsigned capacity;Owner* BSSimpleArray_ScalarDeletingDestructor_3(unsigned);};
+struct Owner {int* table;void* data;unsigned size;unsigned capacity;Owner* BSSimpleArray_ScalarDeletingDestructor_69(unsigned);};
 // pdb: BSSimpleArray<PathSmoother::PathEdge *,1024>::`scalar deleting destructor' | PathSmoother.obj | fnv360_0822_retail, vtable, medium
-Owner* Owner::BSSimpleArray_ScalarDeletingDestructor_3(unsigned flags) {table=&DAT_00e028bc;if(data){DAT_00e028c4(data);data=0;capacity=0;size=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Owner* Owner::BSSimpleArray_ScalarDeletingDestructor_69(unsigned flags) {table=&DAT_00e028bc;if(data){DAT_00e028c4(data);data=0;capacity=0;size=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 }   // namespace f3m_0060b1b0
 
@@ -8830,11 +8829,11 @@ namespace SmallScopedConfig {
 struct Object;struct Table {void (__thiscall *destroy)(Object*,int);};struct Object {Table* table;};
 struct Handles {Object* first;Object* second;int unk08;int unk0C;Handles(int);~Handles(){if(first)first->table->destroy(first,1);if(second)second->table->destroy(second,1);}};
 struct Config {Handles handles;float x,y,z;Config():handles(257){x=y=z=1.0f;}};
-struct Subject {void* NiObject_Clone(Config*);};bool HasMorpherController_2(Subject*);
+struct Subject {void* NiObject_Clone_2(Config*);};bool HasMorpherController_2(Subject*);
 struct Manager {void* FUN_00435e70(Subject*,Config*);};extern Manager* DAT_0107a0d8;
 // pdb: Interface::CopyOrDeepCopyNode | Interface.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apNode
-void* Interface_CopyOrDeepCopyNode(Subject* subject) {Config config;if(HasMorpherController_2(subject))return DAT_0107a0d8->FUN_00435e70(subject,&config);return subject->NiObject_Clone(&config);}
+void* Interface_CopyOrDeepCopyNode(Subject* subject) {Config config;if(HasMorpherController_2(subject))return DAT_0107a0d8->FUN_00435e70(subject,&config);return subject->NiObject_Clone_2(&config);}
 }
 }   // namespace f3m_0061d280
 
@@ -8966,7 +8965,7 @@ struct Ref6121C0;struct Table6121C0 {void* unk00;void(__thiscall* destroy)(Ref61
 struct Ref6121C0 {Table6121C0* table;long references;void Release(){if(InterlockedDecrement(&references)==0)table->destroy(this);}};
 struct Record6121C0 {unsigned unk00;unsigned unk04;unsigned unk08;unsigned unk0c;unsigned unk10;unsigned unk14;unsigned unk18;Ref6121C0* object;};
 // pdb: BSSimpleArray<BGSDistantTreeBlock::TreeType,1024>::~BSSimpleArray<BGSDistantTreeBlock::TreeType,1024> | BGSDistantTreeBlock.obj | fnv360_0822_retail, call_seq, medium
-void __stdcall BSSimpleArray_Destructor_7(void* records,unsigned count) {if(count>0){char* cursor=reinterpret_cast<char*>(&static_cast<Record6121C0*>(records)->object);unsigned n=count;do{Ref6121C0* object=*reinterpret_cast<Ref6121C0**>(cursor);if(object)object->Release();cursor+=sizeof(Record6121C0);}while(--n);}}
+void __stdcall BSSimpleArray_Destructor_66(void* records,unsigned count) {if(count>0){char* cursor=reinterpret_cast<char*>(&static_cast<Record6121C0*>(records)->object);unsigned n=count;do{Ref6121C0* object=*reinterpret_cast<Ref6121C0**>(cursor);if(object)object->Release();cursor+=sizeof(Record6121C0);}while(--n);}}
 }   // namespace f3m_006121c0
 
 // @f3 0x006102e0
@@ -9026,10 +9025,10 @@ void __cdecl FUN_00619ed0() {
 namespace f3m_0060f0c0 {
 namespace SmallFinalCleanup {
 struct Owner;extern int DAT_00e029c4;extern int DAT_00e029b0;extern void (__stdcall *DAT_00e029cc)(void*);extern void (__thiscall *DAT_00e029b8)(Owner*,void*);
-struct Owner {int* table;void* data;unsigned size;unsigned capacity;void BaseCleanup(){table=&DAT_00e029b0;if(data){DAT_00e029b8(this,data);data=0;capacity=0;size=0;}}void FUN_0060f0c0();};
+struct Owner {int* table;void* data;unsigned size;unsigned capacity;void BaseCleanup(){table=&DAT_00e029b0;if(data){DAT_00e029b8(this,data);data=0;capacity=0;size=0;}}void BSScrapArray_Destructor_16();};
 struct Cleanup {Owner* owner;Cleanup(Owner* p):owner(p){p->table=&DAT_00e029c4;}~Cleanup(){owner->BaseCleanup();}};
 // pdb: BSScrapArray<AStarNode<ParentSpaceNode,TeleportLink> *,1024>::~BSScrapArray<AStarNode<ParentSpaceNode,TeleportLink> *,1024> | TeleportDoorSearch.obj | fnv360_0822_debug, call_seq, medium
-void Owner::FUN_0060f0c0(){Cleanup cleanup(this);if(data){DAT_00e029cc(data);data=0;capacity=0;size=0;}}
+void Owner::BSScrapArray_Destructor_16(){Cleanup cleanup(this);if(data){DAT_00e029cc(data);data=0;capacity=0;size=0;}}
 }
 }   // namespace f3m_0060f0c0
 
@@ -9069,10 +9068,10 @@ struct Targetfe90 {
     void* data;
     unsigned int count;
     unsigned int capacity;
-    Targetfe90* BSSimpleArray_ScalarDeletingDestructor_6(unsigned int freeSelf);
+    Targetfe90* BSSimpleArray_ScalarDeletingDestructor_72(unsigned int freeSelf);
 };
 // pdb: BSSimpleArray<ParentSpaceNode,1024>::`scalar deleting destructor' | TeleportPath.obj | fnv360_0822_retail, vtable, medium
-Targetfe90* Targetfe90::BSSimpleArray_ScalarDeletingDestructor_6(unsigned int freeSelf)
+Targetfe90* Targetfe90::BSSimpleArray_ScalarDeletingDestructor_72(unsigned int freeSelf)
 {
     void* p = data;
     vtable = &DAT_00e029f4;
@@ -9793,12 +9792,12 @@ struct ArrW
             return true;
         return false;
     }
-    void BSSimpleArray_Remove(unsigned int uiIndex, bool bShrink);
+    void BSSimpleArray_Remove_6(unsigned int uiIndex, bool bShrink);
 };
 // @fnv 0x00c4e760
 // pdb: BSSimpleArray<NavMeshEdgeLocation,1024>::Remove | PathingSearchRayCast.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiIndex, abShrink
-void ArrW::BSSimpleArray_Remove(unsigned int uiIndex, bool bShrink)
+void ArrW::BSSimpleArray_Remove_6(unsigned int uiIndex, bool bShrink)
 {
     if (bShrink && ShouldShrink())
     {
@@ -10052,9 +10051,9 @@ void Destroy(FUN_0061b9e0* p) { p->FUN_0061b9e0::~FUN_0061b9e0(); }
 
 // @f3 0x0060b300
 namespace f3m_0060b300 {
-namespace Deleteb300 { struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; struct Array; extern int DAT_00e028f8; extern void (__thiscall* DAT_00e02900)(Array*,void*); struct Array { void* table; void* data; unsigned size; unsigned capacity; Array* BSSimpleArray_ScalarDeletingDestructor_4(unsigned); };
+namespace Deleteb300 { struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; struct Array; extern int DAT_00e028f8; extern void (__thiscall* DAT_00e02900)(Array*,void*); struct Array { void* table; void* data; unsigned size; unsigned capacity; Array* BSSimpleArray_ScalarDeletingDestructor_70(unsigned); };
 // pdb: BSSimpleArray<PathSmoother::AvoidNode,1024>::`scalar deleting destructor' | PathSmoother.obj | fnv360_0822_retail, vtable, medium
-Array* Array::BSSimpleArray_ScalarDeletingDestructor_4(unsigned mode) { table=&DAT_00e028f8; if(data) { DAT_00e02900(this,data); data=0; capacity=0; size=0; } if(mode&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; } }
+Array* Array::BSSimpleArray_ScalarDeletingDestructor_70(unsigned mode) { table=&DAT_00e028f8; if(data) { DAT_00e02900(this,data); data=0; capacity=0; size=0; } if(mode&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; } }
 }   // namespace f3m_0060b300
 
 // @f3 0x00607180
@@ -10331,10 +10330,10 @@ struct Array {
             size = 0;
         }
     }
-    Array* BSSimpleArray_ScalarDeletingDestructor_9(unsigned int flags);
+    Array* BSSimpleArray_ScalarDeletingDestructor_75(unsigned int flags);
 };
 // pdb: BSSimpleArray<BGSDistantTreeBlock::TreeGroup *,1024>::`scalar deleting destructor' | BGSDistantTreeBlock.obj | fnv360_0822_retail, vtable, medium
-Array* Array::BSSimpleArray_ScalarDeletingDestructor_9(unsigned int flags)
+Array* Array::BSSimpleArray_ScalarDeletingDestructor_75(unsigned int flags)
 {
     this->~Array();
     if (flags & 1)
@@ -10362,7 +10361,7 @@ struct Array {
     unsigned int capacity;
 };
 // pdb: BSSimpleArray<BGSDistantTreeBlock::InstanceData,1024>::`scalar deleting destructor' | BGSDistantTreeBlock.obj | fnv360_0822_retail, vtable, medium
-Array* __fastcall BSSimpleArray_ScalarDeletingDestructor_8(Array* object, int, unsigned int flags) {
+Array* __fastcall BSSimpleArray_ScalarDeletingDestructor_74(Array* object, int, unsigned int flags) {
     object->Array::~Array();
     if (flags & 1)
         DAT_01090a78.MemoryManager_Deallocate(object);
@@ -10381,10 +10380,10 @@ struct ArrayOwner {
  void* data;
  unsigned int capacity;
  unsigned int size;
- ArrayOwner* BSSimpleArray_ScalarDeletingDestructor_5(unsigned int flags);
+ ArrayOwner* BSSimpleArray_ScalarDeletingDestructor_71(unsigned int flags);
 };
 // pdb: BSSimpleArray<AStarNode<ParentSpaceNode,TeleportLink> *,1024>::`scalar deleting destructor' | TeleportDoorSearch.obj | fnv360_0822_retail, vtable, medium
-ArrayOwner* ArrayOwner::BSSimpleArray_ScalarDeletingDestructor_5(unsigned int flags) {
+ArrayOwner* ArrayOwner::BSSimpleArray_ScalarDeletingDestructor_71(unsigned int flags) {
  table = &DAT_00e029b0;
  if (data) {
   DAT_00e029b8(data);
@@ -10617,10 +10616,10 @@ extern unsigned int DAT_00e27ed4;
 namespace f3m_0060ab80 {
 namespace AllocateWords {
 struct Allocator {void* ScrapHeap_Allocate(unsigned int,unsigned int);};
-struct Owner {int unk00;int unk04;int unk08;int unk0c;Allocator* allocator;void* BSScrapArray__Allocate(unsigned int);};
+struct Owner {int unk00;int unk04;int unk08;int unk0c;Allocator* allocator;void* BSScrapArray__Allocate_3(unsigned int);};
 // pdb: BSScrapArray<CombatPlanNode *,1024>::_Allocate | CombatPlanner.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* Owner::BSScrapArray__Allocate(unsigned int count){return allocator->ScrapHeap_Allocate(count*4,DAT_00e27ed4);}
+void* Owner::BSScrapArray__Allocate_3(unsigned int count){return allocator->ScrapHeap_Allocate(count*4,DAT_00e27ed4);}
 }
 }   // namespace f3m_0060ab80
 
@@ -10716,10 +10715,10 @@ struct Heap {void MemoryManager_Deallocate(void*);};
 extern Heap DAT_01090a78;
 struct Owner {
     Dispatch* table;void* data;unsigned capacity;unsigned count;
-    Owner* BSSimpleArray_ScalarDeletingDestructor(unsigned);
+    Owner* BSSimpleArray_ScalarDeletingDestructor_67(unsigned);
 };
 // pdb: BSSimpleArray<RayCastPathRequest *,1024>::`scalar deleting destructor' | PathManager.obj | fnv360_0822_retail, vtable, medium
-Owner* Owner::BSSimpleArray_ScalarDeletingDestructor(unsigned flags) {
+Owner* Owner::BSSimpleArray_ScalarDeletingDestructor_67(unsigned flags) {
     table=&DAT_00e027c0;
     if(data) {
         table->free(data);
@@ -10765,7 +10764,7 @@ struct Pointer {RefObject* object;__forceinline void Reset(){RefObject* old=obje
 struct Array;
 typedef void (__thiscall *Free)(Array*,void*);
 struct Array {void** methods;void* buffer;unsigned int size,storage;__forceinline void Clear(){if(buffer){((Free)methods[2])(this,buffer);buffer=0;storage=0;size=0;}}};
-struct Entry {int unk00;Pointer object;Array values;void BSSimpleArray_Destructor_8();};
+struct Entry {int unk00;Pointer object;Array values;void BSSimpleArray_Destructor_67();};
 struct Manager {void** methods;};extern Manager* DAT_01075880;
 typedef void (__thiscall *Detach)(Manager*,RefObject*);
 struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
@@ -10776,7 +10775,7 @@ void Owner::BGSDistantTreeBlock_ClearTrees(){
   ((Entry**)entries.buffer)[i]->values.Clear();
   RefObject* object=((Entry**)entries.buffer)[i]->object.object;
   if(object){((Detach)DAT_01075880->methods[58])(DAT_01075880,object);((Entry**)entries.buffer)[i]->object.Reset();}
-  Entry* entry=((Entry**)entries.buffer)[i];if(entry){entry->BSSimpleArray_Destructor_8();DAT_01090a78.MemoryManager_Deallocate(entry);}
+  Entry* entry=((Entry**)entries.buffer)[i];if(entry){entry->BSSimpleArray_Destructor_67();DAT_01090a78.MemoryManager_Deallocate(entry);}
  }
  entries.Clear();
 }
@@ -11140,7 +11139,7 @@ namespace f3m_00605c60 {
 namespace N605C60 {struct Heap{void* MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;}
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::_Allocate | PathingSolution.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* __stdcall BSSimpleArray__Allocate_3(unsigned count){return N605C60::DAT_01090a78.MemoryManager_Allocate(count*48);}
+void* __stdcall BSSimpleArray__Allocate_13(unsigned count){return N605C60::DAT_01090a78.MemoryManager_Allocate(count*48);}
 }   // namespace f3m_00605c60
 
 // @f3 0x0061e350
@@ -11433,7 +11432,7 @@ namespace alloc5c8 {
 struct Heap {void* MemoryManager_Reallocate(void*,unsigned int);};extern Heap DAT_01090a78;
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::_Reallocate | PathingSolution.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* __stdcall BSSimpleArray__Reallocate_2(void* pointer,unsigned int count) {return DAT_01090a78.MemoryManager_Reallocate(pointer,count*48);}
+void* __stdcall BSSimpleArray__Reallocate_13(void* pointer,unsigned int count) {return DAT_01090a78.MemoryManager_Reallocate(pointer,count*48);}
 }
 }   // namespace f3m_00605c80
 
@@ -11475,9 +11474,9 @@ unsigned int __cdecl FUN_0061de00(){return DAT_010770ac&&!(DAT_010770ac->flagByt
 
 // @f3 0x0060fee0
 namespace f3m_0060fee0 {
-namespace Deletefee0 { struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; struct Array; extern int DAT_00e02a08; extern void (__thiscall* DAT_00e02a10)(Array*,void*); struct Array { void* table; void* data; unsigned size; unsigned capacity; Array* BSSimpleArray_ScalarDeletingDestructor_7(unsigned); };
+namespace Deletefee0 { struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; struct Array; extern int DAT_00e02a08; extern void (__thiscall* DAT_00e02a10)(Array*,void*); struct Array { void* table; void* data; unsigned size; unsigned capacity; Array* BSSimpleArray_ScalarDeletingDestructor_73(unsigned); };
 // pdb: BSSimpleArray<TeleportLink,1024>::`scalar deleting destructor' | TeleportPath.obj | fnv360_0822_retail, vtable, medium
-Array* Array::BSSimpleArray_ScalarDeletingDestructor_7(unsigned mode) { table=&DAT_00e02a08; if(data) { DAT_00e02a10(this,data); data=0; capacity=0; size=0; } if(mode&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; } }
+Array* Array::BSSimpleArray_ScalarDeletingDestructor_73(unsigned mode) { table=&DAT_00e02a08; if(data) { DAT_00e02a10(this,data); data=0; capacity=0; size=0; } if(mode&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; } }
 }   // namespace f3m_0060fee0
 
 // @f3 0x00611db0
@@ -11531,10 +11530,10 @@ bool Owner::BGSDistantTreeBlockLoadTask_GetDescription(char* buffer,unsigned cap
 namespace reserve8d0 {
 extern int DAT_00e27ed4;
 struct Pool {void ScrapHeap_Allocate(unsigned,int);};
-struct Owner {int unk00,unk04,unk08,unk0c;Pool* pool;void BSScrapArray__Allocate_3(unsigned);};
+struct Owner {int unk00,unk04,unk08,unk0c;Pool* pool;void BSScrapArray__Allocate_5(unsigned);};
 // pdb: BSScrapArray<PathingLocation,1024>::_Allocate | PathSmoother.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void Owner::BSScrapArray__Allocate_3(unsigned n){pool->ScrapHeap_Allocate(n*40,DAT_00e27ed4);}
+void Owner::BSScrapArray__Allocate_5(unsigned n){pool->ScrapHeap_Allocate(n*40,DAT_00e27ed4);}
 }
 
 // @f3 0x0061a6a0
@@ -11554,9 +11553,9 @@ namespace Cleanup6060 {
 struct Item {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; void FUN_00600960();};
 struct Array;
 struct Table {int unk00,unk04;void (__thiscall* freeItems)(Array*,Item*);};extern Table DAT_00e02718;
-struct Array {Table* table;Item* items;unsigned count;unsigned capacity;void BSSimpleArray_Destructor_3();};
+struct Array {Table* table;Item* items;unsigned count;unsigned capacity;void BSSimpleArray_Destructor_60();};
 // pdb: BSSimpleArray<PathingNode,1024>::~BSSimpleArray<PathingNode,1024> | PathingSolution.obj | fnv360_0822_retail, call_seq, medium
-void Array::BSSimpleArray_Destructor_3(){
+void Array::BSSimpleArray_Destructor_60(){
  Item* current=items;
  table=&DAT_00e02718;
  if(current){
@@ -12012,8 +12011,8 @@ extern char DAT_00e029c4;
 struct SimpleArray {
  void* table; void** data; unsigned size,capacity;
  SimpleArray():data(0),size(0),capacity(0) {}
- void BSSimpleArray_Destructor_5();
- ~SimpleArray() { BSSimpleArray_Destructor_5(); }
+ void BSSimpleArray_Destructor_64();
+ ~SimpleArray() { BSSimpleArray_Destructor_64(); }
 };
 struct FUN_0060f050 : SimpleArray {
  void* arena;
@@ -12087,7 +12086,7 @@ unsigned unkac;
 unsigned unkb0;
 unsigned unkb4;
 // pdb: PathingRequestSafeStraightLine::PathingRequestSafeStraightLine | PathingRequestSafeStraightLine.obj | fnv360_1110_retail, objrun, medium
-void*value;void FUN_00601cc0();Owner*PathingRequestSafeStraightLine_Constructor();};Owner*Owner::PathingRequestSafeStraightLine_Constructor(){FUN_00601cc0();table=DAT_00e026a4;value=0;return this;}}
+void*value;void FUN_00601cc0();Owner*PathingRequestSafeStraightLine_Constructor_2();};Owner*Owner::PathingRequestSafeStraightLine_Constructor_2(){FUN_00601cc0();table=DAT_00e026a4;value=0;return this;}}
 }   // namespace f3m_00603720
 
 // @f3 0x00606df0
@@ -12199,7 +12198,7 @@ struct Heap { void* MemoryManager_Reallocate(void*,unsigned); };
 extern Heap DAT_01090a78;
 // pdb: BSSimpleArray<PathingNode,1024>::_Reallocate | PathingSolution.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* __stdcall BSSimpleArray__Reallocate_3(void* data,unsigned count) { return DAT_01090a78.MemoryManager_Reallocate(data,count*60); }
+void* __stdcall BSSimpleArray__Reallocate_14(void* data,unsigned count) { return DAT_01090a78.MemoryManager_Reallocate(data,count*60); }
 }
 
 // @f3 0x00607890
@@ -12214,9 +12213,9 @@ struct Owner {
  void* buffer;
  unsigned int size;
  unsigned int capacity;
- void BSSimpleArray_Destructor_4();
+ void BSSimpleArray_Destructor_62();
 };
-void Owner::BSSimpleArray_Destructor_4() {
+void Owner::BSSimpleArray_Destructor_62() {
  table=DAT_00e027d4;
  if(buffer) {
   DAT_00e027dc(this,buffer);
@@ -12635,7 +12634,7 @@ void FUN_00615310_Obj::FUN_00615310(int param)
 // @f3 0x006119c0
 namespace f3m_006119c0 {
 // pdb: BSMapBase<unsigned int,BGSDistantTreeBlock::TreeGroup *>::`scalar deleting destructor' | BGSDistantTreeBlock.obj | fnv360_0822_retail, vtable, medium
-namespace DeleteBuffer{extern void*DAT_00e02cb8[];struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;struct Owner{void**table;unsigned unk04;void*data;Owner*BSMapBase_ScalarDeletingDestructor(unsigned);};Owner*Owner::BSMapBase_ScalarDeletingDestructor(unsigned flags){table=DAT_00e02cb8;if(data)DAT_01090a78.MemoryManager_Deallocate(data);if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}}
+namespace DeleteBuffer{extern void*DAT_00e02cb8[];struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;struct Owner{void**table;unsigned unk04;void*data;Owner*BSMapBase_ScalarDeletingDestructor_5(unsigned);};Owner*Owner::BSMapBase_ScalarDeletingDestructor_5(unsigned flags){table=DAT_00e02cb8;if(data)DAT_01090a78.MemoryManager_Deallocate(data);if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}}
 }   // namespace f3m_006119c0
 
 // @f3 0x00619700
@@ -13970,7 +13969,7 @@ static __forceinline void QFree0060(FUN_0060ad90* a, void* p);
 class FUN_0060ad90 {
 public:
     virtual ~FUN_0060ad90();
-    virtual void* BSSimpleArray__Allocate(unsigned size);
+    virtual void* BSSimpleArray__Allocate_8(unsigned size);
     virtual void BSSimpleArray__Deallocate(void* p);
     void* data;
     unsigned count;
@@ -14889,7 +14888,7 @@ struct Arr60BA80
     Item60BA80**   m_pBase;
     unsigned int   m_uiSize;
     unsigned int   m_uiStorage;
-    void BSSimpleArray_Insert_2(int index, Item60BA80*& item);
+    void BSSimpleArray_Insert_7(int index, Item60BA80*& item);
 };
 
 struct Obj60BA80
@@ -14933,13 +14932,13 @@ void Obj60BA80::FUN_0060ba80(int index, Item60BA80* item, bool flag)
 {
     if (flag)
     {
-        arr68.BSSimpleArray_Insert_2(index, item);
+        arr68.BSSimpleArray_Insert_7(index, item);
         for (unsigned int i = index; i < arr68.m_uiSize; i++)
             arr68.m_pBase[i]->unk18 = i;
     }
     else
     {
-        arr7C.BSSimpleArray_Insert_2(index, item);
+        arr7C.BSSimpleArray_Insert_7(index, item);
         for (unsigned int i = index; i < arr7C.m_uiSize; i++)
             arr7C.m_pBase[i]->unk18 = i;
     }
@@ -16895,7 +16894,7 @@ namespace N60EE30 {struct Node{
  int unknown24;
  Node**previous;Node*next;};}
 // pdb: AStarNodeHeap<ParentSpaceNode,TeleportLink,512>::hkpMoppDefaultSplitter_createTerminal | TeleportDoorSearch.obj | fnv360_0822_retail, caller, medium
-void __stdcall AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal(N60EE30::Node*node){if(node->previous)*node->previous=node->next;if(node->next)node->next->previous=node->previous;node->previous=0;node->next=0;}
+void __stdcall AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_4(N60EE30::Node*node){if(node->previous)*node->previous=node->next;if(node->next)node->next->previous=node->previous;node->previous=0;node->next=0;}
 }   // namespace f3m_0060ee30
 
 // @f3 0x0061e2f0
@@ -18173,7 +18172,7 @@ extern MM _g_memoryManager;
 
 // pdb: BSSimpleArray<PathingAvoidNode,1024>::_Reallocate | PathingRequest.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* __stdcall BSSimpleArray__Reallocate(void* memory, unsigned int count)
+void* __stdcall BSSimpleArray__Reallocate_12(void* memory, unsigned int count)
 {
     return _g_memoryManager.MemoryManager_Reallocate(memory, count * 36);
 }
@@ -18275,7 +18274,7 @@ public:
     PathScrapHeap* storageHeap;
 
     ~BSScrapArray();
-    void BSSimpleArray__MoveItems_7(Entry* destination, const Entry* source, unsigned int count);
+    void FUN_005e30b0(Entry* destination, const Entry* source, unsigned int count);
 
     __forceinline void Clear()
     {
@@ -18292,7 +18291,7 @@ public:
         const unsigned int available = size - index - count;
         const unsigned int moveCount = available < count ? available : count;
         const unsigned int tail = size - moveCount;
-        BSSimpleArray__MoveItems_7(entries + index, entries + tail, moveCount);
+        FUN_005e30b0(entries + index, entries + tail, moveCount);
         size = size - count;
     }
 };
@@ -18975,11 +18974,11 @@ struct FUN_00607ba0_Object
     void* unk08;
     void* unk0C;
 
-    void* __thiscall BSSimpleArray_ScalarDeletingDestructor_2(unsigned char flag);
+    void* __thiscall BSSimpleArray_ScalarDeletingDestructor_68(unsigned char flag);
 };
 
 // pdb: BSSimpleArray<RayCastPath *,1024>::`scalar deleting destructor' | PathManager.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall FUN_00607ba0_Object::BSSimpleArray_ScalarDeletingDestructor_2(unsigned char flag)
+void* __thiscall FUN_00607ba0_Object::BSSimpleArray_ScalarDeletingDestructor_68(unsigned char flag)
 {
     unk00 = &DAT_00e027d4;
 
@@ -19538,10 +19537,10 @@ public:
     void* unk04;
     int unk08;
     int unk0c;
-    void BSSimpleArray_Destructor_7(void* p, int n);
+    void BSSimpleArray_Destructor_66(void* p, int n);
     // pdb: BSSimpleArray<BGSDistantTreeBlock::TreeType,1024>::`scalar deleting destructor' | BGSDistantTreeBlock.obj | fnv360_0822_retail, vtable, medium
     static void operator delete(void* p) { DAT_01090a78.MemoryManager_Deallocate(p); }
-    __forceinline void Clear() { if (unk04) { BSSimpleArray_Destructor_7(unk04, unk08); Release(unk04); unk04 = 0; unk0c = 0; unk08 = 0; } }
+    __forceinline void Clear() { if (unk04) { BSSimpleArray_Destructor_66(unk04, unk08); Release(unk04); unk04 = 0; unk0c = 0; unk08 = 0; } }
 };
 FUN_00612f10::~FUN_00612f10() { Clear(); }
 }
@@ -22124,8 +22123,8 @@ namespace f3m_0060f590 {
 struct Vec3 { float x, y, z; };
 struct Quat { float a, b, c, d; };
 struct Node { char unk00[8]; Vec3 pos; Quat rot; Node* next; };
-struct Vec3Array { int unk00; Vec3* data; void BSSimpleArray_SetSize_2(unsigned short n, bool flag); };
-struct QuatArray { int unk00; Quat* data; void BSSimpleArray_SetSize_3(unsigned short n, bool flag); };
+struct Vec3Array { int unk00; Vec3* data; void BSSimpleArray_SetSize_6(unsigned short n, bool flag); };
+struct QuatArray { int unk00; Quat* data; void BSSimpleArray_SetSize_7(unsigned short n, bool flag); };
 // pdb: AStarSearch<ParentSpaceNode,TeleportLink>::Search | TeleportDoorSearch.obj | fnv360_0721_beta, call_gap, low
 // pdb params: apReturnArray, apReturnLinkArray, abReturnBestPathIfFailed
 bool __stdcall FUN_0060f590(Node* head, Vec3Array* positions, QuatArray* rotations) {
@@ -22133,8 +22132,8 @@ bool __stdcall FUN_0060f590(Node* head, Vec3Array* positions, QuatArray* rotatio
   int count = 0;
   Node* p = head;
   do { p = p->next; count++; } while (p);
-  positions->BSSimpleArray_SetSize_2(count, true);
-  rotations->BSSimpleArray_SetSize_3(count - 1, true);
+  positions->BSSimpleArray_SetSize_6(count, true);
+  rotations->BSSimpleArray_SetSize_7(count - 1, true);
   int i = count - 1; p = head; do { positions->data[i] = p->pos; if (i > 0) rotations->data[i - 1] = p->rot; p = p->next; i--; } while (p);
   return true;
 }
@@ -24421,10 +24420,10 @@ struct Array {
     T*& Last() { return data[size - 1]; }
     bool IsEmpty() const { return size == 0; }
     unsigned int FUN_005e5350();
-    void BSSimpleArray__MoveItems_7(T** destination, T** source, unsigned int count);
+    void FUN_005e30b0(T** destination, T** source, unsigned int count);
     void Grow();
-    void BSSimpleArray_Insert_2(unsigned int index, T*& item);
-    void InsertAt(unsigned int index, T* item) { BSSimpleArray_Insert_2(index, item); }
+    void BSSimpleArray_Insert_7(unsigned int index, T*& item);
+    void InsertAt(unsigned int index, T* item) { BSSimpleArray_Insert_7(index, item); }
 };
 
 struct Connection;
@@ -24514,7 +24513,7 @@ private:
 };
 
 template<class T>
-void Array<T>::BSSimpleArray_Insert_2(unsigned int index, T*& item)
+void Array<T>::BSSimpleArray_Insert_7(unsigned int index, T*& item)
 {
     if (index == size) {
         unsigned int last = FUN_005e5350();
@@ -24523,7 +24522,7 @@ void Array<T>::BSSimpleArray_Insert_2(unsigned int index, T*& item)
     }
     if (size == capacity)
         Grow();
-    BSSimpleArray__MoveItems_7(data + index + 1, data + index, size - index);
+    FUN_005e30b0(data + index + 1, data + index, size - index);
     data[index] = item;
     ++size;
 }
@@ -24542,9 +24541,9 @@ Node* PathBuilder::PathSmoother_SplitBoundsEdge(unsigned int index, bool side)
     node->position = first->position;
     node->info.Copy(first->info);
     if (side)
-        nodesA.BSSimpleArray_Insert_2(index + 1, node);
+        nodesA.BSSimpleArray_Insert_7(index + 1, node);
     else
-        nodesB.BSSimpleArray_Insert_2(index + 1, node);
+        nodesB.BSSimpleArray_Insert_7(index + 1, node);
 
     Link* link = CreateLink();
     link->first = first;
@@ -25331,7 +25330,7 @@ struct LodData {
     float lodDistance;
 };
 
-struct Setting { const char* name; const char* text; const float* CombatController_SetActualMoveMode(); };
+struct Setting { const char* name; const char* text; const float* Setting_GetFloat(); };
 extern Setting DAT_010758b8;
 
 struct WorldSpace { bool FUN_005011a0(int a); };
@@ -25487,7 +25486,7 @@ void TerrainNode::BGSTerrainNode_UpdateTerrain(NiPoint3* pos, bool b)
             if (block->loaded && !block->attached && (!parent || parent->BGSTerrainNode_CheckMeshSolidUnderMe(1))) {
                 block->BGSTerrainChunk_Attach();
                 LodData* data = block->data;
-                data->lodDistance = (float)level * 0.25 * *DAT_010758b8.CombatController_SetActualMoveMode();
+                data->lodDistance = (float)level * 0.25 * *DAT_010758b8.Setting_GetFloat();
                 NiAVObject* root = manager->root;
                 root->flags &= ~0x2000;
                 root->v2F();
@@ -28767,9 +28766,9 @@ struct NodeList {
     unsigned capacity;
     void* arena;
     void FUN_0060f050();
-    void FUN_0060f0c0();
+    void BSScrapArray_Destructor_16();
     __forceinline NodeList() { FUN_0060f050(); }
-    __forceinline ~NodeList() { FUN_0060f0c0(); }
+    __forceinline ~NodeList() { BSScrapArray_Destructor_16(); }
     __forceinline void Clear() { if (data) size = 0; }
 };
 struct OpenSet {
@@ -29267,7 +29266,7 @@ class TESObjectREFR;
 template<> class BSSimpleArray<TESObjectREFR*,1024> {
 public:
     virtual ~BSSimpleArray() { if(data04) { BSSimpleArray__Deallocate(data04); data04=0; capacity0c=0; size08=0; } }
-    virtual TESObjectREFR** BSSimpleArray__Allocate(unsigned int);
+    virtual TESObjectREFR** BSSimpleArray__Allocate_8(unsigned int);
     virtual void BSSimpleArray__Deallocate(TESObjectREFR**);
     virtual TESObjectREFR** FUN_009172b0(TESObjectREFR**,unsigned int);
     TESObjectREFR** data04; unsigned int size08,capacity0c;
@@ -31206,7 +31205,7 @@ struct Holder44 {
     void* unkB8;
     int unkBC;
     void* unkC0;
-    void NiAVObject_RemoveProperty(int);
+    void NiAVObject_RemoveProperty_2(int);
     void NiAVObject_AttachProperty(NewObject44*);
     NewObject44* FUN_00826590(int);
     void FUN_008268a0();
@@ -31446,7 +31445,7 @@ void Owner44::FUN_00611470()
         return;
     if (!owner->unk04)
         return;
-    owner->unk04->NiAVObject_RemoveProperty(0);
+    owner->unk04->NiAVObject_RemoveProperty_2(0);
     NewObject44* object = new NewObject44;
     unsigned short flags = object->unk18;
     flags &= 0xf3fe;
@@ -31468,7 +31467,7 @@ void Owner44::FUN_00611470()
     Holder44* callArg = owner->unk04;
     NewObject44* result = node->vf44(callArg, 0, 1);
     if (result) {
-        owner->unk04->NiAVObject_RemoveProperty(3);
+        owner->unk04->NiAVObject_RemoveProperty_2(3);
         node = (Node44*)result;
         owner->unk04->NiAVObject_AttachProperty(result);
     }
@@ -31731,7 +31730,7 @@ template<class T> struct Array {
     unsigned FUN_005e5350();
     void FUN_00799ae0(unsigned newCapacity, unsigned keep);
 
-    __forceinline void Insert(unsigned i, T value) { BSSimpleArray_Insert_2(i, value); }
+    __forceinline void Insert(unsigned i, T value) { BSSimpleArray_Insert_7(i, value); }
     __forceinline T& operator[](unsigned i) { return buffer[i]; }
     __forceinline T& Last() { return buffer[size - 1]; }
     __forceinline void Append(const T& value)
@@ -31754,7 +31753,7 @@ template<class T> struct Array {
         size++;
         buffer[size - 1] = value;
     }
-    void BSSimpleArray_Insert_2(unsigned index, const T& value)
+    void BSSimpleArray_Insert_7(unsigned index, const T& value)
     {
         Push(value);
         for (unsigned i = size - 1; i > index; --i)
@@ -31917,9 +31916,9 @@ Vertex* Owner::FUN_0060c3d0(unsigned index, bool first, const Point& p1, const P
     }
 
     if (first)
-        firstVertices.BSSimpleArray_Insert_2(index + 1, insertionValue);
+        firstVertices.BSSimpleArray_Insert_7(index + 1, insertionValue);
     else
-        secondVertices.BSSimpleArray_Insert_2(index + 1, insertionValue);
+        secondVertices.BSSimpleArray_Insert_7(index + 1, insertionValue);
 
     Link* link = static_cast<Link*>(arena.ScrapHeap_Allocate(sizeof(Link), DAT_00e27ed4));
     link->previous = old;
@@ -32652,10 +32651,10 @@ namespace Insert60fa20 {
 struct Vec3 {unsigned x,y,z;};struct Node {int unk00;float value;Vec3 position;};
 struct Container {void FUN_0060efe0(Node*);};
 struct Object {int unk0000;int unk0004;int unk0008;int unk000c;int unk0010;int unk0014;int unk0018;int unk001c;int unk0020;int unk0024;int unk0028;int unk002c;int unk0030;int unk0034;int unk0038;int unk003c;int unk0040;int unk0044;int unk0048;int unk004c;int unk0050;int unk0054;int unk0058;int unk005c;int unk0060;int unk0064;int unk0068;int unk006c;int unk0070;int unk0074;int unk0078;int unk007c;int unk0080;int unk0084;int unk0088;int unk008c;int unk0090;int unk0094;int unk0098;int unk009c;int unk00a0;int unk00a4;int unk00a8;int unk00ac;int unk00b0;int unk00b4;int unk00b8;int unk00bc;int unk00c0;int unk00c4;int unk00c8;int unk00cc;int unk00d0;int unk00d4;int unk00d8;int unk00dc;int unk00e0;int unk00e4;int unk00e8;int unk00ec;int unk00f0;int unk00f4;int unk00f8;int unk00fc;int unk0100;int unk0104;int unk0108;int unk010c;int unk0110;int unk0114;int unk0118;int unk011c;int unk0120;int unk0124;int unk0128;int unk012c;int unk0130;int unk0134;int unk0138;int unk013c;int unk0140;int unk0144;int unk0148;int unk014c;int unk0150;int unk0154;int unk0158;int unk015c;int unk0160;int unk0164;int unk0168;int unk016c;int unk0170;int unk0174;int unk0178;int unk017c;int unk0180;int unk0184;int unk0188;int unk018c;int unk0190;int unk0194;int unk0198;int unk019c;int unk01a0;int unk01a4;int unk01a8;int unk01ac;int unk01b0;int unk01b4;int unk01b8;int unk01bc;int unk01c0;int unk01c4;int unk01c8;int unk01cc;int unk01d0;int unk01d4;int unk01d8;int unk01dc;int unk01e0;int unk01e4;int unk01e8;int unk01ec;int unk01f0;int unk01f4;int unk01f8;int unk01fc;int unk0200;int unk0204;int unk0208;int unk020c;int unk0210;int unk0214;int unk0218;int unk021c;int unk0220;int unk0224;int unk0228;int unk022c;int unk0230;int unk0234;int unk0238;int unk023c;int unk0240;int unk0244;int unk0248;int unk024c;int unk0250;int unk0254;int unk0258;int unk025c;int unk0260;int unk0264;int unk0268;int unk026c;int unk0270;int unk0274;int unk0278;int unk027c;int unk0280;int unk0284;int unk0288;int unk028c;int unk0290;int unk0294;int unk0298;int unk029c;int unk02a0;int unk02a4;int unk02a8;int unk02ac;int unk02b0;int unk02b4;int unk02b8;int unk02bc;int unk02c0;int unk02c4;int unk02c8;int unk02cc;int unk02d0;int unk02d4;int unk02d8;int unk02dc;int unk02e0;int unk02e4;int unk02e8;int unk02ec;int unk02f0;int unk02f4;int unk02f8;int unk02fc;int unk0300;int unk0304;int unk0308;int unk030c;int unk0310;int unk0314;int unk0318;int unk031c;int unk0320;int unk0324;int unk0328;int unk032c;int unk0330;int unk0334;int unk0338;int unk033c;int unk0340;int unk0344;int unk0348;int unk034c;int unk0350;int unk0354;int unk0358;int unk035c;int unk0360;int unk0364;int unk0368;int unk036c;int unk0370;int unk0374;int unk0378;int unk037c;int unk0380;int unk0384;int unk0388;int unk038c;int unk0390;int unk0394;int unk0398;int unk039c;int unk03a0;int unk03a4;int unk03a8;int unk03ac;int unk03b0;int unk03b4;int unk03b8;int unk03bc;int unk03c0;int unk03c4;int unk03c8;int unk03cc;int unk03d0;int unk03d4;int unk03d8;int unk03dc;int unk03e0;int unk03e4;int unk03e8;int unk03ec;int unk03f0;int unk03f4;int unk03f8;int unk03fc;int unk0400;int unk0404;int unk0408;int unk040c;int unk0410;int unk0414;int unk0418;int unk041c;int unk0420;int unk0424;int unk0428;int unk042c;int unk0430;int unk0434;int unk0438;int unk043c;int unk0440;int unk0444;int unk0448;int unk044c;int unk0450;int unk0454;int unk0458;int unk045c;int unk0460;int unk0464;int unk0468;int unk046c;int unk0470;int unk0474;int unk0478;int unk047c;int unk0480;int unk0484;int unk0488;int unk048c;int unk0490;int unk0494;int unk0498;int unk049c;int unk04a0;int unk04a4;int unk04a8;int unk04ac;int unk04b0;int unk04b4;int unk04b8;int unk04bc;int unk04c0;int unk04c4;int unk04c8;int unk04cc;int unk04d0;int unk04d4;int unk04d8;int unk04dc;int unk04e0;int unk04e4;int unk04e8;int unk04ec;int unk04f0;int unk04f4;int unk04f8;int unk04fc;int unk0500;int unk0504;int unk0508;int unk050c;int unk0510;int unk0514;int unk0518;int unk051c;int unk0520;int unk0524;int unk0528;int unk052c;int unk0530;int unk0534;int unk0538;int unk053c;int unk0540;int unk0544;int unk0548;int unk054c;int unk0550;int unk0554;int unk0558;int unk055c;int unk0560;int unk0564;int unk0568;int unk056c;int unk0570;int unk0574;int unk0578;int unk057c;int unk0580;int unk0584;int unk0588;int unk058c;int unk0590;int unk0594;int unk0598;int unk059c;int unk05a0;int unk05a4;int unk05a8;int unk05ac;int unk05b0;int unk05b4;int unk05b8;int unk05bc;int unk05c0;int unk05c4;int unk05c8;int unk05cc;int unk05d0;int unk05d4;int unk05d8;int unk05dc;int unk05e0;int unk05e4;int unk05e8;int unk05ec;int unk05f0;int unk05f4;int unk05f8;int unk05fc;int unk0600;int unk0604;int unk0608;int unk060c;int unk0610;int unk0614;int unk0618;int unk061c;int unk0620;int unk0624;int unk0628;int unk062c;int unk0630;int unk0634;int unk0638;int unk063c;int unk0640;int unk0644;int unk0648;int unk064c;int unk0650;int unk0654;int unk0658;int unk065c;int unk0660;int unk0664;int unk0668;int unk066c;int unk0670;int unk0674;int unk0678;int unk067c;int unk0680;int unk0684;int unk0688;int unk068c;int unk0690;int unk0694;int unk0698;int unk069c;int unk06a0;int unk06a4;int unk06a8;int unk06ac;int unk06b0;int unk06b4;int unk06b8;int unk06bc;int unk06c0;int unk06c4;int unk06c8;int unk06cc;int unk06d0;int unk06d4;int unk06d8;int unk06dc;int unk06e0;int unk06e4;int unk06e8;int unk06ec;int unk06f0;int unk06f4;int unk06f8;int unk06fc;int unk0700;int unk0704;int unk0708;int unk070c;int unk0710;int unk0714;int unk0718;int unk071c;int unk0720;int unk0724;int unk0728;int unk072c;int unk0730;int unk0734;int unk0738;int unk073c;int unk0740;int unk0744;int unk0748;int unk074c;int unk0750;int unk0754;int unk0758;int unk075c;int unk0760;int unk0764;int unk0768;int unk076c;int unk0770;int unk0774;int unk0778;int unk077c;int unk0780;int unk0784;int unk0788;int unk078c;int unk0790;int unk0794;int unk0798;int unk079c;int unk07a0;int unk07a4;int unk07a8;int unk07ac;int unk07b0;int unk07b4;int unk07b8;int unk07bc;int unk07c0;int unk07c4;int unk07c8;int unk07cc;int unk07d0;int unk07d4;int unk07d8;int unk07dc;int unk07e0;int unk07e4;int unk07e8;int unk07ec;int unk07f0;int unk07f4;int unk07f8;int unk07fc;int unk0800;int unk0804;int unk0808;int unk080c;int unk0810;int unk0814;int unk0818;int unk081c;int unk0820;int unk0824;int unk0828;int unk082c;int unk0830;int unk0834;int unk0838;int unk083c;int unk0840;int unk0844;int unk0848;int unk084c;int unk0850;int unk0854;int unk0858;int unk085c;int unk0860;int unk0864;int unk0868;int unk086c;int unk0870;int unk0874;int unk0878;int unk087c;int unk0880;int unk0884;int unk0888;int unk088c;int unk0890;int unk0894;int unk0898;int unk089c;int unk08a0;int unk08a4;int unk08a8;int unk08ac;int unk08b0;int unk08b4;int unk08b8;int unk08bc;int unk08c0;int unk08c4;int unk08c8;int unk08cc;int unk08d0;int unk08d4;int unk08d8;int unk08dc;int unk08e0;int unk08e4;int unk08e8;int unk08ec;int unk08f0;int unk08f4;int unk08f8;int unk08fc;int unk0900;int unk0904;int unk0908;int unk090c;int unk0910;int unk0914;int unk0918;int unk091c;int unk0920;int unk0924;int unk0928;int unk092c;int unk0930;int unk0934;int unk0938;int unk093c;int unk0940;int unk0944;int unk0948;int unk094c;int unk0950;int unk0954;int unk0958;int unk095c;int unk0960;int unk0964;int unk0968;int unk096c;int unk0970;int unk0974;int unk0978;int unk097c;int unk0980;int unk0984;int unk0988;int unk098c;int unk0990;int unk0994;int unk0998;int unk099c;int unk09a0;int unk09a4;int unk09a8;int unk09ac;int unk09b0;int unk09b4;int unk09b8;int unk09bc;int unk09c0;int unk09c4;int unk09c8;int unk09cc;int unk09d0;int unk09d4;int unk09d8;int unk09dc;int unk09e0;int unk09e4;int unk09e8;int unk09ec;int unk09f0;int unk09f4;int unk09f8;int unk09fc;int unk0a00;int unk0a04;int unk0a08;int unk0a0c;int unk0a10;int unk0a14;int unk0a18;int unk0a1c;int unk0a20;int unk0a24;int unk0a28;int unk0a2c;int unk0a30;int unk0a34;int unk0a38;int unk0a3c;int unk0a40;int unk0a44;int unk0a48;int unk0a4c;int unk0a50;int unk0a54;int unk0a58;int unk0a5c;int unk0a60;int unk0a64;int unk0a68;int unk0a6c;int unk0a70;int unk0a74;int unk0a78;int unk0a7c;int unk0a80;int unk0a84;int unk0a88;int unk0a8c;int unk0a90;int unk0a94;int unk0a98;int unk0a9c;int unk0aa0;int unk0aa4;int unk0aa8;int unk0aac;int unk0ab0;int unk0ab4;int unk0ab8;int unk0abc;int unk0ac0;int unk0ac4;int unk0ac8;int unk0acc;int unk0ad0;int unk0ad4;int unk0ad8;int unk0adc;int unk0ae0;int unk0ae4;int unk0ae8;int unk0aec;int unk0af0;int unk0af4;int unk0af8;int unk0afc;int unk0b00;int unk0b04;int unk0b08;int unk0b0c;int unk0b10;int unk0b14;int unk0b18;int unk0b1c;int unk0b20;int unk0b24;int unk0b28;int unk0b2c;int unk0b30;int unk0b34;int unk0b38;int unk0b3c;int unk0b40;int unk0b44;int unk0b48;int unk0b4c;int unk0b50;int unk0b54;int unk0b58;int unk0b5c;int unk0b60;int unk0b64;int unk0b68;int unk0b6c;int unk0b70;int unk0b74;int unk0b78;int unk0b7c;int unk0b80;int unk0b84;int unk0b88;int unk0b8c;int unk0b90;int unk0b94;int unk0b98;int unk0b9c;int unk0ba0;int unk0ba4;int unk0ba8;int unk0bac;int unk0bb0;int unk0bb4;int unk0bb8;int unk0bbc;int unk0bc0;int unk0bc4;int unk0bc8;int unk0bcc;int unk0bd0;int unk0bd4;int unk0bd8;int unk0bdc;int unk0be0;int unk0be4;int unk0be8;int unk0bec;int unk0bf0;int unk0bf4;int unk0bf8;int unk0bfc;int unk0c00;int unk0c04;int unk0c08;int unk0c0c;int unk0c10;int unk0c14;int unk0c18;int unk0c1c;int unk0c20;int unk0c24;int unk0c28;int unk0c2c;int unk0c30;int unk0c34;int unk0c38;int unk0c3c;int unk0c40;int unk0c44;int unk0c48;int unk0c4c;int unk0c50;int unk0c54;int unk0c58;int unk0c5c;int unk0c60;int unk0c64;int unk0c68;int unk0c6c;int unk0c70;int unk0c74;int unk0c78;int unk0c7c;int unk0c80;int unk0c84;int unk0c88;int unk0c8c;int unk0c90;int unk0c94;int unk0c98;int unk0c9c;int unk0ca0;int unk0ca4;int unk0ca8;int unk0cac;int unk0cb0;int unk0cb4;int unk0cb8;int unk0cbc;int unk0cc0;int unk0cc4;int unk0cc8;int unk0ccc;int unk0cd0;int unk0cd4;int unk0cd8;int unk0cdc;int unk0ce0;int unk0ce4;int unk0ce8;int unk0cec;int unk0cf0;int unk0cf4;int unk0cf8;int unk0cfc;int unk0d00;int unk0d04;int unk0d08;int unk0d0c;int unk0d10;int unk0d14;int unk0d18;int unk0d1c;int unk0d20;int unk0d24;int unk0d28;int unk0d2c;int unk0d30;int unk0d34;int unk0d38;int unk0d3c;int unk0d40;int unk0d44;int unk0d48;int unk0d4c;int unk0d50;int unk0d54;int unk0d58;int unk0d5c;int unk0d60;int unk0d64;int unk0d68;int unk0d6c;int unk0d70;int unk0d74;int unk0d78;int unk0d7c;int unk0d80;int unk0d84;int unk0d88;int unk0d8c;int unk0d90;int unk0d94;int unk0d98;int unk0d9c;int unk0da0;int unk0da4;int unk0da8;int unk0dac;int unk0db0;int unk0db4;int unk0db8;int unk0dbc;int unk0dc0;int unk0dc4;int unk0dc8;int unk0dcc;int unk0dd0;int unk0dd4;int unk0dd8;int unk0ddc;int unk0de0;int unk0de4;int unk0de8;int unk0dec;int unk0df0;int unk0df4;int unk0df8;int unk0dfc;int unk0e00;int unk0e04;int unk0e08;int unk0e0c;int unk0e10;int unk0e14;int unk0e18;int unk0e1c;int unk0e20;int unk0e24;int unk0e28;int unk0e2c;int unk0e30;int unk0e34;int unk0e38;int unk0e3c;int unk0e40;int unk0e44;int unk0e48;int unk0e4c;int unk0e50;int unk0e54;int unk0e58;int unk0e5c;int unk0e60;int unk0e64;int unk0e68;int unk0e6c;int unk0e70;int unk0e74;int unk0e78;int unk0e7c;int unk0e80;int unk0e84;int unk0e88;int unk0e8c;int unk0e90;int unk0e94;int unk0e98;int unk0e9c;int unk0ea0;int unk0ea4;int unk0ea8;int unk0eac;int unk0eb0;int unk0eb4;int unk0eb8;int unk0ebc;int unk0ec0;int unk0ec4;int unk0ec8;int unk0ecc;int unk0ed0;int unk0ed4;int unk0ed8;int unk0edc;int unk0ee0;int unk0ee4;int unk0ee8;int unk0eec;int unk0ef0;int unk0ef4;int unk0ef8;int unk0efc;int unk0f00;int unk0f04;int unk0f08;int unk0f0c;int unk0f10;int unk0f14;int unk0f18;int unk0f1c;int unk0f20;int unk0f24;int unk0f28;int unk0f2c;int unk0f30;int unk0f34;int unk0f38;int unk0f3c;int unk0f40;int unk0f44;int unk0f48;int unk0f4c;int unk0f50;int unk0f54;int unk0f58;int unk0f5c;int unk0f60;int unk0f64;int unk0f68;int unk0f6c;int unk0f70;int unk0f74;int unk0f78;int unk0f7c;int unk0f80;int unk0f84;int unk0f88;int unk0f8c;int unk0f90;int unk0f94;int unk0f98;int unk0f9c;int unk0fa0;int unk0fa4;int unk0fa8;int unk0fac;int unk0fb0;int unk0fb4;int unk0fb8;int unk0fbc;int unk0fc0;int unk0fc4;int unk0fc8;int unk0fcc;int unk0fd0;int unk0fd4;int unk0fd8;int unk0fdc;int unk0fe0;int unk0fe4;int unk0fe8;int unk0fec;int unk0ff0;int unk0ff4;int unk0ff8;int unk0ffc;int unk1000;int unk1004;int unk1008;int unk100c;int unk1010;int unk1014;int unk1018;int unk101c;int unk1020;int unk1024;int unk1028;int unk102c;int unk1030;int unk1034;int unk1038;int unk103c;int unk1040;int unk1044;int unk1048;int unk104c;int unk1050;int unk1054;int unk1058;int unk105c;int unk1060;int unk1064;int unk1068;int unk106c;int unk1070;int unk1074;int unk1078;int unk107c;int unk1080;int unk1084;int unk1088;int unk108c;int unk1090;int unk1094;int unk1098;int unk109c;int unk10a0;int unk10a4;int unk10a8;int unk10ac;int unk10b0;int unk10b4;int unk10b8;int unk10bc;int unk10c0;int unk10c4;int unk10c8;int unk10cc;int unk10d0;int unk10d4;int unk10d8;int unk10dc;int unk10e0;int unk10e4;int unk10e8;int unk10ec;int unk10f0;int unk10f4;int unk10f8;int unk10fc;int unk1100;int unk1104;int unk1108;int unk110c;int unk1110;int unk1114;int unk1118;int unk111c;int unk1120;int unk1124;int unk1128;int unk112c;int unk1130;int unk1134;int unk1138;int unk113c;int unk1140;int unk1144;int unk1148;int unk114c;int unk1150;int unk1154;int unk1158;int unk115c;int unk1160;int unk1164;int unk1168;int unk116c;int unk1170;int unk1174;int unk1178;int unk117c;int unk1180;int unk1184;int unk1188;int unk118c;int unk1190;int unk1194;int unk1198;int unk119c;int unk11a0;int unk11a4;int unk11a8;int unk11ac;int unk11b0;int unk11b4;int unk11b8;int unk11bc;int unk11c0;int unk11c4;int unk11c8;int unk11cc;int unk11d0;int unk11d4;int unk11d8;int unk11dc;int unk11e0;int unk11e4;int unk11e8;int unk11ec;int unk11f0;int unk11f4;int unk11f8;int unk11fc;int unk1200;int unk1204;int unk1208;int unk120c;int unk1210;int unk1214;int unk1218;int unk121c;int unk1220;int unk1224;int unk1228;int unk122c;int unk1230;int unk1234;int unk1238;int unk123c;int unk1240;int unk1244;int unk1248;int unk124c;int unk1250;int unk1254;int unk1258;int unk125c;int unk1260;int unk1264;int unk1268;int unk126c;int unk1270;int unk1274;int unk1278;int unk127c;int unk1280;int unk1284;int unk1288;int unk128c;int unk1290;int unk1294;int unk1298;int unk129c;int unk12a0;int unk12a4;int unk12a8;int unk12ac;int unk12b0;int unk12b4;int unk12b8;int unk12bc;int unk12c0;int unk12c4;int unk12c8;int unk12cc;int unk12d0;int unk12d4;int unk12d8;int unk12dc;int unk12e0;int unk12e4;int unk12e8;int unk12ec;int unk12f0;int unk12f4;int unk12f8;int unk12fc;int unk1300;int unk1304;int unk1308;int unk130c;int unk1310;int unk1314;int unk1318;int unk131c;int unk1320;int unk1324;int unk1328;int unk132c;int unk1330;int unk1334;int unk1338;int unk133c;int unk1340;int unk1344;int unk1348;int unk134c;int unk1350;int unk1354;int unk1358;int unk135c;int unk1360;int unk1364;int unk1368;int unk136c;int unk1370;int unk1374;int unk1378;int unk137c;int unk1380;int unk1384;int unk1388;int unk138c;int unk1390;int unk1394;int unk1398;int unk139c;int unk13a0;int unk13a4;int unk13a8;int unk13ac;int unk13b0;int unk13b4;int unk13b8;int unk13bc;int unk13c0;int unk13c4;int unk13c8;int unk13cc;int unk13d0;int unk13d4;int unk13d8;int unk13dc;int unk13e0;int unk13e4;int unk13e8;int unk13ec;int unk13f0;int unk13f4;int unk13f8;int unk13fc;int unk1400;int unk1404;int unk1408;int unk140c;int unk1410;int unk1414;int unk1418;int unk141c;int unk1420;int unk1424;int unk1428;int unk142c;int unk1430;int unk1434;int unk1438;int unk143c;int unk1440;int unk1444;int unk1448;int unk144c;int unk1450;int unk1454;int unk1458;int unk145c;int unk1460;int unk1464;int unk1468;int unk146c;int unk1470;int unk1474;int unk1478;int unk147c;int unk1480;int unk1484;int unk1488;int unk148c;int unk1490;int unk1494;int unk1498;int unk149c;int unk14a0;int unk14a4;int unk14a8;int unk14ac;int unk14b0;int unk14b4;int unk14b8;int unk14bc;int unk14c0;int unk14c4;int unk14c8;int unk14cc;int unk14d0;int unk14d4;int unk14d8;int unk14dc;int unk14e0;int unk14e4;int unk14e8;int unk14ec;int unk14f0;int unk14f4;int unk14f8;int unk14fc;int unk1500;int unk1504;int unk1508;int unk150c;int unk1510;int unk1514;int unk1518;int unk151c;int unk1520;int unk1524;int unk1528;int unk152c;int unk1530;int unk1534;int unk1538;int unk153c;int unk1540;int unk1544;int unk1548;int unk154c;int unk1550;int unk1554;int unk1558;int unk155c;int unk1560;int unk1564;int unk1568;int unk156c;int unk1570;int unk1574;int unk1578;int unk157c;int unk1580;int unk1584;int unk1588;int unk158c;int unk1590;int unk1594;int unk1598;int unk159c;int unk15a0;int unk15a4;int unk15a8;int unk15ac;int unk15b0;int unk15b4;int unk15b8;int unk15bc;int unk15c0;int unk15c4;int unk15c8;int unk15cc;int unk15d0;int unk15d4;int unk15d8;int unk15dc;int unk15e0;int unk15e4;int unk15e8;int unk15ec;int unk15f0;int unk15f4;int unk15f8;int unk15fc;int unk1600;int unk1604;int unk1608;int unk160c;int unk1610;int unk1614;int unk1618;int unk161c;int unk1620;int unk1624;int unk1628;int unk162c;int unk1630;int unk1634;int unk1638;int unk163c;int unk1640;int unk1644;int unk1648;int unk164c;int unk1650;int unk1654;int unk1658;int unk165c;int unk1660;int unk1664;int unk1668;int unk166c;int unk1670;int unk1674;int unk1678;int unk167c;int unk1680;int unk1684;int unk1688;int unk168c;int unk1690;int unk1694;int unk1698;int unk169c;int unk16a0;int unk16a4;int unk16a8;int unk16ac;int unk16b0;int unk16b4;int unk16b8;int unk16bc;int unk16c0;int unk16c4;int unk16c8;int unk16cc;int unk16d0;int unk16d4;int unk16d8;int unk16dc;int unk16e0;int unk16e4;int unk16e8;int unk16ec;int unk16f0;int unk16f4;int unk16f8;int unk16fc;int unk1700;int unk1704;int unk1708;int unk170c;int unk1710;int unk1714;int unk1718;int unk171c;int unk1720;int unk1724;int unk1728;int unk172c;int unk1730;int unk1734;int unk1738;int unk173c;int unk1740;int unk1744;int unk1748;int unk174c;int unk1750;int unk1754;int unk1758;int unk175c;int unk1760;int unk1764;int unk1768;int unk176c;int unk1770;int unk1774;int unk1778;int unk177c;int unk1780;int unk1784;int unk1788;int unk178c;int unk1790;int unk1794;int unk1798;int unk179c;int unk17a0;int unk17a4;int unk17a8;int unk17ac;int unk17b0;int unk17b4;int unk17b8;int unk17bc;int unk17c0;int unk17c4;int unk17c8;int unk17cc;int unk17d0;int unk17d4;int unk17d8;int unk17dc;int unk17e0;int unk17e4;int unk17e8;int unk17ec;int unk17f0;int unk17f4;int unk17f8;int unk17fc;int unk1800;int unk1804;int unk1808;int unk180c;int unk1810;int unk1814;int unk1818;int unk181c;int unk1820;int unk1824;int unk1828;int unk182c;int unk1830;int unk1834;int unk1838;int unk183c;int unk1840;int unk1844;int unk1848;int unk184c;int unk1850;int unk1854;int unk1858;int unk185c;int unk1860;int unk1864;int unk1868;int unk186c;int unk1870;int unk1874;int unk1878;int unk187c;int unk1880;int unk1884;int unk1888;int unk188c;int unk1890;int unk1894;int unk1898;int unk189c;int unk18a0;int unk18a4;int unk18a8;int unk18ac;int unk18b0;int unk18b4;int unk18b8;int unk18bc;int unk18c0;int unk18c4;int unk18c8;int unk18cc;int unk18d0;int unk18d4;int unk18d8;int unk18dc;int unk18e0;int unk18e4;int unk18e8;int unk18ec;int unk18f0;int unk18f4;int unk18f8;int unk18fc;int unk1900;int unk1904;int unk1908;int unk190c;int unk1910;int unk1914;int unk1918;int unk191c;int unk1920;int unk1924;int unk1928;int unk192c;int unk1930;int unk1934;int unk1938;int unk193c;int unk1940;int unk1944;int unk1948;int unk194c;int unk1950;int unk1954;int unk1958;int unk195c;int unk1960;int unk1964;int unk1968;int unk196c;int unk1970;int unk1974;int unk1978;int unk197c;int unk1980;int unk1984;int unk1988;int unk198c;int unk1990;int unk1994;int unk1998;int unk199c;int unk19a0;int unk19a4;int unk19a8;int unk19ac;int unk19b0;int unk19b4;int unk19b8;int unk19bc;int unk19c0;int unk19c4;int unk19c8;int unk19cc;int unk19d0;int unk19d4;int unk19d8;int unk19dc;int unk19e0;int unk19e4;int unk19e8;int unk19ec;int unk19f0;int unk19f4;int unk19f8;int unk19fc;int unk1a00;int unk1a04;int unk1a08;int unk1a0c;int unk1a10;int unk1a14;int unk1a18;int unk1a1c;int unk1a20;int unk1a24;int unk1a28;int unk1a2c;int unk1a30;int unk1a34;int unk1a38;int unk1a3c;int unk1a40;int unk1a44;int unk1a48;int unk1a4c;int unk1a50;int unk1a54;int unk1a58;int unk1a5c;int unk1a60;int unk1a64;int unk1a68;int unk1a6c;int unk1a70;int unk1a74;int unk1a78;int unk1a7c;int unk1a80;int unk1a84;int unk1a88;int unk1a8c;int unk1a90;int unk1a94;int unk1a98;int unk1a9c;int unk1aa0;int unk1aa4;int unk1aa8;int unk1aac;int unk1ab0;int unk1ab4;int unk1ab8;int unk1abc;int unk1ac0;int unk1ac4;int unk1ac8;int unk1acc;int unk1ad0;int unk1ad4;int unk1ad8;int unk1adc;int unk1ae0;int unk1ae4;int unk1ae8;int unk1aec;int unk1af0;int unk1af4;int unk1af8;int unk1afc;int unk1b00;int unk1b04;int unk1b08;int unk1b0c;int unk1b10;int unk1b14;int unk1b18;int unk1b1c;int unk1b20;int unk1b24;int unk1b28;int unk1b2c;int unk1b30;int unk1b34;int unk1b38;int unk1b3c;int unk1b40;int unk1b44;int unk1b48;int unk1b4c;int unk1b50;int unk1b54;int unk1b58;int unk1b5c;int unk1b60;int unk1b64;int unk1b68;int unk1b6c;int unk1b70;int unk1b74;int unk1b78;int unk1b7c;int unk1b80;int unk1b84;int unk1b88;int unk1b8c;int unk1b90;int unk1b94;int unk1b98;int unk1b9c;int unk1ba0;int unk1ba4;int unk1ba8;int unk1bac;int unk1bb0;int unk1bb4;int unk1bb8;int unk1bbc;int unk1bc0;int unk1bc4;int unk1bc8;int unk1bcc;int unk1bd0;int unk1bd4;int unk1bd8;int unk1bdc;int unk1be0;int unk1be4;int unk1be8;int unk1bec;int unk1bf0;int unk1bf4;int unk1bf8;int unk1bfc;int unk1c00;int unk1c04;int unk1c08;int unk1c0c;int unk1c10;int unk1c14;int unk1c18;int unk1c1c;int unk1c20;int unk1c24;int unk1c28;int unk1c2c;int unk1c30;int unk1c34;int unk1c38;int unk1c3c;int unk1c40;int unk1c44;int unk1c48;int unk1c4c;int unk1c50;int unk1c54;int unk1c58;int unk1c5c;int unk1c60;int unk1c64;int unk1c68;int unk1c6c;int unk1c70;int unk1c74;int unk1c78;int unk1c7c;int unk1c80;int unk1c84;int unk1c88;int unk1c8c;int unk1c90;int unk1c94;int unk1c98;int unk1c9c;int unk1ca0;int unk1ca4;int unk1ca8;int unk1cac;int unk1cb0;int unk1cb4;int unk1cb8;int unk1cbc;int unk1cc0;int unk1cc4;int unk1cc8;int unk1ccc;int unk1cd0;int unk1cd4;int unk1cd8;int unk1cdc;int unk1ce0;int unk1ce4;int unk1ce8;int unk1cec;int unk1cf0;int unk1cf4;int unk1cf8;int unk1cfc;int unk1d00;int unk1d04;int unk1d08;int unk1d0c;int unk1d10;int unk1d14;int unk1d18;int unk1d1c;int unk1d20;int unk1d24;int unk1d28;int unk1d2c;int unk1d30;int unk1d34;int unk1d38;int unk1d3c;int unk1d40;int unk1d44;int unk1d48;int unk1d4c;int unk1d50;int unk1d54;int unk1d58;int unk1d5c;int unk1d60;int unk1d64;int unk1d68;int unk1d6c;int unk1d70;int unk1d74;int unk1d78;int unk1d7c;int unk1d80;int unk1d84;int unk1d88;int unk1d8c;int unk1d90;int unk1d94;int unk1d98;int unk1d9c;int unk1da0;int unk1da4;int unk1da8;int unk1dac;int unk1db0;int unk1db4;int unk1db8;int unk1dbc;int unk1dc0;int unk1dc4;int unk1dc8;int unk1dcc;int unk1dd0;int unk1dd4;int unk1dd8;int unk1ddc;int unk1de0;int unk1de4;int unk1de8;int unk1dec;int unk1df0;int unk1df4;int unk1df8;int unk1dfc;int unk1e00;int unk1e04;int unk1e08;int unk1e0c;int unk1e10;int unk1e14;int unk1e18;int unk1e1c;int unk1e20;int unk1e24;int unk1e28;int unk1e2c;int unk1e30;int unk1e34;int unk1e38;int unk1e3c;int unk1e40;int unk1e44;int unk1e48;int unk1e4c;int unk1e50;int unk1e54;int unk1e58;int unk1e5c;int unk1e60;int unk1e64;int unk1e68;int unk1e6c;int unk1e70;int unk1e74;int unk1e78;int unk1e7c;int unk1e80;int unk1e84;int unk1e88;int unk1e8c;int unk1e90;int unk1e94;int unk1e98;int unk1e9c;int unk1ea0;int unk1ea4;int unk1ea8;int unk1eac;int unk1eb0;int unk1eb4;int unk1eb8;int unk1ebc;int unk1ec0;int unk1ec4;int unk1ec8;int unk1ecc;int unk1ed0;int unk1ed4;int unk1ed8;int unk1edc;int unk1ee0;int unk1ee4;int unk1ee8;int unk1eec;int unk1ef0;int unk1ef4;int unk1ef8;int unk1efc;int unk1f00;int unk1f04;int unk1f08;int unk1f0c;int unk1f10;int unk1f14;int unk1f18;int unk1f1c;int unk1f20;int unk1f24;int unk1f28;int unk1f2c;int unk1f30;int unk1f34;int unk1f38;int unk1f3c;int unk1f40;int unk1f44;int unk1f48;int unk1f4c;int unk1f50;int unk1f54;int unk1f58;int unk1f5c;int unk1f60;int unk1f64;int unk1f68;int unk1f6c;int unk1f70;int unk1f74;int unk1f78;int unk1f7c;int unk1f80;int unk1f84;int unk1f88;int unk1f8c;int unk1f90;int unk1f94;int unk1f98;int unk1f9c;int unk1fa0;int unk1fa4;int unk1fa8;int unk1fac;int unk1fb0;int unk1fb4;int unk1fb8;int unk1fbc;int unk1fc0;int unk1fc4;int unk1fc8;int unk1fcc;int unk1fd0;int unk1fd4;int unk1fd8;int unk1fdc;int unk1fe0;int unk1fe4;int unk1fe8;int unk1fec;int unk1ff0;
-Container container;int unk1ff8,unk1ffc,unk2000,unk2004,unk2008,unk200c,unk2010,unk2014,unk2018,unk201c,unk2020,unk2024,unk2028,unk202c,unk2030,unk2034,unk2038,unk203c,unk2040,unk2044,unk2048,unk204c;Node* latest;int AStarSearch_GetOrCreateAStarNode(Node*,float,Node**);Node* FUN_0060fa20(Node*,const Vec3*,float);};
+Container container;int unk1ff8,unk1ffc,unk2000,unk2004,unk2008,unk200c,unk2010,unk2014,unk2018,unk201c,unk2020,unk2024,unk2028,unk202c,unk2030,unk2034,unk2038,unk203c,unk2040,unk2044,unk2048,unk204c;Node* latest;int AStarSearch_GetOrCreateAStarNode_3(Node*,float,Node**);Node* FUN_0060fa20(Node*,const Vec3*,float);};
 // pdb: AStarSearch<ParentSpaceNode,TeleportLink>::AddStartNode | TeleportDoorSearch.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: aiKey, aNodeData, afHeuristic
-Node* Object::FUN_0060fa20(Node* node,const Vec3* position,float value){switch(AStarSearch_GetOrCreateAStarNode(node,0,&node)){case 0:{Node* created=node;created->value=value;created->position=*position;container.FUN_0060efe0(created);latest=created;return created;}case 1:return node;case 2:return 0;default:return 0;}}
+Node* Object::FUN_0060fa20(Node* node,const Vec3* position,float value){switch(AStarSearch_GetOrCreateAStarNode_3(node,0,&node)){case 0:{Node* created=node;created->value=value;created->position=*position;container.FUN_0060efe0(created);latest=created;return created;}case 1:return node;case 2:return 0;default:return 0;}}
 }
 
 
@@ -35512,7 +35511,7 @@ struct Pool {
     void* ScrapHeap_Allocate(unsigned, unsigned);
 };
 struct List {
-    void AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal(Node*);
+    void AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_4(Node*);
 };
 struct Owner {
     unsigned unk00;
@@ -35521,19 +35520,19 @@ struct Owner {
     Node* buckets[2039];
     unsigned unk1ff0;
     List list;
-    int AStarSearch_GetOrCreateAStarNode(unsigned, float, Node**);
+    int AStarSearch_GetOrCreateAStarNode_3(unsigned, float, Node**);
 };
 
 // pdb: AStarSearch<ParentSpaceNode,TeleportLink>::GetOrCreateAStarNode | TeleportDoorSearch.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiKey, afCost, aRetNode
-int Owner::AStarSearch_GetOrCreateAStarNode(unsigned key, float time, Node** output) {
+int Owner::AStarSearch_GetOrCreateAStarNode_3(unsigned key, float time, Node** output) {
     Node** bucket = &buckets[key % 2039];
     Node* p = *bucket;
     if (p) {
         if (p->key == key) {
             if (p->time > time) {
                 *output = p;
-                list.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal(p);
+                list.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_4(p);
                 (*output)->time = time;
                 return 1;
             }
@@ -35543,7 +35542,7 @@ int Owner::AStarSearch_GetOrCreateAStarNode(unsigned key, float time, Node** out
             if (p->key == key) {
                 if (p->time > time) {
                     *output = p;
-                    list.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal(p);
+                    list.AStarNodeHeap_hkpMoppDefaultSplitter_createTerminal_4(p);
                     (*output)->time = time;
                     return 1;
                 }
@@ -35903,9 +35902,9 @@ struct ValueArray {
     Value* data;
     unsigned count;
     unsigned capacity;
-    void BSSimpleArray_Destructor_7(void* p, int n);
+    void BSSimpleArray_Destructor_66(void* p, int n);
     void FUN_00bf4bf0(unsigned newCapacity, unsigned count);
-    void Clear() { if (data) { BSSimpleArray_Destructor_7(data, count); Release(data); data = 0; capacity = 0; count = 0; } }
+    void Clear() { if (data) { BSSimpleArray_Destructor_66(data, count); Release(data); data = 0; capacity = 0; count = 0; } }
     unsigned Add()
     {
         if (count == capacity) {
@@ -36749,13 +36748,13 @@ struct TlsSlot {
 struct Owner {
     char pad[0x14];
     TlsSlot* slot;
-    void LockFreeMap_SetAt(int a, int b, int c);
+    void LockFreeMap_SetAt_3(int a, int b, int c);
 };
 
 
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::SetAt | PathManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aKey, aData, abReplaceExisting
-void Owner::LockFreeMap_SetAt(int a, int b, int c)
+void Owner::LockFreeMap_SetAt_3(int a, int b, int c)
 {
     Context* ctx = slot->Get(this);
     int vb = b;
@@ -38000,7 +37999,7 @@ public:
     }
 
     void FUN_00799ae0(unsigned int newCapacity, unsigned int keep);
-    void BSSimpleArray_CopyTo_3(SimpleArray<T>* source);
+    void BSSimpleArray_CopyTo_9(SimpleArray<T>* source);
 
     __forceinline void Add(const T& value)
     {
@@ -38096,7 +38095,7 @@ int Target::PathingTaskData_GetRayCastPath(Loc* a1, Loc* a2, SimpleArray<Loc>* a
                     unk04 = 1;
                     break;
                 case 1:
-                    keys.GetAt(i)->locs.BSSimpleArray_CopyTo_3(a3);
+                    keys.GetAt(i)->locs.BSSimpleArray_CopyTo_9(a3);
                     break;
                 case 2:
                     break;
@@ -38309,7 +38308,7 @@ Owner60* selected; int unk2060,unk2064; Vec60 origin; int unk2074; int unk2078; 
 
 int mode; float limit; PathingActorData60* owner; Collection60 refs; int unk20b0; int filter;
 
-int AStarSearch_GetOrCreateAStarNode(unsigned int,float,Entry60**);
+int AStarSearch_GetOrCreateAStarNode_3(unsigned int,float,Entry60**);
 
 bool TeleportDoorSearch_GetNodeConnections(const Entry60*,List60*);
 
@@ -38364,7 +38363,7 @@ bool Search60::TeleportDoorSearch_GetNodeConnections(const Entry60* input,List60
 
  Entry60* found;
 
- int result=AStarSearch_GetOrCreateAStarNode(reinterpret_cast<unsigned int>(o),score,&found);
+ int result=AStarSearch_GetOrCreateAStarNode_3(reinterpret_cast<unsigned int>(o),score,&found);
 
  Entry60* entry=found;
 
@@ -38803,7 +38802,7 @@ namespace f3m_006082a0 {
 
 struct EdgeSource
 {
-    void BSSimpleArray_CopyTo_2(SimpleArray<Loc>* out);
+    void BSSimpleArray_CopyTo_8(SimpleArray<Loc>* out);
 };
 
 struct Target2
@@ -38844,7 +38843,7 @@ int Target2::PathingTaskData_GetRayCastPathToNavmesh(EdgeSource* source, Loc* a1
                     unk04 = 1;
                     break;
                 case 1:
-                    keys.GetAt(i)->locs.BSSimpleArray_CopyTo_3(a3);
+                    keys.GetAt(i)->locs.BSSimpleArray_CopyTo_9(a3);
                     break;
                 case 2:
                     break;
@@ -38861,7 +38860,7 @@ int Target2::PathingTaskData_GetRayCastPathToNavmesh(EdgeSource* source, Loc* a1
     Big* big = new Big;
     big->unk04 = GetOwner();
     big->second.FUN_005fc480(a1);
-    source->BSSimpleArray_CopyTo_2(&big->view);
+    source->BSSimpleArray_CopyTo_8(&big->view);
     big->unk00 = !mode;
 
     Small* small = new Small;
@@ -39555,13 +39554,13 @@ struct ReadArray48 {
     virtual ~ReadArray48();
     ReadEntry48* data;
     unsigned int size, capacity;
-    void BSSimpleArray_SetSize_5(unsigned int, bool);
+    void BSSimpleArray_SetSize_16(unsigned int, bool);
 };
 struct ReadArray60 {
     virtual ~ReadArray60();
     ReadEntry60* data;
     unsigned int size, capacity;
-    void BSSimpleArray_SetSize_6(unsigned int, bool);
+    void BSSimpleArray_SetSize_17(unsigned int, bool);
 };
 struct ReadPointerArray {
     virtual ~ReadPointerArray();
@@ -39663,13 +39662,13 @@ void ReadOwner::PathingSolution_LoadGame(LoadBuffer606* stream)
     stream->FUN_006e0750(&value18,4);
     stream->FUN_006e0750(&value1c,4);
     unsigned int count1=stream->BGSLoadGameBuffer_LoadVariableSizedValue();
-    first.BSSimpleArray_SetSize_5(count1,true);
+    first.BSSimpleArray_SetSize_16(count1,true);
     for(unsigned int i=0;i<count1;++i) {
         ReadEntry48* element = first.data + i;
         element->FUN_00610350(stream);
     }
     unsigned int count2=stream->BGSLoadGameBuffer_LoadVariableSizedValue();
-    second.BSSimpleArray_SetSize_6(count2,true);
+    second.BSSimpleArray_SetSize_17(count2,true);
     for(unsigned int i=0;i<count2;++i) {
         ReadEntry60* element = second.data + i;
         element->FUN_006009e0(stream);
@@ -40436,7 +40435,7 @@ struct MatProp_600070 : RefBase_600070 {
 
 struct ChildArray {
     int unk00, unk04, unk08, unk0c;
-    void NiTArray_SetSize(unsigned);
+    void NiTArray_SetSize_2(unsigned);
 };
 
 struct Update {
@@ -40539,7 +40538,7 @@ DebugNode* Owner::PathingLOSMap_CreateDebugGeometry() {
             if (minimum >= value) minimum = value;
         }
     }
-    root->unk9c.NiTArray_SetSize(unk2c + 10);
+    root->unk9c.NiTArray_SetSize_2(unk2c + 10);
     for (unsigned int i = 0; i < GetCount(); i++) {
         NiPointer<Manager> handle;
         unsigned short id;
@@ -40641,7 +40640,7 @@ unsigned unk8c;
 unsigned unk90;
 InputArray* inputs;};
 struct FUN_0060b040 {unsigned table;Sphere* data;unsigned size,capacity;void* allocator; Sphere& GetAt(unsigned i)const{unsigned off=i*sizeof(Sphere);return *(Sphere*)((char*)data+off);} unsigned GetSize()const{return size;} FUN_0060b040();~FUN_0060b040();unsigned FUN_005b90b0();void Append(const Input& v){Sphere s; s.point=v.point;s.radius=v.radius;unsigned n=FUN_005b90b0();data[n]=s;}};
-struct EntryArray {unsigned table;Entry* data;unsigned size,capacity;unsigned allocator; Entry& GetAt(unsigned i)const{return data[i];} unsigned GetSize()const{return size;} void FUN_005eab60(Entry*,Entry*,unsigned);void BSSimpleArray_Insert(unsigned,const Entry*);__forceinline void Remove(unsigned at,unsigned n){if(n>=size){if(data){Entry* p=data;unsigned count=size;if(count>0){do{p->~Entry();++p;}while(--count);}size=0;}}else{Entry* p=data+at;if(n>0){unsigned count=n;do{p->~Entry();++p;}while(--count);}FUN_005eab60(data+at,data+at+n,size-at-n);size-=n;}}};
+struct EntryArray {unsigned table;Entry* data;unsigned size,capacity;unsigned allocator; Entry& GetAt(unsigned i)const{return data[i];} unsigned GetSize()const{return size;} void FUN_005eab60(Entry*,Entry*,unsigned);void BSSimpleArray_Insert_6(unsigned,const Entry*);__forceinline void Remove(unsigned at,unsigned n){if(n>=size){if(data){Entry* p=data;unsigned count=size;if(count>0){do{p->~Entry();++p;}while(--count);}size=0;}}else{Entry* p=data+at;if(n>0){unsigned count=n;do{p->~Entry();++p;}while(--count);}FUN_005eab60(data+at,data+at+n,size-at-n);size-=n;}}};
 bool __cdecl FUN_005de000(const Vec*,const Vec*,const Vec*,float);
 bool __cdecl NavMeshMath_ComputeTangentPointsToCircleFromPoint(const Vec*,float,const Vec*,Vec*,Vec*);
 struct Owner {unsigned unk00;Source* source;
@@ -40713,8 +40712,8 @@ void Owner::FUN_0060d9f0(){
     unsigned ia,ib;
     if(cross1){if(cross2){float dist1=firstPoints[0].Distance2b(secondPoints[1]);float dist2=firstPoints[1].Distance2b(secondPoints[0]);if(dist1<dist2){ib=0;ia=1;}else{ib=1;ia=0;}}else{ib=0;ia=1;}}else{ib=1;ia=0;}
     if(k>j+1)entries.Remove(j+1,k-j-1);
-    entries.BSSimpleArray_Insert(j+1,&Entry(firstPoints+ib,&entries.GetAt(j)));
-    entries.BSSimpleArray_Insert(j+2,&Entry(secondPoints+ia,&entries.GetAt(j)));
+    entries.BSSimpleArray_Insert_6(j+1,&Entry(firstPoints+ib,&entries.GetAt(j)));
+    entries.BSSimpleArray_Insert_6(j+2,&Entry(secondPoints+ia,&entries.GetAt(j)));
     break;
     }
    }
@@ -41133,9 +41132,9 @@ struct BoolArray {
     unsigned int count, capacity;
     void* allocator;
     void FUN_0060b9d0(unsigned int);
-    void BSScrapArray_Destructor_6();
+    void BSScrapArray_Destructor_11();
     BoolArray(unsigned int n) { FUN_0060b9d0(n); }
-    ~BoolArray() { BSScrapArray_Destructor_6(); }
+    ~BoolArray() { BSScrapArray_Destructor_11(); }
     unsigned int GetSize() const { return count; }
     unsigned char* GetAt(unsigned int i) { return &data[i]; }
     unsigned int find(unsigned int start, unsigned char value) const {
@@ -41608,7 +41607,7 @@ public:
 
     bool IsEmpty() const { return iSize == 0; }
     RayCastItem& Front() { return pBuffer[0]; }
-    void BSSimpleArray_Remove(unsigned int auiIndex, unsigned int auiCount);   // Remove
+    void BSSimpleArray_Remove_6(unsigned int auiIndex, unsigned int auiCount);   // Remove
     void Clear(bool abFreeMemory)
     {
         if (pBuffer)
@@ -41959,7 +41958,7 @@ int PathingSearchRayCast::PathingSearchRayCast_BuildPath(RayCastRequest* aReques
         }
         else
         {
-            aRequest->kPath.BSSimpleArray_Remove(0, 1);
+            aRequest->kPath.BSSimpleArray_Remove_6(0, 1);
             if (aRequest->kPath.IsEmpty())
             {
                 aRetPath->eStatus = 2;
@@ -42302,9 +42301,9 @@ struct SimpleArray {
     void* data;
     unsigned size;
     unsigned capacity;
-    void BSSimpleArray_Destructor();
+    void BSSimpleArray_Destructor_58();
 };
-void SimpleArray::BSSimpleArray_Destructor() {
+void SimpleArray::BSSimpleArray_Destructor_58() {
     vtable = &DAT_00e024e0;
     if (data) {
         DAT_00e024e8(data);
@@ -42326,9 +42325,9 @@ struct SimpleArray {
     void* data;
     unsigned size;
     unsigned capacity;
-    void BSSimpleArray_Destructor_2();
+    void BSSimpleArray_Destructor_61();
 };
-void SimpleArray::BSSimpleArray_Destructor_2() {
+void SimpleArray::BSSimpleArray_Destructor_61() {
     vtable = &DAT_00e027c0;
     if (data) {
         DAT_00e027c8(data);
@@ -42349,11 +42348,11 @@ struct SimpleArray {
     void* data;
     unsigned size;
     unsigned capacity;
-    void BSSimpleArray_SetReservedSize();
+    void BSSimpleArray_SetReservedSize_2();
 };
 // pdb: BSSimpleArray<BGSDistantTreeBlock::InstanceData,1024>::SetReservedSize | BGSDistantTreeBlock.obj | fnv360_0721_retail, objrun, medium
 // pdb params: aiReserveSize
-void SimpleArray::BSSimpleArray_SetReservedSize() {
+void SimpleArray::BSSimpleArray_SetReservedSize_2() {
     vtable = &DAT_00e02d2c;
     if (data) {
         DAT_00e02d34(data);
@@ -42417,10 +42416,10 @@ struct MemoryHeap {
 };
 struct Target {
     ~Target();
-    void* BSMap_ScalarDeletingDestructor(unsigned int flags);
+    void* BSMap_ScalarDeletingDestructor_6(unsigned int flags);
 };
 // pdb: BSMap<unsigned int,BGSDistantTreeBlock::TreeGroup *>::`scalar deleting destructor' | BGSDistantTreeBlock.obj | fnv360_0822_debug, vtable, medium
-void* Target::BSMap_ScalarDeletingDestructor(unsigned int flags) {
+void* Target::BSMap_ScalarDeletingDestructor_6(unsigned int flags) {
     this->~Target();
     if (flags & 1) {
         reinterpret_cast<MemoryHeap&>(g_heap_006120d0).Free(this);

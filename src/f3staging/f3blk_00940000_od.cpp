@@ -11,7 +11,7 @@ extern const char DAT_00e7b7cc[];
 extern const char DAT_00e7b7c8[];
 extern float DAT_00f7a690;
 namespace f3m_00950780 {
-unsigned NiGetViewerString_3(int);
+unsigned FUN_00847b50(int);
 unsigned FUN_00847dd0(const char*, float);
 
 struct V3 {
@@ -28,12 +28,12 @@ struct Arr {
     unsigned short count;
     unsigned short unkc;
     unsigned short grow;
-    void NiTArray_SetSize_4(unsigned);
-    void NiTArray_SetAt_5(unsigned, unsigned*);
+    void NiTArray_SetSize(unsigned);
+    void NiTArray_SetAt_4(unsigned, unsigned*);
     void Push(unsigned& v) {
         unsigned idx = count;
-        if (idx >= cap) NiTArray_SetSize_4(grow + idx);
-        NiTArray_SetAt_5(idx, &v);
+        if (idx >= cap) NiTArray_SetSize(grow + idx);
+        NiTArray_SetAt_4(idx, &v);
     }
 };
 
@@ -58,7 +58,7 @@ void Owner::bhkCylinderShape_GetViewerStrings(Arr* a)
 {
     unsigned val;
     bhkConvexShape_GetViewerStrings(a);
-    val = NiGetViewerString_3(DAT_01169240);
+    val = FUN_00847b50(DAT_01169240);
     a->Push(val);
     Desc d;
     d.f4 = DAT_00f7a690;

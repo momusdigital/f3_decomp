@@ -129,7 +129,7 @@ struct hkChildInfoCF54
 class hkpShapeCF54
 {
   public:
-    void InitHkClass_hkbEvent(hkStatisticsCollectorCF54* pkCollector, const hkClassCF54* pkClass) const throw();
+    void InitHkClass_hkbEvent_6(hkStatisticsCollectorCF54* pkCollector, const hkClassCF54* pkClass) const throw();
 };
 
 class hkObjCF54 : public hkpShapeCF54

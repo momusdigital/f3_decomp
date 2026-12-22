@@ -25,7 +25,7 @@ FUN_00663430::FUN_00663430()
 
 struct FUN_00663a10_shell : public BSFaceGenAnimationData
 {
-    void FUN_00663a10(bool);
+    void ListBox_ScalarDeletingDestructor_12(bool);
 };
 
 class ProcessLists
@@ -617,7 +617,7 @@ class FaceGenAnimData
 };
 struct FUN_00663a10_shell
 {
-    void FUN_00663a10(bool);
+    void ListBox_ScalarDeletingDestructor_12(bool);
 };
 
 class FaceGenNode

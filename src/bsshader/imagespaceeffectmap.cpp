@@ -200,13 +200,13 @@ struct Sub18_cls
     unsigned short size;
     unsigned short effectiveSize;
     unsigned short growBy;
-    void NiTArray_SetAt(int index, FUN_00b8a9e0* const& value);
+    void NiTArray_SetAt_4(int index, FUN_00b8a9e0* const& value);
 };
 
 struct Sub28_cls
 {
     int unk00;
-    void NiTArray_SetSize_2(int a1);
+    void NiTArray_SetSize(int a1);
 };
 
 struct FUN_00baa240_cls
@@ -232,14 +232,14 @@ struct FUN_00baa240_cls
 void FUN_00baa240_cls::Initialize(FUN_00baa240_cls* a1, int aiArg)
 {
     SetTextureArraySize(1);
-    m_28.NiTArray_SetSize_2(2);
+    m_28.NiTArray_SetSize(2);
     FUN_00b8a9e0* obj = new FUN_00b8a9e0();
     obj->ImageSpaceShaderParam_InitConstantMap(0, 1);
     obj->ImageSpaceShaderParam_SetPixelConstant(0, 1.0f, 1.0f, 1.0f, 1.0f);
     obj->ImageSpaceShaderParam_SetRenderState(0xa8, 0xf);
     {
         FUN_00b8a9e0* toStore = obj;
-        m_18.NiTArray_SetAt(0, toStore);
+        m_18.NiTArray_SetAt_4(0, toStore);
     }
     SetEffectParamAt(0, 1, 0);
     ImageSpaceEffect_SetEffect(0, a1->m_08->m_c0, obj, 0);

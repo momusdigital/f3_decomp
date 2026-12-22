@@ -769,7 +769,7 @@ void FUN_0089de80();
 void FUN_0089dff0();
 void NiFloatController_LoadBinary();
 void NiFloatController_LinkObject();
-void NiFloatController_RegisterStreamables();
+void NiFloatController_RegisterStreamables_2();
 void NiFloatController_SaveBinary();
 void NiFloatController_IsEqual();
 void NiExtraDataController_RegisterStreamables();
@@ -886,7 +886,7 @@ void NiRollController_LinkObject()
 // name: medium confidence, the symbol link and a separate reading agree
 void NiRollController_RegisterStreamables()
 {
-    NiFloatController_RegisterStreamables();
+    NiFloatController_RegisterStreamables_2();
 }
 
 // pdb: NiRollController::SaveBinary | NiRollController.obj | fnv360_0822_retail, objrun_open, low

@@ -9,13 +9,13 @@ void NiControllerSequence_GetViewerStrings();
 void FUN_00c24b70();
 void BGSTerrainChunk_EnableLODWaterProcessing();
 void HUDMainMenu_GetEnemyActor();
-void BSSimpleList_RemoveAll();
+void BSSimpleList_RemoveAll_2();
 void ActiveEffect_GetSaveSize();
 void ValueModifierEffect_CopyData();
 void ValueModifierEffect_Finish();
-void BSSimpleList_RemoveAll_2();
-void BSScrapArray__Reallocate();
-void MobileObject_SetHeading();
+void BSSimpleList_RemoveAll_3();
+void BSScrapArray__Reallocate_8();
+void MobileObject_SetHeading_2();
 void Actor_SaveGame();
 void Actor_InitLoadGame();
 void Projectile_FinishLoadGame();
@@ -52,9 +52,9 @@ void FUN_00984a80();
 void hkClass_getMember_2();
 void hkVersionRegistry_getClassNameRegistry();
 void FUN_009be640();
-void hkpSymmetricAgentLinearCast_staticLinearCast_3();
-void hkpSymmetricAgentLinearCast_staticGetPenetrations_2();
-void hkConstraintCinfo_LoadBinary_2();
+void hkpSymmetricAgentLinearCast_staticLinearCast_4();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_3();
+void hkConstraintCinfo_LoadBinary();
 void hkConstraintCinfo_SaveBinary();
 void bhkConstraint_SaveBinary();
 void hkGeometryUtility_createVerticesFromPlaneEquations();
@@ -120,7 +120,7 @@ void NiNode_IsEqual();
 void FUN_0089f1d0();
 void BSDistantTreeShaderProperty_LinkObject();
 void BSDistantTreeShaderProperty_RegisterStreamables();
-void BSSimpleList_RemoveAll_3();
+void BSSimpleList_RemoveAll_4();
 void BSShaderProperty_RegisterStreamables();
 void BSShaderProperty_LinkObject();
 void FUN_00b022b0();
@@ -147,7 +147,7 @@ void NiD3DShader_RecreateRendererData();
 void FUN_00ad59e0();
 void NiTriShape_CreateClone();
 void FUN_00bc2980();
-void Random_Next();
+void Random_Next_2();
 void BSSystemDir_DoClose();
 void FUN_00bcd130();
 void FutBinaryFileC_writeHeader();
@@ -168,7 +168,7 @@ void QueuedReplacementKFList_CheckFinished()
 
 // pdb: TESForm::AddChunkArray | TESForm.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeChunkID, aeChunkID, apData, apData, aiCount, aiCount
-void TESForm_AddChunkArray()
+void TESForm_AddChunkArray_2()
 {
     TESForm_AddChunkArray32();
 }
@@ -202,7 +202,7 @@ void FUN_00619560()
 // Only jumps to BSSimpleList<BSSoundHandle>::RemoveAll (0x0063fda0).
 void FUN_00640080()
 {
-    BSSimpleList_RemoveAll();
+    BSSimpleList_RemoveAll_2();
 }
 
 // pdb: ValueModifierEffect::GetSaveSize | AbsorbEffect.obj | fnv360_0721_retail, vtable, medium
@@ -228,20 +228,20 @@ void ParalysisEffect_Finish()
 // Only jumps to BSSimpleList<float>::RemoveAll (0x006c0f70).
 void FUN_006c16a0()
 {
-    BSSimpleList_RemoveAll_2();
+    BSSimpleList_RemoveAll_3();
 }
 
 // Only jumps to 0x006caf60.
 void FUN_006cbce0()
 {
-    BSScrapArray__Reallocate();
+    BSScrapArray__Reallocate_8();
 }
 
 // pdb: Actor::SetHeading | Actor.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: apTargetObject
-void Actor_SetHeading()
+void Actor_SetHeading_2()
 {
-    MobileObject_SetHeading();
+    MobileObject_SetHeading_2();
 }
 
 // pdb: Character::SaveGame | Character.obj | fnv360_0822_retail, vtable_prefix, medium
@@ -492,21 +492,21 @@ void FUN_009bed90()
 // pdb: hkpListAgent::staticLinearCast | hkpListAgent.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|objrun) + skyrim(caller_sim), high
 void hkpListAgent_staticLinearCast()
 {
-    hkpSymmetricAgentLinearCast_staticLinearCast_3();
+    hkpSymmetricAgentLinearCast_staticLinearCast_4();
 }
 
 // pdb: hkpListAgent::calcContentStatistics | hkpListAgent.obj | fnv360_0822_debug, objrun_open, low, conflict (skyrim: hkpListAgent::staticGetPenetrations)
 // pdb params: collector, cls
 void FUN_009bedd0()
 {
-    hkpSymmetricAgentLinearCast_staticGetPenetrations_2();
+    hkpSymmetricAgentLinearCast_staticGetPenetrations_3();
 }
 
 // pdb: hkGenericConstraintCinfo::LoadBinary | bhkGenericConstraint.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arStream
 void hkGenericConstraintCinfo_LoadBinary()
 {
-    hkConstraintCinfo_LoadBinary_2();
+    hkConstraintCinfo_LoadBinary();
 }
 
 // pdb: hkGenericConstraintCinfo::SaveBinary | bhkGenericConstraint.obj | fnv360_0822_retail, caller_sim, medium
@@ -957,7 +957,7 @@ void TallGrassShaderProperty_RegisterStreamables()
 // Only jumps to 0x00ae8980.
 void FUN_00ae89d0()
 {
-    BSSimpleList_RemoveAll_3();
+    BSSimpleList_RemoveAll_4();
 }
 
 // pdb: BSDistantTreeShaderProperty::RegisterStreamables | BSDistantTreeShaderProperty.obj | fnv360_0822_retail, caller_sim, medium
@@ -1138,7 +1138,7 @@ void FUN_00bc2aa0()
 // pdb: Uniform::Next | IdvRandom.obj | fnv360_0822_retail, vtable, medium
 void Uniform_Next()
 {
-    Random_Next();
+    Random_Next_2();
 }
 
 // pdb: BSSystemDir::~BSSystemDir | BSSystemDir.obj | fnv360_0822_retail, call_gap_sim, low

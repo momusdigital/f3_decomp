@@ -44,7 +44,7 @@ struct Struct3C
     Struct24 bounds;
 };
 
-float NiSqrDistance_Compute(Struct24* b, Struct60* t, float* res, int* u1, int* u2, int* u3);
+float NiSqrDistance_Compute_5(Struct24* b, Struct60* t, float* res, int* u1, int* u2, int* u3);
 
 struct TestClass
 {
@@ -59,7 +59,7 @@ struct TestClass
     float NiBoxCapsuleIntersector_Evaluate(const Vector3& a1, const Vector3& a2, float a3);
 };
 
-// Scales both points by a3, offsets copies of unk38->data and unk3c->bounds, calls NiSqrDistance_Compute and returns its result times unk40 minus 1.0.
+// Scales both points by a3, offsets copies of unk38->data and unk3c->bounds, calls NiSqrDistance_Compute_5 and returns its result times unk40 minus 1.0.
 // @fnv 0x00eb38f0
 // name: inferred, medium confidence (two separate readings agree): NiBoxCapsuleIntersector::Evaluate
 float TestClass::NiBoxCapsuleIntersector_Evaluate(const Vector3& a1, const Vector3& a2, float afScale)
@@ -75,7 +75,7 @@ float TestClass::NiBoxCapsuleIntersector_Evaluate(const Vector3& a1, const Vecto
     boundsCopy.min += vOffset;
 
     float res;
-    return NiSqrDistance_Compute(&boundsCopy, &dataCopy, &res, &unk44, &unk48, &unk4c) * unk40 - 1.0;
+    return NiSqrDistance_Compute_5(&boundsCopy, &dataCopy, &res, &unk44, &unk48, &unk4c) * unk40 - 1.0;
 }
 
 struct V3

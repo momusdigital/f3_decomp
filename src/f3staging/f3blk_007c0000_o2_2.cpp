@@ -498,7 +498,7 @@ struct Base8280 : Primary8280, Secondary8280 {
     void TESObjectREFR_SetObjectReference(void*);
     void TESForm_SetInitialized(int);
 };
-struct Setting8280 { float* CombatController_SetActualMoveMode(); };
+struct Setting8280 { float* Setting_GetFloat(); };
 extern Setting8280 DAT_00f607c4, DAT_00f607b8;
 namespace f3m_7c8280_globals { extern Source8280* DAT_0107a104; extern Point8280 DAT_0108ec68; }
 extern float DAT_00db9568;
@@ -581,7 +581,7 @@ FUN_007c8280::FUN_007c8280(void* base,Source8280* source,Weapon8280* weapon,Poin
             unk13c=ammo;
             ItemForm8280* form=ammo->unk08;
             if(form) {
-                float spread=*DAT_00f607b8.CombatController_SetActualMoveMode()*FUN_00401e20(*DAT_00f607c4.CombatController_SetActualMoveMode(),TESWeightForm_GetFormWeight(form));
+                float spread=*DAT_00f607b8.Setting_GetFloat()*FUN_00401e20(*DAT_00f607c4.Setting_GetFloat(),TESWeightForm_GetFormWeight(form));
                 unkd4+=FUN_00401e20(0.0f,spread);
             }
         }

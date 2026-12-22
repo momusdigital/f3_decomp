@@ -2650,7 +2650,7 @@ void FUN_00563920_Standin::TESSkill_Copy(TESForm* form)
 // @f3 0x00569700
 namespace f3m_00569700 {
 struct Sub_00aaab30 {
-    void __thiscall NiTArray_RemoveAll();
+    void __thiscall NiTArray_RemoveAll_2();
 };
 
 struct Cls_00569700 {
@@ -2663,7 +2663,7 @@ struct Cls_00569700 {
 // pdb: CellMopp::Kill | CellMopp.obj | fnv360_0822_retail, call_gap, low
 void __thiscall Cls_00569700::FUN_00569700() {
     this->FUN_00569670();
-    this->sub.NiTArray_RemoveAll();
+    this->sub.NiTArray_RemoveAll_2();
 }
 }   // namespace f3m_00569700
 
@@ -3286,7 +3286,7 @@ struct FreedHeader00572d10 {
 
 // pdb: NiTMap<unsigned int,unsigned char>::DeleteItem | PlayerCharacter.obj | fnv360_0822_retail, vtable, high
 // pdb params: pkItem
-void __stdcall NiTMap_DeleteItem(FreedHeader00572d10* memory)
+void __stdcall NiTMap_DeleteItem_3(FreedHeader00572d10* memory)
 {
     memory->status = 0;
     _g_memoryManager.Deallocate(memory);
@@ -3318,10 +3318,10 @@ int Owner::HavokFileStreambufReader_seek(unsigned a,unsigned b){int result=1;if(
 // @f3 0x0056b620
 namespace f3m_0056b620 {
 namespace batch09_06 {
-struct Hash {void FUN_00922d30(unsigned);void hkMapBase_insert(unsigned,int);};
+struct Hash {void hkMapBase_remove_3(unsigned);void hkMapBase_insert(unsigned,int);};
 struct Owner {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;Hash hash;void HavokError_setEnabled(unsigned,bool);};
 // pdb: HavokError::setEnabled | HavokStream.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
-void Owner::HavokError_setEnabled(unsigned key,bool remove){if(remove)hash.FUN_00922d30(key);else hash.hkMapBase_insert(key,1);}
+void Owner::HavokError_setEnabled(unsigned key,bool remove){if(remove)hash.hkMapBase_remove_3(key);else hash.hkMapBase_insert(key,1);}
 }
 }   // namespace f3m_0056b620
 
@@ -3357,9 +3357,9 @@ namespace f3m_005696d0 {
 namespace batch09_10 {
 struct Manager {void MemoryManager_Deallocate(void*);};extern Manager DAT_01090a78;
 struct FUN_00424aa0 {unsigned value;~FUN_00424aa0();static void operator delete[](void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
-struct Owner {unsigned* vtable;FUN_00424aa0* items;void NiTArray_ScalarDeletingDestructor();};
+struct Owner {unsigned* vtable;FUN_00424aa0* items;void NiTArray_ScalarDeletingDestructor_12();};
 // pdb: NiTArray<NiPointer<bhkRigidBody>,NiTNewInterface<NiPointer<bhkRigidBody> > >::`scalar deleting destructor' | CellMopp.obj | fnv360_0721_beta, objrun, medium
-void Owner::NiTArray_ScalarDeletingDestructor(){vtable=&DAT_00de7084;delete[] items;}
+void Owner::NiTArray_ScalarDeletingDestructor_12(){vtable=&DAT_00de7084;delete[] items;}
 }
 }   // namespace f3m_005696d0
 
@@ -4000,7 +4000,7 @@ struct CodexMap797 {
         for(unsigned i=0;i<count;++i) if(buckets[i]) return buckets[i];
         return 0;
     }
-    void NiTMapBase_GetNext_2(void**,CodexKey797**,void**);
+    void NiTMapBase_GetNext_7(void**,CodexKey797**,void**);
     void FUN_006bd950();
 };
 struct CodexOwner797 {
@@ -4015,7 +4015,7 @@ void CodexOwner797::BGSAcousticSpaceListener_DequeueAllRemovals(int) {
     CodexKey797* key;
     void* value;
     while(cursor) {
-        map.NiTMapBase_GetNext_2(&cursor,&key,&value);
+        map.NiTMapBase_GetNext_7(&cursor,&key,&value);
         FalloutAudio_ClearAcousticSpace(key->unk1C);
     }
     map.FUN_006bd950();
@@ -6969,12 +6969,12 @@ struct S_00629c10_Map
     unsigned unk04;
     S_00629c10_Item** unk08;
     unsigned unk0c;
-    void NiTMapBase_SetAt(int key, unsigned short val);
+    void NiTMapBase_SetAt_3(int key, unsigned short val);
 };
 // @fnv 0x00629c10
 // pdb: NiTMapBase<DFALL<NiTMapItem<bhkRigidBody *,unsigned short> >,bhkRigidBody *,unsigned short>::SetAt | LoadedAreaBound.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: key, val
-void S_00629c10_Map::NiTMapBase_SetAt(int key, unsigned short ausValue)
+void S_00629c10_Map::NiTMapBase_SetAt_3(int key, unsigned short ausValue)
 {
     unsigned idx = Hash(key);
     S_00629c10_Item* item = unk08[idx];
@@ -7062,10 +7062,10 @@ namespace f3m_005659f0 {
 void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
 struct Form5659f0 {void** table;unsigned char kind;unsigned GetKind(){return kind;}};
 Form5659f0* __cdecl TESTopic_GetOwnerTopic(void*);
-struct Owner5659f0 {bool TESForm_SavesBefore(Form5659f0*);bool TESTopicInfo_SavesBefore(Form5659f0*);};
+struct Owner5659f0 {bool TESForm_SavesBefore(Form5659f0*);bool TESTopicInfo_SavesBefore_2(Form5659f0*);};
 // pdb: TESTopicInfo::SavesBefore | TESTopicInfo.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apForm
-bool Owner5659f0::TESTopicInfo_SavesBefore(Form5659f0* input){bool result=false;switch(input->GetKind()){case 69:{Form5659f0* other=(Form5659f0*)__RTDynamicCast_2(input,0,&DAT_00f46078,&DAT_00f47bf4,0);if(other){Form5659f0* current=TESTopic_GetOwnerTopic(this);if(current!=other)result=((bool(__thiscall*)(Form5659f0*,Form5659f0*))current->table[15])(current,other);}break;}case 70:{Form5659f0* other=(Form5659f0*)__RTDynamicCast_2(input,0,&DAT_00f46078,&DAT_00f47c0c,0);if(other){Form5659f0* current=TESTopic_GetOwnerTopic(this);Form5659f0* next=TESTopic_GetOwnerTopic(other);if(next &&next!=current)result=((bool(__thiscall*)(Form5659f0*,Form5659f0*))current->table[15])(current,next);}break;}default:result=TESForm_SavesBefore(input);}return result;}
+bool Owner5659f0::TESTopicInfo_SavesBefore_2(Form5659f0* input){bool result=false;switch(input->GetKind()){case 69:{Form5659f0* other=(Form5659f0*)__RTDynamicCast_2(input,0,&DAT_00f46078,&DAT_00f47bf4,0);if(other){Form5659f0* current=TESTopic_GetOwnerTopic(this);if(current!=other)result=((bool(__thiscall*)(Form5659f0*,Form5659f0*))current->table[15])(current,other);}break;}case 70:{Form5659f0* other=(Form5659f0*)__RTDynamicCast_2(input,0,&DAT_00f46078,&DAT_00f47c0c,0);if(other){Form5659f0* current=TESTopic_GetOwnerTopic(this);Form5659f0* next=TESTopic_GetOwnerTopic(other);if(next &&next!=current)result=((bool(__thiscall*)(Form5659f0*,Form5659f0*))current->table[15])(current,next);}break;}default:result=TESForm_SavesBefore(input);}return result;}
 }   // namespace f3m_005659f0
 
 // @f3 0x00570610
@@ -7715,7 +7715,7 @@ unsigned unk99c;
 Parent* parent; }; extern World* DAT_0107a104;
 World* __cdecl TESHavokUtilities_FindCollidableRef(void*); void __cdecl FalloutAudio_ClearAcousticSpace(void*);
 struct Event { unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c; void* payload; unsigned unk24; void* owner; };
-struct Queue {unsigned unk00; void NiTMapBase_SetAt_4(World*,int);};
+struct Queue {unsigned unk00; void NiTMapBase_SetAt_11(World*,int);};
 struct Owner {unsigned unk00,unk04,unk08,unk0c,unk10; unsigned char queued,unk15,unk16,unk17; Queue queue; bool FUN_00567c60(Event*);};
 // pdb: BGSAcousticSpaceListener::contactPointRemovedCallback | BGSAcousticSpaceListener.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: CPoint
@@ -7723,7 +7723,7 @@ bool Owner::FUN_00567c60(Event* event) {
  World* target;
  if(DAT_0107a104->special) {Parent* parent=DAT_0107a104->parent; void* current=parent && parent->child ? (char*)parent->child+16 : 0; if(event->owner!=current) goto done; target=TESHavokUtilities_FindCollidableRef(event->payload);}
  else {if(TESHavokUtilities_FindCollidableRef(event->owner)!=DAT_0107a104) goto done; target=TESHavokUtilities_FindCollidableRef(event->payload);}
- if(target) {if(queued) {queue.NiTMapBase_SetAt_4(target,5);return false;} FalloutAudio_ClearAcousticSpace(target->script);}
+ if(target) {if(queued) {queue.NiTMapBase_SetAt_11(target,5);return false;} FalloutAudio_ClearAcousticSpace(target->script);}
  done: return false;
 }
 }
@@ -8888,9 +8888,9 @@ namespace f3m_00573080 {
 namespace batch11_17 {
 struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 extern unsigned DAT_00de7594;extern void (__stdcall *DAT_00de759c)(void*);
-struct Owner {unsigned* vtable;void* data;unsigned count,capacity;Owner* BSSimpleArray_ScalarDeletingDestructor_2(unsigned);};
+struct Owner {unsigned* vtable;void* data;unsigned count,capacity;Owner* BSSimpleArray_ScalarDeletingDestructor_15(unsigned);};
 // pdb: BSSimpleArray<hkpCollidable const *,1024>::`scalar deleting destructor' | TESWaterListener.obj | fnv360_0822_retail, vtable, medium
-Owner* Owner::BSSimpleArray_ScalarDeletingDestructor_2(unsigned flags){vtable=&DAT_00de7594;if(data){DAT_00de759c(data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Owner* Owner::BSSimpleArray_ScalarDeletingDestructor_15(unsigned flags){vtable=&DAT_00de7594;if(data){DAT_00de759c(data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 }   // namespace f3m_00573080
 
@@ -8899,9 +8899,9 @@ namespace f3m_0056d7a0 {
 namespace batch11_18 {
 struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 extern unsigned DAT_00de7374;extern void (__stdcall *DAT_00de737c)(void*);
-struct Owner {unsigned* vtable;void* data;unsigned count,capacity;Owner* BSSimpleArray_ScalarDeletingDestructor(unsigned);};
+struct Owner {unsigned* vtable;void* data;unsigned count,capacity;Owner* BSSimpleArray_ScalarDeletingDestructor_14(unsigned);};
 // pdb: BSSimpleArray<bhkRigidBody *,1024>::`scalar deleting destructor' | LoadedAreaBound.obj | fnv360_0822_retail, vtable, medium
-Owner* Owner::BSSimpleArray_ScalarDeletingDestructor(unsigned flags){vtable=&DAT_00de7374;if(data){DAT_00de737c(data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Owner* Owner::BSSimpleArray_ScalarDeletingDestructor_14(unsigned flags){vtable=&DAT_00de7374;if(data){DAT_00de737c(data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 }   // namespace f3m_0056d7a0
 
@@ -10796,7 +10796,7 @@ struct CodexRelativeReference {
 };
 struct CodexReferenceCollection {
     void Add(FUN_0057f2b0_Ref* o);
-    __declspec(noinline) void BSSimpleList_AddHead(NiPointer<FUN_0057f2b0_Ref>* p) { Add(p->m_pObject); }
+    __declspec(noinline) void BSSimpleList_AddHead_3(NiPointer<FUN_0057f2b0_Ref>* p) { Add(p->m_pObject); }
 };
 struct CodexReferenceOwner {
     int unk00;
@@ -10809,7 +10809,7 @@ struct CodexReferenceOwner {
 // pdb params: collidableA, collidableB
 bool CodexReferenceOwner::FUN_005730d0(CodexRelativeReference* input,int unused) {
     NiPointer<FUN_0057f2b0_Ref> object(input->Object());
-    collection.BSSimpleList_AddHead(&object);
+    collection.BSSimpleList_AddHead_3(&object);
     return false;
 }
 }   // namespace f3m_005730d0
@@ -12763,11 +12763,11 @@ X_005697f0::~X_005697f0() {
 // name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00567db0 {
 extern void* DAT_00de6dec[];
-struct CleanupMember {void FUN_00567b20();};
+struct CleanupMember {void NiTMap_Destructor_22();};
 struct CleanupOwner {void** table;unsigned unk04,unk08,unk0C,unk10,unk14;CleanupMember member;void FUN_004ddfc0();void BGSAcousticSpaceListener_Destructor();};
 struct CleanupBase {CleanupOwner* owner;CleanupBase(CleanupOwner*p):owner(p){p->table=DAT_00de6dec;}~CleanupBase(){owner->FUN_004ddfc0();}};
 // pdb: BGSAcousticSpaceListener::~BGSAcousticSpaceListener | BGSAcousticSpaceListener.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-void CleanupOwner::BGSAcousticSpaceListener_Destructor() {CleanupBase cleanup(this);member.FUN_00567b20();}
+void CleanupOwner::BGSAcousticSpaceListener_Destructor() {CleanupBase cleanup(this);member.NiTMap_Destructor_22();}
 }   // namespace f3m_00567db0
 
 // @f3 0x005734d0
@@ -13481,7 +13481,7 @@ void LinkArray_564a60::TopicInfoArray_InsertInfoAt(unsigned int index, unsigned 
 namespace f3m_00572d70 {
 typedef int (__cdecl *Compare572d)(const void*,const void*);
 extern int __cdecl FUN_00ae13c0(const void*,const void*);
-struct Array572d {int unk00;void** unk04;unsigned unk08;int FUN_00ae1370(void**,int,Compare572d);void BSSimpleArray__MoveItems_7(void**,void**,unsigned);};
+struct Array572d {int unk00;void** unk04;unsigned unk08;int FUN_00ae1370(void**,int,Compare572d);void FUN_005e30b0(void**,void**,unsigned);};
 struct Link572d {int unk00;Link572d* unk04;int unk08;unsigned unk0C;};
 struct Node572d {int unk00,unk04,unk08,unk0C;Link572d unk10;int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; Array572d unk50;};
 struct Owner572d {int unk00,unk04,unk08,unk0C,unk10;Node572d* unk14;void FUN_00567f60(Node572d*);void FUN_00572d70(unsigned,void*);};
@@ -13513,7 +13513,7 @@ void Owner572d::FUN_00572d70(unsigned key, void* value)
             unsigned n = array->unk08 - index - 1;
             if (n >= 1)
                 n = 1;
-            array->BSSimpleArray__MoveItems_7(array->unk04 + index, array->unk04 + array->unk08 - n, n);
+            array->FUN_005e30b0(array->unk04 + index, array->unk04 + array->unk08 - n, n);
             --array->unk08;
         }
         if (!node->unk50.unk08)
@@ -13945,7 +13945,7 @@ FUN_0057ea90::FUN_0057ea90() {data=0;value=0.0f;}
 // name: medium confidence, the symbol link and a separate reading agree
 namespace Factory1862 {
 struct Heap {void* MemoryManager_Allocate(unsigned);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
-struct Setting {float* CombatController_SetActualMoveMode();};extern Setting DAT_00f5d7f8;extern float DAT_00f5d7f0;
+struct Setting {float* Setting_GetFloat();};extern Setting DAT_00f5d7f8;extern float DAT_00f5d7f0;
 unsigned FUN_0051de60();
 struct FUN_0056c880 {
  unsigned int unk000;
@@ -14105,7 +14105,7 @@ FUN_0056c880* HitCaster_GetInstance(int index,bool create){
   if(!DAT_01072850&&create)DAT_01072850=new FUN_0056c880(DAT_00f5d7f0,FUN_0051de60());
   object=DAT_01072850;
  }else if(index==1){
-  if(!DAT_01072854&&create)DAT_01072854=new FUN_0056c880(*DAT_00f5d7f8.CombatController_SetActualMoveMode(),FUN_0051de60());
+  if(!DAT_01072854&&create)DAT_01072854=new FUN_0056c880(*DAT_00f5d7f8.Setting_GetFloat(),FUN_0051de60());
   object=DAT_01072854;
  }
  return object;
@@ -14836,7 +14836,7 @@ struct Queue {
     void FUN_006f3470(float size, const Position& position);
     void TaskQueueInterface_QueueAddRipple(float size, const Position& position);
 };
-struct Setting { float* CombatController_SetActualMoveMode(); float Get() { return *CombatController_SetActualMoveMode(); } };
+struct Setting { float* Setting_GetFloat(); float Get() { return *Setting_GetFloat(); } };
 extern Manager* DAT_0107a0d8;
 extern Queue* DAT_0107a79c;
 extern Setting DAT_00f61b68;
@@ -19164,8 +19164,8 @@ struct Map9f0 {
         }
         pos = 0;
     }
-    void NiTMapBase_GetNext_2(Item9f0**, Key9f0**, int*);
-    void NiTMapBase_SetAt_4(Key9f0*, int);
+    void NiTMapBase_GetNext_7(Item9f0**, Key9f0**, int*);
+    void NiTMapBase_SetAt_11(Key9f0*, int);
     bool FUN_00899cf0(Key9f0*);
 };
 struct Owner9f0 {
@@ -19180,9 +19180,9 @@ void Owner9f0::BGSAcousticSpaceListener_Update(int) {
     while (pos) {
         Key9f0* key;
         int value;
-        map.NiTMapBase_GetNext_2(&pos, &key, &value);
+        map.NiTMapBase_GetNext_7(&pos, &key, &value);
         --value;
-        map.NiTMapBase_SetAt_4(key, value);
+        map.NiTMapBase_SetAt_11(key, value);
     }
     bool again;
     do {
@@ -21964,12 +21964,12 @@ public:
     NiMatrix3 m_Rotate;
     NiPoint3 m_Translate;
     float m_fScale;
-    NiTransform NiPointer_OperatorAssign(const NiTransform& xform) const;
+    NiTransform NiPointer_OperatorAssign_3(const NiTransform& xform) const;
 };
 
 // pdb: NiPointer<NiCollisionObject>::operator= | TEShavokUtilities.obj | fnv360_0721_beta, objrun, low, conflict (skyrim: NiTransform::operator*)
 // pdb params: pObject
-NiTransform NiTransform::NiPointer_OperatorAssign(const NiTransform& xform) const
+NiTransform NiTransform::NiPointer_OperatorAssign_3(const NiTransform& xform) const
 {
     NiTransform res;
     res.m_fScale = m_fScale * xform.m_fScale;
@@ -22721,7 +22721,7 @@ struct Owner {
 };
 struct Map {
     void* FUN_004d4210();
-    void NiTMapBase_GetNext_2(void** cursor, Item** item, void** value);
+    void NiTMapBase_GetNext_7(void** cursor, Item** item, void** value);
 };
 struct List {
     // Fake match: inline wrapper, present only to steer VS2005's register colouring (keeps the key web in ebp).
@@ -22917,7 +22917,7 @@ void Self::TESWaterListener_RemoveReferenceFromZone(Entry* entry) {
             void* value;
             while (cursor) {
                 Item* item = 0;
-                map->NiTMapBase_GetNext_2(&cursor, &item, &value);
+                map->NiTMapBase_GetNext_7(&cursor, &item, &value);
                 if (key && item->unk1C == key) {
                     remove = false;
                     break;
@@ -23706,8 +23706,8 @@ void Object::DecalCaster_GetPenetrations(void* value,Output* output){if(resource
 namespace f3m_0056cb00 {
 namespace Next56cb00 {
 struct Node {Node* next;unsigned key;unsigned short value;};
-struct Object {virtual void slot0();virtual unsigned hash(unsigned);unsigned count;Node** buckets;void NiTMapBase_GetNext(Node**,unsigned*,unsigned short*);};
-void Object::NiTMapBase_GetNext(Node** iterator,unsigned* key,unsigned short* value){Node* node=*iterator;*key=node->key;*value=node->value;if(node->next){*iterator=node->next;return;}unsigned index=hash(node->key)+1;while(index<count){Node* next=buckets[index];if(next){*iterator=next;return;}++index;}*iterator=0;}
+struct Object {virtual void slot0();virtual unsigned hash(unsigned);unsigned count;Node** buckets;void NiTMapBase_GetNext_2(Node**,unsigned*,unsigned short*);};
+void Object::NiTMapBase_GetNext_2(Node** iterator,unsigned* key,unsigned short* value){Node* node=*iterator;*key=node->key;*value=node->value;if(node->next){*iterator=node->next;return;}unsigned index=hash(node->key)+1;while(index<count){Node* next=buckets[index];if(next){*iterator=next;return;}++index;}*iterator=0;}
 }
 }   // namespace f3m_0056cb00
 
@@ -25359,11 +25359,11 @@ struct Owner {
  Ref head; Owner* next;
  static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
  Owner(FUN_004c2010* p):head(p),next(0) {}
- Ref& NiPointer_OperatorAssign_4(const Ref& item) {
+ Ref& NiPointer_OperatorAssign_9(const Ref& item) {
    if(head.p != item.p) { if(head.p) head.p->DecRefCount(); head.p=item.p; if(head.p) InterlockedIncrement(&head.p->refs); } return head;
  }
- void BSSimpleList_AddHead(const Ref& item) {
-  if(item.p) { if(head.p) { Owner* node=new Owner(head.p); node->next=next; next=node; } NiPointer_OperatorAssign_4(item); }
+ void BSSimpleList_AddHead_3(const Ref& item) {
+  if(item.p) { if(head.p) { Owner* node=new Owner(head.p); node->next=next; next=node; } NiPointer_OperatorAssign_9(item); }
  }
 };
 struct World {
@@ -25497,12 +25497,12 @@ void Sky::FUN_0057d5c0()
             {
                 field11c = new FUN_004c2010;
                 field124 = new FUN_004c2010;
-                DAT_0107a0d8->list.BSSimpleList_AddHead(field124);
-                DAT_0107a0d8->list.BSSimpleList_AddHead(field11c);
+                DAT_0107a0d8->list.BSSimpleList_AddHead_3(field124);
+                DAT_0107a0d8->list.BSSimpleList_AddHead_3(field11c);
                 field120 = new FUN_004c2010;
                 field128 = new FUN_004c2010;
-                DAT_0107a0d8->list.BSSimpleList_AddHead(field128);
-                DAT_0107a0d8->list.BSSimpleList_AddHead(field120);
+                DAT_0107a0d8->list.BSSimpleList_AddHead_3(field128);
+                DAT_0107a0d8->list.BSSimpleList_AddHead_3(field120);
                 ((FUN_004c2010*)field11c)->FUN_005bbd60(true);
                 ((FUN_004c2010*)field124)->FUN_005bbd60(true);
                 ((FUN_004c2010*)field120)->FUN_005bbd60(true);
@@ -28411,18 +28411,18 @@ struct List {
     void* data;
     unsigned int unk04;
     unsigned short capacity, count, guard, growth;
-    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetSize_2(unsigned int n);
     void Append(NiPointer<FUN_004f06c0>& v) {
         unsigned int n = count;
         if (n >= capacity)
-            NiTArray_SetSize(growth + n);
-        NiTArray_SetAt(n, &v);
+            NiTArray_SetSize_2(growth + n);
+        NiTArray_SetAt_3(n, &v);
     }
-    void NiTArray_SetAt(unsigned int index, NiPointer<FUN_004f06c0>* item);
+    void NiTArray_SetAt_3(unsigned int index, NiPointer<FUN_004f06c0>* item);
 };
 
 void __cdecl FUN_005695b0_sink(unsigned int index, FUN_004f06c0* item);
-__declspec(noinline) void List::NiTArray_SetAt(unsigned int index, NiPointer<FUN_004f06c0>* item)
+__declspec(noinline) void List::NiTArray_SetAt_3(unsigned int index, NiPointer<FUN_004f06c0>* item)
 {
     FUN_005695b0_sink(index, item->m_pObject);
 }
@@ -31294,7 +31294,7 @@ struct S5724 {
     int unk00;
     float val04;
     // Fake match: keep the real getter body visible for alias analysis while preserving its observed call.
-    __declspec(noinline) float* CombatController_SetActualMoveMode() { return this ? &val04 : 0; }
+    __declspec(noinline) float* Setting_GetFloat() { return this ? &val04 : 0; }
 };
 struct Map5724 { void FUN_00493c20(R5724*,bool); };
 extern S5724 DAT_00f61b14,DAT_00f61b08;
@@ -31368,9 +31368,9 @@ int C5724::TESWaterListener_ProcessRigidBody(R5724* r,float height,float step,bo
                 linear.copy(r->motiond0.veccd0);
                 float vertical=linear.z;
                 linear.at(2)=0;
-                if (damp) vertical*=E5724(*DAT_00f61b14.CombatController_SetActualMoveMode()*-1.0*step);
+                if (damp) vertical*=E5724(*DAT_00f61b14.Setting_GetFloat()*-1.0*step);
                 if (linear.length()>DAT_00f61ae8) {
-                    F5724 factor(E5724(*DAT_00f61b08.CombatController_SetActualMoveMode()*-1.0*step));
+                    F5724 factor(E5724(*DAT_00f61b08.Setting_GetFloat()*-1.0*step));
                     linear.mul(factor);
                 }
                 linear.z=vertical;
@@ -33388,7 +33388,7 @@ void* __cdecl FUN_0058f300();
 
 void __cdecl BSFaceGenManager_CopyFaceGenCoord(void*,Matrix*,bool,bool);
 
-void __cdecl BSTexturePalette_RemoveTexture(const char*);
+void __cdecl BSTexturePalette_RemoveTexture_2(const char*);
 
 void __cdecl BSTexturePalette_SetTexture(Ref*,int);
 
@@ -34107,7 +34107,7 @@ bool Owner::TESRace_GetBodyTexture(Ptr& source,Ptr& texture,NPC* npc,int part,bo
             if (!fallback) fallback=FUN_0058f300();
             BSFaceGenManager_CopyFaceGenCoord(fallback,coordinates,false,false);
         }
-        if (force) BSTexturePalette_RemoveTexture(texturePath);
+        if (force) BSTexturePalette_RemoveTexture_2(texturePath);
         faceModel->BSFaceGenModel_ApplyCoordinateTexturingToMesh(coordinates,texture,DAT_01073a6c);
         if (!texture.object) return false;
         ((Texture*)texture.object)->NiSourceTexture_SetFilename(&NiFixedString(texturePath));
@@ -34220,7 +34220,7 @@ struct hkpRigidBody {
     int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC;
     hkpMotion motion;
     int hkpEntity_getNumConstraints();
-    hkpConstraintInstance* hkpEntity_getConstraint(int index);
+    hkpConstraintInstance* hkpEntity_getConstraint_2(int index);
     void FUN_0090b500();
 };
 
@@ -34559,7 +34559,7 @@ void Owner::LoadedAreaBound_WarpBody(Wrapper* ref, EntityArray* out) {
     bool constrained = false;
     for (int k = 0; k < body->hkpEntity_getNumConstraints(); ++k) {
         if (constrained) break;
-        hkpConstraintInstance* c = body->hkpEntity_getConstraint(k);
+        hkpConstraintInstance* c = body->hkpEntity_getConstraint_2(k);
         constrained = c->data->GetType() != 11;
     }
     if (constrained) {
@@ -38019,9 +38019,9 @@ struct SimpleArray {
     void* data;
     unsigned size;
     unsigned capacity;
-    void BSSimpleArray_Destructor();
+    void BSSimpleArray_Destructor_11();
 };
-void SimpleArray::BSSimpleArray_Destructor() {
+void SimpleArray::BSSimpleArray_Destructor_11() {
     vtable = &DAT_00de7374;
     if (data) {
         DAT_00de737c(data);
@@ -38044,9 +38044,9 @@ struct SimpleArray {
     void* data;
     unsigned size;
     unsigned capacity;
-    void BSSimpleArray_Destructor_2();
+    void BSSimpleArray_Destructor_12();
 };
-void SimpleArray::BSSimpleArray_Destructor_2() {
+void SimpleArray::BSSimpleArray_Destructor_12() {
     vtable = &DAT_00de7594;
     if (data) {
         DAT_00de759c(data);
@@ -38068,10 +38068,10 @@ struct MemoryHeap {
 };
 struct Target {
     ~Target();
-    void* NiTMap_ScalarDeletingDestructor_2(unsigned int flags);
+    void* NiTMap_ScalarDeletingDestructor_25(unsigned int flags);
 };
 // pdb: NiTMap<hkpRigidBody *,bool>::`scalar deleting destructor' | TESWaterListener.obj | fnv360_0822_debug, vtable, low, conflict (skyrim: BSTArray<class NiPointer<class bhkMouseSpringAction>,class BSTSmallArrayHeapAllocator<16> >::~BSTArray<class NiPointer<class bhkMouseSpringAction>,class BSTSmallArrayHeapAllocator<16> >)
-void* Target::NiTMap_ScalarDeletingDestructor_2(unsigned int flags) {
+void* Target::NiTMap_ScalarDeletingDestructor_25(unsigned int flags) {
     this->~Target();
     if (flags & 1) {
         reinterpret_cast<MemoryHeap&>(g_heap_00572fe0).Free(this);
@@ -38090,10 +38090,10 @@ struct MemoryHeap {
 };
 struct Target {
     ~Target();
-    void* NiTMap_ScalarDeletingDestructor(unsigned int flags);
+    void* NiTMap_ScalarDeletingDestructor_24(unsigned int flags);
 };
 // pdb: NiTMap<bhkRigidBody *,unsigned short>::`scalar deleting destructor' | LoadedAreaBound.obj | fnv360_0822_debug, vtable, medium
-void* Target::NiTMap_ScalarDeletingDestructor(unsigned int flags) {
+void* Target::NiTMap_ScalarDeletingDestructor_24(unsigned int flags) {
     this->~Target();
     if (flags & 1) {
         reinterpret_cast<MemoryHeap&>(g_heap_0056d750).Free(this);

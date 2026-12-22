@@ -100,14 +100,14 @@ struct CompareBase
 };
 struct MyOther : CompareBase
 {
-    unsigned char NiSortAdjustNode_IsEqual(MyOther* other);
+    unsigned char NiSortAdjustNode_IsEqual_2(MyOther* other);
 };
 // Calls NiNode_IsEqual(other); if that succeeds, returns whether the int at offset 0xac matches between this and other.
 // @fnv 0x00a952e0
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiSortAdjustNode::IsEqual | NiSortAdjustNode.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low, conflict (skyrim: NiBillboardNode::IsEqual)
 // pdb params: pObject
-unsigned char MyOther::NiSortAdjustNode_IsEqual(MyOther* other)
+unsigned char MyOther::NiSortAdjustNode_IsEqual_2(MyOther* other)
 {
     unsigned char result = NiNode_IsEqual(other);
     if (!result)

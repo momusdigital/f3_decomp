@@ -848,11 +848,11 @@ struct StageArray {
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void NiTArray_SetSize(unsigned int size) throw();
+    void NiTArray_SetSize_5(unsigned int size) throw();
     void Set(unsigned int index, const StagePtr& obj) throw();
     void SetAtGrow(unsigned int index, const StagePtr& obj) {
         if (index >= m_usMaxSize)
-            NiTArray_SetSize(index + m_usGrowBy);
+            NiTArray_SetSize_5(index + m_usGrowBy);
         Set(index, obj);
     }
 };

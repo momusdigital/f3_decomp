@@ -808,9 +808,9 @@ struct ArrHdr
 };
 extern "C" void* g_01202680;
 extern "C" void* __cdecl NiGetViewerString_2(void*);
-extern "C" void* __cdecl NiGetViewerString_5(const char*, unsigned int);
-extern "C" void* __cdecl NiGetViewerString_8(const char*, float);
-extern "C" void* __cdecl NiGetViewerString(const char*, unsigned int);
+extern "C" void* __cdecl NiGetViewerString_7(const char*, unsigned int);
+extern "C" void* __cdecl NiGetViewerString_10(const char*, float);
+extern "C" void* __cdecl NiGetViewerString_3(const char*, unsigned int);
 extern "C" char str_010be5ec[], str_010be5dc[], str_010be5d0[], str_010be5c4[];
 struct FUN_00c26630_cls
 {
@@ -862,13 +862,13 @@ void FUN_00c26630_cls::BSStripPSysData_GetViewerStrings(void* pArray)
     NiPSysData_GetViewerStrings(a);
     pArray = NiGetViewerString_2(g_01202680);
     a->Add(pArray);
-    pArray = NiGetViewerString_5(str_010be5ec, m80);
+    pArray = NiGetViewerString_7(str_010be5ec, m80);
     a->Add(pArray);
-    pArray = NiGetViewerString_8(str_010be5dc, m84);
+    pArray = NiGetViewerString_10(str_010be5dc, m84);
     a->Add(pArray);
-    pArray = NiGetViewerString_8(str_010be5d0, m88);
+    pArray = NiGetViewerString_10(str_010be5d0, m88);
     a->Add(pArray);
-    pArray = NiGetViewerString(str_010be5c4, m8c);
+    pArray = NiGetViewerString_3(str_010be5c4, m8c);
     a->Add(pArray);
 }
 

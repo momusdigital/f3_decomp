@@ -71,7 +71,7 @@ struct MessageStream {
 
     void FUN_00cb1600(char*, int);
 
-    void hkOstream_OperatorShiftLeft_2(const char*);
+    void hkOstream_OperatorShiftLeft_3(const char*);
 
     void FUN_00cc00e0();
 

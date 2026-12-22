@@ -9,26 +9,26 @@ namespace f3m_00c22390 {
 
 class T {
 public:
-    void NiTArray_SetSize_4(int);
-    void NiTArray_SetAt_5(int, char**);
+    void NiTArray_SetSize(int);
+    void NiTArray_SetAt_4(int, char**);
 };
 
 extern "C" void __stdcall NiObject_GetViewerStrings(void*);
-extern "C" char* __cdecl NiGetViewerString_3(char*);
+extern "C" char* __cdecl FUN_00847b50(char*);
 
 // pdb: NiRenderTargetGroup::GetViewerStrings | NiRenderTargetGroup.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
 void __stdcall FUN_00c22390(void* p)
 {
     NiObject_GetViewerStrings(p);
-    char* s = NiGetViewerString_3(g_dat_0117a5e8);
+    char* s = FUN_00847b50(g_dat_0117a5e8);
     unsigned int edi = *((unsigned short*)((char*)p + 0xa));
     unsigned int ecxv = *((unsigned short*)((char*)p + 0x8));
     if (edi >= ecxv) {
         unsigned int edx = *((unsigned short*)((char*)p + 0xe));
-        ((T*)p)->NiTArray_SetSize_4(edx + edi);
+        ((T*)p)->NiTArray_SetSize(edx + edi);
     }
-    ((T*)p)->NiTArray_SetAt_5(edi, &s);
+    ((T*)p)->NiTArray_SetAt_4(edi, &s);
 }
 }   // namespace f3m_00c22390
 

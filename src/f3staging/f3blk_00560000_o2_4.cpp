@@ -26,7 +26,7 @@ virtual void slot12();
 virtual void slot13();
 virtual void slot14();
 virtual bool Apply(void*);
-bool TESForm_SavesBefore(Message146*);
+bool TESForm_SavesBefore_2(Message146*);
 bool TESTopicInfo_SavesBefore(Message146*);
 };
 // pdb: TESTopicInfo::SavesBefore | TESTopicInfo.obj | fnv360_0822_retail, vtable, medium
@@ -35,7 +35,7 @@ bool Owner146::TESTopicInfo_SavesBefore(Message146* message){
  bool result=false;
  if(message&&message->tag==DAT_00f4a768){
   switch(message->action){
-   case 0:result=TESForm_SavesBefore(message);break;
+   case 0:result=TESForm_SavesBefore_2(message);break;
    case 1:case 2:case 3:case 4:case 5:case 6:result=false;break;
    case 7:{void* object=__RTDynamicCast_2(TESForm_GetFormByNumericID(message->id),0,&DAT_00f46078,&DAT_00f47bf4,0);if(object)result=Apply(object);break;}
   }

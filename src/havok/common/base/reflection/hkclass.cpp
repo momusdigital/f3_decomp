@@ -734,7 +734,7 @@ struct MemberD4728
 class OwnerD4728
 {
   public:
-    MemberD4728* hkClass_getFlags();
+    MemberD4728* hkClass_getFlags_2();
 
     int unk00;
     int unk04;
@@ -751,7 +751,7 @@ class OwnerD4728
 
 // @fnv 0x00d47280
 // pdb: hkClass::getFlags | hkClass.obj | fnv360_0822_retail, objrun_sim, medium
-MemberD4728* OwnerD4728::hkClass_getFlags()
+MemberD4728* OwnerD4728::hkClass_getFlags_2()
 {
     return &m_kMember;
 }

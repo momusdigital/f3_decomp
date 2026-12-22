@@ -317,7 +317,7 @@ struct M76Glob
 };
 extern M76Glob* g_011f407c;
 char* __cdecl NiGetViewerString_2(M76Glob*);
-char* __cdecl NiGetViewerString_3(const char*, unsigned int);
+char* __cdecl NiGetViewerString_5(const char*, unsigned int);
 // Calls NiBlendInterpolator_GetViewerStrings, then appends the result of NiGetViewerString_2 and the formatted "m_bBoolValue" string to pkStrings.
 // @fnv 0x00a56960
 // pdb: NiBlendBoolInterpolator::GetViewerStrings | NiBlendBoolInterpolator.obj | fnv360_0822_retail, ustr_rel, medium
@@ -326,7 +326,7 @@ void __fastcall AddBoolValueStrings(M76Obj* self, int, M76Arr* pkStrings)
 {
     self->NiBlendInterpolator_GetViewerStrings(pkStrings);
     pkStrings->Add(NiGetViewerString_2(g_011f407c));
-    pkStrings->Add(NiGetViewerString_3("m_bBoolValue", self->m_bBoolValue));
+    pkStrings->Add(NiGetViewerString_5("m_bBoolValue", self->m_bBoolValue));
 }
 }  // namespace fnv_00a56960
 

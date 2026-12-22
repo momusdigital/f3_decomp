@@ -502,8 +502,8 @@ struct ViewerArray
     unsigned short m_usNext;
     unsigned short m_unk0c;
     unsigned short m_usGrow;
-    void NiTArray_SetSize_3(unsigned int newSize);
-    void NiTArray_SetAt(unsigned int index, void* elem);
+    void NiTArray_SetSize(unsigned int newSize);
+    void NiTArray_SetAt_4(unsigned int index, void* elem);
 };
 
 struct ViewerNameHolder
@@ -513,7 +513,7 @@ struct ViewerNameHolder
 };
 
 void* NiGetViewerString_2(void* arg);
-void* NiGetViewerString(const char* name, unsigned int value);
+void* NiGetViewerString_11(const char* name, unsigned int value);
 
 struct FUN_00a3c270_cls
 {
@@ -539,9 +539,9 @@ void FUN_00a3c270_cls::AppendColorProperties(ViewerArray* out)
     unsigned int uiIndex = out->m_usNext;
     if (uiIndex >= out->m_usMax)
     {
-        out->NiTArray_SetSize_3(uiIndex + out->m_usGrow);
+        out->NiTArray_SetSize(uiIndex + out->m_usGrow);
     }
-    out->NiTArray_SetAt(uiIndex, &pValue);
+    out->NiTArray_SetAt_4(uiIndex, &pValue);
 
     void* r = m_nameA.ToString("m_kColorValue");
     uiIndex = out->m_usNext;
@@ -549,20 +549,20 @@ void FUN_00a3c270_cls::AppendColorProperties(ViewerArray* out)
     pValue = r;
     if (uiIndex >= uiMax)
     {
-        out->NiTArray_SetSize_3(uiIndex + out->m_usGrow);
+        out->NiTArray_SetSize(uiIndex + out->m_usGrow);
     }
-    out->NiTArray_SetAt(uiIndex, &pValue);
+    out->NiTArray_SetAt_4(uiIndex, &pValue);
 
     unsigned int v = m_uiFilterValue;
-    void* s = NiGetViewerString("m_spColorData", v);
+    void* s = NiGetViewerString_11("m_spColorData", v);
     uiIndex = out->m_usNext;
     uiMax = out->m_usMax;
     pValue = s;
     if (uiIndex >= uiMax)
     {
-        out->NiTArray_SetSize_3(uiIndex + out->m_usGrow);
+        out->NiTArray_SetSize(uiIndex + out->m_usGrow);
     }
-    out->NiTArray_SetAt(uiIndex, &pValue);
+    out->NiTArray_SetAt_4(uiIndex, &pValue);
 }
 
 

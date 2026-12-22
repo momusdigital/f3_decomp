@@ -618,8 +618,8 @@ struct Arg_b9286
     unsigned short m0a;
     unsigned short m0c;
     unsigned short m0e;
-    void __thiscall NiTArray_SetSize_3(unsigned int n);
-    void __thiscall NiTArray_SetAt(unsigned int n, void** out);
+    void __thiscall NiTArray_SetSize(unsigned int n);
+    void __thiscall NiTArray_SetAt_4(unsigned int n, void** out);
 };
 
 struct Holder_b9286
@@ -658,7 +658,7 @@ struct Obj_b9286
 
 extern "C" void* g_011f3f90;
 extern "C" void* __cdecl NiGetViewerString_2(void* p);
-extern "C" void* __cdecl NiGetViewerString(const char* s, void* p);
+extern "C" void* __cdecl NiGetViewerString_11(const char* s, void* p);
 
 struct FUN_00a4c780_cls
 {
@@ -696,17 +696,17 @@ void FUN_00a4c780_cls::NiLookAtInterpolator_GetViewerStrings(Arg_b9286* a)
     unsigned int c = a->m08;
     if (b >= c)
     {
-        a->NiTArray_SetSize_3((unsigned int)a->m0e + b);
+        a->NiTArray_SetSize((unsigned int)a->m0e + b);
     }
-    a->NiTArray_SetAt(b, &p);
-    p = NiGetViewerString("m_pkLookAt", m10);
+    a->NiTArray_SetAt_4(b, &p);
+    p = NiGetViewerString_11("m_pkLookAt", m10);
     b = a->m0a;
     c = a->m08;
     if (b >= c)
     {
-        a->NiTArray_SetSize_3((unsigned int)a->m0e + b);
+        a->NiTArray_SetSize((unsigned int)a->m0e + b);
     }
-    a->NiTArray_SetAt(b, &p);
+    a->NiTArray_SetAt_4(b, &p);
     reinterpret_cast<Holder_b9286*>(&unk18)->NiQuatTransform_GetViewerStrings(a);
     Obj_b9286** pp = &m38;
     for (unsigned int i = 3; i != 0; --i)
@@ -1559,9 +1559,9 @@ struct LookVector
 struct LookMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    LookVector NiMatrix3_OperatorMultiply_3(const LookVector&) const;
+    LookVector NiMatrix3_OperatorMultiply_2(const LookVector&) const;
     LookMatrix NiMatrix3_TransposeTimes(const LookMatrix&) const;
-    LookMatrix NiMatrix3_OperatorMultiply_2(const LookMatrix&) const;
+    LookMatrix NiMatrix3_OperatorMultiply(const LookMatrix&) const;
     void NiMatrix3_MakeZRotation(float);
     void Identity()
     {
@@ -1731,7 +1731,7 @@ bool LookAt::Update(float time, LookNode* apNode, LookTransform& apTransform)
     {
         mParentRotation = parent->worldRotation;
         float parentScale = parent->worldScale;
-        worldPosition = parent->worldPosition + mParentRotation.NiMatrix3_OperatorMultiply_3(localPosition) * parentScale;
+        worldPosition = parent->worldPosition + mParentRotation.NiMatrix3_OperatorMultiply_2(localPosition) * parentScale;
     }
     else
     {
@@ -1794,7 +1794,7 @@ bool LookAt::Update(float time, LookNode* apNode, LookTransform& apTransform)
             }
             LookMatrix mRollRotation;
             mRollRotation.NiMatrix3_MakeZRotation(-angle);
-            rotation = rotation.NiMatrix3_OperatorMultiply_2(mRollRotation);
+            rotation = rotation.NiMatrix3_OperatorMultiply(mRollRotation);
         }
     }
     LookQuaternion qRotation;

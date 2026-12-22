@@ -4,7 +4,7 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct RC_00b57d10 { virtual void V0(); virtual void Release(); long refs; };
-struct R_00b57d10 { char pad[0x64]; int refs; void NiPointer_OperatorAssign(); };
+struct R_00b57d10 { char pad[0x64]; int refs; void NiD3DPass_ReturnPassToPool(); };
 struct C_00b57d10 { char pad[0x8c]; RC_00b57d10* a1[30]; RC_00b57d10* a2[10]; void BSShader_Initialize(); bool SpeedTreeBranchShader_Initialize(); };
 extern R_00b57d10* DAT_011780f0[30];
 
@@ -32,7 +32,7 @@ bool C_00b57d10::SpeedTreeBranchShader_Initialize()
         R_00b57d10* r = DAT_011780f0[j];
         if (r) {
             if (--r->refs == 0)
-                r->NiPointer_OperatorAssign();
+                r->NiD3DPass_ReturnPassToPool();
             DAT_011780f0[j] = 0;
         }
     }

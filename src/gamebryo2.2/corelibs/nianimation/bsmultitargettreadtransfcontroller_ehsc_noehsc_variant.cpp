@@ -365,7 +365,7 @@ struct Holder
     Entry* m_14;
     Entry2* m_18;
     void AssignInterpolatorRef(unsigned int idx, SmartPtr<RefObj>& out) throw();
-    void NiControllerManager_RemoveSequence(unsigned int idx);
+    void NiControllerManager_RemoveSequence_2(unsigned int idx);
 };
 struct NiStream;
 extern void __cdecl LoadBinary(NiStream*);

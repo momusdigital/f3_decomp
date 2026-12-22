@@ -951,7 +951,7 @@ struct S_00ced090_Mat
 struct S_00ced090_Vec
 {
     S_00ced090_V4 v;
-    void hkVector4_setTransformedPos_3(void* a, void* b);
+    void hkVector4_setTransformedPos_2(void* a, void* b);
 };
 void __cdecl AddInertiaTensor(S_00ced090_Vec* d, float m, S_00ced090_Mat* mat);
 
@@ -1439,7 +1439,7 @@ struct Mat4CE;
 struct __declspec(align(16)) Vec4CE
 {
     float x, y, z, w;
-    void hkVector4_setTransformedPos_3(const Mat4CE*, const Vec4CE*);
+    void hkVector4_setTransformedPos_2(const Mat4CE*, const Vec4CE*);
     __forceinline void Assign(const Vec4CE& source)
     {
         (__m128&)* this = (const __m128&)source;

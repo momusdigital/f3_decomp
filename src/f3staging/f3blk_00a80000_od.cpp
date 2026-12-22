@@ -455,7 +455,7 @@ public:
     void* m_writer;
 
     void FUN_00cb1600(void* buf, int size);
-    hkOstreamD734& hkOstream_OperatorShiftLeft_2(const char* str);
+    hkOstreamD734& hkOstream_OperatorShiftLeft_3(const char* str);
     void FUN_00cc00e0();
 };
 
@@ -1183,7 +1183,7 @@ void FloatAabbVirtualMachine::FUN_00a93090(const FloatAabbQueryInt* query, const
             char assertBuf[512];
             hkOstreamD734 ostr;
             ostr.FUN_00cb1600(assertBuf, 512);
-            ostr.hkOstream_OperatorShiftLeft_2("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
+            ostr.hkOstream_OperatorShiftLeft_3("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
             DAT_01268360->message(3, 0x1298fedd, assertBuf, "s:\\Build\\code\\Complete\\Source\\Physics/Internal/Collide/Mopp/Machine/hkpMoppUsingFloatAabbVirtualMachine.inl", 0x12d);
             ostr.FUN_00cc00e0();
             break;
@@ -1509,7 +1509,7 @@ void MoppMachine::FUN_00a96780(const MoppState* state, const unsigned char* code
                 char buffer[512];
                 hkOstreamD734 stream;
                 stream.FUN_00cb1600(buffer, 512);
-                stream.hkOstream_OperatorShiftLeft_2(str_00e85ef0);
+                stream.hkOstream_OperatorShiftLeft_3(str_00e85ef0);
                 DAT_01268360->message(3, 0x1298fedd, buffer, str_00e88d78, 301);
                 stream.FUN_00cc00e0();
                 break;
@@ -2238,7 +2238,7 @@ void SphereFloatAabbVirtualMachine::FUN_00a95770(const FloatAabbQueryInt* query,
             char assertBuf[512];
             hkOstreamD734 ostr;
             ostr.FUN_00cb1600(assertBuf, 512);
-            ostr.hkOstream_OperatorShiftLeft_2("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
+            ostr.hkOstream_OperatorShiftLeft_3("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
             DAT_01268360->message(3, 0x1298fedd, assertBuf, "s:\\Build\\code\\Complete\\Source\\Physics/Internal/Collide/Mopp/Machine/hkpMoppUsingFloatAabbVirtualMachine.inl", 0x12d);
             ostr.FUN_00cc00e0();
             break;
@@ -4038,7 +4038,7 @@ void PlanesAabbVirtualMachine::FUN_00a942b0(const FloatAabbQueryInt* query, cons
             char assertBuf[512];
             hkOstreamD734 ostr;
             ostr.FUN_00cb1600(assertBuf, 512);
-            ostr.hkOstream_OperatorShiftLeft_2(DAT_00e85ef0);
+            ostr.hkOstream_OperatorShiftLeft_3(DAT_00e85ef0);
             DAT_01268360->message(3, 0x1298fedd, assertBuf, DAT_00e88d78, 0x12d);
             ostr.FUN_00cc00e0();
             break;

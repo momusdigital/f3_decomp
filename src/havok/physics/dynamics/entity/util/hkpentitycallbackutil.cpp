@@ -209,7 +209,7 @@ static void FUN_00cff9b0(Array833& listeners)
 // Invokes HandleContactPointEvent on each non-null contact point listener in world->contactPointListeners, then removes null entries via FUN_00cff9b0.
 // @f3 0x009884d0
 // name: inferred, medium confidence: hkpEntityCallbackUtil::fireContactPointCallbackInternal
-void __cdecl hkpEntityCallbackUtil_fireContactPointCallbackInternal(World833* world, ContactPointEvent* event)
+void __cdecl hkpEntityCallbackUtil_fireContactPointCallbackInternal_2(World833* world, ContactPointEvent* event)
 {
     ActionArrayF3& listeners = world->m_actionListeners;
     int i = listeners.size - 1;
@@ -859,7 +859,7 @@ struct ProfOwner_cffa00
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpWorldCallbackUtil::fireEntityAdded | hkpWorldCallbackUtil.obj | fnv360_0721_beta, ustr_rel, low, conflict (skyrim: hkpEntityCallbackUtil::fireEntityAdded)
 // pdb params: world, entity
-void __cdecl hkpWorldCallbackUtil_fireEntityAdded(ProfOwner_cffa00* pOwner)
+void __cdecl hkpWorldCallbackUtil_fireEntityAdded_2(ProfOwner_cffa00* pOwner)
 {
     ItemList_cffa00* pList = pOwner->m_extendedListeners;
     if (pList != 0)

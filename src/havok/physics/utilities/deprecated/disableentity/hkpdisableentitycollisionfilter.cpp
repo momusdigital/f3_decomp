@@ -20,7 +20,7 @@ void __stdcall FUN_00e46780(unsigned char* flag, int p2, int p3, int p4, int p5,
 // @fnv 0x00e46790
 // pdb: hkpNullCollisionFilter::isCollisionEnabled | hkpWorld.obj | fnv360_0721_beta, vtable, high
 // pdb params: aInput, bShape, bContainer, bKey
-void __stdcall hkpNullCollisionFilter_isCollisionEnabled(char* flag, int a, int b, int c, int d)
+void __stdcall hkpNullCollisionFilter_isCollisionEnabled_4(char* flag, int a, int b, int c, int d)
 {
     *flag = 1;
 }
@@ -94,14 +94,14 @@ class hkpProjectileGunE467
     hkReal m_fTimeSinceLastShot;
     hkArrayE467<hkpRigidBodyE467*> m_kRigidBodies;
 
-    hkBoolE467 hkpDisableEntityCollisionFilter_isCollisionEnabled(const hkpCollidableE467& kA, const hkpCollidableE467& kB) const;
+    hkBoolE467 hkpDisableEntityCollisionFilter_isCollisionEnabled_2(const hkpCollidableE467& kA, const hkpCollidableE467& kB) const;
 };
 
 // Returns false if either collidable is found among the rigid bodies' collidables in the array, otherwise true.
 // @fnv 0x00e467d0
 // pdb: hkpDisableEntityCollisionFilter::isCollisionEnabled | hkpDisableEntityCollisionFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: a, b
-hkBoolE467 hkpProjectileGunE467::hkpDisableEntityCollisionFilter_isCollisionEnabled(const hkpCollidableE467& kA, const hkpCollidableE467& kB) const
+hkBoolE467 hkpProjectileGunE467::hkpDisableEntityCollisionFilter_isCollisionEnabled_2(const hkpCollidableE467& kA, const hkpCollidableE467& kB) const
 {
     for (int i = 0; i < m_kRigidBodies.GetLogicalSize(); i++)
     {

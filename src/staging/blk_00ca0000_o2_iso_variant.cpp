@@ -2217,8 +2217,8 @@ struct StrArr
     }
 };
 char* __cdecl NiGetViewerString_2(char*);
-char* __cdecl NiGetViewerString_7(const char*, unsigned int);
-char* __cdecl NiGetViewerString_6(const char*, int);
+char* __cdecl NiGetViewerString_9(const char*, unsigned int);
+char* __cdecl NiGetViewerString_8(const char*, int);
 struct DiagnosticShape : S_00ca6810_Class
 {
     void FUN_00cd2fd0(StrArr* output);
@@ -2418,20 +2418,20 @@ struct SArr046
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize_3(unsigned int size);
-    void NiTArray_SetAt(unsigned int index, char*& value);
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index, char*& value);
     void AppendReference(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            NiTArray_SetSize_3(index + m_usGrowBy);
-        NiTArray_SetAt(index, value);
+            NiTArray_SetSize(index + m_usGrowBy);
+        NiTArray_SetAt_4(index, value);
     }
     __forceinline void Append(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            NiTArray_SetSize_3(index + m_usGrowBy);
+            NiTArray_SetSize(index + m_usGrowBy);
         if (index >= m_usSize)
         {
             m_usSize = (unsigned short)(index + 1);
@@ -2452,8 +2452,8 @@ struct SArr046
 };
 extern int DAT_012682dc;
 char* __cdecl NiGetViewerString_2(char* a);
-char* __cdecl NiGetViewerString_7(const char* s, unsigned int n);
-char* __cdecl NiGetViewerString_6(const char* s, int n);
+char* __cdecl NiGetViewerString_9(const char* s, unsigned int n);
+char* __cdecl NiGetViewerString_8(const char* s, int n);
 typedef int(__cdecl* FUN_00cb9d80_read_fn)(void* stream, void* data, unsigned int size, void* result, int flag);
 struct StandInBinaryStream
 {
@@ -4827,7 +4827,7 @@ struct ExtraArray
         FUN_00aa10f0(old);
     }
     void ClearRecords();
-    void NiTLargeArray_SetAt_2(unsigned int i, const S_00ca49a0_Elem& e)
+    void NiTLargeArray_SetAt_4(unsigned int i, const S_00ca49a0_Elem& e)
     {
         if (i >= m_uiESize)
         {
@@ -4859,7 +4859,7 @@ struct ExtraArray
     {
         if (i >= unk08)
             Resize(i + growBy);
-        NiTLargeArray_SetAt_2(i, e);
+        NiTLargeArray_SetAt_4(i, e);
         return i;
     }
 };

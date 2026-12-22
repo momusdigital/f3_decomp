@@ -132,14 +132,14 @@ template <class T, class A> struct NiTPrimitiveArray
     void SetAt(unsigned int, T&);
 };
 extern const char* const g_0126811c_arg1;
-char* __cdecl NiGetViewerString_4(const char*);
+char* __cdecl _FUN_00a7d330(const char*);
 void __stdcall FUN_00c878c0(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >*);
 // @fnv 0x00c87be0
 // name: inferred, medium confidence: NiPSysInitialRotAngleVarCtlr::GetViewerStrings
 void __stdcall NiPSysInitialRotAngleVarCtlr_GetViewerStrings(NiTPrimitiveArray<char*, NiTMallocInterface<char*> >* p)
 {
     FUN_00c878c0(p);
-    char* v = NiGetViewerString_4(g_0126811c_arg1);
+    char* v = _FUN_00a7d330(g_0126811c_arg1);
     unsigned int idx = p->m_kOutgoingTangent;
     if (idx >= p->m_8)
     {
@@ -543,8 +543,8 @@ struct Wrapper86b80
 extern "C" int __cdecl FUN_00403230(char*, unsigned, const char*, ...);
 struct ExactWrapper86b80 : Wrapper86b80 { void bhkBvTreeShape_GetViewerStrings(StringArray*); };
 extern char* DAT_01169208;
-extern char* __cdecl NiGetViewerString_3(const char*);
-extern char* __cdecl NiGetViewerString_7(const char*, const char*);
+extern char* __cdecl FUN_00847b50(const char*);
+extern char* __cdecl FUN_00847e70(const char*, const char*);
 extern char FUN_00e329b0[];
 extern char FUN_00e7b2ac[];
 extern char FUN_00e7b29c[];
@@ -556,7 +556,7 @@ struct Float3Formatter { float x, y, z; char* FUN_00823dc0(const char*); };
 void Wrapper86b80::bhkMoppBvTreeShape_GetViewerStrings(StringArray* arr)
 {
     ((ExactWrapper86b80*)this)->bhkBvTreeShape_GetViewerStrings(arr);
-    char* result = NiGetViewerString_3(DAT_01169208);
+    char* result = FUN_00847b50(DAT_01169208);
     AddString(arr, result);
     int* ptr;
     if (this && m_pObject)
@@ -565,7 +565,7 @@ void Wrapper86b80::bhkMoppBvTreeShape_GetViewerStrings(StringArray* arr)
         ptr = 0;
     char buffer[32];
     FUN_00403230(buffer, 32, FUN_00e329b0, ptr);
-    result = NiGetViewerString_7(FUN_00e7b2ac, buffer);
+    result = FUN_00847e70(FUN_00e7b2ac, buffer);
     AddString(arr, result);
     Float3Formatter p;
     p.x = (float)((float*)((char*)ptr + 0x10))[0] * FUN_00db88e8;
@@ -1130,7 +1130,7 @@ struct NiD3DPass_Standin : NiD3DPass
     }
 
     void FUN_00e802b0(unsigned int, StageReturn*);
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 
     void SetRenderState(unsigned int uiState, unsigned int uiValue, bool bSave)
     {
@@ -1155,7 +1155,7 @@ struct NiD3DPassPtr
         {
             if (--m_pObject->m_uiRefCount == 0)
             {
-                m_pObject->NiPointer_OperatorAssign();
+                m_pObject->NiD3DPass_ReturnPassToPool();
             }
         }
     }
@@ -1167,7 +1167,7 @@ struct NiD3DPassPtr
             {
                 if (--m_pObject->m_uiRefCount == 0)
                 {
-                    m_pObject->NiPointer_OperatorAssign();
+                    m_pObject->NiD3DPass_ReturnPassToPool();
                 }
             }
             m_pObject = ptr.m_pObject;

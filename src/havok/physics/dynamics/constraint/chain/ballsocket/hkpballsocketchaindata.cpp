@@ -67,7 +67,7 @@ struct FUN_00d21ce0_cls
     {
         m_type = 1;
     }
-    void hkpBridgeConstraintAtom_init(void* pvConstraintData) throw();
+    void hkpBridgeConstraintAtom_init_2(void* pvConstraintData) throw();
 };
 
 template <class T> class hkArrayD53E
@@ -123,7 +123,7 @@ FUN_00d53d90::FUN_00d53d90()
     m_fMotorDamping = 1.0f;
     m_epsilon = 1.1920929e-08f;
     m_maxRatio = 0.1f;
-    m_kBridgeAtom.hkpBridgeConstraintAtom_init(this);
+    m_kBridgeAtom.hkpBridgeConstraintAtom_init_2(this);
 }
 
 namespace fnv_00d53df0 {
@@ -144,9 +144,9 @@ struct FUN_00d21ce0_cls
     FUN_00d21ce0_cls(hkFinishLoadedObjectFlagD53D flag)
     {
         if (flag.m_bFinishing)
-            hkpBridgeConstraintAtom_init(m_pConstraintData);
+            hkpBridgeConstraintAtom_init_2(m_pConstraintData);
     }
-    void hkpBridgeConstraintAtom_init(void* pvConstraintData) throw();
+    void hkpBridgeConstraintAtom_init_2(void* pvConstraintData) throw();
 };
 
 struct hkpBridgeAtomsD53D

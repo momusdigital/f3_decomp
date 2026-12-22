@@ -22,7 +22,7 @@ struct NiBinaryExtraData {
 
 namespace fnv_00c43110 {
 struct NiBinaryExtraData {
-    bool Character_LoadGame(void* arg);
+    bool Character_LoadGame_2(void* arg);
     bool FUN_00c43110(void* arg);
 };
 }  // namespace fnv_00c43110
@@ -528,7 +528,7 @@ struct GO {
     void operator=(void*);
 };
 
-unsigned int __cdecl NiGetViewerString_4(int a);
+unsigned int __cdecl _FUN_00a7d330(int a);
 
 template <class T>
 class NiTPrimitiveArray {
@@ -536,7 +536,7 @@ public:
     unsigned int AddFirstEmpty(const T& value);
 };
 
-unsigned int __cdecl NiGetViewerString_4(void*);
+unsigned int __cdecl _FUN_00a7d330(void*);
 
 void NiFree(void* ptr);
 
@@ -1529,7 +1529,7 @@ struct BSShaderAccumulator {
     BSShaderAccumulator();
 };
 
-void __cdecl NiStreamLoadBinary(int a, int* out);
+void __cdecl NiStreamLoadBinary_2(int a, int* out);
 
 class NiMemObject {
 public:
@@ -1555,7 +1555,7 @@ struct PositionModifierInstance {
 };
 
 struct MyStream;
-void NiStreamLoadBinary(MyStream* stream, void* value);
+void NiStreamLoadBinary_2(MyStream* stream, void* value);
 
 namespace fnv_00c41610 {
 #include <windows.h>
@@ -1563,7 +1563,7 @@ namespace fnv_00c41610 {
 
 }  // namespace fnv_00c41610
 
-char* __cdecl NiGetViewerString(const char* name, bool value);
+char* __cdecl NiGetViewerString_3(const char* name, bool value);
 
 class BC45120CloningProcess;
 
@@ -1731,7 +1731,7 @@ struct FUN_00c47b50Vec3 {
 
 extern "C" __declspec(dllimport) int __stdcall WritePrivateProfileStringA(const char*, const char*, const char*, const char*);
 
-char* __cdecl NiGetViewerString(const char* s, bool v);
+char* __cdecl NiGetViewerString_3(const char* s, bool v);
 
 struct StrArr;
 

@@ -1004,7 +1004,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* GetState()
     {
@@ -1021,14 +1021,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->NiPointer_OperatorAssign();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->NiPointer_OperatorAssign();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -1302,7 +1302,7 @@ bool LightingShader::BSShaderNoLighting_LoadStagesAndPasses()
 
 struct NiD3DPassRelease
 {
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 
 inline NiPointer<NiD3DPass>::~NiPointer()
@@ -1313,7 +1313,7 @@ inline NiPointer<NiD3DPass>::~NiPointer()
         unsigned int* referenceCount = (unsigned int*)((char*)pass + 0x64);
         if (--*referenceCount == 0)
         {
-            ((NiD3DPassRelease*)pass)->NiPointer_OperatorAssign();
+            ((NiD3DPassRelease*)pass)->NiD3DPass_ReturnPassToPool();
         }
     }
 }
@@ -1343,7 +1343,7 @@ __forceinline BSShaderNoLighting::~BSShaderNoLighting()
             unsigned int* referenceCount = (unsigned int*)((char*)pass + 0x64);
             if (--*referenceCount == 0)
             {
-                ((NiD3DPassRelease*)pass)->NiPointer_OperatorAssign();
+                ((NiD3DPassRelease*)pass)->NiD3DPass_ReturnPassToPool();
             }
             spRenderPass[i].m_pObject = 0;
         }

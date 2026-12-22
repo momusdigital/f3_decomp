@@ -170,7 +170,7 @@ bool NiStream::Load(char* buffer, int size)
 bool NiStream::Save(char*& buffer, int& size)
 {
     NiStreamMemoryBuffer stream;
-    stream.NiMemStream_Constructor();
+    stream.NiMemStream_Constructor_2();
     typedef bool(__thiscall * SaveFunction)(NiStream*, NiBinaryStream*);
     bool result = ((SaveFunction*)m_ppVirtualMethodTable)[4](this, &stream);
     size = stream.m_uiLogicalSize;
@@ -228,7 +228,7 @@ void NiStream::InsertObject(NiObject* object)
     NiStreamTopObjects& objects = (NiStreamTopObjects&)m_kTopObjects;
     unsigned int index = objects.m_uiSize;
     if (index >= objects.m_uiMaxSize)
-        objects.NiTLargeArray_SetSize(index + objects.m_uiGrowBy);
+        objects.NiTLargeArray_SetSize_3(index + objects.m_uiGrowBy);
     objects.NiTLargeArray_SetAt_3(index, reinterpret_cast<const NiPointer<NiObject>&>(pointer));
     if (object)
         object->DecRefCount();
@@ -1361,7 +1361,7 @@ template <class T> class NiTLargeArrayA637
 {
   public:
     virtual ~NiTLargeArrayA637();
-    void NiTLargeArray_SetAt(unsigned int uiIndex, const T& element) throw();
+    void NiTLargeArray_SetAt_2(unsigned int uiIndex, const T& element) throw();
 
     T* m_pBase;
     unsigned int m_uiMaxSize;
@@ -1374,7 +1374,7 @@ template <class T> class NiTLargeArrayA637
 // @fnv 0x00a63730
 // pdb: NiTLargeArray<NiFixedString,NiTNewInterface<NiFixedString> >::SetAt | NiStream.obj | fnv360_0822_retail, call_seq, high
 // pdb params: uiIndex, element
-template <class T> void NiTLargeArrayA637<T>::NiTLargeArray_SetAt(unsigned int uiIndex, const T& element) throw()
+template <class T> void NiTLargeArrayA637<T>::NiTLargeArray_SetAt_2(unsigned int uiIndex, const T& element) throw()
 {
     if (uiIndex >= m_uiSize)
     {
@@ -3170,7 +3170,7 @@ struct LinkArray
     unsigned int capacity;
     unsigned int size;
     unsigned int count;
-    void NiTLargeArray_SetSize_3(unsigned int);
+    void NiTLargeArray_SetSize(unsigned int);
     void SetAt(unsigned int index, const unsigned int& value)
     {
         if (index >= size)
@@ -3343,7 +3343,7 @@ struct LinkLoader
 // pdb: NiStream::LoadObjectSizeTable | NiStream.obj | fnv360_0822_retail, vtable, high (was: ReadLinks)
 bool LinkLoader::NiStream_LoadObjectSizeTable()
 {
-    links.NiTLargeArray_SetSize_3(linkCount);
+    links.NiTLargeArray_SetSize(linkCount);
     for (unsigned int index = 0; index < linkCount; ++index)
     {
         unsigned int value = 0;
@@ -4301,14 +4301,14 @@ struct S_00a64fe0_LargeArray
     unsigned int m_uiSize;
     unsigned int m_uiGrowBy;
 
-    void NiTLargeArray_SetSize(unsigned int uiMaxSize);
+    void NiTLargeArray_SetSize_3(unsigned int uiMaxSize);
 };
 
 // Resizes the large array to uiMaxSize, copying existing elements, zeroing new slots, and freeing the old buffer.
 // @fnv 0x00a64fe0
 // pdb: NiTLargeArray<NiPointer<NiObject>,NiTNewInterface<NiPointer<NiObject> > >::SetSize | BSStream.obj | fnv360_0822_retail, call_seq, high
 // pdb params: uiMaxSize
-void S_00a64fe0_LargeArray::NiTLargeArray_SetSize(unsigned int uiMaxSize)
+void S_00a64fe0_LargeArray::NiTLargeArray_SetSize_3(unsigned int uiMaxSize)
 {
     if (uiMaxSize == m_uiMaxSize)
     {
@@ -4468,13 +4468,13 @@ extern unsigned int g_uiNifMaxUserVersion_011a9b10;
 
 struct NiTopObjects
 {
-    void NiTLargeArray_SetSize(unsigned int uiSize);
+    void NiTLargeArray_SetSize_3(unsigned int uiSize);
 };
 
 struct NiStreamImpl;
 void __cdecl NiStreamLoadBinary_3(NiStreamImpl& kStream, unsigned char& ucValue);
-void __cdecl NiStreamLoadBinary(NiStreamImpl& kStream, unsigned int& uiValue);
-void __cdecl NiStreamLoadBinary_2(NiStreamImpl& kStream, char* pcString, unsigned int uiLength);
+void __cdecl NiStreamLoadBinary_2(NiStreamImpl& kStream, unsigned int& uiValue);
+void __cdecl NiStreamLoadBinary_4(NiStreamImpl& kStream, char* pcString, unsigned int uiLength);
 
 struct NiStreamImpl
 {
@@ -4538,7 +4538,7 @@ bool NiStreamImpl::NiStream_LoadHeader()
     }
     if (m_uiNifFileVersion >= 0xa000108)
     {
-        NiStreamLoadBinary(*this, m_uiNifFileUserDefinedVersion);
+        NiStreamLoadBinary_2(*this, m_uiNifFileUserDefinedVersion);
         if (m_uiNifFileVersion == 0xa000165)
             m_uiNifFileUserDefinedVersion = 1;
     }
@@ -4555,24 +4555,24 @@ bool NiStreamImpl::NiStream_LoadHeader()
         return false;
     }
     unsigned int uiObjects;
-    NiStreamLoadBinary(*this, uiObjects);
-    m_kTopObjects.NiTLargeArray_SetSize(uiObjects);
+    NiStreamLoadBinary_2(*this, uiObjects);
+    m_kTopObjects.NiTLargeArray_SetSize_3(uiObjects);
     m_uiBSVersion = 0;
     if (m_uiNifFileVersion > 0xa000100 && (m_uiNifFileVersion <= 0xa000108 || m_uiNifFileUserDefinedVersion))
     {
         if (m_uiNifFileVersion > 0xa000101)
         {
-            NiStreamLoadBinary(*this, m_uiBSVersion);
+            NiStreamLoadBinary_2(*this, m_uiBSVersion);
             if (m_uiNifFileVersion == 0xa000102)
                 m_uiNifFileVersion = 0xa000101;
         }
         unsigned char ucLength;
         NiStreamLoadBinary_3(*this, ucLength);
-        NiStreamLoadBinary_2(*this, m_acCreator, ucLength);
+        NiStreamLoadBinary_4(*this, m_acCreator, ucLength);
         NiStreamLoadBinary_3(*this, ucLength);
-        NiStreamLoadBinary_2(*this, m_acExportInfo1, ucLength);
+        NiStreamLoadBinary_4(*this, m_acExportInfo1, ucLength);
         NiStreamLoadBinary_3(*this, ucLength);
-        NiStreamLoadBinary_2(*this, m_acExportInfo2, ucLength);
+        NiStreamLoadBinary_4(*this, m_acExportInfo2, ucLength);
         if (m_uiBSVersion < 0x15)
         {
             m_uiLastError = 3;
@@ -4632,7 +4632,7 @@ struct ObjectReferenceArray
     void* vtable;
     ObjectReference* data;
     unsigned int maximum, size, effective, growBy;
-    void NiTLargeArray_SetSize(unsigned int);
+    void NiTLargeArray_SetSize_3(unsigned int);
     void NiTLargeArray_SetAt_3(unsigned int, const ObjectReference&);
 };
 class ObjectLoadStream
@@ -4781,7 +4781,7 @@ void ObjectLoadStream::NiStream_LoadTopLevelObjects()
 {
     unsigned int count;
     LoadValue(input, count);
-    topObjects.NiTLargeArray_SetSize(count);
+    topObjects.NiTLargeArray_SetSize_3(count);
     for (unsigned int i = 0; i < count; ++i)
     {
         unsigned int id;
@@ -5061,7 +5061,7 @@ class FixedStringTable
 {
   public:
     void NiTLargeArray_SetSize_2(unsigned int uiSize) throw();
-    __declspec(noinline) void NiTLargeArray_SetAt(unsigned int uiIndex, const NiFixedString& kString) throw()
+    __declspec(noinline) void NiTLargeArray_SetAt_2(unsigned int uiIndex, const NiFixedString& kString) throw()
     {
         const char* h = kString.m_kHandle;
         if (h != DAT_0109b220)
@@ -5225,7 +5225,7 @@ class StreamEx
     NiBinaryStream* m_spIStream;
 };
 
-// Reads a count and string lengths from m_spIStream, allocates a buffer, loads each string into m_kFixedStringTable via NiTLargeArray_SetAt, and frees the buffer.
+// Reads a count and string lengths from m_spIStream, allocates a buffer, loads each string into m_kFixedStringTable via NiTLargeArray_SetAt_2, and frees the buffer.
 // @fnv 0x00a65b00
 // pdb: NiStream::LoadFixedStringTable | NiStream.obj | fnv360_0822_retail, call_gap, medium
 bool StreamEx::LoadFixedStrings()
@@ -5249,7 +5249,7 @@ bool StreamEx::LoadFixedStrings()
             kString.m_kHandle = DAT_0109b220;
         else
             kString.m_kHandle = FUN_00a5b690(pcBuffer);
-        m_kFixedStringTable.NiTLargeArray_SetAt(ui, kString);
+        m_kFixedStringTable.NiTLargeArray_SetAt_2(ui, kString);
     }
 
     FUN_00aa10f0(pcBuffer);
@@ -5559,14 +5559,14 @@ struct S_00a65f80_Array
     unsigned int m_uiESize;
     unsigned int m_uiGrowBy;
     void NiTLargeArray_SetSize_2(unsigned int uiMaxSize);
-    void NiTLargeArray_SetAt(unsigned int uiIndex, const S_00a65f80_FixedString& element);
-    unsigned int NiTLargeArray_AddFirstEmpty(const S_00a65f80_FixedString& element);
+    void NiTLargeArray_SetAt_2(unsigned int uiIndex, const S_00a65f80_FixedString& element);
+    unsigned int NiTLargeArray_AddFirstEmpty_2(const S_00a65f80_FixedString& element);
 };
 
 // @fnv 0x00a65f80
 // pdb: NiTLargeArray<NiFixedString,NiTNewInterface<NiFixedString> >::AddFirstEmpty | NiStream.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: element
-unsigned int S_00a65f80_Array::NiTLargeArray_AddFirstEmpty(const S_00a65f80_FixedString& element)
+unsigned int S_00a65f80_Array::NiTLargeArray_AddFirstEmpty_2(const S_00a65f80_FixedString& element)
 {
     if (element == S_00a65f80_FixedString())
         return 0xffffffff;
@@ -5582,7 +5582,7 @@ unsigned int S_00a65f80_Array::NiTLargeArray_AddFirstEmpty(const S_00a65f80_Fixe
     unsigned int uiIndex = m_uiSize;
     if (uiIndex >= m_uiMaxSize)
         NiTLargeArray_SetSize_2(uiIndex + m_uiGrowBy);
-    NiTLargeArray_SetAt(uiIndex, element);
+    NiTLargeArray_SetAt_2(uiIndex, element);
     return uiIndex;
 }
 }  // namespace fnv_00a65f80
@@ -5635,12 +5635,12 @@ struct Holder66070
 {
     void* vf;
     void* mem;
-    void* NiTArray_ScalarDeletingDestructor(unsigned int);
+    void* NiTArray_ScalarDeletingDestructor_5(unsigned int);
 };
 // Saves mem, sets vf to DAT_0109bd4c, calls FUN_00a644a0 with the saved pointer, and conditionally calls _DeallocateAlias on this.
 // @fnv 0x00a66070
 // pdb: NiTArray<BGSCameraPath *,NiTMallocInterface<BGSCameraPath *> >::`scalar deleting destructor' | BGSCameraPathManager.obj | fnv360_0822_retail, vtable, medium
-void* Holder66070::NiTArray_ScalarDeletingDestructor(unsigned int flags)
+void* Holder66070::NiTArray_ScalarDeletingDestructor_5(unsigned int flags)
 {
     void* tmp = mem;
     vf = (void*)&DAT_0109bd4c;
@@ -5991,7 +5991,7 @@ struct FUN_00b57ea0_cls
 
 struct FUN_00a64fe0_cls
 {
-    void NiTLargeArray_SetSize(unsigned int count);
+    void NiTLargeArray_SetSize_3(unsigned int count);
 };
 
 struct FUN_00cc1a10_cls
@@ -6191,7 +6191,7 @@ bool StreamMatch::AddObject(RefCountedObj* object)
     ObjArray* arr = &objects;
     if (index >= arr->m_08)
     {
-        ((FUN_00a64fe0_cls*)arr)->NiTLargeArray_SetSize(arr->m_14 + index);
+        ((FUN_00a64fe0_cls*)arr)->NiTLargeArray_SetSize_3(arr->m_14 + index);
     }
     ((FUN_00cc1a10_cls*)arr)->NiTLargeArray_SetAt_3(index, &object);
     if (obj != 0)
@@ -6218,7 +6218,7 @@ struct S_00a66480_Array
     char** data;
     unsigned int capacity;
     unsigned int size;
-    int NiTLargeArray_AddFirstEmpty(const S_00a66480_Str& str);
+    int NiTLargeArray_AddFirstEmpty_2(const S_00a66480_Str& str);
 };
 
 struct S_00a66480
@@ -6387,7 +6387,7 @@ struct S_00a66480
 bool S_00a66480::NiStream_RegisterFixedString(const S_00a66480_Str& str)
 {
     if (Find(str) == -1)
-        names.NiTLargeArray_AddFirstEmpty(str);
+        names.NiTLargeArray_AddFirstEmpty_2(str);
     return true;
 }
 
@@ -6423,13 +6423,13 @@ struct NiPointer
 struct NiStreamTopObjects
 {
     unsigned int unk00, unk04, capacity, size, unk10, growBy;
-    void NiTLargeArray_SetSize(unsigned int);
+    void NiTLargeArray_SetSize_3(unsigned int);
     void NiTLargeArray_SetAt_3(unsigned int, const NiPointer&);
     void Add(const NiPointer& object)
     {
         unsigned int index = size;
         if (index >= capacity)
-            NiTLargeArray_SetSize(index + growBy);
+            NiTLargeArray_SetSize_3(index + growBy);
         NiTLargeArray_SetAt_3(index, object);
     }
 };
@@ -7407,7 +7407,7 @@ struct S_00ca76b0_Arr
     int unk10;
     unsigned int m_uiGrow;
     void Resize(unsigned int n);
-    void NiTLargeArray_SetAt_2(unsigned int idx, const S_00ca76b0_Elem& v)
+    void NiTLargeArray_SetAt_4(unsigned int idx, const S_00ca76b0_Elem& v)
     {
         if (idx >= m_uiSize)
             m_uiSize = idx + 1;
@@ -7418,7 +7418,7 @@ struct S_00ca76b0_Arr
         unsigned int n = m_uiSize;
         if (n >= m_uiMax)
             Resize(m_uiGrow + n);
-        NiTLargeArray_SetAt_2(n, v);
+        NiTLargeArray_SetAt_4(n, v);
     }
 };
 

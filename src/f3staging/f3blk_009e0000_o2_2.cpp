@@ -344,7 +344,7 @@ struct hkGeometry
 };
 
 void __cdecl FUN_009ec800(const void* shape, hkGeometry* geometryOut, int flags) throw();
-bool __cdecl getIsBoxGeometry(const hkGeometry* geometry, hkVector4* halfExtents, hkTransform* transform, float tolerance) throw();
+bool __cdecl getIsBoxGeometry_2(const hkGeometry* geometry, hkVector4* halfExtents, hkTransform* transform, float tolerance) throw();
 void __cdecl FUN_009e91d0(char* ok, const hkRotation* m, hkVector4* e0, hkVector4* e1, hkVector4* e2) throw();
 float __cdecl FUN_009ea230(const float* data, int count, int stride, int steps) throw();
 float __cdecl FUN_00954b60() throw();
@@ -924,7 +924,7 @@ void __cdecl hkpGeometryUtility_calcObb(const void* shape, hkVector4* halfExtent
         verts[i * 3 + 2] = geom.m_vertices[geom.m_triangles[i].m_c];
     }
 
-    if (getIsBoxGeometry(&geom, halfExtentsOut, transformOut, 0.01f))
+    if (getIsBoxGeometry_2(&geom, halfExtentsOut, transformOut, 0.01f))
     {
         verts.release();
         geom.release();

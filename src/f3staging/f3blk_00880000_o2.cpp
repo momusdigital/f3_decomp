@@ -19,10 +19,10 @@ struct Destination8 {
     unsigned short index18, unk1a;
     Buffer8* buffer1c;
 };
-struct Owner8 { void NiGeometryGroup_AddObject(Buffer8*); void NiDynamicGeometryGroup_AddObject(Destination8*); };
+struct Owner8 { void NiGeometryGroup_AddObject(Buffer8*); void NiDynamicGeometryGroup_AddObject_2(Destination8*); };
 // pdb: NiDynamicGeometryGroup::AddObject | NiDynamicGeometryGroup.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pkScreenTexture
-void Owner8::NiDynamicGeometryGroup_AddObject(Destination8* destination) {
+void Owner8::NiDynamicGeometryGroup_AddObject_2(Destination8* destination) {
     if (!destination->buffer1c) {
         Buffer8* ptr = (Buffer8*)DAT_01090a78.MemoryManager_Allocate(0x54);
         Buffer8* buffer = ptr ? ptr->NiGeometryBufferData_Constructor() : 0;
@@ -689,7 +689,7 @@ template <class T> struct DynamicMapData
                 return table[i];
         return 0;
     }
-    void NiTMapBase_GetNext_2(void*& pos, const char*& key, T*& value)
+    void NiTMapBase_GetNext_7(void*& pos, const char*& key, T*& value)
     {
         MapEntryData<T>* item = (MapEntryData<T>*)pos;
         key = item->key;
@@ -758,7 +758,7 @@ void DynamicGroupData::NiDynamicGeometryGroup_Destructor()
     while (setPos)
     {
         const char* key;
-        sets.NiTMapBase_GetNext_2(setPos, key, set);
+        sets.NiTMapBase_GetNext_7(setPos, key, set);
         sets.FUN_00899cf0(key);
         if (set)
         {
@@ -770,7 +770,7 @@ void DynamicGroupData::NiDynamicGeometryGroup_Destructor()
     while (chipPos)
     {
         const char* key;
-        chips.NiTMapBase_GetNext_2(chipPos, key, chip);
+        chips.NiTMapBase_GetNext_7(chipPos, key, chip);
         chips.FUN_00899cf0(key);
         chip->buffer = 0;
         delete chip;
@@ -1007,15 +1007,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void NiPersistentSrcTextureRendererData_GetViewerStrings(NameArray*);
     void FUN_0088cf60(NameArray*);
@@ -1024,7 +1024,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_0088cf60(NameArray* names) {
     NiPersistentSrcTextureRendererData_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_0109195c);
+    void* value=FUN_00847b50(DAT_0109195c);
     names->Append(value);
 }
 }
@@ -1097,13 +1097,13 @@ struct FUN_00a2e460_cls
     FUN_00a2e460_node** m_ppkHashTable;
     unsigned int unk0c;
     unsigned char m_bOwnsNodes;
-    void NiTStringTemplateMap_Destructor();
+    void NiTStringTemplateMap_Destructor_10();
 };
 
 // Frees each stored value in the hash table when nodes are owned, then releases the table and resets the vtable pointers.
 // @fnv 0x00a2e460
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,NiPointer<NiShaderLibrary> >,NiPointer<NiShaderLibrary> >::~NiTStringTemplateMap<NiTPointerMap<char const *,NiPointer<NiShaderLibrary> >,NiPointer<NiShaderLibrary> > | NiD3DShaderFactory.obj | fnv360_0721_beta, objrun_open, low
-void FUN_00a2e460_cls::NiTStringTemplateMap_Destructor()
+void FUN_00a2e460_cls::NiTStringTemplateMap_Destructor_10()
 {
     m_ppVirtualMethodTable = &DAT_00e2c070;
     if (m_bOwnsNodes != 0)
@@ -1182,9 +1182,9 @@ unsigned int unk24;
 unsigned int unk28;
 unsigned int unk2c;
 unsigned int unk30;
-~Value301(){NiVBSet_Destructor();}void NiVBSet_Destructor();static void operator delete(void*p,unsigned int size){FUN_0089ec10(p,size);}};struct Node301{unsigned int unk00;};struct Map301{void*vtable;unsigned int size;Node301**buckets;__forceinline Node301* First(){for(unsigned int i=0;i<size;++i)if(buckets[i])return buckets[i];return 0;}void NiTMapBase_GetNext_2(Node301*&,unsigned int&,Value301* volatile&);void FUN_00899cf0(unsigned int);};struct Owner301{unsigned int unk00,unk04,unk08;Map301 map;void NiStaticGeometryGroup_Purge();};
+~Value301(){NiVBSet_Destructor();}void NiVBSet_Destructor();static void operator delete(void*p,unsigned int size){FUN_0089ec10(p,size);}};struct Node301{unsigned int unk00;};struct Map301{void*vtable;unsigned int size;Node301**buckets;__forceinline Node301* First(){for(unsigned int i=0;i<size;++i)if(buckets[i])return buckets[i];return 0;}void NiTMapBase_GetNext_7(Node301*&,unsigned int&,Value301* volatile&);void FUN_00899cf0(unsigned int);};struct Owner301{unsigned int unk00,unk04,unk08;Map301 map;void NiStaticGeometryGroup_Purge();};
 // pdb: NiStaticGeometryGroup::Purge | NiStaticGeometryGroup.obj | fnv360_0822_retail, call_gap + skyrim(objrun_prop), high
-void Owner301::NiStaticGeometryGroup_Purge(){Node301*position=map.First();while(position){unsigned int key;Value301* volatile value;map.NiTMapBase_GetNext_2(position,key,value);map.FUN_00899cf0(key);Value301*current=value;if(current){current->NiVBSet_Destructor();FUN_0089ec10(current,sizeof(Value301));}}}
+void Owner301::NiStaticGeometryGroup_Purge(){Node301*position=map.First();while(position){unsigned int key;Value301* volatile value;map.NiTMapBase_GetNext_7(position,key,value);map.FUN_00899cf0(key);Value301*current=value;if(current){current->NiVBSet_Destructor();FUN_0089ec10(current,sizeof(Value301));}}}
 }
 }   // namespace f3m_00899e20
 
@@ -1580,7 +1580,7 @@ public:
         }
         return 0;
     }
-    void NiTMapBase_GetNext_2(void** pos, unsigned int* key, Value881** value) throw();
+    void NiTMapBase_GetNext_7(void** pos, unsigned int* key, Value881** value) throw();
 };
 
 class Map881 : public MapBase881 {
@@ -1602,7 +1602,7 @@ Owner881::~Owner881()
     while (pos) {
         unsigned int key;
         Value881* value;
-        m_map.NiTMapBase_GetNext_2(&pos, &key, &value);
+        m_map.NiTMapBase_GetNext_7(&pos, &key, &value);
         FUN_0089ec10(value, 0x48);
     }
 }

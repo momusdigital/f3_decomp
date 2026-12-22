@@ -96,13 +96,13 @@ extern unsigned char DAT_010ce7fc;
 struct CpuObject
 {
     void hkpMultiSphereTriangleAgent_getClosestPoints(void*, void*, unsigned int, CpuCallData*);
-    void hkpSymmetricAgentLinearCast_getClosestPoints(void*, void*, unsigned int, unsigned int);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_5(void*, void*, unsigned int, unsigned int);
 };
 // Builds a CpuCallData from fourth, DAT_0104da48 and DAT_010ce7fc, then forwards second, first and third to hkpMultiSphereTriangleAgent_getClosestPoints.
 // @fnv 0x00d38e90
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::getClosestPoints | hkpMultiSphereTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints(void* first, void* second, unsigned int third, unsigned int fourth)
+void CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints_5(void* first, void* second, unsigned int third, unsigned int fourth)
 {
     CpuCallData data;
     data.value = fourth;
@@ -172,14 +172,14 @@ extern const unsigned vtable_010ce81c[];
 struct Operation
 {
     void hkpMultiSphereTriangleAgent_getPenetrations(unsigned second, unsigned first, unsigned third, CallbackState* callback);
-    void hkpSymmetricAgentLinearCast_getPenetrations(unsigned first, unsigned second, unsigned third, unsigned context);
+    void hkpSymmetricAgentLinearCast_getPenetrations_7(unsigned first, unsigned second, unsigned third, unsigned context);
 };
 
 // Initialises a CallbackState with the given context and vtable, then calls hkpMultiSphereTriangleAgent_getPenetrations with the reordered arguments and the callback.
 // @fnv 0x00d38a80
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::getPenetrations | hkpMultiSphereTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void Operation::hkpSymmetricAgentLinearCast_getPenetrations(unsigned first, unsigned second, unsigned third, unsigned context)
+void Operation::hkpSymmetricAgentLinearCast_getPenetrations_7(unsigned first, unsigned second, unsigned third, unsigned context)
 {
     CallbackState callback;
     callback.context = context;
@@ -211,7 +211,7 @@ void __cdecl hkpMultiSphereTriangleAgent_staticGetClosestPoints(int unk04, int u
 // @fnv 0x00d38ed0
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::staticGetClosestPoints | hkpMultiSphereTriangleAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_5(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
     FUN_00d38ed0_Local local;
 

@@ -246,7 +246,7 @@ void StripOwner::CIndexedGeometry_CombineStrips(bool parity)
 }   // namespace f3m_00bb21b0
 
 // @f3 0x00bb9dd0
-// Proposed name (inferred, low confidence): std::vector<>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
 #include <vector>
 #include <memory>
 namespace f3m_00bb9dd0 {
@@ -255,10 +255,10 @@ namespace f3m_00bb9dd0 {
 typedef std::vector<unsigned int> Elem;
 
 struct Vec : std::vector<Elem> {
-    void FUN_00bb9dd0(iterator _Where, size_type _Count, const Elem& _Val);
+    void std_vector__Insert_n_11(iterator _Where, size_type _Count, const Elem& _Val);
 };
 
-void Vec::FUN_00bb9dd0(iterator _Where, size_type _Count, const Elem& _Val)
+void Vec::std_vector__Insert_n_11(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -408,7 +408,7 @@ struct VectorB58 {
     unsigned max_size() const { return (this->_Alval.max_size()); }
     static void std_vector__Xlen() { _THROW(std::length_error, "vector<T> too long"); }   // _Xlen
 
-    bool std_vector__Buy_3(unsigned _Capacity)   // _Buy
+    bool std_vector__Buy_6(unsigned _Capacity)   // _Buy
     {
         _Myfirst = 0, _Mylast = 0, _Myend = 0;
         if (_Capacity == 0)
@@ -430,17 +430,17 @@ struct VectorB58 {
                             std::_Ptr_cat(_First, _Ptr), std::_Range_checked_iterator_tag());
     }
 
-    void std_vector__Tidy_5();                      // _Tidy
+    void std_vector__Tidy_6();                      // _Tidy
 };
 
 VectorB58* VectorB58::FUN_00bb5880(const VectorB58& _Right)
 {
-    if (std_vector__Buy_3(_Right.size()))
+    if (std_vector__Buy_6(_Right.size()))
         try {
             _Mylast = _Ucopy(_Right.begin(), _Right.end(), _Myfirst);
         }
         catch (...) {
-            std_vector__Tidy_5();
+            std_vector__Tidy_6();
             throw;
         }
     return this;

@@ -899,16 +899,16 @@ void* __thiscall FUN_00c98250_Class::BSContentPackage_DisplayName(int, int, int)
 // @fnv 0x00c982a0
 // pdb: hkpNullCollisionFilter::isCollisionEnabled | hkpWorld.obj | fnv360_0721_beta, vtable, high
 // pdb params: input, a, b, bContainer, bKey
-void __stdcall hkpNullCollisionFilter_isCollisionEnabled(char* pFlag, int a2, int a3, int a4, int a5, int a6)
+void __stdcall hkpNullCollisionFilter_isCollisionEnabled_2(char* pFlag, int a2, int a3, int a4, int a5, int a6)
 {
     *pFlag = 1;
 }
 
-// hkpNullCollisionFilter_isCollisionEnabled_2: stdcall with 8 stack parameters; writes 1 through the first parameter pointer.
+// hkpNullCollisionFilter_isCollisionEnabled_3: stdcall with 8 stack parameters; writes 1 through the first parameter pointer.
 // @fnv 0x00c982b0
 // pdb: hkpNullCollisionFilter::isCollisionEnabled | hkpWorld.obj | fnv360_0721_beta, vtable, high
 // pdb params: input, collectionBodyA, collectionBodyB, containerShapeA, containerShapeB, keyA, keyB
-void __stdcall hkpNullCollisionFilter_isCollisionEnabled_2(unsigned char* flag, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
+void __stdcall hkpNullCollisionFilter_isCollisionEnabled_3(unsigned char* flag, int a2, int a3, int a4, int a5, int a6, int a7, int a8)
 {
     *flag = 1;
 }
@@ -3575,7 +3575,7 @@ struct FUN_00d53200_class {
 
 // Reads the object's data blocks and floats from the stream, byte-swaps them when needed, and loads a referenced object for stream versions above 0x1d.
 // @f3 0x0091c8f0
-struct Base1255 {void hkConstraintCinfo_LoadBinary_2(NiStream&);hkReferencedObject* hkConstraintCinfo_LoadMotor(NiStream&);};
+struct Base1255 {void hkConstraintCinfo_LoadBinary(NiStream&);hkReferencedObject* hkConstraintCinfo_LoadMotor(NiStream&);};
 struct Data1255 {void FUN_0092b2e0(hkReferencedObject*);};
 void __cdecl bhkStream_Endian_2(void*);
 inline void SwapBlock1255(Blk40& b){unsigned long* u=(unsigned long*)&b;SwapDword(u[12]);SwapDword(u[13]);SwapDword(u[14]);SwapDword(u[15]);bhkStream_Endian_2(&b);}
@@ -3585,7 +3585,7 @@ inline void Release1255(hkReferencedObject* p){if(p->m_usMemSizeAndFlags){if(--p
 // pdb params: arStream
 void FUN_00d53200_class::ReadFromStream(NiStream& stream)
 {
-    reinterpret_cast<Base1255*>(this)->hkConstraintCinfo_LoadBinary_2(stream);
+    reinterpret_cast<Base1255*>(this)->hkConstraintCinfo_LoadBinary(stream);
 
     Data_caa6a0* const data = m_data;
 
@@ -3801,12 +3801,12 @@ struct MemoryScope {
 struct Strings {
  void* unk00; char** unk04;
  unsigned short unk08,unk0A,unk0C,unk0E;
- void NiTArray_SetSize_3(unsigned);
- void NiTArray_SetAt(unsigned,char*&);
+ void NiTArray_SetSize(unsigned);
+ void NiTArray_SetAt_4(unsigned,char*&);
  void Append(char* text) {
   unsigned n=unk0A;
-  if(n>=unk08) NiTArray_SetSize_3(n+unk0E);
-  NiTArray_SetAt(n,text);
+  if(n>=unk08) NiTArray_SetSize(n+unk0E);
+  NiTArray_SetAt_4(n,text);
  }
 };
 struct Constraint {
@@ -3857,8 +3857,8 @@ namespace Task2015 {
 struct NativeOwner {void hkConstraintCinfo_GetViewerStrings(Strings*);};
 struct Point {float x,y,z;char* FUN_00823dc0(const char*);};
 inline Point& Copy(Point& p,const hkVector4& v){p.x=v.x;p.y=v.y;p.z=v.z;return p;}
-char* __cdecl FUN_00847dd0(const char*,float);char* __cdecl NiGetViewerString_7(const char*,const char*);
-struct NativeStrings {void* table;char** data;unsigned short capacity,size,count,grow;void NiTArray_SetSize_4(unsigned);void NiTArray_SetAt_5(unsigned,char*&);void Append(char* text){unsigned n=size;if(n>=capacity)NiTArray_SetSize_4(n+grow);NiTArray_SetAt_5(n,text);}};
+char* __cdecl FUN_00847dd0(const char*,float);char* __cdecl FUN_00847e70(const char*,const char*);
+struct NativeStrings {void* table;char** data;unsigned short capacity,size,count,grow;void NiTArray_SetSize(unsigned);void NiTArray_SetAt_4(unsigned,char*&);void Append(char* text){unsigned n=size;if(n>=capacity)NiTArray_SetSize(n+grow);NiTArray_SetAt_4(n,text);}};
 }
 // @fnv 0x00caa960
 // pdb: hkLimitedHingeConstraintCinfo::GetViewerStrings | bhkLimitedHingeConstraint.obj | fnv360_0822_retail, ustr, medium
@@ -3883,7 +3883,7 @@ void Owner::AppendConstraintToStrings(Strings* strings) {
   list->Append(Task2015::FUN_00847dd0("MinAngle",float(constraint->unkC4*57.2957763671875)));
   list->Append(Task2015::FUN_00847dd0("MaxAngle",float(constraint->unkC8*57.2957763671875)));
   list->Append(Task2015::FUN_00847dd0("MaxFrictionTrq",constraint->unkBC));
-  list->Append(Task2015::NiGetViewerString_7("Motor",constraint->unkA2 ? "Active" : "Inactive"));
+  list->Append(Task2015::FUN_00847e70("Motor",constraint->unkA2 ? "Active" : "Inactive"));
   float motorAngle=constraint->unkAC;
   list->Append(Task2015::FUN_00847dd0("MotorAngle",float(motorAngle*57.2957763671875)));
  }
@@ -4236,7 +4236,7 @@ struct WorldC68BF0 {
     void ReleaseBodies();
     void ClearReferences();
     void FlushEntries();
-    bool bhkWorld_Remove_2(EntityC68BF0* pkEntity);
+    bool bhkWorld_Remove(EntityC68BF0* pkEntity);
     int unk04;
     int unk08;
     int unk0C;
@@ -4334,7 +4334,7 @@ struct EntFO3
 
 // pdb: bhkWorld::Remove | bhkWorld.obj | fnv360_0822_retail, objrun_prop, low, conflict (skyrim: bhkWorld::SetMotionOnObjectIfNotFixed)
 // pdb params: apEntity
-bool WorldC68BF0::bhkWorld_Remove_2(EntityC68BF0* pkEntity)
+bool WorldC68BF0::bhkWorld_Remove(EntityC68BF0* pkEntity)
 {
     WorldFO3* self = (WorldFO3*)this;
     bool bResult = false;
@@ -6735,7 +6735,7 @@ struct __declspec(align(16)) EC98BE0Vector {
     float y;
     float z;
     float w;
-    void __thiscall hkVector4_setTransformedPos(int a, int b);
+    void __thiscall hkVector4_setTransformedPos_3(int a, int b);
 };
 struct EC98BE0Owner {
     void __thiscall Init_fQuestScriptDelayTime(EC98BE0Vector* position, float scalar, int a, int b, int c);
@@ -6752,13 +6752,13 @@ struct Helper1611 {
 // pdb params: worldFromModel, position, scale, color, id, tag
 void EC98BE0Owner::FUN_00c98be0(int x,int y,float scalar,int a,int b) {
  EC98BE0Vector position;
- position.hkVector4_setTransformedPos(x,y);
+ position.hkVector4_setTransformedPos_3(x,y);
  reinterpret_cast<task1611::Helper1611*>(this)->hkDebugDisplay_displayStar(&position,scalar,a,b);
 }
 
 
 struct __declspec(align(16)) FUN_00c7f640_Class {
-    void hkVector4_setTransformedPos_3(const void* m, const void* p);
+    void hkVector4_setTransformedPos_2(const void* m, const void* p);
 };
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
@@ -8176,7 +8176,7 @@ struct __declspec(align(16)) hkVector4C997 {
         getQuad() = _mm_setr_ps(a, b, c, d);
     }
     void setSub4(const hkVector4C997& a, const hkVector4C997& b) { getQuad() = _mm_sub_ps(*(__m128*)&a.x, *(__m128*)&b.x); }
-    void hkVector4_setTransformedPos(const hkTransformC997& kTransform, const hkVector4C997& kVector) throw();
+    void hkVector4_setTransformedPos_3(const hkTransformC997& kTransform, const hkVector4C997& kVector) throw();
 };
 
 #include <stdarg.h>
@@ -9588,7 +9588,7 @@ void __stdcall FUN_00c982c0(unsigned char* out, int a1, int a2, int a3, int a4)
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpNullCollisionFilter::isCollisionEnabled | hkpWorld.obj | fnv360_0721_beta, objrun_open, low
 // pdb params: a, b
-void __stdcall hkpNullCollisionFilter_isCollisionEnabled_3(unsigned char* out, int a2, int a3)
+void __stdcall hkpNullCollisionFilter_isCollisionEnabled(unsigned char* out, int a2, int a3)
 {
     *out = 1;
 }
@@ -12338,7 +12338,7 @@ void World_RemovePhantomBatch::hkpWorld_removePhantomBatch(hkpPhantom** phantomB
 
 struct __declspec(align(16)) Vec_00c98780 {
     __m128 q;
-    void hkVector4_setTransformedPos(const hkTransform& tr, const hkVector4& v);
+    void hkVector4_setTransformedPos_3(const hkTransform& tr, const hkVector4& v);
 };
 
 struct Cls_00c98780 {
@@ -12346,18 +12346,18 @@ struct Cls_00c98780 {
     void __thiscall FUN_00c98780(const hkTransform& tr, const hkVector4& a, const hkVector4& b, int x, int y);
 };
 
-// Builds two vectors from a and b with tr via hkVector4_setTransformedPos, then passes them with x, y and z to FUN_00c986c0.
+// Builds two vectors from a and b with tr via hkVector4_setTransformedPos_3, then passes them with x, y and z to FUN_00c986c0.
 // @f3 0x009094d0
 // Proposed name (inferred, low confidence): hkDebugDisplay::displayLineModelSpace
-struct __declspec(align(16)) Vec7 { __m128 q; void hkVector4_setTransformedPos_2(const hkTransform& tr, const hkVector4& v); };
+struct __declspec(align(16)) Vec7 { __m128 q; void hkVector4_setTransformedPos_3(const hkTransform& tr, const hkVector4& v); };
 struct Cls7 { void FUN_00909410(Vec7* a, Vec7* b, int x, int y); };
 
 void Cls_00c98780::FUN_00c98780(const hkTransform& tr, const hkVector4& a, const hkVector4& b, int x, int y)
 {
     Vec7 v10;
     Vec7 v20;
-    v10.hkVector4_setTransformedPos_2(tr, a);
-    v20.hkVector4_setTransformedPos_2(tr, b);
+    v10.hkVector4_setTransformedPos_3(tr, a);
+    v20.hkVector4_setTransformedPos_3(tr, b);
     ((Cls7*)this)->FUN_00909410(&v10, &v20, x, y);
 }
 

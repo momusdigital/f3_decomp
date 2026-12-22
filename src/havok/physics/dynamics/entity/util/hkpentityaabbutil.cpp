@@ -22,7 +22,7 @@ __forceinline void S_00d1b1d0_swap(T& x, T& y)
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkAlgorithm::quickSortRecursive<hkValueIndexPair,hkAlgorithm::less<hkValueIndexPair> > | hkpEntityAabbUtil.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pArr, d, h, cmpLess
-void hkAlgorithm_quickSortRecursive(S_00d1b1d0_Item* pItems, int iLow, int iHigh, S_00d1b1d0_Less cmpLess)
+void hkAlgorithm_quickSortRecursive_6(S_00d1b1d0_Item* pItems, int iLow, int iHigh, S_00d1b1d0_Less cmpLess)
 {
 setStart:
     const int iMid = (iLow + iHigh) >> 1;
@@ -40,7 +40,7 @@ setStart:
             lo++;
         }
     } while (lo <= hi);
-    if (iLow < hi) hkAlgorithm_quickSortRecursive(pItems, iLow, hi, cmpLess);
+    if (iLow < hi) hkAlgorithm_quickSortRecursive_6(pItems, iLow, hi, cmpLess);
     if (lo < iHigh) {
         iLow = lo;
         goto setStart;

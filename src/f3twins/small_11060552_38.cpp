@@ -17,7 +17,7 @@ int C_00b84f90::FUN_00b84f90()
 // ---- family f465
 
 void __fastcall FUN_00ad59e0(void*);
-struct T_005b3880 { void __thiscall NiTArray_SetAt_5(int, int*); };
+struct T_005b3880 { void __thiscall NiTArray_SetAt_4(int, int*); };
 
 struct S_00b87400 { char pad[0x28]; T_005b3880 t; void __thiscall ImageSpaceEffectMotionBlur_ReturnTextures(void); };
 // pdb: ImageSpaceEffectMotionBlur::ReturnTextures | ImageSpaceEffectMotionBlur.obj | fnv360_0822_retail, caller_sim, medium
@@ -25,7 +25,7 @@ void S_00b87400::ImageSpaceEffectMotionBlur_ReturnTextures(void)
 {
     FUN_00ad59e0(this);
     int v = 0;
-    t.NiTArray_SetAt_5(2, &v);
+    t.NiTArray_SetAt_4(2, &v);
 }
 
 // ---- family f466

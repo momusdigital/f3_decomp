@@ -286,21 +286,21 @@ struct StringArray
         if (index >= m_08)
         {
             home = value;
-            NiTArray_SetSize_3(index + m_0e);
+            NiTArray_SetSize(index + m_0e);
         }
         else
         {
             home = value;
         }
-        NiTArray_SetAt(index, &home);
+        NiTArray_SetAt_4(index, &home);
     }
     void append(unsigned int& home, unsigned int value)
     {
         appendInner(home, value);
     }
 
-    void NiTArray_SetSize_3(unsigned int v);
-    void NiTArray_SetAt(unsigned int v, unsigned int* out);
+    void NiTArray_SetSize(unsigned int v);
+    void NiTArray_SetAt_4(unsigned int v, unsigned int* out);
 };
 
 struct StringOwner
@@ -338,8 +338,8 @@ struct StringOwner
 extern unsigned int DAT_011ff0f4;
 unsigned int __cdecl NiGetViewerString_2(unsigned int v);
 unsigned int __cdecl FUN_00c4bb40(unsigned int v);
-unsigned int __cdecl FUN_00a7d5e0(const char* s, unsigned int v);
-unsigned int __cdecl NiGetViewerString(const char* s, unsigned int v);
+unsigned int __cdecl NiGetViewerString_12(const char* s, unsigned int v);
+unsigned int __cdecl NiGetViewerString_11(const char* s, unsigned int v);
 extern const char str_010ae79c[];
 
 // Appends a value and formatted child labels to a StringArray via append.
@@ -358,13 +358,13 @@ void StringOwner::BSShaderBloodSplatterProperty_GetViewerStrings(unsigned int ap
         label = FUN_00c4bb40(label);
         if (label)
         {
-            unsigned int text = FUN_00a7d5e0(str_010ae79c, label);
+            unsigned int text = NiGetViewerString_12(str_010ae79c, label);
             pArray->append(apArray, text);
         }
         else
         {
             unsigned int child = children[index];
-            unsigned int text = NiGetViewerString(str_010ae79c, child);
+            unsigned int text = NiGetViewerString_11(str_010ae79c, child);
             pArray->append(apArray, text);
         }
     }

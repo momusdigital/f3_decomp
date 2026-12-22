@@ -95,7 +95,7 @@ struct NiKeyBasedInterpolator : public NiInterpolator
 {
     void NiScreenElements_GetViewerStrings(StrArr*);
 };
-char* NiGetViewerString_4(const char*);
+char* _FUN_00a7d330(const char*);
 extern const char* _DAT_011f3740;
 // @fnv 0x00a3cbf0
 // name: medium confidence, the symbol link and a separate reading agree
@@ -104,7 +104,7 @@ extern const char* _DAT_011f3740;
 void NiKeyBasedInterpolator::NiScreenElements_GetViewerStrings(StrArr* pkStrings)
 {
     NiInterpolator::NiTriShape_GetViewerStrings(pkStrings);
-    char* pcStr = NiGetViewerString_4(_DAT_011f3740);
+    char* pcStr = _FUN_00a7d330(_DAT_011f3740);
     unsigned int uiSize = pkStrings->m_usSize;
     if (uiSize >= pkStrings->m_usMax)
         pkStrings->SetSize(uiSize + pkStrings->m_usGrow);

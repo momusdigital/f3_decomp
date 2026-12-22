@@ -330,7 +330,7 @@ char* __cdecl hkBvTreeAgent3_process(char* self, int a1, char* child, int a3, in
 }
 
 
-void InitHkClass_hkxVertexP4N4T4B4C1T2_3(void* pObject);
+void InitHkClass_hkxVertexP4N4T4B4C1T2_8(void* pObject);
 
 struct __declspec(align(16)) S_00d2da20_AgentFuncs
 {

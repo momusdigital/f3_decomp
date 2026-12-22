@@ -42,7 +42,7 @@ struct StrArr
     void SetAt(unsigned int, char*&);
 };
 void __stdcall WriteToSettingArray(StrArr*);
-char* NiGetViewerString_4(const char*);
+char* _FUN_00a7d330(const char*);
 struct GlobalObjectO2_00a7b610
 {
     const char* f0;
@@ -55,7 +55,7 @@ extern GlobalObjectO2_00a7b610 g_01201f68;
 void __stdcall bhkAabbPhantom_GetViewerStrings(StrArr* pStrArr)
 {
     WriteToSettingArray(pStrArr);
-    char* pStr = NiGetViewerString_4(g_01201f68.f0);
+    char* pStr = _FUN_00a7d330(g_01201f68.f0);
     unsigned int uiIndex = pStrArr->mA;
     unsigned int cnt = pStrArr->m8;
     if (uiIndex >= cnt)

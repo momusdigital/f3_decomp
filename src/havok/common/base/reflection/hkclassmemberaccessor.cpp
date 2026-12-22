@@ -289,12 +289,12 @@ struct D87370Obj
 {
     void* unk00;
     int unk04;
-    int __thiscall hkClass_getParent();
+    int __thiscall hkClass_getParent_2();
 };
 
 // @fnv 0x00d87370
 // pdb: hkClass::getParent | hkClass.obj | fnv360_0822_retail, call_gap, high
-int __thiscall D87370Obj::hkClass_getParent()
+int __thiscall D87370Obj::hkClass_getParent_2()
 {
     return unk04;
 }

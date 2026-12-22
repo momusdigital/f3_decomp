@@ -147,7 +147,7 @@ void C_00acae20::FUN_00acae20_(int a)
 
 struct S_009a9b10 { void __thiscall hkSmallArray_insertAt(int, int, int); void __thiscall hkSmallArray_insertAt_2(int, int); };
 struct S_009b2b40 { void __thiscall FUN_009b2a80(int, int, int); void __thiscall FUN_009b2b40(int, int); };
-struct S_00a923c0 { void __thiscall hkArray_insertAt(int, int, int); void __thiscall FUN_00a923c0(int, int); };
+struct S_00a923c0 { void __thiscall hkArray_insertAt_3(int, int, int); void __thiscall FUN_00a923c0(int, int); };
 
 // pdb: hkSmallArray<struct hkConstraintInternal>::insertAt | hkpWorldConstraintUtil.obj | tesv_win, call_gap, low
 // name: medium confidence, the symbol link and a separate reading agree
@@ -165,7 +165,7 @@ void S_009b2b40::FUN_009b2b40(int a, int b)
 // pdb: hkArrayBase<struct hkpBallSocketChainData::ConstraintInfo>::_insertAt | hkpConstraintChainUtil.obj | tesv_win, call_gap, low
 void S_00a923c0::FUN_00a923c0(int a, int b)
 {
-    this->hkArray_insertAt(a, b, 1);
+    this->hkArray_insertAt_3(a, b, 1);
 }
 
 // ---- family f086
@@ -180,7 +180,7 @@ void __cdecl hkpBvAgent_staticGetPenetrations(int, int, int, L_009d4160*);
 
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::staticGetPenetrations | hkpMultiSphereTriangleAgent.obj | fnv360_0822_retail, objrun, high
 // pdb params: bodyA, bodyB, input, collector
-void hkpSymmetricAgentLinearCast_staticGetPenetrations(int a1, int a2, int a3, int a4)
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_6(int a1, int a2, int a3, int a4)
 {
     L_009c1aa0 l;
     l.b = 0;
@@ -191,7 +191,7 @@ void hkpSymmetricAgentLinearCast_staticGetPenetrations(int a1, int a2, int a3, i
 
 // pdb: hkpSymmetricAgentLinearCast<hkpCapsuleTriangleAgent>::staticGetPenetrations | hkpCapsuleTriangleAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void hkpSymmetricAgentLinearCast_staticGetPenetrations_2(int a1, int a2, int a3, int a4)
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_7(int a1, int a2, int a3, int a4)
 {
     L_009c4520 l;
     l.b = 0;
@@ -202,7 +202,7 @@ void hkpSymmetricAgentLinearCast_staticGetPenetrations_2(int a1, int a2, int a3,
 
 // pdb: hkpSymmetricAgentLinearCast<hkpBvAgent>::staticGetPenetrations | hkpBvAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void hkpSymmetricAgentLinearCast_staticGetPenetrations_3(int a1, int a2, int a3, int a4)
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_13(int a1, int a2, int a3, int a4)
 {
     L_009d4160 l;
     l.b = 0;

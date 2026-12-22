@@ -98,8 +98,7 @@ void NiD3DPass::CreateD3DPass(NiPointer<NiD3DPass>& output)
 }
 
 // @fnv 0x00e80190
-// pdb: NiPointer<NiD3DPass>::operator= | ShadowLightShader.obj | fnv360_0822_debug, call_seq, medium
-// pdb params: pObject
+// name: inferred, medium confidence: NiD3DPass::ReturnPassToPool
 void NiD3DPass::DestroyPass()
 {
     if (!m_bHasBeenApplied)
@@ -685,11 +684,11 @@ struct S
 {
     int vfptr;
     void* ptr;
-    void* NiTArray_ScalarDeletingDestructor(unsigned int);
+    void* NiTArray_ScalarDeletingDestructor_23(unsigned int);
 };
 // @fnv 0x00e7fe70
 // name: inferred, medium confidence: NiTArray<NiTexturingProperty::ShaderMap *>::ScalarDeletingDestructor
-void* S::NiTArray_ScalarDeletingDestructor(unsigned int auiFlags)
+void* S::NiTArray_ScalarDeletingDestructor_23(unsigned int auiFlags)
 {
     void* tmp = ptr;
     vfptr = (int)&DAT_010ef35c;
@@ -854,14 +853,14 @@ struct TexArray_e7fd20
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetSize_5(unsigned int uiMaxSize);
 };
 
 // Resizes the array to uiMaxSize: releases entries above the new size, reallocates the base, copies existing entries and clears the rest.
 // @fnv 0x00e7fd20
 // pdb: NiTArray<NiPointer<NiD3DTextureStage>,NiTNewInterface<NiPointer<NiD3DTextureStage> > >::SetSize | NiD3DPass.obj | fnv360_1110_retail, objrun, medium
 // pdb params: uiMaxSize
-void TexArray_e7fd20::NiTArray_SetSize(unsigned int uiMaxSize)
+void TexArray_e7fd20::NiTArray_SetSize_5(unsigned int uiMaxSize)
 {
     if (uiMaxSize == m_usMaxSize)
         return;

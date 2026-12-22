@@ -23,18 +23,18 @@ void FUN_00d58d60_t::hkpConvexVerticesShape_getFirstVertex(float* out)
 
 struct FUN_00d591d0_class : public hkpConvexVerticesShape
 {
-    void hkpConvexVerticesShape_getAabbImpl(void*, float, int);
+    void hkpConvexVerticesShape_getAabbImpl_2(void*, float, int);
 };
 
-void __cdecl hkAabbUtil_calcAabb(void*, void*, void*, float, int);
+void __cdecl hkAabbUtil_calcAabb_3(void*, void*, void*, float, int);
 
 // Transforms the local AABB (half extents and centre) to world space, grown by the radius plus the tolerance.
 // @fnv 0x00d591d0
 // pdb: hkpConvexVerticesShape::getAabbImpl | hkpConvexVerticesShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: localToWorld, tolerance, out
-void FUN_00d591d0_class::hkpConvexVerticesShape_getAabbImpl(void* a, float afDelta, int c)
+void FUN_00d591d0_class::hkpConvexVerticesShape_getAabbImpl_2(void* a, float afDelta, int c)
 {
-    hkAabbUtil_calcAabb(a, &m_kAabbHalfExtents, &m_kAabbCenter, m_fSphereRadius + afDelta, c);
+    hkAabbUtil_calcAabb_3(a, &m_kAabbHalfExtents, &m_kAabbCenter, m_fSphereRadius + afDelta, c);
 }
 
 struct Vec4 { float x, y, z, w; };

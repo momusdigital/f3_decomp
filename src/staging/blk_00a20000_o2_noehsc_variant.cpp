@@ -2916,7 +2916,7 @@ template <class T> class NiTObjectArrayE2E7
     {
         return m_pBase[uiIndex];
     }
-    __declspec(noalias) T NiTMapBase_RemoveAt(unsigned int uiIndex);  // RemoveAtAndFill
+    __declspec(noalias) T NiTMapBase_RemoveAt_2(unsigned int uiIndex);  // RemoveAtAndFill
 };
 
 template <class T> class NiTPrimitiveSetE2E7
@@ -3021,7 +3021,7 @@ void SeqMgrE2E7::NiControllerManager_RemoveSequence(SeqE2E7* pkSequence, NiPoint
         NiPointer<SeqE2E7> pListSequence = m_kSequences.GetAt(ui);
         if (pListSequence == pkSequence)
         {
-            m_kSequences.NiTMapBase_RemoveAt(ui);
+            m_kSequences.NiTMapBase_RemoveAt_2(ui);
 
             NiTMapIteratorE2E7 kIter = m_kPointerMap.GetFirstPos();
             while (kIter)

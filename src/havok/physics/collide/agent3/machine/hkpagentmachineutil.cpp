@@ -163,12 +163,12 @@ struct Sub60
 };
 
 // Receiver of the final call, an object whose non-virtual member
-// ActorMover_SetGoal_2 (thiscall: receiver in ecx, args int/float/ptr on the stack,
+// ActorMover_SetGoal_3 (thiscall: receiver in ecx, args int/float/ptr on the stack,
 // callee cleans) is called from this function. Declared only, so /O2 keeps
 // the call instead of inlining it.
 struct R184
 {
-    int ActorMover_SetGoal_2(int a1, float a2, void* a3);
+    int ActorMover_SetGoal_3(int a1, float a2, void* a3);
 };
 
 // Stand-in for the object this function operates on. Named fields at every
@@ -284,7 +284,7 @@ int S6f8ab0::Actor_SetPathfindingGoal_2(int a1, float a2, void* a3)
 {
     if (a3 == 0)
         a3 = this->f60->Slot250(this);
-    return this->f184->ActorMover_SetGoal_2(a1, a2, a3);
+    return this->f184->ActorMover_SetGoal_3(a1, a2, a3);
 }
 
 }   // namespace f3m_006f8ab0

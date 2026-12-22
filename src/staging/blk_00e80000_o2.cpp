@@ -139,7 +139,7 @@ int __thiscall FUN_00e8aa40_Class::NiDX9SourceCubeMapData_VectorDeletingDestruct
 // @fnv 0x00e8b490
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,CombatThreat *> >,unsigned int,CombatThreat *>::SetValue | CombatThreatMap.obj | fnv360_0822_retail, vtable, high
 // pdb params: pkItem, key, val
-void __stdcall NiTMapBase_SetValue(int* paiValues, int iFirst, int iSecond)
+void __stdcall NiTMapBase_SetValue_10(int* paiValues, int iFirst, int iSecond)
 {
     paiValues[1] = iFirst;
     paiValues[2] = iSecond;
@@ -273,13 +273,13 @@ void NiD3DShaderFactory::FUN_00e87ab0()
 }
 
 struct FUN_00e87af0_This {
-    void __thiscall NiD3DShaderFactory_SetRenderer(void* renderer);
+    void __thiscall NiD3DShaderFactory_SetRenderer_2(void* renderer);
 };
 // @fnv 0x00e87af0
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiD3DShaderFactory::SetRenderer | NiD3DShaderFactory.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: pkRenderer
-void __thiscall FUN_00e87af0_This::NiD3DShaderFactory_SetRenderer(void* renderer)
+void __thiscall FUN_00e87af0_This::NiD3DShaderFactory_SetRenderer_2(void* renderer)
 {
     *(void**)((char*)this + 0x10fc) = renderer;
     if (renderer) {
@@ -900,7 +900,7 @@ struct FUN_00e8f800_Class {
     char m_auiShapeKeys[4];
     void* m_data;
 
-    void* __thiscall NiTMapBase_ScalarDeletingDestructor_2(bool deleting);
+    void* __thiscall NiTMapBase_ScalarDeletingDestructor_89(bool deleting);
 };
 
 extern unsigned char DAT_010f02b0[];
@@ -912,7 +912,7 @@ void __cdecl _NiFree(void* p);
 // @fnv 0x00e8f800
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,char const *,NiD3DShaderProgramCreator *>::`scalar deleting destructor' | NiD3DShaderProgramFactory.obj | fnv360_0721_beta, objrun_open, low
-void* __thiscall FUN_00e8f800_Class::NiTMapBase_ScalarDeletingDestructor_2(bool deleting)
+void* __thiscall FUN_00e8f800_Class::NiTMapBase_ScalarDeletingDestructor_89(bool deleting)
 {
     m_vptr = DAT_010f02d0;
     reinterpret_cast<NiTMapBaseStub*>(this)->RemoveAll();
@@ -1197,13 +1197,13 @@ struct FUN_00e94850_Class {
     int m_auiShapeKeys;
     void* m_data;
 
-    int* __thiscall NiTMapBase_ScalarDeletingDestructor_4(int deleting);
+    int* __thiscall NiTMapBase_ScalarDeletingDestructor_95(int deleting);
 };
 
 // @fnv 0x00e94850
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,char const *,NiControllerSequence *>::`scalar deleting destructor' | NiControllerManager.obj | fnv360_0721_beta, objrun_open, low
-int* __thiscall FUN_00e94850_Class::NiTMapBase_ScalarDeletingDestructor_4(int deleting)
+int* __thiscall FUN_00e94850_Class::NiTMapBase_ScalarDeletingDestructor_95(int deleting)
 {
     m_ppVirtualMethodTable = &DAT_010f0fb4;
     reinterpret_cast<NiTMapBaseStub*>(this)->RemoveAll();
@@ -8365,7 +8365,7 @@ struct Target {
 struct F3TargetIface
 {
     void* FUN_004d4210();
-    void NiTMapBase_GetNext_2(Item** node, Key** key, Value** value);
+    void NiTMapBase_GetNext_7(Item** node, Key** key, Value** value);
 };
 struct F3Lock
 {
@@ -8393,7 +8393,7 @@ void Target::NiDX9LightManager_Destructor()
  while(count) {
   struct F3Locals { Item* node; Key* key; Value* value; } l;
   l.node=(Item*)((F3TargetIface*)this)->FUN_004d4210();
-  ((F3TargetIface*)this)->NiTMapBase_GetNext_2(&l.node, &l.key, &l.value);
+  ((F3TargetIface*)this)->NiTMapBase_GetNext_7(&l.node, &l.key, &l.value);
   Key* key=*(Key* const volatile*)&l.key;
   ((NiTMapBase*)this)->RemoveAt((const char*)key);
   Value* value=*(Value* const volatile*)&l.value;
@@ -8805,7 +8805,7 @@ FUN_00e8ead0::FUN_00e8ead0()
 }  // namespace fnv_00e8ead0
 
 namespace fnv_00e8f7c0 {
-// Candidate: NiTMapBase_ScalarDeletingDestructor — release/destructor-like routine for a render-object class.
+// Candidate: NiTMapBase_ScalarDeletingDestructor_17 — release/destructor-like routine for a render-object class.
 // Stores the class vtable, calls two module-level helpers, and optionally
 // unregisters the object from the global registry object at DAT_011f6238.
 
@@ -8825,12 +8825,12 @@ struct FUN_00e8f7c0_Class {
     char m_auiShapeKeys[4];
     void* m_data;
 
-    void* NiTMapBase_ScalarDeletingDestructor(unsigned char deleting);
+    void* NiTMapBase_ScalarDeletingDestructor_17(unsigned char deleting);
 };
 
 // @fnv 0x00e8f7c0
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,TESObjectREFR *> >,unsigned int,TESObjectREFR *>::`scalar deleting destructor' | BGSLoadedReferenceCollection.obj | fnv360_0822_retail, vtable, medium
-void* FUN_00e8f7c0_Class::NiTMapBase_ScalarDeletingDestructor(unsigned char deleting)
+void* FUN_00e8f7c0_Class::NiTMapBase_ScalarDeletingDestructor_17(unsigned char deleting)
 {
     m_vptr = (void*)&DAT_010f02b0;
     NiTMapBase_RemoveAll();
@@ -9027,12 +9027,12 @@ struct FUN_00e94810_cls {
 
     void BaseCleanup();
 
-    FUN_00e94810_cls* NiTMapBase_ScalarDeletingDestructor_3(unsigned int acFlags);
+    FUN_00e94810_cls* NiTMapBase_ScalarDeletingDestructor_23(unsigned int acFlags);
 };
 
 // @fnv 0x00e94810
 // pdb: NiTMapBase<DFALL<NiTMapItem<NiAVObject *,TESObjectCELL::QUEUED_ATTACH> >,NiAVObject *,TESObjectCELL::QUEUED_ATTACH>::`scalar deleting destructor' | TESObjectCELL.obj | fnv360_0822_retail, vtable, medium
-FUN_00e94810_cls* FUN_00e94810_cls::NiTMapBase_ScalarDeletingDestructor_3(unsigned int acFlags)
+FUN_00e94810_cls* FUN_00e94810_cls::NiTMapBase_ScalarDeletingDestructor_23(unsigned int acFlags)
 {
     m_vptr = (int)&DAT_010c4cf8;
     BaseCleanup();
@@ -10180,7 +10180,7 @@ FUN_00e881a0::FUN_00e881a0(void* renderer)
     int& firstSlot = m_10f0; firstSlot = 0;
     m_10f8 = 0;
     m_10fc = 0;
-    ((FUN_00e87af0_This*)this)->NiD3DShaderFactory_SetRenderer(r);
+    ((FUN_00e87af0_This*)this)->NiD3DShaderFactory_SetRenderer_2(r);
 
     m_0c = 0;
     m_10 = 1;
@@ -10667,11 +10667,11 @@ struct StageArray {
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void NiTArray_SetSize(unsigned int size) throw();
+    void NiTArray_SetSize_5(unsigned int size) throw();
     void Set(unsigned int index, const StagePtr& obj) throw();
     void SetAtGrow(unsigned int index, const StagePtr& obj) {
         if (index >= m_usMaxSize)
-            NiTArray_SetSize(index + m_usGrowBy);
+            NiTArray_SetSize_5(index + m_usGrowBy);
         Set(index, obj);
     }
 };
@@ -11651,7 +11651,7 @@ struct FUN_00e93470_Class {
     unsigned int m_field08;
     unsigned int m_field0c;
     unsigned char m_copyText;
-    void __thiscall NiTStringTemplateMap_SetValue(FUN_00e93470_Output* out, const char* text, unsigned int data);
+    void __thiscall NiTStringTemplateMap_SetValue_2(FUN_00e93470_Output* out, const char* text, unsigned int data);
 };
 extern "C" void* __cdecl FUN_00aa1070(unsigned int length);
 extern "C" void __cdecl FUN_00ec65a6(void* destination, unsigned int length, const char* source);
@@ -11659,7 +11659,7 @@ extern "C" void __cdecl FUN_00ec65a6(void* destination, unsigned int length, con
 // @fnv 0x00e93470
 // pdb: NiTStringTemplateMap<NiTMap<char const *,IDLE_ANIM_ROOT *>,IDLE_ANIM_ROOT *>::SetValue | TESIdleManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkItem, pcKey, val
-void FUN_00e93470_Class::NiTStringTemplateMap_SetValue(FUN_00e93470_Output* out, const char* text, unsigned int data)
+void FUN_00e93470_Class::NiTStringTemplateMap_SetValue_2(FUN_00e93470_Output* out, const char* text, unsigned int data)
 {
     if (m_copyText) {
         const unsigned int length = (unsigned int)strlen(text) + 1;

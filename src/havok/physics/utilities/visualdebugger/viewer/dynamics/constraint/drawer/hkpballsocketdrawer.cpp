@@ -34,7 +34,7 @@ struct Body
 struct Vec
 {
     hkVector4 v;
-    void hkVector4_setTransformedPos_3(const void* m, const hkVector4& p);
+    void hkVector4_setTransformedPos_2(const void* m, const hkVector4& p);
 };
 struct Sub
 {

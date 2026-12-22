@@ -150,15 +150,15 @@ struct FUN_00a62a40_this
     void AppendString(StrArr*);
 };
 extern char const* const g_011f4408_arg1;
-char* __cdecl NiGetViewerString_4(char const*);
-// Appends the string returned by NiGetViewerString_4(g_011f4408_arg1) to pkStrings, growing the array if it is full.
+char* __cdecl _FUN_00a7d330(char const*);
+// Appends the string returned by _FUN_00a7d330(g_011f4408_arg1) to pkStrings, growing the array if it is full.
 // @fnv 0x00a5d850
 // pdb: NiSourceCubeMap::GetViewerStrings | NiSourceCubeMap.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
 void FUN_00a62a40_this::AppendString(StrArr* pkStrings)
 {
     NiSourceTexture_GetViewerStrings(pkStrings);
-    char* pcStr = NiGetViewerString_4(g_011f4408_arg1);
+    char* pcStr = _FUN_00a7d330(g_011f4408_arg1);
     unsigned int uiSize = pkStrings->GetSize();
     if (uiSize >= pkStrings->GetMaxSize())
         pkStrings->SetSize(uiSize + pkStrings->GetGrowBy());

@@ -343,7 +343,7 @@ struct AgentBase
 
 struct Agent : AgentBase
 {
-    void InitHkClass_hkMotionState_4(int a, int b, int c, Simplex* s);
+    void InitHkClass_hkMotionState_9(int a, int b, int c, Simplex* s);
 };
 
 }  // namespace fnv_00d32850
@@ -357,7 +357,7 @@ struct SortPair
 // @fnv 0x00d36520
 // pdb: hkAlgorithm::quickSortRecursive<hkShapeKeyPair,hkAlgorithm::less<hkShapeKeyPair> > | hkpCollectionCollectionAgent3.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: pArr, d, h, cmpLess
-extern "C" void hkAlgorithm_quickSortRecursive(SortPair* arr, int lo, int hi, unsigned int extra)
+extern "C" void hkAlgorithm_quickSortRecursive_9(SortPair* arr, int lo, int hi, unsigned int extra)
 {
     int i;
     int j;
@@ -394,7 +394,7 @@ extern "C" void hkAlgorithm_quickSortRecursive(SortPair* arr, int lo, int hi, un
         } while (i <= j);
         if (lo < j)
         {
-            hkAlgorithm_quickSortRecursive(arr, lo, j, extra);
+            hkAlgorithm_quickSortRecursive_9(arr, lo, j, extra);
         }
         if (i >= hi)
         {

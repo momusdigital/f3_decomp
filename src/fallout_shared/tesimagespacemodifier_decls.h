@@ -263,7 +263,7 @@ class ImageSpaceManager
     void ImageSpaceManager_ApplyMotionBlurStrengthParamModifierWeather(float);
     void AddDoubleVision(float);
     void SetRadialBlurParameters(float, float, float, float, float, const NiPoint2&);
-    void ImageSpaceManager_ApplyRadialBlurParamModifier(float, float, float, float, float, const NiBound&);
+    void ImageSpaceManager_ApplyRadialBlurParamModifier_2(float, float, float, float, float, const NiBound&);
     void SetDepthOfFieldParameters(float, unsigned int, float, float, float);
     void SetDistanceEffect(float, unsigned int, float, const NiBound&);
     void FUN_00b8b6e0(float, float, float, float, float, const NiPoint2&);

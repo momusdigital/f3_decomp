@@ -206,13 +206,13 @@ struct Holder : BaseA
     void AppendString(StrArr*);
 };
 extern char const* const g_012024b8_arg1;
-char* NiGetViewerString_4(char const*);
-// Calls the base handler, then appends the string returned by NiGetViewerString_4 to pkStrings, growing it by mE when mA has reached m8.
+char* _FUN_00a7d330(char const*);
+// Calls the base handler, then appends the string returned by _FUN_00a7d330 to pkStrings, growing it by mE when mA has reached m8.
 // @fnv 0x00a71e70
 void Holder::AppendString(StrArr* pkStrings)
 {
     FUN_00a897c0(pkStrings);
-    char* tmp = NiGetViewerString_4(g_012024b8_arg1);
+    char* tmp = _FUN_00a7d330(g_012024b8_arg1);
     unsigned int sz = pkStrings->mA;
     if (sz >= pkStrings->m8)
         pkStrings->SetSize(sz + pkStrings->mE);

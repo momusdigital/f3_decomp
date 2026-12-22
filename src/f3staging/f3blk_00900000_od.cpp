@@ -123,7 +123,7 @@ namespace f3m_0090a3a0 {
 namespace gizmo90a3a0 {
 struct __declspec(align(16)) Vec4 {
     float x, y, z, w;
-    void hkVector4_setTransformedPos_2(void* matrix, const Vec4* source);
+    void hkVector4_setTransformedPos_3(void* matrix, const Vec4* source);
 };
 struct AxisRenderer {
     void hkDebugDisplay_displayArrow(const Vec4* start, const Vec4* delta, unsigned int color, int mode);
@@ -143,25 +143,25 @@ void AxisRenderer::hkDebugDisplay_displayFrame(void* matrix, float scale, int mo
     input.z = 0.0f;
     input.y = 0.0f;
     input.x = 0.0f;
-    origin.hkVector4_setTransformedPos_2(matrix, &input);
+    origin.hkVector4_setTransformedPos_3(matrix, &input);
 
     input.x = scale;
     input.y = 0.0f;
     input.z = 0.0f;
     input.w = 0.0f;
-    xAxis.hkVector4_setTransformedPos_2(matrix, &input);
+    xAxis.hkVector4_setTransformedPos_3(matrix, &input);
 
     input.x = 0.0f;
     input.y = scale;
     input.z = 0.0f;
     input.w = 0.0f;
-    yAxis.hkVector4_setTransformedPos_2(matrix, &input);
+    yAxis.hkVector4_setTransformedPos_3(matrix, &input);
 
     input.x = 0.0f;
     input.y = 0.0f;
     input.z = scale;
     input.w = 0.0f;
-    zAxis.hkVector4_setTransformedPos_2(matrix, &input);
+    zAxis.hkVector4_setTransformedPos_3(matrix, &input);
 
     xDelta.x = xAxis.x - origin.x;
     xDelta.y = xAxis.y - origin.y;
@@ -591,7 +591,7 @@ struct StreamCtor {
     StreamCtor* FUN_00923070(char*,int);
     StreamCtor* hkOstream_OperatorShiftLeft_3(const char*);
     StreamCtor* hkOstream_OperatorShiftLeft_4(int);
-    StreamCtor* hkOstream_OperatorShiftLeft(int);
+    StreamCtor* hkOstream_OperatorShiftLeft_5(int);
     void FUN_00943a60();
 };
 struct ErrorCtor {
@@ -773,7 +773,7 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
         stream.hkOstream_OperatorShiftLeft_3(DAT_00e34e6c)
               ->hkOstream_OperatorShiftLeft_4(0xc544)
               ->hkOstream_OperatorShiftLeft_3(DAT_00e34e90)
-              ->hkOstream_OperatorShiftLeft(version)
+              ->hkOstream_OperatorShiftLeft_5(version)
               ->hkOstream_OperatorShiftLeft_3(DAT_00e34eb0);
         DAT_010f3364->report(3,0x53c94b42,(char*)buffer,DAT_00e34e54,0xa50);
         stream.FUN_00943a60();

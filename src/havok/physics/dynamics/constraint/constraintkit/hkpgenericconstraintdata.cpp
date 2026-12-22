@@ -235,7 +235,7 @@ struct BridgeAtom
     void* constraintData;
     BridgeAtom() : type(1)
     {}
-    void hkpBridgeConstraintAtom_init(FUN_00d50c90* parent);
+    void hkpBridgeConstraintAtom_init_2(FUN_00d50c90* parent);
 };
 template <class T> struct ConstraintArray
 {
@@ -271,7 +271,7 @@ struct FUN_00d50c90 : ReferenceFields
 FUN_00d50c90::FUN_00d50c90()
 {
     *(int*)&scheme.info.m_iSchemaByteSize += 16;
-    atom.hkpBridgeConstraintAtom_init(this);
+    atom.hkpBridgeConstraintAtom_init_2(this);
 }
 
 struct S00d50e10_Rows
@@ -350,9 +350,9 @@ struct SolverStateD510
 
 void __cdecl hkInternalConstraintUtils_calcRelativeAngle(const hkVector4D510* pkLinA, const hkVector4D510* pkAngA, const hkVector4D510* pkLinB,
                           const hkVector4D510* pkAngB, hkVector4D510* pkJac, float* pfOut);
-void __cdecl hk1dAngularLimitBuildJacobian(const SolverInfoD510* pkInfo, void* pvA, void* pvB);
+void __cdecl hk1dAngularLimitBuildJacobian_2(const SolverInfoD510* pkInfo, void* pvA, void* pvB);
 
-// Reads two indices from ppSchema, computes a Jacobian via hkInternalConstraintUtils_calcRelativeAngle, stores it with two floats from ppData, and calls hk1dAngularLimitBuildJacobian.
+// Reads two indices from ppSchema, computes a Jacobian via hkInternalConstraintUtils_calcRelativeAngle, stores it with two floats from ppData, and calls hk1dAngularLimitBuildJacobian_2.
 // @fnv 0x00d51060
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpGenericConstraintData::setTwistLimitW | hkpGenericConstraintData.obj | fnv360_0822_retail, objrun_prop, low
@@ -373,7 +373,7 @@ void __stdcall hkpGenericConstraintData_setTwistLimitW(const char** ppSchema, co
     kInfo.m_f0 = pVector4[0];
     *ppData = pVector4 + 4;
     kInfo.m_f1 = pVector4[1];
-    hk1dAngularLimitBuildJacobian(&kInfo, pvA, pvB);
+    hk1dAngularLimitBuildJacobian_2(&kInfo, pvA, pvB);
     pkState->m_numJacobians++;
 }
 
@@ -551,7 +551,7 @@ struct hkAngInfo
     float m_fTau;
 };
 
-extern "C" void hk1dAngularLimitBuildJacobian(hkAngInfo* info, int p1, int p2);
+extern "C" void hk1dAngularLimitBuildJacobian_2(hkAngInfo* info, int p1, int p2);
 
 // @f3 0x009de6a0
 struct Vector457 {
@@ -941,7 +941,7 @@ struct VecD506
     {
         v = a.v;
     }
-    void hkVector4_setTransformedPos_3(const void*, const VecD506*);
+    void hkVector4_setTransformedPos_2(const void*, const VecD506*);
 };
 struct FUN_00cdf250_class
 {
@@ -988,7 +988,7 @@ struct ModifierD506
 {
     ModifierVTableD506* vtable;
 };
-extern "C" void hkVector4_setTransformedPos_3();
+extern "C" void hkVector4_setTransformedPos_2();
 typedef void(__thiscall* PivotD506)(VecD506*, const void*, const VecD506*);
 struct InterpreterD506
 {
@@ -996,7 +996,7 @@ struct InterpreterD506
     void FUN_00d50d00(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void hkpGenericConstraintData_constrainAllLinearW(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void FUN_00d50d60(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
-    void InitHkClass_hkConvexPieceMeshShape_4(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
+    void InitHkClass_hkConvexPieceMeshShape_10(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void FUN_00d51100(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void FUN_00d51170(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void FUN_00d50ec0(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
@@ -1004,7 +1004,7 @@ struct InterpreterD506
     void hkpGenericConstraintData_setAngularMotorW(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void hkpGenericConstraintData_setLinearMotorW(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
     void hkpGenericConstraintData_setAngularFrictionW(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
-    void InitHkClass_hkxTextureInplace_4(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
+    void InitHkClass_hkxTextureInplace_15(int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*, InputD506*, void*);
 };
 typedef void(__thiscall* HandlerD506)(InterpreterD506*, int**, VecD506**, hkpGenericConstraintDataScheme*, StateD506*,
                                       InputD506*, void*);

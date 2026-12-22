@@ -643,8 +643,7 @@ extern StagePool* DAT_0126f6cc;
 
 // Gets a StageReturn from DAT_0126f6cc, marks it, and refcount-swaps it into output, releasing the previous one.
 // @fnv 0x00e7edf0
-// pdb: NiPointer<NiD3DPass>::operator= | NiD3DPass.obj | fnv360_0822_retail, call_dedup, medium
-// pdb params: ptr
+// name: inferred, medium confidence: NiD3DTextureStage::CreateNewStage
 void AssignStageFromPool(StageReturn*& output)
 {
     StageReturn* stage = DAT_0126f6cc->Get();
@@ -1845,7 +1844,7 @@ struct ShaderPassTarget
     int unk5C;
     int unk60;
     int unk64;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct PassHolder
 {
@@ -1897,7 +1896,7 @@ ShaderDerived::~ShaderDerived()
     if (p)
     {
         if (--p->unk64 == 0)
-            p->NiPointer_OperatorAssign();
+            p->NiD3DPass_ReturnPassToPool();
         m_akPasses[0].m_pObject = 0;
     }
     DAT_011f9508->FUN_00e75340(this);

@@ -110,12 +110,12 @@ extern int DAT_011b5dbc;
 struct Buffer569 {char* data;int size;unsigned int capacity;};
 struct Writer569 {
     int unk00,unk04,unk08,unk0c;
-    void hkDisplaySerializeOStream_Constructor_2(Buffer569*);
+    void hkDisplaySerializeOStream_Constructor(Buffer569*);
     void hkOArchive_write8u_2(int);
     void hkOArchive_write32(unsigned int);
     void hkOArchive_write16u(int);
     void hkOArchive_writeRaw(const void*,int);
-    void hkDisplaySerializeOStream_Constructor(const char*);
+    void hkDisplaySerializeOStream_Constructor_2(const char*);
     void FUN_009ee850();
 };
 struct Heap569 {void hkThreadMemory_deallocateChunk(void*,unsigned int,int);};
@@ -130,14 +130,14 @@ int __cdecl WriteCompilerInfo(const char* name){
     Buffer569 buffer;
     buffer.data=0;buffer.size=0;buffer.capacity=0x80000000;
     Writer569 output;
-    output.hkDisplaySerializeOStream_Constructor_2(&buffer);
+    output.hkDisplaySerializeOStream_Constructor(&buffer);
     output.hkOArchive_write8u_2(0x90);
     output.hkOArchive_write32(DAT_01063010);output.hkOArchive_write32(DAT_0106300c);
     int size=hkString_strLen_2(&DAT_00e8097c);
     if(size>65535)size=65535;
     output.hkOArchive_write16u(size);output.hkOArchive_writeRaw(&DAT_00e8097c,size);
     Writer569 file;
-    file.hkDisplaySerializeOStream_Constructor(name);file.hkOArchive_write32(buffer.size);file.hkOArchive_writeRaw(buffer.data,buffer.size);
+    file.hkDisplaySerializeOStream_Constructor_2(name);file.hkOArchive_write32(buffer.size);file.hkOArchive_writeRaw(buffer.data,buffer.size);
     file.FUN_009ee850();output.FUN_009ee850();
     if((buffer.capacity & 0x80000000u)==0){
         unsigned int capacity=buffer.capacity & 0x3fffffff;

@@ -568,9 +568,9 @@ class FUN_00a49bb0_cls
 
 extern "C" unsigned int DAT_011f3f70;
 unsigned int __cdecl NiGetViewerString_2(unsigned int v);
-unsigned int __cdecl NiGetViewerString(const char* name, unsigned int v);
+unsigned int __cdecl NiGetViewerString_11(const char* name, unsigned int v);
 
-// Appends three values to list: a value derived from DAT_011f3f70, the result of NiPoint3_GetViewerString("m_kPoint3Value"), and NiGetViewerString("m_spPoint3Data", m_val18).
+// Appends three values to list: a value derived from DAT_011f3f70, the result of NiPoint3_GetViewerString("m_kPoint3Value"), and NiGetViewerString_11("m_spPoint3Data", m_val18).
 // @fnv 0x00a49bb0
 // pdb: NiPoint3Interpolator::GetViewerStrings | NiPoint3Interpolator.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
@@ -600,7 +600,7 @@ void FUN_00a49bb0_cls::AppendPoint3Fields(StrArrList* list)
     }
 
     unsigned int v18 = m_val18;
-    value = NiGetViewerString("m_spPoint3Data", v18);
+    value = NiGetViewerString_11("m_spPoint3Data", v18);
     {
         unsigned int count = list->count;
         if (count >= list->cap)

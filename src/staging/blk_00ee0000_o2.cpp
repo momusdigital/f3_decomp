@@ -259,13 +259,13 @@ void __cdecl FUN_00ee6dda()
     __imp__D3DXMatrixInverse();
 }
 
-// D3DXCreateBuffer: 6-byte 'jmp [IAT]' forwarder to d3dx9_38 D3DXMatrixMultiply (stdcall, 3 args).
+// D3DXCreateBuffer_2: 6-byte 'jmp [IAT]' forwarder to d3dx9_38 D3DXMatrixMultiply (stdcall, 3 args).
 extern "C" __declspec(dllimport) void* __stdcall D3DXMatrixMultiply(void* pOut, const void* pM1, const void* pM2);
 
 // @fnv 0x00ee6de0
 // pdb: D3DXCreateBuffer | cbuffer.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: cBytes, ppBuffer
-void* __stdcall D3DXCreateBuffer(void* pOut, const void* pM1, const void* pM2)
+void* __stdcall D3DXCreateBuffer_2(void* pOut, const void* pM1, const void* pM2)
 {
     return D3DXMatrixMultiply(pOut, pM1, pM2);
 }
@@ -285,13 +285,13 @@ int __stdcall FUN_00ee6de6(void* pDestSurface, const void* pDestPalette, const v
                                       ColorKey);
 }
 
-// D3DXGetShaderConstantTable: 6-byte jmp [IAT] stub forwarding to stdcall d3dx9_38 D3DXVec3Normalize.
+// D3DXGetShaderConstantTable_2: 6-byte jmp [IAT] stub forwarding to stdcall d3dx9_38 D3DXVec3Normalize.
 extern "C" __declspec(dllimport) void* __stdcall D3DXVec3Normalize(void* pOut, const void* pV);
 
 // @fnv 0x00ee6dec
 // pdb: D3DXGetShaderConstantTable | d3dx9shader.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: pFunction, ppConstantTable
-void* __stdcall D3DXGetShaderConstantTable(void* pOut, const void* pV)
+void* __stdcall D3DXGetShaderConstantTable_2(void* pOut, const void* pV)
 {
     return D3DXVec3Normalize(pOut, pV);
 }
@@ -329,7 +329,7 @@ extern "C" __declspec(dllimport) D3DXMATRIX* __stdcall D3DXMatrixMultiplyTranspo
 // @fnv 0x00ee6dfe
 // pdb: D3DXAssembleShaderFromFileA | d3dx9shader.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: pSrcFile, pDefines, pInclude, Flags, ppShader, ppErrorMsgs
-D3DXMATRIX* __stdcall D3DXAssembleShaderFromFileA(D3DXMATRIX* output, const D3DXMATRIX* first, const D3DXMATRIX* second)
+D3DXMATRIX* __stdcall D3DXAssembleShaderFromFileA_2(D3DXMATRIX* output, const D3DXMATRIX* first, const D3DXMATRIX* second)
 {
     return D3DXMatrixMultiplyTranspose(output, first, second);
 }

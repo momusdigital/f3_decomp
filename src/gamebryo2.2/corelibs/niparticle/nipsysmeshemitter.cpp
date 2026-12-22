@@ -137,7 +137,7 @@ struct NiPSysMeshEmitter : NiPSysEmitter
     char _pad_4[0x50];
     struct GeomEmitterArray
     {
-        void NiTArray_SetSize(unsigned int);
+        void NiTArray_SetSize_6(unsigned int);
     } m_kGeometryEmitters;
     void NiPSysMeshEmitter_AddGeometryEmitter(NiGeometry*);
     void NiPSysMeshEmitter_LinkObject(NiStream&);
@@ -152,7 +152,7 @@ void NiPSysMeshEmitter::NiPSysMeshEmitter_LinkObject(NiStream& kStream)
     NiGeometry* pkChild;
     if (uiSize != 0)
     {
-        m_kGeometryEmitters.NiTArray_SetSize(uiSize);
+        m_kGeometryEmitters.NiTArray_SetSize_6(uiSize);
         for (i = 0; i < uiSize; i++)
         {
             pkChild = (NiGeometry*)kStream.GetLoadedObject();
@@ -649,7 +649,7 @@ struct NiPoint3b
 struct M_004b4500
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    NiPoint3b NiMatrix3_OperatorMultiply_3(const NiPoint3b* v);
+    NiPoint3b NiMatrix3_OperatorMultiply_2(const NiPoint3b* v);
 };
 struct NiTransform
 {
@@ -700,7 +700,7 @@ void MeshEmitter_c1cf50::ComputeEmitterParticleTransform(NiAVObject* geometry, N
     switch (velocityMode)
     {
     case 0:
-        arVelocity = transform.rotation.NiMatrix3_OperatorMultiply_3(&arVelocity);
+        arVelocity = transform.rotation.NiMatrix3_OperatorMultiply_2(&arVelocity);
         break;
     case 1:
         arVelocity.x = (GetRandomNumber() * 2.0 / DAT_01029790) - 1.0;
@@ -714,7 +714,7 @@ void MeshEmitter_c1cf50::ComputeEmitterParticleTransform(NiAVObject* geometry, N
         }
         break;
     case 2: {
-        NiPoint3b v = transform.rotation.NiMatrix3_OperatorMultiply_3(&direction);
+        NiPoint3b v = transform.rotation.NiMatrix3_OperatorMultiply_2(&direction);
         float random = (float)(GetRandomNumber() / DAT_01029790);
         float magnitude = speed + speedVariation * (random - DAT_01011588);
         v.FUN_004a0c10();
@@ -734,7 +734,7 @@ struct Vec3_c1f880
 struct Sub54_c1f880
 {
     int unk00;
-    void NiTArray_SetSize(unsigned short arg);
+    void NiTArray_SetSize_6(unsigned short arg);
 };
 
 struct Emit_c1f880
@@ -794,7 +794,7 @@ Emit_c1f880* Emit_c1f880::NiPSysMeshEmitter_CreateClone(unsigned int uiArg)
         pkResult = 0;
     }
     CopyTo(pkResult, uiArg);
-    pkResult->unk54.NiTArray_SetSize(unk5E);
+    pkResult->unk54.NiTArray_SetSize_6(unk5E);
     pkResult->unk74 = unk74;
     pkResult->unk78 = unk78;
     pkResult->vec7C = vec7C;
@@ -1304,7 +1304,7 @@ bool SkinEmitter::GetRandomEmitterParticle(SkinInst* skin, SkinGeometry* geometr
 
 int __cdecl FUN_00ecadb8();
 float __cdecl FUN_00639780();
-void __cdecl NiPoint3_UnitizeVector(NiPoint3*);
+void __cdecl NiPoint3_UnitizeVector_2(NiPoint3*);
 NiPoint3 __cdecl FUN_004a3760(float, const NiPoint3&);
 extern NiPoint3 NiPoint3_ZERO;
 
@@ -1498,7 +1498,7 @@ bool EmitterAccessor::NiPSysMeshEmitter_EmitFromSkinnedEdge(NiSkinInstance* pkSk
     if (this->m_iEmissionDirection == 0)
     {
         NiPoint3 kNormal = ((MyPoint3&)kNorm0 + (MyPoint3&)kNorm1).NiPoint3_OperatorDivide(2.0f);
-        NiPoint3_UnitizeVector(&kNormal);
+        NiPoint3_UnitizeVector_2(&kNormal);
         float fSpeed = ((MyPoint3*)&kMotionVelocity)->FUN_00457990();
         kMotionVelocity = FUN_004a3760(fSpeed, kNormal);
     }
@@ -1570,8 +1570,8 @@ struct NiViewerStringsArray
 };
 
 char* __cdecl NiGetViewerString_2(char*);
-char* __cdecl FUN_00a7d5e0(const char*, const char*);
-char* __cdecl NiGetViewerString_8(const char*, float);
+char* __cdecl NiGetViewerString_12(const char*, const char*);
+char* __cdecl NiGetViewerString_10(const char*, float);
 
 struct Standin_VolumeEmitter
 {
@@ -1637,8 +1637,8 @@ struct EmitterViewerBase
 };
 
 extern const char* DAT_0116ebf8;
-char* __cdecl NiGetViewerString_3(const char* label);
-char* __cdecl NiGetViewerString_7(const char* label, const char* value);
+char* __cdecl FUN_00847b50(const char* label);
+char* __cdecl FUN_00847e70(const char* label, const char* value);
 char* __cdecl FUN_00847dd0(const char* label, float value);
 // pdb: NiPSysMeshEmitter::GetViewerStrings | NiPSysMeshEmitter.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
@@ -1646,7 +1646,7 @@ void MeshEmitter::WriteToViewerStrings(NiViewerStringsArray* pkStrings)
 {
     static_cast<EmitterViewerBase*>(static_cast<void*>(this))->NiPSysEmitter_GetViewerStrings(pkStrings);
 
-    pkStrings->Add(NiGetViewerString_3(DAT_0116ebf8));
+    pkStrings->Add(FUN_00847b50(DAT_0116ebf8));
 
     unsigned int i = 0;
     while (i < GetEmitterObjCount())
@@ -1655,7 +1655,7 @@ void MeshEmitter::WriteToViewerStrings(NiViewerStringsArray* pkStrings)
         if (pkObj)
         {
             const char* pcObjName = pkObj->m_kName;
-            pkStrings->Add(NiGetViewerString_7("Emitter Object", pcObjName));
+            pkStrings->Add(FUN_00847e70("Emitter Object", pcObjName));
         }
         i++;
     }
@@ -1663,38 +1663,38 @@ void MeshEmitter::WriteToViewerStrings(NiViewerStringsArray* pkStrings)
     switch (m_eEmissionType)
     {
     case 0:
-        pkStrings->Add(NiGetViewerString_7("m_eEmissionType", "NI_EMIT_FROM_VERTICES"));
+        pkStrings->Add(FUN_00847e70("m_eEmissionType", "NI_EMIT_FROM_VERTICES"));
         break;
     case 1:
-        pkStrings->Add(NiGetViewerString_7("m_eEmissionType", "NI_EMIT_FROM_FACE_CENTER"));
+        pkStrings->Add(FUN_00847e70("m_eEmissionType", "NI_EMIT_FROM_FACE_CENTER"));
         break;
     case 2:
-        pkStrings->Add(NiGetViewerString_7("m_eEmissionType", "NI_EMIT_FROM_EDGE_CENTER"));
+        pkStrings->Add(FUN_00847e70("m_eEmissionType", "NI_EMIT_FROM_EDGE_CENTER"));
         break;
     case 3:
-        pkStrings->Add(NiGetViewerString_7("m_eEmissionType", "NI_EMIT_FROM_FACE_SURFACE"));
+        pkStrings->Add(FUN_00847e70("m_eEmissionType", "NI_EMIT_FROM_FACE_SURFACE"));
         break;
     case 4:
-        pkStrings->Add(NiGetViewerString_7("m_eEmissionType", "NI_EMIT_FROM_EDGE_SURFACE"));
+        pkStrings->Add(FUN_00847e70("m_eEmissionType", "NI_EMIT_FROM_EDGE_SURFACE"));
         break;
     default:
-        pkStrings->AddAxis(NiGetViewerString_7("m_eEmissionType", "UNKNOWN!!!"));
+        pkStrings->AddAxis(FUN_00847e70("m_eEmissionType", "UNKNOWN!!!"));
         break;
     }
 
     switch (m_eInitVelocityType)
     {
     case 0:
-        pkStrings->Add(NiGetViewerString_7("m_eInitVelocityType", "NI_VELOCITY_USE_NORMALS"));
+        pkStrings->Add(FUN_00847e70("m_eInitVelocityType", "NI_VELOCITY_USE_NORMALS"));
         break;
     case 1:
-        pkStrings->Add(NiGetViewerString_7("m_eInitVelocityType", "NI_VELOCITY_USE_RANDOM"));
+        pkStrings->Add(FUN_00847e70("m_eInitVelocityType", "NI_VELOCITY_USE_RANDOM"));
         break;
     case 2:
-        pkStrings->Add(NiGetViewerString_7("m_eInitVelocityType", "NI_VELOCITY_USE_DIRECTION"));
+        pkStrings->Add(FUN_00847e70("m_eInitVelocityType", "NI_VELOCITY_USE_DIRECTION"));
         break;
     default:
-        pkStrings->Add(NiGetViewerString_7("m_eInitVelocityType", "UNKNOWN!!!"));
+        pkStrings->Add(FUN_00847e70("m_eInitVelocityType", "UNKNOWN!!!"));
         break;
     }
 
@@ -1972,7 +1972,7 @@ struct GeometryRuntimeType
 };
 
 extern GeometryRuntimeType DAT_011f4a48;
-extern "C" void __cdecl NiPoint3_UnitizeVector(MeshPoint* point);
+extern "C" void __cdecl NiPoint3_UnitizeVector_2(MeshPoint* point);
 
 typedef int(__thiscall* GeometryTestFn)(NiGeometry*);
 typedef GeometryRuntimeType*(__thiscall* GeometryRTTIFn)(NiGeometry*);
@@ -2064,7 +2064,7 @@ bool MeshEmitterCandidate::PickEmitterParticle(NiGeometry* geometry, MeshPoint& 
         MeshPoint normal0 = normals[vertex0];
         MeshPoint normal1 = normals[vertex1];
         MeshPoint normal = (normal0 + normal1) * 0.5f;
-        NiPoint3_UnitizeVector(&normal);
+        NiPoint3_UnitizeVector_2(&normal);
         float magnitude = sqrtf(velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z);
         velocity = normal * magnitude;
     }
@@ -2454,7 +2454,7 @@ struct GeometryRuntimeType
 };
 extern GeometryRuntimeType DAT_011f4a48;
 extern const double DAT_01099ee0;
-extern "C" void __cdecl NiPoint3_UnitizeVector(MeshPoint* point);
+extern "C" void __cdecl NiPoint3_UnitizeVector_2(MeshPoint* point);
 typedef int(__thiscall* GeometryTestFn)(NiGeometry*);
 typedef GeometryRuntimeType*(__thiscall* GeometryRTTIFn)(NiGeometry*);
 typedef unsigned short(__thiscall* GetTriangleCountFn)(void*);
@@ -2514,7 +2514,7 @@ bool MeshEmitterCandidate::EmitFromMesh(NiGeometry* geometry, MeshPoint& positio
                 MeshPoint normal2 = normals[vertex2];
                 MeshPoint normalSum = normal0 + normal1 + normal2;
                 MeshPoint normal = normalSum * oneThird;
-                NiPoint3_UnitizeVector(&normal);
+                NiPoint3_UnitizeVector_2(&normal);
                 float magnitude = sqrtf(velocity.x * velocity.x + velocity.y * velocity.y + velocity.z * velocity.z);
                 velocity = normal * magnitude;
             }
@@ -2760,8 +2760,8 @@ struct NiSkinRaw790
 
 struct NiSkinSlot790
 {
-    void __thiscall NiTArray_AddFirstEmpty(NiSkinGeom790** pp);
-    void __thiscall NiTArray_AddFirstEmpty_2(NiSkinGeom790** pp);
+    void __thiscall NiTArray_AddFirstEmpty_3(NiSkinGeom790** pp);
+    void __thiscall NiTArray_AddFirstEmpty_4(NiSkinGeom790** pp);
 };
 
 void* __cdecl NiMemObject_OperatorNew(unsigned int size);
@@ -2783,7 +2783,7 @@ void __thiscall FUN_00c1f790_cls::NiPSysMeshEmitter_AddGeometryEmitter(NiSkinGeo
     {
         NiSkinGeom790* temp = pSkinGeom;
         InterlockedIncrement(&pSkinGeom->m_04);
-        reinterpret_cast<NiSkinSlot790*>(&m_54)->NiTArray_AddFirstEmpty(&temp);
+        reinterpret_cast<NiSkinSlot790*>(&m_54)->NiTArray_AddFirstEmpty_3(&temp);
         if (InterlockedDecrement(&pSkinGeom->m_04) == 0)
         {
             pSkinGeom->v1();
@@ -2827,7 +2827,7 @@ void __thiscall FUN_00c1f790_cls::NiPSysMeshEmitter_AddGeometryEmitter(NiSkinGeo
         {
             InterlockedIncrement(&pSkinObj->m_04);
         }
-        reinterpret_cast<NiSkinSlot790*>(&m_64)->NiTArray_AddFirstEmpty_2(&temp);
+        reinterpret_cast<NiSkinSlot790*>(&m_64)->NiTArray_AddFirstEmpty_4(&temp);
         if (pSkinObj)
         {
             if (InterlockedDecrement(&pSkinObj->m_04) == 0)
@@ -2996,7 +2996,7 @@ bool MeshReconstruction::NiPSysMeshEmitter_EmitFromSkinnedFace(NiSkinInstance* a
         scratch.z = triangle.v1.z + triangle.v0.z;
         AddAccumulator(triangle.accumulator, scratch, triangle.v2);
         reinterpret_cast<MeshVectorOps*>(&triangle.accumulator)->NiPoint3_OperatorDivide(&triangle.v2, DAT_01017718);
-        NiPoint3_UnitizeVector(&triangle.v2);
+        NiPoint3_UnitizeVector_2(&triangle.v2);
         float magnitude = reinterpret_cast<MeshVectorOps*>(&velocity)->FUN_00457990();
         NiPoint3* result = FUN_004a3760(&triangle.accumulator, magnitude, &triangle.v2);
         velocity = *result;

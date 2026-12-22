@@ -560,7 +560,7 @@ void FUN_00a3d410_cls::LoadFromStream(S_a3d410_Stream* pStream)
 extern void* DAT_011f3750;
 
 void* __cdecl NiGetViewerString_2(void* p);
-void* __cdecl NiGetViewerString_7(const char* s, void* p);
+void* __cdecl NiGetViewerString_9(const char* s, void* p);
 
 struct FUN_00a3d490_arr
 {
@@ -570,8 +570,8 @@ struct FUN_00a3d490_arr
     unsigned short m_usElementCount;  // +0xa
     unsigned short unk0c;             // +0xc
     unsigned short m_usGrow;          // +0xe
-    void NiTArray_SetSize_3(unsigned int newCap);
-    void NiTArray_SetAt(unsigned int index, void** item);
+    void NiTArray_SetSize(unsigned int newCap);
+    void NiTArray_SetAt_4(unsigned int index, void** item);
 };
 
 class FUN_00a3d490_cls
@@ -594,17 +594,17 @@ void FUN_00a3d490_cls::NiColorData_GetViewerStrings(FUN_00a3d490_arr* arr)
     unsigned int index = arr->m_usElementCount;
     if (index >= arr->m_usCap)
     {
-        arr->NiTArray_SetSize_3(index + arr->m_usGrow);
+        arr->NiTArray_SetSize(index + arr->m_usGrow);
     }
-    arr->NiTArray_SetAt(index, &item);
+    arr->NiTArray_SetAt_4(index, &item);
 
-    item = NiGetViewerString_7("m_uiNumKeys", m_p08);
+    item = NiGetViewerString_9("m_uiNumKeys", m_p08);
     index = arr->m_usElementCount;
     if (index >= arr->m_usCap)
     {
-        arr->NiTArray_SetSize_3(index + arr->m_usGrow);
+        arr->NiTArray_SetSize(index + arr->m_usGrow);
     }
-    arr->NiTArray_SetAt(index, &item);
+    arr->NiTArray_SetAt_4(index, &item);
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* plAddend);

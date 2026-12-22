@@ -137,7 +137,7 @@ struct C27A30StringArray
 };
 
 extern "C" char* __cdecl NiGetViewerString_2(const char* pcText);
-char* __cdecl NiGetViewerString_8(const char* pcPrefix, float fValue);
+char* __cdecl NiGetViewerString_10(const char* pcPrefix, float fValue);
 
 struct C27A30Base
 {
@@ -174,7 +174,7 @@ void C27A30Object::NiPSysTurbulenceFieldModifier_GetViewerStrings(C27A30StringAr
     C27A30Base::NiPSysFieldModifier_GetViewerStrings(pkStrings);
     char* pcString = NiGetViewerString_2(ms_kRTTI.GetName());
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_8("Frequency", m_fFrequency);
+    pcString = NiGetViewerString_10("Frequency", m_fFrequency);
     pkStrings->Add(pcString);
 }
 

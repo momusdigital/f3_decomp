@@ -3003,7 +3003,7 @@ struct S472750_PtrArrayBase {
     }
     virtual ~S472750_PtrArrayBase() { delete[] m_pBase; }
     static S472750_Ptr* Allocate(unsigned int count);
-    void NiTArray_SetSize(unsigned int maxSize)
+    void NiTArray_SetSize_2(unsigned int maxSize)
     {
         if (maxSize == m_usMaxSize)
             return;
@@ -3032,7 +3032,7 @@ struct S472750_PtrArrayBase {
             m_pBase = 0;
         delete[] saved;
     }
-    void NiTArray_SetAt_4(unsigned int index, const S472750_Ptr& element)
+    void NiTArray_SetAt(unsigned int index, const S472750_Ptr& element)
     {
         if (index >= m_usSize)
         {
@@ -3052,8 +3052,8 @@ struct S472750_PtrArrayBase {
     unsigned int SetAtGrow(unsigned int index, const S472750_Ptr& element)
     {
         if (index >= m_usMaxSize)
-            NiTArray_SetSize(index + m_usGrowBy);
-        NiTArray_SetAt_4(index, element);
+            NiTArray_SetSize_2(index + m_usGrowBy);
+        NiTArray_SetAt(index, element);
         return index;
     }
 };

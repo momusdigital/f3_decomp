@@ -228,7 +228,7 @@ struct RefArray
     }
     SP* data;
     unsigned short maxSize, size, used, grow;
-    SP NiTMapBase_RemoveAt(unsigned) throw();
+    SP NiTMapBase_RemoveAt_2(unsigned) throw();
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct RefObject

@@ -7,12 +7,12 @@
 namespace f3m_00bb0380 {
 struct Elem_00bb0380 {
     int unk00, unk04, unk08, unk0c;
-    void std_vector_OperatorAssign(int value);
+    void std_vector_OperatorAssign_3(int value);
 };
 
-void __cdecl std_fill(Elem_00bb0380* first, Elem_00bb0380* last, int value) {
+void __cdecl std_fill_2(Elem_00bb0380* first, Elem_00bb0380* last, int value) {
     for (; first != last; ++first)
-        first->std_vector_OperatorAssign(value);
+        first->std_vector_OperatorAssign_3(value);
 }
 }   // namespace f3m_00bb0380
 

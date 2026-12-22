@@ -279,7 +279,7 @@ FUN_00d64a50::FUN_00d64a50(void* pkInfo) throw() : FUN_00ddccb0(pkInfo)
 
 struct Prim
 {
-    virtual void InitHkClass_hkxMaterialEffect_2();
+    virtual void InitHkClass_hkxMaterialEffect_20();
     int p04;
     int p08;
     int p0c;
@@ -291,13 +291,13 @@ struct Prim
 
 struct B1
 {
-    virtual void InitHkClass_hkxMaterialEffect_2();
+    virtual void InitHkClass_hkxMaterialEffect_20();
 };
 
 struct ThunkOwner : Prim, B1
 {
 // @fnv 0x00d651f0
-    virtual void InitHkClass_hkxMaterialEffect_2();
+    virtual void InitHkClass_hkxMaterialEffect_20();
 };
 
 static ThunkOwner g_thunk;

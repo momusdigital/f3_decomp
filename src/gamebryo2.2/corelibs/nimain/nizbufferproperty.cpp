@@ -274,14 +274,14 @@ struct S_00a5f640_Arr
     unsigned short esize;
     unsigned short count;
     unsigned short grow;
-    void __thiscall NiTArray_SetSize_3(unsigned int n);
-    void __thiscall NiTArray_SetAt(unsigned int i, char* const& e);
+    void __thiscall NiTArray_SetSize(unsigned int n);
+    void __thiscall NiTArray_SetAt_4(unsigned int i, char* const& e);
     void Add(char* const& e)
     {
         unsigned int i = esize;
         if (i >= size)
-            NiTArray_SetSize_3(i + grow);
-        NiTArray_SetAt(i, e);
+            NiTArray_SetSize(i + grow);
+        NiTArray_SetAt_4(i, e);
     }
 };
 struct S_00a5f640_Flags
@@ -305,8 +305,8 @@ struct Property284
     void AppendString(S_00a5f640_Arr* a);
 };
 char* __cdecl NiGetViewerString_2(char* s);
-char* __cdecl NiGetViewerString(const char* fmt, S_00a5f640_B v);
-char* __cdecl FUN_00a7d5e0(const char* fmt, const char* v);
+char* __cdecl NiGetViewerString_3(const char* fmt, S_00a5f640_B v);
+char* __cdecl NiGetViewerString_12(const char* fmt, const char* v);
 struct S_00a5f640_Obj : Property284
 {
     S_00a5f640_Flags f;
@@ -320,12 +320,12 @@ void S_00a5f640_Obj::AppendRenderStateProperties(S_00a5f640_Arr* arr)
 {
     AppendString(arr);
     arr->Add(NiGetViewerString_2(DAT_011f443c));
-    arr->Add(NiGetViewerString("m_bZTest", S_00a5f640_B(f.a)));
-    arr->Add(NiGetViewerString("m_bZWrite", S_00a5f640_B(f.b)));
+    arr->Add(NiGetViewerString_3("m_bZTest", S_00a5f640_B(f.a)));
+    arr->Add(NiGetViewerString_3("m_bZWrite", S_00a5f640_B(f.b)));
     unsigned uiTestFunc = f.c;
     const char* names[8] = {"TEST_ALWAYS",  "TEST_LESS",     "TEST_EQUAL",        "TEST_LESSEQUAL",
                             "TEST_GREATER", "TEST_NOTEQUAL", "TEST_GREATEREQUAL", "TEST_NEVER"};
-    arr->Add(FUN_00a7d5e0("Test Function", names[uiTestFunc]));
+    arr->Add(NiGetViewerString_12("Test Function", names[uiTestFunc]));
 }
 
 struct FnvCpu_FUN_00a5fc90_CpuObject

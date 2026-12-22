@@ -166,7 +166,7 @@ extern char DAT_00fef850;
 extern char DAT_00e5e840;
 }
 
-void __cdecl InitHkClass_hkbStateMachine_6() {
+void __cdecl InitHkClass_hkbStateMachine_11() {
     f3_00d3ccc0::DAT_0112a384.FUN_009b08a0(
         &f3_00d3ccc0::DAT_00e43f60,
         &f3_00d3ccc0::DAT_01129814,
@@ -264,7 +264,7 @@ extern char DAT_00e44998;
 extern char DAT_00fe6588;
 }
 
-void __cdecl InitHkClass_hkSweptTransform_5() {
+void __cdecl InitHkClass_hkSweptTransform_10() {
     f3_00d37eb0::DAT_0112583c.FUN_009b08a0(&f3_00d37eb0::DAT_00e44998, 0, 0, 0, 0, 0, 0, &f3_00d37eb0::DAT_00fe6588, 5, 0, 0, 0);
 }
 
@@ -295,7 +295,7 @@ extern char DAT_00e5e5a0;
 extern char DAT_00fee348;
 }
 
-void __cdecl InitHkClass_hkbGeneratorOutput_6() {
+void __cdecl InitHkClass_hkbGeneratorOutput_11() {
     f3_00d3c150::DAT_01129874.FUN_009b08a0(&f3_00d3c150::DAT_00e43660, 0, 0, 0, 0, &f3_00d3c150::DAT_00e5e5a0, 1, &f3_00d3c150::DAT_00fee348, 5, 0, 0, 0);
 }
 
@@ -311,7 +311,7 @@ extern char DAT_00e568e8;
 extern char DAT_00fc6508;
 }
 
-void __cdecl InitHkClass_hkbHandIkModifierHand_2() {
+void __cdecl InitHkClass_hkbHandIkModifierHand_7() {
     f3_00d26f80::DAT_01115324.FUN_009b08a0(&f3_00d26f80::DAT_00e319c0, 0, 0, 0, 0, 0, 0, &f3_00d26f80::DAT_00fc6508, 5, &f3_00d26f80::DAT_00e568e8, 0, 0);
 }
 
@@ -407,7 +407,7 @@ extern char DAT_00e43d44;
 extern char DAT_00fd14c8;
 }
 
-void __cdecl InitHkClass_hkbStateMachineTimeInterval_3() {
+void __cdecl InitHkClass_hkbStateMachineTimeInterval_8() {
     f3_00d2cb90::DAT_0111abec.FUN_009b08a0(&f3_00d2cb90::DAT_00e43d44, 0, 0, 0, 0, 0, 0, &f3_00d2cb90::DAT_00fd14c8, 4, 0, 0, 0);
 }
 
@@ -420,7 +420,7 @@ class F3Registrar_9b08a0_d37090
 };
 extern F3Registrar_9b08a0_d37090 DAT_01124a8c;
 
-void __cdecl InitHkClass_hkbFootIkGains_5()
+void __cdecl InitHkClass_hkbFootIkGains_10()
 {
     DAT_01124a8c.FUN_009b08a0(0xe31ad8, 0, 0, 0, 0, 0, 0, 0xfe4b68, 9, 0xe5c82c, 0, 0);
 }
@@ -437,7 +437,7 @@ extern char DAT_00fdc50c;
 extern char DAT_01120754;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedEnum_4() {
+void __cdecl InitHkClass_hkxSparselyAnimatedEnum_9() {
     f3_00d32a90::DAT_01120724.FUN_009b08a0(&f3_00d32a90::DAT_00e44b84, &f3_00d32a90::DAT_01120754, 0, 0, 0, 0, 0, &f3_00d32a90::DAT_00fdc50c, 1, 0, 0, 0);
 }
 
@@ -499,7 +499,7 @@ extern char DAT_00e52a2c;
 extern char DAT_00fbbb20;
 }
 
-void __cdecl InitHkClass_hkbFootIkGains() {
+void __cdecl InitHkClass_hkbFootIkGains_6() {
     f3_00d217c0::DAT_0110feac.FUN_009b08a0(&f3_00d217c0::DAT_00e31ad8, 0, 0, 0, 0, 0, 0, &f3_00d217c0::DAT_00fbbb20, 9, &f3_00d217c0::DAT_00e52a2c, 0, 0);
 }
 
@@ -516,7 +516,7 @@ extern char DAT_00ff5dd0;
 extern char DAT_0112a3b4;
 }
 
-void __cdecl InitHkClass_hkbBlendingTransitionEffect_6() {
+void __cdecl InitHkClass_hkbBlendingTransitionEffect_11() {
     f3_00d3cd30::DAT_0112a3e4.FUN_009b08a0(&f3_00d3cd30::DAT_00e43fb4, &f3_00d3cd30::DAT_0112a3b4, 0, 0, 0, &f3_00d3cd30::DAT_00e5e8b8, 2, &f3_00d3cd30::DAT_00ff5dd0, 12, 0, 0, 0);
 }
 
@@ -550,7 +550,7 @@ extern char DAT_00fc32f0;
 extern char DAT_011109bc;
 }
 
-void __cdecl InitHkClass_hkbBlenderGeneratorChild() {
+void __cdecl InitHkClass_hkbBlenderGeneratorChild_6() {
     f3_00d21540::DAT_0110fc6c.FUN_009b08a0(&f3_00d21540::DAT_00e43708, &f3_00d21540::DAT_011109bc, 0, 0, 0, &f3_00d21540::DAT_00e52918, 1, &f3_00d21540::DAT_00fc32f0, 7, &f3_00d21540::DAT_00e5292c, 0, 0);
 }
 
@@ -585,7 +585,7 @@ extern F3Registrar_9b08a0 DAT_0111a91c;
 extern int DAT_00e43bbc;
 extern int DAT_0111afac;
 
-void __cdecl InitHkClass_hkbPredicate_3()
+void __cdecl InitHkClass_hkbPredicate_8()
 {
     DAT_0111a91c.FUN_009b08a0(&DAT_00e43bbc, &DAT_0111afac, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -632,7 +632,7 @@ extern char DAT_00e44c18;
 extern char DAT_00fe6830;
 }
 
-void __cdecl InitHkClass_hkxEnvironment_5() {
+void __cdecl InitHkClass_hkxEnvironment_10() {
     f3_00d381b0::DAT_01125b0c.FUN_009b08a0(&f3_00d381b0::DAT_00e44c18, 0, 0, 0, 0, 0, 0, &f3_00d381b0::DAT_00fe6830, 1, 0, 0, 0);
 }
 
@@ -647,7 +647,7 @@ extern char DAT_00e44d30;
 extern char DAT_00ff09d0;
 }
 
-void __cdecl InitHkClass_hkxVertexSelectionChannel_6() {
+void __cdecl InitHkClass_hkxVertexSelectionChannel_11() {
     f3_00d3d960::DAT_0112af84.FUN_009b08a0(&f3_00d3d960::DAT_00e44d30, 0, 0, 0, 0, 0, 0, &f3_00d3d960::DAT_00ff09d0, 1, 0, 0, 0);
 }
 
@@ -677,7 +677,7 @@ extern char DAT_00e44d4c;
 extern char DAT_00fdcb38;
 }
 
-void __cdecl InitHkClass_hkxVertexVectorDataChannel_4() {
+void __cdecl InitHkClass_hkxVertexVectorDataChannel_9() {
     f3_00d32fa0::DAT_01120c04.FUN_009b08a0(&f3_00d32fa0::DAT_00e44d4c, 0, 0, 0, 0, 0, 0, &f3_00d32fa0::DAT_00fdcb38, 1, 0, 0, 0);
 }
 
@@ -693,7 +693,7 @@ extern char DAT_00fbc540;
 extern char DAT_0110fdbc;
 }
 
-void __cdecl InitHkClass_hkbReachModifier() {
+void __cdecl InitHkClass_hkbReachModifier_6() {
     f3_00d21bc0::DAT_0111029c.FUN_009b08a0(&f3_00d21bc0::DAT_00e319ac, &f3_00d21bc0::DAT_0110fdbc, 0, 0, 0, 0, 0, &f3_00d21bc0::DAT_00fbc540, 13, 0, 0, 0);
 }
 
@@ -709,7 +709,7 @@ extern char DAT_00e56dbc;
 extern char DAT_00fcdff0;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamFrameInfo_2() {
+void __cdecl InitHkClass_hkMonitorStreamFrameInfo_7() {
     f3_00d27b00::DAT_01115e34.FUN_009b08a0(&f3_00d27b00::DAT_00e44a30, 0, 0, 0, 0, &f3_00d27b00::DAT_00e56dbc, 1, &f3_00d27b00::DAT_00fcdff0, 9, 0, 0, 0);
 }
 
@@ -740,7 +740,7 @@ extern char DAT_00e568a4;
 extern char DAT_00fc6070;
 }
 
-void __cdecl InitHkClass_hkbFootIkGains_2() {
+void __cdecl InitHkClass_hkbFootIkGains_7() {
     f3_00d26e00::DAT_011151a4.FUN_009b08a0(&f3_00d26e00::DAT_00e31ad8, 0, 0, 0, 0, 0, 0, &f3_00d26e00::DAT_00fc6070, 9, &f3_00d26e00::DAT_00e568a4, 0, 0);
 }
 
@@ -771,7 +771,7 @@ extern char DAT_00e44b6c;
 extern char DAT_00fc7ce8;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedBool_2() {
+void __cdecl InitHkClass_hkxSparselyAnimatedBool_7() {
     f3_00d27e00::DAT_01116104.FUN_009b08a0(&f3_00d27e00::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, &f3_00d27e00::DAT_00fc7ce8, 2, 0, 0, 0);
 }
 
@@ -803,7 +803,7 @@ extern char DAT_00e56b54;
 extern char DAT_00fcdf00;
 }
 
-void __cdecl InitHkClass_hkbVariableInfo_2() {
+void __cdecl InitHkClass_hkbVariableInfo_7() {
     f3_00d27810::DAT_01115b64.FUN_009b08a0(&f3_00d27810::DAT_00e44028, 0, 0, 0, 0, &f3_00d27810::DAT_00e56b54, 1, &f3_00d27810::DAT_00fcdf00, 2, 0, 0, 0);
 }
 
@@ -849,7 +849,7 @@ extern char DAT_00e5ad94;
 extern char DAT_00fdc464;
 }
 
-void __cdecl InitHkClass_hkxAttribute_4() {
+void __cdecl InitHkClass_hkxAttribute_9() {
     f3_00d329d0::DAT_01120664.FUN_009b08a0(&f3_00d329d0::DAT_00e31bd4, 0, 0, 0, 0, &f3_00d329d0::DAT_00e5ad94, 1, &f3_00d329d0::DAT_00fdc464, 2, 0, 0, 0);
 }
 
@@ -879,7 +879,7 @@ extern char DAT_00e449ac;
 extern char DAT_00fdc138;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_4() {
+void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_9() {
     f3_00d326f0::DAT_011203c4.FUN_009b08a0(&f3_00d326f0::DAT_00e449ac, 0, 0, 0, 0, 0, 0, &f3_00d326f0::DAT_00fdc138, 2, 0, 0, 0);
 }
 
@@ -910,7 +910,7 @@ extern char DAT_00fc5a20;
 extern char DAT_01115cb4;
 }
 
-void __cdecl InitHkClass_hkbCharacterData_2() {
+void __cdecl InitHkClass_hkbCharacterData_7() {
     f3_00d26990::DAT_01114d84.FUN_009b08a0(&f3_00d26990::DAT_00e43548, &f3_00d26990::DAT_01115cb4, 0, 0, 0, 0, 0, &f3_00d26990::DAT_00fc5a20, 6, 0, 0, 0);
 }
 
@@ -941,7 +941,7 @@ extern char DAT_00e31bf0;
 extern char DAT_00ff10f0;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_6() {
+void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_11() {
     f3_00d3db70::DAT_0112b194.FUN_009b08a0(&f3_00d3db70::DAT_00e31bf0, 0, 0, 0, 0, 0, 0, &f3_00d3db70::DAT_00ff10f0, 3, 0, 0, 0);
 }
 
@@ -957,7 +957,7 @@ extern F3Registrar_9b08a0 DAT_01110f5c;
 extern int DAT_00e44c18;
 extern int DAT_00fbd990;
 
-void __cdecl InitHkClass_hkxEnvironment()
+void __cdecl InitHkClass_hkxEnvironment_6()
 {
     DAT_01110f5c.FUN_009b08a0(&DAT_00e44c18, 0, 0, 0, 0, 0, 0, &DAT_00fbd990, 1, 0, 0, 0);
 }
@@ -993,7 +993,7 @@ extern char DAT_00fd01d0;
 extern char DAT_0111a13c;
 }
 
-void __cdecl InitHkClass_hkbBinaryBlenderGenerator_3() {
+void __cdecl InitHkClass_hkbBinaryBlenderGenerator_8() {
     f3_00d2c140::DAT_0111a1fc.FUN_009b08a0(&f3_00d2c140::DAT_00e43694, &f3_00d2c140::DAT_0111a13c, 0, 0, 0, 0, 0, &f3_00d2c140::DAT_00fd01d0, 7, &f3_00d2c140::DAT_00e586dc, 0, 0);
 }
 
@@ -1092,7 +1092,7 @@ extern char DAT_00e44b2c;
 extern char DAT_00fc3cf8;
 }
 
-void __cdecl InitHkClass_hkxAnimatedMatrix() {
+void __cdecl InitHkClass_hkxAnimatedMatrix_6() {
     f3_00d22690::DAT_01110cec.FUN_009b08a0(&f3_00d22690::DAT_00e44b2c, 0, 0, 0, 0, 0, 0, &f3_00d22690::DAT_00fc3cf8, 2, 0, 0, 0);
 }
 
@@ -1108,7 +1108,7 @@ extern char DAT_00feedc0;
 extern char DAT_01129a84;
 }
 
-void __cdecl InitHkClass_hkbKeyframeBonesModifier_6() {
+void __cdecl InitHkClass_hkbKeyframeBonesModifier_11() {
     f3_00d3c6b0::DAT_01129d84.FUN_009b08a0(&f3_00d3c6b0::DAT_00e31a6c, &f3_00d3c6b0::DAT_01129a84, 0, 0, 0, 0, 0, &f3_00d3c6b0::DAT_00feedc0, 1, 0, 0, 0);
 }
 
@@ -1126,7 +1126,7 @@ struct InitTarget
 };
 extern InitTarget DAT_01114d54;
 }
-void __cdecl InitHkClass_hkbCharacterStringData_2()
+void __cdecl InitHkClass_hkbCharacterStringData_7()
 {
     f3m_00d26960::DAT_01114d54.FUN_009b08a0(f3m_00d26960::DAT_00e43570, f3m_00d26960::DAT_01115cb4, 0, 0, 0, 0, 0, f3m_00d26960::DAT_00fc5978, 7, 0, 0, 0);
 }
@@ -1187,7 +1187,7 @@ class F3Registrar_9b08a0
 };
 extern F3Registrar_9b08a0 DAT_01110f8c;
 
-void __cdecl InitHkClass_hkxNodeAnnotationData()
+void __cdecl InitHkClass_hkxNodeAnnotationData_6()
 {
     DAT_01110f8c.FUN_009b08a0(0xe44c28, 0, 0, 0, 0, 0, 0, 0xfbd9a8, 2, 0, 0, 0);
 }
@@ -1221,7 +1221,7 @@ extern char DAT_00fd1118;
 extern char DAT_0111afac;
 }
 
-void __cdecl InitHkClass_hkbProjectStringData_3() {
+void __cdecl InitHkClass_hkbProjectStringData_8() {
     f3_00d2c920::DAT_0111a97c.FUN_009b08a0(&f3_00d2c920::DAT_00e43bf0, &f3_00d2c920::DAT_0111afac, 0, 0, 0, 0, 0, &f3_00d2c920::DAT_00fd1118, 7, 0, 0, 0);
 }
 
@@ -1284,7 +1284,7 @@ class F3Registrar_9b08a0
 extern F3Registrar_9b08a0 DAT_0112601c;
 extern int DAT_00e44e00;
 extern int DAT_00fe71b8;
-void __cdecl InitHkClass_hkxSkinBinding_5()
+void __cdecl InitHkClass_hkxSkinBinding_10()
 {
     DAT_0112601c.FUN_009b08a0(&DAT_00e44e00, 0, 0, 0, 0, 0, 0, &DAT_00fe71b8, 4, 0, 0, 0);
 }
@@ -1301,7 +1301,7 @@ extern char DAT_00e440a8;
 extern char DAT_00fe5dc8;
 }
 
-void __cdecl InitHkClass_hkbDemoConfigTerrainInfo_5() {
+void __cdecl InitHkClass_hkbDemoConfigTerrainInfo_10() {
     f3_00d379a0::DAT_0112535c.FUN_009b08a0(&f3_00d379a0::DAT_00e440a8, 0, 0, 0, 0, 0, 0, &f3_00d379a0::DAT_00fe5dc8, 5, 0, 0, 0);
 }
 
@@ -1364,7 +1364,7 @@ extern char DAT_00ff58a8;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkbAttachmentSetup_6() {
+void __cdecl InitHkClass_hkbAttachmentSetup_11() {
     f3_00d3beb0::DAT_011295d4.FUN_009b08a0(&f3_00d3beb0::DAT_00e43434, &f3_00d3beb0::DAT_0112a654, 0, 0, 0, &f3_00d3beb0::DAT_00e5e498, 1, &f3_00d3beb0::DAT_00ff58a8, 13, 0, 0, 0);
 }
 
@@ -1380,7 +1380,7 @@ class F3Reg_00d2c230
 };
 extern F3Reg_00d2c230 DAT_0111a2bc;
 
-void __cdecl InitHkClass_hkbClipTrigger_3()
+void __cdecl InitHkClass_hkbClipTrigger_8()
 {
     DAT_0111a2bc.FUN_009b08a0(&DAT_00e43724, 0, 0, 0, 0, 0, 0, &DAT_00fd0358, 4, 0, 0, 0);
 }
@@ -1441,7 +1441,7 @@ extern char DAT_00e44bd8;
 extern char DAT_00fc7d78;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedString_2() {
+void __cdecl InitHkClass_hkxSparselyAnimatedString_7() {
     f3_00d27ec0::DAT_011161c4.FUN_009b08a0(&f3_00d27ec0::DAT_00e44bd8, 0, 0, 0, 0, 0, 0, &f3_00d27ec0::DAT_00fc7d78, 2, 0, 0, 0);
 }
 
@@ -1670,7 +1670,7 @@ extern int DAT_01114f94;
 extern int DAT_00e56890;
 extern int DAT_00fcda20;
 
-void __cdecl InitHkClass_hkbPoseMatchingGenerator_2()
+void __cdecl InitHkClass_hkbPoseMatchingGenerator_7()
 {
     DAT_01115054.FUN_009b08a0(&DAT_00e43894, &DAT_01114f94, 0, 0, 0, &DAT_00e56890, 1, &DAT_00fcda20, 10, 0, 0, 0);
 }
@@ -1766,7 +1766,7 @@ extern char DAT_00e5ac80;
 extern char DAT_00fe25a0;
 }
 
-void __cdecl InitHkClass_hkClassMember_4() {
+void __cdecl InitHkClass_hkClassMember_9() {
     f3_00d32690::DAT_01120364.FUN_009b08a0(&f3_00d32690::DAT_00e44aac, 0, 0, 0, 0, &f3_00d32690::DAT_00e5ac80, 3, &f3_00d32690::DAT_00fe25a0, 8, 0, 0, 0);
 }
 
@@ -1829,7 +1829,7 @@ extern char DAT_00e44ce0;
 extern char DAT_00fd27b8;
 }
 
-void __cdecl InitHkClass_hkxTriangleSelectionChannel_3() {
+void __cdecl InitHkClass_hkxTriangleSelectionChannel_8() {
     f3_00d2d8b0::DAT_0111b84c.FUN_009b08a0(&f3_00d2d8b0::DAT_00e44ce0, 0, 0, 0, 0, 0, 0, &f3_00d2d8b0::DAT_00fd27b8, 1, 0, 0, 0);
 }
 
@@ -2004,7 +2004,7 @@ extern char DAT_00e43994;
 extern char DAT_00fbbd18;
 }
 
-void __cdecl InitHkClass_hkbFootIkModifierInternalLegData() {
+void __cdecl InitHkClass_hkbFootIkModifierInternalLegData_6() {
     f3_00d21850::DAT_0110ff3c.FUN_009b08a0(&f3_00d21850::DAT_00e43994, 0, 0, 0, 0, 0, 0, &f3_00d21850::DAT_00fbbd18, 4, 0, 0, 0);
 }
 
@@ -2036,7 +2036,7 @@ extern char DAT_00fd8130;
 extern char DAT_0111acdc;
 }
 
-void __cdecl InitHkClass_hkbBlendingTransitionEffect_3() {
+void __cdecl InitHkClass_hkbBlendingTransitionEffect_8() {
     f3_00d2cce0::DAT_0111ad0c.FUN_009b08a0(&f3_00d2cce0::DAT_00e43fb4, &f3_00d2cce0::DAT_0111acdc, 0, 0, 0, &f3_00d2cce0::DAT_00e58a80, 2, &f3_00d2cce0::DAT_00fd8130, 12, 0, 0, 0);
 }
 
@@ -2098,7 +2098,7 @@ extern char DAT_00e58dfc;
 extern char DAT_00fd2144;
 }
 
-void __cdecl InitHkClass_hkxAttribute_3() {
+void __cdecl InitHkClass_hkxAttribute_8() {
     f3_00d2d3a0::DAT_0111b36c.FUN_009b08a0(&f3_00d2d3a0::DAT_00e31bd4, 0, 0, 0, 0, &f3_00d2d3a0::DAT_00e58dfc, 1, &f3_00d2d3a0::DAT_00fd2144, 2, 0, 0, 0);
 }
 
@@ -2211,7 +2211,7 @@ extern char DAT_00fc31e8;
 extern char DAT_0110fb4c;
 }
 
-void __cdecl InitHkClass_hkbBehavior() {
+void __cdecl InitHkClass_hkbBehavior_2() {
     f3_00d21260::DAT_0110f99c.FUN_009b08a0(&f3_00d21260::DAT_00e51d70, &f3_00d21260::DAT_0110fb4c, 0, 0, 0, &f3_00d21260::DAT_00e527d4, 1, &f3_00d21260::DAT_00fc31e8, 11, 0, 0, 0);
 }
 
@@ -2276,7 +2276,7 @@ extern char DAT_00fc7480;
 extern char DAT_01115cb4;
 }
 
-void __cdecl InitHkClass_hkbDemoConfig_2() {
+void __cdecl InitHkClass_hkbDemoConfig_7() {
     f3_00d277a0::DAT_01115b04.FUN_009b08a0(&f3_00d277a0::DAT_00e31b1c, &f3_00d277a0::DAT_01115cb4, 0, 0, 0, 0, 0, &f3_00d277a0::DAT_00fc7480, 20, 0, 0, 0);
 }
 
@@ -2306,7 +2306,7 @@ extern DAT_01129904_cls DAT_01129904;
 extern int DAT_011298d4;
 extern int DAT_00e436b0;
 
-void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_6(void)
+void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_11(void)
 {
     DAT_01129904.FUN_009b08a0(&DAT_00e436b0, &DAT_011298d4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -2354,7 +2354,7 @@ extern char DAT_00fee718;
 extern char DAT_01129a84;
 }
 
-void __cdecl InitHkClass_hkbAttributeModifier_6() {
+void __cdecl InitHkClass_hkbAttributeModifier_11() {
     f3_00d3c470::DAT_01129b44.FUN_009b08a0(&f3_00d3c470::DAT_00e4397c, &f3_00d3c470::DAT_01129a84, 0, 0, 0, 0, 0, &f3_00d3c470::DAT_00fee718, 1, 0, 0, 0);
 }
 
@@ -2387,7 +2387,7 @@ extern char DAT_00fdb570;
 extern char DAT_0111f6a4;
 }
 
-void __cdecl InitHkClass_hkbSequence_4() {
+void __cdecl InitHkClass_hkbSequence_9() {
     f3_00d31fe0::DAT_0111fd04.FUN_009b08a0(&f3_00d31fe0::DAT_00e43c08, &f3_00d31fe0::DAT_0111f6a4, 0, 0, 0, 0, 0, &f3_00d31fe0::DAT_00fdb570, 8, &f3_00d31fe0::DAT_00e5a8c4, 0, 0);
 }
 
@@ -2402,7 +2402,7 @@ extern char DAT_00e43c2c;
 extern char DAT_011109bc;
 }
 
-void __cdecl InitHkClass_hkbSequencedData() {
+void __cdecl InitHkClass_hkbSequencedData_6() {
     f3_00d21d70::DAT_0111044c.FUN_009b08a0(&f3_00d21d70::DAT_00e43c2c, &f3_00d21d70::DAT_011109bc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -2417,7 +2417,7 @@ extern char DAT_00e4395c;
 extern char DAT_00fbbad8;
 }
 
-void __cdecl InitHkClass_hkbAttributeModifierAssignment() {
+void __cdecl InitHkClass_hkbAttributeModifierAssignment_6() {
     f3_00d21760::DAT_0110fe4c.FUN_009b08a0(&f3_00d21760::DAT_00e4395c, 0, 0, 0, 0, 0, 0, &f3_00d21760::DAT_00fbbad8, 2, 0, 0, 0);
 }
 
@@ -2481,7 +2481,7 @@ extern char DAT_00fbdbc8;
 extern char DAT_01110ddc;
 }
 
-void __cdecl InitHkClass_hkxMeshUserChannelInfo() {
+void __cdecl InitHkClass_hkxMeshUserChannelInfo_6() {
     f3_00d22b20::DAT_0111113c.FUN_009b08a0(&f3_00d22b20::DAT_00e31b70, &f3_00d22b20::DAT_01110ddc, 0, 0, 0, 0, 0, &f3_00d22b20::DAT_00fbdbc8, 2, 0, 0, 0);
 }
 
@@ -2511,7 +2511,7 @@ extern char DAT_00e31c14;
 extern char DAT_00ff1138;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainer_6() {
+void __cdecl InitHkClass_hkRootLevelContainer_11() {
     f3_00d3dba0::DAT_0112b1c4.FUN_009b08a0(&f3_00d3dba0::DAT_00e31c14, 0, 0, 0, 0, 0, 0, &f3_00d3dba0::DAT_00ff1138, 1, 0, 0, 0);
 }
 
@@ -2557,7 +2557,7 @@ extern char DAT_00fef170;
 extern char DAT_01129a84;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_6() {
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_11() {
     f3_00d3c870::DAT_01129f34.FUN_009b08a0(&f3_00d3c870::DAT_00e43b10, &f3_00d3c870::DAT_01129a84, 0, 0, 0, 0, 0, &f3_00d3c870::DAT_00fef170, 1, 0, 0, 0);
 }
 
@@ -2620,7 +2620,7 @@ extern char DAT_00e5cd58;
 extern char DAT_00fe6408;
 }
 
-void __cdecl InitHkClass_hkContactPointMaterial_5() {
+void __cdecl InitHkClass_hkContactPointMaterial_10() {
     f3_00d37e20::DAT_011257ac.FUN_009b08a0(&f3_00d37e20::DAT_00e44af0, 0, 0, 0, 0, &f3_00d37e20::DAT_00e5cd58, 1, &f3_00d37e20::DAT_00fe6408, 4, 0, 0, 0);
 }
 
@@ -2700,7 +2700,7 @@ void InitHkClass_hkMouseSpringAction()
 
 // @f3 0x00d26e60
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbFootIkModifierLeg.
-// InitHkClass_hkbFootIkModifierLeg_2 builds the reflection record for hkbFootIkModifierLeg. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbFootIkModifierLeg_7 builds the reflection record for hkbFootIkModifierLeg. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26e60 {
@@ -2720,7 +2720,7 @@ extern char DAT_00fc6160[];
 
 }
 
-void InitHkClass_hkbFootIkModifierLeg_2()
+void InitHkClass_hkbFootIkModifierLeg_7()
 {
     f3m_00d26e60::DAT_01115204.FUN_009b08a0("hkbFootIkModifierLeg", 0, 0,
         0, 0, 0, 0, f3m_00d26e60::DAT_00fc6160, 11, 0, 0, 0);
@@ -2728,7 +2728,7 @@ void InitHkClass_hkbFootIkModifierLeg_2()
 
 // @f3 0x00d21a70
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollModifier.
-// InitHkClass_hkbPoweredRagdollModifier builds the reflection record for hkbPoweredRagdollModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbPoweredRagdollModifier_6 builds the reflection record for hkbPoweredRagdollModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d21a70 {
@@ -2750,7 +2750,7 @@ extern char DAT_00fc3620[];
 
 }
 
-void InitHkClass_hkbPoweredRagdollModifier()
+void InitHkClass_hkbPoweredRagdollModifier_6()
 {
     f3m_00d21a70::DAT_0111014c.FUN_009b08a0("hkbPoweredRagdollModifier", &f3m_00d21a70::DAT_0110fdbc, 0,
         0, 0, f3m_00d21a70::DAT_00e52aa8, 1, f3m_00d21a70::DAT_00fc3620, 11, 0, 0, 0);
@@ -2758,7 +2758,7 @@ void InitHkClass_hkbPoweredRagdollModifier()
 
 // @f3 0x00d20d40
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkpVehicleRaycastWheelCollide.
-// InitHkClass_hkpVehicleRaycastWheelCollide builds the reflection record for hkpVehicleRaycastWheelCollide. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkpVehicleRaycastWheelCollide_5 builds the reflection record for hkpVehicleRaycastWheelCollide. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d20d40 {
@@ -2779,7 +2779,7 @@ extern char DAT_00fb7a98[];
 
 }
 
-void InitHkClass_hkpVehicleRaycastWheelCollide()
+void InitHkClass_hkpVehicleRaycastWheelCollide_5()
 {
     f3m_00d20d40::DAT_0110f4d4.FUN_009b08a0("hkpVehicleRaycastWheelCollide", &f3m_00d20d40::DAT_0110f474, 0,
         0, 0, 0, 0, f3m_00d20d40::DAT_00fb7a98, 3, 0, 0, 0);
@@ -2791,7 +2791,7 @@ namespace Sa41 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110e844;
 extern const char DAT_00e4655c, DAT_00fb6370, DAT_0110c534;
-void Init_hkpLinkedCollidableClass() {
+void Init_hkpLinkedCollidableClass_5() {
  DAT_0110e844.FUN_009b08a0(&DAT_00e4655c,&DAT_0110c534,0,0,0,0,0,&DAT_00fb6370,1,0,0,0);
 }
 }
@@ -2802,7 +2802,7 @@ namespace Sa42 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110e874;
 extern const char DAT_00e46570, DAT_00fb6388;
-void Init_hkpBroadPhaseHandleClass() {
+void Init_hkpBroadPhaseHandleClass_5() {
  DAT_0110e874.FUN_009b08a0(&DAT_00e46570,0,0,0,0,0,0,&DAT_00fb6388,1,0,0,0);
 }
 }
@@ -2823,7 +2823,7 @@ namespace Sa44 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110e8d4;
 extern const char DAT_00e465a0, DAT_00fb63e8;
-void Init_hkpMoppCodeReindexedTerminalClass() {
+void Init_hkpMoppCodeReindexedTerminalClass_5() {
  DAT_0110e8d4.FUN_009b08a0(&DAT_00e465a0,0,0,0,0,0,0,&DAT_00fb63e8,2,0,0,0);
 }
 }
@@ -2834,7 +2834,7 @@ namespace Sa45 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110e904;
 extern const char DAT_00e465c0, DAT_00fb6418;
-void Init_hkpMoppCodeCodeInfoClass() {
+void Init_hkpMoppCodeCodeInfoClass_5() {
  DAT_0110e904.FUN_009b08a0(&DAT_00e465c0,0,0,0,0,0,0,&DAT_00fb6418,1,0,0,0);
 }
 }
@@ -2845,7 +2845,7 @@ namespace Sa46 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110e934;
 extern const char DAT_00e34a74, DAT_00fb6430, DAT_0110b994;
-void InitHkClass_hkpMoppCode() {
+void InitHkClass_hkpMoppCode_5() {
  DAT_0110e934.FUN_009b08a0(&DAT_00e34a74,&DAT_0110b994,0,0,0,0,0,&DAT_00fb6430,2,0,0,0);
 }
 }
@@ -2902,7 +2902,7 @@ namespace Sa50 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110e9f4;
 extern const char DAT_00e46610, DAT_00fb6568, DAT_0110d824;
-void InitHkClass_hkpMouseSpringAction() {
+void InitHkClass_hkpMouseSpringAction_5() {
  DAT_0110e9f4.FUN_009b08a0(&DAT_00e46610,&DAT_0110d824,0,0,0,0,0,&DAT_00fb6568,8,0,0,0);
 }
 }
@@ -2919,7 +2919,7 @@ extern char DAT_00e5e828;
 extern char DAT_00fef6d0;
 }
 
-void __cdecl InitHkClass_hkbStateMachineTransitionInfo_6() {
+void __cdecl InitHkClass_hkbStateMachineTransitionInfo_11() {
     f3_00d3cc30::DAT_0112a2f4.FUN_009b08a0(&f3_00d3cc30::DAT_00e43d70, 0, 0, 0, 0, &f3_00d3cc30::DAT_00e5e828, 1, &f3_00d3cc30::DAT_00fef6d0, 8, 0, 0, 0);
 }
 
@@ -2949,7 +2949,7 @@ namespace Sa53 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110ea84;
 extern const char DAT_00e4664c, DAT_00e514d8, DAT_00fb6748;
-void Init_hkpCharacterProxyCinfoClass() {
+void Init_hkpCharacterProxyCinfoClass_5() {
  DAT_0110ea84.FUN_009b08a0(&DAT_00e4664c,0,0,0,0,0,0,&DAT_00fb6748,19,&DAT_00e514d8,0,0);
 }
 }
@@ -2976,7 +2976,7 @@ extern char DAT_00e56ea8;
 extern char DAT_00fce158;
 }
 
-void __cdecl InitHkClass_hkxLight_2() {
+void __cdecl InitHkClass_hkxLight_7() {
     f3_00d27ff0::DAT_011162e4.FUN_009b08a0(&f3_00d27ff0::DAT_00e44c40, 0, 0, 0, 0, &f3_00d27ff0::DAT_00e56ea8, 1, &f3_00d27ff0::DAT_00fce158, 5, 0, 0, 0);
 }
 
@@ -2986,7 +2986,7 @@ namespace Sa55 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110eae4;
 extern const char DAT_00e46680, DAT_00fb6928;
-void InitHkClass_hkpPairwiseCollisionFilterCollisionPair() {
+void InitHkClass_hkpPairwiseCollisionFilterCollisionPair_5() {
  DAT_0110eae4.FUN_009b08a0(&DAT_00e46680,0,0,0,0,0,0,&DAT_00fb6928,2,0,0,0);
 }
 }
@@ -2997,7 +2997,7 @@ namespace Sa56 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,int,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110eb14;
 extern const char DAT_00e466a8, DAT_00fb6958, DAT_0110c5c4;
-void InitHkClass_hkpPairwiseCollisionFilter() {
+void InitHkClass_hkpPairwiseCollisionFilter_5() {
  DAT_0110eb14.FUN_009b08a0(&DAT_00e466a8,&DAT_0110c5c4,0,0,1,0,0,&DAT_00fb6958,1,0,0,0);
 }
 }
@@ -3008,7 +3008,7 @@ namespace Sa57 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110eb44;
 extern const char DAT_00e466c4, DAT_00fb6970;
-void Init_hkpPoweredChainMapperTargetClass() {
+void Init_hkpPoweredChainMapperTargetClass_5() {
  DAT_0110eb44.FUN_009b08a0(&DAT_00e466c4,0,0,0,0,0,0,&DAT_00fb6970,2,0,0,0);
 }
 }
@@ -3019,7 +3019,7 @@ namespace Sa58 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110eb74;
 extern const char DAT_00e466e0, DAT_00fb69a0;
-void Init_hkpPoweredChainMapperLinkInfoClass() {
+void Init_hkpPoweredChainMapperLinkInfoClass_5() {
  DAT_0110eb74.FUN_009b08a0(&DAT_00e466e0,0,0,0,0,0,0,&DAT_00fb69a0,3,0,0,0);
 }
 }
@@ -3045,7 +3045,7 @@ extern char DAT_00e31b5c;
 extern char DAT_00fbd7e0;
 }
 
-void __cdecl InitHkClass_hkxAttributeHolder() {
+void __cdecl InitHkClass_hkxAttributeHolder_6() {
     f3_00d22790::DAT_01110ddc.FUN_009b08a0(&f3_00d22790::DAT_00e31b5c, 0, 0, 0, 0, 0, 0, &f3_00d22790::DAT_00fbd7e0, 1, 0, 0, 0);
 }
 
@@ -3075,7 +3075,7 @@ namespace Sa62 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110ec64;
 extern const char DAT_00e46770, DAT_00fb6a90;
-void Init_hkpSerializedTrack1nInfoClass() {
+void Init_hkpSerializedTrack1nInfoClass_5() {
  DAT_0110ec64.FUN_009b08a0(&DAT_00e46770,0,0,0,0,0,0,&DAT_00fb6a90,2,0,0,0);
 }
 }
@@ -3102,7 +3102,7 @@ namespace Sa63 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110ec94;
 extern const char DAT_00e4678c, DAT_00fb6ac0, DAT_0110ec64;
-void Init_hkpSerializedSubTrack1nInfoClass() {
+void Init_hkpSerializedSubTrack1nInfoClass_5() {
  DAT_0110ec94.FUN_009b08a0(&DAT_00e4678c,&DAT_0110ec64,0,0,0,0,0,&DAT_00fb6ac0,2,0,0,0);
 }
 }
@@ -3116,7 +3116,7 @@ class h_00d219a0_F3Registrar_9b08a0
     void FUN_009b08a0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
 };
 
-void __cdecl InitHkClass_hkbLookAtModifier()
+void __cdecl InitHkClass_hkbLookAtModifier_6()
 {
     ((h_00d219a0_F3Registrar_9b08a0*)0x111008c)->FUN_009b08a0(0xe31a58, 0x110fdbc, 0, 0, 0, 0, 0, 0xfbc078, 0xb, 0, 0, 0);
 }
@@ -3154,7 +3154,7 @@ namespace Sa65 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110ecf4;
 extern const char DAT_00e4682c, DAT_00fb6af0;
-void InitHkClass_hkpRigidBodyDisplayBinding() {
+void InitHkClass_hkpRigidBodyDisplayBinding_5() {
  DAT_0110ecf4.FUN_009b08a0(&DAT_00e4682c,0,0,0,0,0,0,&DAT_00fb6af0,3,0,0,0);
 }
 }
@@ -3171,7 +3171,7 @@ extern char DAT_00fbb980;
 extern char DAT_0110fb4c;
 }
 
-void __cdecl InitHkClass_hkbModifierGenerator() {
+void __cdecl InitHkClass_hkbModifierGenerator_6() {
     f3_00d21630::DAT_0110fd2c.FUN_009b08a0(&f3_00d21630::DAT_00e4382c, &f3_00d21630::DAT_0110fb4c, 0, 0, 0, 0, 0, &f3_00d21630::DAT_00fbb980, 2, 0, 0, 0);
 }
 
@@ -3181,7 +3181,7 @@ namespace Sa66 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110ed24;
 extern const char DAT_00e46848, DAT_00fb6b38;
-void InitHkClass_hkpPhysicsSystemDisplayBinding() {
+void InitHkClass_hkpPhysicsSystemDisplayBinding_5() {
  DAT_0110ed24.FUN_009b08a0(&DAT_00e46848,0,0,0,0,0,0,&DAT_00fb6b38,2,0,0,0);
 }
 }
@@ -3197,7 +3197,7 @@ extern char DAT_00e31ba0;
 extern char DAT_00fe6924;
 }
 
-void __cdecl InitHkClass_hkxMaterialTextureStage_5() {
+void __cdecl InitHkClass_hkxMaterialTextureStage_10() {
     f3_00d38280::DAT_01125bcc.FUN_009b08a0(&f3_00d38280::DAT_00e31ba0, 0, 0, 0, 0, 0, 0, &f3_00d38280::DAT_00fe6924, 2, 0, 0, 0);
 }
 
@@ -3255,14 +3255,14 @@ namespace Sa69 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110ee14;
 extern const char DAT_00e468cc, DAT_00fb6bf8;
-void Init_hkpSerializedDisplayRbTransformsDisplayTransformPairClass() {
+void Init_hkpSerializedDisplayRbTransformsDisplayTransformPairClass_5() {
  DAT_0110ee14.FUN_009b08a0(&DAT_00e468cc,0,0,0,0,0,0,&DAT_00fb6bf8,2,0,0,0);
 }
 }
 
 // @f3 0x00d21aa0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollControlsModifier.
-// InitHkClass_hkbPoweredRagdollControlsModifier builds the reflection record for hkbPoweredRagdollControlsModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbPoweredRagdollControlsModifier_6 builds the reflection record for hkbPoweredRagdollControlsModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d21aa0 {
@@ -3283,7 +3283,7 @@ extern char DAT_00fbc240[];
 
 }
 
-void InitHkClass_hkbPoweredRagdollControlsModifier()
+void InitHkClass_hkbPoweredRagdollControlsModifier_6()
 {
     f3m_00d21aa0::DAT_0111017c.FUN_009b08a0("hkbPoweredRagdollControlsModifier", &f3m_00d21aa0::DAT_0110fdbc, 0,
         0, 0, 0, 0, f3m_00d21aa0::DAT_00fbc240, 2, 0, 0, 0);
@@ -3350,7 +3350,7 @@ namespace Sa71 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110ee74;
 extern const char DAT_00e46928, DAT_00fb6c40;
-void Init_hkpVehicleDataWheelComponentParamsClass() {
+void Init_hkpVehicleDataWheelComponentParamsClass_5() {
  DAT_0110ee74.FUN_009b08a0(&DAT_00e46928,0,0,0,0,0,0,&DAT_00fb6c40,10,0,0,0);
 }
 }
@@ -3428,7 +3428,7 @@ namespace Sa73 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110eed4;
 extern const char DAT_00e4695c, DAT_00fb6ef8;
-void Init_hkpVehicleInstanceWheelInfoClass() {
+void Init_hkpVehicleInstanceWheelInfoClass_5() {
  DAT_0110eed4.FUN_009b08a0(&DAT_00e4695c,0,0,0,0,0,0,&DAT_00fb6ef8,17,0,0,0);
 }
 }
@@ -3444,7 +3444,7 @@ extern char DAT_00e449ac;
 extern char DAT_00ff0004;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_6() {
+void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_11() {
     f3_00d3d0e0::DAT_0112a774.FUN_009b08a0(&f3_00d3d0e0::DAT_00e449ac, 0, 0, 0, 0, 0, 0, &f3_00d3d0e0::DAT_00ff0004, 2, 0, 0, 0);
 }
 
@@ -3454,7 +3454,7 @@ namespace Sa74 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110ef04;
 extern const char DAT_00e46978, DAT_00fb7090, DAT_0110d824;
-void InitHkClass_hkpVehicleInstance() {
+void InitHkClass_hkpVehicleInstance_5() {
  DAT_0110ef04.FUN_009b08a0(&DAT_00e46978,&DAT_0110d824,0,0,0,0,0,&DAT_00fb7090,25,0,0,0);
 }
 }
@@ -3510,7 +3510,7 @@ namespace Sa75 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_0110ef34;
 extern const char DAT_00e4698c, DAT_0110b994;
-void Init_hkpVehicleAerodynamicsClass() {
+void Init_hkpVehicleAerodynamicsClass_5() {
  DAT_0110ef34.FUN_009b08a0(&DAT_00e4698c,&DAT_0110b994,0,0,0,0,0,0,0,0,0,0);
 }
 }
@@ -3564,7 +3564,7 @@ extern char DAT_00e44d94;
 extern char DAT_00fe6e58;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_5() {
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_10() {
     f3_00d38630::DAT_01125f5c.FUN_009b08a0(&f3_00d38630::DAT_00e44d94, 0, 0, 0, 0, 0, 0, &f3_00d38630::DAT_00fe6e58, 9, 0, 0, 0);
 }
 
@@ -3574,7 +3574,7 @@ namespace Sa77 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_0110ef94;
 extern const char DAT_00e469c4, DAT_0110b994;
-void Init_hkpVehicleBrakeClass() {
+void Init_hkpVehicleBrakeClass_5() {
  DAT_0110ef94.FUN_009b08a0(&DAT_00e469c4,&DAT_0110b994,0,0,0,0,0,0,0,0,0,0);
 }
 }
@@ -3614,7 +3614,7 @@ namespace Sa78 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110efc4;
 extern const char DAT_00e469d4, DAT_00fb7360;
-void Init_hkpVehicleDefaultBrakeWheelBrakingPropertiesClass() {
+void Init_hkpVehicleDefaultBrakeWheelBrakingPropertiesClass_5() {
  DAT_0110efc4.FUN_009b08a0(&DAT_00e469d4,0,0,0,0,0,0,&DAT_00fb7360,3,0,0,0);
 }
 }
@@ -3664,7 +3664,7 @@ namespace Sa80 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_0110f024;
 extern const char DAT_00e46a1c, DAT_0110b994;
-void Init_hkpVehicleDriverInputStatusClass() {
+void Init_hkpVehicleDriverInputStatusClass_5() {
  DAT_0110f024.FUN_009b08a0(&DAT_00e46a1c,&DAT_0110b994,0,0,0,0,0,0,0,0,0,0);
 }
 }
@@ -3692,7 +3692,7 @@ namespace Sa81 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_0110f054;
 extern const char DAT_00e46a38, DAT_0110b994;
-void Init_hkpVehicleDriverInputClass() {
+void Init_hkpVehicleDriverInputClass_5() {
  DAT_0110f054.FUN_009b08a0(&DAT_00e46a38,&DAT_0110b994,0,0,0,0,0,0,0,0,0,0);
 }
 }
@@ -3777,7 +3777,7 @@ void __cdecl InitHkClass_hkFxRigidBodyIntegrationInfo_2() {
 
 // @f3 0x00d26e30
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbFootIkControlData.
-// InitHkClass_hkbFootIkControlData_2 builds the reflection record for hkbFootIkControlData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbFootIkControlData_7 builds the reflection record for hkbFootIkControlData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26e30 {
@@ -3797,7 +3797,7 @@ extern char DAT_00fc6148[];
 
 }
 
-void InitHkClass_hkbFootIkControlData_2()
+void InitHkClass_hkbFootIkControlData_7()
 {
     f3m_00d26e30::DAT_011151d4.FUN_009b08a0("hkbFootIkControlData", 0, 0,
         0, 0, 0, 0, f3m_00d26e30::DAT_00fc6148, 1, 0, 0, 0);
@@ -3809,7 +3809,7 @@ namespace Sa84 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_0110f0e4;
 extern const char DAT_00e46a98, DAT_0110b994;
-void Init_hkpVehicleEngineClass() {
+void Init_hkpVehicleEngineClass_5() {
  DAT_0110f0e4.FUN_009b08a0(&DAT_00e46a98,&DAT_0110b994,0,0,0,0,0,0,0,0,0,0);
 }
 }
@@ -3842,7 +3842,7 @@ void __cdecl InitHkClass_hkWheelConstraintDataAtoms_6() {
 
 // @f3 0x00d26e90
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbFootIkModifierInternalLegData.
-// InitHkClass_hkbFootIkModifierInternalLegData_2 builds the reflection record for hkbFootIkModifierInternalLegData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbFootIkModifierInternalLegData_7 builds the reflection record for hkbFootIkModifierInternalLegData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26e90 {
@@ -3862,7 +3862,7 @@ extern char DAT_00fc6268[];
 
 }
 
-void InitHkClass_hkbFootIkModifierInternalLegData_2()
+void InitHkClass_hkbFootIkModifierInternalLegData_7()
 {
     f3m_00d26e90::DAT_01115234.FUN_009b08a0("hkbFootIkModifierInternalLegData", 0, 0,
         0, 0, 0, 0, f3m_00d26e90::DAT_00fc6268, 4, 0, 0, 0);
@@ -3874,7 +3874,7 @@ namespace Sa86 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f144;
 extern const char DAT_00e46ac4, DAT_00fb7588;
-void Init_hkpVehicleFrictionDescriptionAxisDescriptionClass() {
+void Init_hkpVehicleFrictionDescriptionAxisDescriptionClass_5() {
  DAT_0110f144.FUN_009b08a0(&DAT_00e46ac4,0,0,0,0,0,0,&DAT_00fb7588,10,0,0,0);
 }
 }
@@ -3929,7 +3929,7 @@ namespace Sa87 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f174;
 extern const char DAT_00e46af4, DAT_00fb7678;
-void Init_hkpVehicleFrictionDescriptionClass() {
+void Init_hkpVehicleFrictionDescriptionClass_5() {
  DAT_0110f174.FUN_009b08a0(&DAT_00e46af4,0,0,0,0,0,0,&DAT_00fb7678,3,0,0,0);
 }
 }
@@ -3945,7 +3945,7 @@ extern char DAT_00e44abc;
 extern char DAT_00fbd4f0;
 }
 
-void __cdecl InitHkClass_hkAabb() {
+void __cdecl InitHkClass_hkAabb_6() {
     f3_00d22520::DAT_01110b9c.FUN_009b08a0(&f3_00d22520::DAT_00e44abc, 0, 0, 0, 0, 0, 0, &f3_00d22520::DAT_00fbd4f0, 2, 0, 0, 0);
 }
 
@@ -3955,7 +3955,7 @@ namespace Sa88 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f1d4;
 extern const char DAT_00e46b38, DAT_00fb7798;
-void Init_hkpVehicleFrictionStatusClass() {
+void Init_hkpVehicleFrictionStatusClass_5() {
  DAT_0110f1d4.FUN_009b08a0(&DAT_00e46b38,0,0,0,0,0,0,&DAT_00fb7798,1,0,0,0);
 }
 }
@@ -3994,7 +3994,7 @@ namespace Sa89 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_0110f204;
 extern const char DAT_00e46b54, DAT_0110b994;
-void Init_hkpVehicleSteeringClass() {
+void Init_hkpVehicleSteeringClass_5() {
  DAT_0110f204.FUN_009b08a0(&DAT_00e46b54,&DAT_0110b994,0,0,0,0,0,0,0,0,0,0);
 }
 }
@@ -4039,7 +4039,7 @@ void InitHkClass_hkAnimationContainer_6()
 
 // @f3 0x00d21a30
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollControlData.
-// InitHkClass_hkbPoweredRagdollControlData builds the reflection record for hkbPoweredRagdollControlData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbPoweredRagdollControlData_6 builds the reflection record for hkbPoweredRagdollControlData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d21a30 {
@@ -4059,7 +4059,7 @@ extern char DAT_00fbc1c8[];
 
 }
 
-void InitHkClass_hkbPoweredRagdollControlData()
+void InitHkClass_hkbPoweredRagdollControlData_6()
 {
     f3m_00d21a30::DAT_0111011c.FUN_009b08a0("hkbPoweredRagdollControlData", 0, 0,
         0, 0, 0, 0, f3m_00d21a30::DAT_00fbc1c8, 5, 0, 0, 0);
@@ -4071,7 +4071,7 @@ namespace Sa91 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f264;
 extern const char DAT_00e46b84, DAT_00fb77f8;
-void Init_hkpVehicleSuspensionSuspensionWheelParametersClass() {
+void Init_hkpVehicleSuspensionSuspensionWheelParametersClass_5() {
  DAT_0110f264.FUN_009b08a0(&DAT_00e46b84,0,0,0,0,0,0,&DAT_00fb77f8,3,0,0,0);
 }
 }
@@ -4097,7 +4097,7 @@ namespace Sa92 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f294;
 extern const char DAT_00e46bb4, DAT_00fb7840, DAT_0110b994;
-void Init_hkpVehicleSuspensionClass() {
+void Init_hkpVehicleSuspensionClass_5() {
  DAT_0110f294.FUN_009b08a0(&DAT_00e46bb4,&DAT_0110b994,0,0,0,0,0,&DAT_00fb7840,1,0,0,0);
 }
 }
@@ -4154,14 +4154,14 @@ namespace Sa93 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f2c4;
 extern const char DAT_00e46bcc, DAT_00fb7858;
-void Init_hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass() {
+void Init_hkpVehicleDefaultSuspensionWheelSpringSuspensionParametersClass_5() {
  DAT_0110f2c4.FUN_009b08a0(&DAT_00e46bcc,0,0,0,0,0,0,&DAT_00fb7858,3,0,0,0);
 }
 }
 
 // @f3 0x00d26ec0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbFootIkModifier.
-// InitHkClass_hkbFootIkModifier_2 builds the reflection record for hkbFootIkModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbFootIkModifier_7 builds the reflection record for hkbFootIkModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26ec0 {
@@ -4182,7 +4182,7 @@ extern char DAT_00fc62c8[];
 
 }
 
-void InitHkClass_hkbFootIkModifier_2()
+void InitHkClass_hkbFootIkModifier_7()
 {
     f3m_00d26ec0::DAT_01115264.FUN_009b08a0("hkbFootIkModifier", &f3m_00d26ec0::DAT_011150b4, 0,
         0, 0, 0, 0, f3m_00d26ec0::DAT_00fc62c8, 12, 0, 0, 0);
@@ -4204,7 +4204,7 @@ namespace Sa95 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_0110f324;
 extern const char DAT_00e46c24, DAT_0110b994;
-void Init_hkpVehicleTransmissionClass() {
+void Init_hkpVehicleTransmissionClass_5() {
  DAT_0110f324.FUN_009b08a0(&DAT_00e46c24,&DAT_0110b994,0,0,0,0,0,0,0,0,0,0);
 }
 }
@@ -4241,7 +4241,7 @@ namespace Sa97 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f384;
 extern const char DAT_00e46c5c, DAT_00fb7960;
-void Init_hkpTyremarkPointClass() {
+void Init_hkpTyremarkPointClass_5() {
  DAT_0110f384.FUN_009b08a0(&DAT_00e46c5c,0,0,0,0,0,0,&DAT_00fb7960,2,0,0,0);
 }
 }
@@ -4287,7 +4287,7 @@ namespace Sa100 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_0110f414;
 extern const char DAT_00e46c98, DAT_0110b994;
-void Init_hkpVehicleVelocityDamperClass() {
+void Init_hkpVehicleVelocityDamperClass_5() {
  DAT_0110f414.FUN_009b08a0(&DAT_00e46c98,&DAT_0110b994,0,0,0,0,0,0,0,0,0,0);
 }
 }
@@ -4308,7 +4308,7 @@ namespace Sa102 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f474;
 extern const char DAT_00e46cd4, DAT_00fb7a68, DAT_0110b994;
-void Init_hkpVehicleWheelCollideClass() {
+void Init_hkpVehicleWheelCollideClass_5() {
  DAT_0110f474.FUN_009b08a0(&DAT_00e46cd4,&DAT_0110b994,0,0,0,0,0,&DAT_00fb7a68,1,0,0,0);
 }
 }
@@ -4319,7 +4319,7 @@ namespace Sa103 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,int,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f4a4;
 extern const char DAT_00e46cec, DAT_00fb7a80, DAT_0110b994;
-void InitHkClass_hkpRejectRayChassisListener() {
+void InitHkClass_hkpRejectRayChassisListener_5() {
  DAT_0110f4a4.FUN_009b08a0(&DAT_00e46cec,&DAT_0110b994,0,0,1,0,0,&DAT_00fb7a80,1,0,0,0);
 }
 }
@@ -4411,7 +4411,7 @@ extern char DAT_00e43de0;
 extern char DAT_00fdb968;
 }
 
-void __cdecl InitHkClass_hkbStateMachineStateInfo_4() {
+void __cdecl InitHkClass_hkbStateMachineStateInfo_9() {
     f3_00d32250::DAT_0111ff74.FUN_009b08a0(&f3_00d32250::DAT_00e43de0, 0, 0, 0, 0, 0, 0, &f3_00d32250::DAT_00fdb968, 6, 0, 0, 0);
 }
 
@@ -4438,7 +4438,7 @@ class F3Registrar_9b08a0_d2d1c0
 };
 extern F3Registrar_9b08a0_d2d1c0 DAT_0111b1bc;
 
-void __cdecl InitHkClass_hkContactPoint_3()
+void __cdecl InitHkClass_hkContactPoint_8()
 {
     DAT_0111b1bc.FUN_009b08a0(&DAT_00e44ae0, 0, 0, 0, 0, 0, 0, &DAT_00fd1ee8, 2, 0, 0, 0);
 }
@@ -4454,7 +4454,7 @@ extern char DAT_00e44038;
 extern char DAT_00fc7728;
 }
 
-void __cdecl InitHkClass_hkbVariableSetTarget_2() {
+void __cdecl InitHkClass_hkbVariableSetTarget_7() {
     f3_00d278a0::DAT_01115bf4.FUN_009b08a0(&f3_00d278a0::DAT_00e44038, 0, 0, 0, 0, 0, 0, &f3_00d278a0::DAT_00fc7728, 4, 0, 0, 0);
 }
 
@@ -4473,7 +4473,7 @@ extern int DAT_00e435ac;
 extern int DAT_00e52868;
 extern int DAT_00fbb684;
 
-void __cdecl InitHkClass_hkbEvent()
+void __cdecl InitHkClass_hkbEvent_6()
 {
     DAT_0110fb1c.FUN_009b08a0(&DAT_00e435ac, 0, 0, 0, 0,
                               &DAT_00e52868, 1, &DAT_00fbb684, 2, 0, 0, 0);
@@ -4677,7 +4677,7 @@ namespace Sa122 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f90c;
 extern const char DAT_00e43434, DAT_00e527a8, DAT_00fc30b0, DAT_011109bc;
-void InitHkClass_hkbAttachmentSetup() {
+void InitHkClass_hkbAttachmentSetup_6() {
  DAT_0110f90c.FUN_009b08a0(&DAT_00e43434,&DAT_011109bc,0,0,0,&DAT_00e527a8,1,&DAT_00fc30b0,13,0,0,0);
 }
 }
@@ -4703,7 +4703,7 @@ namespace Sa123 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f93c;
 extern const char DAT_00e51d48, DAT_00fbb138, DAT_011109bc;
-void InitHkClass_hkbBehaviorStringData() {
+void InitHkClass_hkbBehaviorStringData_2() {
  DAT_0110f93c.FUN_009b08a0(&DAT_00e51d48,&DAT_011109bc,0,0,0,0,0,&DAT_00fbb138,3,0,0,0);
 }
 }
@@ -4714,7 +4714,7 @@ namespace Sa124 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f96c;
 extern const char DAT_00e51d60, DAT_00fbb180, DAT_011109bc;
-void InitHkClass_hkbBehaviorData() {
+void InitHkClass_hkbBehaviorData_2() {
  DAT_0110f96c.FUN_009b08a0(&DAT_00e51d60,&DAT_011109bc,0,0,0,0,0,&DAT_00fbb180,3,0,0,0);
 }
 }
@@ -4725,7 +4725,7 @@ namespace Sa125 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f9cc;
 extern const char DAT_00e4c984, DAT_00fbb1d0;
-void InitHkClass_hkbCharacterFakeQueue() {
+void InitHkClass_hkbCharacterFakeQueue_4() {
  DAT_0110f9cc.FUN_009b08a0(&DAT_00e4c984,0,0,0,0,0,0,&DAT_00fbb1d0,4,0,0,0);
 }
 }
@@ -4752,7 +4752,7 @@ namespace Sa126 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110f9fc;
 extern const char DAT_00e43520, DAT_00fbb230;
-void InitHkClass_hkbCharacter() {
+void InitHkClass_hkbCharacter_6() {
  DAT_0110f9fc.FUN_009b08a0(&DAT_00e43520,0,0,0,0,0,0,&DAT_00fbb230,7,0,0,0);
 }
 }
@@ -4763,7 +4763,7 @@ namespace Sa127 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fa2c;
 extern const char DAT_00e43530, DAT_00e52808, DAT_00e52820, DAT_00fbb2d8;
-void InitHkClass_hkbCharacterBoneInfo() {
+void InitHkClass_hkbCharacterBoneInfo_6() {
  DAT_0110fa2c.FUN_009b08a0(&DAT_00e43530,0,0,0,0,&DAT_00e52808,1,&DAT_00fbb2d8,14,&DAT_00e52820,0,0);
 }
 }
@@ -4774,7 +4774,7 @@ namespace Sa128 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fa5c;
 extern const char DAT_00e43570, DAT_00fbb428, DAT_011109bc;
-void InitHkClass_hkbCharacterStringData() {
+void InitHkClass_hkbCharacterStringData_6() {
  DAT_0110fa5c.FUN_009b08a0(&DAT_00e43570,&DAT_011109bc,0,0,0,0,0,&DAT_00fbb428,7,0,0,0);
 }
 }
@@ -4785,7 +4785,7 @@ namespace Sa129 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fa8c;
 extern const char DAT_00e43548, DAT_00fbb4d0, DAT_011109bc;
-void InitHkClass_hkbCharacterData() {
+void InitHkClass_hkbCharacterData_6() {
  DAT_0110fa8c.FUN_009b08a0(&DAT_00e43548,&DAT_011109bc,0,0,0,0,0,&DAT_00fbb4d0,6,0,0,0);
 }
 }
@@ -4812,7 +4812,7 @@ namespace Sa130 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fabc;
 extern const char DAT_00e4355c, DAT_00fbb560, DAT_011109bc;
-void InitHkClass_hkbCharacterSetup() {
+void InitHkClass_hkbCharacterSetup_6() {
  DAT_0110fabc.FUN_009b08a0(&DAT_00e4355c,&DAT_011109bc,0,0,0,0,0,&DAT_00fbb560,5,0,0,0);
 }
 }
@@ -4823,7 +4823,7 @@ namespace Sa131 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110faec;
 extern const char DAT_00e435a0, DAT_00fbb5d8;
-void InitHkClass_hkbContext() {
+void InitHkClass_hkbContext_6() {
  DAT_0110faec.FUN_009b08a0(&DAT_00e435a0,0,0,0,0,0,0,&DAT_00fbb5d8,7,0,0,0);
 }
 }
@@ -4839,7 +4839,7 @@ extern char DAT_00e44b08;
 extern char DAT_00fe6468;
 }
 
-void __cdecl InitHkClass_hkMotionState_5() {
+void __cdecl InitHkClass_hkMotionState_10() {
     f3_00d37e50::DAT_011257dc.FUN_009b08a0(&f3_00d37e50::DAT_00e44b08, 0, 0, 0, 0, 0, 0, &f3_00d37e50::DAT_00fe6468, 11, 0, 0, 0);
 }
 
@@ -4864,7 +4864,7 @@ namespace Sa132 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_0110fb4c;
 extern const char DAT_00e435b8, DAT_011102fc;
-void InitHkClass_hkbGenerator() {
+void InitHkClass_hkbGenerator_6() {
  DAT_0110fb4c.FUN_009b08a0(&DAT_00e435b8,&DAT_011102fc,0,0,0,0,0,0,0,0,0,0);
 }
 }
@@ -4886,7 +4886,7 @@ namespace Sa134 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fbac;
 extern const char DAT_00e43660, DAT_00e528c8, DAT_00fbb6e8;
-void InitHkClass_hkbGeneratorOutput() {
+void InitHkClass_hkbGeneratorOutput_6() {
  DAT_0110fbac.FUN_009b08a0(&DAT_00e43660,0,0,0,0,&DAT_00e528c8,1,&DAT_00fbb6e8,5,0,0,0);
 }
 }
@@ -4897,7 +4897,7 @@ namespace Sa135 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fbdc;
 extern const char DAT_00e43674, DAT_00fbb760, DAT_0110fb4c;
-void InitHkClass_hkbBehaviorReferenceGenerator() {
+void InitHkClass_hkbBehaviorReferenceGenerator_6() {
  DAT_0110fbdc.FUN_009b08a0(&DAT_00e43674,&DAT_0110fb4c,0,0,0,0,0,&DAT_00fbb760,2,0,0,0);
 }
 }
@@ -4908,7 +4908,7 @@ namespace Sa136 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fc0c;
 extern const char DAT_00e43694, DAT_00e528dc, DAT_00fbb790, DAT_0110fb4c;
-void InitHkClass_hkbBinaryBlenderGenerator() {
+void InitHkClass_hkbBinaryBlenderGenerator_6() {
  DAT_0110fc0c.FUN_009b08a0(&DAT_00e43694,&DAT_0110fb4c,0,0,0,0,0,&DAT_00fbb790,7,&DAT_00e528dc,0,0);
 }
 }
@@ -4934,7 +4934,7 @@ namespace Sa137 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_0110fc3c;
 extern const char DAT_00e436b0, DAT_0110fc0c;
-void InitHkClass_hkbAdditiveBinaryBlenderGenerator() {
+void InitHkClass_hkbAdditiveBinaryBlenderGenerator_6() {
  DAT_0110fc3c.FUN_009b08a0(&DAT_00e436b0,&DAT_0110fc0c,0,0,0,0,0,0,0,0,0,0);
 }
 }
@@ -4945,7 +4945,7 @@ namespace Sa138 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fc9c;
 extern const char DAT_00e436d4, DAT_00e5296c, DAT_00e52980, DAT_00fbb840, DAT_0110fb4c;
-void InitHkClass_hkbBlenderGenerator() {
+void InitHkClass_hkbBlenderGenerator_6() {
  DAT_0110fc9c.FUN_009b08a0(&DAT_00e436d4,&DAT_0110fb4c,0,0,0,&DAT_00e5296c,1,&DAT_00fbb840,9,&DAT_00e52980,0,0);
 }
 }
@@ -4971,7 +4971,7 @@ namespace Sa139 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fccc;
 extern const char DAT_00e43724, DAT_00fbb918;
-void InitHkClass_hkbClipTrigger() {
+void InitHkClass_hkbClipTrigger_6() {
  DAT_0110fccc.FUN_009b08a0(&DAT_00e43724,0,0,0,0,0,0,&DAT_00fbb918,4,0,0,0);
 }
 }
@@ -4998,7 +4998,7 @@ namespace Sa140 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fcfc;
 extern const char DAT_00e43818, DAT_00e529e0, DAT_00fc3398, DAT_0110fb4c;
-void InitHkClass_hkbClipGenerator() {
+void InitHkClass_hkbClipGenerator_6() {
  DAT_0110fcfc.FUN_009b08a0(&DAT_00e43818,&DAT_0110fb4c,0,0,0,&DAT_00e529e0,2,&DAT_00fc3398,17,0,0,0);
 }
 }
@@ -5014,7 +5014,7 @@ extern char DAT_00e44e24;
 extern char DAT_00fdd168;
 }
 
-void __cdecl InitHkClass_hkPackfileSectionHeader_4() {
+void __cdecl InitHkClass_hkPackfileSectionHeader_9() {
     f3_00d33150::DAT_01120db4.FUN_009b08a0(&f3_00d33150::DAT_00e44e24, 0, 0, 0, 0, 0, 0, &f3_00d33150::DAT_00fdd168, 9, 0, 0, 0);
 }
 
@@ -5039,7 +5039,7 @@ namespace Sa141 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fd5c;
 extern const char DAT_00e43894, DAT_00e52a18, DAT_00fc3530, DAT_0110fc9c;
-void InitHkClass_hkbPoseMatchingGenerator() {
+void InitHkClass_hkbPoseMatchingGenerator_6() {
  DAT_0110fd5c.FUN_009b08a0(&DAT_00e43894,&DAT_0110fc9c,0,0,0,&DAT_00e52a18,1,&DAT_00fc3530,10,0,0,0);
 }
 }
@@ -5050,7 +5050,7 @@ namespace Sa142 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fd8c;
 extern const char DAT_00e438f0, DAT_00fbb9b4, DAT_0110fb4c;
-void InitHkClass_hkbReferencePoseGenerator() {
+void InitHkClass_hkbReferencePoseGenerator_6() {
  DAT_0110fd8c.FUN_009b08a0(&DAT_00e438f0,&DAT_0110fb4c,0,0,0,0,0,&DAT_00fbb9b4,1,0,0,0);
 }
 }
@@ -5061,7 +5061,7 @@ namespace Sa143 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*);};
 extern Init DAT_0110fdbc;
 extern const char DAT_00e4390c, DAT_011102fc;
-void InitHkClass_hkbModifier() {
+void InitHkClass_hkbModifier_6() {
  DAT_0110fdbc.FUN_009b08a0(&DAT_00e4390c,&DAT_011102fc,0,0,0,0,0,0,0,0,0,0);
 }
 }
@@ -5072,7 +5072,7 @@ namespace Sa144 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fdec;
 extern const char DAT_00e43918, DAT_00fbb9d0;
-void InitHkClass_hkbAttachmentModifierAttachmentProperties() {
+void InitHkClass_hkbAttachmentModifierAttachmentProperties_6() {
  DAT_0110fdec.FUN_009b08a0(&DAT_00e43918,0,0,0,0,0,0,&DAT_00fbb9d0,9,0,0,0);
 }
 }
@@ -5083,7 +5083,7 @@ namespace Sa145 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fe1c;
 extern const char DAT_00e43944, DAT_00fbbaa8, DAT_0110fdbc;
-void InitHkClass_hkbAttachmentModifier() {
+void InitHkClass_hkbAttachmentModifier_6() {
  DAT_0110fe1c.FUN_009b08a0(&DAT_00e43944,&DAT_0110fdbc,0,0,0,0,0,&DAT_00fbbaa8,2,0,0,0);
 }
 }
@@ -5094,7 +5094,7 @@ namespace Sa146 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fe7c;
 extern const char DAT_00e4397c, DAT_00fbbb08, DAT_0110fdbc;
-void InitHkClass_hkbAttributeModifier() {
+void InitHkClass_hkbAttributeModifier_6() {
  DAT_0110fe7c.FUN_009b08a0(&DAT_00e4397c,&DAT_0110fdbc,0,0,0,0,0,&DAT_00fbbb08,1,0,0,0);
 }
 }
@@ -5105,7 +5105,7 @@ namespace Sa147 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fedc;
 extern const char DAT_00e31b04, DAT_00fbbbf8;
-void InitHkClass_hkbFootIkControlData() {
+void InitHkClass_hkbFootIkControlData_6() {
  DAT_0110fedc.FUN_009b08a0(&DAT_00e31b04,0,0,0,0,0,0,&DAT_00fbbbf8,1,0,0,0);
 }
 }
@@ -5116,7 +5116,7 @@ namespace Sa148 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110ff0c;
 extern const char DAT_00e31aac, DAT_00fbbc10;
-void InitHkClass_hkbFootIkModifierLeg() {
+void InitHkClass_hkbFootIkModifierLeg_6() {
  DAT_0110ff0c.FUN_009b08a0(&DAT_00e31aac,0,0,0,0,0,0,&DAT_00fbbc10,11,0,0,0);
 }
 }
@@ -5127,7 +5127,7 @@ namespace Sa149 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110ff6c;
 extern const char DAT_00e31ac4, DAT_00fbbd78, DAT_0110fdbc;
-void InitHkClass_hkbFootIkModifier() {
+void InitHkClass_hkbFootIkModifier_6() {
  DAT_0110ff6c.FUN_009b08a0(&DAT_00e31ac4,&DAT_0110fdbc,0,0,0,0,0,&DAT_00fbbd78,12,0,0,0);
 }
 }
@@ -5138,7 +5138,7 @@ namespace Sa150 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110ff9c;
 extern const char DAT_00e31ae8, DAT_00fbbe98, DAT_0110fdbc;
-void InitHkClass_hkbFootIkControlsModifier() {
+void InitHkClass_hkbFootIkControlsModifier_6() {
  DAT_0110ff9c.FUN_009b08a0(&DAT_00e31ae8,&DAT_0110fdbc,0,0,0,0,0,&DAT_00fbbe98,1,0,0,0);
 }
 }
@@ -5149,7 +5149,7 @@ namespace Sa151 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110ffcc;
 extern const char DAT_00e31a98, DAT_00e52a5c, DAT_00fbbeb0, DAT_0110fdbc;
-void InitHkClass_hkbGetUpModifier() {
+void InitHkClass_hkbGetUpModifier_6() {
  DAT_0110ffcc.FUN_009b08a0(&DAT_00e31a98,&DAT_0110fdbc,0,0,0,0,0,&DAT_00fbbeb0,4,&DAT_00e52a5c,0,0);
 }
 }
@@ -5160,7 +5160,7 @@ namespace Sa152 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0110fffc;
 extern const char DAT_00e439b8, DAT_00fbbf10;
-void InitHkClass_hkbHandIkControlData() {
+void InitHkClass_hkbHandIkControlData_6() {
  DAT_0110fffc.FUN_009b08a0(&DAT_00e439b8,0,0,0,0,0,0,&DAT_00fbbf10,7,0,0,0);
 }
 }
@@ -5171,7 +5171,7 @@ namespace Sa153 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0111002c;
 extern const char DAT_00e319c0, DAT_00e52a70, DAT_00fbbfb8;
-void InitHkClass_hkbHandIkModifierHand() {
+void InitHkClass_hkbHandIkModifierHand_6() {
  DAT_0111002c.FUN_009b08a0(&DAT_00e319c0,0,0,0,0,0,0,&DAT_00fbbfb8,5,&DAT_00e52a70,0,0);
 }
 }
@@ -5182,7 +5182,7 @@ namespace Sa154 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_0111005c;
 extern const char DAT_00e319d8, DAT_00fbc030, DAT_0110fdbc;
-void InitHkClass_hkbHandIkModifier() {
+void InitHkClass_hkbHandIkModifier_6() {
  DAT_0111005c.FUN_009b08a0(&DAT_00e319d8,&DAT_0110fdbc,0,0,0,0,0,&DAT_00fbc030,3,0,0,0);
 }
 }
@@ -5193,7 +5193,7 @@ namespace Sa155 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_011100bc;
 extern const char DAT_00e31a6c, DAT_00fbc180, DAT_0110fdbc;
-void InitHkClass_hkbKeyframeBonesModifier() {
+void InitHkClass_hkbKeyframeBonesModifier_6() {
  DAT_011100bc.FUN_009b08a0(&DAT_00e31a6c,&DAT_0110fdbc,0,0,0,0,0,&DAT_00fbc180,1,0,0,0);
 }
 }
@@ -5209,7 +5209,7 @@ extern char DAT_00e44e00;
 extern char DAT_00ff0eb0;
 }
 
-void __cdecl InitHkClass_hkxSkinBinding_6() {
+void __cdecl InitHkClass_hkxSkinBinding_11() {
     f3_00d3dae0::DAT_0112b104.FUN_009b08a0(&f3_00d3dae0::DAT_00e44e00, 0, 0, 0, 0, 0, 0, &f3_00d3dae0::DAT_00ff0eb0, 4, 0, 0, 0);
 }
 
@@ -5219,7 +5219,7 @@ namespace Sa156 {
 struct Init {void FUN_009b08a0(const void*,const void*,const void*,const void*,const void*,const void*,const void*,const void*,int,const void*,const void*,const void*);};
 extern Init DAT_011100ec;
 extern const char DAT_00e43a20, DAT_00fbc198, DAT_011109bc;
-void InitHkClass_hkbKeyframeData() {
+void InitHkClass_hkbKeyframeData_6() {
  DAT_011100ec.FUN_009b08a0(&DAT_00e43a20,&DAT_011109bc,0,0,0,0,0,&DAT_00fbc198,2,0,0,0);
 }
 }
@@ -5504,7 +5504,7 @@ extern F3StructFiller_00d2d490 DAT_0111b45c;
 extern int DAT_00e44b9c;
 extern int DAT_00fd2204;
 
-void __cdecl InitHkClass_hkxSparselyAnimatedInt_3()
+void __cdecl InitHkClass_hkxSparselyAnimatedInt_8()
 {
     DAT_0111b45c.FUN_009b08a0(&DAT_00e44b9c, 0, 0, 0, 0, 0, 0, &DAT_00fd2204, 2, 0, 0, 0);
 }
@@ -5623,7 +5623,7 @@ struct Obj0111b48c { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, i
 extern Obj0111b48c DAT_0111b48c;
 extern char DAT_00e44bb4[];
 extern char DAT_00fd2234[];
-void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_3()
+void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_8()
 {
     DAT_0111b48c.FUN_009b08a0(DAT_00e44bb4, 0, 0, 0, 0, 0, 0, DAT_00fd2234, 1, 0, 0, 0);
 }
@@ -5649,7 +5649,7 @@ struct Obj0112472c { void FUN_009b08a0(const void* a0, const void* a1, int a2, i
 extern Obj0112472c DAT_0112472c;
 extern char DAT_00e435b8[];
 extern char DAT_01124edc[];
-void __cdecl InitHkClass_hkbGenerator_5()
+void __cdecl InitHkClass_hkbGenerator_10()
 {
     DAT_0112472c.FUN_009b08a0(DAT_00e435b8, DAT_01124edc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -5663,7 +5663,7 @@ extern Obj01115114 DAT_01115114;
 extern char DAT_00e43944[];
 extern char DAT_00fc5ff8[];
 extern char DAT_011150b4[];
-void __cdecl InitHkClass_hkbAttachmentModifier_2()
+void __cdecl InitHkClass_hkbAttachmentModifier_7()
 {
     DAT_01115114.FUN_009b08a0(DAT_00e43944, DAT_011150b4, 0, 0, 0, 0, 0, DAT_00fc5ff8, 2, 0, 0, 0);
 }
@@ -5676,7 +5676,7 @@ struct Obj0111047c { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, i
 extern Obj0111047c DAT_0111047c;
 extern char DAT_00e43c40[];
 extern char DAT_00fbc8c0[];
-void __cdecl InitHkClass_hkbEventSequencedDataSequencedEvent()
+void __cdecl InitHkClass_hkbEventSequencedDataSequencedEvent_6()
 {
     DAT_0111047c.FUN_009b08a0(DAT_00e43c40, 0, 0, 0, 0, 0, 0, DAT_00fbc8c0, 2, 0, 0, 0);
 }
@@ -5704,7 +5704,7 @@ extern Obj0112451c DAT_0112451c;
 extern char DAT_00e51d48[];
 extern char DAT_00fe40e0[];
 extern char DAT_0112556c[];
-void __cdecl InitHkClass_hkbBehaviorStringData_5()
+void __cdecl InitHkClass_hkbBehaviorStringData_6()
 {
     DAT_0112451c.FUN_009b08a0(DAT_00e51d48, DAT_0112556c, 0, 0, 0, 0, 0, DAT_00fe40e0, 3, 0, 0, 0);
 }
@@ -5718,7 +5718,7 @@ extern Obj0112b0d4 DAT_0112b0d4;
 extern char DAT_00e44de0[];
 extern char DAT_00e5ecf0[];
 extern char DAT_00ff0d90[];
-void __cdecl InitHkClass_hkxScene_6()
+void __cdecl InitHkClass_hkxScene_11()
 {
     DAT_0112b0d4.FUN_009b08a0(DAT_00e44de0, 0, 0, 0, 0, 0, 0, DAT_00ff0d90, 12, DAT_00e5ecf0, 0, 0);
 }
@@ -5744,7 +5744,7 @@ struct Obj0110e814 { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, i
 extern Obj0110e814 DAT_0110e814;
 extern char DAT_00e46548[];
 extern char DAT_00fb62f8[];
-void __cdecl Init_hkpAgent1nSectorClass()
+void __cdecl Init_hkpAgent1nSectorClass_5()
 {
     DAT_0110e814.FUN_009b08a0(DAT_00e46548, 0, 0, 0, 0, 0, 0, DAT_00fb62f8, 5, 0, 0, 0);
 }
@@ -5758,7 +5758,7 @@ extern Obj0112a684 DAT_0112a684;
 extern char DAT_00e44a74[];
 extern char DAT_00e5e958[];
 extern char DAT_00fefec0[];
-void __cdecl InitHkClass_hkClass_6()
+void __cdecl InitHkClass_hkClass_11()
 {
     DAT_0112a684.FUN_009b08a0(DAT_00e44a74, 0, 0, 0, 0, DAT_00e5e958, 1, DAT_00fefec0, 7, 0, 0, 0);
 }
@@ -5772,7 +5772,7 @@ extern Obj01124d5c DAT_01124d5c;
 extern char DAT_00e43a50[];
 extern char DAT_00fe52bc[];
 extern char DAT_0112499c[];
-void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_5()
+void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_10()
 {
     DAT_01124d5c.FUN_009b08a0(DAT_00e43a50, DAT_0112499c, 0, 0, 0, 0, 0, DAT_00fe52bc, 2, 0, 0, 0);
 }
@@ -5827,7 +5827,7 @@ extern char DAT_00e55c94[];
 extern char DAT_00e5d8e0[];
 extern char DAT_00fed128[];
 extern char DAT_0112556c[];
-void __cdecl InitHkClass_hkMotion_4()
+void __cdecl InitHkClass_hkMotion_5()
 {
     DAT_011281ac.FUN_009b08a0(DAT_00e55c94, DAT_0112556c, 0, 0, 0, DAT_00e5d8e0, 1, DAT_00fed128, 8, 0, 0, 0);
 }
@@ -5869,7 +5869,7 @@ extern Obj01129784 DAT_01129784;
 extern char DAT_00e4355c[];
 extern char DAT_00fee1f0[];
 extern char DAT_0112a654[];
-void __cdecl InitHkClass_hkbCharacterSetup_6()
+void __cdecl InitHkClass_hkbCharacterSetup_11()
 {
     DAT_01129784.FUN_009b08a0(DAT_00e4355c, DAT_0112a654, 0, 0, 0, 0, 0, DAT_00fee1f0, 5, 0, 0, 0);
 }
@@ -5996,7 +5996,7 @@ extern Obj0111a88c DAT_0111a88c;
 extern char DAT_00e319ac[];
 extern char DAT_00fd0f80[];
 extern char DAT_0111a3ac[];
-void __cdecl InitHkClass_hkbReachModifier_3()
+void __cdecl InitHkClass_hkbReachModifier_8()
 {
     DAT_0111a88c.FUN_009b08a0(DAT_00e319ac, DAT_0111a3ac, 0, 0, 0, 0, 0, DAT_00fd0f80, 13, 0, 0, 0);
 }
@@ -6024,7 +6024,7 @@ extern Obj0112463c DAT_0112463c;
 extern char DAT_00e43570[];
 extern char DAT_00fe44c0[];
 extern char DAT_0112556c[];
-void __cdecl InitHkClass_hkbCharacterStringData_5()
+void __cdecl InitHkClass_hkbCharacterStringData_10()
 {
     DAT_0112463c.FUN_009b08a0(DAT_00e43570, DAT_0112556c, 0, 0, 0, 0, 0, DAT_00fe44c0, 7, 0, 0, 0);
 }
@@ -6187,7 +6187,7 @@ extern char DAT_00e4390c;
 extern char DAT_0111a8ec;
 }
 
-void __cdecl InitHkClass_hkbModifier_3() {
+void __cdecl InitHkClass_hkbModifier_8() {
     f3_00d2c340::DAT_0111a3ac.FUN_009b08a0(&f3_00d2c340::DAT_00e4390c, &f3_00d2c340::DAT_0111a8ec, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -6456,7 +6456,7 @@ extern char DAT_00e5a7c4;
 extern char DAT_00fda890;
 }
 
-void __cdecl InitHkClass_hkbFootIkGains_4() {
+void __cdecl InitHkClass_hkbFootIkGains_9() {
     f3_00d31a60::DAT_0111f794.FUN_009b08a0(&f3_00d31a60::DAT_00e31ad8, 0, 0, 0, 0, 0, 0, &f3_00d31a60::DAT_00fda890, 9, &f3_00d31a60::DAT_00e5a7c4, 0, 0);
 }
 
@@ -6483,7 +6483,7 @@ extern char DAT_00fe45f8;
 extern char DAT_0112556c;
 }
 
-void __cdecl InitHkClass_hkbCharacterSetup_5() {
+void __cdecl InitHkClass_hkbCharacterSetup_10() {
     f3_00d36c50::DAT_0112469c.FUN_009b08a0(&f3_00d36c50::DAT_00e4355c, &f3_00d36c50::DAT_0112556c, 0, 0, 0, 0, 0, &f3_00d36c50::DAT_00fe45f8, 5, 0, 0, 0);
 }
 
@@ -6510,7 +6510,7 @@ extern char DAT_00e53108;
 extern char DAT_00fc3dd0;
 }
 
-void __cdecl InitHkClass_hkxMaterialEffect() {
+void __cdecl InitHkClass_hkxMaterialEffect_6() {
     f3_00d22a50::DAT_0111107c.FUN_009b08a0(&f3_00d22a50::DAT_00e44c4c, 0, 0, 0, 0, &f3_00d22a50::DAT_00e53108, 1, &f3_00d22a50::DAT_00fc3dd0, 3, 0, 0, 0);
 }
 
@@ -6674,7 +6674,7 @@ extern char DAT_00e44db0;
 extern char DAT_00ff0c28;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_6() {
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_11() {
     f3_00d3da50::DAT_0112b074.FUN_009b08a0(&f3_00d3da50::DAT_00e44db0, 0, 0, 0, 0, 0, 0, &f3_00d3da50::DAT_00ff0c28, 8, 0, 0, 0);
 }
 
@@ -6700,7 +6700,7 @@ extern char DAT_00e44a7c;
 extern char DAT_00fdc0a0;
 }
 
-void __cdecl InitHkClass_hkClassEnumItem_4() {
+void __cdecl InitHkClass_hkClassEnumItem_9() {
     f3_00d32620::DAT_01120304.FUN_009b08a0(&f3_00d32620::DAT_00e44a7c, 0, 0, 0, 0, 0, 0, &f3_00d32620::DAT_00fdc0a0, 2, 0, 0, 0);
 }
 
@@ -6720,7 +6720,7 @@ class F3Registrar_9b08a0
                       int iArg11, int iArg12);
 };
 
-void __cdecl InitHkClass_hkxEdgeSelectionChannel_2()
+void __cdecl InitHkClass_hkxEdgeSelectionChannel_7()
 {
     DAT_01116524.FUN_009b08a0(&DAT_00e44cc8, 0, 0, 0, 0, 0, 0, &DAT_00fc82c8, 1, 0, 0, 0);
 }
@@ -7058,7 +7058,7 @@ extern char DAT_00febe98;
 extern char DAT_0112487c;
 }
 
-void __cdecl InitHkClass_hkbPoseMatchingGenerator_5() {
+void __cdecl InitHkClass_hkbPoseMatchingGenerator_10() {
     f3_00d36f40::DAT_0112493c.FUN_009b08a0(&f3_00d36f40::DAT_00e43894, &f3_00d36f40::DAT_0112487c, 0, 0, 0, &f3_00d36f40::DAT_00e5c818, 1, &f3_00d36f40::DAT_00febe98, 10, 0, 0, 0);
 }
 
@@ -7158,7 +7158,7 @@ extern char DAT_00e52d48;
 extern char DAT_00fbd188;
 }
 
-void __cdecl InitHkClass_hkbVariableBindingSetBinding() {
+void __cdecl InitHkClass_hkbVariableBindingSetBinding_6() {
     f3_00d22200::DAT_0111089c.FUN_009b08a0(&f3_00d22200::DAT_00e43ff0, 0, 0, 0, 0, 0, 0, &f3_00d22200::DAT_00fbd188, 6, &f3_00d22200::DAT_00e52d48, 0, 0);
 }
 
@@ -7174,7 +7174,7 @@ extern char DAT_00fe5210;
 extern char DAT_0112556c;
 }
 
-void __cdecl InitHkClass_hkbKeyframeData_5() {
+void __cdecl InitHkClass_hkbKeyframeData_10() {
     f3_00d372d0::DAT_01124ccc.FUN_009b08a0(&f3_00d372d0::DAT_00e43a20, &f3_00d372d0::DAT_0112556c, 0, 0, 0, 0, 0, &f3_00d372d0::DAT_00fe5210, 2, 0, 0, 0);
 }
 
@@ -7244,7 +7244,7 @@ extern char DAT_00e44b6c;
 extern char DAT_00fbd7f8;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedBool() {
+void __cdecl InitHkClass_hkxSparselyAnimatedBool_6() {
     f3_00d227c0::DAT_01110e0c.FUN_009b08a0(&f3_00d227c0::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, &f3_00d227c0::DAT_00fbd7f8, 2, 0, 0, 0);
 }
 
@@ -7293,7 +7293,7 @@ extern char DAT_00fef3b0;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkbProjectData_6() {
+void __cdecl InitHkClass_hkbProjectData_11() {
     f3_00d3c9c0::DAT_0112a084.FUN_009b08a0(&f3_00d3c9c0::DAT_00e43be0, &f3_00d3c9c0::DAT_0112a654, 0, 0, 0, 0, 0, &f3_00d3c9c0::DAT_00fef3b0, 3, 0, 0, 0);
 }
 
@@ -7366,7 +7366,7 @@ extern char DAT_00e435a0;
 extern char DAT_00fd0018;
 }
 
-void __cdecl InitHkClass_hkbContext_3() {
+void __cdecl InitHkClass_hkbContext_8() {
     f3_00d2c020::DAT_0111a0dc.FUN_009b08a0(&f3_00d2c020::DAT_00e435a0, 0, 0, 0, 0, 0, 0, &f3_00d2c020::DAT_00fd0018, 7, 0, 0, 0);
 }
 
@@ -7695,7 +7695,7 @@ extern char DAT_00fef3f8;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkbSequenceStringData_6() {
+void __cdecl InitHkClass_hkbSequenceStringData_11() {
     f3_00d3c9f0::DAT_0112a0b4.FUN_009b08a0(&f3_00d3c9f0::DAT_00e43c14, &f3_00d3c9f0::DAT_0112a654, 0, 0, 0, 0, 0, &f3_00d3c9f0::DAT_00fef3f8, 2, 0, 0, 0);
 }
 
@@ -7784,7 +7784,7 @@ extern char DAT_00e44b9c;
 extern char DAT_00fe66dc;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedInt_5() {
+void __cdecl InitHkClass_hkxSparselyAnimatedInt_10() {
     f3_00d380c0::DAT_01125a1c.FUN_009b08a0(&f3_00d380c0::DAT_00e44b9c, 0, 0, 0, 0, 0, 0, &f3_00d380c0::DAT_00fe66dc, 2, 0, 0, 0);
 }
 
@@ -7834,7 +7834,7 @@ extern char DAT_00e44b08;
 extern char DAT_00fbd5d0;
 }
 
-void __cdecl InitHkClass_hkMotionState() {
+void __cdecl InitHkClass_hkMotionState_6() {
     f3_00d225b0::DAT_01110c2c.FUN_009b08a0(&f3_00d225b0::DAT_00e44b08, 0, 0, 0, 0, 0, 0, &f3_00d225b0::DAT_00fbd5d0, 11, 0, 0, 0);
 }
 
@@ -8145,7 +8145,7 @@ extern char DAT_00e44d30;
 extern char DAT_00fdcb20;
 }
 
-void __cdecl InitHkClass_hkxVertexSelectionChannel_4() {
+void __cdecl InitHkClass_hkxVertexSelectionChannel_9() {
     f3_00d32f70::DAT_01120bd4.FUN_009b08a0(&f3_00d32f70::DAT_00e44d30, 0, 0, 0, 0, 0, 0, &f3_00d32f70::DAT_00fdcb20, 1, 0, 0, 0);
 }
 
@@ -8185,7 +8185,7 @@ extern char DAT_00feecb8;
 extern char DAT_01129a84;
 }
 
-void __cdecl InitHkClass_hkbLookAtModifier_6() {
+void __cdecl InitHkClass_hkbLookAtModifier_11() {
     f3_00d3c680::DAT_01129d54.FUN_009b08a0(&f3_00d3c680::DAT_00e31a58, &f3_00d3c680::DAT_01129a84, 0, 0, 0, 0, 0, &f3_00d3c680::DAT_00feecb8, 11, 0, 0, 0);
 }
 
@@ -8441,7 +8441,7 @@ extern char DAT_00e31b98;
 extern char DAT_00fd25bc;
 }
 
-void __cdecl InitHkClass_hkxMesh_3() {
+void __cdecl InitHkClass_hkxMesh_8() {
     f3_00d2d7c0::DAT_0111b75c.FUN_009b08a0(&f3_00d2d7c0::DAT_00e31b98, 0, 0, 0, 0, 0, 0, &f3_00d2d7c0::DAT_00fd25bc, 2, 0, 0, 0);
 }
 
@@ -8491,7 +8491,7 @@ extern char DAT_00e44bf4;
 extern char DAT_00fc7da8;
 }
 
-void __cdecl InitHkClass_hkxCamera_2() {
+void __cdecl InitHkClass_hkxCamera_7() {
     f3_00d27ef0::DAT_011161f4.FUN_009b08a0(&f3_00d27ef0::DAT_00e44bf4, 0, 0, 0, 0, 0, 0, &f3_00d27ef0::DAT_00fc7da8, 7, 0, 0, 0);
 }
 
@@ -8506,7 +8506,7 @@ extern F3Copier_9b08a0 DAT_01115624;
 extern int DAT_00e43bbc;
 extern int DAT_01115cb4;
 
-void __cdecl InitHkClass_hkbPredicate_2()
+void __cdecl InitHkClass_hkbPredicate_7()
 {
     DAT_01115624.FUN_009b08a0(&DAT_00e43bbc, &DAT_01115cb4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -8796,7 +8796,7 @@ void InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_3() {
 
 // @f3 0x00d26ef0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbFootIkControlsModifier.
-// InitHkClass_hkbFootIkControlsModifier_2 builds the reflection record for hkbFootIkControlsModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbFootIkControlsModifier_7 builds the reflection record for hkbFootIkControlsModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26ef0 {
@@ -8817,7 +8817,7 @@ extern char DAT_00fc63e8[];
 
 }
 
-void InitHkClass_hkbFootIkControlsModifier_2()
+void InitHkClass_hkbFootIkControlsModifier_7()
 {
     f3m_00d26ef0::DAT_01115294.FUN_009b08a0("hkbFootIkControlsModifier", &f3m_00d26ef0::DAT_011150b4, 0,
         0, 0, 0, 0, f3m_00d26ef0::DAT_00fc63e8, 1, 0, 0, 0);
@@ -8981,7 +8981,7 @@ void InitHkClass_hkVehicleTransmission_3() {
 
 // @f3 0x00d26dd0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbAttributeModifier.
-// InitHkClass_hkbAttributeModifier_2 builds the reflection record for hkbAttributeModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbAttributeModifier_7 builds the reflection record for hkbAttributeModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26dd0 {
@@ -9002,7 +9002,7 @@ extern char DAT_00fc6058[];
 
 }
 
-void InitHkClass_hkbAttributeModifier_2()
+void InitHkClass_hkbAttributeModifier_7()
 {
     f3m_00d26dd0::DAT_01115174.FUN_009b08a0("hkbAttributeModifier", &f3m_00d26dd0::DAT_011150b4, 0,
         0, 0, 0, 0, f3m_00d26dd0::DAT_00fc6058, 1, 0, 0, 0);
@@ -9019,7 +9019,7 @@ extern char DAT_00e440c4;
 extern char DAT_00fe5e40;
 }
 
-void __cdecl InitHkClass_hkbDemoConfigStickVariableInfo_5() {
+void __cdecl InitHkClass_hkbDemoConfigStickVariableInfo_10() {
     f3_00d379d0::DAT_0112538c.FUN_009b08a0(&f3_00d379d0::DAT_00e440c4, 0, 0, 0, 0, 0, 0, &f3_00d379d0::DAT_00fe5e40, 3, 0, 0, 0);
 }
 
@@ -9116,7 +9116,7 @@ extern char DAT_00fbc678;
 extern char DAT_0110fdbc;
 }
 
-void __cdecl InitHkClass_hkbModifierSequence() {
+void __cdecl InitHkClass_hkbModifierSequence_6() {
     f3_00d21bf0::DAT_011102cc.FUN_009b08a0(&f3_00d21bf0::DAT_00e43b60, &f3_00d21bf0::DAT_0110fdbc, 0, 0, 0, 0, 0, &f3_00d21bf0::DAT_00fbc678, 1, 0, 0, 0);
 }
 
@@ -9188,7 +9188,7 @@ extern char DAT_00fbc270;
 extern char DAT_0110fdbc;
 }
 
-void __cdecl InitHkClass_hkbRagdollDriverModifier() {
+void __cdecl InitHkClass_hkbRagdollDriverModifier_6() {
     f3_00d21ad0::DAT_011101ac.FUN_009b08a0(&f3_00d21ad0::DAT_00e43abc, &f3_00d21ad0::DAT_0110fdbc, 0, 0, 0, 0, 0, &f3_00d21ad0::DAT_00fbc270, 8, &f3_00d21ad0::DAT_00e52abc, 0, 0);
 }
 
@@ -9302,13 +9302,13 @@ extern char DAT_00e44ca8;
 extern char DAT_00fbdc88;
 }
 
-void __cdecl InitHkClass_hkxVertexBuffer() {
+void __cdecl InitHkClass_hkxVertexBuffer_6() {
     f3_00d22bb0::DAT_011111cc.FUN_009b08a0(&f3_00d22bb0::DAT_00e44ca8, 0, 0, 0, 0, 0, 0, &f3_00d22bb0::DAT_00fbdc88, 2, 0, 0, 0);
 }
 
 // @f3 0x00d21b30
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbRigidBodyRagdollControlData.
-// InitHkClass_hkbRigidBodyRagdollControlData builds the reflection record for hkbRigidBodyRagdollControlData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbRigidBodyRagdollControlData_6 builds the reflection record for hkbRigidBodyRagdollControlData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d21b30 {
@@ -9328,7 +9328,7 @@ extern char DAT_00fbc348[];
 
 }
 
-void InitHkClass_hkbRigidBodyRagdollControlData()
+void InitHkClass_hkbRigidBodyRagdollControlData_6()
 {
     f3m_00d21b30::DAT_0111020c.FUN_009b08a0("hkbRigidBodyRagdollControlData", 0, 0,
         0, 0, 0, 0, f3m_00d21b30::DAT_00fbc348, 13, 0, 0, 0);
@@ -9401,7 +9401,7 @@ extern char DAT_00e44c60;
 extern char DAT_00fc806c;
 }
 
-void __cdecl InitHkClass_hkxTextureFile_2() {
+void __cdecl InitHkClass_hkxTextureFile_7() {
     f3_00d280c0::DAT_011163a4.FUN_009b08a0(&f3_00d280c0::DAT_00e44c60, 0, 0, 0, 0, 0, 0, &f3_00d280c0::DAT_00fc806c, 1, 0, 0, 0);
 }
 
@@ -9465,7 +9465,7 @@ void InitHkClass_hkSerializedDisplayMarker()
 
 // @f3 0x00d26da0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbAttributeModifierAssignment.
-// InitHkClass_hkbAttributeModifierAssignment_2 builds the reflection record for hkbAttributeModifierAssignment. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbAttributeModifierAssignment_7 builds the reflection record for hkbAttributeModifierAssignment. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26da0 {
@@ -9485,7 +9485,7 @@ extern char DAT_00fc6028[];
 
 }
 
-void InitHkClass_hkbAttributeModifierAssignment_2()
+void InitHkClass_hkbAttributeModifierAssignment_7()
 {
     f3m_00d26da0::DAT_01115144.FUN_009b08a0("hkbAttributeModifierAssignment", 0, 0,
         0, 0, 0, 0, f3m_00d26da0::DAT_00fc6028, 2, 0, 0, 0);
@@ -9502,13 +9502,13 @@ extern char DAT_00e44a8c;
 extern char DAT_00fe62a0;
 }
 
-void __cdecl InitHkClass_hkClassEnum_5() {
+void __cdecl InitHkClass_hkClassEnum_10() {
     f3_00d37c50::DAT_011255fc.FUN_009b08a0(&f3_00d37c50::DAT_00e44a8c, 0, 0, 0, 0, 0, 0, &f3_00d37c50::DAT_00fe62a0, 2, 0, 0, 0);
 }
 
 // @f3 0x00d26f50
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbHandIkControlData.
-// InitHkClass_hkbHandIkControlData_2 builds the reflection record for hkbHandIkControlData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbHandIkControlData_7 builds the reflection record for hkbHandIkControlData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26f50 {
@@ -9528,7 +9528,7 @@ extern char DAT_00fc6460[];
 
 }
 
-void InitHkClass_hkbHandIkControlData_2()
+void InitHkClass_hkbHandIkControlData_7()
 {
     f3m_00d26f50::DAT_011152f4.FUN_009b08a0("hkbHandIkControlData", 0, 0,
         0, 0, 0, 0, f3m_00d26f50::DAT_00fc6460, 7, 0, 0, 0);
@@ -9574,7 +9574,7 @@ extern char DAT_00e44b58;
 extern char DAT_00fd8478;
 }
 
-void __cdecl InitHkClass_hkxAnimatedVector_3() {
+void __cdecl InitHkClass_hkxAnimatedVector_8() {
     f3_00d2d370::DAT_0111b33c.FUN_009b08a0(&f3_00d2d370::DAT_00e44b58, 0, 0, 0, 0, 0, 0, &f3_00d2d370::DAT_00fd8478, 2, 0, 0, 0);
 }
 
@@ -9619,7 +9619,7 @@ extern char DAT_00feeaa8;
 extern char DAT_01129a84;
 }
 
-void __cdecl InitHkClass_hkbFootIkControlsModifier_6() {
+void __cdecl InitHkClass_hkbFootIkControlsModifier_11() {
     f3_00d3c590::DAT_01129c64.FUN_009b08a0(&f3_00d3c590::DAT_00e31ae8, &f3_00d3c590::DAT_01129a84, 0, 0, 0, 0, 0, &f3_00d3c590::DAT_00feeaa8, 1, 0, 0, 0);
 }
 
@@ -9781,13 +9781,13 @@ extern char DAT_00fc5688;
 extern char DAT_01115cb4;
 }
 
-void __cdecl InitHkClass_hkbBehaviorStringData_2() {
+void __cdecl InitHkClass_hkbBehaviorStringData_3() {
     f3_00d26830::DAT_01114c34.FUN_009b08a0(&f3_00d26830::DAT_00e51d48, &f3_00d26830::DAT_01115cb4, 0, 0, 0, 0, 0, &f3_00d26830::DAT_00fc5688, 3, 0, 0, 0);
 }
 
 // @f3 0x00d21b90
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbRigidBodyRagdollControlsModifier.
-// InitHkClass_hkbRigidBodyRagdollControlsModifier builds the reflection record for hkbRigidBodyRagdollControlsModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbRigidBodyRagdollControlsModifier_6 builds the reflection record for hkbRigidBodyRagdollControlsModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d21b90 {
@@ -9808,7 +9808,7 @@ extern char DAT_00fbc528[];
 
 }
 
-void InitHkClass_hkbRigidBodyRagdollControlsModifier()
+void InitHkClass_hkbRigidBodyRagdollControlsModifier_6()
 {
     f3m_00d21b90::DAT_0111026c.FUN_009b08a0("hkbRigidBodyRagdollControlsModifier", &f3m_00d21b90::DAT_0110fdbc, 0,
         0, 0, 0, 0, f3m_00d21b90::DAT_00fbc528, 1, 0, 0, 0);
@@ -9845,7 +9845,7 @@ void InitHkClass_hkTyremarksInfo()
 
 // @f3 0x00d26d40
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbAttachmentModifierAttachmentProperties.
-// InitHkClass_hkbAttachmentModifierAttachmentProperties_2 builds the reflection record for hkbAttachmentModifierAttachmentProperties. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbAttachmentModifierAttachmentProperties_7 builds the reflection record for hkbAttachmentModifierAttachmentProperties. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26d40 {
@@ -9865,7 +9865,7 @@ extern char DAT_00fc5f20[];
 
 }
 
-void InitHkClass_hkbAttachmentModifierAttachmentProperties_2()
+void InitHkClass_hkbAttachmentModifierAttachmentProperties_7()
 {
     f3m_00d26d40::DAT_011150e4.FUN_009b08a0("hkbAttachmentModifierAttachmentProperties", 0, 0,
         0, 0, 0, 0, f3m_00d26d40::DAT_00fc5f20, 9, 0, 0, 0);
@@ -9873,7 +9873,7 @@ void InitHkClass_hkbAttachmentModifierAttachmentProperties_2()
 
 // @f3 0x00d26fb0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbHandIkModifier.
-// InitHkClass_hkbHandIkModifier_2 builds the reflection record for hkbHandIkModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbHandIkModifier_7 builds the reflection record for hkbHandIkModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26fb0 {
@@ -9894,7 +9894,7 @@ extern char DAT_00fc6580[];
 
 }
 
-void InitHkClass_hkbHandIkModifier_2()
+void InitHkClass_hkbHandIkModifier_7()
 {
     f3m_00d26fb0::DAT_01115354.FUN_009b08a0("hkbHandIkModifier", &f3m_00d26fb0::DAT_011150b4, 0,
         0, 0, 0, 0, f3m_00d26fb0::DAT_00fc6580, 3, 0, 0, 0);
@@ -9941,7 +9941,7 @@ extern char DAT_00e5305c;
 extern char DAT_00fbd780;
 }
 
-void __cdecl InitHkClass_hkxAttribute() {
+void __cdecl InitHkClass_hkxAttribute_6() {
     f3_00d22730::DAT_01110d7c.FUN_009b08a0(&f3_00d22730::DAT_00e31bd4, 0, 0, 0, 0, &f3_00d22730::DAT_00e5305c, 1, &f3_00d22730::DAT_00fbd780, 2, 0, 0, 0);
 }
 
@@ -10073,7 +10073,7 @@ extern char DAT_00e436b0;
 extern char DAT_01114f04;
 }
 
-void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_2() {
+void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_7() {
     f3_00d26b40::DAT_01114f34.FUN_009b08a0(&f3_00d26b40::DAT_00e436b0, &f3_00d26b40::DAT_01114f04, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -10188,7 +10188,7 @@ extern char DAT_00e31bc0;
 extern char DAT_00fe664c;
 }
 
-void __cdecl InitHkClass_hkxAttributeGroup_5() {
+void __cdecl InitHkClass_hkxAttributeGroup_10() {
     f3_00d38000::DAT_0112595c.FUN_009b08a0(&f3_00d38000::DAT_00e31bc0, 0, 0, 0, 0, 0, 0, &f3_00d38000::DAT_00fe664c, 2, 0, 0, 0);
 }
 
@@ -10223,7 +10223,7 @@ void InitHkClass_hkSerializedDisplayRbTransforms()
 
 // @f3 0x00d26fe0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbLookAtModifier.
-// InitHkClass_hkbLookAtModifier_2 builds the reflection record for hkbLookAtModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbLookAtModifier_7 builds the reflection record for hkbLookAtModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26fe0 {
@@ -10244,7 +10244,7 @@ extern char DAT_00fc65c8[];
 
 }
 
-void InitHkClass_hkbLookAtModifier_2()
+void InitHkClass_hkbLookAtModifier_7()
 {
     f3m_00d26fe0::DAT_01115384.FUN_009b08a0("hkbLookAtModifier", &f3m_00d26fe0::DAT_011150b4, 0,
         0, 0, 0, 0, f3m_00d26fe0::DAT_00fc65c8, 11, 0, 0, 0);
@@ -10379,7 +10379,7 @@ extern char DAT_00fd9dc0;
 extern char DAT_011202a4;
 }
 
-void __cdecl InitHkClass_hkbBehaviorStringData_4() {
+void __cdecl InitHkClass_hkbBehaviorStringData_5() {
     f3_00d314a0::DAT_0111f224.FUN_009b08a0(&f3_00d314a0::DAT_00e51d48, &f3_00d314a0::DAT_011202a4, 0, 0, 0, 0, 0, &f3_00d314a0::DAT_00fd9dc0, 3, 0, 0, 0);
 }
 
@@ -10394,7 +10394,7 @@ extern char DAT_00e44bd8;
 extern char DAT_00fdc56c;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedString_4() {
+void __cdecl InitHkClass_hkxSparselyAnimatedString_9() {
     f3_00d32b20::DAT_011207b4.FUN_009b08a0(&f3_00d32b20::DAT_00e44bd8, 0, 0, 0, 0, 0, 0, &f3_00d32b20::DAT_00fdc56c, 2, 0, 0, 0);
 }
 
@@ -10575,7 +10575,7 @@ void __cdecl InitHkClass_hkFxRigidBodySystemCinfo_6() {
 
 // @f3 0x00d26ce0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbReferencePoseGenerator.
-// InitHkClass_hkbReferencePoseGenerator_2 builds the reflection record for hkbReferencePoseGenerator. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbReferencePoseGenerator_7 builds the reflection record for hkbReferencePoseGenerator. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26ce0 {
@@ -10596,7 +10596,7 @@ extern char DAT_00fc5f04[];
 
 }
 
-void InitHkClass_hkbReferencePoseGenerator_2()
+void InitHkClass_hkbReferencePoseGenerator_7()
 {
     f3m_00d26ce0::DAT_01115084.FUN_009b08a0("hkbReferencePoseGenerator", &f3m_00d26ce0::DAT_01114e44, 0,
         0, 0, 0, 0, f3m_00d26ce0::DAT_00fc5f04, 1, 0, 0, 0);
@@ -10648,7 +10648,7 @@ void InitHkClass_hkTyremarkPoint_5()
 
 // @f3 0x00d27010
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbKeyframeBonesModifier.
-// InitHkClass_hkbKeyframeBonesModifier_2 builds the reflection record for hkbKeyframeBonesModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbKeyframeBonesModifier_7 builds the reflection record for hkbKeyframeBonesModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d27010 {
@@ -10669,7 +10669,7 @@ extern char DAT_00fc66d0[];
 
 }
 
-void InitHkClass_hkbKeyframeBonesModifier_2()
+void InitHkClass_hkbKeyframeBonesModifier_7()
 {
     f3m_00d27010::DAT_011153b4.FUN_009b08a0("hkbKeyframeBonesModifier", &f3m_00d27010::DAT_011150b4, 0,
         0, 0, 0, 0, f3m_00d27010::DAT_00fc66d0, 1, 0, 0, 0);
@@ -10771,13 +10771,13 @@ extern char DAT_00e43af0;
 extern char DAT_00feef90;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_6() {
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_11() {
     f3_00d3c810::DAT_01129ed4.FUN_009b08a0(&f3_00d3c810::DAT_00e43af0, 0, 0, 0, 0, 0, 0, &f3_00d3c810::DAT_00feef90, 13, 0, 0, 0);
 }
 
 // @f3 0x00d21c20
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbNode.
-// InitHkClass_hkbNode builds the reflection record for hkbNode. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbNode_6 builds the reflection record for hkbNode. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d21c20 {
@@ -10799,7 +10799,7 @@ extern char DAT_00fbc694[];
 
 }
 
-void InitHkClass_hkbNode()
+void InitHkClass_hkbNode_6()
 {
     f3m_00d21c20::DAT_011102fc.FUN_009b08a0("hkbNode", &f3m_00d21c20::DAT_011109bc, 0,
         0, 0, f3m_00d21c20::DAT_00e52b18, 1, f3m_00d21c20::DAT_00fbc694, 2, 0, 0, 0);
@@ -10834,13 +10834,13 @@ extern char DAT_00feeeb8;
 extern char DAT_01129a84;
 }
 
-void __cdecl InitHkClass_hkbRagdollDriverModifier_6() {
+void __cdecl InitHkClass_hkbRagdollDriverModifier_11() {
     f3_00d3c7b0::DAT_01129e74.FUN_009b08a0(&f3_00d3c7b0::DAT_00e43abc, &f3_00d3c7b0::DAT_01129a84, 0, 0, 0, 0, 0, &f3_00d3c7b0::DAT_00feeeb8, 8, &f3_00d3c7b0::DAT_00e5e75c, 0, 0);
 }
 
 // @f3 0x00d27040
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbKeyframeData.
-// InitHkClass_hkbKeyframeData_2 builds the reflection record for hkbKeyframeData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbKeyframeData_7 builds the reflection record for hkbKeyframeData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d27040 {
@@ -10861,7 +10861,7 @@ extern char DAT_00fc66e8[];
 
 }
 
-void InitHkClass_hkbKeyframeData_2()
+void InitHkClass_hkbKeyframeData_7()
 {
     f3m_00d27040::DAT_011153e4.FUN_009b08a0("hkbKeyframeData", &f3m_00d27040::DAT_01115cb4, 0,
         0, 0, 0, 0, f3m_00d27040::DAT_00fc66e8, 2, 0, 0, 0);
@@ -10873,7 +10873,7 @@ extern char Arg_00d20a10_0[];
 extern char Arg_00d20a10_7[];
 struct Shim_00d20a10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d20a10 Obj_00d20a10;
-void Init_hkpVehicleFrictionStatusAxisStatusClass()
+void Init_hkpVehicleFrictionStatusAxisStatusClass_5()
 {
     Obj_00d20a10.FUN_009b08a0(Arg_00d20a10_0, 0, 0, 0, 0, 0, 0, Arg_00d20a10_7, 9, 0, 0, 0);
 }
@@ -10943,7 +10943,7 @@ extern char Arg_00d21c80_1[];
 extern char Arg_00d21c80_7[];
 struct Shim_00d21c80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21c80 Obj_00d21c80;
-void InitHkClass_hkbStringPredicate()
+void InitHkClass_hkbStringPredicate_6()
 {
     Obj_00d21c80.FUN_009b08a0(Arg_00d21c80_0, Arg_00d21c80_1, 0, 0, 0, 0, 0, Arg_00d21c80_7, 1, 0, 0, 0);
 }
@@ -10954,7 +10954,7 @@ extern char Arg_00d21c50_0[];
 extern char Arg_00d21c50_1[];
 struct Shim_00d21c50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21c50 Obj_00d21c50;
-void InitHkClass_hkbPredicate()
+void InitHkClass_hkbPredicate_6()
 {
     Obj_00d21c50.FUN_009b08a0(Arg_00d21c50_0, Arg_00d21c50_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10966,7 +10966,7 @@ extern char Arg_00d21cb0_1[];
 extern char Arg_00d21cb0_7[];
 struct Shim_00d21cb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21cb0 Obj_00d21cb0;
-void InitHkClass_hkbProjectStringData()
+void InitHkClass_hkbProjectStringData_6()
 {
     Obj_00d21cb0.FUN_009b08a0(Arg_00d21cb0_0, Arg_00d21cb0_1, 0, 0, 0, 0, 0, Arg_00d21cb0_7, 7, 0, 0, 0);
 }
@@ -10978,7 +10978,7 @@ extern char Arg_00d21ce0_1[];
 extern char Arg_00d21ce0_7[];
 struct Shim_00d21ce0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21ce0 Obj_00d21ce0;
-void InitHkClass_hkbProjectData()
+void InitHkClass_hkbProjectData_6()
 {
     Obj_00d21ce0.FUN_009b08a0(Arg_00d21ce0_0, Arg_00d21ce0_1, 0, 0, 0, 0, 0, Arg_00d21ce0_7, 3, 0, 0, 0);
 }
@@ -10990,7 +10990,7 @@ extern char Arg_00d21d10_1[];
 extern char Arg_00d21d10_7[];
 struct Shim_00d21d10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21d10 Obj_00d21d10;
-void InitHkClass_hkbSequenceStringData()
+void InitHkClass_hkbSequenceStringData_6()
 {
     Obj_00d21d10.FUN_009b08a0(Arg_00d21d10_0, Arg_00d21d10_1, 0, 0, 0, 0, 0, Arg_00d21d10_7, 2, 0, 0, 0);
 }
@@ -11003,7 +11003,7 @@ extern char Arg_00d21b60_7[];
 extern char Arg_00d21b60_9[];
 struct Shim_00d21b60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21b60 Obj_00d21b60;
-void InitHkClass_hkbRigidBodyRagdollModifier()
+void InitHkClass_hkbRigidBodyRagdollModifier_6()
 {
     Obj_00d21b60.FUN_009b08a0(Arg_00d21b60_0, Arg_00d21b60_1, 0, 0, 0, 0, 0, Arg_00d21b60_7, 7, (int)Arg_00d21b60_9, 0, 0);
 }
@@ -11016,7 +11016,7 @@ extern char Arg_00d21d40_7[];
 extern char Arg_00d21d40_9[];
 struct Shim_00d21d40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21d40 Obj_00d21d40;
-void InitHkClass_hkbSequence()
+void InitHkClass_hkbSequence_6()
 {
     Obj_00d21d40.FUN_009b08a0(Arg_00d21d40_0, Arg_00d21d40_1, 0, 0, 0, 0, 0, Arg_00d21d40_7, 8, (int)Arg_00d21d40_9, 0, 0);
 }
@@ -11028,7 +11028,7 @@ extern char Arg_00d21dd0_1[];
 extern char Arg_00d21dd0_7[];
 struct Shim_00d21dd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21dd0 Obj_00d21dd0;
-void InitHkClass_hkbEventSequencedData()
+void InitHkClass_hkbEventSequencedData_6()
 {
     Obj_00d21dd0.FUN_009b08a0(Arg_00d21dd0_0, Arg_00d21dd0_1, 0, 0, 0, 0, 0, Arg_00d21dd0_7, 2, 0, 0, 0);
 }
@@ -11056,7 +11056,7 @@ extern char DAT_00e56b68;
 extern char DAT_00fc7678;
 }
 
-void __cdecl InitHkClass_hkbVariableBindingSetBinding_2() {
+void __cdecl InitHkClass_hkbVariableBindingSetBinding_7() {
     f3_00d27840::DAT_01115b94.FUN_009b08a0(&f3_00d27840::DAT_00e43ff0, 0, 0, 0, 0, 0, 0, &f3_00d27840::DAT_00fc7678, 6, &f3_00d27840::DAT_00e56b68, 0, 0);
 }
 
@@ -11078,7 +11078,7 @@ extern char Arg_00d21e90_1[];
 extern char Arg_00d21e90_7[];
 struct Shim_00d21e90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21e90 Obj_00d21e90;
-void InitHkClass_hkbBoolVariableSequencedData()
+void InitHkClass_hkbBoolVariableSequencedData_6()
 {
     Obj_00d21e90.FUN_009b08a0(Arg_00d21e90_0, Arg_00d21e90_1, 0, 0, 0, 0, 0, Arg_00d21e90_7, 3, 0, 0, 0);
 }
@@ -11090,7 +11090,7 @@ extern char Arg_00d21e30_1[];
 extern char Arg_00d21e30_7[];
 struct Shim_00d21e30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21e30 Obj_00d21e30;
-void InitHkClass_hkbRealVariableSequencedData()
+void InitHkClass_hkbRealVariableSequencedData_6()
 {
     Obj_00d21e30.FUN_009b08a0(Arg_00d21e30_0, Arg_00d21e30_1, 0, 0, 0, 0, 0, Arg_00d21e30_7, 3, 0, 0, 0);
 }
@@ -11113,7 +11113,7 @@ extern char Arg_00d21ef0_1[];
 extern char Arg_00d21ef0_7[];
 struct Shim_00d21ef0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21ef0 Obj_00d21ef0;
-void InitHkClass_hkbIntVariableSequencedData()
+void InitHkClass_hkbIntVariableSequencedData_6()
 {
     Obj_00d21ef0.FUN_009b08a0(Arg_00d21ef0_0, Arg_00d21ef0_1, 0, 0, 0, 0, 0, Arg_00d21ef0_7, 3, 0, 0, 0);
 }
@@ -11153,7 +11153,7 @@ extern char Arg_00d21f20_0[];
 extern char Arg_00d21f20_7[];
 struct Shim_00d21f20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21f20 Obj_00d21f20;
-void InitHkClass_hkbStateMachineTimeInterval()
+void InitHkClass_hkbStateMachineTimeInterval_6()
 {
     Obj_00d21f20.FUN_009b08a0(Arg_00d21f20_0, 0, 0, 0, 0, 0, 0, Arg_00d21f20_7, 4, 0, 0, 0);
 }
@@ -11222,7 +11222,7 @@ extern char Arg_00d21fb0_0[];
 extern char Arg_00d21fb0_7[];
 struct Shim_00d21fb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21fb0 Obj_00d21fb0;
-void InitHkClass_hkbStateMachineStateInfo()
+void InitHkClass_hkbStateMachineStateInfo_6()
 {
     Obj_00d21fb0.FUN_009b08a0(Arg_00d21fb0_0, 0, 0, 0, 0, 0, 0, Arg_00d21fb0_7, 7, 0, 0, 0);
 }
@@ -11234,7 +11234,7 @@ extern char Arg_00d21f50_5[];
 extern char Arg_00d21f50_7[];
 struct Shim_00d21f50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21f50 Obj_00d21f50;
-void InitHkClass_hkbStateMachineTransitionInfo()
+void InitHkClass_hkbStateMachineTransitionInfo_6()
 {
     Obj_00d21f50.FUN_009b08a0(Arg_00d21f50_0, 0, 0, 0, 0, Arg_00d21f50_5, 1, Arg_00d21f50_7, 0xc, 0, 0, 0);
 }
@@ -11245,7 +11245,7 @@ extern char Arg_00d21f80_0[];
 extern char Arg_00d21f80_7[];
 struct Shim_00d21f80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21f80 Obj_00d21f80;
-void InitHkClass_hkbStateMachineActiveTransitionInfo()
+void InitHkClass_hkbStateMachineActiveTransitionInfo_6()
 {
     Obj_00d21f80.FUN_009b08a0(Arg_00d21f80_0, 0, 0, 0, 0, 0, 0, Arg_00d21f80_7, 4, 0, 0, 0);
 }
@@ -11259,7 +11259,7 @@ extern char Arg_00d21ff0_7[];
 extern char Arg_00d21ff0_9[];
 struct Shim_00d21ff0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d21ff0 Obj_00d21ff0;
-void InitHkClass_hkbStateMachine()
+void InitHkClass_hkbStateMachine_6()
 {
     Obj_00d21ff0.FUN_009b08a0(Arg_00d21ff0_0, Arg_00d21ff0_1, 0, 0, 0, Arg_00d21ff0_5, 1, Arg_00d21ff0_7, 0x1a, (int)Arg_00d21ff0_9, 0, 0);
 }
@@ -11288,7 +11288,7 @@ extern char Arg_00d22070_5[];
 extern char Arg_00d22070_7[];
 struct Shim_00d22070 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22070 Obj_00d22070;
-void InitHkClass_hkbBlendingTransitionEffect()
+void InitHkClass_hkbBlendingTransitionEffect_6()
 {
     Obj_00d22070.FUN_009b08a0(Arg_00d22070_0, Arg_00d22070_1, 0, 0, 0, Arg_00d22070_5, 2, Arg_00d22070_7, 0xf, 0, 0, 0);
 }
@@ -11299,7 +11299,7 @@ extern char Arg_00d22030_0[];
 extern char Arg_00d22030_1[];
 struct Shim_00d22030 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22030 Obj_00d22030;
-void InitHkClass_hkbTransitionEffect()
+void InitHkClass_hkbTransitionEffect_6()
 {
     Obj_00d22030.FUN_009b08a0(Arg_00d22030_0, Arg_00d22030_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -11311,7 +11311,7 @@ extern char Arg_00d220a0_1[];
 extern char Arg_00d220a0_7[];
 struct Shim_00d220a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d220a0 Obj_00d220a0;
-void InitHkClass_hkbGeneratorTransitionEffect()
+void InitHkClass_hkbGeneratorTransitionEffect_6()
 {
     Obj_00d220a0.FUN_009b08a0(Arg_00d220a0_0, Arg_00d220a0_1, 0, 0, 0, 0, 0, Arg_00d220a0_7, 9, 0, 0, 0);
 }
@@ -11322,7 +11322,7 @@ extern char Arg_00d22130_0[];
 extern char Arg_00d22130_7[];
 struct Shim_00d22130 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22130 Obj_00d22130;
-void InitHkClass_hkbDemoConfigStickVariableInfo()
+void InitHkClass_hkbDemoConfigStickVariableInfo_6()
 {
     Obj_00d22130.FUN_009b08a0(Arg_00d22130_0, 0, 0, 0, 0, 0, 0, Arg_00d22130_7, 3, 0, 0, 0);
 }
@@ -11334,7 +11334,7 @@ extern char Arg_00d220d0_1[];
 extern char Arg_00d220d0_7[];
 struct Shim_00d220d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d220d0 Obj_00d220d0;
-void InitHkClass_hkbDemoConfigCharacterInfo()
+void InitHkClass_hkbDemoConfigCharacterInfo_6()
 {
     Obj_00d220d0.FUN_009b08a0(Arg_00d220d0_0, Arg_00d220d0_1, 0, 0, 0, 0, 0, Arg_00d220d0_7, 9, 0, 0, 0);
 }
@@ -11345,7 +11345,7 @@ extern char Arg_00d22100_0[];
 extern char Arg_00d22100_7[];
 struct Shim_00d22100 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22100 Obj_00d22100;
-void InitHkClass_hkbDemoConfigTerrainInfo()
+void InitHkClass_hkbDemoConfigTerrainInfo_6()
 {
     Obj_00d22100.FUN_009b08a0(Arg_00d22100_0, 0, 0, 0, 0, 0, 0, Arg_00d22100_7, 5, 0, 0, 0);
 }
@@ -11357,7 +11357,7 @@ extern char Arg_00d22160_1[];
 extern char Arg_00d22160_7[];
 struct Shim_00d22160 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22160 Obj_00d22160;
-void InitHkClass_hkbDemoConfig()
+void InitHkClass_hkbDemoConfig_6()
 {
     Obj_00d22160.FUN_009b08a0(Arg_00d22160_0, Arg_00d22160_1, 0, 0, 0, 0, 0, Arg_00d22160_7, 0x14, 0, 0, 0);
 }
@@ -11368,7 +11368,7 @@ extern char Arg_00d22190_0[];
 extern char Arg_00d22190_7[];
 struct Shim_00d22190 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22190 Obj_00d22190;
-void InitHkClass_hkbVariableValue()
+void InitHkClass_hkbVariableValue_6()
 {
     Obj_00d22190.FUN_009b08a0(Arg_00d22190_0, 0, 0, 0, 0, 0, 0, Arg_00d22190_7, 1, 0, 0, 0);
 }
@@ -11380,7 +11380,7 @@ extern char Arg_00d221d0_5[];
 extern char Arg_00d221d0_7[];
 struct Shim_00d221d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d221d0 Obj_00d221d0;
-void InitHkClass_hkbVariableInfo()
+void InitHkClass_hkbVariableInfo_6()
 {
     Obj_00d221d0.FUN_009b08a0(Arg_00d221d0_0, 0, 0, 0, 0, Arg_00d221d0_5, 1, Arg_00d221d0_7, 2, 0, 0, 0);
 }
@@ -11391,7 +11391,7 @@ extern char Arg_00d22290_0[];
 extern char Arg_00d22290_7[];
 struct Shim_00d22290 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22290 Obj_00d22290;
-void InitHkClass_hkbVariableSetVariable()
+void InitHkClass_hkbVariableSetVariable_6()
 {
     Obj_00d22290.FUN_009b08a0(Arg_00d22290_0, 0, 0, 0, 0, 0, 0, Arg_00d22290_7, 2, 0, 0, 0);
 }
@@ -11403,7 +11403,7 @@ extern char Arg_00d22230_1[];
 extern char Arg_00d22230_7[];
 struct Shim_00d22230 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22230 Obj_00d22230;
-void InitHkClass_hkbVariableBindingSet()
+void InitHkClass_hkbVariableBindingSet_6()
 {
     Obj_00d22230.FUN_009b08a0(Arg_00d22230_0, Arg_00d22230_1, 0, 0, 0, 0, 0, Arg_00d22230_7, 1, 0, 0, 0);
 }
@@ -11443,7 +11443,7 @@ extern char Arg_00d22260_0[];
 extern char Arg_00d22260_7[];
 struct Shim_00d22260 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22260 Obj_00d22260;
-void InitHkClass_hkbVariableSetTarget()
+void InitHkClass_hkbVariableSetTarget_6()
 {
     Obj_00d22260.FUN_009b08a0(Arg_00d22260_0, 0, 0, 0, 0, 0, 0, Arg_00d22260_7, 4, 0, 0, 0);
 }
@@ -11485,7 +11485,7 @@ extern char Arg_00d222c0_5[];
 extern char Arg_00d222c0_7[];
 struct Shim_00d222c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d222c0 Obj_00d222c0;
-void InitHkClass_hkbVariableSet()
+void InitHkClass_hkbVariableSet_6()
 {
     Obj_00d222c0.FUN_009b08a0(Arg_00d222c0_0, Arg_00d222c0_1, 0, 0, 0, Arg_00d222c0_5, 1, Arg_00d222c0_7, 1, 0, 0, 0);
 }
@@ -11495,7 +11495,7 @@ void InitHkClass_hkbVariableSet()
 extern char Arg_00d222f0_0[];
 struct Shim_00d222f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d222f0 Obj_00d222f0;
-void InitHkClass_hkBaseObject()
+void InitHkClass_hkBaseObject_6()
 {
     Obj_00d222f0.FUN_009b08a0(Arg_00d222f0_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -11507,7 +11507,7 @@ extern char Arg_00d22320_1[];
 extern char Arg_00d22320_7[];
 struct Shim_00d22320 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22320 Obj_00d22320;
-void InitHkClass_hkReferencedObject()
+void InitHkClass_hkReferencedObject_6()
 {
     Obj_00d22320.FUN_009b08a0(Arg_00d22320_0, Arg_00d22320_1, 0, 0, 0, 0, 0, Arg_00d22320_7, 2, 0, 0, 0);
 }
@@ -11519,7 +11519,7 @@ extern char Arg_00d22350_5[];
 extern char Arg_00d22350_7[];
 struct Shim_00d22350 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22350 Obj_00d22350;
-void InitHkClass_hkClass()
+void InitHkClass_hkClass_6()
 {
     Obj_00d22350.FUN_009b08a0(Arg_00d22350_0, 0, 0, 0, 0, Arg_00d22350_5, 1, Arg_00d22350_7, 7, 0, 0, 0);
 }
@@ -11530,7 +11530,7 @@ extern char Arg_00d22380_0[];
 extern char Arg_00d22380_7[];
 struct Shim_00d22380 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22380 Obj_00d22380;
-void InitHkClass_hkClassEnumItem()
+void InitHkClass_hkClassEnumItem_6()
 {
     Obj_00d22380.FUN_009b08a0(Arg_00d22380_0, 0, 0, 0, 0, 0, 0, Arg_00d22380_7, 2, 0, 0, 0);
 }
@@ -11541,7 +11541,7 @@ extern char Arg_00d223b0_0[];
 extern char Arg_00d223b0_7[];
 struct Shim_00d223b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d223b0 Obj_00d223b0;
-void InitHkClass_hkClassEnum()
+void InitHkClass_hkClassEnum_6()
 {
     Obj_00d223b0.FUN_009b08a0(Arg_00d223b0_0, 0, 0, 0, 0, 0, 0, Arg_00d223b0_7, 2, 0, 0, 0);
 }
@@ -11553,7 +11553,7 @@ extern char Arg_00d223f0_5[];
 extern char Arg_00d223f0_7[];
 struct Shim_00d223f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d223f0 Obj_00d223f0;
-void InitHkClass_hkClassMember()
+void InitHkClass_hkClassMember_6()
 {
     Obj_00d223f0.FUN_009b08a0(Arg_00d223f0_0, 0, 0, 0, 0, Arg_00d223f0_5, 3, Arg_00d223f0_7, 8, 0, 0, 0);
 }
@@ -11564,7 +11564,7 @@ extern char Arg_00d22450_0[];
 extern char Arg_00d22450_7[];
 struct Shim_00d22450 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22450 Obj_00d22450;
-void InitHkClass_hkMonitorStreamStringMapStringMap()
+void InitHkClass_hkMonitorStreamStringMapStringMap_6()
 {
     Obj_00d22450.FUN_009b08a0(Arg_00d22450_0, 0, 0, 0, 0, 0, 0, Arg_00d22450_7, 2, 0, 0, 0);
 }
@@ -11575,7 +11575,7 @@ extern char Arg_00d22420_0[];
 extern char Arg_00d22420_7[];
 struct Shim_00d22420 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22420 Obj_00d22420;
-void InitHkClass_hkBitField()
+void InitHkClass_hkBitField_6()
 {
     Obj_00d22420.FUN_009b08a0(Arg_00d22420_0, 0, 0, 0, 0, 0, 0, Arg_00d22420_7, 2, 0, 0, 0);
 }
@@ -11586,7 +11586,7 @@ extern char Arg_00d22480_0[];
 extern char Arg_00d22480_7[];
 struct Shim_00d22480 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22480 Obj_00d22480;
-void InitHkClass_hkMonitorStreamStringMap()
+void InitHkClass_hkMonitorStreamStringMap_6()
 {
     Obj_00d22480.FUN_009b08a0(Arg_00d22480_0, 0, 0, 0, 0, 0, 0, Arg_00d22480_7, 1, 0, 0, 0);
 }
@@ -11598,7 +11598,7 @@ extern char Arg_00d224c0_5[];
 extern char Arg_00d224c0_7[];
 struct Shim_00d224c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d224c0 Obj_00d224c0;
-void InitHkClass_hkMonitorStreamFrameInfo()
+void InitHkClass_hkMonitorStreamFrameInfo_6()
 {
     Obj_00d224c0.FUN_009b08a0(Arg_00d224c0_0, 0, 0, 0, 0, Arg_00d224c0_5, 1, Arg_00d224c0_7, 9, 0, 0, 0);
 }
@@ -11610,7 +11610,7 @@ extern char Arg_00d224f0_5[];
 extern char Arg_00d224f0_7[];
 struct Shim_00d224f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d224f0 Obj_00d224f0;
-void Init_hkMultiThreadCheckClass()
+void Init_hkMultiThreadCheckClass_6()
 {
     Obj_00d224f0.FUN_009b08a0(Arg_00d224f0_0, 0, 0, 0, 0, Arg_00d224f0_5, 2, Arg_00d224f0_7, 3, 0, 0, 0);
 }
@@ -11622,7 +11622,7 @@ extern char Arg_00d22580_5[];
 extern char Arg_00d22580_7[];
 struct Shim_00d22580 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22580 Obj_00d22580;
-void InitHkClass_hkContactPointMaterial()
+void InitHkClass_hkContactPointMaterial_6()
 {
     Obj_00d22580.FUN_009b08a0(Arg_00d22580_0, 0, 0, 0, 0, Arg_00d22580_5, 1, Arg_00d22580_7, 5, 0, 0, 0);
 }
@@ -11633,7 +11633,7 @@ extern char Arg_00d22550_0[];
 extern char Arg_00d22550_7[];
 struct Shim_00d22550 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22550 Obj_00d22550;
-void InitHkClass_hkContactPoint()
+void InitHkClass_hkContactPoint_6()
 {
     Obj_00d22550.FUN_009b08a0(Arg_00d22550_0, 0, 0, 0, 0, 0, 0, Arg_00d22550_7, 2, 0, 0, 0);
 }
@@ -11644,7 +11644,7 @@ extern char Arg_00d225e0_0[];
 extern char Arg_00d225e0_7[];
 struct Shim_00d225e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d225e0 Obj_00d225e0;
-void InitHkClass_hkSphere()
+void InitHkClass_hkSphere_6()
 {
     Obj_00d225e0.FUN_009b08a0(Arg_00d225e0_0, 0, 0, 0, 0, 0, 0, Arg_00d225e0_7, 1, 0, 0, 0);
 }
@@ -11655,7 +11655,7 @@ extern char Arg_00d22610_0[];
 extern char Arg_00d22610_7[];
 struct Shim_00d22610 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22610 Obj_00d22610;
-void InitHkClass_hkSweptTransform()
+void InitHkClass_hkSweptTransform_6()
 {
     Obj_00d22610.FUN_009b08a0(Arg_00d22610_0, 0, 0, 0, 0, 0, 0, Arg_00d22610_7, 5, 0, 0, 0);
 }
@@ -11666,7 +11666,7 @@ extern char Arg_00d22650_0[];
 extern char Arg_00d22650_7[];
 struct Shim_00d22650 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22650 Obj_00d22650;
-void InitHkClass_hkxAnimatedFloat()
+void InitHkClass_hkxAnimatedFloat_6()
 {
     Obj_00d22650.FUN_009b08a0(Arg_00d22650_0, 0, 0, 0, 0, 0, 0, Arg_00d22650_7, 2, 0, 0, 0);
 }
@@ -11677,7 +11677,7 @@ extern char Arg_00d226c0_0[];
 extern char Arg_00d226c0_7[];
 struct Shim_00d226c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d226c0 Obj_00d226c0;
-void InitHkClass_hkxAnimatedQuaternion()
+void InitHkClass_hkxAnimatedQuaternion_6()
 {
     Obj_00d226c0.FUN_009b08a0(Arg_00d226c0_0, 0, 0, 0, 0, 0, 0, Arg_00d226c0_7, 1, 0, 0, 0);
 }
@@ -11705,7 +11705,7 @@ extern char Arg_00d22700_0[];
 extern char Arg_00d22700_7[];
 struct Shim_00d22700 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22700 Obj_00d22700;
-void InitHkClass_hkxAnimatedVector()
+void InitHkClass_hkxAnimatedVector_6()
 {
     Obj_00d22700.FUN_009b08a0(Arg_00d22700_0, 0, 0, 0, 0, 0, 0, Arg_00d22700_7, 2, 0, 0, 0);
 }
@@ -11716,7 +11716,7 @@ extern char Arg_00d22760_0[];
 extern char Arg_00d22760_7[];
 struct Shim_00d22760 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22760 Obj_00d22760;
-void InitHkClass_hkxAttributeGroup()
+void InitHkClass_hkxAttributeGroup_6()
 {
     Obj_00d22760.FUN_009b08a0(Arg_00d22760_0, 0, 0, 0, 0, 0, 0, Arg_00d22760_7, 2, 0, 0, 0);
 }
@@ -11728,7 +11728,7 @@ extern char Arg_00d227f0_1[];
 extern char Arg_00d227f0_7[];
 struct Shim_00d227f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d227f0 Obj_00d227f0;
-void InitHkClass_hkxSparselyAnimatedEnum()
+void InitHkClass_hkxSparselyAnimatedEnum_6()
 {
     Obj_00d227f0.FUN_009b08a0(Arg_00d227f0_0, Arg_00d227f0_1, 0, 0, 0, 0, 0, Arg_00d227f0_7, 1, 0, 0, 0);
 }
@@ -11739,7 +11739,7 @@ extern char Arg_00d22850_0[];
 extern char Arg_00d22850_7[];
 struct Shim_00d22850 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22850 Obj_00d22850;
-void InitHkClass_hkxSparselyAnimatedStringStringType()
+void InitHkClass_hkxSparselyAnimatedStringStringType_6()
 {
     Obj_00d22850.FUN_009b08a0(Arg_00d22850_0, 0, 0, 0, 0, 0, 0, Arg_00d22850_7, 1, 0, 0, 0);
 }
@@ -11750,7 +11750,7 @@ extern char Arg_00d22820_0[];
 extern char Arg_00d22820_7[];
 struct Shim_00d22820 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22820 Obj_00d22820;
-void InitHkClass_hkxSparselyAnimatedInt()
+void InitHkClass_hkxSparselyAnimatedInt_6()
 {
     Obj_00d22820.FUN_009b08a0(Arg_00d22820_0, 0, 0, 0, 0, 0, 0, Arg_00d22820_7, 2, 0, 0, 0);
 }
@@ -11761,7 +11761,7 @@ extern char Arg_00d22880_0[];
 extern char Arg_00d22880_7[];
 struct Shim_00d22880 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22880 Obj_00d22880;
-void InitHkClass_hkxSparselyAnimatedString()
+void InitHkClass_hkxSparselyAnimatedString_6()
 {
     Obj_00d22880.FUN_009b08a0(Arg_00d22880_0, 0, 0, 0, 0, 0, 0, Arg_00d22880_7, 2, 0, 0, 0);
 }
@@ -11772,7 +11772,7 @@ extern char Arg_00d228b0_0[];
 extern char Arg_00d228b0_7[];
 struct Shim_00d228b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d228b0 Obj_00d228b0;
-void InitHkClass_hkxCamera()
+void InitHkClass_hkxCamera_6()
 {
     Obj_00d228b0.FUN_009b08a0(Arg_00d228b0_0, 0, 0, 0, 0, 0, 0, Arg_00d228b0_7, 7, 0, 0, 0);
 }
@@ -11798,7 +11798,7 @@ extern char Arg_00d228e0_0[];
 extern char Arg_00d228e0_7[];
 struct Shim_00d228e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d228e0 Obj_00d228e0;
-void InitHkClass_hkxEnvironmentVariable()
+void InitHkClass_hkxEnvironmentVariable_6()
 {
     Obj_00d228e0.FUN_009b08a0(Arg_00d228e0_0, 0, 0, 0, 0, 0, 0, Arg_00d228e0_7, 2, 0, 0, 0);
 }
@@ -11810,7 +11810,7 @@ extern char Arg_00d22970_1[];
 extern char Arg_00d22970_7[];
 struct Shim_00d22970 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22970 Obj_00d22970;
-void InitHkClass_hkxNode()
+void InitHkClass_hkxNode_6()
 {
     Obj_00d22970.FUN_009b08a0(Arg_00d22970_0, Arg_00d22970_1, 0, 0, 0, 0, 0, Arg_00d22970_7, 7, 0, 0, 0);
 }
@@ -11822,7 +11822,7 @@ extern char Arg_00d229b0_5[];
 extern char Arg_00d229b0_7[];
 struct Shim_00d229b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d229b0 Obj_00d229b0;
-void InitHkClass_hkxLight()
+void InitHkClass_hkxLight_6()
 {
     Obj_00d229b0.FUN_009b08a0(Arg_00d229b0_0, 0, 0, 0, 0, Arg_00d229b0_5, 1, Arg_00d229b0_7, 5, 0, 0, 0);
 }
@@ -11835,7 +11835,7 @@ extern char Arg_00d22a10_5[];
 extern char Arg_00d22a10_7[];
 struct Shim_00d22a10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22a10 Obj_00d22a10;
-void InitHkClass_hkxMaterial()
+void InitHkClass_hkxMaterial_6()
 {
     Obj_00d22a10.FUN_009b08a0(Arg_00d22a10_0, Arg_00d22a10_1, 0, 0, 0, Arg_00d22a10_5, 1, Arg_00d22a10_7, 8, 0, 0, 0);
 }
@@ -11846,7 +11846,7 @@ extern char Arg_00d229e0_0[];
 extern char Arg_00d229e0_7[];
 struct Shim_00d229e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d229e0 Obj_00d229e0;
-void InitHkClass_hkxMaterialTextureStage()
+void InitHkClass_hkxMaterialTextureStage_6()
 {
     Obj_00d229e0.FUN_009b08a0(Arg_00d229e0_0, 0, 0, 0, 0, 0, 0, Arg_00d229e0_7, 2, 0, 0, 0);
 }
@@ -11857,7 +11857,7 @@ extern char Arg_00d22ab0_0[];
 extern char Arg_00d22ab0_7[];
 struct Shim_00d22ab0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22ab0 Obj_00d22ab0;
-void InitHkClass_hkxTextureInplace()
+void InitHkClass_hkxTextureInplace_6()
 {
     Obj_00d22ab0.FUN_009b08a0(Arg_00d22ab0_0, 0, 0, 0, 0, 0, 0, Arg_00d22ab0_7, 2, 0, 0, 0);
 }
@@ -11868,7 +11868,7 @@ extern char Arg_00d22a80_0[];
 extern char Arg_00d22a80_7[];
 struct Shim_00d22a80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22a80 Obj_00d22a80;
-void InitHkClass_hkxTextureFile()
+void InitHkClass_hkxTextureFile_6()
 {
     Obj_00d22a80.FUN_009b08a0(Arg_00d22a80_0, 0, 0, 0, 0, 0, 0, Arg_00d22a80_7, 1, 0, 0, 0);
 }
@@ -11880,7 +11880,7 @@ extern char Arg_00d22af0_5[];
 extern char Arg_00d22af0_7[];
 struct Shim_00d22af0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22af0 Obj_00d22af0;
-void InitHkClass_hkxIndexBuffer()
+void InitHkClass_hkxIndexBuffer_6()
 {
     Obj_00d22af0.FUN_009b08a0(Arg_00d22af0_0, 0, 0, 0, 0, Arg_00d22af0_5, 1, Arg_00d22af0_7, 5, 0, 0, 0);
 }
@@ -11891,7 +11891,7 @@ extern char Arg_00d22b50_0[];
 extern char Arg_00d22b50_7[];
 struct Shim_00d22b50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22b50 Obj_00d22b50;
-void InitHkClass_hkxMesh()
+void InitHkClass_hkxMesh_6()
 {
     Obj_00d22b50.FUN_009b08a0(Arg_00d22b50_0, 0, 0, 0, 0, 0, 0, Arg_00d22b50_7, 2, 0, 0, 0);
 }
@@ -11902,7 +11902,7 @@ extern char Arg_00d22b80_0[];
 extern char Arg_00d22b80_7[];
 struct Shim_00d22b80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22b80 Obj_00d22b80;
-void InitHkClass_hkxMeshSection()
+void InitHkClass_hkxMeshSection_6()
 {
     Obj_00d22b80.FUN_009b08a0(Arg_00d22b80_0, 0, 0, 0, 0, 0, 0, Arg_00d22b80_7, 4, 0, 0, 0);
 }
@@ -11913,7 +11913,7 @@ extern char Arg_00d22be0_0[];
 extern char Arg_00d22be0_7[];
 struct Shim_00d22be0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22be0 Obj_00d22be0;
-void InitHkClass_hkxVertexFormat()
+void InitHkClass_hkxVertexFormat_6()
 {
     Obj_00d22be0.FUN_009b08a0(Arg_00d22be0_0, 0, 0, 0, 0, 0, 0, Arg_00d22be0_7, 0xc, 0, 0, 0);
 }
@@ -11924,7 +11924,7 @@ extern char Arg_00d22c40_0[];
 extern char Arg_00d22c40_7[];
 struct Shim_00d22c40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22c40 Obj_00d22c40;
-void InitHkClass_hkxTriangleSelectionChannel()
+void InitHkClass_hkxTriangleSelectionChannel_6()
 {
     Obj_00d22c40.FUN_009b08a0(Arg_00d22c40_0, 0, 0, 0, 0, 0, 0, Arg_00d22c40_7, 1, 0, 0, 0);
 }
@@ -11935,7 +11935,7 @@ extern char Arg_00d22c10_0[];
 extern char Arg_00d22c10_7[];
 struct Shim_00d22c10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22c10 Obj_00d22c10;
-void InitHkClass_hkxEdgeSelectionChannel()
+void InitHkClass_hkxEdgeSelectionChannel_6()
 {
     Obj_00d22c10.FUN_009b08a0(Arg_00d22c10_0, 0, 0, 0, 0, 0, 0, Arg_00d22c10_7, 1, 0, 0, 0);
 }
@@ -11962,7 +11962,7 @@ extern char Arg_00d22ca0_0[];
 extern char Arg_00d22ca0_7[];
 struct Shim_00d22ca0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22ca0 Obj_00d22ca0;
-void InitHkClass_hkxVertexIntDataChannel()
+void InitHkClass_hkxVertexIntDataChannel_6()
 {
     Obj_00d22ca0.FUN_009b08a0(Arg_00d22ca0_0, 0, 0, 0, 0, 0, 0, Arg_00d22ca0_7, 1, 0, 0, 0);
 }
@@ -11973,7 +11973,7 @@ extern char Arg_00d22cd0_0[];
 extern char Arg_00d22cd0_7[];
 struct Shim_00d22cd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22cd0 Obj_00d22cd0;
-void InitHkClass_hkxVertexSelectionChannel()
+void InitHkClass_hkxVertexSelectionChannel_6()
 {
     Obj_00d22cd0.FUN_009b08a0(Arg_00d22cd0_0, 0, 0, 0, 0, 0, 0, Arg_00d22cd0_7, 1, 0, 0, 0);
 }
@@ -11984,7 +11984,7 @@ extern char Arg_00d22d00_0[];
 extern char Arg_00d22d00_7[];
 struct Shim_00d22d00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22d00 Obj_00d22d00;
-void InitHkClass_hkxVertexVectorDataChannel()
+void InitHkClass_hkxVertexVectorDataChannel_6()
 {
     Obj_00d22d00.FUN_009b08a0(Arg_00d22d00_0, 0, 0, 0, 0, 0, 0, Arg_00d22d00_7, 1, 0, 0, 0);
 }
@@ -11995,7 +11995,7 @@ extern char Arg_00d22c70_0[];
 extern char Arg_00d22c70_7[];
 struct Shim_00d22c70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22c70 Obj_00d22c70;
-void InitHkClass_hkxVertexFloatDataChannel()
+void InitHkClass_hkxVertexFloatDataChannel_6()
 {
     Obj_00d22c70.FUN_009b08a0(Arg_00d22c70_0, 0, 0, 0, 0, 0, 0, Arg_00d22c70_7, 1, 0, 0, 0);
 }
@@ -12006,7 +12006,7 @@ extern char Arg_00d22d60_0[];
 extern char Arg_00d22d60_7[];
 struct Shim_00d22d60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22d60 Obj_00d22d60;
-void InitHkClass_hkxVertexP4N4T4B4C1T2()
+void InitHkClass_hkxVertexP4N4T4B4C1T2_6()
 {
     Obj_00d22d60.FUN_009b08a0(Arg_00d22d60_0, 0, 0, 0, 0, 0, 0, Arg_00d22d60_7, 8, 0, 0, 0);
 }
@@ -12017,7 +12017,7 @@ extern char Arg_00d22d30_0[];
 extern char Arg_00d22d30_7[];
 struct Shim_00d22d30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22d30 Obj_00d22d30;
-void InitHkClass_hkxVertexP4N4C1T2()
+void InitHkClass_hkxVertexP4N4C1T2_6()
 {
     Obj_00d22d30.FUN_009b08a0(Arg_00d22d30_0, 0, 0, 0, 0, 0, 0, Arg_00d22d30_7, 6, 0, 0, 0);
 }
@@ -12028,7 +12028,7 @@ extern char Arg_00d22d90_0[];
 extern char Arg_00d22d90_7[];
 struct Shim_00d22d90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22d90 Obj_00d22d90;
-void InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2()
+void InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_6()
 {
     Obj_00d22d90.FUN_009b08a0(Arg_00d22d90_0, 0, 0, 0, 0, 0, 0, Arg_00d22d90_7, 9, 0, 0, 0);
 }
@@ -12054,7 +12054,7 @@ extern char Arg_00d22e50_0[];
 extern char Arg_00d22e50_7[];
 struct Shim_00d22e50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22e50 Obj_00d22e50;
-void InitHkClass_hkxSkinBinding()
+void InitHkClass_hkxSkinBinding_6()
 {
     Obj_00d22e50.FUN_009b08a0(Arg_00d22e50_0, 0, 0, 0, 0, 0, 0, Arg_00d22e50_7, 4, 0, 0, 0);
 }
@@ -12065,7 +12065,7 @@ extern char Arg_00d22dc0_0[];
 extern char Arg_00d22dc0_7[];
 struct Shim_00d22dc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22dc0 Obj_00d22dc0;
-void InitHkClass_hkxVertexP4N4T4B4W4I4Q4()
+void InitHkClass_hkxVertexP4N4T4B4W4I4Q4_6()
 {
     Obj_00d22dc0.FUN_009b08a0(Arg_00d22dc0_0, 0, 0, 0, 0, 0, 0, Arg_00d22dc0_7, 8, 0, 0, 0);
 }
@@ -12076,7 +12076,7 @@ extern char Arg_00d22df0_0[];
 extern char Arg_00d22df0_7[];
 struct Shim_00d22df0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22df0 Obj_00d22df0;
-void InitHkClass_hkxVertexP4N4W4I4C1Q2()
+void InitHkClass_hkxVertexP4N4W4I4C1Q2_6()
 {
     Obj_00d22df0.FUN_009b08a0(Arg_00d22df0_0, 0, 0, 0, 0, 0, 0, Arg_00d22df0_7, 7, 0, 0, 0);
 }
@@ -12088,7 +12088,7 @@ extern char Arg_00d22e20_7[];
 extern char Arg_00d22e20_9[];
 struct Shim_00d22e20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22e20 Obj_00d22e20;
-void InitHkClass_hkxScene()
+void InitHkClass_hkxScene_6()
 {
     Obj_00d22e20.FUN_009b08a0(Arg_00d22e20_0, 0, 0, 0, 0, 0, 0, Arg_00d22e20_7, 0xc, (int)Arg_00d22e20_9, 0, 0);
 }
@@ -12099,7 +12099,7 @@ extern char Arg_00d22e80_0[];
 extern char Arg_00d22e80_7[];
 struct Shim_00d22e80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22e80 Obj_00d22e80;
-void InitHkClass_hkPackfileHeader()
+void InitHkClass_hkPackfileHeader_6()
 {
     Obj_00d22e80.FUN_009b08a0(Arg_00d22e80_0, 0, 0, 0, 0, 0, 0, Arg_00d22e80_7, 0xb, 0, 0, 0);
 }
@@ -12110,7 +12110,7 @@ extern char Arg_00d22ee0_0[];
 extern char Arg_00d22ee0_7[];
 struct Shim_00d22ee0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22ee0 Obj_00d22ee0;
-void InitHkClass_hkRootLevelContainerNamedVariant()
+void InitHkClass_hkRootLevelContainerNamedVariant_6()
 {
     Obj_00d22ee0.FUN_009b08a0(Arg_00d22ee0_0, 0, 0, 0, 0, 0, 0, Arg_00d22ee0_7, 3, 0, 0, 0);
 }
@@ -12121,7 +12121,7 @@ extern char Arg_00d22eb0_0[];
 extern char Arg_00d22eb0_7[];
 struct Shim_00d22eb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22eb0 Obj_00d22eb0;
-void InitHkClass_hkPackfileSectionHeader()
+void InitHkClass_hkPackfileSectionHeader_6()
 {
     Obj_00d22eb0.FUN_009b08a0(Arg_00d22eb0_0, 0, 0, 0, 0, 0, 0, Arg_00d22eb0_7, 9, 0, 0, 0);
 }
@@ -12144,7 +12144,7 @@ extern char Arg_00d22f10_0[];
 extern char Arg_00d22f10_7[];
 struct Shim_00d22f10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d22f10 Obj_00d22f10;
-void InitHkClass_hkRootLevelContainer()
+void InitHkClass_hkRootLevelContainer_6()
 {
     Obj_00d22f10.FUN_009b08a0(Arg_00d22f10_0, 0, 0, 0, 0, 0, 0, Arg_00d22f10_7, 1, 0, 0, 0);
 }
@@ -12389,7 +12389,7 @@ void InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_6()
 
 // @f3 0x00d27070
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollControlData.
-// InitHkClass_hkbPoweredRagdollControlData_2 builds the reflection record for hkbPoweredRagdollControlData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbPoweredRagdollControlData_7 builds the reflection record for hkbPoweredRagdollControlData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d27070 {
@@ -12409,7 +12409,7 @@ extern char DAT_00fc6718[];
 
 }
 
-void InitHkClass_hkbPoweredRagdollControlData_2()
+void InitHkClass_hkbPoweredRagdollControlData_7()
 {
     f3m_00d27070::DAT_01115414.FUN_009b08a0("hkbPoweredRagdollControlData", 0, 0,
         0, 0, 0, 0, f3m_00d27070::DAT_00fc6718, 5, 0, 0, 0);
@@ -12467,7 +12467,7 @@ void InitHkClass_hkFxRigidBodySystemCinfo()
 
 // @f3 0x00d26c70
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbModifierGenerator.
-// InitHkClass_hkbModifierGenerator_2 builds the reflection record for hkbModifierGenerator. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbModifierGenerator_7 builds the reflection record for hkbModifierGenerator. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26c70 {
@@ -12488,7 +12488,7 @@ extern char DAT_00fc5ed0[];
 
 }
 
-void InitHkClass_hkbModifierGenerator_2()
+void InitHkClass_hkbModifierGenerator_7()
 {
     f3m_00d26c70::DAT_01115024.FUN_009b08a0("hkbModifierGenerator", &f3m_00d26c70::DAT_01114e44, 0,
         0, 0, 0, 0, f3m_00d26c70::DAT_00fc5ed0, 2, 0, 0, 0);
@@ -12517,7 +12517,7 @@ extern char DAT_00e5ec20;
 extern char DAT_00ff6148;
 }
 
-void __cdecl InitHkClass_hkxLight_6() {
+void __cdecl InitHkClass_hkxLight_11() {
     f3_00d3d640::DAT_0112ac84.FUN_009b08a0(&f3_00d3d640::DAT_00e44c40, 0, 0, 0, 0, &f3_00d3d640::DAT_00e5ec20, 1, &f3_00d3d640::DAT_00ff6148, 5, 0, 0, 0);
 }
 
@@ -12625,7 +12625,7 @@ extern char DAT_00fdada0;
 extern char DAT_0111f6a4;
 }
 
-void __cdecl InitHkClass_hkbHandIkModifier_4() {
+void __cdecl InitHkClass_hkbHandIkModifier_9() {
     f3_00d31c10::DAT_0111f944.FUN_009b08a0(&f3_00d31c10::DAT_00e319d8, &f3_00d31c10::DAT_0111f6a4, 0, 0, 0, 0, 0, &f3_00d31c10::DAT_00fdada0, 3, 0, 0, 0);
 }
 
@@ -13086,7 +13086,7 @@ extern char DAT_00e44998;
 extern char DAT_00fdc3d0;
 }
 
-void __cdecl InitHkClass_hkSweptTransform_4() {
+void __cdecl InitHkClass_hkSweptTransform_9() {
     f3_00d328b0::DAT_01120574.FUN_009b08a0(&f3_00d328b0::DAT_00e44998, 0, 0, 0, 0, 0, 0, &f3_00d328b0::DAT_00fdc3d0, 5, 0, 0, 0);
 }
 
@@ -13187,7 +13187,7 @@ void InitHkClass_hkMoppEmbeddedShape()
 
 // @f3 0x00d26c40
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbClipGenerator.
-// InitHkClass_hkbClipGenerator_2 builds the reflection record for hkbClipGenerator. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbClipGenerator_7 builds the reflection record for hkbClipGenerator. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26c40 {
@@ -13209,7 +13209,7 @@ extern char DAT_00fcd888[];
 
 }
 
-void InitHkClass_hkbClipGenerator_2()
+void InitHkClass_hkbClipGenerator_7()
 {
     f3m_00d26c40::DAT_01114ff4.FUN_009b08a0("hkbClipGenerator", &f3m_00d26c40::DAT_01114e44, 0,
         0, 0, f3m_00d26c40::DAT_00e56858, 2, f3m_00d26c40::DAT_00fcd888, 17, 0, 0, 0);
@@ -13217,7 +13217,7 @@ void InitHkClass_hkbClipGenerator_2()
 
 // @f3 0x00d270b0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollModifier.
-// InitHkClass_hkbPoweredRagdollModifier_2 builds the reflection record for hkbPoweredRagdollModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbPoweredRagdollModifier_7 builds the reflection record for hkbPoweredRagdollModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d270b0 {
@@ -13239,7 +13239,7 @@ extern char DAT_00fcdb10[];
 
 }
 
-void InitHkClass_hkbPoweredRagdollModifier_2()
+void InitHkClass_hkbPoweredRagdollModifier_7()
 {
     f3m_00d270b0::DAT_01115444.FUN_009b08a0("hkbPoweredRagdollModifier", &f3m_00d270b0::DAT_011150b4, 0,
         0, 0, f3m_00d270b0::DAT_00e56920, 1, f3m_00d270b0::DAT_00fcdb10, 11, 0, 0, 0);
@@ -13704,7 +13704,7 @@ void InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_4()
 
 // @f3 0x00d270e0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollControlsModifier.
-// InitHkClass_hkbPoweredRagdollControlsModifier_2 builds the reflection record for hkbPoweredRagdollControlsModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbPoweredRagdollControlsModifier_7 builds the reflection record for hkbPoweredRagdollControlsModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d270e0 {
@@ -13725,7 +13725,7 @@ extern char DAT_00fc6790[];
 
 }
 
-void InitHkClass_hkbPoweredRagdollControlsModifier_2()
+void InitHkClass_hkbPoweredRagdollControlsModifier_7()
 {
     f3m_00d270e0::DAT_01115474.FUN_009b08a0("hkbPoweredRagdollControlsModifier", &f3m_00d270e0::DAT_011150b4, 0,
         0, 0, 0, 0, f3m_00d270e0::DAT_00fc6790, 2, 0, 0, 0);
@@ -13954,7 +13954,7 @@ extern char DAT_00e44e10;
 extern char DAT_00fc8868;
 }
 
-void __cdecl InitHkClass_hkPackfileHeader_2() {
+void __cdecl InitHkClass_hkPackfileHeader_7() {
     f3_00d284c0::DAT_01116794.FUN_009b08a0(&f3_00d284c0::DAT_00e44e10, 0, 0, 0, 0, 0, 0, &f3_00d284c0::DAT_00fc8868, 11, 0, 0, 0);
 }
 
@@ -13993,7 +13993,7 @@ void InitHkClass_hkSkeletonMapperData_2()
 
 // @f3 0x00d26c00
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbClipTrigger.
-// InitHkClass_hkbClipTrigger_2 builds the reflection record for hkbClipTrigger. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbClipTrigger_7 builds the reflection record for hkbClipTrigger. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d26c00 {
@@ -14013,7 +14013,7 @@ extern char DAT_00fc5e68[];
 
 }
 
-void InitHkClass_hkbClipTrigger_2()
+void InitHkClass_hkbClipTrigger_7()
 {
     f3m_00d26c00::DAT_01114fc4.FUN_009b08a0("hkbClipTrigger", 0, 0,
         0, 0, 0, 0, f3m_00d26c00::DAT_00fc5e68, 4, 0, 0, 0);
@@ -14119,7 +14119,7 @@ extern char Arg_00d26800_5[];
 extern char Arg_00d26800_7[];
 struct Shim_00d26800 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26800 Obj_00d26800;
-void InitHkClass_hkbAttachmentSetup_2()
+void InitHkClass_hkbAttachmentSetup_7()
 {
     Obj_00d26800.FUN_009b08a0(Arg_00d26800_0, Arg_00d26800_1, 0, 0, 0, Arg_00d26800_5, 1, Arg_00d26800_7, 0xd, 0, 0, 0);
 }
@@ -14176,7 +14176,7 @@ extern char Arg_00d268a0_5[];
 extern char Arg_00d268a0_7[];
 struct Shim_00d268a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d268a0 Obj_00d268a0;
-void InitHkClass_hkbBehavior_2()
+void InitHkClass_hkbBehavior_3()
 {
     Obj_00d268a0.FUN_009b08a0(Arg_00d268a0_0, Arg_00d268a0_1, 0, 0, 0, Arg_00d268a0_5, 1, Arg_00d268a0_7, 0xb, 0, 0, 0);
 }
@@ -14188,7 +14188,7 @@ extern char Arg_00d26860_1[];
 extern char Arg_00d26860_7[];
 struct Shim_00d26860 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26860 Obj_00d26860;
-void InitHkClass_hkbBehaviorData_2()
+void InitHkClass_hkbBehaviorData_3()
 {
     Obj_00d26860.FUN_009b08a0(Arg_00d26860_0, Arg_00d26860_1, 0, 0, 0, 0, 0, Arg_00d26860_7, 3, 0, 0, 0);
 }
@@ -14199,7 +14199,7 @@ extern char Arg_00d268d0_0[];
 extern char Arg_00d268d0_7[];
 struct Shim_00d268d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d268d0 Obj_00d268d0;
-void InitHkClass_hkbCharacterFakeQueue_2()
+void InitHkClass_hkbCharacterFakeQueue_5()
 {
     Obj_00d268d0.FUN_009b08a0(Arg_00d268d0_0, 0, 0, 0, 0, 0, 0, Arg_00d268d0_7, 4, 0, 0, 0);
 }
@@ -14210,7 +14210,7 @@ extern char Arg_00d26900_0[];
 extern char Arg_00d26900_7[];
 struct Shim_00d26900 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26900 Obj_00d26900;
-void InitHkClass_hkbCharacter_2()
+void InitHkClass_hkbCharacter_7()
 {
     Obj_00d26900.FUN_009b08a0(Arg_00d26900_0, 0, 0, 0, 0, 0, 0, Arg_00d26900_7, 7, 0, 0, 0);
 }
@@ -14223,7 +14223,7 @@ extern char Arg_00d26930_7[];
 extern char Arg_00d26930_9[];
 struct Shim_00d26930 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26930 Obj_00d26930;
-void InitHkClass_hkbCharacterBoneInfo_2()
+void InitHkClass_hkbCharacterBoneInfo_7()
 {
     Obj_00d26930.FUN_009b08a0(Arg_00d26930_0, 0, 0, 0, 0, Arg_00d26930_5, 1, Arg_00d26930_7, 0xe, (int)Arg_00d26930_9, 0, 0);
 }
@@ -14235,7 +14235,7 @@ extern char Arg_00d269c0_1[];
 extern char Arg_00d269c0_7[];
 struct Shim_00d269c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d269c0 Obj_00d269c0;
-void InitHkClass_hkbCharacterSetup_2()
+void InitHkClass_hkbCharacterSetup_7()
 {
     Obj_00d269c0.FUN_009b08a0(Arg_00d269c0_0, Arg_00d269c0_1, 0, 0, 0, 0, 0, Arg_00d269c0_7, 5, 0, 0, 0);
 }
@@ -14246,7 +14246,7 @@ extern char Arg_00d269f0_0[];
 extern char Arg_00d269f0_7[];
 struct Shim_00d269f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d269f0 Obj_00d269f0;
-void InitHkClass_hkbContext_2()
+void InitHkClass_hkbContext_7()
 {
     Obj_00d269f0.FUN_009b08a0(Arg_00d269f0_0, 0, 0, 0, 0, 0, 0, Arg_00d269f0_7, 7, 0, 0, 0);
 }
@@ -14258,7 +14258,7 @@ extern char Arg_00d26a20_5[];
 extern char Arg_00d26a20_7[];
 struct Shim_00d26a20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26a20 Obj_00d26a20;
-void InitHkClass_hkbEvent_2()
+void InitHkClass_hkbEvent_7()
 {
     Obj_00d26a20.FUN_009b08a0(Arg_00d26a20_0, 0, 0, 0, 0, Arg_00d26a20_5, 1, Arg_00d26a20_7, 2, 0, 0, 0);
 }
@@ -14269,7 +14269,7 @@ extern char Arg_00d26a50_0[];
 extern char Arg_00d26a50_1[];
 struct Shim_00d26a50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26a50 Obj_00d26a50;
-void InitHkClass_hkbGenerator_2()
+void InitHkClass_hkbGenerator_7()
 {
     Obj_00d26a50.FUN_009b08a0(Arg_00d26a50_0, Arg_00d26a50_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14308,7 +14308,7 @@ extern char Arg_00d26ab0_5[];
 extern char Arg_00d26ab0_7[];
 struct Shim_00d26ab0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26ab0 Obj_00d26ab0;
-void InitHkClass_hkbGeneratorOutput_2()
+void InitHkClass_hkbGeneratorOutput_7()
 {
     Obj_00d26ab0.FUN_009b08a0(Arg_00d26ab0_0, 0, 0, 0, 0, Arg_00d26ab0_5, 1, Arg_00d26ab0_7, 5, 0, 0, 0);
 }
@@ -14321,7 +14321,7 @@ extern char Arg_00d26b10_7[];
 extern char Arg_00d26b10_9[];
 struct Shim_00d26b10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26b10 Obj_00d26b10;
-void InitHkClass_hkbBinaryBlenderGenerator_2()
+void InitHkClass_hkbBinaryBlenderGenerator_7()
 {
     Obj_00d26b10.FUN_009b08a0(Arg_00d26b10_0, Arg_00d26b10_1, 0, 0, 0, 0, 0, Arg_00d26b10_7, 7, (int)Arg_00d26b10_9, 0, 0);
 }
@@ -14333,7 +14333,7 @@ extern char Arg_00d26ae0_1[];
 extern char Arg_00d26ae0_7[];
 struct Shim_00d26ae0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26ae0 Obj_00d26ae0;
-void InitHkClass_hkbBehaviorReferenceGenerator_2()
+void InitHkClass_hkbBehaviorReferenceGenerator_7()
 {
     Obj_00d26ae0.FUN_009b08a0(Arg_00d26ae0_0, Arg_00d26ae0_1, 0, 0, 0, 0, 0, Arg_00d26ae0_7, 2, 0, 0, 0);
 }
@@ -14347,7 +14347,7 @@ extern char Arg_00d26b80_7[];
 extern char Arg_00d26b80_9[];
 struct Shim_00d26b80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26b80 Obj_00d26b80;
-void InitHkClass_hkbBlenderGeneratorChild_2()
+void InitHkClass_hkbBlenderGeneratorChild_7()
 {
     Obj_00d26b80.FUN_009b08a0(Arg_00d26b80_0, Arg_00d26b80_1, 0, 0, 0, Arg_00d26b80_5, 1, Arg_00d26b80_7, 7, (int)Arg_00d26b80_9, 0, 0);
 }
@@ -14361,7 +14361,7 @@ extern char Arg_00d26bc0_7[];
 extern char Arg_00d26bc0_9[];
 struct Shim_00d26bc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26bc0 Obj_00d26bc0;
-void InitHkClass_hkbBlenderGenerator_2()
+void InitHkClass_hkbBlenderGenerator_7()
 {
     Obj_00d26bc0.FUN_009b08a0(Arg_00d26bc0_0, Arg_00d26bc0_1, 0, 0, 0, Arg_00d26bc0_5, 1, Arg_00d26bc0_7, 9, (int)Arg_00d26bc0_9, 0, 0);
 }
@@ -14372,7 +14372,7 @@ extern char Arg_00d26d10_0[];
 extern char Arg_00d26d10_1[];
 struct Shim_00d26d10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26d10 Obj_00d26d10;
-void InitHkClass_hkbModifier_2()
+void InitHkClass_hkbModifier_7()
 {
     Obj_00d26d10.FUN_009b08a0(Arg_00d26d10_0, Arg_00d26d10_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14443,7 +14443,7 @@ extern char Arg_00d26f20_7[];
 extern char Arg_00d26f20_9[];
 struct Shim_00d26f20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d26f20 Obj_00d26f20;
-void InitHkClass_hkbGetUpModifier_2()
+void InitHkClass_hkbGetUpModifier_7()
 {
     Obj_00d26f20.FUN_009b08a0(Arg_00d26f20_0, Arg_00d26f20_1, 0, 0, 0, 0, 0, Arg_00d26f20_7, 4, (int)Arg_00d26f20_9, 0, 0);
 }
@@ -14513,7 +14513,7 @@ extern char Arg_00d27110_7[];
 extern char Arg_00d27110_9[];
 struct Shim_00d27110 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27110 Obj_00d27110;
-void InitHkClass_hkbRagdollDriverModifier_2()
+void InitHkClass_hkbRagdollDriverModifier_7()
 {
     Obj_00d27110.FUN_009b08a0(Arg_00d27110_0, Arg_00d27110_1, 0, 0, 0, 0, 0, Arg_00d27110_7, 8, (int)Arg_00d27110_9, 0, 0);
 }
@@ -14524,7 +14524,7 @@ extern char Arg_00d27170_0[];
 extern char Arg_00d27170_7[];
 struct Shim_00d27170 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27170 Obj_00d27170;
-void InitHkClass_hkbRigidBodyRagdollControlData_2()
+void InitHkClass_hkbRigidBodyRagdollControlData_7()
 {
     Obj_00d27170.FUN_009b08a0(Arg_00d27170_0, 0, 0, 0, 0, 0, 0, Arg_00d27170_7, 0xd, 0, 0, 0);
 }
@@ -14536,7 +14536,7 @@ extern char Arg_00d27140_1[];
 extern char Arg_00d27140_7[];
 struct Shim_00d27140 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27140 Obj_00d27140;
-void InitHkClass_hkbRagdollForceModifier_2()
+void InitHkClass_hkbRagdollForceModifier_7()
 {
     Obj_00d27140.FUN_009b08a0(Arg_00d27140_0, Arg_00d27140_1, 0, 0, 0, 0, 0, Arg_00d27140_7, 1, 0, 0, 0);
 }
@@ -14549,7 +14549,7 @@ extern char Arg_00d271a0_7[];
 extern char Arg_00d271a0_9[];
 struct Shim_00d271a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d271a0 Obj_00d271a0;
-void InitHkClass_hkbRigidBodyRagdollModifier_2()
+void InitHkClass_hkbRigidBodyRagdollModifier_7()
 {
     Obj_00d271a0.FUN_009b08a0(Arg_00d271a0_0, Arg_00d271a0_1, 0, 0, 0, 0, 0, Arg_00d271a0_7, 7, (int)Arg_00d271a0_9, 0, 0);
 }
@@ -14561,7 +14561,7 @@ extern char Arg_00d271d0_1[];
 extern char Arg_00d271d0_7[];
 struct Shim_00d271d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d271d0 Obj_00d271d0;
-void InitHkClass_hkbRigidBodyRagdollControlsModifier_2()
+void InitHkClass_hkbRigidBodyRagdollControlsModifier_7()
 {
     Obj_00d271d0.FUN_009b08a0(Arg_00d271d0_0, Arg_00d271d0_1, 0, 0, 0, 0, 0, Arg_00d271d0_7, 1, 0, 0, 0);
 }
@@ -14573,7 +14573,7 @@ extern char Arg_00d27200_1[];
 extern char Arg_00d27200_7[];
 struct Shim_00d27200 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27200 Obj_00d27200;
-void InitHkClass_hkbReachModifier_2()
+void InitHkClass_hkbReachModifier_7()
 {
     Obj_00d27200.FUN_009b08a0(Arg_00d27200_0, Arg_00d27200_1, 0, 0, 0, 0, 0, Arg_00d27200_7, 0xd, 0, 0, 0);
 }
@@ -14585,7 +14585,7 @@ extern char Arg_00d27230_1[];
 extern char Arg_00d27230_7[];
 struct Shim_00d27230 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27230 Obj_00d27230;
-void InitHkClass_hkbModifierSequence_2()
+void InitHkClass_hkbModifierSequence_7()
 {
     Obj_00d27230.FUN_009b08a0(Arg_00d27230_0, Arg_00d27230_1, 0, 0, 0, 0, 0, Arg_00d27230_7, 1, 0, 0, 0);
 }
@@ -14598,7 +14598,7 @@ extern char Arg_00d27260_5[];
 extern char Arg_00d27260_7[];
 struct Shim_00d27260 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27260 Obj_00d27260;
-void InitHkClass_hkbNode_2()
+void InitHkClass_hkbNode_7()
 {
     Obj_00d27260.FUN_009b08a0(Arg_00d27260_0, Arg_00d27260_1, 0, 0, 0, Arg_00d27260_5, 1, Arg_00d27260_7, 2, 0, 0, 0);
 }
@@ -14610,7 +14610,7 @@ extern char Arg_00d272c0_1[];
 extern char Arg_00d272c0_7[];
 struct Shim_00d272c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d272c0 Obj_00d272c0;
-void InitHkClass_hkbStringPredicate_2()
+void InitHkClass_hkbStringPredicate_7()
 {
     Obj_00d272c0.FUN_009b08a0(Arg_00d272c0_0, Arg_00d272c0_1, 0, 0, 0, 0, 0, Arg_00d272c0_7, 1, 0, 0, 0);
 }
@@ -14622,7 +14622,7 @@ extern char Arg_00d272f0_1[];
 extern char Arg_00d272f0_7[];
 struct Shim_00d272f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d272f0 Obj_00d272f0;
-void InitHkClass_hkbProjectStringData_2()
+void InitHkClass_hkbProjectStringData_7()
 {
     Obj_00d272f0.FUN_009b08a0(Arg_00d272f0_0, Arg_00d272f0_1, 0, 0, 0, 0, 0, Arg_00d272f0_7, 7, 0, 0, 0);
 }
@@ -14634,7 +14634,7 @@ extern char Arg_00d27320_1[];
 extern char Arg_00d27320_7[];
 struct Shim_00d27320 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27320 Obj_00d27320;
-void InitHkClass_hkbProjectData_2()
+void InitHkClass_hkbProjectData_7()
 {
     Obj_00d27320.FUN_009b08a0(Arg_00d27320_0, Arg_00d27320_1, 0, 0, 0, 0, 0, Arg_00d27320_7, 3, 0, 0, 0);
 }
@@ -14646,7 +14646,7 @@ extern char Arg_00d27350_1[];
 extern char Arg_00d27350_7[];
 struct Shim_00d27350 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27350 Obj_00d27350;
-void InitHkClass_hkbSequenceStringData_2()
+void InitHkClass_hkbSequenceStringData_7()
 {
     Obj_00d27350.FUN_009b08a0(Arg_00d27350_0, Arg_00d27350_1, 0, 0, 0, 0, 0, Arg_00d27350_7, 2, 0, 0, 0);
 }
@@ -14657,7 +14657,7 @@ extern char Arg_00d273b0_0[];
 extern char Arg_00d273b0_1[];
 struct Shim_00d273b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d273b0 Obj_00d273b0;
-void InitHkClass_hkbSequencedData_2()
+void InitHkClass_hkbSequencedData_7()
 {
     Obj_00d273b0.FUN_009b08a0(Arg_00d273b0_0, Arg_00d273b0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14668,7 +14668,7 @@ extern char Arg_00d273e0_0[];
 extern char Arg_00d273e0_7[];
 struct Shim_00d273e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d273e0 Obj_00d273e0;
-void InitHkClass_hkbEventSequencedDataSequencedEvent_2()
+void InitHkClass_hkbEventSequencedDataSequencedEvent_7()
 {
     Obj_00d273e0.FUN_009b08a0(Arg_00d273e0_0, 0, 0, 0, 0, 0, 0, Arg_00d273e0_7, 2, 0, 0, 0);
 }
@@ -14681,7 +14681,7 @@ extern char Arg_00d27380_7[];
 extern char Arg_00d27380_9[];
 struct Shim_00d27380 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27380 Obj_00d27380;
-void InitHkClass_hkbSequence_2()
+void InitHkClass_hkbSequence_7()
 {
     Obj_00d27380.FUN_009b08a0(Arg_00d27380_0, Arg_00d27380_1, 0, 0, 0, 0, 0, Arg_00d27380_7, 8, (int)Arg_00d27380_9, 0, 0);
 }
@@ -14693,7 +14693,7 @@ extern char Arg_00d27410_1[];
 extern char Arg_00d27410_7[];
 struct Shim_00d27410 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27410 Obj_00d27410;
-void InitHkClass_hkbEventSequencedData_2()
+void InitHkClass_hkbEventSequencedData_7()
 {
     Obj_00d27410.FUN_009b08a0(Arg_00d27410_0, Arg_00d27410_1, 0, 0, 0, 0, 0, Arg_00d27410_7, 2, 0, 0, 0);
 }
@@ -14761,7 +14761,7 @@ extern char Arg_00d274d0_1[];
 extern char Arg_00d274d0_7[];
 struct Shim_00d274d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d274d0 Obj_00d274d0;
-void InitHkClass_hkbBoolVariableSequencedData_2()
+void InitHkClass_hkbBoolVariableSequencedData_7()
 {
     Obj_00d274d0.FUN_009b08a0(Arg_00d274d0_0, Arg_00d274d0_1, 0, 0, 0, 0, 0, Arg_00d274d0_7, 3, 0, 0, 0);
 }
@@ -14773,7 +14773,7 @@ extern char Arg_00d27470_1[];
 extern char Arg_00d27470_7[];
 struct Shim_00d27470 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27470 Obj_00d27470;
-void InitHkClass_hkbRealVariableSequencedData_2()
+void InitHkClass_hkbRealVariableSequencedData_7()
 {
     Obj_00d27470.FUN_009b08a0(Arg_00d27470_0, Arg_00d27470_1, 0, 0, 0, 0, 0, Arg_00d27470_7, 3, 0, 0, 0);
 }
@@ -14826,7 +14826,7 @@ extern char Arg_00d27530_1[];
 extern char Arg_00d27530_7[];
 struct Shim_00d27530 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27530 Obj_00d27530;
-void InitHkClass_hkbIntVariableSequencedData_2()
+void InitHkClass_hkbIntVariableSequencedData_7()
 {
     Obj_00d27530.FUN_009b08a0(Arg_00d27530_0, Arg_00d27530_1, 0, 0, 0, 0, 0, Arg_00d27530_7, 3, 0, 0, 0);
 }
@@ -14837,7 +14837,7 @@ extern char Arg_00d27560_0[];
 extern char Arg_00d27560_7[];
 struct Shim_00d27560 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27560 Obj_00d27560;
-void InitHkClass_hkbStateMachineTimeInterval_2()
+void InitHkClass_hkbStateMachineTimeInterval_7()
 {
     Obj_00d27560.FUN_009b08a0(Arg_00d27560_0, 0, 0, 0, 0, 0, 0, Arg_00d27560_7, 4, 0, 0, 0);
 }
@@ -14877,7 +14877,7 @@ extern char Arg_00d27590_5[];
 extern char Arg_00d27590_7[];
 struct Shim_00d27590 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27590 Obj_00d27590;
-void InitHkClass_hkbStateMachineTransitionInfo_2()
+void InitHkClass_hkbStateMachineTransitionInfo_7()
 {
     Obj_00d27590.FUN_009b08a0(Arg_00d27590_0, 0, 0, 0, 0, Arg_00d27590_5, 1, Arg_00d27590_7, 8, 0, 0, 0);
 }
@@ -14893,7 +14893,7 @@ extern char DAT_00e44e24;
 extern char DAT_00fe7320;
 }
 
-void __cdecl InitHkClass_hkPackfileSectionHeader_5() {
+void __cdecl InitHkClass_hkPackfileSectionHeader_10() {
     f3_00d38750::DAT_0112607c.FUN_009b08a0(&f3_00d38750::DAT_00e44e24, 0, 0, 0, 0, 0, 0, &f3_00d38750::DAT_00fe7320, 9, 0, 0, 0);
 }
 
@@ -14903,7 +14903,7 @@ extern char Arg_00d275c0_0[];
 extern char Arg_00d275c0_7[];
 struct Shim_00d275c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d275c0 Obj_00d275c0;
-void InitHkClass_hkbStateMachineActiveTransitionInfo_2()
+void InitHkClass_hkbStateMachineActiveTransitionInfo_7()
 {
     Obj_00d275c0.FUN_009b08a0(Arg_00d275c0_0, 0, 0, 0, 0, 0, 0, Arg_00d275c0_7, 4, 0, 0, 0);
 }
@@ -14914,7 +14914,7 @@ extern char Arg_00d275f0_0[];
 extern char Arg_00d275f0_7[];
 struct Shim_00d275f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d275f0 Obj_00d275f0;
-void InitHkClass_hkbStateMachineStateInfo_2()
+void InitHkClass_hkbStateMachineStateInfo_7()
 {
     Obj_00d275f0.FUN_009b08a0(Arg_00d275f0_0, 0, 0, 0, 0, 0, 0, Arg_00d275f0_7, 7, 0, 0, 0);
 }
@@ -14927,7 +14927,7 @@ extern char Arg_00d276b0_5[];
 extern char Arg_00d276b0_7[];
 struct Shim_00d276b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d276b0 Obj_00d276b0;
-void InitHkClass_hkbBlendingTransitionEffect_2()
+void InitHkClass_hkbBlendingTransitionEffect_7()
 {
     Obj_00d276b0.FUN_009b08a0(Arg_00d276b0_0, Arg_00d276b0_1, 0, 0, 0, Arg_00d276b0_5, 2, Arg_00d276b0_7, 0xc, 0, 0, 0);
 }
@@ -14938,7 +14938,7 @@ extern char Arg_00d27670_0[];
 extern char Arg_00d27670_1[];
 struct Shim_00d27670 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27670 Obj_00d27670;
-void InitHkClass_hkbTransitionEffect_2()
+void InitHkClass_hkbTransitionEffect_7()
 {
     Obj_00d27670.FUN_009b08a0(Arg_00d27670_0, Arg_00d27670_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14952,7 +14952,7 @@ extern char Arg_00d27630_7[];
 extern char Arg_00d27630_9[];
 struct Shim_00d27630 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27630 Obj_00d27630;
-void InitHkClass_hkbStateMachine_2()
+void InitHkClass_hkbStateMachine_7()
 {
     Obj_00d27630.FUN_009b08a0(Arg_00d27630_0, Arg_00d27630_1, 0, 0, 0, Arg_00d27630_5, 1, Arg_00d27630_7, 0x13, (int)Arg_00d27630_9, 0, 0);
 }
@@ -14964,7 +14964,7 @@ extern char Arg_00d276e0_1[];
 extern char Arg_00d276e0_7[];
 struct Shim_00d276e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d276e0 Obj_00d276e0;
-void InitHkClass_hkbGeneratorTransitionEffect_2()
+void InitHkClass_hkbGeneratorTransitionEffect_7()
 {
     Obj_00d276e0.FUN_009b08a0(Arg_00d276e0_0, Arg_00d276e0_1, 0, 0, 0, 0, 0, Arg_00d276e0_7, 9, 0, 0, 0);
 }
@@ -14976,7 +14976,7 @@ extern char Arg_00d27710_1[];
 extern char Arg_00d27710_7[];
 struct Shim_00d27710 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27710 Obj_00d27710;
-void InitHkClass_hkbDemoConfigCharacterInfo_2()
+void InitHkClass_hkbDemoConfigCharacterInfo_7()
 {
     Obj_00d27710.FUN_009b08a0(Arg_00d27710_0, Arg_00d27710_1, 0, 0, 0, 0, 0, Arg_00d27710_7, 9, 0, 0, 0);
 }
@@ -15003,7 +15003,7 @@ extern char Arg_00d27740_0[];
 extern char Arg_00d27740_7[];
 struct Shim_00d27740 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27740 Obj_00d27740;
-void InitHkClass_hkbDemoConfigTerrainInfo_2()
+void InitHkClass_hkbDemoConfigTerrainInfo_7()
 {
     Obj_00d27740.FUN_009b08a0(Arg_00d27740_0, 0, 0, 0, 0, 0, 0, Arg_00d27740_7, 5, 0, 0, 0);
 }
@@ -15014,7 +15014,7 @@ extern char Arg_00d27770_0[];
 extern char Arg_00d27770_7[];
 struct Shim_00d27770 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27770 Obj_00d27770;
-void InitHkClass_hkbDemoConfigStickVariableInfo_2()
+void InitHkClass_hkbDemoConfigStickVariableInfo_7()
 {
     Obj_00d27770.FUN_009b08a0(Arg_00d27770_0, 0, 0, 0, 0, 0, 0, Arg_00d27770_7, 3, 0, 0, 0);
 }
@@ -15025,7 +15025,7 @@ extern char Arg_00d277d0_0[];
 extern char Arg_00d277d0_7[];
 struct Shim_00d277d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d277d0 Obj_00d277d0;
-void InitHkClass_hkbVariableValue_2()
+void InitHkClass_hkbVariableValue_7()
 {
     Obj_00d277d0.FUN_009b08a0(Arg_00d277d0_0, 0, 0, 0, 0, 0, 0, Arg_00d277d0_7, 1, 0, 0, 0);
 }
@@ -15037,7 +15037,7 @@ extern char Arg_00d27870_1[];
 extern char Arg_00d27870_7[];
 struct Shim_00d27870 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27870 Obj_00d27870;
-void InitHkClass_hkbVariableBindingSet_2()
+void InitHkClass_hkbVariableBindingSet_7()
 {
     Obj_00d27870.FUN_009b08a0(Arg_00d27870_0, Arg_00d27870_1, 0, 0, 0, 0, 0, Arg_00d27870_7, 1, 0, 0, 0);
 }
@@ -15048,7 +15048,7 @@ extern char Arg_00d278d0_0[];
 extern char Arg_00d278d0_7[];
 struct Shim_00d278d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d278d0 Obj_00d278d0;
-void InitHkClass_hkbVariableSetVariable_2()
+void InitHkClass_hkbVariableSetVariable_7()
 {
     Obj_00d278d0.FUN_009b08a0(Arg_00d278d0_0, 0, 0, 0, 0, 0, 0, Arg_00d278d0_7, 2, 0, 0, 0);
 }
@@ -15061,7 +15061,7 @@ extern char Arg_00d27900_5[];
 extern char Arg_00d27900_7[];
 struct Shim_00d27900 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27900 Obj_00d27900;
-void InitHkClass_hkbVariableSet_2()
+void InitHkClass_hkbVariableSet_7()
 {
     Obj_00d27900.FUN_009b08a0(Arg_00d27900_0, Arg_00d27900_1, 0, 0, 0, Arg_00d27900_5, 1, Arg_00d27900_7, 1, 0, 0, 0);
 }
@@ -15071,7 +15071,7 @@ void InitHkClass_hkbVariableSet_2()
 extern char Arg_00d27930_0[];
 struct Shim_00d27930 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27930 Obj_00d27930;
-void InitHkClass_hkBaseObject_2()
+void InitHkClass_hkBaseObject_7()
 {
     Obj_00d27930.FUN_009b08a0(Arg_00d27930_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -15167,7 +15167,7 @@ extern char Arg_00d27960_1[];
 extern char Arg_00d27960_7[];
 struct Shim_00d27960 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27960 Obj_00d27960;
-void InitHkClass_hkReferencedObject_2()
+void InitHkClass_hkReferencedObject_7()
 {
     Obj_00d27960.FUN_009b08a0(Arg_00d27960_0, Arg_00d27960_1, 0, 0, 0, 0, 0, Arg_00d27960_7, 2, 0, 0, 0);
 }
@@ -15179,7 +15179,7 @@ extern char Arg_00d27990_5[];
 extern char Arg_00d27990_7[];
 struct Shim_00d27990 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27990 Obj_00d27990;
-void InitHkClass_hkClass_2()
+void InitHkClass_hkClass_7()
 {
     Obj_00d27990.FUN_009b08a0(Arg_00d27990_0, 0, 0, 0, 0, Arg_00d27990_5, 1, Arg_00d27990_7, 7, 0, 0, 0);
 }
@@ -15190,7 +15190,7 @@ extern char Arg_00d279c0_0[];
 extern char Arg_00d279c0_7[];
 struct Shim_00d279c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d279c0 Obj_00d279c0;
-void InitHkClass_hkClassEnumItem_2()
+void InitHkClass_hkClassEnumItem_7()
 {
     Obj_00d279c0.FUN_009b08a0(Arg_00d279c0_0, 0, 0, 0, 0, 0, 0, Arg_00d279c0_7, 2, 0, 0, 0);
 }
@@ -15201,7 +15201,7 @@ extern char Arg_00d279f0_0[];
 extern char Arg_00d279f0_7[];
 struct Shim_00d279f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d279f0 Obj_00d279f0;
-void InitHkClass_hkClassEnum_2()
+void InitHkClass_hkClassEnum_7()
 {
     Obj_00d279f0.FUN_009b08a0(Arg_00d279f0_0, 0, 0, 0, 0, 0, 0, Arg_00d279f0_7, 2, 0, 0, 0);
 }
@@ -15241,7 +15241,7 @@ extern char Arg_00d27a30_5[];
 extern char Arg_00d27a30_7[];
 struct Shim_00d27a30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27a30 Obj_00d27a30;
-void InitHkClass_hkClassMember_2()
+void InitHkClass_hkClassMember_7()
 {
     Obj_00d27a30.FUN_009b08a0(Arg_00d27a30_0, 0, 0, 0, 0, Arg_00d27a30_5, 3, Arg_00d27a30_7, 8, 0, 0, 0);
 }
@@ -15252,7 +15252,7 @@ extern char Arg_00d27a60_0[];
 extern char Arg_00d27a60_7[];
 struct Shim_00d27a60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27a60 Obj_00d27a60;
-void InitHkClass_hkBitField_2()
+void InitHkClass_hkBitField_7()
 {
     Obj_00d27a60.FUN_009b08a0(Arg_00d27a60_0, 0, 0, 0, 0, 0, 0, Arg_00d27a60_7, 2, 0, 0, 0);
 }
@@ -15263,7 +15263,7 @@ extern char Arg_00d27a90_0[];
 extern char Arg_00d27a90_7[];
 struct Shim_00d27a90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27a90 Obj_00d27a90;
-void InitHkClass_hkMonitorStreamStringMapStringMap_2()
+void InitHkClass_hkMonitorStreamStringMapStringMap_7()
 {
     Obj_00d27a90.FUN_009b08a0(Arg_00d27a90_0, 0, 0, 0, 0, 0, 0, Arg_00d27a90_7, 2, 0, 0, 0);
 }
@@ -15274,7 +15274,7 @@ extern char Arg_00d27ac0_0[];
 extern char Arg_00d27ac0_7[];
 struct Shim_00d27ac0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27ac0 Obj_00d27ac0;
-void InitHkClass_hkMonitorStreamStringMap_2()
+void InitHkClass_hkMonitorStreamStringMap_7()
 {
     Obj_00d27ac0.FUN_009b08a0(Arg_00d27ac0_0, 0, 0, 0, 0, 0, 0, Arg_00d27ac0_7, 1, 0, 0, 0);
 }
@@ -15286,7 +15286,7 @@ extern char Arg_00d27b30_5[];
 extern char Arg_00d27b30_7[];
 struct Shim_00d27b30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27b30 Obj_00d27b30;
-void Init_hkMultiThreadCheckClass_2()
+void Init_hkMultiThreadCheckClass_7()
 {
     Obj_00d27b30.FUN_009b08a0(Arg_00d27b30_0, 0, 0, 0, 0, Arg_00d27b30_5, 2, Arg_00d27b30_7, 3, 0, 0, 0);
 }
@@ -15297,7 +15297,7 @@ extern char Arg_00d27b60_0[];
 extern char Arg_00d27b60_7[];
 struct Shim_00d27b60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27b60 Obj_00d27b60;
-void InitHkClass_hkAabb_2()
+void InitHkClass_hkAabb_7()
 {
     Obj_00d27b60.FUN_009b08a0(Arg_00d27b60_0, 0, 0, 0, 0, 0, 0, Arg_00d27b60_7, 2, 0, 0, 0);
 }
@@ -15308,7 +15308,7 @@ extern char Arg_00d27b90_0[];
 extern char Arg_00d27b90_7[];
 struct Shim_00d27b90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27b90 Obj_00d27b90;
-void InitHkClass_hkContactPoint_2()
+void InitHkClass_hkContactPoint_7()
 {
     Obj_00d27b90.FUN_009b08a0(Arg_00d27b90_0, 0, 0, 0, 0, 0, 0, Arg_00d27b90_7, 2, 0, 0, 0);
 }
@@ -15335,7 +15335,7 @@ extern char Arg_00d27bc0_5[];
 extern char Arg_00d27bc0_7[];
 struct Shim_00d27bc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27bc0 Obj_00d27bc0;
-void InitHkClass_hkContactPointMaterial_2()
+void InitHkClass_hkContactPointMaterial_7()
 {
     Obj_00d27bc0.FUN_009b08a0(Arg_00d27bc0_0, 0, 0, 0, 0, Arg_00d27bc0_5, 1, Arg_00d27bc0_7, 5, 0, 0, 0);
 }
@@ -15346,7 +15346,7 @@ extern char Arg_00d27bf0_0[];
 extern char Arg_00d27bf0_7[];
 struct Shim_00d27bf0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27bf0 Obj_00d27bf0;
-void InitHkClass_hkMotionState_2()
+void InitHkClass_hkMotionState_7()
 {
     Obj_00d27bf0.FUN_009b08a0(Arg_00d27bf0_0, 0, 0, 0, 0, 0, 0, Arg_00d27bf0_7, 0xb, 0, 0, 0);
 }
@@ -15357,7 +15357,7 @@ extern char Arg_00d27c20_0[];
 extern char Arg_00d27c20_7[];
 struct Shim_00d27c20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27c20 Obj_00d27c20;
-void InitHkClass_hkSphere_2()
+void InitHkClass_hkSphere_7()
 {
     Obj_00d27c20.FUN_009b08a0(Arg_00d27c20_0, 0, 0, 0, 0, 0, 0, Arg_00d27c20_7, 1, 0, 0, 0);
 }
@@ -15368,7 +15368,7 @@ extern char Arg_00d27c50_0[];
 extern char Arg_00d27c50_7[];
 struct Shim_00d27c50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27c50 Obj_00d27c50;
-void InitHkClass_hkSweptTransform_2()
+void InitHkClass_hkSweptTransform_7()
 {
     Obj_00d27c50.FUN_009b08a0(Arg_00d27c50_0, 0, 0, 0, 0, 0, 0, Arg_00d27c50_7, 5, 0, 0, 0);
 }
@@ -15379,7 +15379,7 @@ extern char Arg_00d27cd0_0[];
 extern char Arg_00d27cd0_7[];
 struct Shim_00d27cd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27cd0 Obj_00d27cd0;
-void InitHkClass_hkxAnimatedMatrix_2()
+void InitHkClass_hkxAnimatedMatrix_7()
 {
     Obj_00d27cd0.FUN_009b08a0(Arg_00d27cd0_0, 0, 0, 0, 0, 0, 0, Arg_00d27cd0_7, 2, 0, 0, 0);
 }
@@ -15390,7 +15390,7 @@ extern char Arg_00d27c90_0[];
 extern char Arg_00d27c90_7[];
 struct Shim_00d27c90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27c90 Obj_00d27c90;
-void InitHkClass_hkxAnimatedFloat_2()
+void InitHkClass_hkxAnimatedFloat_7()
 {
     Obj_00d27c90.FUN_009b08a0(Arg_00d27c90_0, 0, 0, 0, 0, 0, 0, Arg_00d27c90_7, 2, 0, 0, 0);
 }
@@ -15401,7 +15401,7 @@ extern char Arg_00d27d00_0[];
 extern char Arg_00d27d00_7[];
 struct Shim_00d27d00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27d00 Obj_00d27d00;
-void InitHkClass_hkxAnimatedQuaternion_2()
+void InitHkClass_hkxAnimatedQuaternion_7()
 {
     Obj_00d27d00.FUN_009b08a0(Arg_00d27d00_0, 0, 0, 0, 0, 0, 0, Arg_00d27d00_7, 1, 0, 0, 0);
 }
@@ -15427,7 +15427,7 @@ extern char Arg_00d27d40_0[];
 extern char Arg_00d27d40_7[];
 struct Shim_00d27d40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27d40 Obj_00d27d40;
-void InitHkClass_hkxAnimatedVector_2()
+void InitHkClass_hkxAnimatedVector_7()
 {
     Obj_00d27d40.FUN_009b08a0(Arg_00d27d40_0, 0, 0, 0, 0, 0, 0, Arg_00d27d40_7, 2, 0, 0, 0);
 }
@@ -15495,7 +15495,7 @@ extern char Arg_00d27d70_5[];
 extern char Arg_00d27d70_7[];
 struct Shim_00d27d70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27d70 Obj_00d27d70;
-void InitHkClass_hkxAttribute_2()
+void InitHkClass_hkxAttribute_7()
 {
     Obj_00d27d70.FUN_009b08a0(Arg_00d27d70_0, 0, 0, 0, 0, Arg_00d27d70_5, 1, Arg_00d27d70_7, 2, 0, 0, 0);
 }
@@ -15506,7 +15506,7 @@ extern char Arg_00d27da0_0[];
 extern char Arg_00d27da0_7[];
 struct Shim_00d27da0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27da0 Obj_00d27da0;
-void InitHkClass_hkxAttributeGroup_2()
+void InitHkClass_hkxAttributeGroup_7()
 {
     Obj_00d27da0.FUN_009b08a0(Arg_00d27da0_0, 0, 0, 0, 0, 0, 0, Arg_00d27da0_7, 2, 0, 0, 0);
 }
@@ -15517,7 +15517,7 @@ extern char Arg_00d27dd0_0[];
 extern char Arg_00d27dd0_7[];
 struct Shim_00d27dd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27dd0 Obj_00d27dd0;
-void InitHkClass_hkxAttributeHolder_2()
+void InitHkClass_hkxAttributeHolder_7()
 {
     Obj_00d27dd0.FUN_009b08a0(Arg_00d27dd0_0, 0, 0, 0, 0, 0, 0, Arg_00d27dd0_7, 1, 0, 0, 0);
 }
@@ -15529,7 +15529,7 @@ extern char Arg_00d27e30_1[];
 extern char Arg_00d27e30_7[];
 struct Shim_00d27e30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27e30 Obj_00d27e30;
-void InitHkClass_hkxSparselyAnimatedEnum_2()
+void InitHkClass_hkxSparselyAnimatedEnum_7()
 {
     Obj_00d27e30.FUN_009b08a0(Arg_00d27e30_0, Arg_00d27e30_1, 0, 0, 0, 0, 0, Arg_00d27e30_7, 1, 0, 0, 0);
 }
@@ -15598,7 +15598,7 @@ extern char Arg_00d27e60_0[];
 extern char Arg_00d27e60_7[];
 struct Shim_00d27e60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27e60 Obj_00d27e60;
-void InitHkClass_hkxSparselyAnimatedInt_2()
+void InitHkClass_hkxSparselyAnimatedInt_7()
 {
     Obj_00d27e60.FUN_009b08a0(Arg_00d27e60_0, 0, 0, 0, 0, 0, 0, Arg_00d27e60_7, 2, 0, 0, 0);
 }
@@ -15609,7 +15609,7 @@ extern char Arg_00d27e90_0[];
 extern char Arg_00d27e90_7[];
 struct Shim_00d27e90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27e90 Obj_00d27e90;
-void InitHkClass_hkxSparselyAnimatedStringStringType_2()
+void InitHkClass_hkxSparselyAnimatedStringStringType_7()
 {
     Obj_00d27e90.FUN_009b08a0(Arg_00d27e90_0, 0, 0, 0, 0, 0, 0, Arg_00d27e90_7, 1, 0, 0, 0);
 }
@@ -15620,7 +15620,7 @@ extern char Arg_00d27f20_0[];
 extern char Arg_00d27f20_7[];
 struct Shim_00d27f20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27f20 Obj_00d27f20;
-void InitHkClass_hkxEnvironmentVariable_2()
+void InitHkClass_hkxEnvironmentVariable_7()
 {
     Obj_00d27f20.FUN_009b08a0(Arg_00d27f20_0, 0, 0, 0, 0, 0, 0, Arg_00d27f20_7, 2, 0, 0, 0);
 }
@@ -15631,7 +15631,7 @@ extern char Arg_00d27f50_0[];
 extern char Arg_00d27f50_7[];
 struct Shim_00d27f50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27f50 Obj_00d27f50;
-void InitHkClass_hkxEnvironment_2()
+void InitHkClass_hkxEnvironment_7()
 {
     Obj_00d27f50.FUN_009b08a0(Arg_00d27f50_0, 0, 0, 0, 0, 0, 0, Arg_00d27f50_7, 1, 0, 0, 0);
 }
@@ -15647,7 +15647,7 @@ extern char DAT_00e44db0;
 extern char DAT_00fd2a58;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_3() {
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_8() {
     f3_00d2da30::DAT_0111b9cc.FUN_009b08a0(&f3_00d2da30::DAT_00e44db0, 0, 0, 0, 0, 0, 0, &f3_00d2da30::DAT_00fd2a58, 8, 0, 0, 0);
 }
 
@@ -15658,7 +15658,7 @@ extern char Arg_00d27fb0_1[];
 extern char Arg_00d27fb0_7[];
 struct Shim_00d27fb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27fb0 Obj_00d27fb0;
-void InitHkClass_hkxNode_2()
+void InitHkClass_hkxNode_7()
 {
     Obj_00d27fb0.FUN_009b08a0(Arg_00d27fb0_0, Arg_00d27fb0_1, 0, 0, 0, 0, 0, Arg_00d27fb0_7, 7, 0, 0, 0);
 }
@@ -15669,7 +15669,7 @@ extern char Arg_00d27f80_0[];
 extern char Arg_00d27f80_7[];
 struct Shim_00d27f80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d27f80 Obj_00d27f80;
-void InitHkClass_hkxNodeAnnotationData_2()
+void InitHkClass_hkxNodeAnnotationData_7()
 {
     Obj_00d27f80.FUN_009b08a0(Arg_00d27f80_0, 0, 0, 0, 0, 0, 0, Arg_00d27f80_7, 2, 0, 0, 0);
 }
@@ -15680,7 +15680,7 @@ extern char Arg_00d28020_0[];
 extern char Arg_00d28020_7[];
 struct Shim_00d28020 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28020 Obj_00d28020;
-void InitHkClass_hkxMaterialTextureStage_2()
+void InitHkClass_hkxMaterialTextureStage_7()
 {
     Obj_00d28020.FUN_009b08a0(Arg_00d28020_0, 0, 0, 0, 0, 0, 0, Arg_00d28020_7, 2, 0, 0, 0);
 }
@@ -15693,7 +15693,7 @@ extern char Arg_00d28050_5[];
 extern char Arg_00d28050_7[];
 struct Shim_00d28050 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28050 Obj_00d28050;
-void InitHkClass_hkxMaterial_2()
+void InitHkClass_hkxMaterial_7()
 {
     Obj_00d28050.FUN_009b08a0(Arg_00d28050_0, Arg_00d28050_1, 0, 0, 0, Arg_00d28050_5, 1, Arg_00d28050_7, 8, 0, 0, 0);
 }
@@ -15705,7 +15705,7 @@ extern char Arg_00d28090_5[];
 extern char Arg_00d28090_7[];
 struct Shim_00d28090 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28090 Obj_00d28090;
-void InitHkClass_hkxMaterialEffect_2()
+void InitHkClass_hkxMaterialEffect_7()
 {
     Obj_00d28090.FUN_009b08a0(Arg_00d28090_0, 0, 0, 0, 0, Arg_00d28090_5, 1, Arg_00d28090_7, 3, 0, 0, 0);
 }
@@ -15716,7 +15716,7 @@ extern char Arg_00d280f0_0[];
 extern char Arg_00d280f0_7[];
 struct Shim_00d280f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d280f0 Obj_00d280f0;
-void InitHkClass_hkxTextureInplace_2()
+void InitHkClass_hkxTextureInplace_7()
 {
     Obj_00d280f0.FUN_009b08a0(Arg_00d280f0_0, 0, 0, 0, 0, 0, 0, Arg_00d280f0_7, 2, 0, 0, 0);
 }
@@ -15728,7 +15728,7 @@ extern char Arg_00d28130_5[];
 extern char Arg_00d28130_7[];
 struct Shim_00d28130 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28130 Obj_00d28130;
-void InitHkClass_hkxIndexBuffer_2()
+void InitHkClass_hkxIndexBuffer_7()
 {
     Obj_00d28130.FUN_009b08a0(Arg_00d28130_0, 0, 0, 0, 0, Arg_00d28130_5, 1, Arg_00d28130_7, 5, 0, 0, 0);
 }
@@ -15740,7 +15740,7 @@ extern char Arg_00d28160_1[];
 extern char Arg_00d28160_7[];
 struct Shim_00d28160 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28160 Obj_00d28160;
-void InitHkClass_hkxMeshUserChannelInfo_2()
+void InitHkClass_hkxMeshUserChannelInfo_7()
 {
     Obj_00d28160.FUN_009b08a0(Arg_00d28160_0, Arg_00d28160_1, 0, 0, 0, 0, 0, Arg_00d28160_7, 2, 0, 0, 0);
 }
@@ -15751,7 +15751,7 @@ extern char Arg_00d28190_0[];
 extern char Arg_00d28190_7[];
 struct Shim_00d28190 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28190 Obj_00d28190;
-void InitHkClass_hkxMesh_2()
+void InitHkClass_hkxMesh_7()
 {
     Obj_00d28190.FUN_009b08a0(Arg_00d28190_0, 0, 0, 0, 0, 0, 0, Arg_00d28190_7, 2, 0, 0, 0);
 }
@@ -15762,7 +15762,7 @@ extern char Arg_00d281f0_0[];
 extern char Arg_00d281f0_7[];
 struct Shim_00d281f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d281f0 Obj_00d281f0;
-void InitHkClass_hkxVertexBuffer_2()
+void InitHkClass_hkxVertexBuffer_7()
 {
     Obj_00d281f0.FUN_009b08a0(Arg_00d281f0_0, 0, 0, 0, 0, 0, 0, Arg_00d281f0_7, 2, 0, 0, 0);
 }
@@ -15773,7 +15773,7 @@ extern char Arg_00d281c0_0[];
 extern char Arg_00d281c0_7[];
 struct Shim_00d281c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d281c0 Obj_00d281c0;
-void InitHkClass_hkxMeshSection_2()
+void InitHkClass_hkxMeshSection_7()
 {
     Obj_00d281c0.FUN_009b08a0(Arg_00d281c0_0, 0, 0, 0, 0, 0, 0, Arg_00d281c0_7, 4, 0, 0, 0);
 }
@@ -15784,7 +15784,7 @@ extern char Arg_00d28220_0[];
 extern char Arg_00d28220_7[];
 struct Shim_00d28220 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28220 Obj_00d28220;
-void InitHkClass_hkxVertexFormat_2()
+void InitHkClass_hkxVertexFormat_7()
 {
     Obj_00d28220.FUN_009b08a0(Arg_00d28220_0, 0, 0, 0, 0, 0, 0, Arg_00d28220_7, 0xc, 0, 0, 0);
 }
@@ -15824,7 +15824,7 @@ extern char Arg_00d282b0_0[];
 extern char Arg_00d282b0_7[];
 struct Shim_00d282b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d282b0 Obj_00d282b0;
-void InitHkClass_hkxVertexFloatDataChannel_2()
+void InitHkClass_hkxVertexFloatDataChannel_7()
 {
     Obj_00d282b0.FUN_009b08a0(Arg_00d282b0_0, 0, 0, 0, 0, 0, 0, Arg_00d282b0_7, 1, 0, 0, 0);
 }
@@ -15835,7 +15835,7 @@ extern char Arg_00d28280_0[];
 extern char Arg_00d28280_7[];
 struct Shim_00d28280 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28280 Obj_00d28280;
-void InitHkClass_hkxTriangleSelectionChannel_2()
+void InitHkClass_hkxTriangleSelectionChannel_7()
 {
     Obj_00d28280.FUN_009b08a0(Arg_00d28280_0, 0, 0, 0, 0, 0, 0, Arg_00d28280_7, 1, 0, 0, 0);
 }
@@ -15846,7 +15846,7 @@ extern char Arg_00d282e0_0[];
 extern char Arg_00d282e0_7[];
 struct Shim_00d282e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d282e0 Obj_00d282e0;
-void InitHkClass_hkxVertexIntDataChannel_2()
+void InitHkClass_hkxVertexIntDataChannel_7()
 {
     Obj_00d282e0.FUN_009b08a0(Arg_00d282e0_0, 0, 0, 0, 0, 0, 0, Arg_00d282e0_7, 1, 0, 0, 0);
 }
@@ -15885,7 +15885,7 @@ extern char Arg_00d28310_0[];
 extern char Arg_00d28310_7[];
 struct Shim_00d28310 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28310 Obj_00d28310;
-void InitHkClass_hkxVertexSelectionChannel_2()
+void InitHkClass_hkxVertexSelectionChannel_7()
 {
     Obj_00d28310.FUN_009b08a0(Arg_00d28310_0, 0, 0, 0, 0, 0, 0, Arg_00d28310_7, 1, 0, 0, 0);
 }
@@ -15926,7 +15926,7 @@ extern char Arg_00d28340_0[];
 extern char Arg_00d28340_7[];
 struct Shim_00d28340 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28340 Obj_00d28340;
-void InitHkClass_hkxVertexVectorDataChannel_2()
+void InitHkClass_hkxVertexVectorDataChannel_7()
 {
     Obj_00d28340.FUN_009b08a0(Arg_00d28340_0, 0, 0, 0, 0, 0, 0, Arg_00d28340_7, 1, 0, 0, 0);
 }
@@ -15937,7 +15937,7 @@ extern char Arg_00d28370_0[];
 extern char Arg_00d28370_7[];
 struct Shim_00d28370 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28370 Obj_00d28370;
-void InitHkClass_hkxVertexP4N4C1T2_2()
+void InitHkClass_hkxVertexP4N4C1T2_7()
 {
     Obj_00d28370.FUN_009b08a0(Arg_00d28370_0, 0, 0, 0, 0, 0, 0, Arg_00d28370_7, 6, 0, 0, 0);
 }
@@ -15976,7 +15976,7 @@ extern char Arg_00d283d0_0[];
 extern char Arg_00d283d0_7[];
 struct Shim_00d283d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d283d0 Obj_00d283d0;
-void InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_2()
+void InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_7()
 {
     Obj_00d283d0.FUN_009b08a0(Arg_00d283d0_0, 0, 0, 0, 0, 0, 0, Arg_00d283d0_7, 9, 0, 0, 0);
 }
@@ -15987,7 +15987,7 @@ extern char Arg_00d283a0_0[];
 extern char Arg_00d283a0_7[];
 struct Shim_00d283a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d283a0 Obj_00d283a0;
-void InitHkClass_hkxVertexP4N4T4B4C1T2_2()
+void InitHkClass_hkxVertexP4N4T4B4C1T2_7()
 {
     Obj_00d283a0.FUN_009b08a0(Arg_00d283a0_0, 0, 0, 0, 0, 0, 0, Arg_00d283a0_7, 8, 0, 0, 0);
 }
@@ -15998,7 +15998,7 @@ extern char Arg_00d28400_0[];
 extern char Arg_00d28400_7[];
 struct Shim_00d28400 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28400 Obj_00d28400;
-void InitHkClass_hkxVertexP4N4T4B4W4I4Q4_2()
+void InitHkClass_hkxVertexP4N4T4B4W4I4Q4_7()
 {
     Obj_00d28400.FUN_009b08a0(Arg_00d28400_0, 0, 0, 0, 0, 0, 0, Arg_00d28400_7, 8, 0, 0, 0);
 }
@@ -16009,7 +16009,7 @@ extern char Arg_00d28430_0[];
 extern char Arg_00d28430_7[];
 struct Shim_00d28430 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28430 Obj_00d28430;
-void InitHkClass_hkxVertexP4N4W4I4C1Q2_2()
+void InitHkClass_hkxVertexP4N4W4I4C1Q2_7()
 {
     Obj_00d28430.FUN_009b08a0(Arg_00d28430_0, 0, 0, 0, 0, 0, 0, Arg_00d28430_7, 7, 0, 0, 0);
 }
@@ -16020,7 +16020,7 @@ extern char Arg_00d28490_0[];
 extern char Arg_00d28490_7[];
 struct Shim_00d28490 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28490 Obj_00d28490;
-void InitHkClass_hkxSkinBinding_2()
+void InitHkClass_hkxSkinBinding_7()
 {
     Obj_00d28490.FUN_009b08a0(Arg_00d28490_0, 0, 0, 0, 0, 0, 0, Arg_00d28490_7, 4, 0, 0, 0);
 }
@@ -16032,7 +16032,7 @@ extern char Arg_00d28460_7[];
 extern char Arg_00d28460_9[];
 struct Shim_00d28460 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28460 Obj_00d28460;
-void InitHkClass_hkxScene_2()
+void InitHkClass_hkxScene_7()
 {
     Obj_00d28460.FUN_009b08a0(Arg_00d28460_0, 0, 0, 0, 0, 0, 0, Arg_00d28460_7, 0xc, (int)Arg_00d28460_9, 0, 0);
 }
@@ -16043,7 +16043,7 @@ extern char Arg_00d284f0_0[];
 extern char Arg_00d284f0_7[];
 struct Shim_00d284f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d284f0 Obj_00d284f0;
-void InitHkClass_hkPackfileSectionHeader_2()
+void InitHkClass_hkPackfileSectionHeader_7()
 {
     Obj_00d284f0.FUN_009b08a0(Arg_00d284f0_0, 0, 0, 0, 0, 0, 0, Arg_00d284f0_7, 9, 0, 0, 0);
 }
@@ -16054,7 +16054,7 @@ extern char Arg_00d28520_0[];
 extern char Arg_00d28520_7[];
 struct Shim_00d28520 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28520 Obj_00d28520;
-void InitHkClass_hkRootLevelContainerNamedVariant_2()
+void InitHkClass_hkRootLevelContainerNamedVariant_7()
 {
     Obj_00d28520.FUN_009b08a0(Arg_00d28520_0, 0, 0, 0, 0, 0, 0, Arg_00d28520_7, 3, 0, 0, 0);
 }
@@ -16065,7 +16065,7 @@ extern char Arg_00d28550_0[];
 extern char Arg_00d28550_7[];
 struct Shim_00d28550 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d28550 Obj_00d28550;
-void InitHkClass_hkRootLevelContainer_2()
+void InitHkClass_hkRootLevelContainer_7()
 {
     Obj_00d28550.FUN_009b08a0(Arg_00d28550_0, 0, 0, 0, 0, 0, 0, Arg_00d28550_7, 1, 0, 0, 0);
 }
@@ -16093,7 +16093,7 @@ extern char DAT_00e44d18;
 extern char DAT_00fdcb08;
 }
 
-void __cdecl InitHkClass_hkxVertexIntDataChannel_4() {
+void __cdecl InitHkClass_hkxVertexIntDataChannel_9() {
     f3_00d32f40::DAT_01120ba4.FUN_009b08a0(&f3_00d32f40::DAT_00e44d18, 0, 0, 0, 0, 0, 0, &f3_00d32f40::DAT_00fdcb08, 1, 0, 0, 0);
 }
 
@@ -16861,7 +16861,7 @@ extern char DAT_00fe1d30;
 extern char DAT_011202a4;
 }
 
-void __cdecl InitHkClass_hkbAttachmentSetup_4() {
+void __cdecl InitHkClass_hkbAttachmentSetup_9() {
     f3_00d31470::DAT_0111f1f4.FUN_009b08a0(&f3_00d31470::DAT_00e43434, &f3_00d31470::DAT_011202a4, 0, 0, 0, &f3_00d31470::DAT_00e5a570, 1, &f3_00d31470::DAT_00fe1d30, 13, 0, 0, 0);
 }
 
@@ -17259,7 +17259,7 @@ extern char DAT_00e43f7c;
 extern char DAT_0111f434;
 }
 
-void __cdecl InitHkClass_hkbTransitionEffect_4() {
+void __cdecl InitHkClass_hkbTransitionEffect_9() {
     f3_00d322d0::DAT_0111ffd4.FUN_009b08a0(&f3_00d322d0::DAT_00e43f7c, &f3_00d322d0::DAT_0111f434, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -17509,7 +17509,7 @@ extern char DAT_00fef9f0;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkbDemoConfigCharacterInfo_6() {
+void __cdecl InitHkClass_hkbDemoConfigCharacterInfo_11() {
     f3_00d3cd60::DAT_0112a414.FUN_009b08a0(&f3_00d3cd60::DAT_00e4408c, &f3_00d3cd60::DAT_0112a654, 0, 0, 0, 0, 0, &f3_00d3cd60::DAT_00fef9f0, 9, 0, 0, 0);
 }
 
@@ -18759,7 +18759,7 @@ extern char DAT_00fe5728;
 extern char DAT_01124f0c;
 }
 
-void __cdecl InitHkClass_hkbStringPredicate_5() {
+void __cdecl InitHkClass_hkbStringPredicate_10() {
     f3_00d37550::DAT_01124f3c.FUN_009b08a0(&f3_00d37550::DAT_00e43bcc, &f3_00d37550::DAT_01124f0c, 0, 0, 0, 0, 0, &f3_00d37550::DAT_00fe5728, 1, 0, 0, 0);
 }
 
@@ -18979,7 +18979,7 @@ extern char DAT_00e44cfc;
 extern char DAT_00fe6ca8;
 }
 
-void __cdecl InitHkClass_hkxVertexFloatDataChannel_5() {
+void __cdecl InitHkClass_hkxVertexFloatDataChannel_10() {
     f3_00d38510::DAT_01125e3c.FUN_009b08a0(&f3_00d38510::DAT_00e44cfc, 0, 0, 0, 0, 0, 0, &f3_00d38510::DAT_00fe6ca8, 1, 0, 0, 0);
 }
 
@@ -19414,7 +19414,7 @@ extern char DAT_00e43724;
 extern char DAT_00fda690;
 }
 
-void __cdecl InitHkClass_hkbClipTrigger_4() {
+void __cdecl InitHkClass_hkbClipTrigger_9() {
     f3_00d31860::DAT_0111f5b4.FUN_009b08a0(&f3_00d31860::DAT_00e43724, 0, 0, 0, 0, 0, 0, &f3_00d31860::DAT_00fda690, 4, 0, 0, 0);
 }
 
@@ -19754,7 +19754,7 @@ extern char Arg_00d2bea0_1[];
 extern char Arg_00d2bea0_7[];
 struct Shim_00d2bea0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2bea0 Obj_00d2bea0;
-void InitHkClass_hkbBehaviorData_3()
+void InitHkClass_hkbBehaviorData_4()
 {
     Obj_00d2bea0.FUN_009b08a0(Arg_00d2bea0_0, Arg_00d2bea0_1, 0, 0, 0, 0, 0, Arg_00d2bea0_7, 3, 0, 0, 0);
 }
@@ -19777,7 +19777,7 @@ extern char Arg_00d2be70_1[];
 extern char Arg_00d2be70_7[];
 struct Shim_00d2be70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2be70 Obj_00d2be70;
-void InitHkClass_hkbBehaviorStringData_3()
+void InitHkClass_hkbBehaviorStringData_4()
 {
     Obj_00d2be70.FUN_009b08a0(Arg_00d2be70_0, Arg_00d2be70_1, 0, 0, 0, 0, 0, Arg_00d2be70_7, 3, 0, 0, 0);
 }
@@ -19790,7 +19790,7 @@ extern char Arg_00d2be40_5[];
 extern char Arg_00d2be40_7[];
 struct Shim_00d2be40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2be40 Obj_00d2be40;
-void InitHkClass_hkbAttachmentSetup_3()
+void InitHkClass_hkbAttachmentSetup_8()
 {
     Obj_00d2be40.FUN_009b08a0(Arg_00d2be40_0, Arg_00d2be40_1, 0, 0, 0, Arg_00d2be40_5, 1, Arg_00d2be40_7, 0xd, 0, 0, 0);
 }
@@ -19802,7 +19802,7 @@ extern char Arg_00d2bed0_1[];
 extern char Arg_00d2bed0_7[];
 struct Shim_00d2bed0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2bed0 Obj_00d2bed0;
-void InitHkClass_hkbBehavior_3()
+void InitHkClass_hkbBehavior_4()
 {
     Obj_00d2bed0.FUN_009b08a0(Arg_00d2bed0_0, Arg_00d2bed0_1, 0, 0, 0, 0, 0, Arg_00d2bed0_7, 0xa, 0, 0, 0);
 }
@@ -19813,7 +19813,7 @@ extern char Arg_00d2bf00_0[];
 extern char Arg_00d2bf00_7[];
 struct Shim_00d2bf00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2bf00 Obj_00d2bf00;
-void InitHkClass_hkbCharacterFakeQueue_3()
+void InitHkClass_hkbCharacterFakeQueue_6()
 {
     Obj_00d2bf00.FUN_009b08a0(Arg_00d2bf00_0, 0, 0, 0, 0, 0, 0, Arg_00d2bf00_7, 4, 0, 0, 0);
 }
@@ -19897,7 +19897,7 @@ extern char Arg_00d2bf60_7[];
 extern char Arg_00d2bf60_9[];
 struct Shim_00d2bf60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2bf60 Obj_00d2bf60;
-void InitHkClass_hkbCharacterBoneInfo_3()
+void InitHkClass_hkbCharacterBoneInfo_8()
 {
     Obj_00d2bf60.FUN_009b08a0(Arg_00d2bf60_0, 0, 0, 0, 0, Arg_00d2bf60_5, 1, Arg_00d2bf60_7, 0xe, (int)Arg_00d2bf60_9, 0, 0);
 }
@@ -19909,7 +19909,7 @@ extern char Arg_00d2bf90_1[];
 extern char Arg_00d2bf90_7[];
 struct Shim_00d2bf90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2bf90 Obj_00d2bf90;
-void InitHkClass_hkbCharacterStringData_3()
+void InitHkClass_hkbCharacterStringData_8()
 {
     Obj_00d2bf90.FUN_009b08a0(Arg_00d2bf90_0, Arg_00d2bf90_1, 0, 0, 0, 0, 0, Arg_00d2bf90_7, 7, 0, 0, 0);
 }
@@ -19949,7 +19949,7 @@ extern char Arg_00d2bfc0_1[];
 extern char Arg_00d2bfc0_7[];
 struct Shim_00d2bfc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2bfc0 Obj_00d2bfc0;
-void InitHkClass_hkbCharacterData_3()
+void InitHkClass_hkbCharacterData_8()
 {
     Obj_00d2bfc0.FUN_009b08a0(Arg_00d2bfc0_0, Arg_00d2bfc0_1, 0, 0, 0, 0, 0, Arg_00d2bfc0_7, 6, 0, 0, 0);
 }
@@ -19961,7 +19961,7 @@ extern char Arg_00d2bff0_1[];
 extern char Arg_00d2bff0_7[];
 struct Shim_00d2bff0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2bff0 Obj_00d2bff0;
-void InitHkClass_hkbCharacterSetup_3()
+void InitHkClass_hkbCharacterSetup_8()
 {
     Obj_00d2bff0.FUN_009b08a0(Arg_00d2bff0_0, Arg_00d2bff0_1, 0, 0, 0, 0, 0, Arg_00d2bff0_7, 5, 0, 0, 0);
 }
@@ -19972,7 +19972,7 @@ extern char Arg_00d2c080_0[];
 extern char Arg_00d2c080_1[];
 struct Shim_00d2c080 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c080 Obj_00d2c080;
-void InitHkClass_hkbGenerator_3()
+void InitHkClass_hkbGenerator_8()
 {
     Obj_00d2c080.FUN_009b08a0(Arg_00d2c080_0, Arg_00d2c080_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -19984,7 +19984,7 @@ extern char Arg_00d2c050_5[];
 extern char Arg_00d2c050_7[];
 struct Shim_00d2c050 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c050 Obj_00d2c050;
-void InitHkClass_hkbEvent_3()
+void InitHkClass_hkbEvent_8()
 {
     Obj_00d2c050.FUN_009b08a0(Arg_00d2c050_0, 0, 0, 0, 0, Arg_00d2c050_5, 1, Arg_00d2c050_7, 2, 0, 0, 0);
 }
@@ -19996,7 +19996,7 @@ extern char Arg_00d2c0e0_5[];
 extern char Arg_00d2c0e0_7[];
 struct Shim_00d2c0e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c0e0 Obj_00d2c0e0;
-void InitHkClass_hkbGeneratorOutput_3()
+void InitHkClass_hkbGeneratorOutput_8()
 {
     Obj_00d2c0e0.FUN_009b08a0(Arg_00d2c0e0_0, 0, 0, 0, 0, Arg_00d2c0e0_5, 1, Arg_00d2c0e0_7, 5, 0, 0, 0);
 }
@@ -20024,7 +20024,7 @@ extern char DAT_00fe5aa0;
 extern char DAT_0112502c;
 }
 
-void __cdecl InitHkClass_hkbIntVariableSequencedData_5() {
+void __cdecl InitHkClass_hkbIntVariableSequencedData_10() {
     f3_00d377c0::DAT_011251ac.FUN_009b08a0(&f3_00d377c0::DAT_00e43d28, &f3_00d377c0::DAT_0112502c, 0, 0, 0, 0, 0, &f3_00d377c0::DAT_00fe5aa0, 3, 0, 0, 0);
 }
 
@@ -20035,7 +20035,7 @@ extern char Arg_00d2c110_1[];
 extern char Arg_00d2c110_7[];
 struct Shim_00d2c110 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c110 Obj_00d2c110;
-void InitHkClass_hkbBehaviorReferenceGenerator_3()
+void InitHkClass_hkbBehaviorReferenceGenerator_8()
 {
     Obj_00d2c110.FUN_009b08a0(Arg_00d2c110_0, Arg_00d2c110_1, 0, 0, 0, 0, 0, Arg_00d2c110_7, 2, 0, 0, 0);
 }
@@ -20049,7 +20049,7 @@ extern char Arg_00d2c1f0_7[];
 extern char Arg_00d2c1f0_9[];
 struct Shim_00d2c1f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c1f0 Obj_00d2c1f0;
-void InitHkClass_hkbBlenderGenerator_3()
+void InitHkClass_hkbBlenderGenerator_8()
 {
     Obj_00d2c1f0.FUN_009b08a0(Arg_00d2c1f0_0, Arg_00d2c1f0_1, 0, 0, 0, Arg_00d2c1f0_5, 1, Arg_00d2c1f0_7, 9, (int)Arg_00d2c1f0_9, 0, 0);
 }
@@ -20060,7 +20060,7 @@ extern char Arg_00d2c170_0[];
 extern char Arg_00d2c170_1[];
 struct Shim_00d2c170 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c170 Obj_00d2c170;
-void InitHkClass_hkbAdditiveBinaryBlenderGenerator_3()
+void InitHkClass_hkbAdditiveBinaryBlenderGenerator_8()
 {
     Obj_00d2c170.FUN_009b08a0(Arg_00d2c170_0, Arg_00d2c170_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -20074,7 +20074,7 @@ extern char Arg_00d2c1b0_7[];
 extern char Arg_00d2c1b0_9[];
 struct Shim_00d2c1b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c1b0 Obj_00d2c1b0;
-void InitHkClass_hkbBlenderGeneratorChild_3()
+void InitHkClass_hkbBlenderGeneratorChild_8()
 {
     Obj_00d2c1b0.FUN_009b08a0(Arg_00d2c1b0_0, Arg_00d2c1b0_1, 0, 0, 0, Arg_00d2c1b0_5, 1, Arg_00d2c1b0_7, 7, (int)Arg_00d2c1b0_9, 0, 0);
 }
@@ -20087,7 +20087,7 @@ extern char Arg_00d2c270_5[];
 extern char Arg_00d2c270_7[];
 struct Shim_00d2c270 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c270 Obj_00d2c270;
-void InitHkClass_hkbClipGenerator_3()
+void InitHkClass_hkbClipGenerator_8()
 {
     Obj_00d2c270.FUN_009b08a0(Arg_00d2c270_0, Arg_00d2c270_1, 0, 0, 0, Arg_00d2c270_5, 2, Arg_00d2c270_7, 0x11, 0, 0, 0);
 }
@@ -20099,7 +20099,7 @@ extern char Arg_00d2c2a0_1[];
 extern char Arg_00d2c2a0_7[];
 struct Shim_00d2c2a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c2a0 Obj_00d2c2a0;
-void InitHkClass_hkbModifierGenerator_3()
+void InitHkClass_hkbModifierGenerator_8()
 {
     Obj_00d2c2a0.FUN_009b08a0(Arg_00d2c2a0_0, Arg_00d2c2a0_1, 0, 0, 0, 0, 0, Arg_00d2c2a0_7, 2, 0, 0, 0);
 }
@@ -20111,7 +20111,7 @@ extern char Arg_00d2c310_1[];
 extern char Arg_00d2c310_7[];
 struct Shim_00d2c310 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c310 Obj_00d2c310;
-void InitHkClass_hkbReferencePoseGenerator_3()
+void InitHkClass_hkbReferencePoseGenerator_8()
 {
     Obj_00d2c310.FUN_009b08a0(Arg_00d2c310_0, Arg_00d2c310_1, 0, 0, 0, 0, 0, Arg_00d2c310_7, 1, 0, 0, 0);
 }
@@ -20130,7 +20130,7 @@ extern char DAT_00fee4a0;
 extern char DAT_01129814;
 }
 
-void __cdecl InitHkClass_hkbBlenderGenerator_6() {
+void __cdecl InitHkClass_hkbBlenderGenerator_11() {
     f3_00d3c260::DAT_01129964.FUN_009b08a0(&f3_00d3c260::DAT_00e436d4, &f3_00d3c260::DAT_01129814, 0, 0, 0, &f3_00d3c260::DAT_00e5e634, 1, &f3_00d3c260::DAT_00fee4a0, 7, &f3_00d3c260::DAT_00e5e648, 0, 0);
 }
 
@@ -20171,7 +20171,7 @@ extern char Arg_00d2c2e0_5[];
 extern char Arg_00d2c2e0_7[];
 struct Shim_00d2c2e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c2e0 Obj_00d2c2e0;
-void InitHkClass_hkbPoseMatchingGenerator_3()
+void InitHkClass_hkbPoseMatchingGenerator_8()
 {
     Obj_00d2c2e0.FUN_009b08a0(Arg_00d2c2e0_0, Arg_00d2c2e0_1, 0, 0, 0, Arg_00d2c2e0_5, 1, Arg_00d2c2e0_7, 0xa, 0, 0, 0);
 }
@@ -20182,7 +20182,7 @@ extern char Arg_00d2c370_0[];
 extern char Arg_00d2c370_7[];
 struct Shim_00d2c370 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c370 Obj_00d2c370;
-void InitHkClass_hkbAttachmentModifierAttachmentProperties_3()
+void InitHkClass_hkbAttachmentModifierAttachmentProperties_8()
 {
     Obj_00d2c370.FUN_009b08a0(Arg_00d2c370_0, 0, 0, 0, 0, 0, 0, Arg_00d2c370_7, 9, 0, 0, 0);
 }
@@ -20223,7 +20223,7 @@ extern char Arg_00d2c3a0_1[];
 extern char Arg_00d2c3a0_7[];
 struct Shim_00d2c3a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c3a0 Obj_00d2c3a0;
-void InitHkClass_hkbAttachmentModifier_3()
+void InitHkClass_hkbAttachmentModifier_8()
 {
     Obj_00d2c3a0.FUN_009b08a0(Arg_00d2c3a0_0, Arg_00d2c3a0_1, 0, 0, 0, 0, 0, Arg_00d2c3a0_7, 2, 0, 0, 0);
 }
@@ -20234,7 +20234,7 @@ extern char Arg_00d2c3d0_0[];
 extern char Arg_00d2c3d0_7[];
 struct Shim_00d2c3d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c3d0 Obj_00d2c3d0;
-void InitHkClass_hkbAttributeModifierAssignment_3()
+void InitHkClass_hkbAttributeModifierAssignment_8()
 {
     Obj_00d2c3d0.FUN_009b08a0(Arg_00d2c3d0_0, 0, 0, 0, 0, 0, 0, Arg_00d2c3d0_7, 2, 0, 0, 0);
 }
@@ -20246,7 +20246,7 @@ extern char Arg_00d2c400_1[];
 extern char Arg_00d2c400_7[];
 struct Shim_00d2c400 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c400 Obj_00d2c400;
-void InitHkClass_hkbAttributeModifier_3()
+void InitHkClass_hkbAttributeModifier_8()
 {
     Obj_00d2c400.FUN_009b08a0(Arg_00d2c400_0, Arg_00d2c400_1, 0, 0, 0, 0, 0, Arg_00d2c400_7, 1, 0, 0, 0);
 }
@@ -20285,7 +20285,7 @@ extern char Arg_00d2c460_0[];
 extern char Arg_00d2c460_7[];
 struct Shim_00d2c460 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c460 Obj_00d2c460;
-void InitHkClass_hkbFootIkControlData_3()
+void InitHkClass_hkbFootIkControlData_8()
 {
     Obj_00d2c460.FUN_009b08a0(Arg_00d2c460_0, 0, 0, 0, 0, 0, 0, Arg_00d2c460_7, 1, 0, 0, 0);
 }
@@ -20297,7 +20297,7 @@ extern char Arg_00d2c430_7[];
 extern char Arg_00d2c430_9[];
 struct Shim_00d2c430 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c430 Obj_00d2c430;
-void InitHkClass_hkbFootIkGains_3()
+void InitHkClass_hkbFootIkGains_8()
 {
     Obj_00d2c430.FUN_009b08a0(Arg_00d2c430_0, 0, 0, 0, 0, 0, 0, Arg_00d2c430_7, 9, (int)Arg_00d2c430_9, 0, 0);
 }
@@ -20337,7 +20337,7 @@ extern char Arg_00d2c490_0[];
 extern char Arg_00d2c490_7[];
 struct Shim_00d2c490 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c490 Obj_00d2c490;
-void InitHkClass_hkbFootIkModifierLeg_3()
+void InitHkClass_hkbFootIkModifierLeg_8()
 {
     Obj_00d2c490.FUN_009b08a0(Arg_00d2c490_0, 0, 0, 0, 0, 0, 0, Arg_00d2c490_7, 0xb, 0, 0, 0);
 }
@@ -20348,7 +20348,7 @@ extern char Arg_00d2c4c0_0[];
 extern char Arg_00d2c4c0_7[];
 struct Shim_00d2c4c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c4c0 Obj_00d2c4c0;
-void InitHkClass_hkbFootIkModifierInternalLegData_3()
+void InitHkClass_hkbFootIkModifierInternalLegData_8()
 {
     Obj_00d2c4c0.FUN_009b08a0(Arg_00d2c4c0_0, 0, 0, 0, 0, 0, 0, Arg_00d2c4c0_7, 4, 0, 0, 0);
 }
@@ -20360,7 +20360,7 @@ extern char Arg_00d2c4f0_1[];
 extern char Arg_00d2c4f0_7[];
 struct Shim_00d2c4f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c4f0 Obj_00d2c4f0;
-void InitHkClass_hkbFootIkModifier_3()
+void InitHkClass_hkbFootIkModifier_8()
 {
     Obj_00d2c4f0.FUN_009b08a0(Arg_00d2c4f0_0, Arg_00d2c4f0_1, 0, 0, 0, 0, 0, Arg_00d2c4f0_7, 0xc, 0, 0, 0);
 }
@@ -20372,7 +20372,7 @@ extern char Arg_00d2c520_1[];
 extern char Arg_00d2c520_7[];
 struct Shim_00d2c520 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c520 Obj_00d2c520;
-void InitHkClass_hkbFootIkControlsModifier_3()
+void InitHkClass_hkbFootIkControlsModifier_8()
 {
     Obj_00d2c520.FUN_009b08a0(Arg_00d2c520_0, Arg_00d2c520_1, 0, 0, 0, 0, 0, Arg_00d2c520_7, 1, 0, 0, 0);
 }
@@ -20385,7 +20385,7 @@ extern char Arg_00d2c550_7[];
 extern char Arg_00d2c550_9[];
 struct Shim_00d2c550 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c550 Obj_00d2c550;
-void InitHkClass_hkbGetUpModifier_3()
+void InitHkClass_hkbGetUpModifier_8()
 {
     Obj_00d2c550.FUN_009b08a0(Arg_00d2c550_0, Arg_00d2c550_1, 0, 0, 0, 0, 0, Arg_00d2c550_7, 4, (int)Arg_00d2c550_9, 0, 0);
 }
@@ -20396,7 +20396,7 @@ extern char Arg_00d2c580_0[];
 extern char Arg_00d2c580_7[];
 struct Shim_00d2c580 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c580 Obj_00d2c580;
-void InitHkClass_hkbHandIkControlData_3()
+void InitHkClass_hkbHandIkControlData_8()
 {
     Obj_00d2c580.FUN_009b08a0(Arg_00d2c580_0, 0, 0, 0, 0, 0, 0, Arg_00d2c580_7, 7, 0, 0, 0);
 }
@@ -20408,7 +20408,7 @@ extern char Arg_00d2c610_1[];
 extern char Arg_00d2c610_7[];
 struct Shim_00d2c610 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c610 Obj_00d2c610;
-void InitHkClass_hkbLookAtModifier_3()
+void InitHkClass_hkbLookAtModifier_8()
 {
     Obj_00d2c610.FUN_009b08a0(Arg_00d2c610_0, Arg_00d2c610_1, 0, 0, 0, 0, 0, Arg_00d2c610_7, 0xb, 0, 0, 0);
 }
@@ -20420,7 +20420,7 @@ extern char Arg_00d2c5b0_7[];
 extern char Arg_00d2c5b0_9[];
 struct Shim_00d2c5b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c5b0 Obj_00d2c5b0;
-void InitHkClass_hkbHandIkModifierHand_3()
+void InitHkClass_hkbHandIkModifierHand_8()
 {
     Obj_00d2c5b0.FUN_009b08a0(Arg_00d2c5b0_0, 0, 0, 0, 0, 0, 0, Arg_00d2c5b0_7, 5, (int)Arg_00d2c5b0_9, 0, 0);
 }
@@ -20432,7 +20432,7 @@ extern char Arg_00d2c5e0_1[];
 extern char Arg_00d2c5e0_7[];
 struct Shim_00d2c5e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c5e0 Obj_00d2c5e0;
-void InitHkClass_hkbHandIkModifier_3()
+void InitHkClass_hkbHandIkModifier_8()
 {
     Obj_00d2c5e0.FUN_009b08a0(Arg_00d2c5e0_0, Arg_00d2c5e0_1, 0, 0, 0, 0, 0, Arg_00d2c5e0_7, 3, 0, 0, 0);
 }
@@ -20444,7 +20444,7 @@ extern char Arg_00d2c640_1[];
 extern char Arg_00d2c640_7[];
 struct Shim_00d2c640 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c640 Obj_00d2c640;
-void InitHkClass_hkbKeyframeBonesModifier_3()
+void InitHkClass_hkbKeyframeBonesModifier_8()
 {
     Obj_00d2c640.FUN_009b08a0(Arg_00d2c640_0, Arg_00d2c640_1, 0, 0, 0, 0, 0, Arg_00d2c640_7, 1, 0, 0, 0);
 }
@@ -20456,7 +20456,7 @@ extern char Arg_00d2c670_1[];
 extern char Arg_00d2c670_7[];
 struct Shim_00d2c670 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c670 Obj_00d2c670;
-void InitHkClass_hkbKeyframeData_3()
+void InitHkClass_hkbKeyframeData_8()
 {
     Obj_00d2c670.FUN_009b08a0(Arg_00d2c670_0, Arg_00d2c670_1, 0, 0, 0, 0, 0, Arg_00d2c670_7, 2, 0, 0, 0);
 }
@@ -20492,7 +20492,7 @@ void InitHkClass_hkVehicleDriverInputAnalogStatus_5()
 
 // @f3 0x00d3bee0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBehaviorStringData.
-// InitHkClass_hkbBehaviorStringData_6 builds the reflection record for hkbBehaviorStringData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBehaviorStringData_7 builds the reflection record for hkbBehaviorStringData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3bee0 {
@@ -20513,7 +20513,7 @@ extern char DAT_00fedd20[];
 
 }
 
-void InitHkClass_hkbBehaviorStringData_6()
+void InitHkClass_hkbBehaviorStringData_7()
 {
     f3m_00d3bee0::DAT_01129604.FUN_009b08a0("hkbBehaviorStringData", &f3m_00d3bee0::DAT_0112a654, 0,
         0, 0, 0, 0, f3m_00d3bee0::DAT_00fedd20, 3, 0, 0, 0);
@@ -20525,7 +20525,7 @@ extern char Arg_00d2c6a0_0[];
 extern char Arg_00d2c6a0_7[];
 struct Shim_00d2c6a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c6a0 Obj_00d2c6a0;
-void InitHkClass_hkbPoweredRagdollControlData_3()
+void InitHkClass_hkbPoweredRagdollControlData_8()
 {
     Obj_00d2c6a0.FUN_009b08a0(Arg_00d2c6a0_0, 0, 0, 0, 0, 0, 0, Arg_00d2c6a0_7, 5, 0, 0, 0);
 }
@@ -20538,7 +20538,7 @@ extern char Arg_00d2c6e0_5[];
 extern char Arg_00d2c6e0_7[];
 struct Shim_00d2c6e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c6e0 Obj_00d2c6e0;
-void InitHkClass_hkbPoweredRagdollModifier_3()
+void InitHkClass_hkbPoweredRagdollModifier_8()
 {
     Obj_00d2c6e0.FUN_009b08a0(Arg_00d2c6e0_0, Arg_00d2c6e0_1, 0, 0, 0, Arg_00d2c6e0_5, 1, Arg_00d2c6e0_7, 0xb, 0, 0, 0);
 }
@@ -20551,7 +20551,7 @@ extern char Arg_00d2c740_7[];
 extern char Arg_00d2c740_9[];
 struct Shim_00d2c740 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c740 Obj_00d2c740;
-void InitHkClass_hkbRagdollDriverModifier_3()
+void InitHkClass_hkbRagdollDriverModifier_8()
 {
     Obj_00d2c740.FUN_009b08a0(Arg_00d2c740_0, Arg_00d2c740_1, 0, 0, 0, 0, 0, Arg_00d2c740_7, 8, (int)Arg_00d2c740_9, 0, 0);
 }
@@ -20563,7 +20563,7 @@ extern char Arg_00d2c710_1[];
 extern char Arg_00d2c710_7[];
 struct Shim_00d2c710 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c710 Obj_00d2c710;
-void InitHkClass_hkbPoweredRagdollControlsModifier_3()
+void InitHkClass_hkbPoweredRagdollControlsModifier_8()
 {
     Obj_00d2c710.FUN_009b08a0(Arg_00d2c710_0, Arg_00d2c710_1, 0, 0, 0, 0, 0, Arg_00d2c710_7, 2, 0, 0, 0);
 }
@@ -20575,7 +20575,7 @@ extern char Arg_00d2c770_1[];
 extern char Arg_00d2c770_7[];
 struct Shim_00d2c770 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c770 Obj_00d2c770;
-void InitHkClass_hkbRagdollForceModifier_3()
+void InitHkClass_hkbRagdollForceModifier_8()
 {
     Obj_00d2c770.FUN_009b08a0(Arg_00d2c770_0, Arg_00d2c770_1, 0, 0, 0, 0, 0, Arg_00d2c770_7, 1, 0, 0, 0);
 }
@@ -20586,14 +20586,14 @@ extern char Arg_00d2c7a0_0[];
 extern char Arg_00d2c7a0_7[];
 struct Shim_00d2c7a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c7a0 Obj_00d2c7a0;
-void InitHkClass_hkbRigidBodyRagdollControlData_3()
+void InitHkClass_hkbRigidBodyRagdollControlData_8()
 {
     Obj_00d2c7a0.FUN_009b08a0(Arg_00d2c7a0_0, 0, 0, 0, 0, 0, 0, Arg_00d2c7a0_7, 0xd, 0, 0, 0);
 }
 
 // @f3 0x00d36aa0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbAttachmentSetup.
-// InitHkClass_hkbAttachmentSetup_5 builds the reflection record for hkbAttachmentSetup. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbAttachmentSetup_10 builds the reflection record for hkbAttachmentSetup. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36aa0 {
@@ -20615,7 +20615,7 @@ extern char DAT_00febb50[];
 
 }
 
-void InitHkClass_hkbAttachmentSetup_5()
+void InitHkClass_hkbAttachmentSetup_10()
 {
     f3m_00d36aa0::DAT_011244ec.FUN_009b08a0("hkbAttachmentSetup", &f3m_00d36aa0::DAT_0112556c, 0,
         0, 0, f3m_00d36aa0::DAT_00e5c5d8, 1, f3m_00d36aa0::DAT_00febb50, 13, 0, 0, 0);
@@ -20623,7 +20623,7 @@ void InitHkClass_hkbAttachmentSetup_5()
 
 // @f3 0x00d3bf10
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBehaviorData.
-// InitHkClass_hkbBehaviorData_6 builds the reflection record for hkbBehaviorData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBehaviorData_7 builds the reflection record for hkbBehaviorData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3bf10 {
@@ -20644,7 +20644,7 @@ extern char DAT_00fedd68[];
 
 }
 
-void InitHkClass_hkbBehaviorData_6()
+void InitHkClass_hkbBehaviorData_7()
 {
     f3m_00d3bf10::DAT_01129634.FUN_009b08a0("hkbBehaviorData", &f3m_00d3bf10::DAT_0112a654, 0,
         0, 0, 0, 0, f3m_00d3bf10::DAT_00fedd68, 3, 0, 0, 0);
@@ -20657,7 +20657,7 @@ extern char Arg_00d2c800_1[];
 extern char Arg_00d2c800_7[];
 struct Shim_00d2c800 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c800 Obj_00d2c800;
-void InitHkClass_hkbRigidBodyRagdollControlsModifier_3()
+void InitHkClass_hkbRigidBodyRagdollControlsModifier_8()
 {
     Obj_00d2c800.FUN_009b08a0(Arg_00d2c800_0, Arg_00d2c800_1, 0, 0, 0, 0, 0, Arg_00d2c800_7, 1, 0, 0, 0);
 }
@@ -20685,7 +20685,7 @@ extern char Arg_00d2c7d0_7[];
 extern char Arg_00d2c7d0_9[];
 struct Shim_00d2c7d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c7d0 Obj_00d2c7d0;
-void InitHkClass_hkbRigidBodyRagdollModifier_3()
+void InitHkClass_hkbRigidBodyRagdollModifier_8()
 {
     Obj_00d2c7d0.FUN_009b08a0(Arg_00d2c7d0_0, Arg_00d2c7d0_1, 0, 0, 0, 0, 0, Arg_00d2c7d0_7, 7, (int)Arg_00d2c7d0_9, 0, 0);
 }
@@ -20697,7 +20697,7 @@ extern char Arg_00d2c860_1[];
 extern char Arg_00d2c860_7[];
 struct Shim_00d2c860 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c860 Obj_00d2c860;
-void InitHkClass_hkbModifierSequence_3()
+void InitHkClass_hkbModifierSequence_8()
 {
     Obj_00d2c860.FUN_009b08a0(Arg_00d2c860_0, Arg_00d2c860_1, 0, 0, 0, 0, 0, Arg_00d2c860_7, 1, 0, 0, 0);
 }
@@ -20709,7 +20709,7 @@ extern char Arg_00d2c8f0_1[];
 extern char Arg_00d2c8f0_7[];
 struct Shim_00d2c8f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c8f0 Obj_00d2c8f0;
-void InitHkClass_hkbStringPredicate_3()
+void InitHkClass_hkbStringPredicate_8()
 {
     Obj_00d2c8f0.FUN_009b08a0(Arg_00d2c8f0_0, Arg_00d2c8f0_1, 0, 0, 0, 0, 0, Arg_00d2c8f0_7, 1, 0, 0, 0);
 }
@@ -20722,7 +20722,7 @@ extern char Arg_00d2c890_5[];
 extern char Arg_00d2c890_7[];
 struct Shim_00d2c890 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c890 Obj_00d2c890;
-void InitHkClass_hkbNode_3()
+void InitHkClass_hkbNode_8()
 {
     Obj_00d2c890.FUN_009b08a0(Arg_00d2c890_0, Arg_00d2c890_1, 0, 0, 0, Arg_00d2c890_5, 1, Arg_00d2c890_7, 2, 0, 0, 0);
 }
@@ -20734,7 +20734,7 @@ extern char Arg_00d2c950_1[];
 extern char Arg_00d2c950_7[];
 struct Shim_00d2c950 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c950 Obj_00d2c950;
-void InitHkClass_hkbProjectData_3()
+void InitHkClass_hkbProjectData_8()
 {
     Obj_00d2c950.FUN_009b08a0(Arg_00d2c950_0, Arg_00d2c950_1, 0, 0, 0, 0, 0, Arg_00d2c950_7, 3, 0, 0, 0);
 }
@@ -20746,7 +20746,7 @@ extern char Arg_00d2c980_1[];
 extern char Arg_00d2c980_7[];
 struct Shim_00d2c980 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c980 Obj_00d2c980;
-void InitHkClass_hkbSequenceStringData_3()
+void InitHkClass_hkbSequenceStringData_8()
 {
     Obj_00d2c980.FUN_009b08a0(Arg_00d2c980_0, Arg_00d2c980_1, 0, 0, 0, 0, 0, Arg_00d2c980_7, 2, 0, 0, 0);
 }
@@ -20757,7 +20757,7 @@ extern char Arg_00d2c9e0_0[];
 extern char Arg_00d2c9e0_1[];
 struct Shim_00d2c9e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c9e0 Obj_00d2c9e0;
-void InitHkClass_hkbSequencedData_3()
+void InitHkClass_hkbSequencedData_8()
 {
     Obj_00d2c9e0.FUN_009b08a0(Arg_00d2c9e0_0, Arg_00d2c9e0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -20770,7 +20770,7 @@ extern char Arg_00d2c9b0_7[];
 extern char Arg_00d2c9b0_9[];
 struct Shim_00d2c9b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2c9b0 Obj_00d2c9b0;
-void InitHkClass_hkbSequence_3()
+void InitHkClass_hkbSequence_8()
 {
     Obj_00d2c9b0.FUN_009b08a0(Arg_00d2c9b0_0, Arg_00d2c9b0_1, 0, 0, 0, 0, 0, Arg_00d2c9b0_7, 8, (int)Arg_00d2c9b0_9, 0, 0);
 }
@@ -20782,7 +20782,7 @@ extern char Arg_00d2ca40_1[];
 extern char Arg_00d2ca40_7[];
 struct Shim_00d2ca40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2ca40 Obj_00d2ca40;
-void InitHkClass_hkbEventSequencedData_3()
+void InitHkClass_hkbEventSequencedData_8()
 {
     Obj_00d2ca40.FUN_009b08a0(Arg_00d2ca40_0, Arg_00d2ca40_1, 0, 0, 0, 0, 0, Arg_00d2ca40_7, 2, 0, 0, 0);
 }
@@ -20800,7 +20800,7 @@ extern char DAT_00e5e4e0;
 extern char DAT_00fedf68;
 }
 
-void __cdecl InitHkClass_hkbCharacterBoneInfo_6() {
+void __cdecl InitHkClass_hkbCharacterBoneInfo_11() {
     f3_00d3bfd0::DAT_011296f4.FUN_009b08a0(&f3_00d3bfd0::DAT_00e43530, 0, 0, 0, 0, &f3_00d3bfd0::DAT_00e5e4cc, 1, &f3_00d3bfd0::DAT_00fedf68, 14, &f3_00d3bfd0::DAT_00e5e4e0, 0, 0);
 }
 
@@ -20810,7 +20810,7 @@ extern char Arg_00d2ca10_0[];
 extern char Arg_00d2ca10_7[];
 struct Shim_00d2ca10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2ca10 Obj_00d2ca10;
-void InitHkClass_hkbEventSequencedDataSequencedEvent_3()
+void InitHkClass_hkbEventSequencedDataSequencedEvent_8()
 {
     Obj_00d2ca10.FUN_009b08a0(Arg_00d2ca10_0, 0, 0, 0, 0, 0, 0, Arg_00d2ca10_7, 2, 0, 0, 0);
 }
@@ -20828,7 +20828,7 @@ void InitHkClass_hkbRealVariableSequencedDataRealVariableSample_3()
 
 // @f3 0x00d3bf40
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBehavior.
-// InitHkClass_hkbBehavior_6 builds the reflection record for hkbBehavior. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBehavior_7 builds the reflection record for hkbBehavior. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3bf40 {
@@ -20849,7 +20849,7 @@ extern char DAT_00feddb0[];
 
 }
 
-void InitHkClass_hkbBehavior_6()
+void InitHkClass_hkbBehavior_7()
 {
     f3m_00d3bf40::DAT_01129664.FUN_009b08a0("hkbBehavior", &f3m_00d3bf40::DAT_01129814, 0,
         0, 0, 0, 0, f3m_00d3bf40::DAT_00feddb0, 9, 0, 0, 0);
@@ -20862,7 +20862,7 @@ extern char Arg_00d2caa0_1[];
 extern char Arg_00d2caa0_7[];
 struct Shim_00d2caa0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2caa0 Obj_00d2caa0;
-void InitHkClass_hkbRealVariableSequencedData_3()
+void InitHkClass_hkbRealVariableSequencedData_8()
 {
     Obj_00d2caa0.FUN_009b08a0(Arg_00d2caa0_0, Arg_00d2caa0_1, 0, 0, 0, 0, 0, Arg_00d2caa0_7, 3, 0, 0, 0);
 }
@@ -20874,7 +20874,7 @@ extern char Arg_00d2cb60_1[];
 extern char Arg_00d2cb60_7[];
 struct Shim_00d2cb60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cb60 Obj_00d2cb60;
-void InitHkClass_hkbIntVariableSequencedData_3()
+void InitHkClass_hkbIntVariableSequencedData_8()
 {
     Obj_00d2cb60.FUN_009b08a0(Arg_00d2cb60_0, Arg_00d2cb60_1, 0, 0, 0, 0, 0, Arg_00d2cb60_7, 3, 0, 0, 0);
 }
@@ -20886,7 +20886,7 @@ extern char Arg_00d2cb00_1[];
 extern char Arg_00d2cb00_7[];
 struct Shim_00d2cb00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cb00 Obj_00d2cb00;
-void InitHkClass_hkbBoolVariableSequencedData_3()
+void InitHkClass_hkbBoolVariableSequencedData_8()
 {
     Obj_00d2cb00.FUN_009b08a0(Arg_00d2cb00_0, Arg_00d2cb00_1, 0, 0, 0, 0, 0, Arg_00d2cb00_7, 3, 0, 0, 0);
 }
@@ -20898,14 +20898,14 @@ extern char Arg_00d2cbc0_5[];
 extern char Arg_00d2cbc0_7[];
 struct Shim_00d2cbc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cbc0 Obj_00d2cbc0;
-void InitHkClass_hkbStateMachineTransitionInfo_3()
+void InitHkClass_hkbStateMachineTransitionInfo_8()
 {
     Obj_00d2cbc0.FUN_009b08a0(Arg_00d2cbc0_0, 0, 0, 0, 0, Arg_00d2cbc0_5, 1, Arg_00d2cbc0_7, 8, 0, 0, 0);
 }
 
 // @f3 0x00d314d0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBehaviorData.
-// InitHkClass_hkbBehaviorData_4 builds the reflection record for hkbBehaviorData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBehaviorData_5 builds the reflection record for hkbBehaviorData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d314d0 {
@@ -20926,7 +20926,7 @@ extern char DAT_00fd9e08[];
 
 }
 
-void InitHkClass_hkbBehaviorData_4()
+void InitHkClass_hkbBehaviorData_5()
 {
     f3m_00d314d0::DAT_0111f254.FUN_009b08a0("hkbBehaviorData", &f3m_00d314d0::DAT_011202a4, 0,
         0, 0, 0, 0, f3m_00d314d0::DAT_00fd9e08, 3, 0, 0, 0);
@@ -20938,7 +20938,7 @@ extern char Arg_00d2cbf0_0[];
 extern char Arg_00d2cbf0_7[];
 struct Shim_00d2cbf0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cbf0 Obj_00d2cbf0;
-void InitHkClass_hkbStateMachineActiveTransitionInfo_3()
+void InitHkClass_hkbStateMachineActiveTransitionInfo_8()
 {
     Obj_00d2cbf0.FUN_009b08a0(Arg_00d2cbf0_0, 0, 0, 0, 0, 0, 0, Arg_00d2cbf0_7, 3, 0, 0, 0);
 }
@@ -20949,7 +20949,7 @@ extern char Arg_00d2cc20_0[];
 extern char Arg_00d2cc20_7[];
 struct Shim_00d2cc20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cc20 Obj_00d2cc20;
-void InitHkClass_hkbStateMachineStateInfo_3()
+void InitHkClass_hkbStateMachineStateInfo_8()
 {
     Obj_00d2cc20.FUN_009b08a0(Arg_00d2cc20_0, 0, 0, 0, 0, 0, 0, Arg_00d2cc20_7, 7, 0, 0, 0);
 }
@@ -20965,7 +20965,7 @@ extern char DAT_00e44ca8;
 extern char DAT_00ff0820;
 }
 
-void __cdecl InitHkClass_hkxVertexBuffer_6() {
+void __cdecl InitHkClass_hkxVertexBuffer_11() {
     f3_00d3d840::DAT_0112ae64.FUN_009b08a0(&f3_00d3d840::DAT_00e44ca8, 0, 0, 0, 0, 0, 0, &f3_00d3d840::DAT_00ff0820, 2, 0, 0, 0);
 }
 
@@ -20975,14 +20975,14 @@ extern char Arg_00d2cca0_0[];
 extern char Arg_00d2cca0_1[];
 struct Shim_00d2cca0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cca0 Obj_00d2cca0;
-void InitHkClass_hkbTransitionEffect_3()
+void InitHkClass_hkbTransitionEffect_8()
 {
     Obj_00d2cca0.FUN_009b08a0(Arg_00d2cca0_0, Arg_00d2cca0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
 // @f3 0x00d36b00
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBehaviorData.
-// InitHkClass_hkbBehaviorData_5 builds the reflection record for hkbBehaviorData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBehaviorData_6 builds the reflection record for hkbBehaviorData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36b00 {
@@ -21003,7 +21003,7 @@ extern char DAT_00fe4128[];
 
 }
 
-void InitHkClass_hkbBehaviorData_5()
+void InitHkClass_hkbBehaviorData_6()
 {
     f3m_00d36b00::DAT_0112454c.FUN_009b08a0("hkbBehaviorData", &f3m_00d36b00::DAT_0112556c, 0,
         0, 0, 0, 0, f3m_00d36b00::DAT_00fe4128, 3, 0, 0, 0);
@@ -21018,7 +21018,7 @@ extern char Arg_00d2cc60_7[];
 extern char Arg_00d2cc60_9[];
 struct Shim_00d2cc60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cc60 Obj_00d2cc60;
-void InitHkClass_hkbStateMachine_3()
+void InitHkClass_hkbStateMachine_8()
 {
     Obj_00d2cc60.FUN_009b08a0(Arg_00d2cc60_0, Arg_00d2cc60_1, 0, 0, 0, Arg_00d2cc60_5, 1, Arg_00d2cc60_7, 0x12, (int)Arg_00d2cc60_9, 0, 0);
 }
@@ -21030,7 +21030,7 @@ extern char Arg_00d2cd10_1[];
 extern char Arg_00d2cd10_7[];
 struct Shim_00d2cd10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cd10 Obj_00d2cd10;
-void InitHkClass_hkbGeneratorTransitionEffect_3()
+void InitHkClass_hkbGeneratorTransitionEffect_8()
 {
     Obj_00d2cd10.FUN_009b08a0(Arg_00d2cd10_0, Arg_00d2cd10_1, 0, 0, 0, 0, 0, Arg_00d2cd10_7, 9, 0, 0, 0);
 }
@@ -21071,7 +21071,7 @@ extern char Arg_00d2cd40_1[];
 extern char Arg_00d2cd40_7[];
 struct Shim_00d2cd40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cd40 Obj_00d2cd40;
-void InitHkClass_hkbDemoConfigCharacterInfo_3()
+void InitHkClass_hkbDemoConfigCharacterInfo_8()
 {
     Obj_00d2cd40.FUN_009b08a0(Arg_00d2cd40_0, Arg_00d2cd40_1, 0, 0, 0, 0, 0, Arg_00d2cd40_7, 9, 0, 0, 0);
 }
@@ -21082,7 +21082,7 @@ extern char Arg_00d2cda0_0[];
 extern char Arg_00d2cda0_7[];
 struct Shim_00d2cda0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cda0 Obj_00d2cda0;
-void InitHkClass_hkbDemoConfigStickVariableInfo_3()
+void InitHkClass_hkbDemoConfigStickVariableInfo_8()
 {
     Obj_00d2cda0.FUN_009b08a0(Arg_00d2cda0_0, 0, 0, 0, 0, 0, 0, Arg_00d2cda0_7, 3, 0, 0, 0);
 }
@@ -21093,7 +21093,7 @@ extern char Arg_00d2cd70_0[];
 extern char Arg_00d2cd70_7[];
 struct Shim_00d2cd70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cd70 Obj_00d2cd70;
-void InitHkClass_hkbDemoConfigTerrainInfo_3()
+void InitHkClass_hkbDemoConfigTerrainInfo_8()
 {
     Obj_00d2cd70.FUN_009b08a0(Arg_00d2cd70_0, 0, 0, 0, 0, 0, 0, Arg_00d2cd70_7, 5, 0, 0, 0);
 }
@@ -21105,7 +21105,7 @@ extern char Arg_00d2cdd0_1[];
 extern char Arg_00d2cdd0_7[];
 struct Shim_00d2cdd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cdd0 Obj_00d2cdd0;
-void InitHkClass_hkbDemoConfig_3()
+void InitHkClass_hkbDemoConfig_8()
 {
     Obj_00d2cdd0.FUN_009b08a0(Arg_00d2cdd0_0, Arg_00d2cdd0_1, 0, 0, 0, 0, 0, Arg_00d2cdd0_7, 0x14, 0, 0, 0);
 }
@@ -21116,7 +21116,7 @@ extern char Arg_00d2ce00_0[];
 extern char Arg_00d2ce00_7[];
 struct Shim_00d2ce00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2ce00 Obj_00d2ce00;
-void InitHkClass_hkbVariableValue_3()
+void InitHkClass_hkbVariableValue_8()
 {
     Obj_00d2ce00.FUN_009b08a0(Arg_00d2ce00_0, 0, 0, 0, 0, 0, 0, Arg_00d2ce00_7, 1, 0, 0, 0);
 }
@@ -21128,7 +21128,7 @@ extern char Arg_00d2ce40_5[];
 extern char Arg_00d2ce40_7[];
 struct Shim_00d2ce40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2ce40 Obj_00d2ce40;
-void InitHkClass_hkbVariableInfo_3()
+void InitHkClass_hkbVariableInfo_8()
 {
     Obj_00d2ce40.FUN_009b08a0(Arg_00d2ce40_0, 0, 0, 0, 0, Arg_00d2ce40_5, 1, Arg_00d2ce40_7, 2, 0, 0, 0);
 }
@@ -21140,7 +21140,7 @@ extern char Arg_00d2ce70_7[];
 extern char Arg_00d2ce70_9[];
 struct Shim_00d2ce70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2ce70 Obj_00d2ce70;
-void InitHkClass_hkbVariableBindingSetBinding_3()
+void InitHkClass_hkbVariableBindingSetBinding_8()
 {
     Obj_00d2ce70.FUN_009b08a0(Arg_00d2ce70_0, 0, 0, 0, 0, 0, 0, Arg_00d2ce70_7, 6, (int)Arg_00d2ce70_9, 0, 0);
 }
@@ -21152,7 +21152,7 @@ extern char Arg_00d2cea0_1[];
 extern char Arg_00d2cea0_7[];
 struct Shim_00d2cea0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cea0 Obj_00d2cea0;
-void InitHkClass_hkbVariableBindingSet_3()
+void InitHkClass_hkbVariableBindingSet_8()
 {
     Obj_00d2cea0.FUN_009b08a0(Arg_00d2cea0_0, Arg_00d2cea0_1, 0, 0, 0, 0, 0, Arg_00d2cea0_7, 1, 0, 0, 0);
 }
@@ -21163,7 +21163,7 @@ extern char Arg_00d2ced0_0[];
 extern char Arg_00d2ced0_7[];
 struct Shim_00d2ced0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2ced0 Obj_00d2ced0;
-void InitHkClass_hkbVariableSetTarget_3()
+void InitHkClass_hkbVariableSetTarget_8()
 {
     Obj_00d2ced0.FUN_009b08a0(Arg_00d2ced0_0, 0, 0, 0, 0, 0, 0, Arg_00d2ced0_7, 4, 0, 0, 0);
 }
@@ -21174,7 +21174,7 @@ extern char Arg_00d2cf00_0[];
 extern char Arg_00d2cf00_7[];
 struct Shim_00d2cf00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cf00 Obj_00d2cf00;
-void InitHkClass_hkbVariableSetVariable_3()
+void InitHkClass_hkbVariableSetVariable_8()
 {
     Obj_00d2cf00.FUN_009b08a0(Arg_00d2cf00_0, 0, 0, 0, 0, 0, 0, Arg_00d2cf00_7, 2, 0, 0, 0);
 }
@@ -21187,14 +21187,14 @@ extern char Arg_00d2cf30_5[];
 extern char Arg_00d2cf30_7[];
 struct Shim_00d2cf30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cf30 Obj_00d2cf30;
-void InitHkClass_hkbVariableSet_3()
+void InitHkClass_hkbVariableSet_8()
 {
     Obj_00d2cf30.FUN_009b08a0(Arg_00d2cf30_0, Arg_00d2cf30_1, 0, 0, 0, Arg_00d2cf30_5, 1, Arg_00d2cf30_7, 1, 0, 0, 0);
 }
 
 // @f3 0x00d3bf70
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbCharacterFakeQueue.
-// InitHkClass_hkbCharacterFakeQueue_6 builds the reflection record for hkbCharacterFakeQueue. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbCharacterFakeQueue_9 builds the reflection record for hkbCharacterFakeQueue. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3bf70 {
@@ -21214,7 +21214,7 @@ extern char DAT_00fede88[];
 
 }
 
-void InitHkClass_hkbCharacterFakeQueue_6()
+void InitHkClass_hkbCharacterFakeQueue_9()
 {
     f3m_00d3bf70::DAT_01129694.FUN_009b08a0("hkbCharacterFakeQueue", 0, 0,
         0, 0, 0, 0, f3m_00d3bf70::DAT_00fede88, 2, 0, 0, 0);
@@ -21225,7 +21225,7 @@ void InitHkClass_hkbCharacterFakeQueue_6()
 extern char Arg_00d2cf60_0[];
 struct Shim_00d2cf60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cf60 Obj_00d2cf60;
-void InitHkClass_hkBaseObject_3()
+void InitHkClass_hkBaseObject_8()
 {
     Obj_00d2cf60.FUN_009b08a0(Arg_00d2cf60_0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -21237,7 +21237,7 @@ extern char Arg_00d2cf90_1[];
 extern char Arg_00d2cf90_7[];
 struct Shim_00d2cf90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cf90 Obj_00d2cf90;
-void InitHkClass_hkReferencedObject_3()
+void InitHkClass_hkReferencedObject_8()
 {
     Obj_00d2cf90.FUN_009b08a0(Arg_00d2cf90_0, Arg_00d2cf90_1, 0, 0, 0, 0, 0, Arg_00d2cf90_7, 2, 0, 0, 0);
 }
@@ -21264,7 +21264,7 @@ extern char Arg_00d2cfc0_5[];
 extern char Arg_00d2cfc0_7[];
 struct Shim_00d2cfc0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cfc0 Obj_00d2cfc0;
-void InitHkClass_hkClass_3()
+void InitHkClass_hkClass_8()
 {
     Obj_00d2cfc0.FUN_009b08a0(Arg_00d2cfc0_0, 0, 0, 0, 0, Arg_00d2cfc0_5, 1, Arg_00d2cfc0_7, 7, 0, 0, 0);
 }
@@ -21275,7 +21275,7 @@ extern char Arg_00d2cff0_0[];
 extern char Arg_00d2cff0_7[];
 struct Shim_00d2cff0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2cff0 Obj_00d2cff0;
-void InitHkClass_hkClassEnumItem_3()
+void InitHkClass_hkClassEnumItem_8()
 {
     Obj_00d2cff0.FUN_009b08a0(Arg_00d2cff0_0, 0, 0, 0, 0, 0, 0, Arg_00d2cff0_7, 2, 0, 0, 0);
 }
@@ -21286,7 +21286,7 @@ extern char Arg_00d2d020_0[];
 extern char Arg_00d2d020_7[];
 struct Shim_00d2d020 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d020 Obj_00d2d020;
-void InitHkClass_hkClassEnum_3()
+void InitHkClass_hkClassEnum_8()
 {
     Obj_00d2d020.FUN_009b08a0(Arg_00d2d020_0, 0, 0, 0, 0, 0, 0, Arg_00d2d020_7, 2, 0, 0, 0);
 }
@@ -21298,14 +21298,14 @@ extern char Arg_00d2d060_5[];
 extern char Arg_00d2d060_7[];
 struct Shim_00d2d060 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d060 Obj_00d2d060;
-void InitHkClass_hkClassMember_3()
+void InitHkClass_hkClassMember_8()
 {
     Obj_00d2d060.FUN_009b08a0(Arg_00d2d060_0, 0, 0, 0, 0, Arg_00d2d060_5, 3, Arg_00d2d060_7, 8, 0, 0, 0);
 }
 
 // @f3 0x00d31500
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBehavior.
-// InitHkClass_hkbBehavior_4 builds the reflection record for hkbBehavior. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBehavior_5 builds the reflection record for hkbBehavior. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d31500 {
@@ -21326,7 +21326,7 @@ extern char DAT_00fd9e50[];
 
 }
 
-void InitHkClass_hkbBehavior_4()
+void InitHkClass_hkbBehavior_5()
 {
     f3m_00d31500::DAT_0111f284.FUN_009b08a0("hkbBehavior", &f3m_00d31500::DAT_0111f434, 0,
         0, 0, 0, 0, f3m_00d31500::DAT_00fd9e50, 10, 0, 0, 0);
@@ -21338,7 +21338,7 @@ extern char Arg_00d2d090_0[];
 extern char Arg_00d2d090_7[];
 struct Shim_00d2d090 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d090 Obj_00d2d090;
-void InitHkClass_hkBitField_3()
+void InitHkClass_hkBitField_8()
 {
     Obj_00d2d090.FUN_009b08a0(Arg_00d2d090_0, 0, 0, 0, 0, 0, 0, Arg_00d2d090_7, 2, 0, 0, 0);
 }
@@ -21373,7 +21373,7 @@ void InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_4()
 
 // @f3 0x00d36b30
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBehavior.
-// InitHkClass_hkbBehavior_5 builds the reflection record for hkbBehavior. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBehavior_6 builds the reflection record for hkbBehavior. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36b30 {
@@ -21394,7 +21394,7 @@ extern char DAT_00fe4170[];
 
 }
 
-void InitHkClass_hkbBehavior_5()
+void InitHkClass_hkbBehavior_6()
 {
     f3m_00d36b30::DAT_0112457c.FUN_009b08a0("hkbBehavior", &f3m_00d36b30::DAT_0112472c, 0,
         0, 0, 0, 0, f3m_00d36b30::DAT_00fe4170, 10, 0, 0, 0);
@@ -21406,7 +21406,7 @@ extern char Arg_00d2d0c0_0[];
 extern char Arg_00d2d0c0_7[];
 struct Shim_00d2d0c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d0c0 Obj_00d2d0c0;
-void InitHkClass_hkMonitorStreamStringMapStringMap_3()
+void InitHkClass_hkMonitorStreamStringMapStringMap_8()
 {
     Obj_00d2d0c0.FUN_009b08a0(Arg_00d2d0c0_0, 0, 0, 0, 0, 0, 0, Arg_00d2d0c0_7, 2, 0, 0, 0);
 }
@@ -21417,7 +21417,7 @@ extern char Arg_00d2d0f0_0[];
 extern char Arg_00d2d0f0_7[];
 struct Shim_00d2d0f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d0f0 Obj_00d2d0f0;
-void InitHkClass_hkMonitorStreamStringMap_3()
+void InitHkClass_hkMonitorStreamStringMap_8()
 {
     Obj_00d2d0f0.FUN_009b08a0(Arg_00d2d0f0_0, 0, 0, 0, 0, 0, 0, Arg_00d2d0f0_7, 1, 0, 0, 0);
 }
@@ -21429,7 +21429,7 @@ extern char Arg_00d2d130_5[];
 extern char Arg_00d2d130_7[];
 struct Shim_00d2d130 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d130 Obj_00d2d130;
-void InitHkClass_hkMonitorStreamFrameInfo_3()
+void InitHkClass_hkMonitorStreamFrameInfo_8()
 {
     Obj_00d2d130.FUN_009b08a0(Arg_00d2d130_0, 0, 0, 0, 0, Arg_00d2d130_5, 1, Arg_00d2d130_7, 9, 0, 0, 0);
 }
@@ -21440,7 +21440,7 @@ extern char Arg_00d2d190_0[];
 extern char Arg_00d2d190_7[];
 struct Shim_00d2d190 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d190 Obj_00d2d190;
-void InitHkClass_hkAabb_3()
+void InitHkClass_hkAabb_8()
 {
     Obj_00d2d190.FUN_009b08a0(Arg_00d2d190_0, 0, 0, 0, 0, 0, 0, Arg_00d2d190_7, 2, 0, 0, 0);
 }
@@ -21452,7 +21452,7 @@ extern char Arg_00d2d160_5[];
 extern char Arg_00d2d160_7[];
 struct Shim_00d2d160 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d160 Obj_00d2d160;
-void Init_hkMultiThreadCheckClass_3()
+void Init_hkMultiThreadCheckClass_8()
 {
     Obj_00d2d160.FUN_009b08a0(Arg_00d2d160_0, 0, 0, 0, 0, Arg_00d2d160_5, 2, Arg_00d2d160_7, 3, 0, 0, 0);
 }
@@ -21480,7 +21480,7 @@ extern char Arg_00d2d1f0_5[];
 extern char Arg_00d2d1f0_7[];
 struct Shim_00d2d1f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d1f0 Obj_00d2d1f0;
-void InitHkClass_hkContactPointMaterial_3()
+void InitHkClass_hkContactPointMaterial_8()
 {
     Obj_00d2d1f0.FUN_009b08a0(Arg_00d2d1f0_0, 0, 0, 0, 0, Arg_00d2d1f0_5, 1, Arg_00d2d1f0_7, 5, 0, 0, 0);
 }
@@ -21491,7 +21491,7 @@ extern char Arg_00d2d220_0[];
 extern char Arg_00d2d220_7[];
 struct Shim_00d2d220 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d220 Obj_00d2d220;
-void InitHkClass_hkMotionState_3()
+void InitHkClass_hkMotionState_8()
 {
     Obj_00d2d220.FUN_009b08a0(Arg_00d2d220_0, 0, 0, 0, 0, 0, 0, Arg_00d2d220_7, 0xb, 0, 0, 0);
 }
@@ -21502,7 +21502,7 @@ extern char Arg_00d2d250_0[];
 extern char Arg_00d2d250_7[];
 struct Shim_00d2d250 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d250 Obj_00d2d250;
-void InitHkClass_hkSphere_3()
+void InitHkClass_hkSphere_8()
 {
     Obj_00d2d250.FUN_009b08a0(Arg_00d2d250_0, 0, 0, 0, 0, 0, 0, Arg_00d2d250_7, 1, 0, 0, 0);
 }
@@ -21513,7 +21513,7 @@ extern char Arg_00d2d280_0[];
 extern char Arg_00d2d280_7[];
 struct Shim_00d2d280 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d280 Obj_00d2d280;
-void InitHkClass_hkSweptTransform_3()
+void InitHkClass_hkSweptTransform_8()
 {
     Obj_00d2d280.FUN_009b08a0(Arg_00d2d280_0, 0, 0, 0, 0, 0, 0, Arg_00d2d280_7, 5, 0, 0, 0);
 }
@@ -21524,7 +21524,7 @@ extern char Arg_00d2d2c0_0[];
 extern char Arg_00d2d2c0_7[];
 struct Shim_00d2d2c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d2c0 Obj_00d2d2c0;
-void InitHkClass_hkxAnimatedFloat_3()
+void InitHkClass_hkxAnimatedFloat_8()
 {
     Obj_00d2d2c0.FUN_009b08a0(Arg_00d2d2c0_0, 0, 0, 0, 0, 0, 0, Arg_00d2d2c0_7, 2, 0, 0, 0);
 }
@@ -21535,7 +21535,7 @@ extern char Arg_00d2d300_0[];
 extern char Arg_00d2d300_7[];
 struct Shim_00d2d300 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d300 Obj_00d2d300;
-void InitHkClass_hkxAnimatedMatrix_3()
+void InitHkClass_hkxAnimatedMatrix_8()
 {
     Obj_00d2d300.FUN_009b08a0(Arg_00d2d300_0, 0, 0, 0, 0, 0, 0, Arg_00d2d300_7, 2, 0, 0, 0);
 }
@@ -21546,7 +21546,7 @@ extern char Arg_00d2d330_0[];
 extern char Arg_00d2d330_7[];
 struct Shim_00d2d330 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d330 Obj_00d2d330;
-void InitHkClass_hkxAnimatedQuaternion_3()
+void InitHkClass_hkxAnimatedQuaternion_8()
 {
     Obj_00d2d330.FUN_009b08a0(Arg_00d2d330_0, 0, 0, 0, 0, 0, 0, Arg_00d2d330_7, 1, 0, 0, 0);
 }
@@ -21585,7 +21585,7 @@ extern char Arg_00d2d3d0_0[];
 extern char Arg_00d2d3d0_7[];
 struct Shim_00d2d3d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d3d0 Obj_00d2d3d0;
-void InitHkClass_hkxAttributeGroup_3()
+void InitHkClass_hkxAttributeGroup_8()
 {
     Obj_00d2d3d0.FUN_009b08a0(Arg_00d2d3d0_0, 0, 0, 0, 0, 0, 0, Arg_00d2d3d0_7, 2, 0, 0, 0);
 }
@@ -21596,7 +21596,7 @@ extern char Arg_00d2d4f0_0[];
 extern char Arg_00d2d4f0_7[];
 struct Shim_00d2d4f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d4f0 Obj_00d2d4f0;
-void InitHkClass_hkxSparselyAnimatedString_3()
+void InitHkClass_hkxSparselyAnimatedString_8()
 {
     Obj_00d2d4f0.FUN_009b08a0(Arg_00d2d4f0_0, 0, 0, 0, 0, 0, 0, Arg_00d2d4f0_7, 2, 0, 0, 0);
 }
@@ -21608,7 +21608,7 @@ extern char Arg_00d2d460_1[];
 extern char Arg_00d2d460_7[];
 struct Shim_00d2d460 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d460 Obj_00d2d460;
-void InitHkClass_hkxSparselyAnimatedEnum_3()
+void InitHkClass_hkxSparselyAnimatedEnum_8()
 {
     Obj_00d2d460.FUN_009b08a0(Arg_00d2d460_0, Arg_00d2d460_1, 0, 0, 0, 0, 0, Arg_00d2d460_7, 1, 0, 0, 0);
 }
@@ -21619,7 +21619,7 @@ extern char Arg_00d2d550_0[];
 extern char Arg_00d2d550_7[];
 struct Shim_00d2d550 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d550 Obj_00d2d550;
-void InitHkClass_hkxEnvironmentVariable_3()
+void InitHkClass_hkxEnvironmentVariable_8()
 {
     Obj_00d2d550.FUN_009b08a0(Arg_00d2d550_0, 0, 0, 0, 0, 0, 0, Arg_00d2d550_7, 2, 0, 0, 0);
 }
@@ -21630,14 +21630,14 @@ extern char Arg_00d2d520_0[];
 extern char Arg_00d2d520_7[];
 struct Shim_00d2d520 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d520 Obj_00d2d520;
-void InitHkClass_hkxCamera_3()
+void InitHkClass_hkxCamera_8()
 {
     Obj_00d2d520.FUN_009b08a0(Arg_00d2d520_0, 0, 0, 0, 0, 0, 0, Arg_00d2d520_7, 7, 0, 0, 0);
 }
 
 // @f3 0x00d3bfa0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbCharacter.
-// InitHkClass_hkbCharacter_5 builds the reflection record for hkbCharacter. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbCharacter_11 builds the reflection record for hkbCharacter. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3bfa0 {
@@ -21657,7 +21657,7 @@ extern char DAT_00fedeb8[];
 
 }
 
-void InitHkClass_hkbCharacter_5()
+void InitHkClass_hkbCharacter_11()
 {
     f3m_00d3bfa0::DAT_011296c4.FUN_009b08a0("hkbCharacter", 0, 0,
         0, 0, 0, 0, f3m_00d3bfa0::DAT_00fedeb8, 7, 0, 0, 0);
@@ -21669,7 +21669,7 @@ extern char Arg_00d2d580_0[];
 extern char Arg_00d2d580_7[];
 struct Shim_00d2d580 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d580 Obj_00d2d580;
-void InitHkClass_hkxEnvironment_3()
+void InitHkClass_hkxEnvironment_8()
 {
     Obj_00d2d580.FUN_009b08a0(Arg_00d2d580_0, 0, 0, 0, 0, 0, 0, Arg_00d2d580_7, 1, 0, 0, 0);
 }
@@ -21680,7 +21680,7 @@ extern char Arg_00d2d5b0_0[];
 extern char Arg_00d2d5b0_7[];
 struct Shim_00d2d5b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d5b0 Obj_00d2d5b0;
-void InitHkClass_hkxNodeAnnotationData_3()
+void InitHkClass_hkxNodeAnnotationData_8()
 {
     Obj_00d2d5b0.FUN_009b08a0(Arg_00d2d5b0_0, 0, 0, 0, 0, 0, 0, Arg_00d2d5b0_7, 2, 0, 0, 0);
 }
@@ -21692,7 +21692,7 @@ extern char Arg_00d2d5e0_1[];
 extern char Arg_00d2d5e0_7[];
 struct Shim_00d2d5e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d5e0 Obj_00d2d5e0;
-void InitHkClass_hkxNode_3()
+void InitHkClass_hkxNode_8()
 {
     Obj_00d2d5e0.FUN_009b08a0(Arg_00d2d5e0_0, Arg_00d2d5e0_1, 0, 0, 0, 0, 0, Arg_00d2d5e0_7, 7, 0, 0, 0);
 }
@@ -21704,7 +21704,7 @@ extern char Arg_00d2d620_5[];
 extern char Arg_00d2d620_7[];
 struct Shim_00d2d620 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d620 Obj_00d2d620;
-void InitHkClass_hkxLight_3()
+void InitHkClass_hkxLight_8()
 {
     Obj_00d2d620.FUN_009b08a0(Arg_00d2d620_0, 0, 0, 0, 0, Arg_00d2d620_5, 1, Arg_00d2d620_7, 5, 0, 0, 0);
 }
@@ -21715,7 +21715,7 @@ extern char Arg_00d2d650_0[];
 extern char Arg_00d2d650_7[];
 struct Shim_00d2d650 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d650 Obj_00d2d650;
-void InitHkClass_hkxMaterialTextureStage_3()
+void InitHkClass_hkxMaterialTextureStage_8()
 {
     Obj_00d2d650.FUN_009b08a0(Arg_00d2d650_0, 0, 0, 0, 0, 0, 0, Arg_00d2d650_7, 2, 0, 0, 0);
 }
@@ -21728,7 +21728,7 @@ extern char Arg_00d2d680_5[];
 extern char Arg_00d2d680_7[];
 struct Shim_00d2d680 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d680 Obj_00d2d680;
-void InitHkClass_hkxMaterial_3()
+void InitHkClass_hkxMaterial_8()
 {
     Obj_00d2d680.FUN_009b08a0(Arg_00d2d680_0, Arg_00d2d680_1, 0, 0, 0, Arg_00d2d680_5, 1, Arg_00d2d680_7, 8, 0, 0, 0);
 }
@@ -21740,7 +21740,7 @@ extern char Arg_00d2d6c0_5[];
 extern char Arg_00d2d6c0_7[];
 struct Shim_00d2d6c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d6c0 Obj_00d2d6c0;
-void InitHkClass_hkxMaterialEffect_3()
+void InitHkClass_hkxMaterialEffect_8()
 {
     Obj_00d2d6c0.FUN_009b08a0(Arg_00d2d6c0_0, 0, 0, 0, 0, Arg_00d2d6c0_5, 1, Arg_00d2d6c0_7, 3, 0, 0, 0);
 }
@@ -21751,7 +21751,7 @@ extern char Arg_00d2d6f0_0[];
 extern char Arg_00d2d6f0_7[];
 struct Shim_00d2d6f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d6f0 Obj_00d2d6f0;
-void InitHkClass_hkxTextureFile_3()
+void InitHkClass_hkxTextureFile_8()
 {
     Obj_00d2d6f0.FUN_009b08a0(Arg_00d2d6f0_0, 0, 0, 0, 0, 0, 0, Arg_00d2d6f0_7, 1, 0, 0, 0);
 }
@@ -21762,7 +21762,7 @@ extern char Arg_00d2d720_0[];
 extern char Arg_00d2d720_7[];
 struct Shim_00d2d720 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d720 Obj_00d2d720;
-void InitHkClass_hkxTextureInplace_3()
+void InitHkClass_hkxTextureInplace_8()
 {
     Obj_00d2d720.FUN_009b08a0(Arg_00d2d720_0, 0, 0, 0, 0, 0, 0, Arg_00d2d720_7, 2, 0, 0, 0);
 }
@@ -21774,7 +21774,7 @@ extern char Arg_00d2d760_5[];
 extern char Arg_00d2d760_7[];
 struct Shim_00d2d760 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d760 Obj_00d2d760;
-void InitHkClass_hkxIndexBuffer_3()
+void InitHkClass_hkxIndexBuffer_8()
 {
     Obj_00d2d760.FUN_009b08a0(Arg_00d2d760_0, 0, 0, 0, 0, Arg_00d2d760_5, 1, Arg_00d2d760_7, 5, 0, 0, 0);
 }
@@ -21786,7 +21786,7 @@ extern char Arg_00d2d790_1[];
 extern char Arg_00d2d790_7[];
 struct Shim_00d2d790 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d790 Obj_00d2d790;
-void InitHkClass_hkxMeshUserChannelInfo_3()
+void InitHkClass_hkxMeshUserChannelInfo_8()
 {
     Obj_00d2d790.FUN_009b08a0(Arg_00d2d790_0, Arg_00d2d790_1, 0, 0, 0, 0, 0, Arg_00d2d790_7, 2, 0, 0, 0);
 }
@@ -21797,7 +21797,7 @@ extern char Arg_00d2d820_0[];
 extern char Arg_00d2d820_7[];
 struct Shim_00d2d820 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d820 Obj_00d2d820;
-void InitHkClass_hkxVertexBuffer_3()
+void InitHkClass_hkxVertexBuffer_8()
 {
     Obj_00d2d820.FUN_009b08a0(Arg_00d2d820_0, 0, 0, 0, 0, 0, 0, Arg_00d2d820_7, 2, 0, 0, 0);
 }
@@ -21808,7 +21808,7 @@ extern char Arg_00d2d7f0_0[];
 extern char Arg_00d2d7f0_7[];
 struct Shim_00d2d7f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d7f0 Obj_00d2d7f0;
-void InitHkClass_hkxMeshSection_3()
+void InitHkClass_hkxMeshSection_8()
 {
     Obj_00d2d7f0.FUN_009b08a0(Arg_00d2d7f0_0, 0, 0, 0, 0, 0, 0, Arg_00d2d7f0_7, 4, 0, 0, 0);
 }
@@ -21819,7 +21819,7 @@ extern char Arg_00d2d880_0[];
 extern char Arg_00d2d880_7[];
 struct Shim_00d2d880 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d880 Obj_00d2d880;
-void InitHkClass_hkxEdgeSelectionChannel_3()
+void InitHkClass_hkxEdgeSelectionChannel_8()
 {
     Obj_00d2d880.FUN_009b08a0(Arg_00d2d880_0, 0, 0, 0, 0, 0, 0, Arg_00d2d880_7, 1, 0, 0, 0);
 }
@@ -21830,7 +21830,7 @@ extern char Arg_00d2d8e0_0[];
 extern char Arg_00d2d8e0_7[];
 struct Shim_00d2d8e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d8e0 Obj_00d2d8e0;
-void InitHkClass_hkxVertexFloatDataChannel_3()
+void InitHkClass_hkxVertexFloatDataChannel_8()
 {
     Obj_00d2d8e0.FUN_009b08a0(Arg_00d2d8e0_0, 0, 0, 0, 0, 0, 0, Arg_00d2d8e0_7, 1, 0, 0, 0);
 }
@@ -21841,7 +21841,7 @@ extern char Arg_00d2d850_0[];
 extern char Arg_00d2d850_7[];
 struct Shim_00d2d850 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d850 Obj_00d2d850;
-void InitHkClass_hkxVertexFormat_3()
+void InitHkClass_hkxVertexFormat_8()
 {
     Obj_00d2d850.FUN_009b08a0(Arg_00d2d850_0, 0, 0, 0, 0, 0, 0, Arg_00d2d850_7, 0xc, 0, 0, 0);
 }
@@ -21852,7 +21852,7 @@ extern char Arg_00d2d910_0[];
 extern char Arg_00d2d910_7[];
 struct Shim_00d2d910 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d910 Obj_00d2d910;
-void InitHkClass_hkxVertexIntDataChannel_3()
+void InitHkClass_hkxVertexIntDataChannel_8()
 {
     Obj_00d2d910.FUN_009b08a0(Arg_00d2d910_0, 0, 0, 0, 0, 0, 0, Arg_00d2d910_7, 1, 0, 0, 0);
 }
@@ -21863,7 +21863,7 @@ extern char Arg_00d2d970_0[];
 extern char Arg_00d2d970_7[];
 struct Shim_00d2d970 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d970 Obj_00d2d970;
-void InitHkClass_hkxVertexVectorDataChannel_3()
+void InitHkClass_hkxVertexVectorDataChannel_8()
 {
     Obj_00d2d970.FUN_009b08a0(Arg_00d2d970_0, 0, 0, 0, 0, 0, 0, Arg_00d2d970_7, 1, 0, 0, 0);
 }
@@ -21874,7 +21874,7 @@ extern char Arg_00d2d940_0[];
 extern char Arg_00d2d940_7[];
 struct Shim_00d2d940 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d940 Obj_00d2d940;
-void InitHkClass_hkxVertexSelectionChannel_3()
+void InitHkClass_hkxVertexSelectionChannel_8()
 {
     Obj_00d2d940.FUN_009b08a0(Arg_00d2d940_0, 0, 0, 0, 0, 0, 0, Arg_00d2d940_7, 1, 0, 0, 0);
 }
@@ -21885,7 +21885,7 @@ extern char Arg_00d2d9d0_0[];
 extern char Arg_00d2d9d0_7[];
 struct Shim_00d2d9d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d9d0 Obj_00d2d9d0;
-void InitHkClass_hkxVertexP4N4T4B4C1T2_3()
+void InitHkClass_hkxVertexP4N4T4B4C1T2_8()
 {
     Obj_00d2d9d0.FUN_009b08a0(Arg_00d2d9d0_0, 0, 0, 0, 0, 0, 0, Arg_00d2d9d0_7, 8, 0, 0, 0);
 }
@@ -21896,7 +21896,7 @@ extern char Arg_00d2d9a0_0[];
 extern char Arg_00d2d9a0_7[];
 struct Shim_00d2d9a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2d9a0 Obj_00d2d9a0;
-void InitHkClass_hkxVertexP4N4C1T2_3()
+void InitHkClass_hkxVertexP4N4C1T2_8()
 {
     Obj_00d2d9a0.FUN_009b08a0(Arg_00d2d9a0_0, 0, 0, 0, 0, 0, 0, Arg_00d2d9a0_7, 6, 0, 0, 0);
 }
@@ -21907,7 +21907,7 @@ extern char Arg_00d2da00_0[];
 extern char Arg_00d2da00_7[];
 struct Shim_00d2da00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2da00 Obj_00d2da00;
-void InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_3()
+void InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_8()
 {
     Obj_00d2da00.FUN_009b08a0(Arg_00d2da00_0, 0, 0, 0, 0, 0, 0, Arg_00d2da00_7, 9, 0, 0, 0);
 }
@@ -21918,7 +21918,7 @@ extern char Arg_00d2da60_0[];
 extern char Arg_00d2da60_7[];
 struct Shim_00d2da60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2da60 Obj_00d2da60;
-void InitHkClass_hkxVertexP4N4W4I4C1Q2_3()
+void InitHkClass_hkxVertexP4N4W4I4C1Q2_8()
 {
     Obj_00d2da60.FUN_009b08a0(Arg_00d2da60_0, 0, 0, 0, 0, 0, 0, Arg_00d2da60_7, 7, 0, 0, 0);
 }
@@ -21929,7 +21929,7 @@ extern char Arg_00d2dac0_0[];
 extern char Arg_00d2dac0_7[];
 struct Shim_00d2dac0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2dac0 Obj_00d2dac0;
-void InitHkClass_hkxSkinBinding_3()
+void InitHkClass_hkxSkinBinding_8()
 {
     Obj_00d2dac0.FUN_009b08a0(Arg_00d2dac0_0, 0, 0, 0, 0, 0, 0, Arg_00d2dac0_7, 4, 0, 0, 0);
 }
@@ -21941,7 +21941,7 @@ extern char Arg_00d2da90_7[];
 extern char Arg_00d2da90_9[];
 struct Shim_00d2da90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2da90 Obj_00d2da90;
-void InitHkClass_hkxScene_3()
+void InitHkClass_hkxScene_8()
 {
     Obj_00d2da90.FUN_009b08a0(Arg_00d2da90_0, 0, 0, 0, 0, 0, 0, Arg_00d2da90_7, 0xc, (int)Arg_00d2da90_9, 0, 0);
 }
@@ -21958,7 +21958,7 @@ extern char DAT_00e5a808;
 extern char DAT_00fdad28;
 }
 
-void __cdecl InitHkClass_hkbHandIkModifierHand_4() {
+void __cdecl InitHkClass_hkbHandIkModifierHand_9() {
     f3_00d31be0::DAT_0111f914.FUN_009b08a0(&f3_00d31be0::DAT_00e319c0, 0, 0, 0, 0, 0, 0, &f3_00d31be0::DAT_00fdad28, 5, &f3_00d31be0::DAT_00e5a808, 0, 0);
 }
 
@@ -21968,7 +21968,7 @@ extern char Arg_00d2daf0_0[];
 extern char Arg_00d2daf0_7[];
 struct Shim_00d2daf0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2daf0 Obj_00d2daf0;
-void InitHkClass_hkPackfileHeader_3()
+void InitHkClass_hkPackfileHeader_8()
 {
     Obj_00d2daf0.FUN_009b08a0(Arg_00d2daf0_0, 0, 0, 0, 0, 0, 0, Arg_00d2daf0_7, 0xb, 0, 0, 0);
 }
@@ -21979,7 +21979,7 @@ extern char Arg_00d2db20_0[];
 extern char Arg_00d2db20_7[];
 struct Shim_00d2db20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2db20 Obj_00d2db20;
-void InitHkClass_hkPackfileSectionHeader_3()
+void InitHkClass_hkPackfileSectionHeader_8()
 {
     Obj_00d2db20.FUN_009b08a0(Arg_00d2db20_0, 0, 0, 0, 0, 0, 0, Arg_00d2db20_7, 9, 0, 0, 0);
 }
@@ -21990,7 +21990,7 @@ extern char Arg_00d2db50_0[];
 extern char Arg_00d2db50_7[];
 struct Shim_00d2db50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2db50 Obj_00d2db50;
-void InitHkClass_hkRootLevelContainerNamedVariant_3()
+void InitHkClass_hkRootLevelContainerNamedVariant_8()
 {
     Obj_00d2db50.FUN_009b08a0(Arg_00d2db50_0, 0, 0, 0, 0, 0, 0, Arg_00d2db50_7, 3, 0, 0, 0);
 }
@@ -22012,7 +22012,7 @@ extern char Arg_00d2db80_0[];
 extern char Arg_00d2db80_7[];
 struct Shim_00d2db80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2db80 Obj_00d2db80;
-void InitHkClass_hkRootLevelContainer_3()
+void InitHkClass_hkRootLevelContainer_8()
 {
     Obj_00d2db80.FUN_009b08a0(Arg_00d2db80_0, 0, 0, 0, 0, 0, 0, Arg_00d2db80_7, 1, 0, 0, 0);
 }
@@ -22285,7 +22285,7 @@ extern char DAT_00e5cb00;
 extern char DAT_00fe61c8;
 }
 
-void __cdecl InitHkClass_hkClass_5() {
+void __cdecl InitHkClass_hkClass_10() {
     f3_00d37bf0::DAT_0112559c.FUN_009b08a0(&f3_00d37bf0::DAT_00e44a74, 0, 0, 0, 0, &f3_00d37bf0::DAT_00e5cb00, 1, &f3_00d37bf0::DAT_00fe61c8, 7, 0, 0, 0);
 }
 
@@ -22998,7 +22998,7 @@ extern char DAT_00ff0650;
 extern char DAT_0112aa74;
 }
 
-void __cdecl InitHkClass_hkxMaterial_6() {
+void __cdecl InitHkClass_hkxMaterial_11() {
     f3_00d3d6a0::DAT_0112ace4.FUN_009b08a0(&f3_00d3d6a0::DAT_00e31be4, &f3_00d3d6a0::DAT_0112aa74, 0, 0, 0, &f3_00d3d6a0::DAT_00e5ec64, 1, &f3_00d3d6a0::DAT_00ff0650, 8, 0, 0, 0);
 }
 
@@ -23132,7 +23132,7 @@ extern char DAT_00fdb0a8;
 extern char DAT_0111f6a4;
 }
 
-void __cdecl InitHkClass_hkbRagdollForceModifier_4() {
+void __cdecl InitHkClass_hkbRagdollForceModifier_9() {
     f3_00d31da0::DAT_0111fac4.FUN_009b08a0(&f3_00d31da0::DAT_00e43ad8, &f3_00d31da0::DAT_0111f6a4, 0, 0, 0, 0, 0, &f3_00d31da0::DAT_00fdb0a8, 1, 0, 0, 0);
 }
 
@@ -23681,7 +23681,7 @@ extern char DAT_00fefdc8;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkbVariableBindingSet_6() {
+void __cdecl InitHkClass_hkbVariableBindingSet_11() {
     f3_00d3cec0::DAT_0112a564.FUN_009b08a0(&f3_00d3cec0::DAT_00e44010, &f3_00d3cec0::DAT_0112a654, 0, 0, 0, 0, 0, &f3_00d3cec0::DAT_00fefdc8, 1, 0, 0, 0);
 }
 
@@ -24021,7 +24021,7 @@ extern char Arg_00d2fe90_5[];
 extern char Arg_00d2fe90_7[];
 struct Shim_00d2fe90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d2fe90 Obj_00d2fe90;
-void InitHkClass_hkMotion_2()
+void InitHkClass_hkMotion_3()
 {
     Obj_00d2fe90.FUN_009b08a0(Arg_00d2fe90_0, Arg_00d2fe90_1, 0, 0, 0, Arg_00d2fe90_5, 1, Arg_00d2fe90_7, 8, 0, 0, 0);
 }
@@ -24132,7 +24132,7 @@ extern char Arg_00d31530_0[];
 extern char Arg_00d31530_7[];
 struct Shim_00d31530 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31530 Obj_00d31530;
-void InitHkClass_hkbCharacterFakeQueue_4()
+void InitHkClass_hkbCharacterFakeQueue_7()
 {
     Obj_00d31530.FUN_009b08a0(Arg_00d31530_0, 0, 0, 0, 0, 0, 0, Arg_00d31530_7, 4, 0, 0, 0);
 }
@@ -24143,7 +24143,7 @@ extern char Arg_00d31560_0[];
 extern char Arg_00d31560_7[];
 struct Shim_00d31560 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31560 Obj_00d31560;
-void InitHkClass_hkbCharacter_3()
+void InitHkClass_hkbCharacter_9()
 {
     Obj_00d31560.FUN_009b08a0(Arg_00d31560_0, 0, 0, 0, 0, 0, 0, Arg_00d31560_7, 7, 0, 0, 0);
 }
@@ -24170,7 +24170,7 @@ extern char Arg_00d315c0_1[];
 extern char Arg_00d315c0_7[];
 struct Shim_00d315c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d315c0 Obj_00d315c0;
-void InitHkClass_hkbCharacterStringData_4()
+void InitHkClass_hkbCharacterStringData_9()
 {
     Obj_00d315c0.FUN_009b08a0(Arg_00d315c0_0, Arg_00d315c0_1, 0, 0, 0, 0, 0, Arg_00d315c0_7, 7, 0, 0, 0);
 }
@@ -24183,7 +24183,7 @@ extern char Arg_00d31590_7[];
 extern char Arg_00d31590_9[];
 struct Shim_00d31590 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31590 Obj_00d31590;
-void InitHkClass_hkbCharacterBoneInfo_4()
+void InitHkClass_hkbCharacterBoneInfo_9()
 {
     Obj_00d31590.FUN_009b08a0(Arg_00d31590_0, 0, 0, 0, 0, Arg_00d31590_5, 1, Arg_00d31590_7, 0xe, (int)Arg_00d31590_9, 0, 0);
 }
@@ -24195,7 +24195,7 @@ extern char Arg_00d315f0_1[];
 extern char Arg_00d315f0_7[];
 struct Shim_00d315f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d315f0 Obj_00d315f0;
-void InitHkClass_hkbCharacterData_4()
+void InitHkClass_hkbCharacterData_9()
 {
     Obj_00d315f0.FUN_009b08a0(Arg_00d315f0_0, Arg_00d315f0_1, 0, 0, 0, 0, 0, Arg_00d315f0_7, 6, 0, 0, 0);
 }
@@ -24206,7 +24206,7 @@ extern char Arg_00d31650_0[];
 extern char Arg_00d31650_7[];
 struct Shim_00d31650 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31650 Obj_00d31650;
-void InitHkClass_hkbContext_4()
+void InitHkClass_hkbContext_9()
 {
     Obj_00d31650.FUN_009b08a0(Arg_00d31650_0, 0, 0, 0, 0, 0, 0, Arg_00d31650_7, 7, 0, 0, 0);
 }
@@ -24218,7 +24218,7 @@ extern char Arg_00d31620_1[];
 extern char Arg_00d31620_7[];
 struct Shim_00d31620 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31620 Obj_00d31620;
-void InitHkClass_hkbCharacterSetup_4()
+void InitHkClass_hkbCharacterSetup_9()
 {
     Obj_00d31620.FUN_009b08a0(Arg_00d31620_0, Arg_00d31620_1, 0, 0, 0, 0, 0, Arg_00d31620_7, 5, 0, 0, 0);
 }
@@ -24230,7 +24230,7 @@ extern char Arg_00d31680_5[];
 extern char Arg_00d31680_7[];
 struct Shim_00d31680 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31680 Obj_00d31680;
-void InitHkClass_hkbEvent_4()
+void InitHkClass_hkbEvent_9()
 {
     Obj_00d31680.FUN_009b08a0(Arg_00d31680_0, 0, 0, 0, 0, Arg_00d31680_5, 1, Arg_00d31680_7, 2, 0, 0, 0);
 }
@@ -24241,7 +24241,7 @@ extern char Arg_00d316b0_0[];
 extern char Arg_00d316b0_1[];
 struct Shim_00d316b0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d316b0 Obj_00d316b0;
-void InitHkClass_hkbGenerator_4()
+void InitHkClass_hkbGenerator_9()
 {
     Obj_00d316b0.FUN_009b08a0(Arg_00d316b0_0, Arg_00d316b0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -24264,7 +24264,7 @@ extern char Arg_00d31740_1[];
 extern char Arg_00d31740_7[];
 struct Shim_00d31740 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31740 Obj_00d31740;
-void InitHkClass_hkbBehaviorReferenceGenerator_4()
+void InitHkClass_hkbBehaviorReferenceGenerator_9()
 {
     Obj_00d31740.FUN_009b08a0(Arg_00d31740_0, Arg_00d31740_1, 0, 0, 0, 0, 0, Arg_00d31740_7, 2, 0, 0, 0);
 }
@@ -24276,7 +24276,7 @@ extern char Arg_00d31710_5[];
 extern char Arg_00d31710_7[];
 struct Shim_00d31710 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31710 Obj_00d31710;
-void InitHkClass_hkbGeneratorOutput_4()
+void InitHkClass_hkbGeneratorOutput_9()
 {
     Obj_00d31710.FUN_009b08a0(Arg_00d31710_0, 0, 0, 0, 0, Arg_00d31710_5, 1, Arg_00d31710_7, 5, 0, 0, 0);
 }
@@ -24289,7 +24289,7 @@ extern char Arg_00d31770_7[];
 extern char Arg_00d31770_9[];
 struct Shim_00d31770 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31770 Obj_00d31770;
-void InitHkClass_hkbBinaryBlenderGenerator_4()
+void InitHkClass_hkbBinaryBlenderGenerator_9()
 {
     Obj_00d31770.FUN_009b08a0(Arg_00d31770_0, Arg_00d31770_1, 0, 0, 0, 0, 0, Arg_00d31770_7, 7, (int)Arg_00d31770_9, 0, 0);
 }
@@ -24303,7 +24303,7 @@ extern char Arg_00d317e0_7[];
 extern char Arg_00d317e0_9[];
 struct Shim_00d317e0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d317e0 Obj_00d317e0;
-void InitHkClass_hkbBlenderGeneratorChild_4()
+void InitHkClass_hkbBlenderGeneratorChild_9()
 {
     Obj_00d317e0.FUN_009b08a0(Arg_00d317e0_0, Arg_00d317e0_1, 0, 0, 0, Arg_00d317e0_5, 1, Arg_00d317e0_7, 7, (int)Arg_00d317e0_9, 0, 0);
 }
@@ -24314,7 +24314,7 @@ extern char Arg_00d317a0_0[];
 extern char Arg_00d317a0_1[];
 struct Shim_00d317a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d317a0 Obj_00d317a0;
-void InitHkClass_hkbAdditiveBinaryBlenderGenerator_4()
+void InitHkClass_hkbAdditiveBinaryBlenderGenerator_9()
 {
     Obj_00d317a0.FUN_009b08a0(Arg_00d317a0_0, Arg_00d317a0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -24328,7 +24328,7 @@ extern char Arg_00d31820_7[];
 extern char Arg_00d31820_9[];
 struct Shim_00d31820 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31820 Obj_00d31820;
-void InitHkClass_hkbBlenderGenerator_4()
+void InitHkClass_hkbBlenderGenerator_9()
 {
     Obj_00d31820.FUN_009b08a0(Arg_00d31820_0, Arg_00d31820_1, 0, 0, 0, Arg_00d31820_5, 1, Arg_00d31820_7, 9, (int)Arg_00d31820_9, 0, 0);
 }
@@ -24341,7 +24341,7 @@ extern char Arg_00d318a0_5[];
 extern char Arg_00d318a0_7[];
 struct Shim_00d318a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d318a0 Obj_00d318a0;
-void InitHkClass_hkbClipGenerator_4()
+void InitHkClass_hkbClipGenerator_9()
 {
     Obj_00d318a0.FUN_009b08a0(Arg_00d318a0_0, Arg_00d318a0_1, 0, 0, 0, Arg_00d318a0_5, 2, Arg_00d318a0_7, 0x11, 0, 0, 0);
 }
@@ -24353,7 +24353,7 @@ extern char Arg_00d318d0_1[];
 extern char Arg_00d318d0_7[];
 struct Shim_00d318d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d318d0 Obj_00d318d0;
-void InitHkClass_hkbModifierGenerator_4()
+void InitHkClass_hkbModifierGenerator_9()
 {
     Obj_00d318d0.FUN_009b08a0(Arg_00d318d0_0, Arg_00d318d0_1, 0, 0, 0, 0, 0, Arg_00d318d0_7, 2, 0, 0, 0);
 }
@@ -24364,7 +24364,7 @@ extern char Arg_00d31970_0[];
 extern char Arg_00d31970_1[];
 struct Shim_00d31970 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31970 Obj_00d31970;
-void InitHkClass_hkbModifier_4()
+void InitHkClass_hkbModifier_9()
 {
     Obj_00d31970.FUN_009b08a0(Arg_00d31970_0, Arg_00d31970_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -24377,7 +24377,7 @@ extern char Arg_00d31910_5[];
 extern char Arg_00d31910_7[];
 struct Shim_00d31910 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31910 Obj_00d31910;
-void InitHkClass_hkbPoseMatchingGenerator_4()
+void InitHkClass_hkbPoseMatchingGenerator_9()
 {
     Obj_00d31910.FUN_009b08a0(Arg_00d31910_0, Arg_00d31910_1, 0, 0, 0, Arg_00d31910_5, 1, Arg_00d31910_7, 0xa, 0, 0, 0);
 }
@@ -24389,7 +24389,7 @@ extern char Arg_00d31940_1[];
 extern char Arg_00d31940_7[];
 struct Shim_00d31940 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31940 Obj_00d31940;
-void InitHkClass_hkbReferencePoseGenerator_4()
+void InitHkClass_hkbReferencePoseGenerator_9()
 {
     Obj_00d31940.FUN_009b08a0(Arg_00d31940_0, Arg_00d31940_1, 0, 0, 0, 0, 0, Arg_00d31940_7, 1, 0, 0, 0);
 }
@@ -24400,7 +24400,7 @@ extern char Arg_00d319a0_0[];
 extern char Arg_00d319a0_7[];
 struct Shim_00d319a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d319a0 Obj_00d319a0;
-void InitHkClass_hkbAttachmentModifierAttachmentProperties_4()
+void InitHkClass_hkbAttachmentModifierAttachmentProperties_9()
 {
     Obj_00d319a0.FUN_009b08a0(Arg_00d319a0_0, 0, 0, 0, 0, 0, 0, Arg_00d319a0_7, 9, 0, 0, 0);
 }
@@ -24412,7 +24412,7 @@ extern char Arg_00d319d0_1[];
 extern char Arg_00d319d0_7[];
 struct Shim_00d319d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d319d0 Obj_00d319d0;
-void InitHkClass_hkbAttachmentModifier_4()
+void InitHkClass_hkbAttachmentModifier_9()
 {
     Obj_00d319d0.FUN_009b08a0(Arg_00d319d0_0, Arg_00d319d0_1, 0, 0, 0, 0, 0, Arg_00d319d0_7, 2, 0, 0, 0);
 }
@@ -24423,7 +24423,7 @@ extern char Arg_00d31a00_0[];
 extern char Arg_00d31a00_7[];
 struct Shim_00d31a00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31a00 Obj_00d31a00;
-void InitHkClass_hkbAttributeModifierAssignment_4()
+void InitHkClass_hkbAttributeModifierAssignment_9()
 {
     Obj_00d31a00.FUN_009b08a0(Arg_00d31a00_0, 0, 0, 0, 0, 0, 0, Arg_00d31a00_7, 2, 0, 0, 0);
 }
@@ -24435,7 +24435,7 @@ extern char Arg_00d31a30_1[];
 extern char Arg_00d31a30_7[];
 struct Shim_00d31a30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31a30 Obj_00d31a30;
-void InitHkClass_hkbAttributeModifier_4()
+void InitHkClass_hkbAttributeModifier_9()
 {
     Obj_00d31a30.FUN_009b08a0(Arg_00d31a30_0, Arg_00d31a30_1, 0, 0, 0, 0, 0, Arg_00d31a30_7, 1, 0, 0, 0);
 }
@@ -24446,7 +24446,7 @@ extern char Arg_00d31a90_0[];
 extern char Arg_00d31a90_7[];
 struct Shim_00d31a90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31a90 Obj_00d31a90;
-void InitHkClass_hkbFootIkControlData_4()
+void InitHkClass_hkbFootIkControlData_9()
 {
     Obj_00d31a90.FUN_009b08a0(Arg_00d31a90_0, 0, 0, 0, 0, 0, 0, Arg_00d31a90_7, 1, 0, 0, 0);
 }
@@ -24457,7 +24457,7 @@ extern char Arg_00d31af0_0[];
 extern char Arg_00d31af0_7[];
 struct Shim_00d31af0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31af0 Obj_00d31af0;
-void InitHkClass_hkbFootIkModifierInternalLegData_4()
+void InitHkClass_hkbFootIkModifierInternalLegData_9()
 {
     Obj_00d31af0.FUN_009b08a0(Arg_00d31af0_0, 0, 0, 0, 0, 0, 0, Arg_00d31af0_7, 4, 0, 0, 0);
 }
@@ -24468,7 +24468,7 @@ extern char Arg_00d31ac0_0[];
 extern char Arg_00d31ac0_7[];
 struct Shim_00d31ac0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31ac0 Obj_00d31ac0;
-void InitHkClass_hkbFootIkModifierLeg_4()
+void InitHkClass_hkbFootIkModifierLeg_9()
 {
     Obj_00d31ac0.FUN_009b08a0(Arg_00d31ac0_0, 0, 0, 0, 0, 0, 0, Arg_00d31ac0_7, 0xb, 0, 0, 0);
 }
@@ -24480,7 +24480,7 @@ extern char Arg_00d31b20_1[];
 extern char Arg_00d31b20_7[];
 struct Shim_00d31b20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31b20 Obj_00d31b20;
-void InitHkClass_hkbFootIkModifier_4()
+void InitHkClass_hkbFootIkModifier_9()
 {
     Obj_00d31b20.FUN_009b08a0(Arg_00d31b20_0, Arg_00d31b20_1, 0, 0, 0, 0, 0, Arg_00d31b20_7, 0xc, 0, 0, 0);
 }
@@ -24492,7 +24492,7 @@ extern char Arg_00d31b50_1[];
 extern char Arg_00d31b50_7[];
 struct Shim_00d31b50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31b50 Obj_00d31b50;
-void InitHkClass_hkbFootIkControlsModifier_4()
+void InitHkClass_hkbFootIkControlsModifier_9()
 {
     Obj_00d31b50.FUN_009b08a0(Arg_00d31b50_0, Arg_00d31b50_1, 0, 0, 0, 0, 0, Arg_00d31b50_7, 1, 0, 0, 0);
 }
@@ -24521,7 +24521,7 @@ extern char Arg_00d31b80_7[];
 extern char Arg_00d31b80_9[];
 struct Shim_00d31b80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31b80 Obj_00d31b80;
-void InitHkClass_hkbGetUpModifier_4()
+void InitHkClass_hkbGetUpModifier_9()
 {
     Obj_00d31b80.FUN_009b08a0(Arg_00d31b80_0, Arg_00d31b80_1, 0, 0, 0, 0, 0, Arg_00d31b80_7, 4, (int)Arg_00d31b80_9, 0, 0);
 }
@@ -24532,7 +24532,7 @@ extern char Arg_00d31bb0_0[];
 extern char Arg_00d31bb0_7[];
 struct Shim_00d31bb0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31bb0 Obj_00d31bb0;
-void InitHkClass_hkbHandIkControlData_4()
+void InitHkClass_hkbHandIkControlData_9()
 {
     Obj_00d31bb0.FUN_009b08a0(Arg_00d31bb0_0, 0, 0, 0, 0, 0, 0, Arg_00d31bb0_7, 7, 0, 0, 0);
 }
@@ -24544,7 +24544,7 @@ extern char Arg_00d31c40_1[];
 extern char Arg_00d31c40_7[];
 struct Shim_00d31c40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31c40 Obj_00d31c40;
-void InitHkClass_hkbLookAtModifier_4()
+void InitHkClass_hkbLookAtModifier_9()
 {
     Obj_00d31c40.FUN_009b08a0(Arg_00d31c40_0, Arg_00d31c40_1, 0, 0, 0, 0, 0, Arg_00d31c40_7, 0xb, 0, 0, 0);
 }
@@ -24556,7 +24556,7 @@ extern char Arg_00d31c70_1[];
 extern char Arg_00d31c70_7[];
 struct Shim_00d31c70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31c70 Obj_00d31c70;
-void InitHkClass_hkbKeyframeBonesModifier_4()
+void InitHkClass_hkbKeyframeBonesModifier_9()
 {
     Obj_00d31c70.FUN_009b08a0(Arg_00d31c70_0, Arg_00d31c70_1, 0, 0, 0, 0, 0, Arg_00d31c70_7, 1, 0, 0, 0);
 }
@@ -24568,7 +24568,7 @@ extern char Arg_00d31ca0_1[];
 extern char Arg_00d31ca0_7[];
 struct Shim_00d31ca0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31ca0 Obj_00d31ca0;
-void InitHkClass_hkbKeyframeData_4()
+void InitHkClass_hkbKeyframeData_9()
 {
     Obj_00d31ca0.FUN_009b08a0(Arg_00d31ca0_0, Arg_00d31ca0_1, 0, 0, 0, 0, 0, Arg_00d31ca0_7, 2, 0, 0, 0);
 }
@@ -24579,7 +24579,7 @@ extern char Arg_00d31cd0_0[];
 extern char Arg_00d31cd0_7[];
 struct Shim_00d31cd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31cd0 Obj_00d31cd0;
-void InitHkClass_hkbPoweredRagdollControlData_4()
+void InitHkClass_hkbPoweredRagdollControlData_9()
 {
     Obj_00d31cd0.FUN_009b08a0(Arg_00d31cd0_0, 0, 0, 0, 0, 0, 0, Arg_00d31cd0_7, 5, 0, 0, 0);
 }
@@ -24592,7 +24592,7 @@ extern char Arg_00d31d10_5[];
 extern char Arg_00d31d10_7[];
 struct Shim_00d31d10 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31d10 Obj_00d31d10;
-void InitHkClass_hkbPoweredRagdollModifier_4()
+void InitHkClass_hkbPoweredRagdollModifier_9()
 {
     Obj_00d31d10.FUN_009b08a0(Arg_00d31d10_0, Arg_00d31d10_1, 0, 0, 0, Arg_00d31d10_5, 1, Arg_00d31d10_7, 0xb, 0, 0, 0);
 }
@@ -24604,7 +24604,7 @@ extern char Arg_00d31d40_1[];
 extern char Arg_00d31d40_7[];
 struct Shim_00d31d40 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31d40 Obj_00d31d40;
-void InitHkClass_hkbPoweredRagdollControlsModifier_4()
+void InitHkClass_hkbPoweredRagdollControlsModifier_9()
 {
     Obj_00d31d40.FUN_009b08a0(Arg_00d31d40_0, Arg_00d31d40_1, 0, 0, 0, 0, 0, Arg_00d31d40_7, 2, 0, 0, 0);
 }
@@ -24617,7 +24617,7 @@ extern char Arg_00d31d70_7[];
 extern char Arg_00d31d70_9[];
 struct Shim_00d31d70 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31d70 Obj_00d31d70;
-void InitHkClass_hkbRagdollDriverModifier_4()
+void InitHkClass_hkbRagdollDriverModifier_9()
 {
     Obj_00d31d70.FUN_009b08a0(Arg_00d31d70_0, Arg_00d31d70_1, 0, 0, 0, 0, 0, Arg_00d31d70_7, 8, (int)Arg_00d31d70_9, 0, 0);
 }
@@ -24643,7 +24643,7 @@ extern char Arg_00d31dd0_0[];
 extern char Arg_00d31dd0_7[];
 struct Shim_00d31dd0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31dd0 Obj_00d31dd0;
-void InitHkClass_hkbRigidBodyRagdollControlData_4()
+void InitHkClass_hkbRigidBodyRagdollControlData_9()
 {
     Obj_00d31dd0.FUN_009b08a0(Arg_00d31dd0_0, 0, 0, 0, 0, 0, 0, Arg_00d31dd0_7, 0xd, 0, 0, 0);
 }
@@ -24656,7 +24656,7 @@ extern char Arg_00d31e00_7[];
 extern char Arg_00d31e00_9[];
 struct Shim_00d31e00 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31e00 Obj_00d31e00;
-void InitHkClass_hkbRigidBodyRagdollModifier_4()
+void InitHkClass_hkbRigidBodyRagdollModifier_9()
 {
     Obj_00d31e00.FUN_009b08a0(Arg_00d31e00_0, Arg_00d31e00_1, 0, 0, 0, 0, 0, Arg_00d31e00_7, 7, (int)Arg_00d31e00_9, 0, 0);
 }
@@ -24668,7 +24668,7 @@ extern char Arg_00d31e30_1[];
 extern char Arg_00d31e30_7[];
 struct Shim_00d31e30 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31e30 Obj_00d31e30;
-void InitHkClass_hkbRigidBodyRagdollControlsModifier_4()
+void InitHkClass_hkbRigidBodyRagdollControlsModifier_9()
 {
     Obj_00d31e30.FUN_009b08a0(Arg_00d31e30_0, Arg_00d31e30_1, 0, 0, 0, 0, 0, Arg_00d31e30_7, 1, 0, 0, 0);
 }
@@ -24680,7 +24680,7 @@ extern char Arg_00d31e60_1[];
 extern char Arg_00d31e60_7[];
 struct Shim_00d31e60 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31e60 Obj_00d31e60;
-void InitHkClass_hkbReachModifier_4()
+void InitHkClass_hkbReachModifier_9()
 {
     Obj_00d31e60.FUN_009b08a0(Arg_00d31e60_0, Arg_00d31e60_1, 0, 0, 0, 0, 0, Arg_00d31e60_7, 0xd, 0, 0, 0);
 }
@@ -24692,7 +24692,7 @@ extern char Arg_00d31e90_1[];
 extern char Arg_00d31e90_7[];
 struct Shim_00d31e90 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31e90 Obj_00d31e90;
-void InitHkClass_hkbModifierSequence_4()
+void InitHkClass_hkbModifierSequence_9()
 {
     Obj_00d31e90.FUN_009b08a0(Arg_00d31e90_0, Arg_00d31e90_1, 0, 0, 0, 0, 0, Arg_00d31e90_7, 1, 0, 0, 0);
 }
@@ -24705,7 +24705,7 @@ extern char Arg_00d31ec0_5[];
 extern char Arg_00d31ec0_7[];
 struct Shim_00d31ec0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31ec0 Obj_00d31ec0;
-void InitHkClass_hkbNode_4()
+void InitHkClass_hkbNode_9()
 {
     Obj_00d31ec0.FUN_009b08a0(Arg_00d31ec0_0, Arg_00d31ec0_1, 0, 0, 0, Arg_00d31ec0_5, 1, Arg_00d31ec0_7, 2, 0, 0, 0);
 }
@@ -24716,7 +24716,7 @@ extern char Arg_00d31ef0_0[];
 extern char Arg_00d31ef0_1[];
 struct Shim_00d31ef0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31ef0 Obj_00d31ef0;
-void InitHkClass_hkbPredicate_4()
+void InitHkClass_hkbPredicate_9()
 {
     Obj_00d31ef0.FUN_009b08a0(Arg_00d31ef0_0, Arg_00d31ef0_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -24728,7 +24728,7 @@ extern char Arg_00d31f20_1[];
 extern char Arg_00d31f20_7[];
 struct Shim_00d31f20 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31f20 Obj_00d31f20;
-void InitHkClass_hkbStringPredicate_4()
+void InitHkClass_hkbStringPredicate_9()
 {
     Obj_00d31f20.FUN_009b08a0(Arg_00d31f20_0, Arg_00d31f20_1, 0, 0, 0, 0, 0, Arg_00d31f20_7, 1, 0, 0, 0);
 }
@@ -24744,7 +24744,7 @@ extern char DAT_00e43d90;
 extern char DAT_00fef790;
 }
 
-void __cdecl InitHkClass_hkbStateMachineActiveTransitionInfo_6() {
+void __cdecl InitHkClass_hkbStateMachineActiveTransitionInfo_11() {
     f3_00d3cc60::DAT_0112a324.FUN_009b08a0(&f3_00d3cc60::DAT_00e43d90, 0, 0, 0, 0, 0, 0, &f3_00d3cc60::DAT_00fef790, 3, 0, 0, 0);
 }
 
@@ -24755,7 +24755,7 @@ extern char Arg_00d31f50_1[];
 extern char Arg_00d31f50_7[];
 struct Shim_00d31f50 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31f50 Obj_00d31f50;
-void InitHkClass_hkbProjectStringData_4()
+void InitHkClass_hkbProjectStringData_9()
 {
     Obj_00d31f50.FUN_009b08a0(Arg_00d31f50_0, Arg_00d31f50_1, 0, 0, 0, 0, 0, Arg_00d31f50_7, 7, 0, 0, 0);
 }
@@ -24767,7 +24767,7 @@ extern char Arg_00d31f80_1[];
 extern char Arg_00d31f80_7[];
 struct Shim_00d31f80 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d31f80 Obj_00d31f80;
-void InitHkClass_hkbProjectData_4()
+void InitHkClass_hkbProjectData_9()
 {
     Obj_00d31f80.FUN_009b08a0(Arg_00d31f80_0, Arg_00d31f80_1, 0, 0, 0, 0, 0, Arg_00d31f80_7, 3, 0, 0, 0);
 }
@@ -24778,7 +24778,7 @@ extern char Arg_00d32010_0[];
 extern char Arg_00d32010_1[];
 struct Shim_00d32010 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32010 Obj_00d32010;
-void InitHkClass_hkbSequencedData_4()
+void InitHkClass_hkbSequencedData_9()
 {
     Obj_00d32010.FUN_009b08a0(Arg_00d32010_0, Arg_00d32010_1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -24789,7 +24789,7 @@ extern char Arg_00d32040_0[];
 extern char Arg_00d32040_7[];
 struct Shim_00d32040 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32040 Obj_00d32040;
-void InitHkClass_hkbEventSequencedDataSequencedEvent_4()
+void InitHkClass_hkbEventSequencedDataSequencedEvent_9()
 {
     Obj_00d32040.FUN_009b08a0(Arg_00d32040_0, 0, 0, 0, 0, 0, 0, Arg_00d32040_7, 2, 0, 0, 0);
 }
@@ -24812,7 +24812,7 @@ extern char Arg_00d32070_1[];
 extern char Arg_00d32070_7[];
 struct Shim_00d32070 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32070 Obj_00d32070;
-void InitHkClass_hkbEventSequencedData_4()
+void InitHkClass_hkbEventSequencedData_9()
 {
     Obj_00d32070.FUN_009b08a0(Arg_00d32070_0, Arg_00d32070_1, 0, 0, 0, 0, 0, Arg_00d32070_7, 2, 0, 0, 0);
 }
@@ -24824,7 +24824,7 @@ extern char Arg_00d320d0_1[];
 extern char Arg_00d320d0_7[];
 struct Shim_00d320d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d320d0 Obj_00d320d0;
-void InitHkClass_hkbRealVariableSequencedData_4()
+void InitHkClass_hkbRealVariableSequencedData_9()
 {
     Obj_00d320d0.FUN_009b08a0(Arg_00d320d0_0, Arg_00d320d0_1, 0, 0, 0, 0, 0, Arg_00d320d0_7, 3, 0, 0, 0);
 }
@@ -24847,7 +24847,7 @@ extern char Arg_00d32130_1[];
 extern char Arg_00d32130_7[];
 struct Shim_00d32130 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32130 Obj_00d32130;
-void InitHkClass_hkbBoolVariableSequencedData_4()
+void InitHkClass_hkbBoolVariableSequencedData_9()
 {
     Obj_00d32130.FUN_009b08a0(Arg_00d32130_0, Arg_00d32130_1, 0, 0, 0, 0, 0, Arg_00d32130_7, 3, 0, 0, 0);
 }
@@ -24886,7 +24886,7 @@ extern char Arg_00d32190_1[];
 extern char Arg_00d32190_7[];
 struct Shim_00d32190 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32190 Obj_00d32190;
-void InitHkClass_hkbIntVariableSequencedData_4()
+void InitHkClass_hkbIntVariableSequencedData_9()
 {
     Obj_00d32190.FUN_009b08a0(Arg_00d32190_0, Arg_00d32190_1, 0, 0, 0, 0, 0, Arg_00d32190_7, 3, 0, 0, 0);
 }
@@ -24897,7 +24897,7 @@ extern char Arg_00d321c0_0[];
 extern char Arg_00d321c0_7[];
 struct Shim_00d321c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d321c0 Obj_00d321c0;
-void InitHkClass_hkbStateMachineTimeInterval_4()
+void InitHkClass_hkbStateMachineTimeInterval_9()
 {
     Obj_00d321c0.FUN_009b08a0(Arg_00d321c0_0, 0, 0, 0, 0, 0, 0, Arg_00d321c0_7, 4, 0, 0, 0);
 }
@@ -24909,7 +24909,7 @@ extern char Arg_00d321f0_5[];
 extern char Arg_00d321f0_7[];
 struct Shim_00d321f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d321f0 Obj_00d321f0;
-void InitHkClass_hkbStateMachineTransitionInfo_4()
+void InitHkClass_hkbStateMachineTransitionInfo_9()
 {
     Obj_00d321f0.FUN_009b08a0(Arg_00d321f0_0, 0, 0, 0, 0, Arg_00d321f0_5, 1, Arg_00d321f0_7, 8, 0, 0, 0);
 }
@@ -24920,7 +24920,7 @@ extern char Arg_00d32220_0[];
 extern char Arg_00d32220_7[];
 struct Shim_00d32220 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32220 Obj_00d32220;
-void InitHkClass_hkbStateMachineActiveTransitionInfo_4()
+void InitHkClass_hkbStateMachineActiveTransitionInfo_9()
 {
     Obj_00d32220.FUN_009b08a0(Arg_00d32220_0, 0, 0, 0, 0, 0, 0, Arg_00d32220_7, 3, 0, 0, 0);
 }
@@ -24934,7 +24934,7 @@ extern char Arg_00d32290_7[];
 extern char Arg_00d32290_9[];
 struct Shim_00d32290 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32290 Obj_00d32290;
-void InitHkClass_hkbStateMachine_4()
+void InitHkClass_hkbStateMachine_9()
 {
     Obj_00d32290.FUN_009b08a0(Arg_00d32290_0, Arg_00d32290_1, 0, 0, 0, Arg_00d32290_5, 1, Arg_00d32290_7, 0x12, (int)Arg_00d32290_9, 0, 0);
 }
@@ -24947,7 +24947,7 @@ extern char Arg_00d32310_5[];
 extern char Arg_00d32310_7[];
 struct Shim_00d32310 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32310 Obj_00d32310;
-void InitHkClass_hkbBlendingTransitionEffect_4()
+void InitHkClass_hkbBlendingTransitionEffect_9()
 {
     Obj_00d32310.FUN_009b08a0(Arg_00d32310_0, Arg_00d32310_1, 0, 0, 0, Arg_00d32310_5, 2, Arg_00d32310_7, 0xc, 0, 0, 0);
 }
@@ -24975,7 +24975,7 @@ extern char Arg_00d32340_1[];
 extern char Arg_00d32340_7[];
 struct Shim_00d32340 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32340 Obj_00d32340;
-void InitHkClass_hkbGeneratorTransitionEffect_4()
+void InitHkClass_hkbGeneratorTransitionEffect_9()
 {
     Obj_00d32340.FUN_009b08a0(Arg_00d32340_0, Arg_00d32340_1, 0, 0, 0, 0, 0, Arg_00d32340_7, 9, 0, 0, 0);
 }
@@ -24987,7 +24987,7 @@ extern char Arg_00d32370_1[];
 extern char Arg_00d32370_7[];
 struct Shim_00d32370 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32370 Obj_00d32370;
-void InitHkClass_hkbDemoConfigCharacterInfo_4()
+void InitHkClass_hkbDemoConfigCharacterInfo_9()
 {
     Obj_00d32370.FUN_009b08a0(Arg_00d32370_0, Arg_00d32370_1, 0, 0, 0, 0, 0, Arg_00d32370_7, 9, 0, 0, 0);
 }
@@ -24998,7 +24998,7 @@ extern char Arg_00d323a0_0[];
 extern char Arg_00d323a0_7[];
 struct Shim_00d323a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d323a0 Obj_00d323a0;
-void InitHkClass_hkbDemoConfigTerrainInfo_4()
+void InitHkClass_hkbDemoConfigTerrainInfo_9()
 {
     Obj_00d323a0.FUN_009b08a0(Arg_00d323a0_0, 0, 0, 0, 0, 0, 0, Arg_00d323a0_7, 5, 0, 0, 0);
 }
@@ -25009,7 +25009,7 @@ extern char Arg_00d323d0_0[];
 extern char Arg_00d323d0_7[];
 struct Shim_00d323d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d323d0 Obj_00d323d0;
-void InitHkClass_hkbDemoConfigStickVariableInfo_4()
+void InitHkClass_hkbDemoConfigStickVariableInfo_9()
 {
     Obj_00d323d0.FUN_009b08a0(Arg_00d323d0_0, 0, 0, 0, 0, 0, 0, Arg_00d323d0_7, 3, 0, 0, 0);
 }
@@ -25020,7 +25020,7 @@ extern char Arg_00d32430_0[];
 extern char Arg_00d32430_7[];
 struct Shim_00d32430 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32430 Obj_00d32430;
-void InitHkClass_hkbVariableValue_4()
+void InitHkClass_hkbVariableValue_9()
 {
     Obj_00d32430.FUN_009b08a0(Arg_00d32430_0, 0, 0, 0, 0, 0, 0, Arg_00d32430_7, 1, 0, 0, 0);
 }
@@ -25032,7 +25032,7 @@ extern char Arg_00d32400_1[];
 extern char Arg_00d32400_7[];
 struct Shim_00d32400 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32400 Obj_00d32400;
-void InitHkClass_hkbDemoConfig_4()
+void InitHkClass_hkbDemoConfig_9()
 {
     Obj_00d32400.FUN_009b08a0(Arg_00d32400_0, Arg_00d32400_1, 0, 0, 0, 0, 0, Arg_00d32400_7, 0x14, 0, 0, 0);
 }
@@ -25044,7 +25044,7 @@ extern char Arg_00d324a0_7[];
 extern char Arg_00d324a0_9[];
 struct Shim_00d324a0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d324a0 Obj_00d324a0;
-void InitHkClass_hkbVariableBindingSetBinding_4()
+void InitHkClass_hkbVariableBindingSetBinding_9()
 {
     Obj_00d324a0.FUN_009b08a0(Arg_00d324a0_0, 0, 0, 0, 0, 0, 0, Arg_00d324a0_7, 6, (int)Arg_00d324a0_9, 0, 0);
 }
@@ -25059,7 +25059,7 @@ extern Obj_01120274 DAT_01120274;
 extern char DAT_00e34a5c;
 }
 
-void __cdecl InitHkClass_hkBaseObject_4() {
+void __cdecl InitHkClass_hkBaseObject_9() {
     f3_00d32590::DAT_01120274.FUN_009b08a0(&f3_00d32590::DAT_00e34a5c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -25070,7 +25070,7 @@ extern char Arg_00d324d0_1[];
 extern char Arg_00d324d0_7[];
 struct Shim_00d324d0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d324d0 Obj_00d324d0;
-void InitHkClass_hkbVariableBindingSet_4()
+void InitHkClass_hkbVariableBindingSet_9()
 {
     Obj_00d324d0.FUN_009b08a0(Arg_00d324d0_0, Arg_00d324d0_1, 0, 0, 0, 0, 0, Arg_00d324d0_7, 1, 0, 0, 0);
 }
@@ -25081,7 +25081,7 @@ extern char Arg_00d32530_0[];
 extern char Arg_00d32530_7[];
 struct Shim_00d32530 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32530 Obj_00d32530;
-void InitHkClass_hkbVariableSetVariable_4()
+void InitHkClass_hkbVariableSetVariable_9()
 {
     Obj_00d32530.FUN_009b08a0(Arg_00d32530_0, 0, 0, 0, 0, 0, 0, Arg_00d32530_7, 2, 0, 0, 0);
 }
@@ -25092,7 +25092,7 @@ extern char Arg_00d32500_0[];
 extern char Arg_00d32500_7[];
 struct Shim_00d32500 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32500 Obj_00d32500;
-void InitHkClass_hkbVariableSetTarget_4()
+void InitHkClass_hkbVariableSetTarget_9()
 {
     Obj_00d32500.FUN_009b08a0(Arg_00d32500_0, 0, 0, 0, 0, 0, 0, Arg_00d32500_7, 4, 0, 0, 0);
 }
@@ -25105,7 +25105,7 @@ extern char Arg_00d32560_5[];
 extern char Arg_00d32560_7[];
 struct Shim_00d32560 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d32560 Obj_00d32560;
-void InitHkClass_hkbVariableSet_4()
+void InitHkClass_hkbVariableSet_9()
 {
     Obj_00d32560.FUN_009b08a0(Arg_00d32560_0, Arg_00d32560_1, 0, 0, 0, Arg_00d32560_5, 1, Arg_00d32560_7, 1, 0, 0, 0);
 }
@@ -25117,7 +25117,7 @@ extern char Arg_00d325c0_1[];
 extern char Arg_00d325c0_7[];
 struct Shim_00d325c0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d325c0 Obj_00d325c0;
-void InitHkClass_hkReferencedObject_4()
+void InitHkClass_hkReferencedObject_9()
 {
     Obj_00d325c0.FUN_009b08a0(Arg_00d325c0_0, Arg_00d325c0_1, 0, 0, 0, 0, 0, Arg_00d325c0_7, 2, 0, 0, 0);
 }
@@ -25129,7 +25129,7 @@ extern char Arg_00d325f0_5[];
 extern char Arg_00d325f0_7[];
 struct Shim_00d325f0 { void FUN_009b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int); };
 extern Shim_00d325f0 Obj_00d325f0;
-void InitHkClass_hkClass_4()
+void InitHkClass_hkClass_9()
 {
     Obj_00d325f0.FUN_009b08a0(Arg_00d325f0_0, 0, 0, 0, 0, Arg_00d325f0_5, 1, Arg_00d325f0_7, 7, 0, 0, 0);
 }
@@ -25230,7 +25230,7 @@ extern char DAT_00e44cc8;
 extern char DAT_00fdcac0;
 }
 
-void __cdecl InitHkClass_hkxEdgeSelectionChannel_4() {
+void __cdecl InitHkClass_hkxEdgeSelectionChannel_9() {
     f3_00d32eb0::DAT_01120b14.FUN_009b08a0(&f3_00d32eb0::DAT_00e44cc8, 0, 0, 0, 0, 0, 0, &f3_00d32eb0::DAT_00fdcac0, 1, 0, 0, 0);
 }
 
@@ -25297,7 +25297,7 @@ extern char DAT_00e44bb4;
 extern char DAT_00ff0408;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_6() {
+void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_11() {
     f3_00d3d4e0::DAT_0112ab34.FUN_009b08a0(&f3_00d3d4e0::DAT_00e44bb4, 0, 0, 0, 0, 0, 0, &f3_00d3d4e0::DAT_00ff0408, 1, 0, 0, 0);
 }
 
@@ -25357,7 +25357,7 @@ void __cdecl InitHkClass_hkStiffSpringConstraintData_6()
 
 // @f3 0x00d36b60
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbCharacterFakeQueue.
-// InitHkClass_hkbCharacterFakeQueue_5 builds the reflection record for hkbCharacterFakeQueue. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbCharacterFakeQueue_8 builds the reflection record for hkbCharacterFakeQueue. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36b60 {
@@ -25377,7 +25377,7 @@ extern char DAT_00fe4260[];
 
 }
 
-void InitHkClass_hkbCharacterFakeQueue_5()
+void InitHkClass_hkbCharacterFakeQueue_8()
 {
     f3m_00d36b60::DAT_011245ac.FUN_009b08a0("hkbCharacterFakeQueue", 0, 0,
         0, 0, 0, 0, f3m_00d36b60::DAT_00fe4260, 4, 0, 0, 0);
@@ -25414,7 +25414,7 @@ void InitHkClass_hkVehicleDefaultAerodynamics_4()
 
 // @f3 0x00d36b90
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbCharacter.
-// InitHkClass_hkbCharacter_4 builds the reflection record for hkbCharacter. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbCharacter_10 builds the reflection record for hkbCharacter. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36b90 {
@@ -25434,7 +25434,7 @@ extern char DAT_00fe42c0[];
 
 }
 
-void InitHkClass_hkbCharacter_4()
+void InitHkClass_hkbCharacter_10()
 {
     f3m_00d36b90::DAT_011245dc.FUN_009b08a0("hkbCharacter", 0, 0,
         0, 0, 0, 0, f3m_00d36b90::DAT_00fe42c0, 7, 0, 0, 0);
@@ -25497,7 +25497,7 @@ extern F3Init_00d31fb0 DAT_0111fcd4;
 extern int DAT_00e43c14;
 extern int DAT_011202a4;
 extern int DAT_00fdb540;
-void __cdecl InitHkClass_hkbSequenceStringData_4()
+void __cdecl InitHkClass_hkbSequenceStringData_9()
 {
     DAT_0111fcd4.FUN_009b08a0(&DAT_00e43c14, &DAT_011202a4, 0, 0, 0, 0, 0, &DAT_00fdb540, 2, 0, 0, 0);
 }
@@ -25547,13 +25547,13 @@ extern char DAT_00e44bf4;
 extern char DAT_00fe6758;
 }
 
-void __cdecl InitHkClass_hkxCamera_5() {
+void __cdecl InitHkClass_hkxCamera_10() {
     f3_00d38150::DAT_01125aac.FUN_009b08a0(&f3_00d38150::DAT_00e44bf4, 0, 0, 0, 0, 0, 0, &f3_00d38150::DAT_00fe6758, 7, 0, 0, 0);
 }
 
 // @f3 0x00d3c030
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbCharacterData.
-// InitHkClass_hkbCharacterData_6 builds the reflection record for hkbCharacterData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbCharacterData_11 builds the reflection record for hkbCharacterData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c030 {
@@ -25574,7 +25574,7 @@ extern char DAT_00fee160[];
 
 }
 
-void InitHkClass_hkbCharacterData_6()
+void InitHkClass_hkbCharacterData_11()
 {
     f3m_00d3c030::DAT_01129754.FUN_009b08a0("hkbCharacterData", &f3m_00d3c030::DAT_0112a654, 0,
         0, 0, 0, 0, f3m_00d3c030::DAT_00fee160, 6, 0, 0, 0);
@@ -25582,7 +25582,7 @@ void InitHkClass_hkbCharacterData_6()
 
 // @f3 0x00d3c000
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbCharacterStringData.
-// InitHkClass_hkbCharacterStringData_6 builds the reflection record for hkbCharacterStringData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbCharacterStringData_11 builds the reflection record for hkbCharacterStringData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c000 {
@@ -25603,7 +25603,7 @@ extern char DAT_00fee0b8[];
 
 }
 
-void InitHkClass_hkbCharacterStringData_6()
+void InitHkClass_hkbCharacterStringData_11()
 {
     f3m_00d3c000::DAT_01129724.FUN_009b08a0("hkbCharacterStringData", &f3m_00d3c000::DAT_0112a654, 0,
         0, 0, 0, 0, f3m_00d3c000::DAT_00fee0b8, 7, 0, 0, 0);
@@ -25748,7 +25748,7 @@ void InitHkClass_hkVehicleInstanceWheelInfo_4()
 
 // @f3 0x00d36c20
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbCharacterData.
-// InitHkClass_hkbCharacterData_5 builds the reflection record for hkbCharacterData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbCharacterData_10 builds the reflection record for hkbCharacterData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36c20 {
@@ -25769,7 +25769,7 @@ extern char DAT_00fe4568[];
 
 }
 
-void InitHkClass_hkbCharacterData_5()
+void InitHkClass_hkbCharacterData_10()
 {
     f3m_00d36c20::DAT_0112466c.FUN_009b08a0("hkbCharacterData", &f3m_00d36c20::DAT_0112556c, 0,
         0, 0, 0, 0, f3m_00d36c20::DAT_00fe4568, 6, 0, 0, 0);
@@ -25832,13 +25832,13 @@ extern char DAT_00fe55c0;
 extern char DAT_0112499c;
 }
 
-void __cdecl InitHkClass_hkbReachModifier_5() {
+void __cdecl InitHkClass_hkbReachModifier_10() {
     f3_00d37490::DAT_01124e7c.FUN_009b08a0(&f3_00d37490::DAT_00e319ac, &f3_00d37490::DAT_0112499c, 0, 0, 0, 0, 0, &f3_00d37490::DAT_00fe55c0, 12, 0, 0, 0);
 }
 
 // @f3 0x00d3c090
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbContext.
-// InitHkClass_hkbContext_6 builds the reflection record for hkbContext. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbContext_11 builds the reflection record for hkbContext. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c090 {
@@ -25858,7 +25858,7 @@ extern char DAT_00fee268[];
 
 }
 
-void InitHkClass_hkbContext_6()
+void InitHkClass_hkbContext_11()
 {
     f3m_00d3c090::DAT_011297b4.FUN_009b08a0("hkbContext", 0, 0,
         0, 0, 0, 0, f3m_00d3c090::DAT_00fee268, 5, 0, 0, 0);
@@ -25892,7 +25892,7 @@ extern char DAT_00e31c14;
 extern char DAT_00fe7440;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainer_5() {
+void __cdecl InitHkClass_hkRootLevelContainer_10() {
     f3_00d387b0::DAT_011260dc.FUN_009b08a0(&f3_00d387b0::DAT_00e31c14, 0, 0, 0, 0, 0, 0, &f3_00d387b0::DAT_00fe7440, 1, 0, 0, 0);
 }
 
@@ -25926,7 +25926,7 @@ extern char DAT_00e449d0;
 extern char DAT_00fe6338;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMap_5() {
+void __cdecl InitHkClass_hkMonitorStreamStringMap_10() {
     f3_00d37d20::DAT_011256bc.FUN_009b08a0(&f3_00d37d20::DAT_00e449d0, 0, 0, 0, 0, 0, 0, &f3_00d37d20::DAT_00fe6338, 1, 0, 0, 0);
 }
 
@@ -26092,7 +26092,7 @@ void __cdecl InitHkClass_hkLinSoftConstraintAtom_6()
 
 // @f3 0x00d36c80
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbContext.
-// InitHkClass_hkbContext_5 builds the reflection record for hkbContext. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbContext_10 builds the reflection record for hkbContext. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36c80 {
@@ -26112,7 +26112,7 @@ extern char DAT_00fe4670[];
 
 }
 
-void InitHkClass_hkbContext_5()
+void InitHkClass_hkbContext_10()
 {
     f3m_00d36c80::DAT_011246cc.FUN_009b08a0("hkbContext", 0, 0,
         0, 0, 0, 0, f3m_00d36c80::DAT_00fe4670, 6, 0, 0, 0);
@@ -26193,7 +26193,7 @@ extern char DAT_00e44078;
 extern char DAT_00fe6050;
 }
 
-void __cdecl InitHkClass_hkbVariableValue_5() {
+void __cdecl InitHkClass_hkbVariableValue_10() {
     f3_00d37a30::DAT_011253ec.FUN_009b08a0(&f3_00d37a30::DAT_00e44078, 0, 0, 0, 0, 0, 0, &f3_00d37a30::DAT_00fe6050, 1, 0, 0, 0);
 }
 
@@ -26224,7 +26224,7 @@ class F3Init_00d3d110
 extern F3Init_00d3d110 DAT_0112a7a4;
 extern int DAT_00e449d0;
 extern int DAT_00ff0034;
-void __cdecl InitHkClass_hkMonitorStreamStringMap_6()
+void __cdecl InitHkClass_hkMonitorStreamStringMap_11()
 {
     DAT_0112a7a4.FUN_009b08a0(&DAT_00e449d0, 0, 0, 0, 0, 0, 0, &DAT_00ff0034, 1, 0, 0, 0);
 }
@@ -26259,7 +26259,7 @@ extern char DAT_00fef308;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkbProjectStringData_6() {
+void __cdecl InitHkClass_hkbProjectStringData_11() {
     f3_00d3c990::DAT_0112a054.FUN_009b08a0(&f3_00d3c990::DAT_00e43bf0, &f3_00d3c990::DAT_0112a654, 0, 0, 0, 0, 0, &f3_00d3c990::DAT_00fef308, 7, 0, 0, 0);
 }
 
@@ -26273,7 +26273,7 @@ class F3Init_00d37120
 extern F3Init_00d37120 DAT_01124b1c;
 extern int DAT_00e43994;
 extern int DAT_00fe4d60;
-void __cdecl InitHkClass_hkbFootIkModifierInternalLegData_5()
+void __cdecl InitHkClass_hkbFootIkModifierInternalLegData_10()
 {
     DAT_01124b1c.FUN_009b08a0(&DAT_00e43994, 0, 0, 0, 0, 0, 0, &DAT_00fe4d60, 4, 0, 0, 0);
 }
@@ -26305,7 +26305,7 @@ extern F3Init_00d376a0 DAT_0112508c;
 extern int DAT_00e43c64;
 extern int DAT_0112502c;
 extern int DAT_00fe5950;
-void __cdecl InitHkClass_hkbEventSequencedData_5()
+void __cdecl InitHkClass_hkbEventSequencedData_10()
 {
     DAT_0112508c.FUN_009b08a0(&DAT_00e43c64, &DAT_0112502c, 0, 0, 0, 0, 0, &DAT_00fe5950, 2, 0, 0, 0);
 }
@@ -26433,7 +26433,7 @@ extern char DAT_00e44c28;
 extern char DAT_00fdc690;
 }
 
-void __cdecl InitHkClass_hkxNodeAnnotationData_4() {
+void __cdecl InitHkClass_hkxNodeAnnotationData_9() {
     f3_00d32be0::DAT_01120874.FUN_009b08a0(&f3_00d32be0::DAT_00e44c28, 0, 0, 0, 0, 0, 0, &f3_00d32be0::DAT_00fdc690, 2, 0, 0, 0);
 }
 
@@ -26481,7 +26481,7 @@ class F3Init_00d37dc0
 extern F3Init_00d37dc0 DAT_0112574c;
 extern int DAT_00e44abc;
 extern int DAT_00fe63a8;
-void __cdecl InitHkClass_hkAabb_5()
+void __cdecl InitHkClass_hkAabb_10()
 {
     DAT_0112574c.FUN_009b08a0(&DAT_00e44abc, 0, 0, 0, 0, 0, 0, &DAT_00fe63a8, 2, 0, 0, 0);
 }
@@ -26497,7 +26497,7 @@ extern F3Init_00d3c960 DAT_0112a024;
 extern int DAT_00e43bcc;
 extern int DAT_01129ff4;
 extern int DAT_00fef2f0;
-void __cdecl InitHkClass_hkbStringPredicate_6()
+void __cdecl InitHkClass_hkbStringPredicate_11()
 {
     DAT_0112a024.FUN_009b08a0(&DAT_00e43bcc, &DAT_01129ff4, 0, 0, 0, 0, 0, &DAT_00fef2f0, 1, 0, 0, 0);
 }
@@ -26514,7 +26514,7 @@ extern char DAT_00ff03c0;
 extern char DAT_0112ab04;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedEnum_6() {
+void __cdecl InitHkClass_hkxSparselyAnimatedEnum_11() {
     f3_00d3d480::DAT_0112aad4.FUN_009b08a0(&f3_00d3d480::DAT_00e44b84, &f3_00d3d480::DAT_0112ab04, 0, 0, 0, 0, 0, &f3_00d3d480::DAT_00ff03c0, 1, 0, 0, 0);
 }
 
@@ -26547,7 +26547,7 @@ extern F3Init_00d37760 DAT_0112514c;
 extern int DAT_00e43ce4;
 extern int DAT_0112502c;
 extern int DAT_00fe5a28;
-void __cdecl InitHkClass_hkbBoolVariableSequencedData_5()
+void __cdecl InitHkClass_hkbBoolVariableSequencedData_10()
 {
     DAT_0112514c.FUN_009b08a0(&DAT_00e43ce4, &DAT_0112502c, 0, 0, 0, 0, 0, &DAT_00fe5a28, 3, 0, 0, 0);
 }
@@ -26562,7 +26562,7 @@ class F3Init_00d38420
 extern F3Init_00d38420 DAT_01125d4c;
 extern int DAT_00e31b88;
 extern int DAT_00fe6ac8;
-void __cdecl InitHkClass_hkxMeshSection_5()
+void __cdecl InitHkClass_hkxMeshSection_10()
 {
     DAT_01125d4c.FUN_009b08a0(&DAT_00e31b88, 0, 0, 0, 0, 0, 0, &DAT_00fe6ac8, 4, 0, 0, 0);
 }
@@ -26578,7 +26578,7 @@ extern F3Init_00d3ca20 DAT_0112a0e4;
 extern int DAT_00e43c08;
 extern int DAT_01129a84;
 extern int DAT_00fef428;
-void __cdecl InitHkClass_hkbSequence_6()
+void __cdecl InitHkClass_hkbSequence_11()
 {
     DAT_0112a0e4.FUN_009b08a0(&DAT_00e43c08, &DAT_01129a84, 0, 0, 0, 0, 0, &DAT_00fef428, 5, 0, 0, 0);
 }
@@ -26627,7 +26627,7 @@ extern F3Init_00d375e0 DAT_01124fcc;
 extern int DAT_00e43c14;
 extern int DAT_0112556c;
 extern int DAT_00fe5830;
-void __cdecl InitHkClass_hkbSequenceStringData_5()
+void __cdecl InitHkClass_hkbSequenceStringData_10()
 {
     DAT_01124fcc.FUN_009b08a0(&DAT_00e43c14, &DAT_0112556c, 0, 0, 0, 0, 0, &DAT_00fe5830, 2, 0, 0, 0);
 }
@@ -26658,7 +26658,7 @@ extern F3Init_00d3c0c0 DAT_011297e4;
 extern int DAT_00e435ac;
 extern int DAT_00e5e528;
 extern int DAT_00fee2e0;
-void __cdecl InitHkClass_hkbEvent_6()
+void __cdecl InitHkClass_hkbEvent_11()
 {
     DAT_011297e4.FUN_009b08a0(&DAT_00e435ac, 0, 0, 0, 0, &DAT_00e5e528, 1, &DAT_00fee2e0, 2, 0, 0, 0);
 }
@@ -26737,7 +26737,7 @@ class F3Init_00d385d0
 extern F3Init_00d385d0 DAT_01125efc;
 extern int DAT_00e44d68;
 extern int DAT_00fe6d08;
-void __cdecl InitHkClass_hkxVertexP4N4C1T2_5()
+void __cdecl InitHkClass_hkxVertexP4N4C1T2_10()
 {
     DAT_01125efc.FUN_009b08a0(&DAT_00e44d68, 0, 0, 0, 0, 0, 0, &DAT_00fe6d08, 6, 0, 0, 0);
 }
@@ -26803,7 +26803,7 @@ class F3Init_00d3d1e0
 extern F3Init_00d3d1e0 DAT_0112a864;
 extern int DAT_00e44ae0;
 extern int DAT_00ff00d0;
-void __cdecl InitHkClass_hkContactPoint_6()
+void __cdecl InitHkClass_hkContactPoint_11()
 {
     DAT_0112a864.FUN_009b08a0(&DAT_00e44ae0, 0, 0, 0, 0, 0, 0, &DAT_00ff00d0, 2, 0, 0, 0);
 }
@@ -26963,7 +26963,7 @@ class F3Init_00d37c20
 extern F3Init_00d37c20 DAT_011255cc;
 extern int DAT_00e44a7c;
 extern int DAT_00fe6270;
-void __cdecl InitHkClass_hkClassEnumItem_5()
+void __cdecl InitHkClass_hkClassEnumItem_10()
 {
     DAT_011255cc.FUN_009b08a0(&DAT_00e44a7c, 0, 0, 0, 0, 0, 0, &DAT_00fe6270, 2, 0, 0, 0);
 }
@@ -26978,7 +26978,7 @@ class F3Init_00d3c530
 extern F3Init_00d3c530 DAT_01129c04;
 extern int DAT_00e43994;
 extern int DAT_00fee928;
-void __cdecl InitHkClass_hkbFootIkModifierInternalLegData_6()
+void __cdecl InitHkClass_hkbFootIkModifierInternalLegData_11()
 {
     DAT_01129c04.FUN_009b08a0(&DAT_00e43994, 0, 0, 0, 0, 0, 0, &DAT_00fee928, 4, 0, 0, 0);
 }
@@ -27077,7 +27077,7 @@ class F3Init_00d38720
 extern F3Init_00d38720 DAT_0112604c;
 extern int DAT_00e44e10;
 extern int DAT_00fe7218;
-void __cdecl InitHkClass_hkPackfileHeader_5()
+void __cdecl InitHkClass_hkPackfileHeader_10()
 {
     DAT_0112604c.FUN_009b08a0(&DAT_00e44e10, 0, 0, 0, 0, 0, 0, &DAT_00fe7218, 11, 0, 0, 0);
 }
@@ -27093,7 +27093,7 @@ extern F3Init_00d3c310 DAT_011299f4;
 extern int DAT_00e4382c;
 extern int DAT_01129814;
 extern int DAT_00fee594;
-void __cdecl InitHkClass_hkbModifierGenerator_6()
+void __cdecl InitHkClass_hkbModifierGenerator_11()
 {
     DAT_011299f4.FUN_009b08a0(&DAT_00e4382c, &DAT_01129814, 0, 0, 0, 0, 0, &DAT_00fee594, 2, 0, 0, 0);
 }
@@ -27157,7 +27157,7 @@ extern F3Init_00d383c0 DAT_01125cec;
 extern int DAT_00e31b70;
 extern int DAT_0112598c;
 extern int DAT_00fe6a64;
-void __cdecl InitHkClass_hkxMeshUserChannelInfo_5()
+void __cdecl InitHkClass_hkxMeshUserChannelInfo_10()
 {
     DAT_01125cec.FUN_009b08a0(&DAT_00e31b70, &DAT_0112598c, 0, 0, 0, 0, 0, &DAT_00fe6a64, 2, 0, 0, 0);
 }
@@ -27190,7 +27190,7 @@ class F3Init_00d327c0
 extern F3Init_00d327c0 DAT_01120484;
 extern int DAT_00e44abc;
 extern int DAT_00fdc1d8;
-void __cdecl InitHkClass_hkAabb_4()
+void __cdecl InitHkClass_hkAabb_9()
 {
     DAT_01120484.FUN_009b08a0(&DAT_00e44abc, 0, 0, 0, 0, 0, 0, &DAT_00fdc1d8, 2, 0, 0, 0);
 }
@@ -27271,7 +27271,7 @@ extern char DAT_00e44c60;
 extern char DAT_00fe6a18;
 }
 
-void __cdecl InitHkClass_hkxTextureFile_5() {
+void __cdecl InitHkClass_hkxTextureFile_10() {
     f3_00d38320::DAT_01125c5c.FUN_009b08a0(&f3_00d38320::DAT_00e44c60, 0, 0, 0, 0, 0, 0, &f3_00d38320::DAT_00fe6a18, 1, 0, 0, 0);
 }
 
@@ -27529,7 +27529,7 @@ class F3Init_00d328f0
 extern F3Init_00d328f0 DAT_011205a4;
 extern int DAT_00e44b18;
 extern int DAT_00fe2738;
-void __cdecl InitHkClass_hkxAnimatedFloat_4()
+void __cdecl InitHkClass_hkxAnimatedFloat_9()
 {
     DAT_011205a4.FUN_009b08a0(&DAT_00e44b18, 0, 0, 0, 0, 0, 0, &DAT_00fe2738, 2, 0, 0, 0);
 }
@@ -27728,7 +27728,7 @@ extern char DAT_00e44b58;
 extern char DAT_00fe2798;
 }
 
-void __cdecl InitHkClass_hkxAnimatedVector_4() {
+void __cdecl InitHkClass_hkxAnimatedVector_9() {
     f3_00d329a0::DAT_01120634.FUN_009b08a0(&f3_00d329a0::DAT_00e44b58, 0, 0, 0, 0, 0, 0, &f3_00d329a0::DAT_00fe2798, 2, 0, 0, 0);
 }
 
@@ -27780,7 +27780,7 @@ void InitHkClass_hkSerializedDisplayMarker_4()
 
 // @f3 0x00d3c180
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBehaviorReferenceGenerator.
-// InitHkClass_hkbBehaviorReferenceGenerator_6 builds the reflection record for hkbBehaviorReferenceGenerator. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBehaviorReferenceGenerator_11 builds the reflection record for hkbBehaviorReferenceGenerator. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c180 {
@@ -27801,7 +27801,7 @@ extern char DAT_00fee3c0[];
 
 }
 
-void InitHkClass_hkbBehaviorReferenceGenerator_6()
+void InitHkClass_hkbBehaviorReferenceGenerator_11()
 {
     f3m_00d3c180::DAT_011298a4.FUN_009b08a0("hkbBehaviorReferenceGenerator", &f3m_00d3c180::DAT_01129814, 0,
         0, 0, 0, 0, f3m_00d3c180::DAT_00fee3c0, 2, 0, 0, 0);
@@ -27856,7 +27856,7 @@ void __cdecl InitHkClass_hkSampledHeightFieldShape_6()
 
 // @f3 0x00d36d70
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBehaviorReferenceGenerator.
-// InitHkClass_hkbBehaviorReferenceGenerator_5 builds the reflection record for hkbBehaviorReferenceGenerator. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBehaviorReferenceGenerator_10 builds the reflection record for hkbBehaviorReferenceGenerator. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36d70 {
@@ -27877,7 +27877,7 @@ extern char DAT_00fe47e0[];
 
 }
 
-void InitHkClass_hkbBehaviorReferenceGenerator_5()
+void InitHkClass_hkbBehaviorReferenceGenerator_10()
 {
     f3m_00d36d70::DAT_011247bc.FUN_009b08a0("hkbBehaviorReferenceGenerator", &f3m_00d36d70::DAT_0112472c, 0,
         0, 0, 0, 0, f3m_00d36d70::DAT_00fe47e0, 2, 0, 0, 0);
@@ -27932,7 +27932,7 @@ void InitHkClass_hkPhysicsData_5()
 
 // @f3 0x00d3c220
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBlenderGeneratorChild.
-// InitHkClass_hkbBlenderGeneratorChild_6 builds the reflection record for hkbBlenderGeneratorChild. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBlenderGeneratorChild_11 builds the reflection record for hkbBlenderGeneratorChild. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c220 {
@@ -27955,7 +27955,7 @@ extern char DAT_00e5e604[];
 
 }
 
-void InitHkClass_hkbBlenderGeneratorChild_6()
+void InitHkClass_hkbBlenderGeneratorChild_11()
 {
     f3m_00d3c220::DAT_01129934.FUN_009b08a0("hkbBlenderGeneratorChild", &f3m_00d3c220::DAT_0112a654, 0,
         0, 0, f3m_00d3c220::DAT_00e5e5f0, 1, f3m_00d3c220::DAT_00ff59e0, 5, f3m_00d3c220::DAT_00e5e604, 0, 0);
@@ -28120,7 +28120,7 @@ extern char DAT_00e43a30;
 extern char DAT_00fe5240;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollControlData_5() {
+void __cdecl InitHkClass_hkbPoweredRagdollControlData_10() {
     f3_00d37300::DAT_01124cfc.FUN_009b08a0(&f3_00d37300::DAT_00e43a30, 0, 0, 0, 0, 0, 0, &f3_00d37300::DAT_00fe5240, 5, 0, 0, 0);
 }
 
@@ -28155,7 +28155,7 @@ void InitHkClass_hkMouseSpringAction_4()
 
 // @f3 0x00d36e10
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBlenderGeneratorChild.
-// InitHkClass_hkbBlenderGeneratorChild_5 builds the reflection record for hkbBlenderGeneratorChild. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBlenderGeneratorChild_10 builds the reflection record for hkbBlenderGeneratorChild. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36e10 {
@@ -28178,7 +28178,7 @@ extern char DAT_00e5c744[];
 
 }
 
-void InitHkClass_hkbBlenderGeneratorChild_5()
+void InitHkClass_hkbBlenderGeneratorChild_10()
 {
     f3m_00d36e10::DAT_0112484c.FUN_009b08a0("hkbBlenderGeneratorChild", &f3m_00d36e10::DAT_0112556c, 0,
         0, 0, f3m_00d36e10::DAT_00e5c730, 1, f3m_00d36e10::DAT_00febc88, 5, f3m_00d36e10::DAT_00e5c744, 0, 0);
@@ -28186,7 +28186,7 @@ void InitHkClass_hkbBlenderGeneratorChild_5()
 
 // @f3 0x00d3c2a0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbClipTrigger.
-// InitHkClass_hkbClipTrigger_6 builds the reflection record for hkbClipTrigger. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbClipTrigger_11 builds the reflection record for hkbClipTrigger. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c2a0 {
@@ -28206,7 +28206,7 @@ extern char DAT_00fee548[];
 
 }
 
-void InitHkClass_hkbClipTrigger_6()
+void InitHkClass_hkbClipTrigger_11()
 {
     f3m_00d3c2a0::DAT_01129994.FUN_009b08a0("hkbClipTrigger", 0, 0,
         0, 0, 0, 0, f3m_00d3c2a0::DAT_00fee548, 3, 0, 0, 0);
@@ -28276,13 +28276,13 @@ extern char DAT_00e5e6ec;
 extern char DAT_00fee730;
 }
 
-void __cdecl InitHkClass_hkbFootIkGains_6() {
+void __cdecl InitHkClass_hkbFootIkGains_11() {
     f3_00d3c4a0::DAT_01129b74.FUN_009b08a0(&f3_00d3c4a0::DAT_00e31ad8, 0, 0, 0, 0, 0, 0, &f3_00d3c4a0::DAT_00fee730, 9, &f3_00d3c4a0::DAT_00e5e6ec, 0, 0);
 }
 
 // @f3 0x00d36e50
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBlenderGenerator.
-// InitHkClass_hkbBlenderGenerator_5 builds the reflection record for hkbBlenderGenerator. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBlenderGenerator_10 builds the reflection record for hkbBlenderGenerator. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36e50 {
@@ -28305,7 +28305,7 @@ extern char DAT_00e5c788[];
 
 }
 
-void InitHkClass_hkbBlenderGenerator_5()
+void InitHkClass_hkbBlenderGenerator_10()
 {
     f3m_00d36e50::DAT_0112487c.FUN_009b08a0("hkbBlenderGenerator", &f3m_00d36e50::DAT_0112472c, 0,
         0, 0, f3m_00d36e50::DAT_00e5c774, 1, f3m_00d36e50::DAT_00fe48c0, 7, f3m_00d36e50::DAT_00e5c788, 0, 0);
@@ -28313,7 +28313,7 @@ void InitHkClass_hkbBlenderGenerator_5()
 
 // @f3 0x00d3c2e0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbClipGenerator.
-// InitHkClass_hkbClipGenerator_6 builds the reflection record for hkbClipGenerator. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbClipGenerator_11 builds the reflection record for hkbClipGenerator. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c2e0 {
@@ -28335,7 +28335,7 @@ extern char DAT_00ff5a58[];
 
 }
 
-void InitHkClass_hkbClipGenerator_6()
+void InitHkClass_hkbClipGenerator_11()
 {
     f3m_00d3c2e0::DAT_011299c4.FUN_009b08a0("hkbClipGenerator", &f3m_00d3c2e0::DAT_01129814, 0,
         0, 0, f3m_00d3c2e0::DAT_00e5e6a0, 2, f3m_00d3c2e0::DAT_00ff5a58, 16, 0, 0, 0);
@@ -28372,7 +28372,7 @@ void InitHkClass_hkPoweredChainMapper_5()
 
 // @f3 0x00d36e90
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbClipTrigger.
-// InitHkClass_hkbClipTrigger_5 builds the reflection record for hkbClipTrigger. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbClipTrigger_10 builds the reflection record for hkbClipTrigger. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36e90 {
@@ -28392,7 +28392,7 @@ extern char DAT_00fe4968[];
 
 }
 
-void InitHkClass_hkbClipTrigger_5()
+void InitHkClass_hkbClipTrigger_10()
 {
     f3m_00d36e90::DAT_011248ac.FUN_009b08a0("hkbClipTrigger", 0, 0,
         0, 0, 0, 0, f3m_00d36e90::DAT_00fe4968, 4, 0, 0, 0);
@@ -28583,7 +28583,7 @@ void __cdecl InitHkClass_hkMoppEmbeddedShape_6()
 
 // @f3 0x00d36ed0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbClipGenerator.
-// InitHkClass_hkbClipGenerator_5 builds the reflection record for hkbClipGenerator. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbClipGenerator_10 builds the reflection record for hkbClipGenerator. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36ed0 {
@@ -28605,7 +28605,7 @@ extern char DAT_00febd00[];
 
 }
 
-void InitHkClass_hkbClipGenerator_5()
+void InitHkClass_hkbClipGenerator_10()
 {
     f3m_00d36ed0::DAT_011248dc.FUN_009b08a0("hkbClipGenerator", &f3m_00d36ed0::DAT_0112472c, 0,
         0, 0, f3m_00d36ed0::DAT_00e5c7e0, 2, f3m_00d36ed0::DAT_00febd00, 17, 0, 0, 0);
@@ -28649,7 +28649,7 @@ void __cdecl InitHkClass_hkMeshShape_6() {
 
 // @f3 0x00d3c350
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbPoseMatchingGenerator.
-// InitHkClass_hkbPoseMatchingGenerator_6 builds the reflection record for hkbPoseMatchingGenerator. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbPoseMatchingGenerator_11 builds the reflection record for hkbPoseMatchingGenerator. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c350 {
@@ -28671,7 +28671,7 @@ extern char DAT_00ff5bd8[];
 
 }
 
-void InitHkClass_hkbPoseMatchingGenerator_6()
+void InitHkClass_hkbPoseMatchingGenerator_11()
 {
     f3m_00d3c350::DAT_01129a24.FUN_009b08a0("hkbPoseMatchingGenerator", &f3m_00d3c350::DAT_01129964, 0,
         0, 0, f3m_00d3c350::DAT_00e5e6d8, 1, f3m_00d3c350::DAT_00ff5bd8, 10, 0, 0, 0);
@@ -28679,7 +28679,7 @@ void InitHkClass_hkbPoseMatchingGenerator_6()
 
 // @f3 0x00d36f00
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbModifierGenerator.
-// InitHkClass_hkbModifierGenerator_5 builds the reflection record for hkbModifierGenerator. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbModifierGenerator_10 builds the reflection record for hkbModifierGenerator. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36f00 {
@@ -28700,7 +28700,7 @@ extern char DAT_00fe49cc[];
 
 }
 
-void InitHkClass_hkbModifierGenerator_5()
+void InitHkClass_hkbModifierGenerator_10()
 {
     f3m_00d36f00::DAT_0112490c.FUN_009b08a0("hkbModifierGenerator", &f3m_00d36f00::DAT_0112472c, 0,
         0, 0, 0, 0, f3m_00d36f00::DAT_00fe49cc, 2, 0, 0, 0);
@@ -28708,7 +28708,7 @@ void InitHkClass_hkbModifierGenerator_5()
 
 // @f3 0x00d3c380
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbReferencePoseGenerator.
-// InitHkClass_hkbReferencePoseGenerator_6 builds the reflection record for hkbReferencePoseGenerator. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbReferencePoseGenerator_11 builds the reflection record for hkbReferencePoseGenerator. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c380 {
@@ -28729,7 +28729,7 @@ extern char DAT_00fee5c8[];
 
 }
 
-void InitHkClass_hkbReferencePoseGenerator_6()
+void InitHkClass_hkbReferencePoseGenerator_11()
 {
     f3m_00d3c380::DAT_01129a54.FUN_009b08a0("hkbReferencePoseGenerator", &f3m_00d3c380::DAT_01129814, 0,
         0, 0, 0, 0, f3m_00d3c380::DAT_00fee5c8, 1, 0, 0, 0);
@@ -28845,7 +28845,7 @@ void __cdecl InitHkClass_hkListShape_6()
 
 // @f3 0x00d36f70
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbReferencePoseGenerator.
-// InitHkClass_hkbReferencePoseGenerator_5 builds the reflection record for hkbReferencePoseGenerator. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbReferencePoseGenerator_10 builds the reflection record for hkbReferencePoseGenerator. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36f70 {
@@ -28866,7 +28866,7 @@ extern char DAT_00fe4a00[];
 
 }
 
-void InitHkClass_hkbReferencePoseGenerator_5()
+void InitHkClass_hkbReferencePoseGenerator_10()
 {
     f3m_00d36f70::DAT_0112496c.FUN_009b08a0("hkbReferencePoseGenerator", &f3m_00d36f70::DAT_0112472c, 0,
         0, 0, 0, 0, f3m_00d36f70::DAT_00fe4a00, 1, 0, 0, 0);
@@ -28874,7 +28874,7 @@ void InitHkClass_hkbReferencePoseGenerator_5()
 
 // @f3 0x00d3c3e0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbAttachmentModifierAttachmentProperties.
-// InitHkClass_hkbAttachmentModifierAttachmentProperties_6 builds the reflection record for hkbAttachmentModifierAttachmentProperties. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbAttachmentModifierAttachmentProperties_11 builds the reflection record for hkbAttachmentModifierAttachmentProperties. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c3e0 {
@@ -28894,7 +28894,7 @@ extern char DAT_00fee5e0[];
 
 }
 
-void InitHkClass_hkbAttachmentModifierAttachmentProperties_6()
+void InitHkClass_hkbAttachmentModifierAttachmentProperties_11()
 {
     f3m_00d3c3e0::DAT_01129ab4.FUN_009b08a0("hkbAttachmentModifierAttachmentProperties", 0, 0,
         0, 0, 0, 0, f3m_00d3c3e0::DAT_00fee5e0, 9, 0, 0, 0);
@@ -28963,7 +28963,7 @@ void InitHkClass_hkPoweredChainMapperLinkInfo_4()
 
 // @f3 0x00d3c410
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbAttachmentModifier.
-// InitHkClass_hkbAttachmentModifier_6 builds the reflection record for hkbAttachmentModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbAttachmentModifier_11 builds the reflection record for hkbAttachmentModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c410 {
@@ -28984,7 +28984,7 @@ extern char DAT_00fee6b8[];
 
 }
 
-void InitHkClass_hkbAttachmentModifier_6()
+void InitHkClass_hkbAttachmentModifier_11()
 {
     f3m_00d3c410::DAT_01129ae4.FUN_009b08a0("hkbAttachmentModifier", &f3m_00d3c410::DAT_01129a84, 0,
         0, 0, 0, 0, f3m_00d3c410::DAT_00fee6b8, 2, 0, 0, 0);
@@ -29037,7 +29037,7 @@ void __cdecl InitHkClass_hkHeightFieldShape_6()
 
 // @f3 0x00d36fd0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbAttachmentModifierAttachmentProperties.
-// InitHkClass_hkbAttachmentModifierAttachmentProperties_5 builds the reflection record for hkbAttachmentModifierAttachmentProperties. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbAttachmentModifierAttachmentProperties_10 builds the reflection record for hkbAttachmentModifierAttachmentProperties. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d36fd0 {
@@ -29057,7 +29057,7 @@ extern char DAT_00fe4a18[];
 
 }
 
-void InitHkClass_hkbAttachmentModifierAttachmentProperties_5()
+void InitHkClass_hkbAttachmentModifierAttachmentProperties_10()
 {
     f3m_00d36fd0::DAT_011249cc.FUN_009b08a0("hkbAttachmentModifierAttachmentProperties", 0, 0,
         0, 0, 0, 0, f3m_00d36fd0::DAT_00fe4a18, 9, 0, 0, 0);
@@ -29082,7 +29082,7 @@ void __cdecl InitHkClass_hkFastMeshShape_6()
 
 // @f3 0x00d3c440
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbAttributeModifierAssignment.
-// InitHkClass_hkbAttributeModifierAssignment_6 builds the reflection record for hkbAttributeModifierAssignment. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbAttributeModifierAssignment_11 builds the reflection record for hkbAttributeModifierAssignment. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c440 {
@@ -29102,7 +29102,7 @@ extern char DAT_00fee6e8[];
 
 }
 
-void InitHkClass_hkbAttributeModifierAssignment_6()
+void InitHkClass_hkbAttributeModifierAssignment_11()
 {
     f3m_00d3c440::DAT_01129b14.FUN_009b08a0("hkbAttributeModifierAssignment", 0, 0,
         0, 0, 0, 0, f3m_00d3c440::DAT_00fee6e8, 2, 0, 0, 0);
@@ -29139,7 +29139,7 @@ void InitHkClass_hkSpringAction_5()
 
 // @f3 0x00d37000
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbAttachmentModifier.
-// InitHkClass_hkbAttachmentModifier_5 builds the reflection record for hkbAttachmentModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbAttachmentModifier_10 builds the reflection record for hkbAttachmentModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37000 {
@@ -29160,7 +29160,7 @@ extern char DAT_00fe4af0[];
 
 }
 
-void InitHkClass_hkbAttachmentModifier_5()
+void InitHkClass_hkbAttachmentModifier_10()
 {
     f3m_00d37000::DAT_011249fc.FUN_009b08a0("hkbAttachmentModifier", &f3m_00d37000::DAT_0112499c, 0,
         0, 0, 0, 0, f3m_00d37000::DAT_00fe4af0, 2, 0, 0, 0);
@@ -29234,7 +29234,7 @@ void __cdecl InitHkClass_hkExtendedMeshShapeShapesSubpart_6()
 
 // @f3 0x00d37030
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbAttributeModifierAssignment.
-// InitHkClass_hkbAttributeModifierAssignment_5 builds the reflection record for hkbAttributeModifierAssignment. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbAttributeModifierAssignment_10 builds the reflection record for hkbAttributeModifierAssignment. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37030 {
@@ -29254,7 +29254,7 @@ extern char DAT_00fe4b20[];
 
 }
 
-void InitHkClass_hkbAttributeModifierAssignment_5()
+void InitHkClass_hkbAttributeModifierAssignment_10()
 {
     f3m_00d37030::DAT_01124a2c.FUN_009b08a0("hkbAttributeModifierAssignment", 0, 0,
         0, 0, 0, 0, f3m_00d37030::DAT_00fe4b20, 2, 0, 0, 0);
@@ -29271,7 +29271,7 @@ extern char DAT_00e44c70;
 extern char DAT_00fe6a30;
 }
 
-void __cdecl InitHkClass_hkxTextureInplace_5() {
+void __cdecl InitHkClass_hkxTextureInplace_10() {
     f3_00d38350::DAT_01125c8c.FUN_009b08a0(&f3_00d38350::DAT_00e44c70, 0, 0, 0, 0, 0, 0, &f3_00d38350::DAT_00fe6a30, 2, 0, 0, 0);
 }
 
@@ -29335,7 +29335,7 @@ void InitHkClass_hkReorientAction_5()
 
 // @f3 0x00d37060
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbAttributeModifier.
-// InitHkClass_hkbAttributeModifier_5 builds the reflection record for hkbAttributeModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbAttributeModifier_10 builds the reflection record for hkbAttributeModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37060 {
@@ -29356,7 +29356,7 @@ extern char DAT_00fe4b50[];
 
 }
 
-void InitHkClass_hkbAttributeModifier_5()
+void InitHkClass_hkbAttributeModifier_10()
 {
     f3m_00d37060::DAT_01124a5c.FUN_009b08a0("hkbAttributeModifier", &f3m_00d37060::DAT_0112499c, 0,
         0, 0, 0, 0, f3m_00d37060::DAT_00fe4b50, 1, 0, 0, 0);
@@ -29432,7 +29432,7 @@ void __cdecl InitHkClass_hkHeightFieldShape_5() {
 
 // @f3 0x00d3c4d0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbFootIkControlData.
-// InitHkClass_hkbFootIkControlData_6 builds the reflection record for hkbFootIkControlData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbFootIkControlData_11 builds the reflection record for hkbFootIkControlData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c4d0 {
@@ -29452,7 +29452,7 @@ extern char DAT_00fee808[];
 
 }
 
-void InitHkClass_hkbFootIkControlData_6()
+void InitHkClass_hkbFootIkControlData_11()
 {
     f3m_00d3c4d0::DAT_01129ba4.FUN_009b08a0("hkbFootIkControlData", 0, 0,
         0, 0, 0, 0, f3m_00d3c4d0::DAT_00fee808, 1, 0, 0, 0);
@@ -29489,7 +29489,7 @@ void InitHkClass_hkMotorAction_5()
 
 // @f3 0x00d3c500
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbFootIkModifierLeg.
-// InitHkClass_hkbFootIkModifierLeg_6 builds the reflection record for hkbFootIkModifierLeg. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbFootIkModifierLeg_11 builds the reflection record for hkbFootIkModifierLeg. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c500 {
@@ -29509,7 +29509,7 @@ extern char DAT_00fee820[];
 
 }
 
-void InitHkClass_hkbFootIkModifierLeg_6()
+void InitHkClass_hkbFootIkModifierLeg_11()
 {
     f3m_00d3c500::DAT_01129bd4.FUN_009b08a0("hkbFootIkModifierLeg", 0, 0,
         0, 0, 0, 0, f3m_00d3c500::DAT_00fee820, 11, 0, 0, 0);
@@ -29517,7 +29517,7 @@ void InitHkClass_hkbFootIkModifierLeg_6()
 
 // @f3 0x00d370c0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbFootIkControlData.
-// InitHkClass_hkbFootIkControlData_5 builds the reflection record for hkbFootIkControlData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbFootIkControlData_10 builds the reflection record for hkbFootIkControlData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d370c0 {
@@ -29537,7 +29537,7 @@ extern char DAT_00fe4c40[];
 
 }
 
-void InitHkClass_hkbFootIkControlData_5()
+void InitHkClass_hkbFootIkControlData_10()
 {
     f3m_00d370c0::DAT_01124abc.FUN_009b08a0("hkbFootIkControlData", 0, 0,
         0, 0, 0, 0, f3m_00d370c0::DAT_00fe4c40, 1, 0, 0, 0);
@@ -29611,7 +29611,7 @@ void __cdecl InitHkClass_hkConvexTranslateShape_6()
 
 // @f3 0x00d370f0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbFootIkModifierLeg.
-// InitHkClass_hkbFootIkModifierLeg_5 builds the reflection record for hkbFootIkModifierLeg. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbFootIkModifierLeg_10 builds the reflection record for hkbFootIkModifierLeg. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d370f0 {
@@ -29631,7 +29631,7 @@ extern char DAT_00fe4c58[];
 
 }
 
-void InitHkClass_hkbFootIkModifierLeg_5()
+void InitHkClass_hkbFootIkModifierLeg_10()
 {
     f3m_00d370f0::DAT_01124aec.FUN_009b08a0("hkbFootIkModifierLeg", 0, 0,
         0, 0, 0, 0, f3m_00d370f0::DAT_00fe4c58, 11, 0, 0, 0);
@@ -29639,7 +29639,7 @@ void InitHkClass_hkbFootIkModifierLeg_5()
 
 // @f3 0x00d3c560
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbFootIkModifier.
-// InitHkClass_hkbFootIkModifier_6 builds the reflection record for hkbFootIkModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbFootIkModifier_11 builds the reflection record for hkbFootIkModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c560 {
@@ -29660,7 +29660,7 @@ extern char DAT_00fee988[];
 
 }
 
-void InitHkClass_hkbFootIkModifier_6()
+void InitHkClass_hkbFootIkModifier_11()
 {
     f3m_00d3c560::DAT_01129c34.FUN_009b08a0("hkbFootIkModifier", &f3m_00d3c560::DAT_01129a84, 0,
         0, 0, 0, 0, f3m_00d3c560::DAT_00fee988, 12, 0, 0, 0);
@@ -29760,7 +29760,7 @@ void __cdecl InitHkClass_hkConvexTransformShape_6()
 
 // @f3 0x00d37150
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbFootIkModifier.
-// InitHkClass_hkbFootIkModifier_5 builds the reflection record for hkbFootIkModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbFootIkModifier_10 builds the reflection record for hkbFootIkModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37150 {
@@ -29781,7 +29781,7 @@ extern char DAT_00fe4dc0[];
 
 }
 
-void InitHkClass_hkbFootIkModifier_5()
+void InitHkClass_hkbFootIkModifier_10()
 {
     f3m_00d37150::DAT_01124b4c.FUN_009b08a0("hkbFootIkModifier", &f3m_00d37150::DAT_0112499c, 0,
         0, 0, 0, 0, f3m_00d37150::DAT_00fe4dc0, 12, 0, 0, 0);
@@ -29913,7 +29913,7 @@ void __cdecl InitHkClass_hkConvexListShape_6()
 
 // @f3 0x00d37180
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbFootIkControlsModifier.
-// InitHkClass_hkbFootIkControlsModifier_5 builds the reflection record for hkbFootIkControlsModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbFootIkControlsModifier_10 builds the reflection record for hkbFootIkControlsModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37180 {
@@ -29934,7 +29934,7 @@ extern char DAT_00fe4ee0[];
 
 }
 
-void InitHkClass_hkbFootIkControlsModifier_5()
+void InitHkClass_hkbFootIkControlsModifier_10()
 {
     f3m_00d37180::DAT_01124b7c.FUN_009b08a0("hkbFootIkControlsModifier", &f3m_00d37180::DAT_0112499c, 0,
         0, 0, 0, 0, f3m_00d37180::DAT_00fe4ee0, 1, 0, 0, 0);
@@ -29951,7 +29951,7 @@ extern char DAT_00e44cb8;
 extern char DAT_00ff0850;
 }
 
-void __cdecl InitHkClass_hkxVertexFormat_6() {
+void __cdecl InitHkClass_hkxVertexFormat_11() {
     f3_00d3d870::DAT_0112ae94.FUN_009b08a0(&f3_00d3d870::DAT_00e44cb8, 0, 0, 0, 0, 0, 0, &f3_00d3d870::DAT_00ff0850, 12, 0, 0, 0);
 }
 
@@ -29986,7 +29986,7 @@ void InitHkClass_hkAngularDashpotAction_4()
 
 // @f3 0x00d3c650
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbHandIkModifier.
-// InitHkClass_hkbHandIkModifier_6 builds the reflection record for hkbHandIkModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbHandIkModifier_11 builds the reflection record for hkbHandIkModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c650 {
@@ -30007,7 +30007,7 @@ extern char DAT_00feebb0[];
 
 }
 
-void InitHkClass_hkbHandIkModifier_6()
+void InitHkClass_hkbHandIkModifier_11()
 {
     f3m_00d3c650::DAT_01129d24.FUN_009b08a0("hkbHandIkModifier", &f3m_00d3c650::DAT_01129a84, 0,
         0, 0, 0, 0, f3m_00d3c650::DAT_00feebb0, 11, 0, 0, 0);
@@ -30033,7 +30033,7 @@ void __cdecl InitHkClass_hkShapeCollection_6()
 
 // @f3 0x00d37240
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbHandIkModifier.
-// InitHkClass_hkbHandIkModifier_5 builds the reflection record for hkbHandIkModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbHandIkModifier_10 builds the reflection record for hkbHandIkModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37240 {
@@ -30054,7 +30054,7 @@ extern char DAT_00fe4fe8[];
 
 }
 
-void InitHkClass_hkbHandIkModifier_5()
+void InitHkClass_hkbHandIkModifier_10()
 {
     f3m_00d37240::DAT_01124c3c.FUN_009b08a0("hkbHandIkModifier", &f3m_00d37240::DAT_0112499c, 0,
         0, 0, 0, 0, f3m_00d37240::DAT_00fe4fe8, 11, 0, 0, 0);
@@ -30140,7 +30140,7 @@ void InitHkClass_hkRagdollConstraintData_4()
 
 // @f3 0x00d37270
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbLookAtModifier.
-// InitHkClass_hkbLookAtModifier_5 builds the reflection record for hkbLookAtModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbLookAtModifier_10 builds the reflection record for hkbLookAtModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37270 {
@@ -30161,7 +30161,7 @@ extern char DAT_00fe50f0[];
 
 }
 
-void InitHkClass_hkbLookAtModifier_5()
+void InitHkClass_hkbLookAtModifier_10()
 {
     f3m_00d37270::DAT_01124c6c.FUN_009b08a0("hkbLookAtModifier", &f3m_00d37270::DAT_0112499c, 0,
         0, 0, 0, 0, f3m_00d37270::DAT_00fe50f0, 11, 0, 0, 0);
@@ -30169,7 +30169,7 @@ void InitHkClass_hkbLookAtModifier_5()
 
 // @f3 0x00d3c6e0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbKeyframeData.
-// InitHkClass_hkbKeyframeData_6 builds the reflection record for hkbKeyframeData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbKeyframeData_11 builds the reflection record for hkbKeyframeData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c6e0 {
@@ -30190,7 +30190,7 @@ extern char DAT_00feedd8[];
 
 }
 
-void InitHkClass_hkbKeyframeData_6()
+void InitHkClass_hkbKeyframeData_11()
 {
     f3m_00d3c6e0::DAT_01129db4.FUN_009b08a0("hkbKeyframeData", &f3m_00d3c6e0::DAT_0112a654, 0,
         0, 0, 0, 0, f3m_00d3c6e0::DAT_00feedd8, 2, 0, 0, 0);
@@ -30252,7 +30252,7 @@ extern char DAT_00e31b88;
 extern char DAT_00fdc910;
 }
 
-void __cdecl InitHkClass_hkxMeshSection_4() {
+void __cdecl InitHkClass_hkxMeshSection_9() {
     f3_00d32e20::DAT_01120a84.FUN_009b08a0(&f3_00d32e20::DAT_00e31b88, 0, 0, 0, 0, 0, 0, &f3_00d32e20::DAT_00fdc910, 4, 0, 0, 0);
 }
 
@@ -30285,13 +30285,13 @@ extern char DAT_00e43f7c;
 extern char DAT_01129814;
 }
 
-void __cdecl InitHkClass_hkbTransitionEffect_6() {
+void __cdecl InitHkClass_hkbTransitionEffect_11() {
     f3_00d3ccf0::DAT_0112a3b4.FUN_009b08a0(&f3_00d3ccf0::DAT_00e43f7c, &f3_00d3ccf0::DAT_01129814, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
 // @f3 0x00d372a0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbKeyframeBonesModifier.
-// InitHkClass_hkbKeyframeBonesModifier_5 builds the reflection record for hkbKeyframeBonesModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbKeyframeBonesModifier_10 builds the reflection record for hkbKeyframeBonesModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d372a0 {
@@ -30312,7 +30312,7 @@ extern char DAT_00fe51f8[];
 
 }
 
-void InitHkClass_hkbKeyframeBonesModifier_5()
+void InitHkClass_hkbKeyframeBonesModifier_10()
 {
     f3m_00d372a0::DAT_01124c9c.FUN_009b08a0("hkbKeyframeBonesModifier", &f3m_00d372a0::DAT_0112499c, 0,
         0, 0, 0, 0, f3m_00d372a0::DAT_00fe51f8, 1, 0, 0, 0);
@@ -30803,7 +30803,7 @@ extern char DAT_00e43c2c;
 extern char DAT_0112556c;
 }
 
-void __cdecl InitHkClass_hkbSequencedData_5() {
+void __cdecl InitHkClass_hkbSequencedData_10() {
     f3_00d37640::DAT_0112502c.FUN_009b08a0(&f3_00d37640::DAT_00e43c2c, &f3_00d37640::DAT_0112556c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -30818,7 +30818,7 @@ extern char DAT_00e44d94;
 extern char DAT_00ff0b50;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_6() {
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_11() {
     f3_00d3da20::DAT_0112b044.FUN_009b08a0(&f3_00d3da20::DAT_00e44d94, 0, 0, 0, 0, 0, 0, &f3_00d3da20::DAT_00ff0b50, 9, 0, 0, 0);
 }
 
@@ -30970,7 +30970,7 @@ extern char DAT_00e44e24[];
 extern char DAT_00ff1018[];
 }
 
-void __cdecl InitHkClass_hkPackfileSectionHeader_6()
+void __cdecl InitHkClass_hkPackfileSectionHeader_11()
 {
     f3m_00d3db40::DAT_0112b164.FUN_009b08a0(f3m_00d3db40::DAT_00e44e24, 0, 0, 0, 0, 0, 0, f3m_00d3db40::DAT_00ff1018, 9, 0, 0, 0);
 }
@@ -30987,7 +30987,7 @@ extern char DAT_00e44e10[];
 extern char DAT_00ff0f10[];
 }
 
-void __cdecl InitHkClass_hkPackfileHeader_6()
+void __cdecl InitHkClass_hkPackfileHeader_11()
 {
     f3m_00d3db10::DAT_0112b134.FUN_009b08a0(f3m_00d3db10::DAT_00e44e10, 0, 0, 0, 0, 0, 0, f3m_00d3db10::DAT_00ff0f10, 11, 0, 0, 0);
 }
@@ -31004,7 +31004,7 @@ extern char DAT_00e44dc8[];
 extern char DAT_00ff0ce8[];
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_6()
+void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_11()
 {
     f3m_00d3da80::DAT_0112b0a4.FUN_009b08a0(f3m_00d3da80::DAT_00e44dc8, 0, 0, 0, 0, 0, 0, f3m_00d3da80::DAT_00ff0ce8, 7, 0, 0, 0);
 }
@@ -31021,7 +31021,7 @@ extern char DAT_00e44d7c[];
 extern char DAT_00ff0a90[];
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_6()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_11()
 {
     f3m_00d3d9f0::DAT_0112b014.FUN_009b08a0(f3m_00d3d9f0::DAT_00e44d7c, 0, 0, 0, 0, 0, 0, f3m_00d3d9f0::DAT_00ff0a90, 8, 0, 0, 0);
 }
@@ -31069,7 +31069,7 @@ extern char DAT_00e44d68[];
 extern char DAT_00ff0a00[];
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4C1T2_6()
+void __cdecl InitHkClass_hkxVertexP4N4C1T2_11()
 {
     f3m_00d3d9c0::DAT_0112afe4.FUN_009b08a0(f3m_00d3d9c0::DAT_00e44d68, 0, 0, 0, 0, 0, 0, f3m_00d3d9c0::DAT_00ff0a00, 6, 0, 0, 0);
 }
@@ -31103,7 +31103,7 @@ extern char DAT_00e44d4c[];
 extern char DAT_00ff09e8[];
 }
 
-void __cdecl InitHkClass_hkxVertexVectorDataChannel_6()
+void __cdecl InitHkClass_hkxVertexVectorDataChannel_11()
 {
     f3m_00d3d990::DAT_0112afb4.FUN_009b08a0(f3m_00d3d990::DAT_00e44d4c, 0, 0, 0, 0, 0, 0, f3m_00d3d990::DAT_00ff09e8, 1, 0, 0, 0);
 }
@@ -31135,7 +31135,7 @@ extern char DAT_00e44d18[];
 extern char DAT_00ff09b8[];
 }
 
-void __cdecl InitHkClass_hkxVertexIntDataChannel_6()
+void __cdecl InitHkClass_hkxVertexIntDataChannel_11()
 {
     f3m_00d3d930::DAT_0112af54.FUN_009b08a0(f3m_00d3d930::DAT_00e44d18, 0, 0, 0, 0, 0, 0, f3m_00d3d930::DAT_00ff09b8, 1, 0, 0, 0);
 }
@@ -31152,7 +31152,7 @@ extern char DAT_00e44cfc[];
 extern char DAT_00ff09a0[];
 }
 
-void __cdecl InitHkClass_hkxVertexFloatDataChannel_6()
+void __cdecl InitHkClass_hkxVertexFloatDataChannel_11()
 {
     f3m_00d3d900::DAT_0112af24.FUN_009b08a0(f3m_00d3d900::DAT_00e44cfc, 0, 0, 0, 0, 0, 0, f3m_00d3d900::DAT_00ff09a0, 1, 0, 0, 0);
 }
@@ -31169,7 +31169,7 @@ extern char DAT_00e44ce0[];
 extern char DAT_00ff0988[];
 }
 
-void __cdecl InitHkClass_hkxTriangleSelectionChannel_6()
+void __cdecl InitHkClass_hkxTriangleSelectionChannel_11()
 {
     f3m_00d3d8d0::DAT_0112aef4.FUN_009b08a0(f3m_00d3d8d0::DAT_00e44ce0, 0, 0, 0, 0, 0, 0, f3m_00d3d8d0::DAT_00ff0988, 1, 0, 0, 0);
 }
@@ -31186,7 +31186,7 @@ extern char DAT_00e44cc8[];
 extern char DAT_00ff0970[];
 }
 
-void __cdecl InitHkClass_hkxEdgeSelectionChannel_6()
+void __cdecl InitHkClass_hkxEdgeSelectionChannel_11()
 {
     f3m_00d3d8a0::DAT_0112aec4.FUN_009b08a0(f3m_00d3d8a0::DAT_00e44cc8, 0, 0, 0, 0, 0, 0, f3m_00d3d8a0::DAT_00ff0970, 1, 0, 0, 0);
 }
@@ -31202,7 +31202,7 @@ extern char DAT_00e44dc8;
 extern char DAT_00fdce38;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_4() {
+void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_9() {
     f3_00d33090::DAT_01120cf4.FUN_009b08a0(&f3_00d33090::DAT_00e44dc8, 0, 0, 0, 0, 0, 0, &f3_00d33090::DAT_00fdce38, 7, 0, 0, 0);
 }
 
@@ -31217,7 +31217,7 @@ extern char DAT_00e44c28;
 extern char DAT_00fe6848;
 }
 
-void __cdecl InitHkClass_hkxNodeAnnotationData_5() {
+void __cdecl InitHkClass_hkxNodeAnnotationData_10() {
     f3_00d381e0::DAT_01125b3c.FUN_009b08a0(&f3_00d381e0::DAT_00e44c28, 0, 0, 0, 0, 0, 0, &f3_00d381e0::DAT_00fe6848, 2, 0, 0, 0);
 }
 
@@ -31233,7 +31233,7 @@ extern char DAT_00e31b88[];
 extern char DAT_00ff07c0[];
 }
 
-void __cdecl InitHkClass_hkxMeshSection_6()
+void __cdecl InitHkClass_hkxMeshSection_11()
 {
     f3m_00d3d810::DAT_0112ae34.FUN_009b08a0(f3m_00d3d810::DAT_00e31b88, 0, 0, 0, 0, 0, 0, f3m_00d3d810::DAT_00ff07c0, 4, 0, 0, 0);
 }
@@ -31250,7 +31250,7 @@ extern char DAT_00e31b98[];
 extern char DAT_00ff0790[];
 }
 
-void __cdecl InitHkClass_hkxMesh_6()
+void __cdecl InitHkClass_hkxMesh_11()
 {
     f3m_00d3d7e0::DAT_0112ae04.FUN_009b08a0(f3m_00d3d7e0::DAT_00e31b98, 0, 0, 0, 0, 0, 0, f3m_00d3d7e0::DAT_00ff0790, 2, 0, 0, 0);
 }
@@ -31266,7 +31266,7 @@ extern char DAT_00e44c00;
 extern char DAT_00fe6800;
 }
 
-void __cdecl InitHkClass_hkxEnvironmentVariable_5() {
+void __cdecl InitHkClass_hkxEnvironmentVariable_10() {
     f3_00d38180::DAT_01125adc.FUN_009b08a0(&f3_00d38180::DAT_00e44c00, 0, 0, 0, 0, 0, 0, &f3_00d38180::DAT_00fe6800, 2, 0, 0, 0);
 }
 
@@ -31283,7 +31283,7 @@ extern char DAT_0112aa74[];
 extern char DAT_00ff0760[];
 }
 
-void __cdecl InitHkClass_hkxMeshUserChannelInfo_6()
+void __cdecl InitHkClass_hkxMeshUserChannelInfo_11()
 {
     f3m_00d3d7b0::DAT_0112add4.FUN_009b08a0(f3m_00d3d7b0::DAT_00e31b70, f3m_00d3d7b0::DAT_0112aa74, 0, 0, 0, 0, 0, f3m_00d3d7b0::DAT_00ff0760, 2, 0, 0, 0);
 }
@@ -31317,7 +31317,7 @@ extern char DAT_00e5ecdc[];
 extern char DAT_00ff6208[];
 }
 
-void __cdecl InitHkClass_hkxIndexBuffer_6()
+void __cdecl InitHkClass_hkxIndexBuffer_11()
 {
     f3m_00d3d780::DAT_0112ada4.FUN_009b08a0(f3m_00d3d780::DAT_00e44c98, 0, 0, 0, 0, f3m_00d3d780::DAT_00e5ecdc, 1, f3m_00d3d780::DAT_00ff6208, 5, 0, 0, 0);
 }
@@ -31365,7 +31365,7 @@ extern char DAT_00e44c70[];
 extern char DAT_00ff072c[];
 }
 
-void __cdecl InitHkClass_hkxTextureInplace_6()
+void __cdecl InitHkClass_hkxTextureInplace_11()
 {
     f3m_00d3d740::DAT_0112ad74.FUN_009b08a0(f3m_00d3d740::DAT_00e44c70, 0, 0, 0, 0, 0, 0, f3m_00d3d740::DAT_00ff072c, 2, 0, 0, 0);
 }
@@ -31382,7 +31382,7 @@ extern char DAT_00e44c60[];
 extern char DAT_00ff0714[];
 }
 
-void __cdecl InitHkClass_hkxTextureFile_6()
+void __cdecl InitHkClass_hkxTextureFile_11()
 {
     f3m_00d3d710::DAT_0112ad44.FUN_009b08a0(f3m_00d3d710::DAT_00e44c60, 0, 0, 0, 0, 0, 0, f3m_00d3d710::DAT_00ff0714, 1, 0, 0, 0);
 }
@@ -31398,7 +31398,7 @@ extern F3Init_00d3c8a0 DAT_01129f64;
 extern int DAT_00e319ac;
 extern int DAT_01129a84;
 extern int DAT_00fef188;
-void __cdecl InitHkClass_hkbReachModifier_6()
+void __cdecl InitHkClass_hkbReachModifier_11()
 {
     DAT_01129f64.FUN_009b08a0(&DAT_00e319ac, &DAT_01129a84, 0, 0, 0, 0, 0, &DAT_00fef188, 12, 0, 0, 0);
 }
@@ -31431,7 +31431,7 @@ extern char DAT_00e5eca0[];
 extern char DAT_00ff61c0[];
 }
 
-void __cdecl InitHkClass_hkxMaterialEffect_6()
+void __cdecl InitHkClass_hkxMaterialEffect_11()
 {
     f3m_00d3d6e0::DAT_0112ad14.FUN_009b08a0(f3m_00d3d6e0::DAT_00e44c4c, 0, 0, 0, 0, f3m_00d3d6e0::DAT_00e5eca0, 1, f3m_00d3d6e0::DAT_00ff61c0, 3, 0, 0, 0);
 }
@@ -31477,7 +31477,7 @@ extern F3Init_00d386c0 DAT_01125fec;
 extern int DAT_00e44de0;
 extern int DAT_00fe7098;
 extern int DAT_00e5ce98;
-void __cdecl InitHkClass_hkxScene_5()
+void __cdecl InitHkClass_hkxScene_10()
 {
     DAT_01125fec.FUN_009b08a0(&DAT_00e44de0, 0, 0, 0, 0, 0, 0, &DAT_00fe7098, 12, &DAT_00e5ce98, 0, 0);
 }
@@ -31494,7 +31494,7 @@ extern char DAT_00e31ba0[];
 extern char DAT_00ff0620[];
 }
 
-void __cdecl InitHkClass_hkxMaterialTextureStage_6()
+void __cdecl InitHkClass_hkxMaterialTextureStage_11()
 {
     f3m_00d3d670::DAT_0112acb4.FUN_009b08a0(f3m_00d3d670::DAT_00e31ba0, 0, 0, 0, 0, 0, 0, f3m_00d3d670::DAT_00ff0620, 2, 0, 0, 0);
 }
@@ -31528,7 +31528,7 @@ extern char DAT_0112aa74[];
 extern char DAT_00ff0570[];
 }
 
-void __cdecl InitHkClass_hkxNode_6()
+void __cdecl InitHkClass_hkxNode_11()
 {
     f3m_00d3d600::DAT_0112ac54.FUN_009b08a0(f3m_00d3d600::DAT_00e31bb8, f3m_00d3d600::DAT_0112aa74, 0, 0, 0, 0, 0, f3m_00d3d600::DAT_00ff0570, 7, 0, 0, 0);
 }
@@ -31592,7 +31592,7 @@ extern char DAT_00e44c28[];
 extern char DAT_00ff0540[];
 }
 
-void __cdecl InitHkClass_hkxNodeAnnotationData_6()
+void __cdecl InitHkClass_hkxNodeAnnotationData_11()
 {
     f3m_00d3d5d0::DAT_0112ac24.FUN_009b08a0(f3m_00d3d5d0::DAT_00e44c28, 0, 0, 0, 0, 0, 0, f3m_00d3d5d0::DAT_00ff0540, 2, 0, 0, 0);
 }
@@ -31689,7 +31689,7 @@ extern char DAT_00e44c18[];
 extern char DAT_00ff0528[];
 }
 
-void __cdecl InitHkClass_hkxEnvironment_6()
+void __cdecl InitHkClass_hkxEnvironment_11()
 {
     f3m_00d3d5a0::DAT_0112abf4.FUN_009b08a0(f3m_00d3d5a0::DAT_00e44c18, 0, 0, 0, 0, 0, 0, f3m_00d3d5a0::DAT_00ff0528, 1, 0, 0, 0);
 }
@@ -31752,7 +31752,7 @@ extern char DAT_00e44c00[];
 extern char DAT_00ff04f8[];
 }
 
-void __cdecl InitHkClass_hkxEnvironmentVariable_6()
+void __cdecl InitHkClass_hkxEnvironmentVariable_11()
 {
     f3m_00d3d570::DAT_0112abc4.FUN_009b08a0(f3m_00d3d570::DAT_00e44c00, 0, 0, 0, 0, 0, 0, f3m_00d3d570::DAT_00ff04f8, 2, 0, 0, 0);
 }
@@ -31768,7 +31768,7 @@ extern F3Init_00d3cb10 DAT_0112a1d4;
 extern int DAT_00e43ca0;
 extern int DAT_0112a114;
 extern int DAT_00fef530;
-void __cdecl InitHkClass_hkbRealVariableSequencedData_6()
+void __cdecl InitHkClass_hkbRealVariableSequencedData_11()
 {
     DAT_0112a1d4.FUN_009b08a0(&DAT_00e43ca0, &DAT_0112a114, 0, 0, 0, 0, 0, &DAT_00fef530, 3, 0, 0, 0);
 }
@@ -31833,7 +31833,7 @@ extern char DAT_00e44bf4[];
 extern char DAT_00ff0450[];
 }
 
-void __cdecl InitHkClass_hkxCamera_6()
+void __cdecl InitHkClass_hkxCamera_11()
 {
     f3m_00d3d540::DAT_0112ab94.FUN_009b08a0(f3m_00d3d540::DAT_00e44bf4, 0, 0, 0, 0, 0, 0, f3m_00d3d540::DAT_00ff0450, 7, 0, 0, 0);
 }
@@ -31896,7 +31896,7 @@ extern char DAT_00e44bd8[];
 extern char DAT_00ff0420[];
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedString_6()
+void __cdecl InitHkClass_hkxSparselyAnimatedString_11()
 {
     f3m_00d3d510::DAT_0112ab64.FUN_009b08a0(f3m_00d3d510::DAT_00e44bd8, 0, 0, 0, 0, 0, 0, f3m_00d3d510::DAT_00ff0420, 2, 0, 0, 0);
 }
@@ -31911,7 +31911,7 @@ class F3Init_00d32f10
 extern F3Init_00d32f10 DAT_01120b74;
 extern int DAT_00e44cfc;
 extern int DAT_00fdcaf0;
-void __cdecl InitHkClass_hkxVertexFloatDataChannel_4()
+void __cdecl InitHkClass_hkxVertexFloatDataChannel_9()
 {
     DAT_01120b74.FUN_009b08a0(&DAT_00e44cfc, 0, 0, 0, 0, 0, 0, &DAT_00fdcaf0, 1, 0, 0, 0);
 }
@@ -31958,7 +31958,7 @@ extern char DAT_00e44b9c[];
 extern char DAT_00ff03d8[];
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedInt_6()
+void __cdecl InitHkClass_hkxSparselyAnimatedInt_11()
 {
     f3m_00d3d4b0::DAT_0112ab04.FUN_009b08a0(f3m_00d3d4b0::DAT_00e44b9c, 0, 0, 0, 0, 0, 0, f3m_00d3d4b0::DAT_00ff03d8, 2, 0, 0, 0);
 }
@@ -32022,7 +32022,7 @@ extern char DAT_00e44b6c[];
 extern char DAT_00ff0390[];
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedBool_6()
+void __cdecl InitHkClass_hkxSparselyAnimatedBool_11()
 {
     f3m_00d3d450::DAT_0112aaa4.FUN_009b08a0(f3m_00d3d450::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, f3m_00d3d450::DAT_00ff0390, 2, 0, 0, 0);
 }
@@ -32039,7 +32039,7 @@ extern char DAT_00e31b5c[];
 extern char DAT_00ff0378[];
 }
 
-void __cdecl InitHkClass_hkxAttributeHolder_6()
+void __cdecl InitHkClass_hkxAttributeHolder_11()
 {
     f3m_00d3d420::DAT_0112aa74.FUN_009b08a0(f3m_00d3d420::DAT_00e31b5c, 0, 0, 0, 0, 0, 0, f3m_00d3d420::DAT_00ff0378, 1, 0, 0, 0);
 }
@@ -32072,7 +32072,7 @@ extern char DAT_00e31bc0[];
 extern char DAT_00ff0348[];
 }
 
-void __cdecl InitHkClass_hkxAttributeGroup_6()
+void __cdecl InitHkClass_hkxAttributeGroup_11()
 {
     f3m_00d3d3f0::DAT_0112aa44.FUN_009b08a0(f3m_00d3d3f0::DAT_00e31bc0, 0, 0, 0, 0, 0, 0, f3m_00d3d3f0::DAT_00ff0348, 2, 0, 0, 0);
 }
@@ -32105,7 +32105,7 @@ extern char DAT_00e5ebf4[];
 extern char DAT_00ff0318[];
 }
 
-void __cdecl InitHkClass_hkxAttribute_6()
+void __cdecl InitHkClass_hkxAttribute_11()
 {
     f3m_00d3d3c0::DAT_0112aa14.FUN_009b08a0(f3m_00d3d3c0::DAT_00e31bd4, 0, 0, 0, 0, f3m_00d3d3c0::DAT_00e5ebf4, 1, f3m_00d3d3c0::DAT_00ff0318, 2, 0, 0, 0);
 }
@@ -32122,7 +32122,7 @@ extern char DAT_00e44b58[];
 extern char DAT_00ff6118[];
 }
 
-void __cdecl InitHkClass_hkxAnimatedVector_6()
+void __cdecl InitHkClass_hkxAnimatedVector_11()
 {
     f3m_00d3d390::DAT_0112a9e4.FUN_009b08a0(f3m_00d3d390::DAT_00e44b58, 0, 0, 0, 0, 0, 0, f3m_00d3d390::DAT_00ff6118, 2, 0, 0, 0);
 }
@@ -32138,7 +32138,7 @@ extern char DAT_00e44cb8;
 extern char DAT_00fe6b58;
 }
 
-void __cdecl InitHkClass_hkxVertexFormat_5() {
+void __cdecl InitHkClass_hkxVertexFormat_10() {
     f3_00d38480::DAT_01125dac.FUN_009b08a0(&f3_00d38480::DAT_00e44cb8, 0, 0, 0, 0, 0, 0, &f3_00d38480::DAT_00fe6b58, 12, 0, 0, 0);
 }
 
@@ -32153,7 +32153,7 @@ class F3Init_00d3c0f0
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkbGenerator_6()
+void __cdecl InitHkClass_hkbGenerator_11()
 {
     reinterpret_cast<F3Init_00d3c0f0*>(&DAT_01129814)->FUN_009b08a0(&DAT_00e435b8, &DAT_01129fc4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32171,7 +32171,7 @@ extern char DAT_00e44b40[];
 extern char DAT_00ff0300[];
 }
 
-void __cdecl InitHkClass_hkxAnimatedQuaternion_6()
+void __cdecl InitHkClass_hkxAnimatedQuaternion_11()
 {
     f3m_00d3d350::DAT_0112a9b4.FUN_009b08a0(f3m_00d3d350::DAT_00e44b40, 0, 0, 0, 0, 0, 0, f3m_00d3d350::DAT_00ff0300, 1, 0, 0, 0);
 }
@@ -32203,7 +32203,7 @@ extern char DAT_00e44b2c[];
 extern char DAT_00ff60e8[];
 }
 
-void __cdecl InitHkClass_hkxAnimatedMatrix_6()
+void __cdecl InitHkClass_hkxAnimatedMatrix_11()
 {
     f3m_00d3d320::DAT_0112a984.FUN_009b08a0(f3m_00d3d320::DAT_00e44b2c, 0, 0, 0, 0, 0, 0, f3m_00d3d320::DAT_00ff60e8, 2, 0, 0, 0);
 }
@@ -32237,7 +32237,7 @@ extern char DAT_00e44b18[];
 extern char DAT_00ff60b8[];
 }
 
-void __cdecl InitHkClass_hkxAnimatedFloat_6()
+void __cdecl InitHkClass_hkxAnimatedFloat_11()
 {
     f3m_00d3d2e0::DAT_0112a954.FUN_009b08a0(f3m_00d3d2e0::DAT_00e44b18, 0, 0, 0, 0, 0, 0, f3m_00d3d2e0::DAT_00ff60b8, 2, 0, 0, 0);
 }
@@ -32254,7 +32254,7 @@ extern char DAT_00e44998[];
 extern char DAT_00ff0288[];
 }
 
-void __cdecl InitHkClass_hkSweptTransform_6()
+void __cdecl InitHkClass_hkSweptTransform_11()
 {
     f3m_00d3d2a0::DAT_0112a924.FUN_009b08a0(f3m_00d3d2a0::DAT_00e44998, 0, 0, 0, 0, 0, 0, f3m_00d3d2a0::DAT_00ff0288, 5, 0, 0, 0);
 }
@@ -32271,7 +32271,7 @@ extern char DAT_00e44ad4[];
 extern char DAT_00ff0270[];
 }
 
-void __cdecl InitHkClass_hkSphere_6()
+void __cdecl InitHkClass_hkSphere_11()
 {
     f3m_00d3d270::DAT_0112a8f4.FUN_009b08a0(f3m_00d3d270::DAT_00e44ad4, 0, 0, 0, 0, 0, 0, f3m_00d3d270::DAT_00ff0270, 1, 0, 0, 0);
 }
@@ -32287,13 +32287,13 @@ extern char DAT_00e44bb4;
 extern char DAT_00fdc554;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_4() {
+void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_9() {
     f3_00d32af0::DAT_01120784.FUN_009b08a0(&f3_00d32af0::DAT_00e44bb4, 0, 0, 0, 0, 0, 0, &f3_00d32af0::DAT_00fdc554, 1, 0, 0, 0);
 }
 
 // @f3 0x00d3c710
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollControlData.
-// InitHkClass_hkbPoweredRagdollControlData_6 builds the reflection record for hkbPoweredRagdollControlData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbPoweredRagdollControlData_11 builds the reflection record for hkbPoweredRagdollControlData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c710 {
@@ -32313,7 +32313,7 @@ extern char DAT_00feee08[];
 
 }
 
-void InitHkClass_hkbPoweredRagdollControlData_6()
+void InitHkClass_hkbPoweredRagdollControlData_11()
 {
     f3m_00d3c710::DAT_01129de4.FUN_009b08a0("hkbPoweredRagdollControlData", 0, 0,
         0, 0, 0, 0, f3m_00d3c710::DAT_00feee08, 5, 0, 0, 0);
@@ -32379,7 +32379,7 @@ void InitHkClass_hkWorldMemoryWatchDog_5()
 
 // @f3 0x00d3c750
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollModifier.
-// InitHkClass_hkbPoweredRagdollModifier_6 builds the reflection record for hkbPoweredRagdollModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbPoweredRagdollModifier_11 builds the reflection record for hkbPoweredRagdollModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c750 {
@@ -32401,7 +32401,7 @@ extern char DAT_00ff5cc8[];
 
 }
 
-void InitHkClass_hkbPoweredRagdollModifier_6()
+void InitHkClass_hkbPoweredRagdollModifier_11()
 {
     f3m_00d3c750::DAT_01129e14.FUN_009b08a0("hkbPoweredRagdollModifier", &f3m_00d3c750::DAT_01129a84, 0,
         0, 0, f3m_00d3c750::DAT_00e5e748, 1, f3m_00d3c750::DAT_00ff5cc8, 11, 0, 0, 0);
@@ -32419,7 +32419,7 @@ extern char DAT_00e44b08[];
 extern char DAT_00ff0168[];
 }
 
-void __cdecl InitHkClass_hkMotionState_6()
+void __cdecl InitHkClass_hkMotionState_11()
 {
     f3m_00d3d240::DAT_0112a8c4.FUN_009b08a0(f3m_00d3d240::DAT_00e44b08, 0, 0, 0, 0, 0, 0, f3m_00d3d240::DAT_00ff0168, 11, 0, 0, 0);
 }
@@ -32436,7 +32436,7 @@ extern char DAT_00fdc6c0;
 extern char DAT_011206c4;
 }
 
-void __cdecl InitHkClass_hkxNode_4() {
+void __cdecl InitHkClass_hkxNode_9() {
     f3_00d32c10::DAT_011208a4.FUN_009b08a0(&f3_00d32c10::DAT_00e31bb8, &f3_00d32c10::DAT_011206c4, 0, 0, 0, 0, 0, &f3_00d32c10::DAT_00fdc6c0, 7, 0, 0, 0);
 }
 
@@ -32471,7 +32471,7 @@ extern char DAT_00e5ebb0[];
 extern char DAT_00ff0108[];
 }
 
-void __cdecl InitHkClass_hkContactPointMaterial_6()
+void __cdecl InitHkClass_hkContactPointMaterial_11()
 {
     f3m_00d3d210::DAT_0112a894.FUN_009b08a0(f3m_00d3d210::DAT_00e44af0, 0, 0, 0, 0, f3m_00d3d210::DAT_00e5ebb0, 1, f3m_00d3d210::DAT_00ff0108, 4, 0, 0, 0);
 }
@@ -32487,7 +32487,7 @@ extern char DAT_00e44b40;
 extern char DAT_00fe6600;
 }
 
-void __cdecl InitHkClass_hkxAnimatedQuaternion_5() {
+void __cdecl InitHkClass_hkxAnimatedQuaternion_10() {
     f3_00d37f60::DAT_011258cc.FUN_009b08a0(&f3_00d37f60::DAT_00e44b40, 0, 0, 0, 0, 0, 0, &f3_00d37f60::DAT_00fe6600, 1, 0, 0, 0);
 }
 
@@ -32521,7 +32521,7 @@ void InitHkClass_hkMoppCodeCodeInfo_4()
 
 // @f3 0x00d3c780
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbPoweredRagdollControlsModifier.
-// InitHkClass_hkbPoweredRagdollControlsModifier_6 builds the reflection record for hkbPoweredRagdollControlsModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbPoweredRagdollControlsModifier_11 builds the reflection record for hkbPoweredRagdollControlsModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c780 {
@@ -32542,7 +32542,7 @@ extern char DAT_00feee84[];
 
 }
 
-void InitHkClass_hkbPoweredRagdollControlsModifier_6()
+void InitHkClass_hkbPoweredRagdollControlsModifier_11()
 {
     f3m_00d3c780::DAT_01129e44.FUN_009b08a0("hkbPoweredRagdollControlsModifier", &f3m_00d3c780::DAT_01129a84, 0,
         0, 0, 0, 0, f3m_00d3c780::DAT_00feee84, 2, 0, 0, 0);
@@ -32635,7 +32635,7 @@ extern char DAT_00e44abc[];
 extern char DAT_00ff00a0[];
 }
 
-void __cdecl InitHkClass_hkAabb_6()
+void __cdecl InitHkClass_hkAabb_11()
 {
     f3m_00d3d1b0::DAT_0112a834.FUN_009b08a0(f3m_00d3d1b0::DAT_00e44abc, 0, 0, 0, 0, 0, 0, f3m_00d3d1b0::DAT_00ff00a0, 2, 0, 0, 0);
 }
@@ -32670,7 +32670,7 @@ extern char DAT_00e5cab8;
 extern char DAT_00fec360;
 }
 
-void __cdecl InitHkClass_hkbVariableInfo_5() {
+void __cdecl InitHkClass_hkbVariableInfo_10() {
     f3_00d37a70::DAT_0112541c.FUN_009b08a0(&f3_00d37a70::DAT_00e44028, 0, 0, 0, 0, &f3_00d37a70::DAT_00e5cab8, 1, &f3_00d37a70::DAT_00fec360, 2, 0, 0, 0);
 }
 
@@ -32707,7 +32707,7 @@ void InitHkClass_hkWorldCinfo_5()
 
 // @f3 0x00d3c7e0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbRagdollForceModifier.
-// InitHkClass_hkbRagdollForceModifier_6 builds the reflection record for hkbRagdollForceModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbRagdollForceModifier_11 builds the reflection record for hkbRagdollForceModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c7e0 {
@@ -32728,7 +32728,7 @@ extern char DAT_00feef78[];
 
 }
 
-void InitHkClass_hkbRagdollForceModifier_6()
+void InitHkClass_hkbRagdollForceModifier_11()
 {
     f3m_00d3c7e0::DAT_01129ea4.FUN_009b08a0("hkbRagdollForceModifier", &f3m_00d3c7e0::DAT_01129a84, 0,
         0, 0, 0, 0, f3m_00d3c7e0::DAT_00feef78, 1, 0, 0, 0);
@@ -32775,14 +32775,14 @@ extern char DAT_00e5eb3c[];
 extern char DAT_00ff5fe0[];
 }
 
-void __cdecl InitHkClass_hkMonitorStreamFrameInfo_6()
+void __cdecl InitHkClass_hkMonitorStreamFrameInfo_11()
 {
     f3m_00d3d150::DAT_0112a7d4.FUN_009b08a0(f3m_00d3d150::DAT_00e44a30, 0, 0, 0, 0, f3m_00d3d150::DAT_00e5eb3c, 1, f3m_00d3d150::DAT_00ff5fe0, 9, 0, 0, 0);
 }
 
 // @f3 0x00d373d0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbRagdollForceModifier.
-// InitHkClass_hkbRagdollForceModifier_5 builds the reflection record for hkbRagdollForceModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbRagdollForceModifier_10 builds the reflection record for hkbRagdollForceModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d373d0 {
@@ -32803,7 +32803,7 @@ extern char DAT_00fe53b0[];
 
 }
 
-void InitHkClass_hkbRagdollForceModifier_5()
+void InitHkClass_hkbRagdollForceModifier_10()
 {
     f3m_00d373d0::DAT_01124dbc.FUN_009b08a0("hkbRagdollForceModifier", &f3m_00d373d0::DAT_0112499c, 0,
         0, 0, 0, 0, f3m_00d373d0::DAT_00fe53b0, 1, 0, 0, 0);
@@ -32837,14 +32837,14 @@ extern char DAT_00e44978[];
 extern char DAT_00feffd4[];
 }
 
-void __cdecl InitHkClass_hkBitField_6()
+void __cdecl InitHkClass_hkBitField_11()
 {
     f3m_00d3d0b0::DAT_0112a744.FUN_009b08a0(f3m_00d3d0b0::DAT_00e44978, 0, 0, 0, 0, 0, 0, f3m_00d3d0b0::DAT_00feffd4, 2, 0, 0, 0);
 }
 
 // @f3 0x00d37400
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbRigidBodyRagdollControlData.
-// InitHkClass_hkbRigidBodyRagdollControlData_5 builds the reflection record for hkbRigidBodyRagdollControlData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbRigidBodyRagdollControlData_10 builds the reflection record for hkbRigidBodyRagdollControlData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37400 {
@@ -32864,7 +32864,7 @@ extern char DAT_00fe53c8[];
 
 }
 
-void InitHkClass_hkbRigidBodyRagdollControlData_5()
+void InitHkClass_hkbRigidBodyRagdollControlData_10()
 {
     f3m_00d37400::DAT_01124dec.FUN_009b08a0("hkbRigidBodyRagdollControlData", 0, 0,
         0, 0, 0, 0, f3m_00d37400::DAT_00fe53c8, 13, 0, 0, 0);
@@ -32930,7 +32930,7 @@ void InitHkClass_hkPhantom_5()
 
 // @f3 0x00d37460
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbRigidBodyRagdollControlsModifier.
-// InitHkClass_hkbRigidBodyRagdollControlsModifier_5 builds the reflection record for hkbRigidBodyRagdollControlsModifier. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbRigidBodyRagdollControlsModifier_10 builds the reflection record for hkbRigidBodyRagdollControlsModifier. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37460 {
@@ -32951,7 +32951,7 @@ extern char DAT_00fe55a8[];
 
 }
 
-void InitHkClass_hkbRigidBodyRagdollControlsModifier_5()
+void InitHkClass_hkbRigidBodyRagdollControlsModifier_10()
 {
     f3m_00d37460::DAT_01124e4c.FUN_009b08a0("hkbRigidBodyRagdollControlsModifier", &f3m_00d37460::DAT_0112499c, 0,
         0, 0, 0, 0, f3m_00d37460::DAT_00fe55a8, 1, 0, 0, 0);
@@ -32970,7 +32970,7 @@ extern char DAT_00e5eae8[];
 extern char DAT_00ff5f20[];
 }
 
-void __cdecl InitHkClass_hkClassMember_6()
+void __cdecl InitHkClass_hkClassMember_11()
 {
     f3m_00d3d080::DAT_0112a714.FUN_009b08a0(f3m_00d3d080::DAT_00e44aac, 0, 0, 0, 0, f3m_00d3d080::DAT_00e5eae8, 3, f3m_00d3d080::DAT_00ff5f20, 8, 0, 0, 0);
 }
@@ -32987,14 +32987,14 @@ extern char DAT_00e44a8c[];
 extern char DAT_00feff98[];
 }
 
-void __cdecl InitHkClass_hkClassEnum_6()
+void __cdecl InitHkClass_hkClassEnum_11()
 {
     f3m_00d3d040::DAT_0112a6e4.FUN_009b08a0(f3m_00d3d040::DAT_00e44a8c, 0, 0, 0, 0, 0, 0, f3m_00d3d040::DAT_00feff98, 2, 0, 0, 0);
 }
 
 // @f3 0x00d3c8d0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbModifierSequence.
-// InitHkClass_hkbModifierSequence_6 builds the reflection record for hkbModifierSequence. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbModifierSequence_11 builds the reflection record for hkbModifierSequence. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c8d0 {
@@ -33015,7 +33015,7 @@ extern char DAT_00fef2a8[];
 
 }
 
-void InitHkClass_hkbModifierSequence_6()
+void InitHkClass_hkbModifierSequence_11()
 {
     f3m_00d3c8d0::DAT_01129f94.FUN_009b08a0("hkbModifierSequence", &f3m_00d3c8d0::DAT_01129a84, 0,
         0, 0, 0, 0, f3m_00d3c8d0::DAT_00fef2a8, 1, 0, 0, 0);
@@ -33052,7 +33052,7 @@ void InitHkClass_hkCachingShapePhantom_5()
 
 // @f3 0x00d374c0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbModifierSequence.
-// InitHkClass_hkbModifierSequence_5 builds the reflection record for hkbModifierSequence. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbModifierSequence_10 builds the reflection record for hkbModifierSequence. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d374c0 {
@@ -33073,7 +33073,7 @@ extern char DAT_00fe56e0[];
 
 }
 
-void InitHkClass_hkbModifierSequence_5()
+void InitHkClass_hkbModifierSequence_10()
 {
     f3m_00d374c0::DAT_01124eac.FUN_009b08a0("hkbModifierSequence", &f3m_00d374c0::DAT_0112499c, 0,
         0, 0, 0, 0, f3m_00d374c0::DAT_00fe56e0, 1, 0, 0, 0);
@@ -33081,7 +33081,7 @@ void InitHkClass_hkbModifierSequence_5()
 
 // @f3 0x00d3c900
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbNode.
-// InitHkClass_hkbNode_6 builds the reflection record for hkbNode. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbNode_11 builds the reflection record for hkbNode. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3c900 {
@@ -33103,7 +33103,7 @@ extern char DAT_00fef2c0[];
 
 }
 
-void InitHkClass_hkbNode_6()
+void InitHkClass_hkbNode_11()
 {
     f3m_00d3c900::DAT_01129fc4.FUN_009b08a0("hkbNode", &f3m_00d3c900::DAT_0112a654, 0,
         0, 0, f3m_00d3c900::DAT_00e5e7b8, 1, f3m_00d3c900::DAT_00fef2c0, 2, 0, 0, 0);
@@ -33121,7 +33121,7 @@ extern char DAT_00e44a7c[];
 extern char DAT_00feff68[];
 }
 
-void __cdecl InitHkClass_hkClassEnumItem_6()
+void __cdecl InitHkClass_hkClassEnumItem_11()
 {
     f3m_00d3d010::DAT_0112a6b4.FUN_009b08a0(f3m_00d3d010::DAT_00e44a7c, 0, 0, 0, 0, 0, 0, f3m_00d3d010::DAT_00feff68, 2, 0, 0, 0);
 }
@@ -33137,7 +33137,7 @@ extern char DAT_00e44b6c;
 extern char DAT_00fdc4dc;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedBool_4() {
+void __cdecl InitHkClass_hkxSparselyAnimatedBool_9() {
     f3_00d32a60::DAT_011206f4.FUN_009b08a0(&f3_00d32a60::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, &f3_00d32a60::DAT_00fdc4dc, 2, 0, 0, 0);
 }
 
@@ -33168,14 +33168,14 @@ extern char DAT_0112a624[];
 extern char DAT_00fefe90[];
 }
 
-void __cdecl InitHkClass_hkReferencedObject_6()
+void __cdecl InitHkClass_hkReferencedObject_11()
 {
     f3m_00d3cfb0::DAT_0112a654.FUN_009b08a0(f3m_00d3cfb0::DAT_00e44a4c, f3m_00d3cfb0::DAT_0112a624, 0, 0, 0, 0, 0, f3m_00d3cfb0::DAT_00fefe90, 2, 0, 0, 0);
 }
 
 // @f3 0x00d374f0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbNode.
-// InitHkClass_hkbNode_5 builds the reflection record for hkbNode. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbNode_10 builds the reflection record for hkbNode. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d374f0 {
@@ -33197,7 +33197,7 @@ extern char DAT_00fe56f8[];
 
 }
 
-void InitHkClass_hkbNode_5()
+void InitHkClass_hkbNode_10()
 {
     f3m_00d374f0::DAT_01124edc.FUN_009b08a0("hkbNode", &f3m_00d374f0::DAT_0112556c, 0,
         0, 0, f3m_00d374f0::DAT_00e5c8f8, 1, f3m_00d374f0::DAT_00fe56f8, 2, 0, 0, 0);
@@ -33263,7 +33263,7 @@ void InitHkClass_hkPhantom_4()
 
 // @f3 0x00d37580
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbProjectStringData.
-// InitHkClass_hkbProjectStringData_5 builds the reflection record for hkbProjectStringData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbProjectStringData_10 builds the reflection record for hkbProjectStringData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37580 {
@@ -33284,7 +33284,7 @@ extern char DAT_00fe5740[];
 
 }
 
-void InitHkClass_hkbProjectStringData_5()
+void InitHkClass_hkbProjectStringData_10()
 {
     f3m_00d37580::DAT_01124f6c.FUN_009b08a0("hkbProjectStringData", &f3m_00d37580::DAT_0112556c, 0,
         0, 0, 0, 0, f3m_00d37580::DAT_00fe5740, 7, 0, 0, 0);
@@ -33353,7 +33353,7 @@ class F3Init_00d37fd0
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, void* p5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkxAttribute_5()
+void __cdecl InitHkClass_hkxAttribute_10()
 {
     reinterpret_cast<F3Init_00d37fd0*>(&DAT_0112592c)->FUN_009b08a0(&DAT_00e31bd4, 0, 0, 0, 0, &DAT_00e5cd9c, 1, &DAT_00fe661c, 2, 0, 0, 0);
 }
@@ -33370,7 +33370,7 @@ extern Ctor009b08a0 DAT_0112a624;
 extern char DAT_00e34a5c[];
 }
 
-void __cdecl InitHkClass_hkBaseObject_6()
+void __cdecl InitHkClass_hkBaseObject_11()
 {
     f3m_00d3cf80::DAT_0112a624.FUN_009b08a0(f3m_00d3cf80::DAT_00e34a5c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -33404,7 +33404,7 @@ extern char DAT_00e5e93c[];
 extern char DAT_00fefe78[];
 }
 
-void __cdecl InitHkClass_hkbVariableSet_6()
+void __cdecl InitHkClass_hkbVariableSet_11()
 {
     f3m_00d3cf50::DAT_0112a5f4.FUN_009b08a0(f3m_00d3cf50::DAT_00e44068, f3m_00d3cf50::DAT_0112a654, 0, 0, 0, f3m_00d3cf50::DAT_00e5e93c, 1, f3m_00d3cf50::DAT_00fefe78, 1, 0, 0, 0);
 }
@@ -33440,7 +33440,7 @@ void InitHkClass_hkKeyframedRigidMotion_5()
 
 // @f3 0x00d3ca80
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbEventSequencedDataSequencedEvent.
-// InitHkClass_hkbEventSequencedDataSequencedEvent_6 builds the reflection record for hkbEventSequencedDataSequencedEvent. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbEventSequencedDataSequencedEvent_11 builds the reflection record for hkbEventSequencedDataSequencedEvent. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3ca80 {
@@ -33460,7 +33460,7 @@ extern char DAT_00fef4a0[];
 
 }
 
-void InitHkClass_hkbEventSequencedDataSequencedEvent_6()
+void InitHkClass_hkbEventSequencedDataSequencedEvent_11()
 {
     f3m_00d3ca80::DAT_0112a144.FUN_009b08a0("hkbEventSequencedDataSequencedEvent", 0, 0,
         0, 0, 0, 0, f3m_00d3ca80::DAT_00fef4a0, 2, 0, 0, 0);
@@ -33468,7 +33468,7 @@ void InitHkClass_hkbEventSequencedDataSequencedEvent_6()
 
 // @f3 0x00d3cab0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbEventSequencedData.
-// InitHkClass_hkbEventSequencedData_6 builds the reflection record for hkbEventSequencedData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbEventSequencedData_11 builds the reflection record for hkbEventSequencedData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3cab0 {
@@ -33489,7 +33489,7 @@ extern char DAT_00fef4d0[];
 
 }
 
-void InitHkClass_hkbEventSequencedData_6()
+void InitHkClass_hkbEventSequencedData_11()
 {
     f3m_00d3cab0::DAT_0112a174.FUN_009b08a0("hkbEventSequencedData", &f3m_00d3cab0::DAT_0112a114, 0,
         0, 0, 0, 0, f3m_00d3cab0::DAT_00fef4d0, 2, 0, 0, 0);
@@ -33497,7 +33497,7 @@ void InitHkClass_hkbEventSequencedData_6()
 
 // @f3 0x00d375b0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbProjectData.
-// InitHkClass_hkbProjectData_5 builds the reflection record for hkbProjectData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbProjectData_10 builds the reflection record for hkbProjectData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d375b0 {
@@ -33518,7 +33518,7 @@ extern char DAT_00fe57e8[];
 
 }
 
-void InitHkClass_hkbProjectData_5()
+void InitHkClass_hkbProjectData_10()
 {
     f3m_00d375b0::DAT_01124f9c.FUN_009b08a0("hkbProjectData", &f3m_00d375b0::DAT_0112556c, 0,
         0, 0, 0, 0, f3m_00d375b0::DAT_00fe57e8, 3, 0, 0, 0);
@@ -33535,7 +33535,7 @@ class F3Init_00d38660
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_5()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_10()
 {
     reinterpret_cast<F3Init_00d38660*>(&DAT_01125f8c)->FUN_009b08a0(&DAT_00e44db0, 0, 0, 0, 0, 0, 0, &DAT_00fe6f30, 8, 0, 0, 0);
 }
@@ -33572,7 +33572,7 @@ class F3Init_00d3ce60
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, void* p5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkbVariableInfo_6()
+void __cdecl InitHkClass_hkbVariableInfo_11()
 {
     reinterpret_cast<F3Init_00d3ce60*>(&DAT_0112a504)->FUN_009b08a0(&DAT_00e44028, 0, 0, 0, 0, &DAT_00e5e910, 1, &DAT_00ff5ef0, 2, 0, 0, 0);
 }
@@ -33590,7 +33590,7 @@ extern char DAT_00e44050[];
 extern char DAT_00fefe48[];
 }
 
-void __cdecl InitHkClass_hkbVariableSetVariable_6()
+void __cdecl InitHkClass_hkbVariableSetVariable_11()
 {
     f3m_00d3cf20::DAT_0112a5c4.FUN_009b08a0(f3m_00d3cf20::DAT_00e44050, 0, 0, 0, 0, 0, 0, f3m_00d3cf20::DAT_00fefe48, 2, 0, 0, 0);
 }
@@ -33614,7 +33614,7 @@ void __cdecl InitHkClass_hkFxHeightMapShapeRepHeightMapData_5()
 
 // @f3 0x00d37670
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbEventSequencedDataSequencedEvent.
-// InitHkClass_hkbEventSequencedDataSequencedEvent_5 builds the reflection record for hkbEventSequencedDataSequencedEvent. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbEventSequencedDataSequencedEvent_10 builds the reflection record for hkbEventSequencedDataSequencedEvent. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37670 {
@@ -33634,7 +33634,7 @@ extern char DAT_00fe5920[];
 
 }
 
-void InitHkClass_hkbEventSequencedDataSequencedEvent_5()
+void InitHkClass_hkbEventSequencedDataSequencedEvent_10()
 {
     f3m_00d37670::DAT_0112505c.FUN_009b08a0("hkbEventSequencedDataSequencedEvent", 0, 0,
         0, 0, 0, 0, f3m_00d37670::DAT_00fe5920, 2, 0, 0, 0);
@@ -33681,7 +33681,7 @@ extern char DAT_00e44038[];
 extern char DAT_00fefde8[];
 }
 
-void __cdecl InitHkClass_hkbVariableSetTarget_6()
+void __cdecl InitHkClass_hkbVariableSetTarget_11()
 {
     f3m_00d3cef0::DAT_0112a594.FUN_009b08a0(f3m_00d3cef0::DAT_00e44038, 0, 0, 0, 0, 0, 0, f3m_00d3cef0::DAT_00fefde8, 4, 0, 0, 0);
 }
@@ -33767,7 +33767,7 @@ void InitHkClass_hkSpatialRigidBodyDeactivatorSample_5()
 
 // @f3 0x00d37700
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbRealVariableSequencedData.
-// InitHkClass_hkbRealVariableSequencedData_5 builds the reflection record for hkbRealVariableSequencedData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbRealVariableSequencedData_10 builds the reflection record for hkbRealVariableSequencedData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37700 {
@@ -33788,7 +33788,7 @@ extern char DAT_00fe59b0[];
 
 }
 
-void InitHkClass_hkbRealVariableSequencedData_5()
+void InitHkClass_hkbRealVariableSequencedData_10()
 {
     f3m_00d37700::DAT_011250ec.FUN_009b08a0("hkbRealVariableSequencedData", &f3m_00d37700::DAT_0112502c, 0,
         0, 0, 0, 0, f3m_00d37700::DAT_00fe59b0, 3, 0, 0, 0);
@@ -33806,7 +33806,7 @@ extern char DAT_00e43ff0[];
 extern char DAT_00fefd68[];
 }
 
-void __cdecl InitHkClass_hkbVariableBindingSetBinding_6()
+void __cdecl InitHkClass_hkbVariableBindingSetBinding_11()
 {
     f3m_00d3ce90::DAT_0112a534.FUN_009b08a0(f3m_00d3ce90::DAT_00e43ff0, 0, 0, 0, 0, 0, 0, f3m_00d3ce90::DAT_00fefd68, 4, 0, 0, 0);
 }
@@ -33864,7 +33864,7 @@ void __cdecl InitHkClass_hkAngFrictionConstraintAtom_6() {
 
 // @f3 0x00d3cb70
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBoolVariableSequencedData.
-// InitHkClass_hkbBoolVariableSequencedData_6 builds the reflection record for hkbBoolVariableSequencedData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBoolVariableSequencedData_11 builds the reflection record for hkbBoolVariableSequencedData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3cb70 {
@@ -33885,7 +33885,7 @@ extern char DAT_00fef5a8[];
 
 }
 
-void InitHkClass_hkbBoolVariableSequencedData_6()
+void InitHkClass_hkbBoolVariableSequencedData_11()
 {
     f3m_00d3cb70::DAT_0112a234.FUN_009b08a0("hkbBoolVariableSequencedData", &f3m_00d3cb70::DAT_0112a114, 0,
         0, 0, 0, 0, f3m_00d3cb70::DAT_00fef5a8, 3, 0, 0, 0);
@@ -33921,7 +33921,7 @@ void InitHkClass_hkbBoolVariableSequencedDataBoolVariableSample_5()
 
 // @f3 0x00d3cbd0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbIntVariableSequencedData.
-// InitHkClass_hkbIntVariableSequencedData_6 builds the reflection record for hkbIntVariableSequencedData. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbIntVariableSequencedData_11 builds the reflection record for hkbIntVariableSequencedData. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3cbd0 {
@@ -33942,7 +33942,7 @@ extern char DAT_00fef620[];
 
 }
 
-void InitHkClass_hkbIntVariableSequencedData_6()
+void InitHkClass_hkbIntVariableSequencedData_11()
 {
     f3m_00d3cbd0::DAT_0112a294.FUN_009b08a0("hkbIntVariableSequencedData", &f3m_00d3cbd0::DAT_0112a114, 0,
         0, 0, 0, 0, f3m_00d3cbd0::DAT_00fef620, 3, 0, 0, 0);
@@ -33960,14 +33960,14 @@ extern char DAT_00e44078[];
 extern char DAT_00fefd50[];
 }
 
-void __cdecl InitHkClass_hkbVariableValue_6()
+void __cdecl InitHkClass_hkbVariableValue_11()
 {
     f3m_00d3ce20::DAT_0112a4d4.FUN_009b08a0(f3m_00d3ce20::DAT_00e44078, 0, 0, 0, 0, 0, 0, f3m_00d3ce20::DAT_00fefd50, 1, 0, 0, 0);
 }
 
 // @f3 0x00d3cc00
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbStateMachineTimeInterval.
-// InitHkClass_hkbStateMachineTimeInterval_6 builds the reflection record for hkbStateMachineTimeInterval. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbStateMachineTimeInterval_11 builds the reflection record for hkbStateMachineTimeInterval. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3cc00 {
@@ -33987,7 +33987,7 @@ extern char DAT_00fef668[];
 
 }
 
-void InitHkClass_hkbStateMachineTimeInterval_6()
+void InitHkClass_hkbStateMachineTimeInterval_11()
 {
     f3m_00d3cc00::DAT_0112a2c4.FUN_009b08a0("hkbStateMachineTimeInterval", 0, 0,
         0, 0, 0, 0, f3m_00d3cc00::DAT_00fef668, 4, 0, 0, 0);
@@ -34021,7 +34021,7 @@ extern char DAT_0112a654[];
 extern char DAT_00fefb88[];
 }
 
-void __cdecl InitHkClass_hkbDemoConfig_6()
+void __cdecl InitHkClass_hkbDemoConfig_11()
 {
     f3m_00d3cdf0::DAT_0112a4a4.FUN_009b08a0(f3m_00d3cdf0::DAT_00e31b1c, f3m_00d3cdf0::DAT_0112a654, 0, 0, 0, 0, 0, f3m_00d3cdf0::DAT_00fefb88, 19, 0, 0, 0);
 }
@@ -34036,7 +34036,7 @@ class F3Init_00d384b0
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkxEdgeSelectionChannel_5()
+void __cdecl InitHkClass_hkxEdgeSelectionChannel_10()
 {
     reinterpret_cast<F3Init_00d384b0*>(&DAT_01125ddc)->FUN_009b08a0(&DAT_00e44cc8, 0, 0, 0, 0, 0, 0, &DAT_00fe6c78, 1, 0, 0, 0);
 }
@@ -34053,7 +34053,7 @@ class F3Init_00d32850
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkMotionState_4()
+void __cdecl InitHkClass_hkMotionState_9()
 {
     reinterpret_cast<F3Init_00d32850*>(&DAT_01120514)->FUN_009b08a0(&DAT_00e44b08, 0, 0, 0, 0, 0, 0, &DAT_00fdc2b0, 11, 0, 0, 0);
 }
@@ -34135,7 +34135,7 @@ void InitHkClass_hkSpatialRigidBodyDeactivatorSample_4()
 
 // @f3 0x00d377f0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbStateMachineTimeInterval.
-// InitHkClass_hkbStateMachineTimeInterval_5 builds the reflection record for hkbStateMachineTimeInterval. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbStateMachineTimeInterval_10 builds the reflection record for hkbStateMachineTimeInterval. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d377f0 {
@@ -34155,7 +34155,7 @@ extern char DAT_00fe5af0[];
 
 }
 
-void InitHkClass_hkbStateMachineTimeInterval_5()
+void InitHkClass_hkbStateMachineTimeInterval_10()
 {
     f3m_00d377f0::DAT_011251dc.FUN_009b08a0("hkbStateMachineTimeInterval", 0, 0,
         0, 0, 0, 0, f3m_00d377f0::DAT_00fe5af0, 4, 0, 0, 0);
@@ -34171,7 +34171,7 @@ class F3Init_00d37b90
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkBaseObject_5()
+void __cdecl InitHkClass_hkBaseObject_10()
 {
     reinterpret_cast<F3Init_00d37b90*>(&DAT_0112553c)->FUN_009b08a0(&DAT_00e34a5c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34217,7 +34217,7 @@ extern char DAT_00e440c4[];
 extern char DAT_00fefb40[];
 }
 
-void __cdecl InitHkClass_hkbDemoConfigStickVariableInfo_6()
+void __cdecl InitHkClass_hkbDemoConfigStickVariableInfo_11()
 {
     f3m_00d3cdc0::DAT_0112a474.FUN_009b08a0(f3m_00d3cdc0::DAT_00e440c4, 0, 0, 0, 0, 0, 0, f3m_00d3cdc0::DAT_00fefb40, 3, 0, 0, 0);
 }
@@ -34233,7 +34233,7 @@ extern char DAT_00e44e10;
 extern char DAT_00fdd060;
 }
 
-void __cdecl InitHkClass_hkPackfileHeader_4() {
+void __cdecl InitHkClass_hkPackfileHeader_9() {
     f3_00d33120::DAT_01120d84.FUN_009b08a0(&f3_00d33120::DAT_00e44e10, 0, 0, 0, 0, 0, 0, &f3_00d33120::DAT_00fdd060, 11, 0, 0, 0);
 }
 
@@ -34285,7 +34285,7 @@ extern char DAT_00e440a8[];
 extern char DAT_00fefac8[];
 }
 
-void __cdecl InitHkClass_hkbDemoConfigTerrainInfo_6()
+void __cdecl InitHkClass_hkbDemoConfigTerrainInfo_11()
 {
     f3m_00d3cd90::DAT_0112a444.FUN_009b08a0(f3m_00d3cd90::DAT_00e440a8, 0, 0, 0, 0, 0, 0, f3m_00d3cd90::DAT_00fefac8, 5, 0, 0, 0);
 }
@@ -34320,7 +34320,7 @@ void InitHkClass_hkEntitySmallArraySerializeOverrideType_5()
 
 // @f3 0x00d3cc90
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbStateMachineStateInfo.
-// InitHkClass_hkbStateMachineStateInfo_6 builds the reflection record for hkbStateMachineStateInfo. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbStateMachineStateInfo_11 builds the reflection record for hkbStateMachineStateInfo. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d3cc90 {
@@ -34340,7 +34340,7 @@ extern char DAT_00fef7d8[];
 
 }
 
-void InitHkClass_hkbStateMachineStateInfo_6()
+void InitHkClass_hkbStateMachineStateInfo_11()
 {
     f3m_00d3cc90::DAT_0112a354.FUN_009b08a0("hkbStateMachineStateInfo", 0, 0,
         0, 0, 0, 0, f3m_00d3cc90::DAT_00fef7d8, 5, 0, 0, 0);
@@ -34348,7 +34348,7 @@ void InitHkClass_hkbStateMachineStateInfo_6()
 
 // @f3 0x00d37850
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbStateMachineActiveTransitionInfo.
-// InitHkClass_hkbStateMachineActiveTransitionInfo_5 builds the reflection record for hkbStateMachineActiveTransitionInfo. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbStateMachineActiveTransitionInfo_10 builds the reflection record for hkbStateMachineActiveTransitionInfo. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37850 {
@@ -34368,7 +34368,7 @@ extern char DAT_00fe5c10[];
 
 }
 
-void InitHkClass_hkbStateMachineActiveTransitionInfo_5()
+void InitHkClass_hkbStateMachineActiveTransitionInfo_10()
 {
     f3m_00d37850::DAT_0112523c.FUN_009b08a0("hkbStateMachineActiveTransitionInfo", 0, 0,
         0, 0, 0, 0, f3m_00d37850::DAT_00fe5c10, 3, 0, 0, 0);
@@ -34445,7 +34445,7 @@ void __cdecl InitHkClass_hkGenericConstraintDataScheme_6()
 
 // @f3 0x00d37880
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbStateMachineStateInfo.
-// InitHkClass_hkbStateMachineStateInfo_5 builds the reflection record for hkbStateMachineStateInfo. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbStateMachineStateInfo_10 builds the reflection record for hkbStateMachineStateInfo. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37880 {
@@ -34465,7 +34465,7 @@ extern char DAT_00fe5c58[];
 
 }
 
-void InitHkClass_hkbStateMachineStateInfo_5()
+void InitHkClass_hkbStateMachineStateInfo_10()
 {
     f3m_00d37880::DAT_0112526c.FUN_009b08a0("hkbStateMachineStateInfo", 0, 0,
         0, 0, 0, 0, f3m_00d37880::DAT_00fe5c58, 6, 0, 0, 0);
@@ -34500,7 +34500,7 @@ extern char DAT_00e43c2c[];
 extern char DAT_0112a654[];
 }
 
-void __cdecl InitHkClass_hkbSequencedData_6()
+void __cdecl InitHkClass_hkbSequencedData_11()
 {
     f3m_00d3ca50::DAT_0112a114.FUN_009b08a0(f3m_00d3ca50::DAT_00e43c2c, f3m_00d3ca50::DAT_0112a654, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34582,7 +34582,7 @@ class F3Init_00d36d40
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, void* p5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkbGeneratorOutput_5()
+void __cdecl InitHkClass_hkbGeneratorOutput_10()
 {
     reinterpret_cast<F3Init_00d36d40*>(&DAT_0112478c)->FUN_009b08a0(&DAT_00e43660, 0, 0, 0, 0, &DAT_00e5c6e0, 1, &DAT_00fe4768, 5, 0, 0, 0);
 }
@@ -34648,7 +34648,7 @@ void InitHkClass_hkPositionConstraintMotor_5()
 
 // @f3 0x00d37940
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbBlendingTransitionEffect.
-// InitHkClass_hkbBlendingTransitionEffect_5 builds the reflection record for hkbBlendingTransitionEffect. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbBlendingTransitionEffect_10 builds the reflection record for hkbBlendingTransitionEffect. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37940 {
@@ -34670,7 +34670,7 @@ extern char DAT_00fec240[];
 
 }
 
-void InitHkClass_hkbBlendingTransitionEffect_5()
+void InitHkClass_hkbBlendingTransitionEffect_10()
 {
     f3m_00d37940::DAT_011252fc.FUN_009b08a0("hkbBlendingTransitionEffect", &f3m_00d37940::DAT_011252cc, 0,
         0, 0, f3m_00d37940::DAT_00e5ca60, 2, f3m_00d37940::DAT_00fec240, 12, 0, 0, 0);
@@ -34688,7 +34688,7 @@ extern char DAT_00e43bbc[];
 extern char DAT_0112a654[];
 }
 
-void __cdecl InitHkClass_hkbPredicate_6()
+void __cdecl InitHkClass_hkbPredicate_11()
 {
     f3m_00d3c930::DAT_01129ff4.FUN_009b08a0(f3m_00d3c930::DAT_00e43bbc, f3m_00d3c930::DAT_0112a654, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34704,7 +34704,7 @@ class F3Init_00d37520
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkbPredicate_5()
+void __cdecl InitHkClass_hkbPredicate_10()
 {
     reinterpret_cast<F3Init_00d37520*>(&DAT_01124f0c)->FUN_009b08a0(&DAT_00e43bbc, &DAT_0112556c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34776,7 +34776,7 @@ extern char DAT_00fef0c8[];
 extern char DAT_00e5e780[];
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_6()
+void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_11()
 {
     f3m_00d3c840::DAT_01129f04.FUN_009b08a0(f3m_00d3c840::DAT_00e43b34, f3m_00d3c840::DAT_01129a84, 0, 0, 0, 0, 0, f3m_00d3c840::DAT_00fef0c8, 7, f3m_00d3c840::DAT_00e5e780, 0, 0);
 }
@@ -34811,7 +34811,7 @@ void InitHkClass_hkEntitySmallArraySerializeOverrideType_4()
 
 // @f3 0x00d37970
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbDemoConfigCharacterInfo.
-// InitHkClass_hkbDemoConfigCharacterInfo_5 builds the reflection record for hkbDemoConfigCharacterInfo. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbDemoConfigCharacterInfo_10 builds the reflection record for hkbDemoConfigCharacterInfo. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37970 {
@@ -34832,7 +34832,7 @@ extern char DAT_00fe5cf0[];
 
 }
 
-void InitHkClass_hkbDemoConfigCharacterInfo_5()
+void InitHkClass_hkbDemoConfigCharacterInfo_10()
 {
     f3m_00d37970::DAT_0112532c.FUN_009b08a0("hkbDemoConfigCharacterInfo", &f3m_00d37970::DAT_0112556c, 0,
         0, 0, 0, 0, f3m_00d37970::DAT_00fe5cf0, 9, 0, 0, 0);
@@ -34997,7 +34997,7 @@ extern char DAT_00feeac0[];
 extern char DAT_00e5e71c[];
 }
 
-void __cdecl InitHkClass_hkbGetUpModifier_6()
+void __cdecl InitHkClass_hkbGetUpModifier_11()
 {
     f3m_00d3c5c0::DAT_01129c94.FUN_009b08a0(f3m_00d3c5c0::DAT_00e31a98, f3m_00d3c5c0::DAT_01129a84, 0, 0, 0, 0, 0, f3m_00d3c5c0::DAT_00feeac0, 4, f3m_00d3c5c0::DAT_00e5e71c, 0, 0);
 }
@@ -35144,7 +35144,7 @@ void __cdecl InitHkClass_hkVehicleDriverInput_4()
 
 // @f3 0x00d37a00
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbDemoConfig.
-// InitHkClass_hkbDemoConfig_5 builds the reflection record for hkbDemoConfig. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbDemoConfig_10 builds the reflection record for hkbDemoConfig. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37a00 {
@@ -35165,7 +35165,7 @@ extern char DAT_00fe5e88[];
 
 }
 
-void InitHkClass_hkbDemoConfig_5()
+void InitHkClass_hkbDemoConfig_10()
 {
     f3m_00d37a00::DAT_011253bc.FUN_009b08a0("hkbDemoConfig", &f3m_00d37a00::DAT_0112556c, 0,
         0, 0, 0, 0, f3m_00d37a00::DAT_00fe5e88, 19, 0, 0, 0);
@@ -35183,7 +35183,7 @@ class F3Init_00d37ad0
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkbVariableBindingSet_5()
+void __cdecl InitHkClass_hkbVariableBindingSet_10()
 {
     reinterpret_cast<F3Init_00d37ad0*>(&DAT_0112547c)->FUN_009b08a0(&DAT_00e44010, &DAT_0112556c, 0, 0, 0, 0, 0, &DAT_00fe60d0, 1, 0, 0, 0);
 }
@@ -35219,7 +35219,7 @@ extern char DAT_00e4390c[];
 extern char DAT_01129fc4[];
 }
 
-void __cdecl InitHkClass_hkbModifier_6()
+void __cdecl InitHkClass_hkbModifier_11()
 {
     f3m_00d3c3b0::DAT_01129a84.FUN_009b08a0(f3m_00d3c3b0::DAT_00e4390c, f3m_00d3c3b0::DAT_01129fc4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35411,7 +35411,7 @@ extern char DAT_00fee3f0[];
 extern char DAT_00e5e5b4[];
 }
 
-void __cdecl InitHkClass_hkbBinaryBlenderGenerator_6()
+void __cdecl InitHkClass_hkbBinaryBlenderGenerator_11()
 {
     f3m_00d3c1b0::DAT_011298d4.FUN_009b08a0(f3m_00d3c1b0::DAT_00e43694, f3m_00d3c1b0::DAT_01129814, 0, 0, 0, 0, 0, f3m_00d3c1b0::DAT_00fee3f0, 7, f3m_00d3c1b0::DAT_00e5e5b4, 0, 0);
 }
@@ -35535,7 +35535,7 @@ void __cdecl InitHkClass_hkThinBoxMotion_4()
 
 // @f3 0x00d37aa0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbVariableBindingSetBinding.
-// InitHkClass_hkbVariableBindingSetBinding_5 builds the reflection record for hkbVariableBindingSetBinding. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbVariableBindingSetBinding_10 builds the reflection record for hkbVariableBindingSetBinding. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37aa0 {
@@ -35555,7 +35555,7 @@ extern char DAT_00fe6070[];
 
 }
 
-void InitHkClass_hkbVariableBindingSetBinding_5()
+void InitHkClass_hkbVariableBindingSetBinding_10()
 {
     f3m_00d37aa0::DAT_0112544c.FUN_009b08a0("hkbVariableBindingSetBinding", 0, 0,
         0, 0, 0, 0, f3m_00d37aa0::DAT_00fe6070, 4, 0, 0, 0);
@@ -35729,7 +35729,7 @@ extern char DAT_00e44c60;
 extern char DAT_00fdc860;
 }
 
-void __cdecl InitHkClass_hkxTextureFile_4() {
+void __cdecl InitHkClass_hkxTextureFile_9() {
     f3_00d32d20::DAT_01120994.FUN_009b08a0(&f3_00d32d20::DAT_00e44c60, 0, 0, 0, 0, 0, 0, &f3_00d32d20::DAT_00fdc860, 1, 0, 0, 0);
 }
 
@@ -35753,7 +35753,7 @@ void __cdecl InitHkClass_hkLinMotorConstraintAtom_4()
 
 // @f3 0x00d37b30
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbVariableSetVariable.
-// InitHkClass_hkbVariableSetVariable_5 builds the reflection record for hkbVariableSetVariable. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbVariableSetVariable_10 builds the reflection record for hkbVariableSetVariable. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37b30 {
@@ -35773,7 +35773,7 @@ extern char DAT_00fe6148[];
 
 }
 
-void InitHkClass_hkbVariableSetVariable_5()
+void InitHkClass_hkbVariableSetVariable_10()
 {
     f3m_00d37b30::DAT_011254dc.FUN_009b08a0("hkbVariableSetVariable", 0, 0,
         0, 0, 0, 0, f3m_00d37b30::DAT_00fe6148, 2, 0, 0, 0);
@@ -35781,7 +35781,7 @@ void InitHkClass_hkbVariableSetVariable_5()
 
 // @f3 0x00d37b60
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkbVariableSet.
-// InitHkClass_hkbVariableSet_5 builds the reflection record for hkbVariableSet. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkbVariableSet_10 builds the reflection record for hkbVariableSet. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37b60 {
@@ -35803,7 +35803,7 @@ extern char DAT_00fe6178[];
 
 }
 
-void InitHkClass_hkbVariableSet_5()
+void InitHkClass_hkbVariableSet_10()
 {
     f3m_00d37b60::DAT_0112550c.FUN_009b08a0("hkbVariableSet", &f3m_00d37b60::DAT_0112556c, 0,
         0, 0, f3m_00d37b60::DAT_00e5cae4, 1, f3m_00d37b60::DAT_00fe6178, 1, 0, 0, 0);
@@ -35889,7 +35889,7 @@ void __cdecl InitHkClass_hkFxMoppShapeRepTriangle_4() {
 
 // @f3 0x00d37bc0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkReferencedObject.
-// InitHkClass_hkReferencedObject_5 builds the reflection record for hkReferencedObject. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkReferencedObject_10 builds the reflection record for hkReferencedObject. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37bc0 {
@@ -35910,7 +35910,7 @@ extern char DAT_00fe6190[];
 
 }
 
-void InitHkClass_hkReferencedObject_5()
+void InitHkClass_hkReferencedObject_10()
 {
     f3m_00d37bc0::DAT_0112556c.FUN_009b08a0("hkReferencedObject", &f3m_00d37bc0::DAT_0112553c, 0,
         0, 0, 0, 0, f3m_00d37bc0::DAT_00fe6190, 2, 0, 0, 0);
@@ -35979,7 +35979,7 @@ extern char DAT_00e31c14;
 extern char DAT_00fdd288;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainer_4() {
+void __cdecl InitHkClass_hkRootLevelContainer_9() {
     f3_00d331b0::DAT_01120e14.FUN_009b08a0(&f3_00d331b0::DAT_00e31c14, 0, 0, 0, 0, 0, 0, &f3_00d331b0::DAT_00fdd288, 1, 0, 0, 0);
 }
 
@@ -36072,7 +36072,7 @@ extern char DAT_00fe6958;
 extern char DAT_0112598c;
 }
 
-void __cdecl InitHkClass_hkxMaterial_5() {
+void __cdecl InitHkClass_hkxMaterial_10() {
     f3_00d382b0::DAT_01125bfc.FUN_009b08a0(&f3_00d382b0::DAT_00e31be4, &f3_00d382b0::DAT_0112598c, 0, 0, 0, &f3_00d382b0::DAT_00e5ce0c, 1, &f3_00d382b0::DAT_00fe6958, 8, 0, 0, 0);
 }
 
@@ -36293,7 +36293,7 @@ void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_6()
 
 // @f3 0x00d37cc0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkBitField.
-// InitHkClass_hkBitField_5 builds the reflection record for hkBitField. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkBitField_10 builds the reflection record for hkBitField. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37cc0 {
@@ -36313,7 +36313,7 @@ extern char DAT_00fe62d8[];
 
 }
 
-void InitHkClass_hkBitField_5()
+void InitHkClass_hkBitField_10()
 {
     f3m_00d37cc0::DAT_0112565c.FUN_009b08a0("hkBitField", 0, 0,
         0, 0, 0, 0, f3m_00d37cc0::DAT_00fe62d8, 2, 0, 0, 0);
@@ -36365,7 +36365,7 @@ void InitHkClass_hkBreakableConstraintData_5()
 
 // @f3 0x00d37cf0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkMonitorStreamStringMapStringMap.
-// InitHkClass_hkMonitorStreamStringMapStringMap_5 builds the reflection record for hkMonitorStreamStringMapStringMap. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkMonitorStreamStringMapStringMap_10 builds the reflection record for hkMonitorStreamStringMapStringMap. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37cf0 {
@@ -36385,7 +36385,7 @@ extern char DAT_00fe6308[];
 
 }
 
-void InitHkClass_hkMonitorStreamStringMapStringMap_5()
+void InitHkClass_hkMonitorStreamStringMapStringMap_10()
 {
     f3m_00d37cf0::DAT_0112568c.FUN_009b08a0("hkMonitorStreamStringMapStringMap", 0, 0,
         0, 0, 0, 0, f3m_00d37cf0::DAT_00fe6308, 2, 0, 0, 0);
@@ -36614,7 +36614,7 @@ void InitHkClass_hkBreakableConstraintData_4()
 
 // @f3 0x00d37df0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkContactPoint.
-// InitHkClass_hkContactPoint_5 builds the reflection record for hkContactPoint. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkContactPoint_10 builds the reflection record for hkContactPoint. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37df0 {
@@ -36634,7 +36634,7 @@ extern char DAT_00fe63d8[];
 
 }
 
-void InitHkClass_hkContactPoint_5()
+void InitHkClass_hkContactPoint_10()
 {
     f3m_00d37df0::DAT_0112577c.FUN_009b08a0("hkContactPoint", 0, 0,
         0, 0, 0, 0, f3m_00d37df0::DAT_00fe63d8, 2, 0, 0, 0);
@@ -36669,7 +36669,7 @@ class F3Init_00d32df0
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkxMesh_4()
+void __cdecl InitHkClass_hkxMesh_9()
 {
     reinterpret_cast<F3Init_00d32df0*>(&DAT_01120a54)->FUN_009b08a0(&DAT_00e31b98, 0, 0, 0, 0, 0, 0, &DAT_00fdc8dc, 2, 0, 0, 0);
 }
@@ -36705,7 +36705,7 @@ class F3Init_00d32dc0
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkxMeshUserChannelInfo_4()
+void __cdecl InitHkClass_hkxMeshUserChannelInfo_9()
 {
     reinterpret_cast<F3Init_00d32dc0*>(&DAT_01120a24)->FUN_009b08a0(&DAT_00e31b70, &DAT_011206c4, 0, 0, 0, 0, 0, &DAT_00fdc8ac, 2, 0, 0, 0);
 }
@@ -36740,7 +36740,7 @@ extern char DAT_00e44bb4;
 extern char DAT_00fe670c;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_5() {
+void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_10() {
     f3_00d380f0::DAT_01125a4c.FUN_009b08a0(&f3_00d380f0::DAT_00e44bb4, 0, 0, 0, 0, 0, 0, &f3_00d380f0::DAT_00fe670c, 1, 0, 0, 0);
 }
 
@@ -36764,7 +36764,7 @@ void __cdecl InitHkClass_hkDisableEntityCollisionFilter_5()
 
 // @f3 0x00d327f0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkContactPoint.
-// InitHkClass_hkContactPoint_4 builds the reflection record for hkContactPoint. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkContactPoint_9 builds the reflection record for hkContactPoint. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d327f0 {
@@ -36784,7 +36784,7 @@ extern char DAT_00fdc208[];
 
 }
 
-void InitHkClass_hkContactPoint_4()
+void InitHkClass_hkContactPoint_9()
 {
     f3m_00d327f0::DAT_011204b4.FUN_009b08a0("hkContactPoint", 0, 0,
         0, 0, 0, 0, f3m_00d327f0::DAT_00fdc208, 2, 0, 0, 0);
@@ -36819,7 +36819,7 @@ class F3Init_00d38030
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkxAttributeHolder_5()
+void __cdecl InitHkClass_hkxAttributeHolder_10()
 {
     reinterpret_cast<F3Init_00d38030*>(&DAT_0112598c)->FUN_009b08a0(&DAT_00e31b5c, 0, 0, 0, 0, 0, 0, &DAT_00fe667c, 1, 0, 0, 0);
 }
@@ -36855,7 +36855,7 @@ extern char DAT_00e31bf0;
 extern char DAT_00fdd240;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_4() {
+void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_9() {
     f3_00d33180::DAT_01120de4.FUN_009b08a0(&f3_00d33180::DAT_00e31bf0, 0, 0, 0, 0, 0, 0, &f3_00d33180::DAT_00fdd240, 3, 0, 0, 0);
 }
 
@@ -36993,7 +36993,7 @@ extern char DAT_00e44d30;
 extern char DAT_00fe6cd8;
 }
 
-void __cdecl InitHkClass_hkxVertexSelectionChannel_5() {
+void __cdecl InitHkClass_hkxVertexSelectionChannel_10() {
     f3_00d38570::DAT_01125e9c.FUN_009b08a0(&f3_00d38570::DAT_00e44d30, 0, 0, 0, 0, 0, 0, &f3_00d38570::DAT_00fe6cd8, 1, 0, 0, 0);
 }
 
@@ -37076,7 +37076,7 @@ void InitHkClass_hkStiffSpringConstraintData_4()
 
 // @f3 0x00d37e80
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkSphere.
-// InitHkClass_hkSphere_5 builds the reflection record for hkSphere. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkSphere_10 builds the reflection record for hkSphere. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37e80 {
@@ -37096,7 +37096,7 @@ extern char DAT_00fe6570[];
 
 }
 
-void InitHkClass_hkSphere_5()
+void InitHkClass_hkSphere_10()
 {
     f3m_00d37e80::DAT_0112580c.FUN_009b08a0("hkSphere", 0, 0,
         0, 0, 0, 0, f3m_00d37e80::DAT_00fe6570, 1, 0, 0, 0);
@@ -37104,7 +37104,7 @@ void InitHkClass_hkSphere_5()
 
 // @f3 0x00d32880
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkSphere.
-// InitHkClass_hkSphere_4 builds the reflection record for hkSphere. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkSphere_9 builds the reflection record for hkSphere. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d32880 {
@@ -37124,7 +37124,7 @@ extern char DAT_00fdc3b8[];
 
 }
 
-void InitHkClass_hkSphere_4()
+void InitHkClass_hkSphere_9()
 {
     f3m_00d32880::DAT_01120544.FUN_009b08a0("hkSphere", 0, 0,
         0, 0, 0, 0, f3m_00d32880::DAT_00fdc3b8, 1, 0, 0, 0);
@@ -37229,7 +37229,7 @@ extern char DAT_00e31b98;
 extern char DAT_00fe6a94;
 }
 
-void __cdecl InitHkClass_hkxMesh_5() {
+void __cdecl InitHkClass_hkxMesh_10() {
     f3_00d383f0::DAT_01125d1c.FUN_009b08a0(&f3_00d383f0::DAT_00e31b98, 0, 0, 0, 0, 0, 0, &f3_00d383f0::DAT_00fe6a94, 2, 0, 0, 0);
 }
 
@@ -37297,7 +37297,7 @@ class F3Init_00d37fa0
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkxAnimatedVector_5()
+void __cdecl InitHkClass_hkxAnimatedVector_10()
 {
     reinterpret_cast<F3Init_00d37fa0*>(&DAT_011258fc)->FUN_009b08a0(&DAT_00e44b58, 0, 0, 0, 0, 0, 0, &DAT_00fec588, 2, 0, 0, 0);
 }
@@ -37362,7 +37362,7 @@ void InitHkClass_hkPrismaticConstraintData_4()
 
 // @f3 0x00d37ef0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxAnimatedFloat.
-// InitHkClass_hkxAnimatedFloat_5 builds the reflection record for hkxAnimatedFloat. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxAnimatedFloat_10 builds the reflection record for hkxAnimatedFloat. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37ef0 {
@@ -37382,7 +37382,7 @@ extern char DAT_00fec528[];
 
 }
 
-void InitHkClass_hkxAnimatedFloat_5()
+void InitHkClass_hkxAnimatedFloat_10()
 {
     f3m_00d37ef0::DAT_0112586c.FUN_009b08a0("hkxAnimatedFloat", 0, 0,
         0, 0, 0, 0, f3m_00d37ef0::DAT_00fec528, 2, 0, 0, 0);
@@ -37390,7 +37390,7 @@ void InitHkClass_hkxAnimatedFloat_5()
 
 // @f3 0x00d37f30
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxAnimatedMatrix.
-// InitHkClass_hkxAnimatedMatrix_5 builds the reflection record for hkxAnimatedMatrix. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxAnimatedMatrix_10 builds the reflection record for hkxAnimatedMatrix. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d37f30 {
@@ -37410,7 +37410,7 @@ extern char DAT_00fec558[];
 
 }
 
-void InitHkClass_hkxAnimatedMatrix_5()
+void InitHkClass_hkxAnimatedMatrix_10()
 {
     f3m_00d37f30::DAT_0112589c.FUN_009b08a0("hkxAnimatedMatrix", 0, 0,
         0, 0, 0, 0, f3m_00d37f30::DAT_00fec558, 2, 0, 0, 0);
@@ -37445,7 +37445,7 @@ class F3Init_00d32c50
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, void* p5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkxLight_4()
+void __cdecl InitHkClass_hkxLight_9()
 {
     reinterpret_cast<F3Init_00d32c50*>(&DAT_011208d4)->FUN_009b08a0(&DAT_00e44c40, 0, 0, 0, 0, &DAT_00e5adc0, 1, &DAT_00fe27c8, 5, 0, 0, 0);
 }
@@ -37524,7 +37524,7 @@ void __cdecl InitHkClass_hkStabilizedBoxMotion_5()
 
 // @f3 0x00d32930
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxAnimatedMatrix.
-// InitHkClass_hkxAnimatedMatrix_4 builds the reflection record for hkxAnimatedMatrix. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxAnimatedMatrix_9 builds the reflection record for hkxAnimatedMatrix. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d32930 {
@@ -37544,7 +37544,7 @@ extern char DAT_00fe2768[];
 
 }
 
-void InitHkClass_hkxAnimatedMatrix_4()
+void InitHkClass_hkxAnimatedMatrix_9()
 {
     f3m_00d32930::DAT_011205d4.FUN_009b08a0("hkxAnimatedMatrix", 0, 0,
         0, 0, 0, 0, f3m_00d32930::DAT_00fe2768, 2, 0, 0, 0);
@@ -37552,7 +37552,7 @@ void InitHkClass_hkxAnimatedMatrix_4()
 
 // @f3 0x00d32960
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxAnimatedQuaternion.
-// InitHkClass_hkxAnimatedQuaternion_4 builds the reflection record for hkxAnimatedQuaternion. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxAnimatedQuaternion_9 builds the reflection record for hkxAnimatedQuaternion. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d32960 {
@@ -37572,7 +37572,7 @@ extern char DAT_00fdc448[];
 
 }
 
-void InitHkClass_hkxAnimatedQuaternion_4()
+void InitHkClass_hkxAnimatedQuaternion_9()
 {
     f3m_00d32960::DAT_01120604.FUN_009b08a0("hkxAnimatedQuaternion", 0, 0,
         0, 0, 0, 0, f3m_00d32960::DAT_00fdc448, 1, 0, 0, 0);
@@ -37580,7 +37580,7 @@ void InitHkClass_hkxAnimatedQuaternion_4()
 
 // @f3 0x00d32a00
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxAttributeGroup.
-// InitHkClass_hkxAttributeGroup_4 builds the reflection record for hkxAttributeGroup. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxAttributeGroup_9 builds the reflection record for hkxAttributeGroup. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d32a00 {
@@ -37600,7 +37600,7 @@ extern char DAT_00fdc494[];
 
 }
 
-void InitHkClass_hkxAttributeGroup_4()
+void InitHkClass_hkxAttributeGroup_9()
 {
     f3m_00d32a00::DAT_01120694.FUN_009b08a0("hkxAttributeGroup", 0, 0,
         0, 0, 0, 0, f3m_00d32a00::DAT_00fdc494, 2, 0, 0, 0);
@@ -37695,7 +37695,7 @@ class F3Init_00d32b50
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkxCamera_4()
+void __cdecl InitHkClass_hkxCamera_9()
 {
     reinterpret_cast<F3Init_00d32b50*>(&DAT_011207e4)->FUN_009b08a0(&DAT_00e44bf4, 0, 0, 0, 0, 0, 0, &DAT_00fdc5a0, 7, 0, 0, 0);
 }
@@ -37766,7 +37766,7 @@ void InitHkClass_hkConstraintInstance_5()
 
 // @f3 0x00d32a30
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxAttributeHolder.
-// InitHkClass_hkxAttributeHolder_4 builds the reflection record for hkxAttributeHolder. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxAttributeHolder_9 builds the reflection record for hkxAttributeHolder. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d32a30 {
@@ -37786,7 +37786,7 @@ extern char DAT_00fdc4c4[];
 
 }
 
-void InitHkClass_hkxAttributeHolder_4()
+void InitHkClass_hkxAttributeHolder_9()
 {
     f3m_00d32a30::DAT_011206c4.FUN_009b08a0("hkxAttributeHolder", 0, 0,
         0, 0, 0, 0, f3m_00d32a30::DAT_00fdc4c4, 1, 0, 0, 0);
@@ -37803,13 +37803,13 @@ extern char DAT_00e44ca8;
 extern char DAT_00fe6b28;
 }
 
-void __cdecl InitHkClass_hkxVertexBuffer_5() {
+void __cdecl InitHkClass_hkxVertexBuffer_10() {
     f3_00d38450::DAT_01125d7c.FUN_009b08a0(&f3_00d38450::DAT_00e44ca8, 0, 0, 0, 0, 0, 0, &f3_00d38450::DAT_00fe6b28, 2, 0, 0, 0);
 }
 
 // @f3 0x00d38060
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedBool.
-// InitHkClass_hkxSparselyAnimatedBool_5 builds the reflection record for hkxSparselyAnimatedBool. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxSparselyAnimatedBool_10 builds the reflection record for hkxSparselyAnimatedBool. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d38060 {
@@ -37829,7 +37829,7 @@ extern char DAT_00fe6694[];
 
 }
 
-void InitHkClass_hkxSparselyAnimatedBool_5()
+void InitHkClass_hkxSparselyAnimatedBool_10()
 {
     f3m_00d38060::DAT_011259bc.FUN_009b08a0("hkxSparselyAnimatedBool", 0, 0,
         0, 0, 0, 0, f3m_00d38060::DAT_00fe6694, 2, 0, 0, 0);
@@ -37837,7 +37837,7 @@ void InitHkClass_hkxSparselyAnimatedBool_5()
 
 // @f3 0x00d38090
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedEnum.
-// InitHkClass_hkxSparselyAnimatedEnum_5 builds the reflection record for hkxSparselyAnimatedEnum. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxSparselyAnimatedEnum_10 builds the reflection record for hkxSparselyAnimatedEnum. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d38090 {
@@ -37858,7 +37858,7 @@ extern char DAT_00fe66c4[];
 
 }
 
-void InitHkClass_hkxSparselyAnimatedEnum_5()
+void InitHkClass_hkxSparselyAnimatedEnum_10()
 {
     f3m_00d38090::DAT_011259ec.FUN_009b08a0("hkxSparselyAnimatedEnum", &f3m_00d38090::DAT_01125a1c, 0,
         0, 0, 0, 0, f3m_00d38090::DAT_00fe66c4, 1, 0, 0, 0);
@@ -37940,7 +37940,7 @@ void InitHkClass_hkProperty_5()
 
 // @f3 0x00d32ac0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedInt.
-// InitHkClass_hkxSparselyAnimatedInt_4 builds the reflection record for hkxSparselyAnimatedInt. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxSparselyAnimatedInt_9 builds the reflection record for hkxSparselyAnimatedInt. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d32ac0 {
@@ -37960,7 +37960,7 @@ extern char DAT_00fdc524[];
 
 }
 
-void InitHkClass_hkxSparselyAnimatedInt_4()
+void InitHkClass_hkxSparselyAnimatedInt_9()
 {
     f3m_00d32ac0::DAT_01120754.FUN_009b08a0("hkxSparselyAnimatedInt", 0, 0,
         0, 0, 0, 0, f3m_00d32ac0::DAT_00fdc524, 2, 0, 0, 0);
@@ -38008,7 +38008,7 @@ extern char DAT_00e44c18;
 extern char DAT_00fdc678;
 }
 
-void __cdecl InitHkClass_hkxEnvironment_4() {
+void __cdecl InitHkClass_hkxEnvironment_9() {
     f3_00d32bb0::DAT_01120844.FUN_009b08a0(&f3_00d32bb0::DAT_00e44c18, 0, 0, 0, 0, 0, 0, &f3_00d32bb0::DAT_00fdc678, 1, 0, 0, 0);
 }
 
@@ -38189,7 +38189,7 @@ extern char DAT_00e5f738[];
 extern char DAT_00ff6cb8[];
 }
 
-void __cdecl InitHkClass_hkMotion_5()
+void __cdecl InitHkClass_hkMotion_6()
 {
     f3m_00d3fe50::DAT_0112d2f4.FUN_009b08a0(f3m_00d3fe50::DAT_00e55c94, f3m_00d3fe50::DAT_0112a654, 0, 0, 0, f3m_00d3fe50::DAT_00e5f738, 1, f3m_00d3fe50::DAT_00ff6cb8, 8, 0, 0, 0);
 }
@@ -38206,7 +38206,7 @@ extern char DAT_00e5c9c8;
 extern char DAT_00fe5b50;
 }
 
-void __cdecl InitHkClass_hkbStateMachineTransitionInfo_5() {
+void __cdecl InitHkClass_hkbStateMachineTransitionInfo_10() {
     f3_00d37820::DAT_0112520c.FUN_009b08a0(&f3_00d37820::DAT_00e43d70, 0, 0, 0, 0, &f3_00d37820::DAT_00e5c9c8, 1, &f3_00d37820::DAT_00fe5b50, 8, 0, 0, 0);
 }
 
@@ -38338,7 +38338,7 @@ extern char DAT_00e44ce0;
 extern char DAT_00fdcad8;
 }
 
-void __cdecl InitHkClass_hkxTriangleSelectionChannel_4() {
+void __cdecl InitHkClass_hkxTriangleSelectionChannel_9() {
     f3_00d32ee0::DAT_01120b44.FUN_009b08a0(&f3_00d32ee0::DAT_00e44ce0, 0, 0, 0, 0, 0, 0, &f3_00d32ee0::DAT_00fdcad8, 1, 0, 0, 0);
 }
 
@@ -38370,7 +38370,7 @@ extern char DAT_00e44db0;
 extern char DAT_00fdcd78;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_4() {
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_9() {
     f3_00d33060::DAT_01120cc4.FUN_009b08a0(&f3_00d33060::DAT_00e44db0, 0, 0, 0, 0, 0, 0, &f3_00d33060::DAT_00fdcd78, 8, 0, 0, 0);
 }
 
@@ -38454,7 +38454,7 @@ extern char DAT_00e44d94;
 extern char DAT_00fdcca0;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_4() {
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_9() {
     f3_00d33030::DAT_01120c94.FUN_009b08a0(&f3_00d33030::DAT_00e44d94, 0, 0, 0, 0, 0, 0, &f3_00d33030::DAT_00fdcca0, 9, 0, 0, 0);
 }
 
@@ -38516,7 +38516,7 @@ extern char DAT_00e5aa70[];
 extern char DAT_00fe2570[];
 }
 
-void __cdecl InitHkClass_hkbVariableInfo_4()
+void __cdecl InitHkClass_hkbVariableInfo_9()
 {
     f3m_00d32470::DAT_01120154.FUN_009b08a0(f3m_00d32470::DAT_00e44028, 0, 0, 0, 0, f3m_00d32470::DAT_00e5aa70, 1, f3m_00d32470::DAT_00fe2570, 2, 0, 0, 0);
 }
@@ -38547,7 +38547,7 @@ extern char DAT_00e44a8c[];
 extern char DAT_00fdc0d0[];
 }
 
-void __cdecl InitHkClass_hkClassEnum_4()
+void __cdecl InitHkClass_hkClassEnum_9()
 {
     f3m_00d32650::DAT_01120334.FUN_009b08a0(f3m_00d32650::DAT_00e44a8c, 0, 0, 0, 0, 0, 0, f3m_00d32650::DAT_00fdc0d0, 2, 0, 0, 0);
 }
@@ -38564,7 +38564,7 @@ extern char DAT_00e44978[];
 extern char DAT_00fdc108[];
 }
 
-void __cdecl InitHkClass_hkBitField_4()
+void __cdecl InitHkClass_hkBitField_9()
 {
     f3m_00d326c0::DAT_01120394.FUN_009b08a0(f3m_00d326c0::DAT_00e44978, 0, 0, 0, 0, 0, 0, f3m_00d326c0::DAT_00fdc108, 2, 0, 0, 0);
 }
@@ -38581,7 +38581,7 @@ extern char DAT_00e449d0[];
 extern char DAT_00fdc168[];
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMap_4()
+void __cdecl InitHkClass_hkMonitorStreamStringMap_9()
 {
     f3m_00d32720::DAT_011203f4.FUN_009b08a0(f3m_00d32720::DAT_00e449d0, 0, 0, 0, 0, 0, 0, f3m_00d32720::DAT_00fdc168, 1, 0, 0, 0);
 }
@@ -38614,7 +38614,7 @@ extern char DAT_00e5acd4[];
 extern char DAT_00fe2660[];
 }
 
-void __cdecl InitHkClass_hkMonitorStreamFrameInfo_4()
+void __cdecl InitHkClass_hkMonitorStreamFrameInfo_9()
 {
     f3m_00d32760::DAT_01120424.FUN_009b08a0(f3m_00d32760::DAT_00e44a30, 0, 0, 0, 0, f3m_00d32760::DAT_00e5acd4, 1, f3m_00d32760::DAT_00fe2660, 9, 0, 0, 0);
 }
@@ -38683,7 +38683,7 @@ extern char DAT_00e5ae04[];
 extern char DAT_00fdc7a0[];
 }
 
-void __cdecl InitHkClass_hkxMaterial_4()
+void __cdecl InitHkClass_hkxMaterial_9()
 {
     f3m_00d32cb0::DAT_01120934.FUN_009b08a0(f3m_00d32cb0::DAT_00e31be4, f3m_00d32cb0::DAT_011206c4, 0, 0, 0, f3m_00d32cb0::DAT_00e5ae04, 1, f3m_00d32cb0::DAT_00fdc7a0, 8, 0, 0, 0);
 }
@@ -38735,7 +38735,7 @@ extern char DAT_00e5ae40[];
 extern char DAT_00fe2840[];
 }
 
-void __cdecl InitHkClass_hkxMaterialEffect_4()
+void __cdecl InitHkClass_hkxMaterialEffect_9()
 {
     f3m_00d32cf0::DAT_01120964.FUN_009b08a0(f3m_00d32cf0::DAT_00e44c4c, 0, 0, 0, 0, f3m_00d32cf0::DAT_00e5ae40, 1, f3m_00d32cf0::DAT_00fe2840, 3, 0, 0, 0);
 }
@@ -38786,7 +38786,7 @@ extern char DAT_00e44c70[];
 extern char DAT_00fdc878[];
 }
 
-void __cdecl InitHkClass_hkxTextureInplace_4()
+void __cdecl InitHkClass_hkxTextureInplace_9()
 {
     f3m_00d32d50::DAT_011209c4.FUN_009b08a0(f3m_00d32d50::DAT_00e44c70, 0, 0, 0, 0, 0, 0, f3m_00d32d50::DAT_00fdc878, 2, 0, 0, 0);
 }
@@ -38836,7 +38836,7 @@ extern char DAT_00e5ae7c[];
 extern char DAT_00fe2888[];
 }
 
-void __cdecl InitHkClass_hkxIndexBuffer_4()
+void __cdecl InitHkClass_hkxIndexBuffer_9()
 {
     f3m_00d32d90::DAT_011209f4.FUN_009b08a0(f3m_00d32d90::DAT_00e44c98, 0, 0, 0, 0, f3m_00d32d90::DAT_00e5ae7c, 1, f3m_00d32d90::DAT_00fe2888, 5, 0, 0, 0);
 }
@@ -38871,7 +38871,7 @@ extern char DAT_00e44ca8[];
 extern char DAT_00fdc970[];
 }
 
-void __cdecl InitHkClass_hkxVertexBuffer_4()
+void __cdecl InitHkClass_hkxVertexBuffer_9()
 {
     f3m_00d32e50::DAT_01120ab4.FUN_009b08a0(f3m_00d32e50::DAT_00e44ca8, 0, 0, 0, 0, 0, 0, f3m_00d32e50::DAT_00fdc970, 2, 0, 0, 0);
 }
@@ -38906,7 +38906,7 @@ extern char DAT_00e44cb8[];
 extern char DAT_00fdc9a0[];
 }
 
-void __cdecl InitHkClass_hkxVertexFormat_4()
+void __cdecl InitHkClass_hkxVertexFormat_9()
 {
     f3m_00d32e80::DAT_01120ae4.FUN_009b08a0(f3m_00d32e80::DAT_00e44cb8, 0, 0, 0, 0, 0, 0, f3m_00d32e80::DAT_00fdc9a0, 12, 0, 0, 0);
 }
@@ -38956,7 +38956,7 @@ extern char DAT_00e44d68[];
 extern char DAT_00fdcb50[];
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4C1T2_4()
+void __cdecl InitHkClass_hkxVertexP4N4C1T2_9()
 {
     f3m_00d32fd0::DAT_01120c34.FUN_009b08a0(f3m_00d32fd0::DAT_00e44d68, 0, 0, 0, 0, 0, 0, f3m_00d32fd0::DAT_00fdcb50, 6, 0, 0, 0);
 }
@@ -39007,7 +39007,7 @@ extern char DAT_00e44d7c[];
 extern char DAT_00fdcbe0[];
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_4()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_9()
 {
     f3m_00d33000::DAT_01120c64.FUN_009b08a0(f3m_00d33000::DAT_00e44d7c, 0, 0, 0, 0, 0, 0, f3m_00d33000::DAT_00fdcbe0, 8, 0, 0, 0);
 }
@@ -39058,7 +39058,7 @@ extern char DAT_00fdcee0[];
 extern char DAT_00e5ae90[];
 }
 
-void __cdecl InitHkClass_hkxScene_4()
+void __cdecl InitHkClass_hkxScene_9()
 {
     f3m_00d330c0::DAT_01120d24.FUN_009b08a0(f3m_00d330c0::DAT_00e44de0, 0, 0, 0, 0, 0, 0, f3m_00d330c0::DAT_00fdcee0, 12, f3m_00d330c0::DAT_00e5ae90, 0, 0);
 }
@@ -39075,7 +39075,7 @@ extern char DAT_00e5ce84;
 extern char DAT_00fec678;
 }
 
-void __cdecl InitHkClass_hkxIndexBuffer_5() {
+void __cdecl InitHkClass_hkxIndexBuffer_10() {
     f3_00d38390::DAT_01125cbc.FUN_009b08a0(&f3_00d38390::DAT_00e44c98, 0, 0, 0, 0, &f3_00d38390::DAT_00e5ce84, 1, &f3_00d38390::DAT_00fec678, 5, 0, 0, 0);
 }
 
@@ -39109,7 +39109,7 @@ extern char DAT_00e44e00[];
 extern char DAT_00fdd000[];
 }
 
-void __cdecl InitHkClass_hkxSkinBinding_4()
+void __cdecl InitHkClass_hkxSkinBinding_9()
 {
     f3m_00d330f0::DAT_01120d54.FUN_009b08a0(f3m_00d330f0::DAT_00e44e00, 0, 0, 0, 0, 0, 0, f3m_00d330f0::DAT_00fdd000, 4, 0, 0, 0);
 }
@@ -39356,7 +39356,7 @@ void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_4() {
 
 // @f3 0x00d38120
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedString.
-// InitHkClass_hkxSparselyAnimatedString_5 builds the reflection record for hkxSparselyAnimatedString. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxSparselyAnimatedString_10 builds the reflection record for hkxSparselyAnimatedString. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d38120 {
@@ -39376,7 +39376,7 @@ extern char DAT_00fe6724[];
 
 }
 
-void InitHkClass_hkxSparselyAnimatedString_5()
+void InitHkClass_hkxSparselyAnimatedString_10()
 {
     f3m_00d38120::DAT_01125a7c.FUN_009b08a0("hkxSparselyAnimatedString", 0, 0,
         0, 0, 0, 0, f3m_00d38120::DAT_00fe6724, 2, 0, 0, 0);
@@ -39412,7 +39412,7 @@ void InitHkClass_hkBallAndSocketConstraintDataAtoms_4()
 
 // @f3 0x00d32b80
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxEnvironmentVariable.
-// InitHkClass_hkxEnvironmentVariable_4 builds the reflection record for hkxEnvironmentVariable. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxEnvironmentVariable_9 builds the reflection record for hkxEnvironmentVariable. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d32b80 {
@@ -39432,7 +39432,7 @@ extern char DAT_00fdc648[];
 
 }
 
-void InitHkClass_hkxEnvironmentVariable_4()
+void InitHkClass_hkxEnvironmentVariable_9()
 {
     f3m_00d32b80::DAT_01120814.FUN_009b08a0("hkxEnvironmentVariable", 0, 0,
         0, 0, 0, 0, f3m_00d32b80::DAT_00fdc648, 2, 0, 0, 0);
@@ -39572,7 +39572,7 @@ void __cdecl InitHkClass_hkCollisionFilter_4()
 
 // @f3 0x00d32c80
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxMaterialTextureStage.
-// InitHkClass_hkxMaterialTextureStage_4 builds the reflection record for hkxMaterialTextureStage. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxMaterialTextureStage_9 builds the reflection record for hkxMaterialTextureStage. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d32c80 {
@@ -39592,7 +39592,7 @@ extern char DAT_00fdc76c[];
 
 }
 
-void InitHkClass_hkxMaterialTextureStage_4()
+void InitHkClass_hkxMaterialTextureStage_9()
 {
     f3m_00d32c80::DAT_01120904.FUN_009b08a0("hkxMaterialTextureStage", 0, 0,
         0, 0, 0, 0, f3m_00d32c80::DAT_00fdc76c, 2, 0, 0, 0);
@@ -39629,7 +39629,7 @@ void InitHkClass_hkArrayAction_4()
 
 // @f3 0x00d38210
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxNode.
-// InitHkClass_hkxNode_5 builds the reflection record for hkxNode. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxNode_10 builds the reflection record for hkxNode. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d38210 {
@@ -39650,7 +39650,7 @@ extern char DAT_00fe6878[];
 
 }
 
-void InitHkClass_hkxNode_5()
+void InitHkClass_hkxNode_10()
 {
     f3m_00d38210::DAT_01125b6c.FUN_009b08a0("hkxNode", &f3m_00d38210::DAT_0112598c, 0,
         0, 0, 0, 0, f3m_00d38210::DAT_00fe6878, 7, 0, 0, 0);
@@ -39744,7 +39744,7 @@ extern char DAT_00e5cc90;
 extern char DAT_00fec390;
 }
 
-void __cdecl InitHkClass_hkClassMember_5() {
+void __cdecl InitHkClass_hkClassMember_10() {
     f3_00d37c90::DAT_0112562c.FUN_009b08a0(&f3_00d37c90::DAT_00e44aac, 0, 0, 0, 0, &f3_00d37c90::DAT_00e5cc90, 3, &f3_00d37c90::DAT_00fec390, 8, 0, 0, 0);
 }
 
@@ -39843,7 +39843,7 @@ void InitHkClass_hkSoftContactModifierConstraintAtom_4()
 
 // @f3 0x00d384e0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxTriangleSelectionChannel.
-// InitHkClass_hkxTriangleSelectionChannel_5 builds the reflection record for hkxTriangleSelectionChannel. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxTriangleSelectionChannel_10 builds the reflection record for hkxTriangleSelectionChannel. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d384e0 {
@@ -39863,7 +39863,7 @@ extern char DAT_00fe6c90[];
 
 }
 
-void InitHkClass_hkxTriangleSelectionChannel_5()
+void InitHkClass_hkxTriangleSelectionChannel_10()
 {
     f3m_00d384e0::DAT_01125e0c.FUN_009b08a0("hkxTriangleSelectionChannel", 0, 0,
         0, 0, 0, 0, f3m_00d384e0::DAT_00fe6c90, 1, 0, 0, 0);
@@ -39871,7 +39871,7 @@ void InitHkClass_hkxTriangleSelectionChannel_5()
 
 // @f3 0x00d38540
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxVertexIntDataChannel.
-// InitHkClass_hkxVertexIntDataChannel_5 builds the reflection record for hkxVertexIntDataChannel. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxVertexIntDataChannel_10 builds the reflection record for hkxVertexIntDataChannel. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d38540 {
@@ -39891,7 +39891,7 @@ extern char DAT_00fe6cc0[];
 
 }
 
-void InitHkClass_hkxVertexIntDataChannel_5()
+void InitHkClass_hkxVertexIntDataChannel_10()
 {
     f3m_00d38540::DAT_01125e6c.FUN_009b08a0("hkxVertexIntDataChannel", 0, 0,
         0, 0, 0, 0, f3m_00d38540::DAT_00fe6cc0, 1, 0, 0, 0);
@@ -39969,7 +39969,7 @@ void __cdecl InitHkClass_hkSampledHeightFieldShape_5()
 
 // @f3 0x00d385a0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxVertexVectorDataChannel.
-// InitHkClass_hkxVertexVectorDataChannel_5 builds the reflection record for hkxVertexVectorDataChannel. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxVertexVectorDataChannel_10 builds the reflection record for hkxVertexVectorDataChannel. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d385a0 {
@@ -39989,7 +39989,7 @@ extern char DAT_00fe6cf0[];
 
 }
 
-void InitHkClass_hkxVertexVectorDataChannel_5()
+void InitHkClass_hkxVertexVectorDataChannel_10()
 {
     f3m_00d385a0::DAT_01125ecc.FUN_009b08a0("hkxVertexVectorDataChannel", 0, 0,
         0, 0, 0, 0, f3m_00d385a0::DAT_00fe6cf0, 1, 0, 0, 0);
@@ -40013,7 +40013,7 @@ void __cdecl InitHkClass_hkBoxShape_5() {
 
 // @f3 0x00d38600
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4T4B4C1T2.
-// InitHkClass_hkxVertexP4N4T4B4C1T2_5 builds the reflection record for hkxVertexP4N4T4B4C1T2. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxVertexP4N4T4B4C1T2_10 builds the reflection record for hkxVertexP4N4T4B4C1T2. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d38600 {
@@ -40033,7 +40033,7 @@ extern char DAT_00fe6d98[];
 
 }
 
-void InitHkClass_hkxVertexP4N4T4B4C1T2_5()
+void InitHkClass_hkxVertexP4N4T4B4C1T2_10()
 {
     f3m_00d38600::DAT_01125f2c.FUN_009b08a0("hkxVertexP4N4T4B4C1T2", 0, 0,
         0, 0, 0, 0, f3m_00d38600::DAT_00fe6d98, 8, 0, 0, 0);
@@ -40070,7 +40070,7 @@ void InitHkClass_hk2dAngConstraintAtom_4()
 
 // @f3 0x00d38690
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxVertexP4N4W4I4C1Q2.
-// InitHkClass_hkxVertexP4N4W4I4C1Q2_5 builds the reflection record for hkxVertexP4N4W4I4C1Q2. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkxVertexP4N4W4I4C1Q2_10 builds the reflection record for hkxVertexP4N4W4I4C1Q2. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d38690 {
@@ -40090,7 +40090,7 @@ extern char DAT_00fe6ff0[];
 
 }
 
-void InitHkClass_hkxVertexP4N4W4I4C1Q2_5()
+void InitHkClass_hkxVertexP4N4W4I4C1Q2_10()
 {
     f3m_00d38690::DAT_01125fbc.FUN_009b08a0("hkxVertexP4N4W4I4C1Q2", 0, 0,
         0, 0, 0, 0, f3m_00d38690::DAT_00fe6ff0, 7, 0, 0, 0);
@@ -40198,7 +40198,7 @@ void __cdecl InitHkClass_hkFastMeshShape_4() {
 
 // @f3 0x00d38780
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkRootLevelContainerNamedVariant.
-// InitHkClass_hkRootLevelContainerNamedVariant_5 builds the reflection record for hkRootLevelContainerNamedVariant. The callee at 0x009b08a0 is the record's constructor
+// InitHkClass_hkRootLevelContainerNamedVariant_10 builds the reflection record for hkRootLevelContainerNamedVariant. The callee at 0x009b08a0 is the record's constructor
 // (twelve stack arguments; it stores the name, parent, size, counts and tables, skips the interface table pointer
 // and clears the last field), called on the global record.
 namespace f3m_00d38780 {
@@ -40218,7 +40218,7 @@ extern char DAT_00fe73f8[];
 
 }
 
-void InitHkClass_hkRootLevelContainerNamedVariant_5()
+void InitHkClass_hkRootLevelContainerNamedVariant_10()
 {
     f3m_00d38780::DAT_011260ac.FUN_009b08a0("hkRootLevelContainerNamedVariant", 0, 0,
         0, 0, 0, 0, f3m_00d38780::DAT_00fe73f8, 3, 0, 0, 0);
@@ -41087,7 +41087,7 @@ extern char DAT_00e436b0;
 extern char DAT_011247ec;
 }
 
-void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_5() {
+void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_10() {
     f3_00d36dd0::DAT_0112481c.FUN_009b08a0(&f3_00d36dd0::DAT_00e436b0, &f3_00d36dd0::DAT_011247ec, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -41285,7 +41285,7 @@ extern char DAT_00e5ce48[];
 extern char DAT_00fec630[];
 }
 
-void __cdecl InitHkClass_hkxMaterialEffect_5()
+void __cdecl InitHkClass_hkxMaterialEffect_10()
 {
     f3m_00d382f0::DAT_01125c2c.FUN_009b08a0(f3m_00d382f0::DAT_00e44c4c, 0, 0, 0, 0, f3m_00d382f0::DAT_00e5ce48, 1, f3m_00d382f0::DAT_00fec630, 3, 0, 0, 0);
 }
@@ -41302,7 +41302,7 @@ extern char DAT_00e5cdc8;
 extern char DAT_00fec5b8;
 }
 
-void __cdecl InitHkClass_hkxLight_5() {
+void __cdecl InitHkClass_hkxLight_10() {
     f3_00d38250::DAT_01125b9c.FUN_009b08a0(&f3_00d38250::DAT_00e44c40, 0, 0, 0, 0, &f3_00d38250::DAT_00e5cdc8, 1, &f3_00d38250::DAT_00fec5b8, 5, 0, 0, 0);
 }
 
@@ -41338,7 +41338,7 @@ extern char DAT_00e5cce4[];
 extern char DAT_00fec450[];
 }
 
-void __cdecl InitHkClass_hkMonitorStreamFrameInfo_5()
+void __cdecl InitHkClass_hkMonitorStreamFrameInfo_10()
 {
     f3m_00d37d60::DAT_011256ec.FUN_009b08a0(f3m_00d37d60::DAT_00e44a30, 0, 0, 0, 0, f3m_00d37d60::DAT_00e5cce4, 1, f3m_00d37d60::DAT_00fec450, 9, 0, 0, 0);
 }
@@ -41370,7 +41370,7 @@ extern char DAT_00e44038[];
 extern char DAT_00fe60e8[];
 }
 
-void __cdecl InitHkClass_hkbVariableSetTarget_5()
+void __cdecl InitHkClass_hkbVariableSetTarget_10()
 {
     f3m_00d37b00::DAT_011254ac.FUN_009b08a0(f3m_00d37b00::DAT_00e44038, 0, 0, 0, 0, 0, 0, f3m_00d37b00::DAT_00fe60e8, 4, 0, 0, 0);
 }
@@ -41426,7 +41426,7 @@ extern char DAT_00fec090[];
 extern char DAT_00e5c9e0[];
 }
 
-void __cdecl InitHkClass_hkbStateMachine_5()
+void __cdecl InitHkClass_hkbStateMachine_10()
 {
     f3m_00d378c0::DAT_0112529c.FUN_009b08a0(f3m_00d378c0::DAT_00e43f60, f3m_00d378c0::DAT_0112472c, 0, 0, 0, f3m_00d378c0::DAT_00e5c954, 1, f3m_00d378c0::DAT_00fec090, 18, f3m_00d378c0::DAT_00e5c9e0, 0, 0);
 }
@@ -41461,7 +41461,7 @@ extern char DAT_00e43f7c;
 extern char DAT_0112472c;
 }
 
-void __cdecl InitHkClass_hkbTransitionEffect_5() {
+void __cdecl InitHkClass_hkbTransitionEffect_10() {
     f3_00d37900::DAT_011252cc.FUN_009b08a0(&f3_00d37900::DAT_00e43f7c, &f3_00d37900::DAT_0112472c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -41479,7 +41479,7 @@ extern char DAT_00fe5860[];
 extern char DAT_00e5c90c[];
 }
 
-void __cdecl InitHkClass_hkbSequence_5()
+void __cdecl InitHkClass_hkbSequence_10()
 {
     f3m_00d37610::DAT_01124ffc.FUN_009b08a0(f3m_00d37610::DAT_00e43c08, f3m_00d37610::DAT_0112499c, 0, 0, 0, 0, 0, f3m_00d37610::DAT_00fe5860, 8, f3m_00d37610::DAT_00e5c90c, 0, 0);
 }
@@ -41531,7 +41531,7 @@ extern char DAT_00fe5500[];
 extern char DAT_00e5c8c0[];
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_5()
+void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_10()
 {
     f3m_00d37430::DAT_01124e1c.FUN_009b08a0(f3m_00d37430::DAT_00e43b34, f3m_00d37430::DAT_0112499c, 0, 0, 0, 0, 0, f3m_00d37430::DAT_00fe5500, 7, f3m_00d37430::DAT_00e5c8c0, 0, 0);
 }
@@ -41584,7 +41584,7 @@ extern char DAT_00fe52f0[];
 extern char DAT_00e5c89c[];
 }
 
-void __cdecl InitHkClass_hkbRagdollDriverModifier_5()
+void __cdecl InitHkClass_hkbRagdollDriverModifier_10()
 {
     f3m_00d373a0::DAT_01124d8c.FUN_009b08a0(f3m_00d373a0::DAT_00e43abc, f3m_00d373a0::DAT_0112499c, 0, 0, 0, 0, 0, f3m_00d373a0::DAT_00fe52f0, 8, f3m_00d373a0::DAT_00e5c89c, 0, 0);
 }
@@ -41621,7 +41621,7 @@ extern char DAT_00e5c888[];
 extern char DAT_00febf88[];
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollModifier_5()
+void __cdecl InitHkClass_hkbPoweredRagdollModifier_10()
 {
     f3m_00d37340::DAT_01124d2c.FUN_009b08a0(f3m_00d37340::DAT_00e43aa0, f3m_00d37340::DAT_0112499c, 0, 0, 0, f3m_00d37340::DAT_00e5c888, 1, f3m_00d37340::DAT_00febf88, 11, 0, 0, 0);
 }
@@ -41659,7 +41659,7 @@ extern char DAT_00fe4ef8[];
 extern char DAT_00e5c85c[];
 }
 
-void __cdecl InitHkClass_hkbGetUpModifier_5()
+void __cdecl InitHkClass_hkbGetUpModifier_10()
 {
     f3m_00d371b0::DAT_01124bac.FUN_009b08a0(f3m_00d371b0::DAT_00e31a98, f3m_00d371b0::DAT_0112499c, 0, 0, 0, 0, 0, f3m_00d371b0::DAT_00fe4ef8, 4, f3m_00d371b0::DAT_00e5c85c, 0, 0);
 }
@@ -41710,7 +41710,7 @@ extern char DAT_00fe4810[];
 extern char DAT_00e5c6f4[];
 }
 
-void __cdecl InitHkClass_hkbBinaryBlenderGenerator_5()
+void __cdecl InitHkClass_hkbBinaryBlenderGenerator_10()
 {
     f3m_00d36da0::DAT_011247ec.FUN_009b08a0(f3m_00d36da0::DAT_00e43694, f3m_00d36da0::DAT_0112472c, 0, 0, 0, 0, 0, f3m_00d36da0::DAT_00fe4810, 7, f3m_00d36da0::DAT_00e5c6f4, 0, 0);
 }
@@ -41763,7 +41763,7 @@ extern char DAT_00fe4370[];
 extern char DAT_00e5c620[];
 }
 
-void __cdecl InitHkClass_hkbCharacterBoneInfo_5()
+void __cdecl InitHkClass_hkbCharacterBoneInfo_10()
 {
     f3m_00d36bc0::DAT_0112460c.FUN_009b08a0(f3m_00d36bc0::DAT_00e43530, 0, 0, 0, 0, f3m_00d36bc0::DAT_00e5c60c, 1, f3m_00d36bc0::DAT_00fe4370, 14, f3m_00d36bc0::DAT_00e5c620, 0, 0);
 }
@@ -41779,7 +41779,7 @@ extern char DAT_00e4390c;
 extern char DAT_01124edc;
 }
 
-void __cdecl InitHkClass_hkbModifier_5() {
+void __cdecl InitHkClass_hkbModifier_10() {
     f3_00d36fa0::DAT_0112499c.FUN_009b08a0(&f3_00d36fa0::DAT_00e4390c, &f3_00d36fa0::DAT_01124edc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -41814,7 +41814,7 @@ extern char DAT_00e5c668;
 extern char DAT_00fe4700;
 }
 
-void __cdecl InitHkClass_hkbEvent_5() {
+void __cdecl InitHkClass_hkbEvent_10() {
     f3_00d36cb0::DAT_011246fc.FUN_009b08a0(&f3_00d36cb0::DAT_00e435ac, 0, 0, 0, 0, &f3_00d36cb0::DAT_00e5c668, 1, &f3_00d36cb0::DAT_00fe4700, 2, 0, 0, 0);
 }
 
@@ -41890,7 +41890,7 @@ extern char DAT_00e5b8f0[];
 extern char DAT_00fe33b0[];
 }
 
-void __cdecl InitHkClass_hkMotion_3()
+void __cdecl InitHkClass_hkMotion_4()
 {
     f3m_00d354c0::DAT_01122fa4.FUN_009b08a0(f3m_00d354c0::DAT_00e55c94, f3m_00d354c0::DAT_011202a4, 0, 0, 0, f3m_00d354c0::DAT_00e5b8f0, 1, f3m_00d354c0::DAT_00fe33b0, 8, 0, 0, 0);
 }
@@ -41981,7 +41981,7 @@ extern char DAT_0110fdbc[];
 extern char DAT_00fbc330[];
 }
 
-void __cdecl InitHkClass_hkbRagdollForceModifier()
+void __cdecl InitHkClass_hkbRagdollForceModifier_6()
 {
     f3m_00d21b00::DAT_011101dc.FUN_009b08a0(f3m_00d21b00::DAT_00e43ad8, f3m_00d21b00::DAT_0110fdbc, 0, 0, 0, 0, 0, f3m_00d21b00::DAT_00fbc330, 1, 0, 0, 0);
 }
@@ -42104,7 +42104,7 @@ extern char DAT_00e5ad50[];
 extern char DAT_00fdc238[];
 }
 
-void __cdecl InitHkClass_hkContactPointMaterial_4()
+void __cdecl InitHkClass_hkContactPointMaterial_9()
 {
     f3m_00d32820::DAT_011204e4.FUN_009b08a0(f3m_00d32820::DAT_00e44af0, 0, 0, 0, 0, f3m_00d32820::DAT_00e5ad50, 1, f3m_00d32820::DAT_00fdc238, 5, 0, 0, 0);
 }
@@ -42204,7 +42204,7 @@ struct ClassReg
 };
 extern ClassReg DAT_0111b3cc;
 extern char DAT_00fd21a4;
-void __cdecl InitHkClass_hkxAttributeHolder_3()
+void __cdecl InitHkClass_hkxAttributeHolder_8()
 {
     DAT_0111b3cc.FUN_009b08a0("hkxAttributeHolder", 0, 0, 0, 0, 0, 0, &DAT_00fd21a4, 1, 0, 0, 0);
 }
@@ -42219,7 +42219,7 @@ struct ClassReg
 };
 extern ClassReg DAT_0111b3fc;
 extern char DAT_00fd21bc;
-void __cdecl InitHkClass_hkxSparselyAnimatedBool_3()
+void __cdecl InitHkClass_hkxSparselyAnimatedBool_8()
 {
     DAT_0111b3fc.FUN_009b08a0("hkxSparselyAnimatedBool", 0, 0, 0, 0, 0, 0, &DAT_00fd21bc, 2, 0, 0, 0);
 }

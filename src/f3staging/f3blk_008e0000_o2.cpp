@@ -684,7 +684,7 @@ struct Owner {
     void bhkListShape_SaveBinary(Stream*);
 };
 extern void FUN_009793e0(ArrayOwner*, int, void*);
-extern void bhkStream_SaveBinary(Stream*, Array<unsigned int>*);
+extern void bhkStream_SaveBinary_3(Stream*, Array<unsigned int>*);
 
 // pdb: bhkListShape::SaveBinary | bhkListShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: arStream
@@ -712,7 +712,7 @@ void Owner::bhkListShape_SaveBinary(Stream* stream)
         stream->WriteObject(ref ? ref->object : 0);
     }
     bhkShape_SaveBinary_2(stream);
-    bhkStream_SaveBinary(stream, &indices);
+    bhkStream_SaveBinary_3(stream, &indices);
 
     if (source && stream->mode != 1) {
         int context = Context();
@@ -891,14 +891,14 @@ struct StrArr {
     unsigned short size;
     unsigned short unk0c;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int newCapacity);
-    void NiTArray_SetAt_5(unsigned int index, char** item);
+    void NiTArray_SetSize(unsigned int newCapacity);
+    void NiTArray_SetAt_4(unsigned int index, char** item);
     void Add(char* item)
     {
         unsigned int n = size;
         if (n >= capacity)
-            NiTArray_SetSize_4(growBy + n);
-        NiTArray_SetAt_5(n, &item);
+            NiTArray_SetSize(growBy + n);
+        NiTArray_SetAt_4(n, &item);
     }
 };
 struct Data {
@@ -907,8 +907,8 @@ struct Data {
 };
 }
 using namespace f3m_008f8bb0;
-char* __cdecl NiGetViewerString_3(const char* name);
-char* __cdecl NiGetViewerString_7(const char* label, const char* value);
+char* __cdecl FUN_00847b50(const char* name);
+char* __cdecl FUN_00847e70(const char* label, const char* value);
 
 struct FUN_008f8bb0_cls {
     int unk00;
@@ -923,11 +923,11 @@ struct FUN_008f8bb0_cls {
 void FUN_008f8bb0_cls::bhkUnaryAction_GetViewerStrings(StrArr* out)
 {
     bhkAction_GetViewerStrings(out);
-    out->Add(NiGetViewerString_3(DAT_010f31bc));
+    out->Add(FUN_00847b50(DAT_010f31bc));
     void* p = (this && data) ? data->m18 : 0;
     char buffer[32];
     sprintf_s(buffer, 32, "0x%08X", p);
-    out->Add(NiGetViewerString_7("hkpRigidBody", buffer));
+    out->Add(FUN_00847e70("hkpRigidBody", buffer));
 }
 }   // namespace f3m_008f8bb0
 
@@ -1558,7 +1558,7 @@ struct FUN_00943ae0 {
     FUN_00943ae0(char* buffer, int length, WriterFlag enabled);
     ~FUN_00943ae0();
     FUN_00943ae0& hkOstream_OperatorShiftLeft_3(const char* text);
-    FUN_00943ae0& hkOstream_OperatorShiftLeft(char character);
+    FUN_00943ae0& hkOstream_OperatorShiftLeft_2(char character);
 };
 
 extern const ControllerType DAT_010f32f8;
@@ -1604,7 +1604,7 @@ bool __cdecl FUN_008f3510(SceneObject* object)
                                     parentName = str_00e0398c;
                                 char message[512];
                                 FUN_00943ae0 writer(message, sizeof(message), true);
-                                writer.hkOstream_OperatorShiftLeft_3(str_00e33aa8).hkOstream_OperatorShiftLeft(parentName[0]).hkOstream_OperatorShiftLeft_3(str_00e33ac4);
+                                writer.hkOstream_OperatorShiftLeft_3(str_00e33aa8).hkOstream_OperatorShiftLeft_2(parentName[0]).hkOstream_OperatorShiftLeft_3(str_00e33ac4);
                                 DAT_010f3364->Report(1, 0x234f224f, message, str_00e33a60, 0x26e);
                             }
                         }
@@ -2759,21 +2759,21 @@ struct Buffer008f9880 {
     unsigned short unk0A;
     unsigned short unk0C;
     unsigned short unk0E;
-    void NiTArray_SetSize_4(unsigned int value);
-    void NiTArray_SetAt_5(unsigned int offset, int* result);
+    void NiTArray_SetSize(unsigned int value);
+    void NiTArray_SetAt_4(unsigned int offset, int* result);
 };
 void __stdcall bhkNiCollisionObject_AddViewerStrings(Buffer008f9880* buffer);
-int __cdecl NiGetViewerString_3(int value);
+int __cdecl FUN_00847b50(int value);
 // pdb: bhkPCollisionObject::AddViewerStrings | bhkPCollisionObject.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apStrings
 void __stdcall FUN_008f9880(Buffer008f9880* buffer) {
     bhkNiCollisionObject_AddViewerStrings(buffer);
-    int result = NiGetViewerString_3(DAT_010f31d0);
+    int result = FUN_00847b50(DAT_010f31d0);
     unsigned int end = buffer->unk0A;
     unsigned int current = buffer->unk08;
     if (end >= current)
-        buffer->NiTArray_SetSize_4(buffer->unk0E + end);
-    buffer->NiTArray_SetAt_5(end, &result);
+        buffer->NiTArray_SetSize(buffer->unk0E + end);
+    buffer->NiTArray_SetAt_4(end, &result);
 }
 }   // namespace f3m_008f9880
 
@@ -3245,7 +3245,7 @@ struct Heap_8e30e0 { void MemoryManager_Deallocate(void* p); };
 struct O_8e30e0 { char pad[8]; unsigned short w8; };
 // pdb: NiTMap<bhkRigidBody *,unsigned short>::DeleteItem | LoadedAreaBound.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkItem
-void __stdcall NiTMap_DeleteItem(O_8e30e0* p) { p->w8 = 0; ((Heap_8e30e0*)&DAT_01090a78)->MemoryManager_Deallocate(p); }
+void __stdcall NiTMap_DeleteItem_8(O_8e30e0* p) { p->w8 = 0; ((Heap_8e30e0*)&DAT_01090a78)->MemoryManager_Deallocate(p); }
 }   // namespace f3m_008e30e0
 
 // @f3 0x008f82c0
@@ -3257,11 +3257,11 @@ struct StrArr
     unsigned short mA;
     char _padC[2];
     unsigned short mE;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 void __stdcall bhkSerializable_GetViewerStrings(StrArr*);
-char* NiGetViewerString_3(const char*);
+char* FUN_00847b50(const char*);
 struct GlobalObjectO2_00a7b610
 {
     const char* f0;
@@ -3273,14 +3273,14 @@ extern GlobalObjectO2_00a7b610 DAT_010f31b0;
 void __stdcall bhkAction_GetViewerStrings(StrArr* pStrArr)
 {
     bhkSerializable_GetViewerStrings(pStrArr);
-    char* pStr = NiGetViewerString_3(DAT_010f31b0.f0);
+    char* pStr = FUN_00847b50(DAT_010f31b0.f0);
     unsigned int uiIndex = pStrArr->mA;
     unsigned int cnt = pStrArr->m8;
     if (uiIndex >= cnt)
     {
-        pStrArr->NiTArray_SetSize_4(pStrArr->mE + uiIndex);
+        pStrArr->NiTArray_SetSize(pStrArr->mE + uiIndex);
     }
-    pStrArr->NiTArray_SetAt_5(uiIndex, pStr);
+    pStrArr->NiTArray_SetAt_4(uiIndex, pStr);
 }
 
 // @f3 0x008fd0b0
@@ -3607,9 +3607,9 @@ template<class T> inline void ReadValue(Stream* stream,T& value) {Load(stream->b
 struct Object {
  virtual void v00();virtual void v04();virtual void v08();virtual void v0c();virtual void v10();virtual void v14();
  int unk04;int value;
- void hkConstraintCinfo_LoadBinary(Stream&,int);
+ void hkConstraintCinfo_LoadBinary_2(Stream&,int);
 };
-void Object::hkConstraintCinfo_LoadBinary(Stream& stream,int) {
+void Object::hkConstraintCinfo_LoadBinary_2(Stream& stream,int) {
  stream.NiStream_ReadMultipleLinkIDs_2();
  v14();
  ReadValue(&stream,value);
@@ -5138,10 +5138,10 @@ Dst_8fda10* O_8fda10::bhkTransform_ToHK(Dst_8fda10* d) {
 struct Value8fe {float x,y,z,w;Value8fe& operator=(const Value8fe& other){x=other.x;y=other.y;z=other.z;w=other.w;return *this;}};
 extern Value8fe DAT_00f7b120;
 struct Inner8fe {int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; Value8fe value;};
-struct Owner8fe {int unk00;int unk04;Inner8fe* inner;Value8fe* bhkRigidBody_GetRotation(Value8fe*);};
+struct Owner8fe {int unk00;int unk04;Inner8fe* inner;Value8fe* bhkRigidBody_GetRotation_2(Value8fe*);};
 // pdb: bhkRigidBody::GetRotation | bhkRigidBody.obj | fnv360_0721_beta, objrun, medium
 // pdb params: arRot
-Value8fe* Owner8fe::bhkRigidBody_GetRotation(Value8fe* out){const Value8fe* value;if(this && inner)value=&inner->value;else value=&DAT_00f7b120;*out=*value;return out;}
+Value8fe* Owner8fe::bhkRigidBody_GetRotation_2(Value8fe* out){const Value8fe* value;if(this && inner)value=&inner->value;else value=&DAT_00f7b120;*out=*value;return out;}
 
 // @f3 0x008f6d30
 namespace f3m_008f6d30 {
@@ -6043,20 +6043,20 @@ struct StrArr {
     unsigned short size;
     unsigned short unk0c;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int newCapacity);
-    void NiTArray_SetAt_5(unsigned int index, char** item);
+    void NiTArray_SetSize(unsigned int newCapacity);
+    void NiTArray_SetAt_4(unsigned int index, char** item);
     void Add(char* item)
     {
         unsigned int n = size;
         if (n >= capacity)
-            NiTArray_SetSize_4(growBy + n);
-        NiTArray_SetAt_5(n, &item);
+            NiTArray_SetSize(growBy + n);
+        NiTArray_SetAt_4(n, &item);
     }
 };
-char* __cdecl NiGetViewerString_3(const char* name);
-char* __cdecl NiGetViewerString_7(const char* label, const char* value);
+char* __cdecl FUN_00847b50(const char* name);
+char* __cdecl FUN_00847e70(const char* label, const char* value);
 struct B1 { bool v; };
-char* __cdecl NiGetViewerString(const char* label, B1 value);
+char* __cdecl NiGetViewerString_3(const char* label, B1 value);
 
 struct FUN_008f7a20_cls {
     int unk00;
@@ -6073,10 +6073,10 @@ struct FUN_008f7a20_cls {
 void FUN_008f7a20_cls::bhkShape_GetViewerStrings(StrArr* out)
 {
     bhkSerializable_GetViewerStrings(out); const char* material;
-    out->Add(NiGetViewerString_3(DAT_010f317c));
-    out->Add(NiGetViewerString_7("MATERIAL", material = DAT_00f79fb0[flags & 0x1f]));
-    B1 b6; b6.v = (flags >> 6) & 1; out->Add(NiGetViewerString("-STAIRS", b6));
-    B1 b5; b5.v = (flags >> 5) & 1; out->Add(NiGetViewerString("-PLATFORM", b5));
+    out->Add(FUN_00847b50(DAT_010f317c));
+    out->Add(FUN_00847e70("MATERIAL", material = DAT_00f79fb0[flags & 0x1f]));
+    B1 b6; b6.v = (flags >> 6) & 1; out->Add(NiGetViewerString_3("-STAIRS", b6));
+    B1 b5; b5.v = (flags >> 5) & 1; out->Add(NiGetViewerString_3("-PLATFORM", b5));
 }
 }
 }   // namespace f3m_008f7a20
@@ -7874,20 +7874,20 @@ extern const char DAT_00e34358[], DAT_00e3434c[], DAT_00e3433c[], DAT_00e34330[]
 namespace f3m_008f92e0 {
 namespace Stats550
 {
-void* __cdecl NiGetViewerString_3(void*);
+void* __cdecl FUN_00847b50(void*);
 void* __cdecl FUN_00847dd0(const char*, float);
 struct Output
 {
     char pad[8];
     unsigned short capacity, count, pad0c, growth;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int, void**);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, void**);
     __forceinline void Add(void* object)
     {
         unsigned int index = count;
         if (index >= capacity)
-            NiTArray_SetSize_4(index + growth);
-        NiTArray_SetAt_5(index, &object);
+            NiTArray_SetSize(index + growth);
+        NiTArray_SetAt_4(index, &object);
     }
 };
 struct __declspec(align(16)) Snapshot
@@ -7909,7 +7909,7 @@ struct Owner
 void Owner::bhkMouseSpringAction_GetViewerStrings(Output* output)
 {
     bhkUnaryAction_GetViewerStrings(output);
-    output->Add(NiGetViewerString_3(DAT_010f31c8));
+    output->Add(FUN_00847b50(DAT_010f31c8));
     Snapshot snapshot;
     snapshot.FUN_00477a90();
     bhkMouseSpringAction_CopyCinfo(&snapshot);
@@ -8644,7 +8644,7 @@ struct QXform_8fa
     float r00, r01, r02, r10, r11, r12, r20, r21, r22;
     QPt3_8fa translate;
     float scale;
-    QXform_8fa NiPointer_OperatorAssign(const QXform_8fa& other);
+    QXform_8fa NiPointer_OperatorAssign_3(const QXform_8fa& other);
 };
 struct QQuat_8fa
 {
@@ -8771,7 +8771,7 @@ void __cdecl WeaponObject_UpdateRigidBodyTransforms(QObj_8fa* a0, QObj_8fa* a1)
         HK2NI_3(&converted, &world);
         converted.scale = a1->unk98;
         GetTransformRecursive(source, a1, &relative);
-        QXform_8fa combined = converted.NiPointer_OperatorAssign(relative);
+        QXform_8fa combined = converted.NiPointer_OperatorAssign_3(relative);
         QQuat_8fa q;
         q.NiQuaternion_FromRotation(combined);
         QVec4_8fa position;
@@ -10842,12 +10842,12 @@ extern long (__stdcall* const DAT_00d9b068)(long volatile* addend);
 
 struct Ptr008e9600 {
     RefCounted008e9600* ptr;
-    Ptr008e9600& NiPointer_OperatorAssign_4(RefCounted008e9600* const& rhs);
+    Ptr008e9600& NiPointer_OperatorAssign_9(RefCounted008e9600* const& rhs);
 };
 
 // pdb: NiPointer<PathingSolution>::operator= | TESScriptFunctions.obj | fnv360_0721_beta, call_seq, high
 // pdb params: ptr
-Ptr008e9600& Ptr008e9600::NiPointer_OperatorAssign_4(RefCounted008e9600* const& rhs) {
+Ptr008e9600& Ptr008e9600::NiPointer_OperatorAssign_9(RefCounted008e9600* const& rhs) {
     RefCounted008e9600* old = ptr;
     if (old != rhs) {
         if (old) {
@@ -12870,18 +12870,18 @@ struct StrArr {
     unsigned short size;
     unsigned short unk0c;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int newCapacity);
-    void NiTArray_SetAt_5(unsigned int index, char** item);
+    void NiTArray_SetSize(unsigned int newCapacity);
+    void NiTArray_SetAt_4(unsigned int index, char** item);
     void Add(char* item)
     {
         unsigned int n = size;
         if (n >= capacity)
-            NiTArray_SetSize_4(growBy + n);
-        NiTArray_SetAt_5(n, &item);
+            NiTArray_SetSize(growBy + n);
+        NiTArray_SetAt_4(n, &item);
     }
 };
 
-char* __cdecl NiGetViewerString_3(const char* name);
+char* __cdecl FUN_00847b50(const char* name);
 
 struct Vector3 {
     float x, y, z;
@@ -12943,7 +12943,7 @@ struct Owner {
 void Owner::bhkTransformShape_GetViewerStrings(StrArr* out)
 {
     bhkShape_GetViewerStrings(out);
-    out->Add(NiGetViewerString_3(DAT_010f3214));
+    out->Add(FUN_00847b50(DAT_010f3214));
     const HkTransform* world = (this && data) ? &data->transform : &DAT_010f3370;
     Transform local;
     HK2NI_2(&local, world);
@@ -20093,7 +20093,7 @@ struct ShapePointer
     ShapeRef* m_pObject;
     void FUN_008e9650(ShapeRef* in);
     ShapePointer& operator=(ShapeRef* in) { FUN_008e9650(in); return *this; }
-    void NiPointer_OperatorAssign_4(ShapePointer const&);
+    void NiPointer_OperatorAssign_9(ShapePointer const&);
 };
 
 struct NiPoint3
@@ -20428,7 +20428,7 @@ void ShapeOwner::bhkCharacterController_InitShapes(ShapeInput* input)
                 {
                     if (!DAT_010f2ea0.m_pObject)
                         DAT_010f2ea0.FUN_008e9650((ShapeRef*)MakeConvex(scaled, b, radius, GetMaxRadius()));
-                    shapes[1].NiPointer_OperatorAssign_4(DAT_010f2ea0);
+                    shapes[1].NiPointer_OperatorAssign_9(DAT_010f2ea0);
                 }
                 else
                     shapes[1].FUN_008e9650((ShapeRef*)MakeConvex(scaled, b, radius, GetMaxRadius()));

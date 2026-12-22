@@ -209,7 +209,7 @@ extern char DAT_00ff4198;
 
 }
 
-void __cdecl InitHkClass_hkRagdollConstraintData()
+void __cdecl InitHkClass_hkRagdollConstraintData_6()
 {
     f3m_00d40370::DAT_0112d7d4.FUN_009b08a0(
         &f3m_00d40370::DAT_00e55840,
@@ -233,7 +233,7 @@ extern char DAT_00e60878;
 extern char DAT_00ffea40;
 }
 
-void __cdecl InitHkClass_hkClassMember() {
+void __cdecl InitHkClass_hkClassMember_12() {
     f3_00d422c0::DAT_0112f64c.FUN_009b08a0(&f3_00d422c0::DAT_00e44aac, 0, 0, 0, 0, &f3_00d422c0::DAT_00e60878, 3, &f3_00d422c0::DAT_00ffea40, 8, 0, 0, 0);
 }
 
@@ -249,7 +249,7 @@ extern char DAT_00ffaab0;
 extern char DAT_011305dc;
 }
 
-void __cdecl InitHkClass_hkConvexTranslateShape() {
+void __cdecl InitHkClass_hkConvexTranslateShape_7() {
     f3_00d43390::DAT_0113069c.FUN_009b08a0(&f3_00d43390::DAT_00e54e70, &f3_00d43390::DAT_011305dc, 0, 0, 0, 0, 0, &f3_00d43390::DAT_00ffaab0, 3, 0, 0, 0);
 }
 
@@ -265,7 +265,7 @@ extern char DAT_00ffb878;
 extern char DAT_01130e4c;
 }
 
-void __cdecl InitHkClass_hkPulleyConstraintAtom() {
+void __cdecl InitHkClass_hkPulleyConstraintAtom_7() {
     f3_00d44050::DAT_0113126c.FUN_009b08a0(&f3_00d44050::DAT_00e5551c, &f3_00d44050::DAT_01130e4c, 0, 0, 0, 0, 0, &f3_00d44050::DAT_00ffb878, 4, 0, 0, 0);
 }
 
@@ -282,7 +282,7 @@ extern char DAT_00ffe578;
 extern char DAT_0112e8cc;
 }
 
-void __cdecl InitHkClass_hkbClipGenerator() {
+void __cdecl InitHkClass_hkbClipGenerator_12() {
     f3_00d41640::DAT_0112ea1c.FUN_009b08a0(&f3_00d41640::DAT_00e43818, &f3_00d41640::DAT_0112e8cc, 0, 0, 0, &f3_00d41640::DAT_00e60430, 2, &f3_00d41640::DAT_00ffe578, 16, 0, 0, 0);
 }
 
@@ -298,7 +298,7 @@ extern char DAT_00ff72a8;
 extern char DAT_0112e41c;
 }
 
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation() {
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_7() {
     f3_00d41050::DAT_0112e47c.FUN_009b08a0(&f3_00d41050::DAT_00e547a4, &f3_00d41050::DAT_0112e41c, 0, 0, 0, 0, 0, &f3_00d41050::DAT_00ff72a8, 12, 0, 0, 0);
 }
 
@@ -315,7 +315,7 @@ extern char DAT_00ffe7e8;
 extern char DAT_0112eadc;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollModifier() {
+void __cdecl InitHkClass_hkbPoweredRagdollModifier_12() {
     f3_00d41a80::DAT_0112ee3c.FUN_009b08a0(&f3_00d41a80::DAT_00e43aa0, &f3_00d41a80::DAT_0112eadc, 0, 0, 0, &f3_00d41a80::DAT_00e604d8, 1, &f3_00d41a80::DAT_00ffe7e8, 11, 0, 0, 0);
 }
 
@@ -330,7 +330,7 @@ extern char DAT_00e43918;
 extern char DAT_00ff7f00;
 }
 
-void __cdecl InitHkClass_hkbAttachmentModifierAttachmentProperties() {
+void __cdecl InitHkClass_hkbAttachmentModifierAttachmentProperties_12() {
     f3_00d41740::DAT_0112eb0c.FUN_009b08a0(&f3_00d41740::DAT_00e43918, 0, 0, 0, 0, 0, 0, &f3_00d41740::DAT_00ff7f00, 9, 0, 0, 0);
 }
 
@@ -342,7 +342,7 @@ struct h_00d439e0_This
     void __thiscall FUN_009b08a0(int a1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11, int a12);
 };
 
-void __cdecl InitHkClass_hkStorageExtendedMeshShapeMeshSubpartStorage()
+void __cdecl InitHkClass_hkStorageExtendedMeshShapeMeshSubpartStorage_7()
 {
     ((h_00d439e0_This*)0x1130c3c)->FUN_009b08a0(0xe55148, 0x112f58c, 0, 0, 0, 0, 0, 0xffb068, 6, 0, 0, 0);
 }
@@ -360,7 +360,7 @@ struct Shim_d441d0 {
 
 extern Shim_d441d0 DAT_011313ec;
 
-void InitHkClass_hkBinaryAction()
+void InitHkClass_hkBinaryAction_7()
 {
     DAT_011313ec.FUN_0x9b08a0(DAT_00e55628, DAT_0113138c, 0, 0, 0, 0, 0, DAT_00ffba28, 2, 0, 0, 0);
 }
@@ -376,7 +376,7 @@ extern char DAT_00e550b0;
 extern char DAT_0113042c;
 }
 
-void __cdecl InitHkClass_hkPhantomCallbackShape() {
+void __cdecl InitHkClass_hkPhantomCallbackShape_7() {
     f3_00d43880::DAT_01130aec.FUN_009b08a0(&f3_00d43880::DAT_00e550b0, &f3_00d43880::DAT_0113042c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -392,7 +392,7 @@ extern char DAT_00ffb218;
 extern char DAT_0113093c;
 }
 
-void __cdecl InitHkClass_hkStorageMeshShape() {
+void __cdecl InitHkClass_hkStorageMeshShape_7() {
     f3_00d43aa0::DAT_01130cfc.FUN_009b08a0(&f3_00d43aa0::DAT_00e551e8, &f3_00d43aa0::DAT_0113093c, 0, 0, 0, 0, 0, &f3_00d43aa0::DAT_00ffb218, 1, 0, 0, 0);
 }
 
@@ -408,7 +408,7 @@ extern char DAT_00ff9280;
 extern char DAT_0112f58c;
 }
 
-void __cdecl InitHkClass_hkbVariableBindingSet() {
+void __cdecl InitHkClass_hkbVariableBindingSet_12() {
     f3_00d42100::DAT_0112f49c.FUN_009b08a0(&f3_00d42100::DAT_00e44010, &f3_00d42100::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d42100::DAT_00ff9280, 1, 0, 0, 0);
 }
 
@@ -422,7 +422,7 @@ extern Obj_0112f55c DAT_0112f55c;
 extern char DAT_00e34a5c;
 }
 
-void __cdecl InitHkClass_hkBaseObject() {
+void __cdecl InitHkClass_hkBaseObject_12() {
     f3_00d421c0::DAT_0112f55c.FUN_009b08a0(&f3_00d421c0::DAT_00e34a5c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -438,7 +438,7 @@ extern char DAT_00ffb230;
 extern char DAT_01130b4c;
 }
 
-void __cdecl InitHkClass_hkStorageSampledHeightFieldShape() {
+void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_7() {
     f3_00d43ad0::DAT_01130d2c.FUN_009b08a0(&f3_00d43ad0::DAT_00e551fc, &f3_00d43ad0::DAT_01130b4c, 0, 0, 0, 0, 0, &f3_00d43ad0::DAT_00ffb230, 2, 0, 0, 0);
 }
 
@@ -454,7 +454,7 @@ extern char DAT_00ff55a8;
 extern char DAT_0112e0d4;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSuspension() {
+void __cdecl InitHkClass_hkVehicleDefaultSuspension_6() {
     f3_00d40cd0::DAT_0112e134.FUN_009b08a0(&f3_00d40cd0::DAT_00e56450, &f3_00d40cd0::DAT_0112e0d4, 0, 0, 0, 0, 0, &f3_00d40cd0::DAT_00ff55a8, 1, 0, 0, 0);
 }
 
@@ -470,7 +470,7 @@ extern char DAT_00ff4028;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkConvexPieceStreamData() {
+void __cdecl InitHkClass_hkConvexPieceStreamData_6() {
     f3_00d40250::DAT_0112d6b4.FUN_009b08a0(&f3_00d40250::DAT_00e55e34, &f3_00d40250::DAT_0112a654, 0, 0, 0, 0, 0, &f3_00d40250::DAT_00ff4028, 3, 0, 0, 0);
 }
 
@@ -485,7 +485,7 @@ extern char DAT_00e56388;
 extern char DAT_00ff54a0;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatus() {
+void __cdecl InitHkClass_hkVehicleFrictionStatus_6() {
     f3_00d40bb0::DAT_0112e014.FUN_009b08a0(&f3_00d40bb0::DAT_00e56388, 0, 0, 0, 0, 0, 0, &f3_00d40bb0::DAT_00ff54a0, 1, 0, 0, 0);
 }
 
@@ -498,7 +498,7 @@ class F3Registrar_9b08a0_d42ab0
 };
 extern F3Registrar_9b08a0_d42ab0 DAT_0112fdcc;
 
-void __cdecl InitHkClass_hkxVertexFormat()
+void __cdecl InitHkClass_hkxVertexFormat_12()
 {
     DAT_0112fdcc.FUN_009b08a0(0xe44cb8, 0, 0, 0, 0, 0, 0, 0xff9d08, 0xc, 0, 0, 0);
 }
@@ -514,7 +514,7 @@ extern char DAT_00e54f94;
 extern char DAT_00ffad60;
 }
 
-void __cdecl InitHkClass_hkMeshMaterial() {
+void __cdecl InitHkClass_hkMeshMaterial_7() {
     f3_00d43630::DAT_011308dc.FUN_009b08a0(&f3_00d43630::DAT_00e54f94, 0, 0, 0, 0, 0, 0, &f3_00d43630::DAT_00ffad60, 1, 0, 0, 0);
 }
 
@@ -529,7 +529,7 @@ extern char DAT_00e5e318;
 extern char DAT_00ff8410;
 }
 
-void __cdecl InitHkClass_hkbHandIkControlNormalData() {
+void __cdecl InitHkClass_hkbHandIkControlNormalData_3() {
     f3_00d41950::DAT_0112ed1c.FUN_009b08a0(&f3_00d41950::DAT_00e5e318, 0, 0, 0, 0, 0, 0, &f3_00d41950::DAT_00ff8410, 3, 0, 0, 0);
 }
 
@@ -544,7 +544,7 @@ extern char DAT_00e54ed4;
 extern char DAT_00ffedd0;
 }
 
-void __cdecl InitHkClass_hkExtendedMeshShapeSubpart() {
+void __cdecl InitHkClass_hkExtendedMeshShapeSubpart_7() {
     f3_00d43480::DAT_0113075c.FUN_009b08a0(&f3_00d43480::DAT_00e54ed4, 0, 0, 0, 0, 0, 0, &f3_00d43480::DAT_00ffedd0, 7, 0, 0, 0);
 }
 
@@ -558,7 +558,7 @@ class F3Registrar_9b08a0
 extern F3Registrar_9b08a0 DAT_0113090c;
 extern const char DAT_00e54fa4[];
 extern int DAT_00e60d5c;
-void __cdecl InitHkClass_hkMeshShapeSubpart()
+void __cdecl InitHkClass_hkMeshShapeSubpart_7()
 {
     DAT_0113090c.FUN_009b08a0((void*)DAT_00e54fa4, 0, 0, 0, 0, 0, 0, (void*)0xffefe0, (void*)0xe, (void*)&DAT_00e60d5c, 0, 0);
 }
@@ -575,7 +575,7 @@ extern char DAT_00ff3de8;
 extern char DAT_0112d504;
 }
 
-void __cdecl InitHkClass_hkAabbPhantom() {
+void __cdecl InitHkClass_hkAabbPhantom_6() {
     f3_00d40000::DAT_0112d4a4.FUN_009b08a0(&f3_00d40000::DAT_00e55d3c, &f3_00d40000::DAT_0112d504, 0, 0, 0, 0, 0, &f3_00d40000::DAT_00ff3de8, 2, 0, 0, 0);
 }
 
@@ -592,7 +592,7 @@ extern char DAT_00ff8968;
 extern char DAT_0112eadc;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollModifier() {
+void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_12() {
     f3_00d41b70::DAT_0112ef2c.FUN_009b08a0(&f3_00d41b70::DAT_00e43b34, &f3_00d41b70::DAT_0112eadc, 0, 0, 0, 0, 0, &f3_00d41b70::DAT_00ff8968, 7, &f3_00d41b70::DAT_00e60510, 0, 0);
 }
 
@@ -606,7 +606,7 @@ extern Obj_0113030c DAT_0113030c;
 extern char DAT_00e54cf8;
 }
 
-void __cdecl InitHkClass_hkRayCollidableFilter() {
+void __cdecl InitHkClass_hkRayCollidableFilter_7() {
     f3_00d43000::DAT_0113030c.FUN_009b08a0(&f3_00d43000::DAT_00e54cf8, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -629,7 +629,7 @@ struct h_00d40090_Target {
 };
 extern h_00d40090_Target DAT_0112d534;
 
-void __cdecl InitHkClass_hkShapePhantom()
+void __cdecl InitHkClass_hkShapePhantom_6()
 {
     DAT_0112d534.FUN_009b08a0(
         0xe55d70,
@@ -654,7 +654,7 @@ extern Obj0112d9b4 DAT_0112d9b4;
 extern char DAT_00e55f18[];
 extern char DAT_00ff4630[];
 extern char DAT_0112b704[];
-void __cdecl InitHkClass_hkDisableEntityCollisionFilter()
+void __cdecl InitHkClass_hkDisableEntityCollisionFilter_6()
 {
     DAT_0112d9b4.FUN_009b08a0(DAT_00e55f18, DAT_0112b704, 0, 0, 1, 0, 0, DAT_00ff4630, 1, 0, 0, 0);
 }
@@ -668,7 +668,7 @@ extern Obj0112e4ac DAT_0112e4ac;
 extern char DAT_00e547c8[];
 extern char DAT_00ff73c8[];
 extern char DAT_0112e41c[];
-void __cdecl InitHkClass_hkInterleavedSkeletalAnimation()
+void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_7()
 {
     DAT_0112e4ac.FUN_009b08a0(DAT_00e547c8, DAT_0112e41c, 0, 0, 0, 0, 0, DAT_00ff73c8, 1, 0, 0, 0);
 }
@@ -682,7 +682,7 @@ extern Obj0112d744 DAT_0112d744;
 extern char DAT_00e55e7c[];
 extern char DAT_00ff40b8[];
 extern char DAT_0112a654[];
-void __cdecl InitHkClass_hkMoppCode()
+void __cdecl InitHkClass_hkMoppCode_6()
 {
     DAT_0112d744.FUN_009b08a0(DAT_00e55e7c, DAT_0112a654, 0, 0, 0, 0, 0, DAT_00ff40b8, 2, 0, 0, 0);
 }
@@ -695,7 +695,7 @@ struct Obj0112d6e4 { void FUN_009b08a0(const void* a0, int a1, int a2, int a3, i
 extern Obj0112d6e4 DAT_0112d6e4;
 extern char DAT_00e55e4c[];
 extern char DAT_00ff4070[];
-void __cdecl InitHkClass_hkMoppCodeReindexedTerminal()
+void __cdecl InitHkClass_hkMoppCodeReindexedTerminal_6()
 {
     DAT_0112d6e4.FUN_009b08a0(DAT_00e55e4c, 0, 0, 0, 0, 0, 0, DAT_00ff4070, 2, 0, 0, 0);
 }
@@ -724,7 +724,7 @@ extern char DAT_00e55fb0;
 extern char DAT_00ff46f0;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo() {
+void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_6() {
     f3_00d40640::DAT_0112daa4.FUN_009b08a0(&f3_00d40640::DAT_00e55fb0, 0, 0, 0, 0, 0, 0, &f3_00d40640::DAT_00ff46f0, 3, 0, 0, 0);
 }
 
@@ -739,7 +739,7 @@ extern char DAT_00e44b18;
 extern char DAT_00ffebd8;
 }
 
-void __cdecl InitHkClass_hkxAnimatedFloat() {
+void __cdecl InitHkClass_hkxAnimatedFloat_12() {
     f3_00d42520::DAT_0112f88c.FUN_009b08a0(&f3_00d42520::DAT_00e44b18, 0, 0, 0, 0, 0, 0, &f3_00d42520::DAT_00ffebd8, 2, 0, 0, 0);
 }
 
@@ -755,7 +755,7 @@ extern char DAT_00e60330;
 extern char DAT_00ff7ca8;
 }
 
-void __cdecl InitHkClass_hkbEvent() {
+void __cdecl InitHkClass_hkbEvent_12() {
     f3_00d41480::DAT_0112e89c.FUN_009b08a0(&f3_00d41480::DAT_00e435ac, 0, 0, 0, 0, &f3_00d41480::DAT_00e60330, 1, &f3_00d41480::DAT_00ff7ca8, 2, 0, 0, 0);
 }
 
@@ -771,7 +771,7 @@ extern char DAT_00e6020c;
 extern char DAT_00ffe308;
 }
 
-void __cdecl InitHkClass_hkAnimationBinding() {
+void __cdecl InitHkClass_hkAnimationBinding_7() {
     f3_00d40f50::DAT_0112e38c.FUN_009b08a0(&f3_00d40f50::DAT_00e54714, 0, 0, 0, 0, &f3_00d40f50::DAT_00e6020c, 1, &f3_00d40f50::DAT_00ffe308, 3, 0, 0, 0);
 }
 
@@ -787,7 +787,7 @@ extern char DAT_00ff4a50;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkVehicleData() {
+void __cdecl InitHkClass_hkVehicleData_6() {
     f3_00d40880::DAT_0112dce4.FUN_009b08a0(&f3_00d40880::DAT_00e561a8, &f3_00d40880::DAT_0112a654, 0, 0, 0, 0, 0, &f3_00d40880::DAT_00ff4a50, 18, 0, 0, 0);
 }
 
@@ -803,7 +803,7 @@ extern char DAT_00ff48e8;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayMarker() {
+void __cdecl InitHkClass_hkSerializedDisplayMarker_6() {
     f3_00d40790::DAT_0112dbf4.FUN_009b08a0(&f3_00d40790::DAT_00e560f4, &f3_00d40790::DAT_0112a654, 0, 0, 0, 0, 0, &f3_00d40790::DAT_00ff48e8, 1, 0, 0, 0);
 }
 
@@ -819,7 +819,7 @@ extern char DAT_00e5f9f4;
 extern char DAT_00ff40f0;
 }
 
-void __cdecl InitHkClass_hkRagdollConstraintDataAtoms() {
+void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_6() {
     f3_00d40340::DAT_0112d7a4.FUN_009b08a0(&f3_00d40340::DAT_00e55820, 0, 0, 0, 0, &f3_00d40340::DAT_00e5f9f4, 1, &f3_00d40340::DAT_00ff40f0, 7, 0, 0, 0);
 }
 
@@ -834,7 +834,7 @@ extern char DAT_00e43af0;
 extern char DAT_00ff8830;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlData() {
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_12() {
     f3_00d41b40::DAT_0112eefc.FUN_009b08a0(&f3_00d41b40::DAT_00e43af0, 0, 0, 0, 0, 0, 0, &f3_00d41b40::DAT_00ff8830, 13, 0, 0, 0);
 }
 
@@ -850,7 +850,7 @@ extern char DAT_00ff4270;
 extern char DAT_0112c844;
 }
 
-void __cdecl InitHkClass_hkDashpotAction() {
+void __cdecl InitHkClass_hkDashpotAction_6() {
     f3_00d40430::DAT_0112d894.FUN_009b08a0(&f3_00d40430::DAT_00e55ea0, &f3_00d40430::DAT_0112c844, 0, 0, 0, 0, 0, &f3_00d40430::DAT_00ff4270, 4, 0, 0, 0);
 }
 
@@ -868,7 +868,7 @@ extern char DAT_00fff130;
 extern char DAT_011305ac;
 }
 
-void __cdecl InitHkClass_hkMeshShape() {
+void __cdecl InitHkClass_hkMeshShape_7() {
     f3_00d436b0::DAT_0113093c.FUN_009b08a0(&f3_00d436b0::DAT_00e54fb8, &f3_00d436b0::DAT_011305ac, 0, 0, 0, &f3_00d436b0::DAT_00e60d34, 2, &f3_00d436b0::DAT_00fff130, 7, &f3_00d436b0::DAT_00e60d98, 0, 0);
 }
 
@@ -883,7 +883,7 @@ extern char DAT_00e548d0;
 extern char DAT_0112f58c;
 }
 
-void __cdecl InitHkClass_hkAnimatedReferenceFrame() {
+void __cdecl InitHkClass_hkAnimatedReferenceFrame_7() {
     f3_00d41230::DAT_0112e65c.FUN_009b08a0(&f3_00d41230::DAT_00e548d0, &f3_00d41230::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -900,7 +900,7 @@ extern int DAT_00e55f78;
 extern int DAT_0112b704;
 extern int DAT_00ff46a8;
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilter()
+void __cdecl InitHkClass_hkPairwiseCollisionFilter_6()
 {
     DAT_0112da44.FUN_009b08a0(&DAT_00e55f78, &DAT_0112b704, 0, 0, 1, 0, 0, &DAT_00ff46a8, 1, 0, 0, 0);
 }
@@ -917,7 +917,7 @@ extern char DAT_00ffb4d0;
 extern char DAT_01130e4c;
 }
 
-void __cdecl InitHkClass_hk2dAngConstraintAtom() {
+void __cdecl InitHkClass_hk2dAngConstraintAtom_7() {
     f3_00d43e50::DAT_0113108c.FUN_009b08a0(&f3_00d43e50::DAT_00e5540c, &f3_00d43e50::DAT_01130e4c, 0, 0, 0, 0, 0, &f3_00d43e50::DAT_00ffb4d0, 1, 0, 0, 0);
 }
 
@@ -934,7 +934,7 @@ extern char DAT_00ff9328;
 extern char DAT_0112f58c;
 }
 
-void __cdecl InitHkClass_hkbVariableSet() {
+void __cdecl InitHkClass_hkbVariableSet_12() {
     f3_00d42190::DAT_0112f52c.FUN_009b08a0(&f3_00d42190::DAT_00e44068, &f3_00d42190::DAT_0112f58c, 0, 0, 0, &f3_00d42190::DAT_00e606cc, 1, &f3_00d42190::DAT_00ff9328, 1, 0, 0, 0);
 }
 
@@ -949,7 +949,7 @@ extern char DAT_00e43f7c;
 extern char DAT_0112e8cc;
 }
 
-void __cdecl InitHkClass_hkbTransitionEffect() {
+void __cdecl InitHkClass_hkbTransitionEffect_12() {
     f3_00d41ff0::DAT_0112f3ac.FUN_009b08a0(&f3_00d41ff0::DAT_00e43f7c, &f3_00d41ff0::DAT_0112e8cc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -965,7 +965,7 @@ extern char DAT_00ff48b8;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkPhysicsData() {
+void __cdecl InitHkClass_hkPhysicsData_6() {
     f3_00d40760::DAT_0112dbc4.FUN_009b08a0(&f3_00d40760::DAT_00e560e4, &f3_00d40760::DAT_0112a654, 0, 0, 0, 0, 0, &f3_00d40760::DAT_00ff48b8, 2, 0, 0, 0);
 }
 
@@ -980,7 +980,7 @@ extern char DAT_00e44c60;
 extern char DAT_00ff9bc8;
 }
 
-void __cdecl InitHkClass_hkxTextureFile() {
+void __cdecl InitHkClass_hkxTextureFile_12() {
     f3_00d42950::DAT_0112fc7c.FUN_009b08a0(&f3_00d42950::DAT_00e44c60, 0, 0, 0, 0, 0, 0, &f3_00d42950::DAT_00ff9bc8, 1, 0, 0, 0);
 }
 
@@ -996,7 +996,7 @@ extern char DAT_00ff8b48;
 extern char DAT_0112eadc;
 }
 
-void __cdecl InitHkClass_hkbModifierSequence() {
+void __cdecl InitHkClass_hkbModifierSequence_12() {
     f3_00d41c00::DAT_0112efbc.FUN_009b08a0(&f3_00d41c00::DAT_00e43b60, &f3_00d41c00::DAT_0112eadc, 0, 0, 0, 0, 0, &f3_00d41c00::DAT_00ff8b48, 1, 0, 0, 0);
 }
 
@@ -1012,7 +1012,7 @@ extern char DAT_00ff54b8;
 extern char DAT_0112e044;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSteering() {
+void __cdecl InitHkClass_hkVehicleDefaultSteering_6() {
     f3_00d40c10::DAT_0112e074.FUN_009b08a0(&f3_00d40c10::DAT_00e563b4, &f3_00d40c10::DAT_0112e044, 0, 0, 0, 0, 0, &f3_00d40c10::DAT_00ff54b8, 3, 0, 0, 0);
 }
 
@@ -1029,7 +1029,7 @@ extern char DAT_00fff1d8;
 extern char DAT_0113054c;
 }
 
-void __cdecl InitHkClass_hkMoppEmbeddedShape() {
+void __cdecl InitHkClass_hkMoppEmbeddedShape_7() {
     f3_00d43730::DAT_0113099c.FUN_009b08a0(&f3_00d43730::DAT_00e54fd8, &f3_00d43730::DAT_0113054c, 0, 0, 1, 0, 0, &f3_00d43730::DAT_00fff1d8, 13, &f3_00d43730::DAT_00e60db8, 0, 0);
 }
 
@@ -1044,7 +1044,7 @@ extern char DAT_00e449ac;
 extern char DAT_00ff94b8;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap() {
+void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_12() {
     f3_00d42320::DAT_0112f6ac.FUN_009b08a0(&f3_00d42320::DAT_00e449ac, 0, 0, 0, 0, 0, 0, &f3_00d42320::DAT_00ff94b8, 2, 0, 0, 0);
 }
 
@@ -1061,7 +1061,7 @@ extern char DAT_00ff8758;
 extern char DAT_0112eadc;
 }
 
-void __cdecl InitHkClass_hkbRagdollDriverModifier() {
+void __cdecl InitHkClass_hkbRagdollDriverModifier_12() {
     f3_00d41ae0::DAT_0112ee9c.FUN_009b08a0(&f3_00d41ae0::DAT_00e43abc, &f3_00d41ae0::DAT_0112eadc, 0, 0, 0, 0, 0, &f3_00d41ae0::DAT_00ff8758, 8, &f3_00d41ae0::DAT_00e604ec, 0, 0);
 }
 
@@ -1076,7 +1076,7 @@ extern char DAT_00e55f94;
 extern char DAT_00ff46c0;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperTarget() {
+void __cdecl InitHkClass_hkPoweredChainMapperTarget_6() {
     f3_00d40610::DAT_0112da74.FUN_009b08a0(&f3_00d40610::DAT_00e55f94, 0, 0, 0, 0, 0, 0, &f3_00d40610::DAT_00ff46c0, 2, 0, 0, 0);
 }
 
@@ -1092,7 +1092,7 @@ extern char DAT_00ff3e78;
 extern char DAT_0112d534;
 }
 
-void __cdecl InitHkClass_hkSimpleShapePhantom() {
+void __cdecl InitHkClass_hkSimpleShapePhantom_6() {
     f3_00d400c0::DAT_0112d564.FUN_009b08a0(&f3_00d400c0::DAT_00e55d80, &f3_00d400c0::DAT_0112d534, 0, 0, 0, 0, 0, &f3_00d400c0::DAT_00ff3e78, 1, 0, 0, 0);
 }
 
@@ -1108,7 +1108,7 @@ extern char DAT_00ffa9a8;
 extern char DAT_011305dc;
 }
 
-void __cdecl InitHkClass_hkConvexListShape() {
+void __cdecl InitHkClass_hkConvexListShape_7() {
     f3_00d43300::DAT_0113060c.FUN_009b08a0(&f3_00d43300::DAT_00e54e2c, &f3_00d43300::DAT_011305dc, 0, 0, 1, 0, 0, &f3_00d43300::DAT_00ffa9a8, 5, 0, 0, 0);
 }
 
@@ -1124,7 +1124,7 @@ extern char DAT_00ff9874;
 extern char DAT_0112fa3c;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedEnum() {
+void __cdecl InitHkClass_hkxSparselyAnimatedEnum_12() {
     f3_00d426c0::DAT_0112fa0c.FUN_009b08a0(&f3_00d426c0::DAT_00e44b84, &f3_00d426c0::DAT_0112fa3c, 0, 0, 0, 0, 0, &f3_00d426c0::DAT_00ff9874, 1, 0, 0, 0);
 }
 
@@ -1140,7 +1140,7 @@ extern char DAT_00ffab40;
 extern char DAT_011305dc;
 }
 
-void __cdecl InitHkClass_hkConvexVerticesShape() {
+void __cdecl InitHkClass_hkConvexVerticesShape_7() {
     f3_00d433f0::DAT_011306fc.FUN_009b08a0(&f3_00d433f0::DAT_00e54eac, &f3_00d433f0::DAT_011305dc, 0, 0, 0, 0, 0, &f3_00d433f0::DAT_00ffab40, 5, 0, 0, 0);
 }
 
@@ -1155,7 +1155,7 @@ extern char DAT_00e44bb4;
 extern char DAT_00ff98bc;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType() {
+void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_12() {
     f3_00d42720::DAT_0112fa6c.FUN_009b08a0(&f3_00d42720::DAT_00e44bb4, 0, 0, 0, 0, 0, 0, &f3_00d42720::DAT_00ff98bc, 1, 0, 0, 0);
 }
 
@@ -1171,7 +1171,7 @@ extern char DAT_00ffb488;
 extern char DAT_01130e4c;
 }
 
-void __cdecl InitHkClass_hkLinLimitConstraintAtom() {
+void __cdecl InitHkClass_hkLinLimitConstraintAtom_7() {
     f3_00d43e20::DAT_0113105c.FUN_009b08a0(&f3_00d43e20::DAT_00e553f0, &f3_00d43e20::DAT_01130e4c, 0, 0, 0, 0, 0, &f3_00d43e20::DAT_00ffb488, 3, 0, 0, 0);
 }
 
@@ -1188,7 +1188,7 @@ extern char DAT_0113138c[];
 extern char DAT_00ffba10[];
 }
 
-void __cdecl InitHkClass_hkArrayAction()
+void __cdecl InitHkClass_hkArrayAction_7()
 {
     f3m_00d441a0::DAT_011313bc.FUN_009b08a0(f3m_00d441a0::DAT_00e55618, f3m_00d441a0::DAT_0113138c, 0, 0, 0, 0, 0, f3m_00d441a0::DAT_00ffba10, 1, 0, 0, 0);
 }
@@ -1206,7 +1206,7 @@ extern char DAT_0112f58c[];
 extern char DAT_00ffb9b0[];
 }
 
-void __cdecl InitHkClass_hkAction()
+void __cdecl InitHkClass_hkAction_7()
 {
     f3m_00d44170::DAT_0113138c.FUN_009b08a0(f3m_00d44170::DAT_00e5560c, f3m_00d44170::DAT_0112f58c, 0, 0, 0, 0, 0, f3m_00d44170::DAT_00ffb9b0, 4, 0, 0, 0);
 }
@@ -1224,7 +1224,7 @@ extern char DAT_0113129c[];
 extern char DAT_00ffb998[];
 }
 
-void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom()
+void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_7()
 {
     f3m_00d44140::DAT_0113135c.FUN_009b08a0(f3m_00d44140::DAT_00e555c0, f3m_00d44140::DAT_0113129c, 0, 0, 0, 0, 0, f3m_00d44140::DAT_00ffb998, 1, 0, 0, 0);
 }
@@ -1241,7 +1241,7 @@ extern char DAT_00e55598[];
 extern char DAT_0113129c[];
 }
 
-void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom()
+void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_7()
 {
     f3m_00d44110::DAT_0113132c.FUN_009b08a0(f3m_00d44110::DAT_00e55598, f3m_00d44110::DAT_0113129c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -1259,7 +1259,7 @@ extern char DAT_00ffeda0;
 extern char DAT_0112f58c;
 }
 
-void __cdecl InitHkClass_hkCollisionFilter() {
+void __cdecl InitHkClass_hkCollisionFilter_7() {
     f3_00d42fa0::DAT_011302ac.FUN_009b08a0(&f3_00d42fa0::DAT_00e54cd0, &f3_00d42fa0::DAT_0112f58c, 0, 0, 4, &f3_00d42fa0::DAT_00e60b34, 1, &f3_00d42fa0::DAT_00ffeda0, 2, 0, 0, 0);
 }
 
@@ -1276,7 +1276,7 @@ extern char DAT_0113129c[];
 extern char DAT_00ffb968[];
 }
 
-void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom()
+void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_7()
 {
     f3m_00d440e0::DAT_011312fc.FUN_009b08a0(f3m_00d440e0::DAT_00e55574, f3m_00d440e0::DAT_0113129c, 0, 0, 0, 0, 0, f3m_00d440e0::DAT_00ffb968, 2, 0, 0, 0);
 }
@@ -1294,7 +1294,7 @@ extern char DAT_0113129c[];
 extern char DAT_00ffb938[];
 }
 
-void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom()
+void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_7()
 {
     f3m_00d440b0::DAT_011312cc.FUN_009b08a0(f3m_00d440b0::DAT_00e55550, f3m_00d440b0::DAT_0113129c, 0, 0, 0, 0, 0, f3m_00d440b0::DAT_00ffb938, 2, 0, 0, 0);
 }
@@ -1312,7 +1312,7 @@ extern char DAT_01130e4c[];
 extern char DAT_00ffb8d8[];
 }
 
-void __cdecl InitHkClass_hkModifierConstraintAtom()
+void __cdecl InitHkClass_hkModifierConstraintAtom_7()
 {
     f3m_00d44080::DAT_0113129c.FUN_009b08a0(f3m_00d44080::DAT_00e55534, f3m_00d44080::DAT_01130e4c, 0, 0, 0, 0, 0, f3m_00d44080::DAT_00ffb8d8, 4, 0, 0, 0);
 }
@@ -1330,7 +1330,7 @@ extern char DAT_01130e4c[];
 extern char DAT_00ffb7e8[];
 }
 
-void __cdecl InitHkClass_hkLinMotorConstraintAtom()
+void __cdecl InitHkClass_hkLinMotorConstraintAtom_7()
 {
     f3m_00d44020::DAT_0113123c.FUN_009b08a0(f3m_00d44020::DAT_00e55500, f3m_00d44020::DAT_01130e4c, 0, 0, 0, 0, 0, f3m_00d44020::DAT_00ffb7e8, 6, 0, 0, 0);
 }
@@ -1348,7 +1348,7 @@ extern char DAT_01130e4c[];
 extern char DAT_00ffb7a0[];
 }
 
-void __cdecl InitHkClass_hkLinFrictionConstraintAtom()
+void __cdecl InitHkClass_hkLinFrictionConstraintAtom_7()
 {
     f3m_00d43ff0::DAT_0113120c.FUN_009b08a0(f3m_00d43ff0::DAT_00e554e4, f3m_00d43ff0::DAT_01130e4c, 0, 0, 0, 0, 0, f3m_00d43ff0::DAT_00ffb7a0, 3, 0, 0, 0);
 }
@@ -1365,7 +1365,7 @@ extern char DAT_00ff5788;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkRejectRayChassisListener() {
+void __cdecl InitHkClass_hkRejectRayChassisListener_6() {
     f3_00d40e80::DAT_0112e2e4.FUN_009b08a0(&f3_00d40e80::DAT_00e56528, &f3_00d40e80::DAT_0112a654, 0, 0, 1, 0, 0, &f3_00d40e80::DAT_00ff5788, 1, 0, 0, 0);
 }
 
@@ -1382,7 +1382,7 @@ extern char DAT_01130e4c[];
 extern char DAT_00ffb728[];
 }
 
-void __cdecl InitHkClass_hkRagdollMotorConstraintAtom()
+void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_7()
 {
     f3m_00d43fc0::DAT_011311dc.FUN_009b08a0(f3m_00d43fc0::DAT_00e554c4, f3m_00d43fc0::DAT_01130e4c, 0, 0, 0, 0, 0, f3m_00d43fc0::DAT_00ffb728, 5, 0, 0, 0);
 }
@@ -1400,7 +1400,7 @@ extern char DAT_01130e4c[];
 extern char DAT_00ffb680[];
 }
 
-void __cdecl InitHkClass_hkAngMotorConstraintAtom()
+void __cdecl InitHkClass_hkAngMotorConstraintAtom_7()
 {
     f3m_00d43f90::DAT_011311ac.FUN_009b08a0(f3m_00d43f90::DAT_00e554a8, f3m_00d43f90::DAT_01130e4c, 0, 0, 0, 0, 0, f3m_00d43f90::DAT_00ffb680, 7, 0, 0, 0);
 }
@@ -1418,7 +1418,7 @@ extern char DAT_01130e4c[];
 extern char DAT_00ffb620[];
 }
 
-void __cdecl InitHkClass_hkAngFrictionConstraintAtom()
+void __cdecl InitHkClass_hkAngFrictionConstraintAtom_7()
 {
     f3m_00d43f60::DAT_0113117c.FUN_009b08a0(f3m_00d43f60::DAT_00e5548c, f3m_00d43f60::DAT_01130e4c, 0, 0, 0, 0, 0, f3m_00d43f60::DAT_00ffb620, 4, 0, 0, 0);
 }
@@ -1438,7 +1438,7 @@ extern char DAT_00fff448[];
 extern char DAT_00e61038[];
 }
 
-void __cdecl InitHkClass_hkConeLimitConstraintAtom()
+void __cdecl InitHkClass_hkConeLimitConstraintAtom_7()
 {
     f3m_00d43f20::DAT_0113114c.FUN_009b08a0(f3m_00d43f20::DAT_00e55470, f3m_00d43f20::DAT_01130e4c, 0, 0, 0, f3m_00d43f20::DAT_00e61024, 1, f3m_00d43f20::DAT_00fff448, 7, f3m_00d43f20::DAT_00e61038, 0, 0);
 }
@@ -1454,7 +1454,7 @@ extern char DAT_00e54728;
 extern char DAT_00ff71b4;
 }
 
-void __cdecl InitHkClass_hkAnnotationTrackAnnotation() {
+void __cdecl InitHkClass_hkAnnotationTrackAnnotation_7() {
     f3_00d40f80::DAT_0112e3bc.FUN_009b08a0(&f3_00d40f80::DAT_00e54728, 0, 0, 0, 0, 0, 0, &f3_00d40f80::DAT_00ff71b4, 2, 0, 0, 0);
 }
 
@@ -1472,7 +1472,7 @@ extern char DAT_00ffb590[];
 extern char DAT_00e60ff8[];
 }
 
-void __cdecl InitHkClass_hkTwistLimitConstraintAtom()
+void __cdecl InitHkClass_hkTwistLimitConstraintAtom_7()
 {
     f3m_00d43ee0::DAT_0113111c.FUN_009b08a0(f3m_00d43ee0::DAT_00e55454, f3m_00d43ee0::DAT_01130e4c, 0, 0, 0, 0, 0, f3m_00d43ee0::DAT_00ffb590, 6, f3m_00d43ee0::DAT_00e60ff8, 0, 0);
 }
@@ -1489,7 +1489,7 @@ extern int DAT_00e55438;
 extern int DAT_01130e4c;
 extern int DAT_00ffb518;
 extern int DAT_00e60fe0;
-void __cdecl InitHkClass_hkAngLimitConstraintAtom()
+void __cdecl InitHkClass_hkAngLimitConstraintAtom_7()
 {
     DAT_011310ec.FUN_009b08a0(&DAT_00e55438, &DAT_01130e4c, 0, 0, 0, 0, 0, &DAT_00ffb518, 5, &DAT_00e60fe0, 0, 0);
 }
@@ -1505,7 +1505,7 @@ extern F3Init_00d43d90 DAT_01130fcc;
 extern int DAT_00e553a4;
 extern int DAT_01130e4c;
 extern int DAT_00ffb40c;
-void __cdecl InitHkClass_hkOverwritePivotConstraintAtom()
+void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_7()
 {
     DAT_01130fcc.FUN_009b08a0(&DAT_00e553a4, &DAT_01130e4c, 0, 0, 0, 0, 0, &DAT_00ffb40c, 1, 0, 0, 0);
 }
@@ -1521,7 +1521,7 @@ extern F3Init_00d43e80 DAT_011310bc;
 extern int DAT_00e55424;
 extern int DAT_01130e4c;
 extern int DAT_00ffb4e8;
-void __cdecl InitHkClass_hkAngConstraintAtom()
+void __cdecl InitHkClass_hkAngConstraintAtom_7()
 {
     DAT_011310bc.FUN_009b08a0(&DAT_00e55424, &DAT_01130e4c, 0, 0, 0, 0, 0, &DAT_00ffb4e8, 2, 0, 0, 0);
 }
@@ -1537,7 +1537,7 @@ extern F3Init_00d43df0 DAT_0113102c;
 extern int DAT_00e553d8;
 extern int DAT_01130e4c;
 extern int DAT_00ffb440;
-void __cdecl InitHkClass_hkLinSoftConstraintAtom()
+void __cdecl InitHkClass_hkLinSoftConstraintAtom_7()
 {
     DAT_0113102c.FUN_009b08a0(&DAT_00e553d8, &DAT_01130e4c, 0, 0, 0, 0, 0, &DAT_00ffb440, 3, 0, 0, 0);
 }
@@ -1553,7 +1553,7 @@ extern F3Init_00d43dc0 DAT_01130ffc;
 extern int DAT_00e553c4;
 extern int DAT_01130e4c;
 extern int DAT_00ffb424;
-void __cdecl InitHkClass_hkLinConstraintAtom()
+void __cdecl InitHkClass_hkLinConstraintAtom_7()
 {
     DAT_01130ffc.FUN_009b08a0(&DAT_00e553c4, &DAT_01130e4c, 0, 0, 0, 0, 0, &DAT_00ffb424, 1, 0, 0, 0);
 }
@@ -1571,7 +1571,7 @@ extern char DAT_0113054c[];
 extern char DAT_00ffad80[];
 }
 
-void __cdecl InitHkClass_hkMoppBvTreeShape()
+void __cdecl InitHkClass_hkMoppBvTreeShape_7()
 {
     f3m_00d436f0::DAT_0113096c.FUN_009b08a0(f3m_00d436f0::DAT_00e54fc4, f3m_00d436f0::DAT_0113054c, 0, 0, 0, 0, 0, f3m_00d436f0::DAT_00ffad80, 2, 0, 0, 0);
 }
@@ -1587,7 +1587,7 @@ extern F3Init_00d43d60 DAT_01130f9c;
 extern int DAT_00e55380;
 extern int DAT_01130e4c;
 extern int DAT_00ffb3dc;
-void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom()
+void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_7()
 {
     DAT_01130f9c.FUN_009b08a0(&DAT_00e55380, &DAT_01130e4c, 0, 0, 0, 0, 0, &DAT_00ffb3dc, 2, 0, 0, 0);
 }
@@ -1605,7 +1605,7 @@ extern char DAT_011305ac[];
 extern char DAT_00ffad18[];
 }
 
-void __cdecl InitHkClass_hkListShape()
+void __cdecl InitHkClass_hkListShape_7()
 {
     f3m_00d43600::DAT_011308ac.FUN_009b08a0(f3m_00d43600::DAT_00e54f88, f3m_00d43600::DAT_011305ac, 0, 0, 0, 0, 0, f3m_00d43600::DAT_00ffad18, 3, 0, 0, 0);
 }
@@ -1622,7 +1622,7 @@ extern char DAT_00e54f70[];
 extern char DAT_00ffacb8[];
 }
 
-void __cdecl InitHkClass_hkListShapeChildInfo()
+void __cdecl InitHkClass_hkListShapeChildInfo_7()
 {
     f3m_00d435d0::DAT_0113087c.FUN_009b08a0(f3m_00d435d0::DAT_00e54f70, 0, 0, 0, 0, 0, 0, f3m_00d435d0::DAT_00ffacb8, 4, 0, 0, 0);
 }
@@ -1638,7 +1638,7 @@ extern F3Init_00d43d00 DAT_01130f3c;
 extern int DAT_00e55334;
 extern int DAT_01130e4c;
 extern int DAT_00ffb37c;
-void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom()
+void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_7()
 {
     DAT_01130f3c.FUN_009b08a0(&DAT_00e55334, &DAT_01130e4c, 0, 0, 0, 0, 0, &DAT_00ffb37c, 2, 0, 0, 0);
 }
@@ -1655,7 +1655,7 @@ extern char DAT_00e54f5c[];
 extern char DAT_0113042c[];
 }
 
-void __cdecl InitHkClass_hkHeightFieldShape()
+void __cdecl InitHkClass_hkHeightFieldShape_7()
 {
     f3m_00d435a0::DAT_0113084c.FUN_009b08a0(f3m_00d435a0::DAT_00e54f5c, f3m_00d435a0::DAT_0113042c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -1672,7 +1672,7 @@ extern char DAT_00e54f4c[];
 extern char DAT_0113093c[];
 }
 
-void __cdecl InitHkClass_hkFastMeshShape()
+void __cdecl InitHkClass_hkFastMeshShape_7()
 {
     f3m_00d43570::DAT_0113081c.FUN_009b08a0(f3m_00d43570::DAT_00e54f4c, f3m_00d43570::DAT_0113093c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -1692,7 +1692,7 @@ extern char DAT_00ffef38[];
 extern char DAT_00e60cd4[];
 }
 
-void __cdecl InitHkClass_hkExtendedMeshShape()
+void __cdecl InitHkClass_hkExtendedMeshShape_7()
 {
     f3m_00d43530::DAT_011307ec.FUN_009b08a0(f3m_00d43530::DAT_00e54f38, f3m_00d43530::DAT_011305ac, 0, 0, 0, f3m_00d43530::DAT_00e60c74, 3, f3m_00d43530::DAT_00ffef38, 7, f3m_00d43530::DAT_00e60cd4, 0, 0);
 }
@@ -1709,7 +1709,7 @@ extern char DAT_00e605b8;
 extern char DAT_00ff8f28;
 }
 
-void __cdecl InitHkClass_hkbStateMachineTransitionInfo() {
+void __cdecl InitHkClass_hkbStateMachineTransitionInfo_12() {
     f3_00d41f60::DAT_0112f31c.FUN_009b08a0(&f3_00d41f60::DAT_00e43d70, 0, 0, 0, 0, &f3_00d41f60::DAT_00e605b8, 1, &f3_00d41f60::DAT_00ff8f28, 8, 0, 0, 0);
 }
 
@@ -1726,7 +1726,7 @@ extern char DAT_0113075c[];
 extern char DAT_00ffac58[];
 }
 
-void __cdecl InitHkClass_hkExtendedMeshShapeShapesSubpart()
+void __cdecl InitHkClass_hkExtendedMeshShapeShapesSubpart_7()
 {
     f3m_00d434f0::DAT_011307bc.FUN_009b08a0(f3m_00d434f0::DAT_00e54f14, f3m_00d434f0::DAT_0113075c, 0, 0, 0, 0, 0, f3m_00d434f0::DAT_00ffac58, 4, 0, 0, 0);
 }
@@ -1742,7 +1742,7 @@ extern F3Init_00d41cc0 DAT_0112f07c;
 extern int DAT_00e43bf0;
 extern int DAT_0112f58c;
 extern int DAT_00ff8bb0;
-void __cdecl InitHkClass_hkbProjectStringData()
+void __cdecl InitHkClass_hkbProjectStringData_12()
 {
     DAT_0112f07c.FUN_009b08a0(&DAT_00e43bf0, &DAT_0112f58c, 0, 0, 0, 0, 0, &DAT_00ff8bb0, 4, 0, 0, 0);
 }
@@ -1759,7 +1759,7 @@ extern int DAT_00e43694;
 extern int DAT_0112e8cc;
 extern int DAT_00ff7d08;
 extern int DAT_00e60344;
-void __cdecl InitHkClass_hkbBinaryBlenderGenerator()
+void __cdecl InitHkClass_hkbBinaryBlenderGenerator_12()
 {
     DAT_0112e92c.FUN_009b08a0(&DAT_00e43694, &DAT_0112e8cc, 0, 0, 0, 0, 0, &DAT_00ff7d08, 7, &DAT_00e60344, 0, 0);
 }
@@ -1778,7 +1778,7 @@ extern char DAT_00ffee78[];
 extern char DAT_00e60cb0[];
 }
 
-void __cdecl InitHkClass_hkExtendedMeshShapeTrianglesSubpart()
+void __cdecl InitHkClass_hkExtendedMeshShapeTrianglesSubpart_7()
 {
     f3m_00d434c0::DAT_0113078c.FUN_009b08a0(f3m_00d434c0::DAT_00e54ef0, f3m_00d434c0::DAT_0113075c, 0, 0, 0, 0, 0, f3m_00d434c0::DAT_00ffee78, 8, f3m_00d434c0::DAT_00e60cb0, 0, 0);
 }
@@ -1794,7 +1794,7 @@ extern F3Init_00d41b10 DAT_0112eecc;
 extern int DAT_00e43ad8;
 extern int DAT_0112eadc;
 extern int DAT_00ff8818;
-void __cdecl InitHkClass_hkbRagdollForceModifier()
+void __cdecl InitHkClass_hkbRagdollForceModifier_12()
 {
     DAT_0112eecc.FUN_009b08a0(&DAT_00e43ad8, &DAT_0112eadc, 0, 0, 0, 0, 0, &DAT_00ff8818, 1, 0, 0, 0);
 }
@@ -1810,7 +1810,7 @@ extern char DAT_00e5e2f8;
 extern char DAT_00ff83c8;
 }
 
-void __cdecl InitHkClass_hkbHandIkControlPositionData() {
+void __cdecl InitHkClass_hkbHandIkControlPositionData_3() {
     f3_00d41920::DAT_0112ecec.FUN_009b08a0(&f3_00d41920::DAT_00e5e2f8, 0, 0, 0, 0, 0, 0, &f3_00d41920::DAT_00ff83c8, 3, 0, 0, 0);
 }
 
@@ -1829,7 +1829,7 @@ extern char DAT_00ffabc0[];
 extern char DAT_00e60c08[];
 }
 
-void __cdecl InitHkClass_hkCylinderShape()
+void __cdecl InitHkClass_hkCylinderShape_7()
 {
     f3m_00d43420::DAT_0113072c.FUN_009b08a0(f3m_00d43420::DAT_00e54ec4, f3m_00d43420::DAT_011305dc, 0, 0, 0, f3m_00d43420::DAT_00e60bf4, 1, f3m_00d43420::DAT_00ffabc0, 6, f3m_00d43420::DAT_00e60c08, 0, 0);
 }
@@ -1846,7 +1846,7 @@ extern char DAT_00e54e88[];
 extern char DAT_00ffaaf8[];
 }
 
-void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors()
+void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_7()
 {
     f3m_00d433c0::DAT_011306cc.FUN_009b08a0(f3m_00d433c0::DAT_00e54e88, 0, 0, 0, 0, 0, 0, f3m_00d433c0::DAT_00ffaaf8, 3, 0, 0, 0);
 }
@@ -1864,7 +1864,7 @@ extern char DAT_011305dc[];
 extern char DAT_00ffaa68[];
 }
 
-void __cdecl InitHkClass_hkConvexTransformShape()
+void __cdecl InitHkClass_hkConvexTransformShape_7()
 {
     f3m_00d43360::DAT_0113066c.FUN_009b08a0(f3m_00d43360::DAT_00e54e58, f3m_00d43360::DAT_011305dc, 0, 0, 0, 0, 0, f3m_00d43360::DAT_00ffaa68, 3, 0, 0, 0);
 }
@@ -1879,7 +1879,7 @@ class F3Init_00d40700
 extern F3Init_00d40700 DAT_0112db64;
 extern int DAT_00e560ac;
 extern int DAT_00ff4858;
-void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding()
+void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_6()
 {
     DAT_0112db64.FUN_009b08a0(&DAT_00e560ac, 0, 0, 0, 0, 0, 0, &DAT_00ff4858, 2, 0, 0, 0);
 }
@@ -1897,7 +1897,7 @@ extern char DAT_011305ac[];
 extern char DAT_00ffaa20[];
 }
 
-void __cdecl InitHkClass_hkConvexPieceMeshShape()
+void __cdecl InitHkClass_hkConvexPieceMeshShape_7()
 {
     f3m_00d43330::DAT_0113063c.FUN_009b08a0(f3m_00d43330::DAT_00e54e40, f3m_00d43330::DAT_011305ac, 0, 0, 0, 0, 0, f3m_00d43330::DAT_00ffaa20, 3, 0, 0, 0);
 }
@@ -1912,7 +1912,7 @@ class F3Init_00d42780
 extern F3Init_00d42780 DAT_0112facc;
 extern int DAT_00e44bf4;
 extern int DAT_00ff9908;
-void __cdecl InitHkClass_hkxCamera()
+void __cdecl InitHkClass_hkxCamera_12()
 {
     DAT_0112facc.FUN_009b08a0(&DAT_00e44bf4, 0, 0, 0, 0, 0, 0, &DAT_00ff9908, 7, 0, 0, 0);
 }
@@ -1931,7 +1931,7 @@ extern char DAT_00e60bb8[];
 extern char DAT_00ffa990[];
 }
 
-void __cdecl InitHkClass_hkConvexShape()
+void __cdecl InitHkClass_hkConvexShape_7()
 {
     f3m_00d432d0::DAT_011305dc.FUN_009b08a0(f3m_00d432d0::DAT_00e54e1c, f3m_00d432d0::DAT_01130c0c, 0, 0, 0, f3m_00d432d0::DAT_00e60bb8, 1, f3m_00d432d0::DAT_00ffa990, 1, 0, 0, 0);
 }
@@ -1948,7 +1948,7 @@ public:
 };
 extern h_00d42a80_Registrar DAT_0112fd9c;
 
-void __cdecl InitHkClass_hkxVertexBuffer()
+void __cdecl InitHkClass_hkxVertexBuffer_12()
 {
     DAT_0112fd9c.FUN_009b08a0(&DAT_00e44ca8, 0, 0, 0, 0, 0, 0, &DAT_00ff9cd8, 2, 0, 0, 0);
 }
@@ -1966,7 +1966,7 @@ extern char DAT_0113042c[];
 extern char DAT_00ffa974[];
 }
 
-void __cdecl InitHkClass_hkShapeCollection()
+void __cdecl InitHkClass_hkShapeCollection_7()
 {
     f3m_00d432a0::DAT_011305ac.FUN_009b08a0(f3m_00d432a0::DAT_00e54e08, f3m_00d432a0::DAT_0113042c, 0, 0, 1, 0, 0, f3m_00d432a0::DAT_00ffa974, 1, 0, 0, 0);
 }
@@ -1985,7 +1985,7 @@ extern char DAT_00e60b8c[];
 extern char DAT_00ffa944[];
 }
 
-void __cdecl InitHkClass_hkCapsuleShape()
+void __cdecl InitHkClass_hkCapsuleShape_7()
 {
     f3m_00d43270::DAT_0113057c.FUN_009b08a0(f3m_00d43270::DAT_00e54df8, f3m_00d43270::DAT_011305dc, 0, 0, 0, f3m_00d43270::DAT_00e60b8c, 1, f3m_00d43270::DAT_00ffa944, 2, 0, 0, 0);
 }
@@ -2001,7 +2001,7 @@ extern char DAT_00e546fc;
 extern char DAT_00ff7138;
 }
 
-void __cdecl InitHkClass_hkAnimationContainer() {
+void __cdecl InitHkClass_hkAnimationContainer_7() {
     f3_00d40f10::DAT_0112e35c.FUN_009b08a0(&f3_00d40f10::DAT_00e546fc, 0, 0, 0, 0, 0, 0, &f3_00d40f10::DAT_00ff7138, 5, 0, 0, 0);
 }
 
@@ -2017,7 +2017,7 @@ extern char DAT_00e54de8[];
 extern char DAT_0113042c[];
 }
 
-void __cdecl InitHkClass_hkBvTreeShape()
+void __cdecl InitHkClass_hkBvTreeShape_7()
 {
     f3m_00d43240::DAT_0113054c.FUN_009b08a0(f3m_00d43240::DAT_00e54de8, f3m_00d43240::DAT_0113042c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -2032,7 +2032,7 @@ class F3Init_00d41200
 extern F3Init_00d41200 DAT_0112e62c;
 extern int DAT_00e548b8;
 extern int DAT_00ff76d0;
-void __cdecl InitHkClass_hkSkeletonMapperData()
+void __cdecl InitHkClass_hkSkeletonMapperData_7()
 {
     DAT_0112e62c.FUN_009b08a0(&DAT_00e548b8, 0, 0, 0, 0, 0, 0, &DAT_00ff76d0, 6, 0, 0, 0);
 }
@@ -2050,7 +2050,7 @@ extern char DAT_0113042c[];
 extern char DAT_00ffa910[];
 }
 
-void __cdecl InitHkClass_hkBvShape()
+void __cdecl InitHkClass_hkBvShape_7()
 {
     f3m_00d43210::DAT_0113051c.FUN_009b08a0(f3m_00d43210::DAT_00e54ddc, f3m_00d43210::DAT_0113042c, 0, 0, 0, 0, 0, f3m_00d43210::DAT_00ffa910, 2, 0, 0, 0);
 }
@@ -2066,7 +2066,7 @@ class F3Init_00d41710
 extern F3Init_00d41710 DAT_0112eadc;
 extern int DAT_00e4390c;
 extern int DAT_0112efec;
-void __cdecl InitHkClass_hkbModifier()
+void __cdecl InitHkClass_hkbModifier_12()
 {
     DAT_0112eadc.FUN_009b08a0(&DAT_00e4390c, &DAT_0112efec, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -2085,7 +2085,7 @@ extern char DAT_011305dc[];
 extern char DAT_00ffa8f8[];
 }
 
-void __cdecl InitHkClass_hkBoxShape()
+void __cdecl InitHkClass_hkBoxShape_7()
 {
     f3m_00d431e0::DAT_011304ec.FUN_009b08a0(f3m_00d431e0::DAT_00e54dd0, f3m_00d431e0::DAT_011305dc, 0, 0, 0, 0, 0, f3m_00d431e0::DAT_00ffa8f8, 1, 0, 0, 0);
 }
@@ -2101,7 +2101,7 @@ extern F3Init_00d41890 DAT_0112ec5c;
 extern int DAT_00e31ac4;
 extern int DAT_0112eadc;
 extern int DAT_00ff8248;
-void __cdecl InitHkClass_hkbFootIkModifier()
+void __cdecl InitHkClass_hkbFootIkModifier_12()
 {
     DAT_0112ec5c.FUN_009b08a0(&DAT_00e31ac4, &DAT_0112eadc, 0, 0, 0, 0, 0, &DAT_00ff8248, 11, 0, 0, 0);
 }
@@ -2117,7 +2117,7 @@ extern F3Init_00d42fd0 DAT_011302dc;
 extern int DAT_00e54ce4;
 extern int DAT_0112f58c;
 extern int DAT_00e60b60;
-void __cdecl InitHkClass_hkConvexListFilter()
+void __cdecl InitHkClass_hkConvexListFilter_7()
 {
     DAT_011302dc.FUN_009b08a0(&DAT_00e54ce4, &DAT_0112f58c, 0, 0, 0, &DAT_00e60b60, 1, 0, 0, 0, 0, 0);
 }
@@ -2134,7 +2134,7 @@ extern char DAT_00e54dbc[];
 extern char DAT_00ffa898[];
 }
 
-void __cdecl InitHkClass_hkShapeRayCastInput()
+void __cdecl InitHkClass_hkShapeRayCastInput_7()
 {
     f3m_00d431b0::DAT_011304bc.FUN_009b08a0(f3m_00d431b0::DAT_00e54dbc, 0, 0, 0, 0, 0, 0, f3m_00d431b0::DAT_00ffa898, 4, 0, 0, 0);
 }
@@ -2149,7 +2149,7 @@ class F3Init_00d42590
 extern F3Init_00d42590 DAT_0112f8ec;
 extern int DAT_00e44b40;
 extern int DAT_00ff97b0;
-void __cdecl InitHkClass_hkxAnimatedQuaternion()
+void __cdecl InitHkClass_hkxAnimatedQuaternion_12()
 {
     DAT_0112f8ec.FUN_009b08a0(&DAT_00e44b40, 0, 0, 0, 0, 0, 0, &DAT_00ff97b0, 1, 0, 0, 0);
 }
@@ -2167,7 +2167,7 @@ extern char DAT_0113045c[];
 extern char DAT_00ffa880[];
 }
 
-void __cdecl InitHkClass_hkSingleShapeContainer()
+void __cdecl InitHkClass_hkSingleShapeContainer_7()
 {
     f3m_00d43180::DAT_0113048c.FUN_009b08a0(f3m_00d43180::DAT_00e54da4, f3m_00d43180::DAT_0113045c, 0, 0, 0, 0, 0, f3m_00d43180::DAT_00ffa880, 1, 0, 0, 0);
 }
@@ -2182,7 +2182,7 @@ class F3Init_00d427e0
 extern F3Init_00d427e0 DAT_0112fb2c;
 extern int DAT_00e44c18;
 extern int DAT_00ff99e0;
-void __cdecl InitHkClass_hkxEnvironment()
+void __cdecl InitHkClass_hkxEnvironment_12()
 {
     DAT_0112fb2c.FUN_009b08a0(&DAT_00e44c18, 0, 0, 0, 0, 0, 0, &DAT_00ff99e0, 1, 0, 0, 0);
 }
@@ -2198,7 +2198,7 @@ extern Ctor009b08a0 DAT_0113045c;
 extern char DAT_00e54d90[];
 }
 
-void __cdecl InitHkClass_hkShapeContainer()
+void __cdecl InitHkClass_hkShapeContainer_7()
 {
     f3m_00d43150::DAT_0113045c.FUN_009b08a0(f3m_00d43150::DAT_00e54d90, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -2213,7 +2213,7 @@ class F3Init_00d40be0
 extern F3Init_00d40be0 DAT_0112e044;
 extern int DAT_00e563a0;
 extern int DAT_0112a654;
-void __cdecl InitHkClass_hkVehicleSteering()
+void __cdecl InitHkClass_hkVehicleSteering_6()
 {
     DAT_0112e044.FUN_009b08a0(&DAT_00e563a0, &DAT_0112a654, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -2231,7 +2231,7 @@ extern char DAT_0112f58c[];
 extern char DAT_00ffa850[];
 }
 
-void __cdecl InitHkClass_hkShape()
+void __cdecl InitHkClass_hkShape_7()
 {
     f3m_00d43120::DAT_0113042c.FUN_009b08a0(f3m_00d43120::DAT_00e54d88, f3m_00d43120::DAT_0112f58c, 0, 0, 0, 0, 0, f3m_00d43120::DAT_00ffa850, 2, 0, 0, 0);
 }
@@ -2247,7 +2247,7 @@ extern Ctor009b08a0 DAT_011303fc;
 extern char DAT_00e54d6c[];
 }
 
-void __cdecl InitHkClass_hkRayShapeCollectionFilter()
+void __cdecl InitHkClass_hkRayShapeCollectionFilter_7()
 {
     f3m_00d430f0::DAT_011303fc.FUN_009b08a0(f3m_00d430f0::DAT_00e54d6c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -2264,7 +2264,7 @@ extern char DAT_00ff8c10;
 extern char DAT_0112f58c;
 }
 
-void __cdecl InitHkClass_hkbProjectData() {
+void __cdecl InitHkClass_hkbProjectData_12() {
     f3_00d41cf0::DAT_0112f0ac.FUN_009b08a0(&f3_00d41cf0::DAT_00e43be0, &f3_00d41cf0::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d41cf0::DAT_00ff8c10, 3, 0, 0, 0);
 }
 
@@ -2280,7 +2280,7 @@ extern char DAT_00e54d54[];
 extern char DAT_011302ac[];
 }
 
-void __cdecl InitHkClass_hkNullCollisionFilter()
+void __cdecl InitHkClass_hkNullCollisionFilter_7()
 {
     f3m_00d430c0::DAT_011303cc.FUN_009b08a0(f3m_00d430c0::DAT_00e54d54, f3m_00d430c0::DAT_011302ac, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -2295,7 +2295,7 @@ class F3Init_00d42980
 extern F3Init_00d42980 DAT_0112fcac;
 extern int DAT_00e44c70;
 extern int DAT_00ff9be0;
-void __cdecl InitHkClass_hkxTextureInplace()
+void __cdecl InitHkClass_hkxTextureInplace_12()
 {
     DAT_0112fcac.FUN_009b08a0(&DAT_00e44c70, 0, 0, 0, 0, 0, 0, &DAT_00ff9be0, 2, 0, 0, 0);
 }
@@ -2313,7 +2313,7 @@ extern char DAT_011302ac[];
 extern char DAT_00ffa838[];
 }
 
-void __cdecl InitHkClass_hkCollisionFilterList()
+void __cdecl InitHkClass_hkCollisionFilterList_7()
 {
     f3m_00d43090::DAT_0113039c.FUN_009b08a0(f3m_00d43090::DAT_00e54d3c, f3m_00d43090::DAT_011302ac, 0, 0, 0, 0, 0, f3m_00d43090::DAT_00ffa838, 1, 0, 0, 0);
 }
@@ -2331,7 +2331,7 @@ extern char DAT_011302ac[];
 extern char DAT_00ffa7f0[];
 }
 
-void __cdecl InitHkClass_hkGroupFilter()
+void __cdecl InitHkClass_hkGroupFilter_7()
 {
     f3m_00d43060::DAT_0113036c.FUN_009b08a0(f3m_00d43060::DAT_00e54d2c, f3m_00d43060::DAT_011302ac, 0, 0, 0, 0, 0, f3m_00d43060::DAT_00ffa7f0, 3, 0, 0, 0);
 }
@@ -2348,7 +2348,7 @@ extern char DAT_00e54d10[];
 extern char DAT_011302dc[];
 }
 
-void __cdecl InitHkClass_hkDefaultConvexListFilter()
+void __cdecl InitHkClass_hkDefaultConvexListFilter_7()
 {
     f3m_00d43030::DAT_0113033c.FUN_009b08a0(f3m_00d43030::DAT_00e54d10, f3m_00d43030::DAT_011302dc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -2364,7 +2364,7 @@ extern Ctor009b08a0 DAT_0113027c;
 extern char DAT_00e54cb0[];
 }
 
-void __cdecl InitHkClass_hkCollidableCollidableFilter()
+void __cdecl InitHkClass_hkCollidableCollidableFilter_7()
 {
     f3m_00d42f60::DAT_0113027c.FUN_009b08a0(f3m_00d42f60::DAT_00e54cb0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -2382,7 +2382,7 @@ extern char DAT_0113222c[];
 extern char DAT_00ffa788[];
 }
 
-void __cdecl InitHkClass_hkTypedBroadPhaseHandle()
+void __cdecl InitHkClass_hkTypedBroadPhaseHandle_7()
 {
     f3m_00d42f30::DAT_0113024c.FUN_009b08a0(f3m_00d42f30::DAT_00e54c98, f3m_00d42f30::DAT_0113222c, 0, 0, 0, 0, 0, f3m_00d42f30::DAT_00ffa788, 4, 0, 0, 0);
 }
@@ -2398,7 +2398,7 @@ extern Ctor009b08a0 DAT_0113021c;
 extern char DAT_00e54c80[];
 }
 
-void __cdecl InitHkClass_hkShapeCollectionFilter()
+void __cdecl InitHkClass_hkShapeCollectionFilter_7()
 {
     f3m_00d42f00::DAT_0113021c.FUN_009b08a0(f3m_00d42f00::DAT_00e54c80, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -2417,7 +2417,7 @@ extern char DAT_00e60af8[];
 extern char DAT_00ffa710[];
 }
 
-void __cdecl InitHkClass_hkCollidable()
+void __cdecl InitHkClass_hkCollidable_7()
 {
     f3m_00d42ed0::DAT_011301ec.FUN_009b08a0(f3m_00d42ed0::DAT_00e54c70, f3m_00d42ed0::DAT_011301bc, 0, 0, 0, f3m_00d42ed0::DAT_00e60af8, 1, f3m_00d42ed0::DAT_00ffa710, 5, 0, 0, 0);
 }
@@ -2434,7 +2434,7 @@ extern char DAT_00e54c64[];
 extern char DAT_00ffa6b0[];
 }
 
-void __cdecl InitHkClass_hkCdBody()
+void __cdecl InitHkClass_hkCdBody_7()
 {
     f3m_00d42ea0::DAT_011301bc.FUN_009b08a0(f3m_00d42ea0::DAT_00e54c64, 0, 0, 0, 0, 0, 0, f3m_00d42ea0::DAT_00ffa6b0, 4, 0, 0, 0);
 }
@@ -2452,7 +2452,7 @@ extern char DAT_0112f58c[];
 extern char DAT_00ffa668[];
 }
 
-void __cdecl InitHkClass_hkRagdollInstance()
+void __cdecl InitHkClass_hkRagdollInstance_7()
 {
     f3m_00d42e70::DAT_0113018c.FUN_009b08a0(f3m_00d42e70::DAT_00e54a24, f3m_00d42e70::DAT_0112f58c, 0, 0, 0, 0, 0, f3m_00d42e70::DAT_00ffa668, 3, 0, 0, 0);
 }
@@ -2469,7 +2469,7 @@ extern char DAT_00e6018c[];
 extern char DAT_00ffa650[];
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArray()
+void __cdecl InitHkClass_hkVersioningExceptionsArray_2()
 {
     f3m_00d42e40::DAT_0113015c.FUN_009b08a0(f3m_00d42e40::DAT_00e6018c, 0, 0, 0, 0, 0, 0, f3m_00d42e40::DAT_00ffa650, 1, 0, 0, 0);
 }
@@ -2486,7 +2486,7 @@ extern char DAT_00e6015c[];
 extern char DAT_00ffa608[];
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException()
+void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_2()
 {
     f3m_00d42e10::DAT_0113012c.FUN_009b08a0(f3m_00d42e10::DAT_00e6015c, 0, 0, 0, 0, 0, 0, f3m_00d42e10::DAT_00ffa608, 3, 0, 0, 0);
 }
@@ -2503,7 +2503,7 @@ extern char DAT_00e31c14[];
 extern char DAT_00ffa5f0[];
 }
 
-void __cdecl InitHkClass_hkRootLevelContainer()
+void __cdecl InitHkClass_hkRootLevelContainer_12()
 {
     f3m_00d42de0::DAT_011300fc.FUN_009b08a0(f3m_00d42de0::DAT_00e31c14, 0, 0, 0, 0, 0, 0, f3m_00d42de0::DAT_00ffa5f0, 1, 0, 0, 0);
 }
@@ -2520,7 +2520,7 @@ extern char DAT_00e31bf0[];
 extern char DAT_00ffa5a8[];
 }
 
-void __cdecl InitHkClass_hkRootLevelContainerNamedVariant()
+void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_12()
 {
     f3m_00d42db0::DAT_011300cc.FUN_009b08a0(f3m_00d42db0::DAT_00e31bf0, 0, 0, 0, 0, 0, 0, f3m_00d42db0::DAT_00ffa5a8, 3, 0, 0, 0);
 }
@@ -2537,7 +2537,7 @@ extern char DAT_00e44e24[];
 extern char DAT_00ffa4d0[];
 }
 
-void __cdecl InitHkClass_hkPackfileSectionHeader()
+void __cdecl InitHkClass_hkPackfileSectionHeader_12()
 {
     f3m_00d42d80::DAT_0113009c.FUN_009b08a0(f3m_00d42d80::DAT_00e44e24, 0, 0, 0, 0, 0, 0, f3m_00d42d80::DAT_00ffa4d0, 9, 0, 0, 0);
 }
@@ -2555,7 +2555,7 @@ extern char DAT_00ff8368;
 extern char DAT_0112eadc;
 }
 
-void __cdecl InitHkClass_hkbGetUpModifier() {
+void __cdecl InitHkClass_hkbGetUpModifier_12() {
     f3_00d418f0::DAT_0112ecbc.FUN_009b08a0(&f3_00d418f0::DAT_00e31a98, &f3_00d418f0::DAT_0112eadc, 0, 0, 0, 0, 0, &f3_00d418f0::DAT_00ff8368, 4, &f3_00d418f0::DAT_00e604ac, 0, 0);
 }
 
@@ -2571,7 +2571,7 @@ extern char DAT_00e44e10[];
 extern char DAT_00ffa3c8[];
 }
 
-void __cdecl InitHkClass_hkPackfileHeader()
+void __cdecl InitHkClass_hkPackfileHeader_12()
 {
     f3m_00d42d50::DAT_0113006c.FUN_009b08a0(f3m_00d42d50::DAT_00e44e10, 0, 0, 0, 0, 0, 0, f3m_00d42d50::DAT_00ffa3c8, 11, 0, 0, 0);
 }
@@ -2587,7 +2587,7 @@ extern char DAT_00e550f4;
 extern char DAT_00ffb008;
 }
 
-void __cdecl InitHkClass_hkSimpleMeshShapeTriangle() {
+void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_7() {
     f3_00d43910::DAT_01130b7c.FUN_009b08a0(&f3_00d43910::DAT_00e550f4, 0, 0, 0, 0, 0, 0, &f3_00d43910::DAT_00ffb008, 4, 0, 0, 0);
 }
 
@@ -2603,7 +2603,7 @@ extern char DAT_00e44e00[];
 extern char DAT_00ffa368[];
 }
 
-void __cdecl InitHkClass_hkxSkinBinding()
+void __cdecl InitHkClass_hkxSkinBinding_12()
 {
     f3m_00d42d20::DAT_0113003c.FUN_009b08a0(f3m_00d42d20::DAT_00e44e00, 0, 0, 0, 0, 0, 0, f3m_00d42d20::DAT_00ffa368, 4, 0, 0, 0);
 }
@@ -2621,7 +2621,7 @@ extern char DAT_00ffa248[];
 extern char DAT_00e60a80[];
 }
 
-void __cdecl InitHkClass_hkxScene()
+void __cdecl InitHkClass_hkxScene_12()
 {
     f3m_00d42cf0::DAT_0113000c.FUN_009b08a0(f3m_00d42cf0::DAT_00e44de0, 0, 0, 0, 0, 0, 0, f3m_00d42cf0::DAT_00ffa248, 12, f3m_00d42cf0::DAT_00e60a80, 0, 0);
 }
@@ -2637,7 +2637,7 @@ extern char DAT_00e44ad4;
 extern char DAT_00ff9720;
 }
 
-void __cdecl InitHkClass_hkSphere() {
+void __cdecl InitHkClass_hkSphere_12() {
     f3_00d424b0::DAT_0112f82c.FUN_009b08a0(&f3_00d424b0::DAT_00e44ad4, 0, 0, 0, 0, 0, 0, &f3_00d424b0::DAT_00ff9720, 1, 0, 0, 0);
 }
 
@@ -2653,7 +2653,7 @@ extern char DAT_00e44dc8[];
 extern char DAT_00ffa1a0[];
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2()
+void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_12()
 {
     f3m_00d42cc0::DAT_0112ffdc.FUN_009b08a0(f3m_00d42cc0::DAT_00e44dc8, 0, 0, 0, 0, 0, 0, f3m_00d42cc0::DAT_00ffa1a0, 7, 0, 0, 0);
 }
@@ -2670,7 +2670,7 @@ extern char DAT_00e44db0[];
 extern char DAT_00ffa0e0[];
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_12()
 {
     f3m_00d42c90::DAT_0112ffac.FUN_009b08a0(f3m_00d42c90::DAT_00e44db0, 0, 0, 0, 0, 0, 0, f3m_00d42c90::DAT_00ffa0e0, 8, 0, 0, 0);
 }
@@ -2687,7 +2687,7 @@ extern char DAT_00e44d94[];
 extern char DAT_00ffa008[];
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_12()
 {
     f3m_00d42c60::DAT_0112ff7c.FUN_009b08a0(f3m_00d42c60::DAT_00e44d94, 0, 0, 0, 0, 0, 0, f3m_00d42c60::DAT_00ffa008, 9, 0, 0, 0);
 }
@@ -2704,7 +2704,7 @@ extern char DAT_00e44d7c[];
 extern char DAT_00ff9f48[];
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_12()
 {
     f3m_00d42c30::DAT_0112ff4c.FUN_009b08a0(f3m_00d42c30::DAT_00e44d7c, 0, 0, 0, 0, 0, 0, f3m_00d42c30::DAT_00ff9f48, 8, 0, 0, 0);
 }
@@ -2721,7 +2721,7 @@ extern char DAT_00e44d68[];
 extern char DAT_00ff9eb8[];
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4C1T2()
+void __cdecl InitHkClass_hkxVertexP4N4C1T2_12()
 {
     f3m_00d42c00::DAT_0112ff1c.FUN_009b08a0(f3m_00d42c00::DAT_00e44d68, 0, 0, 0, 0, 0, 0, f3m_00d42c00::DAT_00ff9eb8, 6, 0, 0, 0);
 }
@@ -2738,7 +2738,7 @@ extern char DAT_00e44d4c[];
 extern char DAT_00ff9ea0[];
 }
 
-void __cdecl InitHkClass_hkxVertexVectorDataChannel()
+void __cdecl InitHkClass_hkxVertexVectorDataChannel_12()
 {
     f3m_00d42bd0::DAT_0112feec.FUN_009b08a0(f3m_00d42bd0::DAT_00e44d4c, 0, 0, 0, 0, 0, 0, f3m_00d42bd0::DAT_00ff9ea0, 1, 0, 0, 0);
 }
@@ -2755,7 +2755,7 @@ extern char DAT_00e44d30[];
 extern char DAT_00ff9e88[];
 }
 
-void __cdecl InitHkClass_hkxVertexSelectionChannel()
+void __cdecl InitHkClass_hkxVertexSelectionChannel_12()
 {
     f3m_00d42ba0::DAT_0112febc.FUN_009b08a0(f3m_00d42ba0::DAT_00e44d30, 0, 0, 0, 0, 0, 0, f3m_00d42ba0::DAT_00ff9e88, 1, 0, 0, 0);
 }
@@ -2772,7 +2772,7 @@ extern char DAT_00e44d18[];
 extern char DAT_00ff9e70[];
 }
 
-void __cdecl InitHkClass_hkxVertexIntDataChannel()
+void __cdecl InitHkClass_hkxVertexIntDataChannel_12()
 {
     f3m_00d42b70::DAT_0112fe8c.FUN_009b08a0(f3m_00d42b70::DAT_00e44d18, 0, 0, 0, 0, 0, 0, f3m_00d42b70::DAT_00ff9e70, 1, 0, 0, 0);
 }
@@ -2789,7 +2789,7 @@ extern char DAT_00e44cfc[];
 extern char DAT_00ff9e58[];
 }
 
-void __cdecl InitHkClass_hkxVertexFloatDataChannel()
+void __cdecl InitHkClass_hkxVertexFloatDataChannel_12()
 {
     f3m_00d42b40::DAT_0112fe5c.FUN_009b08a0(f3m_00d42b40::DAT_00e44cfc, 0, 0, 0, 0, 0, 0, f3m_00d42b40::DAT_00ff9e58, 1, 0, 0, 0);
 }
@@ -2806,7 +2806,7 @@ extern char DAT_00e44ce0[];
 extern char DAT_00ff9e40[];
 }
 
-void __cdecl InitHkClass_hkxTriangleSelectionChannel()
+void __cdecl InitHkClass_hkxTriangleSelectionChannel_12()
 {
     f3m_00d42b10::DAT_0112fe2c.FUN_009b08a0(f3m_00d42b10::DAT_00e44ce0, 0, 0, 0, 0, 0, 0, f3m_00d42b10::DAT_00ff9e40, 1, 0, 0, 0);
 }
@@ -2823,7 +2823,7 @@ extern char DAT_00e44cc8[];
 extern char DAT_00ff9e28[];
 }
 
-void __cdecl InitHkClass_hkxEdgeSelectionChannel()
+void __cdecl InitHkClass_hkxEdgeSelectionChannel_12()
 {
     f3m_00d42ae0::DAT_0112fdfc.FUN_009b08a0(f3m_00d42ae0::DAT_00e44cc8, 0, 0, 0, 0, 0, 0, f3m_00d42ae0::DAT_00ff9e28, 1, 0, 0, 0);
 }
@@ -2840,7 +2840,7 @@ extern char DAT_00e31b88[];
 extern char DAT_00ff9c78[];
 }
 
-void __cdecl InitHkClass_hkxMeshSection()
+void __cdecl InitHkClass_hkxMeshSection_12()
 {
     f3m_00d42a50::DAT_0112fd6c.FUN_009b08a0(f3m_00d42a50::DAT_00e31b88, 0, 0, 0, 0, 0, 0, f3m_00d42a50::DAT_00ff9c78, 4, 0, 0, 0);
 }
@@ -2857,7 +2857,7 @@ extern char DAT_00e31b98[];
 extern char DAT_00ff9c44[];
 }
 
-void __cdecl InitHkClass_hkxMesh()
+void __cdecl InitHkClass_hkxMesh_12()
 {
     f3m_00d42a20::DAT_0112fd3c.FUN_009b08a0(f3m_00d42a20::DAT_00e31b98, 0, 0, 0, 0, 0, 0, f3m_00d42a20::DAT_00ff9c44, 2, 0, 0, 0);
 }
@@ -2875,7 +2875,7 @@ extern char DAT_0112f9ac[];
 extern char DAT_00ff9c14[];
 }
 
-void __cdecl InitHkClass_hkxMeshUserChannelInfo()
+void __cdecl InitHkClass_hkxMeshUserChannelInfo_12()
 {
     f3m_00d429f0::DAT_0112fd0c.FUN_009b08a0(f3m_00d429f0::DAT_00e31b70, f3m_00d429f0::DAT_0112f9ac, 0, 0, 0, 0, 0, f3m_00d429f0::DAT_00ff9c14, 2, 0, 0, 0);
 }
@@ -2893,7 +2893,7 @@ extern char DAT_00e60a6c[];
 extern char DAT_00ffed28[];
 }
 
-void __cdecl InitHkClass_hkxIndexBuffer()
+void __cdecl InitHkClass_hkxIndexBuffer_12()
 {
     f3m_00d429c0::DAT_0112fcdc.FUN_009b08a0(f3m_00d429c0::DAT_00e44c98, 0, 0, 0, 0, f3m_00d429c0::DAT_00e60a6c, 1, f3m_00d429c0::DAT_00ffed28, 5, 0, 0, 0);
 }
@@ -2908,7 +2908,7 @@ class F3Init_00d42060
 extern F3Init_00d42060 DAT_0112f40c;
 extern int DAT_00e44078;
 extern int DAT_00ff9200;
-void __cdecl InitHkClass_hkbVariableValue()
+void __cdecl InitHkClass_hkbVariableValue_12()
 {
     DAT_0112f40c.FUN_009b08a0(&DAT_00e44078, 0, 0, 0, 0, 0, 0, &DAT_00ff9200, 1, 0, 0, 0);
 }
@@ -2926,7 +2926,7 @@ extern char DAT_00e60a30[];
 extern char DAT_00ffece0[];
 }
 
-void __cdecl InitHkClass_hkxMaterialEffect()
+void __cdecl InitHkClass_hkxMaterialEffect_12()
 {
     f3m_00d42920::DAT_0112fc4c.FUN_009b08a0(f3m_00d42920::DAT_00e44c4c, 0, 0, 0, 0, f3m_00d42920::DAT_00e60a30, 1, f3m_00d42920::DAT_00ffece0, 3, 0, 0, 0);
 }
@@ -2945,7 +2945,7 @@ extern char DAT_00e609f4[];
 extern char DAT_00ff9b08[];
 }
 
-void __cdecl InitHkClass_hkxMaterial()
+void __cdecl InitHkClass_hkxMaterial_12()
 {
     f3m_00d428e0::DAT_0112fc1c.FUN_009b08a0(f3m_00d428e0::DAT_00e31be4, f3m_00d428e0::DAT_0112f9ac, 0, 0, 0, f3m_00d428e0::DAT_00e609f4, 1, f3m_00d428e0::DAT_00ff9b08, 8, 0, 0, 0);
 }
@@ -2961,7 +2961,7 @@ extern char DAT_00e44c00;
 extern char DAT_00ff99b0;
 }
 
-void __cdecl InitHkClass_hkxEnvironmentVariable() {
+void __cdecl InitHkClass_hkxEnvironmentVariable_12() {
     f3_00d427b0::DAT_0112fafc.FUN_009b08a0(&f3_00d427b0::DAT_00e44c00, 0, 0, 0, 0, 0, 0, &f3_00d427b0::DAT_00ff99b0, 2, 0, 0, 0);
 }
 
@@ -2977,7 +2977,7 @@ extern char DAT_00e31ba0[];
 extern char DAT_00ff9ad4[];
 }
 
-void __cdecl InitHkClass_hkxMaterialTextureStage()
+void __cdecl InitHkClass_hkxMaterialTextureStage_12()
 {
     f3m_00d428b0::DAT_0112fbec.FUN_009b08a0(f3m_00d428b0::DAT_00e31ba0, 0, 0, 0, 0, 0, 0, f3m_00d428b0::DAT_00ff9ad4, 2, 0, 0, 0);
 }
@@ -2995,7 +2995,7 @@ extern char DAT_00e609b0[];
 extern char DAT_00ffec68[];
 }
 
-void __cdecl InitHkClass_hkxLight()
+void __cdecl InitHkClass_hkxLight_12()
 {
     f3m_00d42880::DAT_0112fbbc.FUN_009b08a0(f3m_00d42880::DAT_00e44c40, 0, 0, 0, 0, f3m_00d42880::DAT_00e609b0, 1, f3m_00d42880::DAT_00ffec68, 5, 0, 0, 0);
 }
@@ -3011,7 +3011,7 @@ extern char DAT_00e56364;
 extern char DAT_00ff53c8;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus() {
+void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_6() {
     f3_00d40b80::DAT_0112dfe4.FUN_009b08a0(&f3_00d40b80::DAT_00e56364, 0, 0, 0, 0, 0, 0, &f3_00d40b80::DAT_00ff53c8, 9, 0, 0, 0);
 }
 
@@ -3028,7 +3028,7 @@ extern char DAT_0112f9ac[];
 extern char DAT_00ff9a28[];
 }
 
-void __cdecl InitHkClass_hkxNode()
+void __cdecl InitHkClass_hkxNode_12()
 {
     f3m_00d42840::DAT_0112fb8c.FUN_009b08a0(f3m_00d42840::DAT_00e31bb8, f3m_00d42840::DAT_0112f9ac, 0, 0, 0, 0, 0, f3m_00d42840::DAT_00ff9a28, 7, 0, 0, 0);
 }
@@ -3045,7 +3045,7 @@ extern char DAT_00e44c28[];
 extern char DAT_00ff99f8[];
 }
 
-void __cdecl InitHkClass_hkxNodeAnnotationData()
+void __cdecl InitHkClass_hkxNodeAnnotationData_12()
 {
     f3m_00d42810::DAT_0112fb5c.FUN_009b08a0(f3m_00d42810::DAT_00e44c28, 0, 0, 0, 0, 0, 0, f3m_00d42810::DAT_00ff99f8, 2, 0, 0, 0);
 }
@@ -3061,7 +3061,7 @@ extern char DAT_00e56130;
 extern char DAT_00ff4918;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair() {
+void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_6() {
     f3_00d407f0::DAT_0112dc54.FUN_009b08a0(&f3_00d407f0::DAT_00e56130, 0, 0, 0, 0, 0, 0, &f3_00d407f0::DAT_00ff4918, 2, 0, 0, 0);
 }
 
@@ -3077,7 +3077,7 @@ extern char DAT_00e44bd8[];
 extern char DAT_00ff98d4[];
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedString()
+void __cdecl InitHkClass_hkxSparselyAnimatedString_12()
 {
     f3m_00d42750::DAT_0112fa9c.FUN_009b08a0(f3m_00d42750::DAT_00e44bd8, 0, 0, 0, 0, 0, 0, f3m_00d42750::DAT_00ff98d4, 2, 0, 0, 0);
 }
@@ -3093,7 +3093,7 @@ extern char DAT_00e31bc0;
 extern char DAT_00ff97fc;
 }
 
-void __cdecl InitHkClass_hkxAttributeGroup() {
+void __cdecl InitHkClass_hkxAttributeGroup_12() {
     f3_00d42630::DAT_0112f97c.FUN_009b08a0(&f3_00d42630::DAT_00e31bc0, 0, 0, 0, 0, 0, 0, &f3_00d42630::DAT_00ff97fc, 2, 0, 0, 0);
 }
 
@@ -3109,7 +3109,7 @@ extern char DAT_00e44b9c[];
 extern char DAT_00ff988c[];
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedInt()
+void __cdecl InitHkClass_hkxSparselyAnimatedInt_12()
 {
     f3m_00d426f0::DAT_0112fa3c.FUN_009b08a0(f3m_00d426f0::DAT_00e44b9c, 0, 0, 0, 0, 0, 0, f3m_00d426f0::DAT_00ff988c, 2, 0, 0, 0);
 }
@@ -3126,7 +3126,7 @@ extern char DAT_00e44b6c[];
 extern char DAT_00ff9844[];
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedBool()
+void __cdecl InitHkClass_hkxSparselyAnimatedBool_12()
 {
     f3m_00d42690::DAT_0112f9dc.FUN_009b08a0(f3m_00d42690::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, f3m_00d42690::DAT_00ff9844, 2, 0, 0, 0);
 }
@@ -3143,7 +3143,7 @@ extern char DAT_00e31b5c[];
 extern char DAT_00ff982c[];
 }
 
-void __cdecl InitHkClass_hkxAttributeHolder()
+void __cdecl InitHkClass_hkxAttributeHolder_12()
 {
     f3m_00d42660::DAT_0112f9ac.FUN_009b08a0(f3m_00d42660::DAT_00e31b5c, 0, 0, 0, 0, 0, 0, f3m_00d42660::DAT_00ff982c, 1, 0, 0, 0);
 }
@@ -3161,7 +3161,7 @@ extern char DAT_00e60984[];
 extern char DAT_00ff97cc[];
 }
 
-void __cdecl InitHkClass_hkxAttribute()
+void __cdecl InitHkClass_hkxAttribute_12()
 {
     f3m_00d42600::DAT_0112f94c.FUN_009b08a0(f3m_00d42600::DAT_00e31bd4, 0, 0, 0, 0, f3m_00d42600::DAT_00e60984, 1, f3m_00d42600::DAT_00ff97cc, 2, 0, 0, 0);
 }
@@ -3178,7 +3178,7 @@ extern char DAT_00e44b58[];
 extern char DAT_00ffec38[];
 }
 
-void __cdecl InitHkClass_hkxAnimatedVector()
+void __cdecl InitHkClass_hkxAnimatedVector_12()
 {
     f3m_00d425d0::DAT_0112f91c.FUN_009b08a0(f3m_00d425d0::DAT_00e44b58, 0, 0, 0, 0, 0, 0, f3m_00d425d0::DAT_00ffec38, 2, 0, 0, 0);
 }
@@ -3195,7 +3195,7 @@ extern char DAT_00e44b2c[];
 extern char DAT_00ffec08[];
 }
 
-void __cdecl InitHkClass_hkxAnimatedMatrix()
+void __cdecl InitHkClass_hkxAnimatedMatrix_12()
 {
     f3m_00d42560::DAT_0112f8bc.FUN_009b08a0(f3m_00d42560::DAT_00e44b2c, 0, 0, 0, 0, 0, 0, f3m_00d42560::DAT_00ffec08, 2, 0, 0, 0);
 }
@@ -3212,7 +3212,7 @@ extern char DAT_00e44998[];
 extern char DAT_00ff9738[];
 }
 
-void __cdecl InitHkClass_hkSweptTransform()
+void __cdecl InitHkClass_hkSweptTransform_12()
 {
     f3m_00d424e0::DAT_0112f85c.FUN_009b08a0(f3m_00d424e0::DAT_00e44998, 0, 0, 0, 0, 0, 0, f3m_00d424e0::DAT_00ff9738, 5, 0, 0, 0);
 }
@@ -3229,7 +3229,7 @@ extern char DAT_00e606a0;
 extern char DAT_00ffea10;
 }
 
-void __cdecl InitHkClass_hkbVariableInfo() {
+void __cdecl InitHkClass_hkbVariableInfo_12() {
     f3_00d420a0::DAT_0112f43c.FUN_009b08a0(&f3_00d420a0::DAT_00e44028, 0, 0, 0, 0, &f3_00d420a0::DAT_00e606a0, 1, &f3_00d420a0::DAT_00ffea10, 2, 0, 0, 0);
 }
 
@@ -3245,7 +3245,7 @@ extern char DAT_00e44b08[];
 extern char DAT_00ff9618[];
 }
 
-void __cdecl InitHkClass_hkMotionState()
+void __cdecl InitHkClass_hkMotionState_12()
 {
     f3m_00d42480::DAT_0112f7fc.FUN_009b08a0(f3m_00d42480::DAT_00e44b08, 0, 0, 0, 0, 0, 0, f3m_00d42480::DAT_00ff9618, 11, 0, 0, 0);
 }
@@ -3263,7 +3263,7 @@ extern char DAT_00e60940[];
 extern char DAT_00ff95b8[];
 }
 
-void __cdecl InitHkClass_hkContactPointMaterial()
+void __cdecl InitHkClass_hkContactPointMaterial_12()
 {
     f3m_00d42450::DAT_0112f7cc.FUN_009b08a0(f3m_00d42450::DAT_00e44af0, 0, 0, 0, 0, f3m_00d42450::DAT_00e60940, 1, f3m_00d42450::DAT_00ff95b8, 4, 0, 0, 0);
 }
@@ -3280,7 +3280,7 @@ extern char DAT_00e44ae0[];
 extern char DAT_00ff9588[];
 }
 
-void __cdecl InitHkClass_hkContactPoint()
+void __cdecl InitHkClass_hkContactPoint_12()
 {
     f3m_00d42420::DAT_0112f79c.FUN_009b08a0(f3m_00d42420::DAT_00e44ae0, 0, 0, 0, 0, 0, 0, f3m_00d42420::DAT_00ff9588, 2, 0, 0, 0);
 }
@@ -3297,7 +3297,7 @@ extern char DAT_00e44abc[];
 extern char DAT_00ff9558[];
 }
 
-void __cdecl InitHkClass_hkAabb()
+void __cdecl InitHkClass_hkAabb_12()
 {
     f3m_00d423f0::DAT_0112f76c.FUN_009b08a0(f3m_00d423f0::DAT_00e44abc, 0, 0, 0, 0, 0, 0, f3m_00d423f0::DAT_00ff9558, 2, 0, 0, 0);
 }
@@ -3315,7 +3315,7 @@ extern char DAT_00e60908[];
 extern char DAT_00ff9510[];
 }
 
-void __cdecl InitHkClass_hkMultiThreadLock()
+void __cdecl InitHkClass_hkMultiThreadLock_4()
 {
     f3m_00d423c0::DAT_0112f73c.FUN_009b08a0(f3m_00d423c0::DAT_00e5c3fc, 0, 0, 0, 0, f3m_00d423c0::DAT_00e60908, 2, f3m_00d423c0::DAT_00ff9510, 3, 0, 0, 0);
 }
@@ -3333,7 +3333,7 @@ extern char DAT_00e608cc[];
 extern char DAT_00ffeb00[];
 }
 
-void __cdecl InitHkClass_hkMonitorStreamFrameInfo()
+void __cdecl InitHkClass_hkMonitorStreamFrameInfo_12()
 {
     f3m_00d42390::DAT_0112f70c.FUN_009b08a0(f3m_00d42390::DAT_00e44a30, 0, 0, 0, 0, f3m_00d42390::DAT_00e608cc, 1, f3m_00d42390::DAT_00ffeb00, 9, 0, 0, 0);
 }
@@ -3350,7 +3350,7 @@ extern char DAT_00e449d0[];
 extern char DAT_00ff94e8[];
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMap()
+void __cdecl InitHkClass_hkMonitorStreamStringMap_12()
 {
     f3m_00d42350::DAT_0112f6dc.FUN_009b08a0(f3m_00d42350::DAT_00e449d0, 0, 0, 0, 0, 0, 0, f3m_00d42350::DAT_00ff94e8, 1, 0, 0, 0);
 }
@@ -3367,7 +3367,7 @@ extern char DAT_00e44978[];
 extern char DAT_00ff9488[];
 }
 
-void __cdecl InitHkClass_hkBitField()
+void __cdecl InitHkClass_hkBitField_12()
 {
     f3m_00d422f0::DAT_0112f67c.FUN_009b08a0(f3m_00d422f0::DAT_00e44978, 0, 0, 0, 0, 0, 0, f3m_00d422f0::DAT_00ff9488, 2, 0, 0, 0);
 }
@@ -3386,7 +3386,7 @@ extern char DAT_00ffe500;
 extern char DAT_0112f58c;
 }
 
-void __cdecl InitHkClass_hkbBlenderGeneratorChild() {
+void __cdecl InitHkClass_hkbBlenderGeneratorChild_12() {
     f3_00d41580::DAT_0112e98c.FUN_009b08a0(&f3_00d41580::DAT_00e43708, &f3_00d41580::DAT_0112f58c, 0, 0, 0, &f3_00d41580::DAT_00e60380, 1, &f3_00d41580::DAT_00ffe500, 5, &f3_00d41580::DAT_00e60394, 0, 0);
 }
 
@@ -3402,7 +3402,7 @@ extern char DAT_00e44a8c[];
 extern char DAT_00ff9450[];
 }
 
-void __cdecl InitHkClass_hkClassEnum()
+void __cdecl InitHkClass_hkClassEnum_12()
 {
     f3m_00d42280::DAT_0112f61c.FUN_009b08a0(f3m_00d42280::DAT_00e44a8c, 0, 0, 0, 0, 0, 0, f3m_00d42280::DAT_00ff9450, 2, 0, 0, 0);
 }
@@ -3419,7 +3419,7 @@ extern char DAT_00e44a7c[];
 extern char DAT_00ff9420[];
 }
 
-void __cdecl InitHkClass_hkClassEnumItem()
+void __cdecl InitHkClass_hkClassEnumItem_12()
 {
     f3m_00d42250::DAT_0112f5ec.FUN_009b08a0(f3m_00d42250::DAT_00e44a7c, 0, 0, 0, 0, 0, 0, f3m_00d42250::DAT_00ff9420, 2, 0, 0, 0);
 }
@@ -3437,7 +3437,7 @@ extern char DAT_00e606e8[];
 extern char DAT_00ff9378[];
 }
 
-void __cdecl InitHkClass_hkClass()
+void __cdecl InitHkClass_hkClass_12()
 {
     f3m_00d42220::DAT_0112f5bc.FUN_009b08a0(f3m_00d42220::DAT_00e44a74, 0, 0, 0, 0, f3m_00d42220::DAT_00e606e8, 1, f3m_00d42220::DAT_00ff9378, 7, 0, 0, 0);
 }
@@ -3453,7 +3453,7 @@ extern char DAT_00e56318;
 extern char DAT_00ff5290;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription() {
+void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_6() {
     f3_00d40b20::DAT_0112df84.FUN_009b08a0(&f3_00d40b20::DAT_00e56318, 0, 0, 0, 0, 0, 0, &f3_00d40b20::DAT_00ff5290, 10, 0, 0, 0);
 }
 
@@ -3468,7 +3468,7 @@ extern char DAT_00e56274;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInputStatus() {
+void __cdecl InitHkClass_hkVehicleDriverInputStatus_6() {
     f3_00d40a00::DAT_0112de64.FUN_009b08a0(&f3_00d40a00::DAT_00e56274, &f3_00d40a00::DAT_0112a654, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -3485,7 +3485,7 @@ extern char DAT_0112f55c[];
 extern char DAT_00ff9340[];
 }
 
-void __cdecl InitHkClass_hkReferencedObject()
+void __cdecl InitHkClass_hkReferencedObject_12()
 {
     f3m_00d421f0::DAT_0112f58c.FUN_009b08a0(f3m_00d421f0::DAT_00e44a4c, f3m_00d421f0::DAT_0112f55c, 0, 0, 0, 0, 0, f3m_00d421f0::DAT_00ff9340, 2, 0, 0, 0);
 }
@@ -3502,7 +3502,7 @@ extern char DAT_00e44050[];
 extern char DAT_00ff92f8[];
 }
 
-void __cdecl InitHkClass_hkbVariableSetVariable()
+void __cdecl InitHkClass_hkbVariableSetVariable_12()
 {
     f3m_00d42160::DAT_0112f4fc.FUN_009b08a0(f3m_00d42160::DAT_00e44050, 0, 0, 0, 0, 0, 0, f3m_00d42160::DAT_00ff92f8, 2, 0, 0, 0);
 }
@@ -3519,7 +3519,7 @@ extern char DAT_00e44038[];
 extern char DAT_00ff9298[];
 }
 
-void __cdecl InitHkClass_hkbVariableSetTarget()
+void __cdecl InitHkClass_hkbVariableSetTarget_12()
 {
     f3m_00d42130::DAT_0112f4cc.FUN_009b08a0(f3m_00d42130::DAT_00e44038, 0, 0, 0, 0, 0, 0, f3m_00d42130::DAT_00ff9298, 4, 0, 0, 0);
 }
@@ -3536,7 +3536,7 @@ extern char DAT_00e43ff0[];
 extern char DAT_00ff9220[];
 }
 
-void __cdecl InitHkClass_hkbVariableBindingSetBinding()
+void __cdecl InitHkClass_hkbVariableBindingSetBinding_12()
 {
     f3m_00d420d0::DAT_0112f46c.FUN_009b08a0(f3m_00d420d0::DAT_00e43ff0, 0, 0, 0, 0, 0, 0, f3m_00d420d0::DAT_00ff9220, 4, 0, 0, 0);
 }
@@ -3555,7 +3555,7 @@ extern char DAT_00e60648[];
 extern char DAT_00ffe8f0[];
 }
 
-void __cdecl InitHkClass_hkbBlendingTransitionEffect()
+void __cdecl InitHkClass_hkbBlendingTransitionEffect_12()
 {
     f3m_00d42030::DAT_0112f3dc.FUN_009b08a0(f3m_00d42030::DAT_00e43fb4, f3m_00d42030::DAT_0112f3ac, 0, 0, 0, f3m_00d42030::DAT_00e60648, 2, f3m_00d42030::DAT_00ffe8f0, 12, 0, 0, 0);
 }
@@ -3574,7 +3574,7 @@ extern char DAT_00ff9060[];
 extern char DAT_00e605d0[];
 }
 
-void __cdecl InitHkClass_hkbStateMachine()
+void __cdecl InitHkClass_hkbStateMachine_12()
 {
     f3m_00d41fc0::DAT_0112f37c.FUN_009b08a0(f3m_00d41fc0::DAT_00e43f60, f3m_00d41fc0::DAT_0112e8cc, 0, 0, 0, 0, 0, f3m_00d41fc0::DAT_00ff9060, 17, f3m_00d41fc0::DAT_00e605d0, 0, 0);
 }
@@ -3591,7 +3591,7 @@ extern char DAT_00e43de0[];
 extern char DAT_00ff8fe8[];
 }
 
-void __cdecl InitHkClass_hkbStateMachineStateInfo()
+void __cdecl InitHkClass_hkbStateMachineStateInfo_12()
 {
     f3m_00d41f90::DAT_0112f34c.FUN_009b08a0(f3m_00d41f90::DAT_00e43de0, 0, 0, 0, 0, 0, 0, f3m_00d41f90::DAT_00ff8fe8, 5, 0, 0, 0);
 }
@@ -3607,7 +3607,7 @@ extern char DAT_00e564a4;
 extern char DAT_00ff5668;
 }
 
-void __cdecl InitHkClass_hkTyremarkPoint() {
+void __cdecl InitHkClass_hkTyremarkPoint_6() {
     f3_00d40d60::DAT_0112e1c4.FUN_009b08a0(&f3_00d40d60::DAT_00e564a4, 0, 0, 0, 0, 0, 0, &f3_00d40d60::DAT_00ff5668, 2, 0, 0, 0);
 }
 
@@ -3623,7 +3623,7 @@ extern char DAT_00e43d44[];
 extern char DAT_00ff8ec8[];
 }
 
-void __cdecl InitHkClass_hkbStateMachineTimeInterval()
+void __cdecl InitHkClass_hkbStateMachineTimeInterval_12()
 {
     f3m_00d41f30::DAT_0112f2ec.FUN_009b08a0(f3m_00d41f30::DAT_00e43d44, 0, 0, 0, 0, 0, 0, f3m_00d41f30::DAT_00ff8ec8, 4, 0, 0, 0);
 }
@@ -3641,7 +3641,7 @@ extern char DAT_0112f13c[];
 extern char DAT_00ff8e80[];
 }
 
-void __cdecl InitHkClass_hkbIntVariableSequencedData()
+void __cdecl InitHkClass_hkbIntVariableSequencedData_12()
 {
     f3m_00d41f00::DAT_0112f2bc.FUN_009b08a0(f3m_00d41f00::DAT_00e43d28, f3m_00d41f00::DAT_0112f13c, 0, 0, 0, 0, 0, f3m_00d41f00::DAT_00ff8e80, 3, 0, 0, 0);
 }
@@ -3658,7 +3658,7 @@ extern char DAT_00e549bc[];
 extern char DAT_00ff8e50[];
 }
 
-void __cdecl InitHkClass_hkbIntVariableSequencedDataIntVariableSample()
+void __cdecl InitHkClass_hkbIntVariableSequencedDataIntVariableSample_7()
 {
     f3m_00d41ed0::DAT_0112f28c.FUN_009b08a0(f3m_00d41ed0::DAT_00e549bc, 0, 0, 0, 0, 0, 0, f3m_00d41ed0::DAT_00ff8e50, 2, 0, 0, 0);
 }
@@ -3675,7 +3675,7 @@ extern char DAT_00ff4d98;
 extern char DAT_0112c874;
 }
 
-void __cdecl InitHkClass_hkVehicleInstance() {
+void __cdecl InitHkClass_hkVehicleInstance_6() {
     f3_00d408e0::DAT_0112dd44.FUN_009b08a0(&f3_00d408e0::DAT_00e561d4, &f3_00d408e0::DAT_0112c874, 0, 0, 0, 0, 0, &f3_00d408e0::DAT_00ff4d98, 25, 0, 0, 0);
 }
 
@@ -3692,7 +3692,7 @@ extern char DAT_0112f13c[];
 extern char DAT_00ff8e08[];
 }
 
-void __cdecl InitHkClass_hkbBoolVariableSequencedData()
+void __cdecl InitHkClass_hkbBoolVariableSequencedData_12()
 {
     f3m_00d41ea0::DAT_0112f25c.FUN_009b08a0(f3m_00d41ea0::DAT_00e43ce4, f3m_00d41ea0::DAT_0112f13c, 0, 0, 0, 0, 0, f3m_00d41ea0::DAT_00ff8e08, 3, 0, 0, 0);
 }
@@ -3709,7 +3709,7 @@ extern char DAT_00e5498c[];
 extern char DAT_00ff8dd8[];
 }
 
-void __cdecl InitHkClass_hkbBoolVariableSequencedDataBoolVariableSample()
+void __cdecl InitHkClass_hkbBoolVariableSequencedDataBoolVariableSample_7()
 {
     f3m_00d41e70::DAT_0112f22c.FUN_009b08a0(f3m_00d41e70::DAT_00e5498c, 0, 0, 0, 0, 0, 0, f3m_00d41e70::DAT_00ff8dd8, 2, 0, 0, 0);
 }
@@ -3727,7 +3727,7 @@ extern char DAT_0112f13c[];
 extern char DAT_00ff8d90[];
 }
 
-void __cdecl InitHkClass_hkbRealVariableSequencedData()
+void __cdecl InitHkClass_hkbRealVariableSequencedData_12()
 {
     f3m_00d41e40::DAT_0112f1fc.FUN_009b08a0(f3m_00d41e40::DAT_00e43ca0, f3m_00d41e40::DAT_0112f13c, 0, 0, 0, 0, 0, f3m_00d41e40::DAT_00ff8d90, 3, 0, 0, 0);
 }
@@ -3744,7 +3744,7 @@ extern char DAT_00e5495c[];
 extern char DAT_00ff8d60[];
 }
 
-void __cdecl InitHkClass_hkbRealVariableSequencedDataRealVariableSample()
+void __cdecl InitHkClass_hkbRealVariableSequencedDataRealVariableSample_7()
 {
     f3m_00d41e10::DAT_0112f1cc.FUN_009b08a0(f3m_00d41e10::DAT_00e5495c, 0, 0, 0, 0, 0, 0, f3m_00d41e10::DAT_00ff8d60, 2, 0, 0, 0);
 }
@@ -3759,7 +3759,7 @@ class F3Init_00d40910
 extern F3Init_00d40910 DAT_0112dd74;
 extern int DAT_00e561e8;
 extern int DAT_0112a654;
-void __cdecl InitHkClass_hkVehicleAerodynamics()
+void __cdecl InitHkClass_hkVehicleAerodynamics_6()
 {
     DAT_0112dd74.FUN_009b08a0(&DAT_00e561e8, &DAT_0112a654, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -3774,7 +3774,7 @@ class F3Init_00d40220
 extern F3Init_00d40220 DAT_0112d684;
 extern int DAT_00e55e20;
 extern int DAT_00ff4010;
-void __cdecl InitHkClass_hkBroadPhaseHandle()
+void __cdecl InitHkClass_hkBroadPhaseHandle_6()
 {
     DAT_0112d684.FUN_009b08a0(&DAT_00e55e20, 0, 0, 0, 0, 0, 0, &DAT_00ff4010, 1, 0, 0, 0);
 }
@@ -3792,7 +3792,7 @@ extern char DAT_0112f13c[];
 extern char DAT_00ff8d30[];
 }
 
-void __cdecl InitHkClass_hkbEventSequencedData()
+void __cdecl InitHkClass_hkbEventSequencedData_12()
 {
     f3m_00d41de0::DAT_0112f19c.FUN_009b08a0(f3m_00d41de0::DAT_00e43c64, f3m_00d41de0::DAT_0112f13c, 0, 0, 0, 0, 0, f3m_00d41de0::DAT_00ff8d30, 2, 0, 0, 0);
 }
@@ -3809,7 +3809,7 @@ extern char DAT_00e43c40[];
 extern char DAT_00ff8d00[];
 }
 
-void __cdecl InitHkClass_hkbEventSequencedDataSequencedEvent()
+void __cdecl InitHkClass_hkbEventSequencedDataSequencedEvent_12()
 {
     f3m_00d41db0::DAT_0112f16c.FUN_009b08a0(f3m_00d41db0::DAT_00e43c40, 0, 0, 0, 0, 0, 0, f3m_00d41db0::DAT_00ff8d00, 2, 0, 0, 0);
 }
@@ -3826,7 +3826,7 @@ extern char DAT_00e43c2c[];
 extern char DAT_0112f58c[];
 }
 
-void __cdecl InitHkClass_hkbSequencedData()
+void __cdecl InitHkClass_hkbSequencedData_12()
 {
     f3m_00d41d80::DAT_0112f13c.FUN_009b08a0(f3m_00d41d80::DAT_00e43c2c, f3m_00d41d80::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -3844,7 +3844,7 @@ extern char DAT_0112eadc[];
 extern char DAT_00ff8c88[];
 }
 
-void __cdecl InitHkClass_hkbSequence()
+void __cdecl InitHkClass_hkbSequence_12()
 {
     f3m_00d41d50::DAT_0112f10c.FUN_009b08a0(f3m_00d41d50::DAT_00e43c08, f3m_00d41d50::DAT_0112eadc, 0, 0, 0, 0, 0, f3m_00d41d50::DAT_00ff8c88, 5, 0, 0, 0);
 }
@@ -3862,7 +3862,7 @@ extern char DAT_0112f58c[];
 extern char DAT_00ff8c58[];
 }
 
-void __cdecl InitHkClass_hkbSequenceStringData()
+void __cdecl InitHkClass_hkbSequenceStringData_12()
 {
     f3m_00d41d20::DAT_0112f0dc.FUN_009b08a0(f3m_00d41d20::DAT_00e43c14, f3m_00d41d20::DAT_0112f58c, 0, 0, 0, 0, 0, f3m_00d41d20::DAT_00ff8c58, 2, 0, 0, 0);
 }
@@ -3880,7 +3880,7 @@ extern char DAT_0112f01c[];
 extern char DAT_00ff8b94[];
 }
 
-void __cdecl InitHkClass_hkbStringPredicate()
+void __cdecl InitHkClass_hkbStringPredicate_12()
 {
     f3m_00d41c90::DAT_0112f04c.FUN_009b08a0(f3m_00d41c90::DAT_00e43bcc, f3m_00d41c90::DAT_0112f01c, 0, 0, 0, 0, 0, f3m_00d41c90::DAT_00ff8b94, 1, 0, 0, 0);
 }
@@ -3897,7 +3897,7 @@ extern char DAT_00e43bbc[];
 extern char DAT_0112f58c[];
 }
 
-void __cdecl InitHkClass_hkbPredicate()
+void __cdecl InitHkClass_hkbPredicate_12()
 {
     f3m_00d41c60::DAT_0112f01c.FUN_009b08a0(f3m_00d41c60::DAT_00e43bbc, f3m_00d41c60::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -3916,7 +3916,7 @@ extern char DAT_00e60548[];
 extern char DAT_00ff8b64[];
 }
 
-void __cdecl InitHkClass_hkbNode()
+void __cdecl InitHkClass_hkbNode_12()
 {
     f3m_00d41c30::DAT_0112efec.FUN_009b08a0(f3m_00d41c30::DAT_00e43bb4, f3m_00d41c30::DAT_0112f58c, 0, 0, 0, f3m_00d41c30::DAT_00e60548, 1, f3m_00d41c30::DAT_00ff8b64, 2, 0, 0, 0);
 }
@@ -3932,7 +3932,7 @@ extern F3Init_00d40eb0 DAT_0112e314;
 extern int DAT_00e56544;
 extern int DAT_0112e2b4;
 extern int DAT_00ff57a0;
-void __cdecl InitHkClass_hkVehicleRaycastWheelCollide()
+void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_6()
 {
     DAT_0112e314.FUN_009b08a0(&DAT_00e56544, &DAT_0112e2b4, 0, 0, 0, 0, 0, &DAT_00ff57a0, 3, 0, 0, 0);
 }
@@ -3950,7 +3950,7 @@ extern char DAT_0112eadc[];
 extern char DAT_00ff8a28[];
 }
 
-void __cdecl InitHkClass_hkbReachModifier()
+void __cdecl InitHkClass_hkbReachModifier_12()
 {
     f3m_00d41bd0::DAT_0112ef8c.FUN_009b08a0(f3m_00d41bd0::DAT_00e319ac, f3m_00d41bd0::DAT_0112eadc, 0, 0, 0, 0, 0, f3m_00d41bd0::DAT_00ff8a28, 12, 0, 0, 0);
 }
@@ -3967,7 +3967,7 @@ extern int DAT_00e54758;
 extern int DAT_0112f58c;
 extern int DAT_00e60240;
 extern int DAT_00ffe350;
-void __cdecl InitHkClass_hkSkeletalAnimation()
+void __cdecl InitHkClass_hkSkeletalAnimation_7()
 {
     DAT_0112e41c.FUN_009b08a0(&DAT_00e54758, &DAT_0112f58c, 0, 0, 0, &DAT_00e60240, 1, &DAT_00ffe350, 5, 0, 0, 0);
 }
@@ -3985,7 +3985,7 @@ extern char DAT_0112eadc[];
 extern char DAT_00ff8a10[];
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier()
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_12()
 {
     f3m_00d41ba0::DAT_0112ef5c.FUN_009b08a0(f3m_00d41ba0::DAT_00e43b10, f3m_00d41ba0::DAT_0112eadc, 0, 0, 0, 0, 0, f3m_00d41ba0::DAT_00ff8a10, 1, 0, 0, 0);
 }
@@ -4003,7 +4003,7 @@ extern char DAT_0112eadc[];
 extern char DAT_00ff8728[];
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier()
+void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_12()
 {
     f3m_00d41ab0::DAT_0112ee6c.FUN_009b08a0(f3m_00d41ab0::DAT_00e43a50, f3m_00d41ab0::DAT_0112eadc, 0, 0, 0, 0, 0, f3m_00d41ab0::DAT_00ff8728, 2, 0, 0, 0);
 }
@@ -4020,7 +4020,7 @@ extern char DAT_00e43a30[];
 extern char DAT_00ff86b0[];
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollControlData()
+void __cdecl InitHkClass_hkbPoweredRagdollControlData_12()
 {
     f3m_00d41a40::DAT_0112ee0c.FUN_009b08a0(f3m_00d41a40::DAT_00e43a30, 0, 0, 0, 0, 0, 0, f3m_00d41a40::DAT_00ff86b0, 5, 0, 0, 0);
 }
@@ -4038,7 +4038,7 @@ extern char DAT_0112f58c[];
 extern char DAT_00ff8680[];
 }
 
-void __cdecl InitHkClass_hkbKeyframeData()
+void __cdecl InitHkClass_hkbKeyframeData_12()
 {
     f3m_00d41a10::DAT_0112eddc.FUN_009b08a0(f3m_00d41a10::DAT_00e43a20, f3m_00d41a10::DAT_0112f58c, 0, 0, 0, 0, 0, f3m_00d41a10::DAT_00ff8680, 2, 0, 0, 0);
 }
@@ -4055,7 +4055,7 @@ extern char DAT_00ff5728;
 extern char DAT_0112e254;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper() {
+void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_6() {
     f3_00d40e20::DAT_0112e284.FUN_009b08a0(&f3_00d40e20::DAT_00e564f0, &f3_00d40e20::DAT_0112e254, 0, 0, 0, 0, 0, &f3_00d40e20::DAT_00ff5728, 3, 0, 0, 0);
 }
 
@@ -4072,7 +4072,7 @@ extern char DAT_0112eadc[];
 extern char DAT_00ff8668[];
 }
 
-void __cdecl InitHkClass_hkbKeyframeBonesModifier()
+void __cdecl InitHkClass_hkbKeyframeBonesModifier_12()
 {
     f3m_00d419e0::DAT_0112edac.FUN_009b08a0(f3m_00d419e0::DAT_00e31a6c, f3m_00d419e0::DAT_0112eadc, 0, 0, 0, 0, 0, f3m_00d419e0::DAT_00ff8668, 1, 0, 0, 0);
 }
@@ -4090,7 +4090,7 @@ extern char DAT_0112eadc[];
 extern char DAT_00ff8350[];
 }
 
-void __cdecl InitHkClass_hkbFootIkControlsModifier()
+void __cdecl InitHkClass_hkbFootIkControlsModifier_12()
 {
     f3m_00d418c0::DAT_0112ec8c.FUN_009b08a0(f3m_00d418c0::DAT_00e31ae8, f3m_00d418c0::DAT_0112eadc, 0, 0, 0, 0, 0, f3m_00d418c0::DAT_00ff8350, 1, 0, 0, 0);
 }
@@ -4107,7 +4107,7 @@ extern char DAT_00e31aac[];
 extern char DAT_00ff8140[];
 }
 
-void __cdecl InitHkClass_hkbFootIkModifierLeg()
+void __cdecl InitHkClass_hkbFootIkModifierLeg_12()
 {
     f3m_00d41860::DAT_0112ec2c.FUN_009b08a0(f3m_00d41860::DAT_00e31aac, 0, 0, 0, 0, 0, 0, f3m_00d41860::DAT_00ff8140, 11, 0, 0, 0);
 }
@@ -4124,7 +4124,7 @@ extern char DAT_00ff3fe0;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkWorldMemoryWatchDog() {
+void __cdecl InitHkClass_hkWorldMemoryWatchDog_6() {
     f3_00d401c0::DAT_0112d624.FUN_009b08a0(&f3_00d401c0::DAT_00e55de4, &f3_00d401c0::DAT_0112a654, 0, 0, 0, 0, 0, &f3_00d401c0::DAT_00ff3fe0, 1, 0, 0, 0);
 }
 
@@ -4140,7 +4140,7 @@ extern char DAT_00e31b04[];
 extern char DAT_00ff8128[];
 }
 
-void __cdecl InitHkClass_hkbFootIkControlData()
+void __cdecl InitHkClass_hkbFootIkControlData_12()
 {
     f3m_00d41830::DAT_0112ebfc.FUN_009b08a0(f3m_00d41830::DAT_00e31b04, 0, 0, 0, 0, 0, 0, f3m_00d41830::DAT_00ff8128, 1, 0, 0, 0);
 }
@@ -4158,7 +4158,7 @@ extern char DAT_00ff8050[];
 extern char DAT_00e6047c[];
 }
 
-void __cdecl InitHkClass_hkbFootIkGains()
+void __cdecl InitHkClass_hkbFootIkGains_12()
 {
     f3m_00d41800::DAT_0112ebcc.FUN_009b08a0(f3m_00d41800::DAT_00e31ad8, 0, 0, 0, 0, 0, 0, f3m_00d41800::DAT_00ff8050, 9, f3m_00d41800::DAT_00e6047c, 0, 0);
 }
@@ -4175,7 +4175,7 @@ class F3Init_00d43c10
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, void* p5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkConstraintAtom()
+void __cdecl InitHkClass_hkConstraintAtom_7()
 {
     reinterpret_cast<F3Init_00d43c10*>(&DAT_01130e4c)->FUN_009b08a0(&DAT_00e552a0, 0, 0, 0, 0, &DAT_00e60fb8, 2, &DAT_00fff430, 1, 0, 0, 0);
 }
@@ -4193,7 +4193,7 @@ extern char DAT_00e4395c[];
 extern char DAT_00ff8008[];
 }
 
-void __cdecl InitHkClass_hkbAttributeModifierAssignment()
+void __cdecl InitHkClass_hkbAttributeModifierAssignment_12()
 {
     f3m_00d417a0::DAT_0112eb6c.FUN_009b08a0(f3m_00d417a0::DAT_00e4395c, 0, 0, 0, 0, 0, 0, f3m_00d417a0::DAT_00ff8008, 2, 0, 0, 0);
 }
@@ -4211,7 +4211,7 @@ extern char DAT_0112eadc[];
 extern char DAT_00ff7fd8[];
 }
 
-void __cdecl InitHkClass_hkbAttachmentModifier()
+void __cdecl InitHkClass_hkbAttachmentModifier_12()
 {
     f3m_00d41770::DAT_0112eb3c.FUN_009b08a0(f3m_00d41770::DAT_00e43944, f3m_00d41770::DAT_0112eadc, 0, 0, 0, 0, 0, f3m_00d41770::DAT_00ff7fd8, 2, 0, 0, 0);
 }
@@ -4229,7 +4229,7 @@ extern char DAT_0112e8cc[];
 extern char DAT_00ff7ee4[];
 }
 
-void __cdecl InitHkClass_hkbReferencePoseGenerator()
+void __cdecl InitHkClass_hkbReferencePoseGenerator_12()
 {
     f3m_00d416e0::DAT_0112eaac.FUN_009b08a0(f3m_00d416e0::DAT_00e438f0, f3m_00d416e0::DAT_0112e8cc, 0, 0, 0, 0, 0, f3m_00d416e0::DAT_00ff7ee4, 1, 0, 0, 0);
 }
@@ -4246,7 +4246,7 @@ extern char DAT_00ff4780;
 extern char DAT_0112c874;
 }
 
-void __cdecl InitHkClass_hkMouseSpringAction() {
+void __cdecl InitHkClass_hkMouseSpringAction_6() {
     f3_00d406a0::DAT_0112db04.FUN_009b08a0(&f3_00d406a0::DAT_00e5607c, &f3_00d406a0::DAT_0112c874, 0, 0, 0, 0, 0, &f3_00d406a0::DAT_00ff4780, 6, 0, 0, 0);
 }
 
@@ -4264,7 +4264,7 @@ extern char DAT_00e60468[];
 extern char DAT_00ffe6f8[];
 }
 
-void __cdecl InitHkClass_hkbPoseMatchingGenerator()
+void __cdecl InitHkClass_hkbPoseMatchingGenerator_12()
 {
     f3m_00d416b0::DAT_0112ea7c.FUN_009b08a0(f3m_00d416b0::DAT_00e43894, f3m_00d416b0::DAT_0112e9bc, 0, 0, 0, f3m_00d416b0::DAT_00e60468, 1, f3m_00d416b0::DAT_00ffe6f8, 10, 0, 0, 0);
 }
@@ -4282,7 +4282,7 @@ extern char DAT_0112e8cc[];
 extern char DAT_00ff7eb0[];
 }
 
-void __cdecl InitHkClass_hkbModifierGenerator()
+void __cdecl InitHkClass_hkbModifierGenerator_12()
 {
     f3m_00d41670::DAT_0112ea4c.FUN_009b08a0(f3m_00d41670::DAT_00e4382c, f3m_00d41670::DAT_0112e8cc, 0, 0, 0, 0, 0, f3m_00d41670::DAT_00ff7eb0, 2, 0, 0, 0);
 }
@@ -4300,7 +4300,7 @@ class F3Init_00d400f0
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, void* p9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkPhysicsSystem()
+void __cdecl InitHkClass_hkPhysicsSystem_6()
 {
     reinterpret_cast<F3Init_00d400f0*>(&DAT_0112d594)->FUN_009b08a0(&DAT_00e55d98, &DAT_0112a654, 0, 0, 0, 0, 0, &DAT_00ff3e90, 7, &DAT_00e5f74c, 0, 0);
 }
@@ -4318,7 +4318,7 @@ extern char DAT_00e43724[];
 extern char DAT_00ff7e60[];
 }
 
-void __cdecl InitHkClass_hkbClipTrigger()
+void __cdecl InitHkClass_hkbClipTrigger_12()
 {
     f3m_00d41600::DAT_0112e9ec.FUN_009b08a0(f3m_00d41600::DAT_00e43724, 0, 0, 0, 0, 0, 0, f3m_00d41600::DAT_00ff7e60, 3, 0, 0, 0);
 }
@@ -4338,7 +4338,7 @@ extern char DAT_00ff7db8[];
 extern char DAT_00e603d8[];
 }
 
-void __cdecl InitHkClass_hkbBlenderGenerator()
+void __cdecl InitHkClass_hkbBlenderGenerator_12()
 {
     f3m_00d415c0::DAT_0112e9bc.FUN_009b08a0(f3m_00d415c0::DAT_00e436d4, f3m_00d415c0::DAT_0112e8cc, 0, 0, 0, f3m_00d415c0::DAT_00e603c4, 1, f3m_00d415c0::DAT_00ff7db8, 7, f3m_00d415c0::DAT_00e603d8, 0, 0);
 }
@@ -4355,7 +4355,7 @@ extern char DAT_00e436b0[];
 extern char DAT_0112e92c[];
 }
 
-void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator()
+void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_12()
 {
     f3m_00d41540::DAT_0112e95c.FUN_009b08a0(f3m_00d41540::DAT_00e436b0, f3m_00d41540::DAT_0112e92c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -4372,7 +4372,7 @@ extern char DAT_00ff7c18;
 extern char DAT_0112f58c;
 }
 
-void __cdecl InitHkClass_hkbCharacterData() {
+void __cdecl InitHkClass_hkbCharacterData_12() {
     f3_00d41450::DAT_0112e86c.FUN_009b08a0(&f3_00d41450::DAT_00e43548, &f3_00d41450::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d41450::DAT_00ff7c18, 6, 0, 0, 0);
 }
 
@@ -4389,7 +4389,7 @@ extern char DAT_0112f58c[];
 extern char DAT_00ff7b70[];
 }
 
-void __cdecl InitHkClass_hkbCharacterStringData()
+void __cdecl InitHkClass_hkbCharacterStringData_12()
 {
     f3m_00d41420::DAT_0112e83c.FUN_009b08a0(f3m_00d41420::DAT_00e43570, f3m_00d41420::DAT_0112f58c, 0, 0, 0, 0, 0, f3m_00d41420::DAT_00ff7b70, 7, 0, 0, 0);
 }
@@ -4408,7 +4408,7 @@ extern char DAT_00ff7a20[];
 extern char DAT_00e602e8[];
 }
 
-void __cdecl InitHkClass_hkbCharacterBoneInfo()
+void __cdecl InitHkClass_hkbCharacterBoneInfo_12()
 {
     f3m_00d413f0::DAT_0112e80c.FUN_009b08a0(f3m_00d413f0::DAT_00e43530, 0, 0, 0, 0, f3m_00d413f0::DAT_00e602d4, 1, f3m_00d413f0::DAT_00ff7a20, 14, f3m_00d413f0::DAT_00e602e8, 0, 0);
 }
@@ -4426,7 +4426,7 @@ extern char DAT_0112e8cc[];
 extern char DAT_00ff7940[];
 }
 
-void __cdecl InitHkClass_hkbBehavior()
+void __cdecl InitHkClass_hkbBehavior_8()
 {
     f3m_00d413c0::DAT_0112e7dc.FUN_009b08a0(f3m_00d413c0::DAT_00e51d70, f3m_00d413c0::DAT_0112e8cc, 0, 0, 0, 0, 0, f3m_00d413c0::DAT_00ff7940, 9, 0, 0, 0);
 }
@@ -4444,7 +4444,7 @@ class F3Init_00d41330
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, void* p5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkbAttachmentSetup()
+void __cdecl InitHkClass_hkbAttachmentSetup_12()
 {
     reinterpret_cast<F3Init_00d41330*>(&DAT_0112e74c)->FUN_009b08a0(&DAT_00e43434, &DAT_0112f58c, 0, 0, 0, &DAT_00e602a0, 1, &DAT_00ffe3c8, 13, 0, 0, 0);
 }
@@ -4463,7 +4463,7 @@ extern char DAT_0112f58c[];
 extern char DAT_00ff78f8[];
 }
 
-void __cdecl InitHkClass_hkbBehaviorData()
+void __cdecl InitHkClass_hkbBehaviorData_8()
 {
     f3m_00d41390::DAT_0112e7ac.FUN_009b08a0(f3m_00d41390::DAT_00e51d60, f3m_00d41390::DAT_0112f58c, 0, 0, 0, 0, 0, f3m_00d41390::DAT_00ff78f8, 3, 0, 0, 0);
 }
@@ -4479,7 +4479,7 @@ class F3Init_00d43ca0
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkBallSocketConstraintAtom()
+void __cdecl InitHkClass_hkBallSocketConstraintAtom_7()
 {
     reinterpret_cast<F3Init_00d43ca0*>(&DAT_01130edc)->FUN_009b08a0(&DAT_00e552fc, &DAT_01130e4c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -4498,7 +4498,7 @@ extern char DAT_0112f58c[];
 extern char DAT_00ff78b0[];
 }
 
-void __cdecl InitHkClass_hkbBehaviorStringData()
+void __cdecl InitHkClass_hkbBehaviorStringData_8()
 {
     f3m_00d41360::DAT_0112e77c.FUN_009b08a0(f3m_00d41360::DAT_00e51d48, f3m_00d41360::DAT_0112f58c, 0, 0, 0, 0, 0, f3m_00d41360::DAT_00ff78b0, 3, 0, 0, 0);
 }
@@ -4514,7 +4514,7 @@ extern char DAT_00e54834;
 extern char DAT_00ff7560;
 }
 
-void __cdecl InitHkClass_hkMeshBindingMapping() {
+void __cdecl InitHkClass_hkMeshBindingMapping_7() {
     f3_00d41110::DAT_0112e53c.FUN_009b08a0(&f3_00d41110::DAT_00e54834, 0, 0, 0, 0, 0, 0, &f3_00d41110::DAT_00ff7560, 1, 0, 0, 0);
 }
 
@@ -4530,7 +4530,7 @@ extern char DAT_00e54928[];
 extern char DAT_00ff7850[];
 }
 
-void __cdecl InitHkClass_hkSkeleton()
+void __cdecl InitHkClass_hkSkeleton_7()
 {
     f3m_00d412f0::DAT_0112e71c.FUN_009b08a0(f3m_00d412f0::DAT_00e54928, 0, 0, 0, 0, 0, 0, f3m_00d412f0::DAT_00ff7850, 4, 0, 0, 0);
 }
@@ -4547,7 +4547,7 @@ extern char DAT_00e54914[];
 extern char DAT_00ff77f0[];
 }
 
-void __cdecl InitHkClass_hkBoneAttachment()
+void __cdecl InitHkClass_hkBoneAttachment_7()
 {
     f3m_00d412c0::DAT_0112e6ec.FUN_009b08a0(f3m_00d412c0::DAT_00e54914, 0, 0, 0, 0, 0, 0, f3m_00d412c0::DAT_00ff77f0, 4, 0, 0, 0);
 }
@@ -4564,7 +4564,7 @@ extern char DAT_00e5490c[];
 extern char DAT_00ff77c0[];
 }
 
-void __cdecl InitHkClass_hkBone()
+void __cdecl InitHkClass_hkBone_7()
 {
     f3m_00d41290::DAT_0112e6bc.FUN_009b08a0(f3m_00d41290::DAT_00e5490c, 0, 0, 0, 0, 0, 0, f3m_00d41290::DAT_00ff77c0, 2, 0, 0, 0);
 }
@@ -4581,7 +4581,7 @@ class F3Init_00d40d90
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkTyremarksWheel()
+void __cdecl InitHkClass_hkTyremarksWheel_6()
 {
     reinterpret_cast<F3Init_00d40d90*>(&DAT_0112e1f4)->FUN_009b08a0(&DAT_00e564b4, &DAT_0112a654, 0, 0, 0, 0, 0, &DAT_00ff5698, 3, 0, 0, 0);
 }
@@ -4598,7 +4598,7 @@ class F3Init_00d402b0
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkMoppCodeCodeInfo()
+void __cdecl InitHkClass_hkMoppCodeCodeInfo_6()
 {
     reinterpret_cast<F3Init_00d402b0*>(&DAT_0112d714)->FUN_009b08a0(&DAT_00e55e68, 0, 0, 0, 0, 0, 0, &DAT_00ff40a0, 1, 0, 0, 0);
 }
@@ -4617,7 +4617,7 @@ extern char DAT_0112e65c[];
 extern char DAT_00ff7760[];
 }
 
-void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame()
+void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_7()
 {
     f3m_00d41260::DAT_0112e68c.FUN_009b08a0(f3m_00d41260::DAT_00e548ec, f3m_00d41260::DAT_0112e65c, 0, 0, 0, 0, 0, f3m_00d41260::DAT_00ff7760, 4, 0, 0, 0);
 }
@@ -4635,7 +4635,7 @@ class F3Init_00d43950
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, void* p9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkSimpleMeshShape()
+void __cdecl InitHkClass_hkSimpleMeshShape_7()
 {
     reinterpret_cast<F3Init_00d43950*>(&DAT_01130bac)->FUN_009b08a0(&DAT_00e55110, &DAT_011305ac, 0, 0, 0, 0, 0, &DAT_00fff310, 5, &DAT_00e60df0, 0, 0);
 }
@@ -4653,7 +4653,7 @@ class F3Init_00d404c0
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkSpringAction()
+void __cdecl InitHkClass_hkSpringAction_6()
 {
     reinterpret_cast<F3Init_00d404c0*>(&DAT_0112d924)->FUN_009b08a0(&DAT_00e55ed4, &DAT_0112c844, 0, 0, 0, 0, 0, &DAT_00ff4390, 8, 0, 0, 0);
 }
@@ -4673,7 +4673,7 @@ extern char DAT_00e6026c[];
 extern char DAT_00ff75dc[];
 }
 
-void __cdecl InitHkClass_hkSkeletonMapper()
+void __cdecl InitHkClass_hkSkeletonMapper_7()
 {
     f3m_00d41170::DAT_0112e59c.FUN_009b08a0(f3m_00d41170::DAT_00e5485c, f3m_00d41170::DAT_0112f58c, 0, 0, 0, f3m_00d41170::DAT_00e6026c, 1, f3m_00d41170::DAT_00ff75dc, 1, 0, 0, 0);
 }
@@ -4690,7 +4690,7 @@ class F3Init_00d40060
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkPhantom()
+void __cdecl InitHkClass_hkPhantom_6()
 {
     reinterpret_cast<F3Init_00d40060*>(&DAT_0112d504)->FUN_009b08a0(&DAT_00e55d64, &DAT_0112d5f4, 0, 0, 0, 0, 0, &DAT_00ff3e30, 2, 0, 0, 0);
 }
@@ -4708,7 +4708,7 @@ extern char DAT_00e5484c[];
 extern char DAT_00ff7578[];
 }
 
-void __cdecl InitHkClass_hkMeshBinding()
+void __cdecl InitHkClass_hkMeshBinding_7()
 {
     f3m_00d41140::DAT_0112e56c.FUN_009b08a0(f3m_00d41140::DAT_00e5484c, 0, 0, 0, 0, 0, 0, f3m_00d41140::DAT_00ff7578, 4, 0, 0, 0);
 }
@@ -4725,7 +4725,7 @@ extern char DAT_00ff4210;
 extern char DAT_0112c934;
 }
 
-void __cdecl InitHkClass_hkRagdollLimitsData() {
+void __cdecl InitHkClass_hkRagdollLimitsData_6() {
     f3_00d403d0::DAT_0112d834.FUN_009b08a0(&f3_00d403d0::DAT_00e559f8, &f3_00d403d0::DAT_0112c934, 0, 0, 0, 0, 0, &f3_00d403d0::DAT_00ff4210, 1, 0, 0, 0);
 }
 
@@ -4741,7 +4741,7 @@ class F3Init_00d40dc0
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkTyremarksInfo()
+void __cdecl InitHkClass_hkTyremarksInfo_6()
 {
     reinterpret_cast<F3Init_00d40dc0*>(&DAT_0112e224)->FUN_009b08a0(&DAT_00e564c8, &DAT_0112a654, 0, 0, 0, 0, 0, &DAT_00ff56e0, 3, 0, 0, 0);
 }
@@ -4760,7 +4760,7 @@ extern char DAT_0112e41c[];
 extern char DAT_00ff7470[];
 }
 
-void __cdecl InitHkClass_hkWaveletSkeletalAnimation()
+void __cdecl InitHkClass_hkWaveletSkeletalAnimation_7()
 {
     f3m_00d410e0::DAT_0112e50c.FUN_009b08a0(f3m_00d410e0::DAT_00e54818, f3m_00d410e0::DAT_0112e41c, 0, 0, 0, 0, 0, f3m_00d410e0::DAT_00ff7470, 10, 0, 0, 0);
 }
@@ -4777,7 +4777,7 @@ extern char DAT_00e547e8[];
 extern char DAT_00ff73e0[];
 }
 
-void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat()
+void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_7()
 {
     f3m_00d410b0::DAT_0112e4dc.FUN_009b08a0(f3m_00d410b0::DAT_00e547e8, 0, 0, 0, 0, 0, 0, f3m_00d410b0::DAT_00ff73e0, 6, 0, 0, 0);
 }
@@ -4793,7 +4793,7 @@ class F3Init_00d43790
   public:
     void FUN_009b08a0(void* p0, int a1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkMultiRayShapeRay()
+void __cdecl InitHkClass_hkMultiRayShapeRay_7()
 {
     reinterpret_cast<F3Init_00d43790*>(&DAT_011309fc)->FUN_009b08a0(&DAT_00e5500c, 0, 0, 0, 0, 0, 0, &DAT_00ffade0, 2, 0, 0, 0);
 }
@@ -4811,7 +4811,7 @@ extern char DAT_00e5476c[];
 extern char DAT_00ff7218[];
 }
 
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat()
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_7()
 {
     f3m_00d41020::DAT_0112e44c.FUN_009b08a0(f3m_00d41020::DAT_00e5476c, 0, 0, 0, 0, 0, 0, f3m_00d41020::DAT_00ff7218, 6, 0, 0, 0);
 }
@@ -4828,7 +4828,7 @@ extern char DAT_00ffb260;
 extern char DAT_0113042c;
 }
 
-void __cdecl InitHkClass_hkTransformShape() {
+void __cdecl InitHkClass_hkTransformShape_7() {
     f3_00d43b00::DAT_01130d5c.FUN_009b08a0(&f3_00d43b00::DAT_00e55220, &f3_00d43b00::DAT_0113042c, 0, 0, 0, 0, 0, &f3_00d43b00::DAT_00ffb260, 3, 0, 0, 0);
 }
 
@@ -4844,7 +4844,7 @@ extern char DAT_00e54744[];
 extern char DAT_00ff71e4[];
 }
 
-void __cdecl InitHkClass_hkAnnotationTrack()
+void __cdecl InitHkClass_hkAnnotationTrack_7()
 {
     f3m_00d40fb0::DAT_0112e3ec.FUN_009b08a0(f3m_00d40fb0::DAT_00e54744, 0, 0, 0, 0, 0, 0, f3m_00d40fb0::DAT_00ff71e4, 2, 0, 0, 0);
 }
@@ -4861,7 +4861,7 @@ extern char DAT_00ff5548;
 extern char DAT_0112a654;
 }
 
-void __cdecl InitHkClass_hkVehicleSuspension() {
+void __cdecl InitHkClass_hkVehicleSuspension_6() {
     f3_00d40c70::DAT_0112e0d4.FUN_009b08a0(&f3_00d40c70::DAT_00e56400, &f3_00d40c70::DAT_0112a654, 0, 0, 0, 0, 0, &f3_00d40c70::DAT_00ff5548, 1, 0, 0, 0);
 }
 
@@ -4878,7 +4878,7 @@ extern char DAT_0112a654[];
 extern char DAT_00ff5770[];
 }
 
-void __cdecl InitHkClass_hkVehicleWheelCollide()
+void __cdecl InitHkClass_hkVehicleWheelCollide_6()
 {
     f3m_00d40e50::DAT_0112e2b4.FUN_009b08a0(f3m_00d40e50::DAT_00e56510, f3m_00d40e50::DAT_0112a654, 0, 0, 0, 0, 0, f3m_00d40e50::DAT_00ff5770, 1, 0, 0, 0);
 }
@@ -4895,7 +4895,7 @@ extern char DAT_00e564d8[];
 extern char DAT_0112a654[];
 }
 
-void __cdecl InitHkClass_hkVehicleVelocityDamper()
+void __cdecl InitHkClass_hkVehicleVelocityDamper_6()
 {
     f3m_00d40df0::DAT_0112e254.FUN_009b08a0(f3m_00d40df0::DAT_00e564d8, f3m_00d40df0::DAT_0112a654, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -4913,7 +4913,7 @@ extern char DAT_0112e164[];
 extern char DAT_00ff55c0[];
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultTransmission()
+void __cdecl InitHkClass_hkVehicleDefaultTransmission_6()
 {
     f3m_00d40d30::DAT_0112e194.FUN_009b08a0(f3m_00d40d30::DAT_00e56484, f3m_00d40d30::DAT_0112e164, 0, 0, 0, 0, 0, f3m_00d40d30::DAT_00ff55c0, 7, 0, 0, 0);
 }
@@ -4930,7 +4930,7 @@ class F3Init_00d43a10
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkStorageExtendedMeshShapeShapeSubpartStorage()
+void __cdecl InitHkClass_hkStorageExtendedMeshShapeShapeSubpartStorage_7()
 {
     reinterpret_cast<F3Init_00d43a10*>(&DAT_01130c6c)->FUN_009b08a0(&DAT_00e55178, &DAT_0112f58c, 0, 0, 0, 0, 0, &DAT_00ffb0f8, 4, 0, 0, 0);
 }
@@ -4948,7 +4948,7 @@ extern char DAT_00e5646c[];
 extern char DAT_0112a654[];
 }
 
-void __cdecl InitHkClass_hkVehicleTransmission()
+void __cdecl InitHkClass_hkVehicleTransmission_6()
 {
     f3m_00d40d00::DAT_0112e164.FUN_009b08a0(f3m_00d40d00::DAT_00e5646c, f3m_00d40d00::DAT_0112a654, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -4965,7 +4965,7 @@ extern char DAT_00e56414[];
 extern char DAT_00ff5560[];
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters()
+void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_6()
 {
     f3m_00d40ca0::DAT_0112e104.FUN_009b08a0(f3m_00d40ca0::DAT_00e56414, 0, 0, 0, 0, 0, 0, f3m_00d40ca0::DAT_00ff5560, 3, 0, 0, 0);
 }
@@ -4982,7 +4982,7 @@ extern char DAT_00e563d0[];
 extern char DAT_00ff5500[];
 }
 
-void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters()
+void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_6()
 {
     f3m_00d40c40::DAT_0112e0a4.FUN_009b08a0(f3m_00d40c40::DAT_00e563d0, 0, 0, 0, 0, 0, 0, f3m_00d40c40::DAT_00ff5500, 3, 0, 0, 0);
 }
@@ -4999,7 +4999,7 @@ extern char DAT_00e56344[];
 extern char DAT_00ff5380[];
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescription()
+void __cdecl InitHkClass_hkVehicleFrictionDescription_6()
 {
     f3m_00d40b50::DAT_0112dfb4.FUN_009b08a0(f3m_00d40b50::DAT_00e56344, 0, 0, 0, 0, 0, 0, f3m_00d40b50::DAT_00ff5380, 3, 0, 0, 0);
 }
@@ -5016,7 +5016,7 @@ class F3Init_00d40a90
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, void* p7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput()
+void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_6()
 {
     reinterpret_cast<F3Init_00d40a90*>(&DAT_0112def4)->FUN_009b08a0(&DAT_00e562cc, &DAT_0112de94, 0, 0, 0, 0, 0, &DAT_00ff5140, 4, 0, 0, 0);
 }
@@ -5035,7 +5035,7 @@ extern char DAT_0112df24[];
 extern char DAT_00ff51a0[];
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultEngine()
+void __cdecl InitHkClass_hkVehicleDefaultEngine_6()
 {
     f3m_00d40af0::DAT_0112df54.FUN_009b08a0(f3m_00d40af0::DAT_00e56300, f3m_00d40af0::DAT_0112df24, 0, 0, 0, 0, 0, f3m_00d40af0::DAT_00ff51a0, 10, 0, 0, 0);
 }
@@ -5052,7 +5052,7 @@ extern char DAT_00e562f0[];
 extern char DAT_0112a654[];
 }
 
-void __cdecl InitHkClass_hkVehicleEngine()
+void __cdecl InitHkClass_hkVehicleEngine_6()
 {
     f3m_00d40ac0::DAT_0112df24.FUN_009b08a0(f3m_00d40ac0::DAT_00e562f0, f3m_00d40ac0::DAT_0112a654, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -5070,7 +5070,7 @@ extern char DAT_0112de64[];
 extern char DAT_00ff50e0[];
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus()
+void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_6()
 {
     f3m_00d40a60::DAT_0112dec4.FUN_009b08a0(f3m_00d40a60::DAT_00e562a8, f3m_00d40a60::DAT_0112de64, 0, 0, 0, 0, 0, f3m_00d40a60::DAT_00ff50e0, 4, 0, 0, 0);
 }
@@ -5087,7 +5087,7 @@ extern char DAT_00e56290[];
 extern char DAT_0112a654[];
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInput()
+void __cdecl InitHkClass_hkVehicleDriverInput_6()
 {
     f3m_00d40a30::DAT_0112de94.FUN_009b08a0(f3m_00d40a30::DAT_00e56290, f3m_00d40a30::DAT_0112a654, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -5105,7 +5105,7 @@ extern char DAT_0112ddd4[];
 extern char DAT_00ff50b0[];
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultBrake()
+void __cdecl InitHkClass_hkVehicleDefaultBrake_6()
 {
     f3m_00d409d0::DAT_0112de34.FUN_009b08a0(f3m_00d409d0::DAT_00e5625c, f3m_00d409d0::DAT_0112ddd4, 0, 0, 0, 0, 0, f3m_00d409d0::DAT_00ff50b0, 2, 0, 0, 0);
 }
@@ -5122,7 +5122,7 @@ extern char DAT_00e56230[];
 extern char DAT_00ff5068[];
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties()
+void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_6()
 {
     f3m_00d409a0::DAT_0112de04.FUN_009b08a0(f3m_00d409a0::DAT_00e56230, 0, 0, 0, 0, 0, 0, f3m_00d409a0::DAT_00ff5068, 3, 0, 0, 0);
 }
@@ -5139,7 +5139,7 @@ extern char DAT_00e56220[];
 extern char DAT_0112a654[];
 }
 
-void __cdecl InitHkClass_hkVehicleBrake()
+void __cdecl InitHkClass_hkVehicleBrake_6()
 {
     f3m_00d40970::DAT_0112ddd4.FUN_009b08a0(f3m_00d40970::DAT_00e56220, f3m_00d40970::DAT_0112a654, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -5157,7 +5157,7 @@ extern char DAT_0112dd74[];
 extern char DAT_00ff4ff0[];
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultAerodynamics()
+void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_6()
 {
     f3m_00d40940::DAT_0112dda4.FUN_009b08a0(f3m_00d40940::DAT_00e56200, f3m_00d40940::DAT_0112dd74, 0, 0, 0, 0, 0, f3m_00d40940::DAT_00ff4ff0, 5, 0, 0, 0);
 }
@@ -5174,7 +5174,7 @@ extern char DAT_00e561b8[];
 extern char DAT_00ff4c00[];
 }
 
-void __cdecl InitHkClass_hkVehicleInstanceWheelInfo()
+void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_6()
 {
     f3m_00d408b0::DAT_0112dd14.FUN_009b08a0(f3m_00d408b0::DAT_00e561b8, 0, 0, 0, 0, 0, 0, f3m_00d408b0::DAT_00ff4c00, 17, 0, 0, 0);
 }
@@ -5191,7 +5191,7 @@ extern char DAT_00e56184[];
 extern char DAT_00ff4960[];
 }
 
-void __cdecl InitHkClass_hkVehicleDataWheelComponentParams()
+void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_6()
 {
     f3m_00d40850::DAT_0112dcb4.FUN_009b08a0(f3m_00d40850::DAT_00e56184, 0, 0, 0, 0, 0, 0, f3m_00d40850::DAT_00ff4960, 10, 0, 0, 0);
 }
@@ -5207,7 +5207,7 @@ class F3Init_00d439b0
   public:
     void FUN_009b08a0(void* p0, void* p1, int a2, int a3, int a4, int a5, int a6, int a7, int a8, int a9, int a10, int a11);
 };
-void __cdecl InitHkClass_hkSphereRepShape()
+void __cdecl InitHkClass_hkSphereRepShape_7()
 {
     reinterpret_cast<F3Init_00d439b0*>(&DAT_01130c0c)->FUN_009b08a0(&DAT_00e55134, &DAT_0113042c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -5226,7 +5226,7 @@ extern char DAT_0112a654[];
 extern char DAT_00ff4948[];
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransforms()
+void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_6()
 {
     f3m_00d40820::DAT_0112dc84.FUN_009b08a0(f3m_00d40820::DAT_00e56164, f3m_00d40820::DAT_0112a654, 0, 0, 0, 0, 0, f3m_00d40820::DAT_00ff4948, 1, 0, 0, 0);
 }
@@ -5244,7 +5244,7 @@ extern char DAT_0112a654[];
 extern char DAT_00ff4900[];
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayMarkerList()
+void __cdecl InitHkClass_hkSerializedDisplayMarkerList_6()
 {
     f3m_00d407c0::DAT_0112dc24.FUN_009b08a0(f3m_00d407c0::DAT_00e56110, f3m_00d407c0::DAT_0112a654, 0, 0, 0, 0, 0, f3m_00d407c0::DAT_00ff4900, 1, 0, 0, 0);
 }
@@ -5261,7 +5261,7 @@ extern char DAT_00e560cc[];
 extern char DAT_00ff4888[];
 }
 
-void __cdecl InitHkClass_hkDisplayBindingData()
+void __cdecl InitHkClass_hkDisplayBindingData_6()
 {
     f3m_00d40730::DAT_0112db94.FUN_009b08a0(f3m_00d40730::DAT_00e560cc, 0, 0, 0, 0, 0, 0, f3m_00d40730::DAT_00ff4888, 2, 0, 0, 0);
 }
@@ -5278,7 +5278,7 @@ extern char DAT_00e56090[];
 extern char DAT_00ff4810[];
 }
 
-void __cdecl InitHkClass_hkRigidBodyDisplayBinding()
+void __cdecl InitHkClass_hkRigidBodyDisplayBinding_6()
 {
     f3m_00d406d0::DAT_0112db34.FUN_009b08a0(f3m_00d406d0::DAT_00e56090, 0, 0, 0, 0, 0, 0, f3m_00d406d0::DAT_00ff4810, 3, 0, 0, 0);
 }
@@ -5296,7 +5296,7 @@ extern char DAT_0112a654[];
 extern char DAT_00ff4738[];
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapper()
+void __cdecl InitHkClass_hkPoweredChainMapper_6()
 {
     f3m_00d40670::DAT_0112dad4.FUN_009b08a0(f3m_00d40670::DAT_00e55fd0, f3m_00d40670::DAT_0112a654, 0, 0, 0, 0, 0, f3m_00d40670::DAT_00ff4738, 3, 0, 0, 0);
 }
@@ -5313,7 +5313,7 @@ extern char DAT_00e55f50[];
 extern char DAT_00ff4678[];
 }
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair()
+void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_6()
 {
     f3m_00d405b0::DAT_0112da14.FUN_009b08a0(f3m_00d405b0::DAT_00e55f50, 0, 0, 0, 0, 0, 0, f3m_00d405b0::DAT_00ff4678, 2, 0, 0, 0);
 }
@@ -5331,7 +5331,7 @@ extern char DAT_0112b704[];
 extern char DAT_00ff4648[];
 }
 
-void __cdecl InitHkClass_hkGroupCollisionFilter()
+void __cdecl InitHkClass_hkGroupCollisionFilter_6()
 {
     f3m_00d40580::DAT_0112d9e4.FUN_009b08a0(f3m_00d40580::DAT_00e55f38, f3m_00d40580::DAT_0112b704, 0, 0, 0, 0, 0, f3m_00d40580::DAT_00ff4648, 2, 0, 0, 0);
 }
@@ -5348,7 +5348,7 @@ extern char DAT_00ffb188;
 extern char DAT_0112f58c;
 }
 
-void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage() {
+void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_7() {
     f3_00d43a70::DAT_01130ccc.FUN_009b08a0(&f3_00d43a70::DAT_00e551c4, &f3_00d43a70::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d43a70::DAT_00ffb188, 6, 0, 0, 0);
 }
 
@@ -5365,7 +5365,7 @@ extern char DAT_0112b704[];
 extern char DAT_00ff4618[];
 }
 
-void __cdecl InitHkClass_hkConstrainedSystemFilter()
+void __cdecl InitHkClass_hkConstrainedSystemFilter_6()
 {
     f3m_00d40520::DAT_0112d984.FUN_009b08a0(f3m_00d40520::DAT_00e55efc, f3m_00d40520::DAT_0112b704, 0, 0, 1, 0, 0, f3m_00d40520::DAT_00ff4618, 1, 0, 0, 0);
 }
@@ -5383,7 +5383,7 @@ extern char DAT_00ff4450[];
 extern char DAT_00e5fa38[];
 }
 
-void __cdecl InitHkClass_hkCharacterProxyCinfo()
+void __cdecl InitHkClass_hkCharacterProxyCinfo_6()
 {
     f3m_00d404f0::DAT_0112d954.FUN_009b08a0(f3m_00d404f0::DAT_00e55ee4, 0, 0, 0, 0, 0, 0, f3m_00d404f0::DAT_00ff4450, 19, f3m_00d404f0::DAT_00e5fa38, 0, 0);
 }
@@ -5401,7 +5401,7 @@ extern char DAT_0112c874[];
 extern char DAT_00ff42d0[];
 }
 
-void __cdecl InitHkClass_hkMotorAction()
+void __cdecl InitHkClass_hkMotorAction_6()
 {
     f3m_00d40460::DAT_0112d8c4.FUN_009b08a0(f3m_00d40460::DAT_00e55eb0, f3m_00d40460::DAT_0112c874, 0, 0, 0, 0, 0, f3m_00d40460::DAT_00ff42d0, 4, 0, 0, 0);
 }
@@ -5419,7 +5419,7 @@ extern char DAT_0112c844[];
 extern char DAT_00ff4228[];
 }
 
-void __cdecl InitHkClass_hkAngularDashpotAction()
+void __cdecl InitHkClass_hkAngularDashpotAction_6()
 {
     f3m_00d40400::DAT_0112d864.FUN_009b08a0(f3m_00d40400::DAT_00e55e88, f3m_00d40400::DAT_0112c844, 0, 0, 0, 0, 0, f3m_00d40400::DAT_00ff4228, 3, 0, 0, 0);
 }
@@ -5437,7 +5437,7 @@ extern char DAT_00e5fa20[];
 extern char DAT_00ff41b0[];
 }
 
-void __cdecl InitHkClass_hkRagdollLimitsDataAtoms()
+void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_6()
 {
     f3m_00d403a0::DAT_0112d804.FUN_009b08a0(f3m_00d403a0::DAT_00e559dc, 0, 0, 0, 0, f3m_00d403a0::DAT_00e5fa20, 1, f3m_00d403a0::DAT_00ff41b0, 4, 0, 0, 0);
 }
@@ -5455,7 +5455,7 @@ extern char DAT_0112b644[];
 extern char DAT_00ff3ff8[];
 }
 
-void __cdecl InitHkClass_hkLinkedCollidable()
+void __cdecl InitHkClass_hkLinkedCollidable_6()
 {
     f3m_00d401f0::DAT_0112d654.FUN_009b08a0(f3m_00d401f0::DAT_00e55e0c, f3m_00d401f0::DAT_0112b644, 0, 0, 0, 0, 0, f3m_00d401f0::DAT_00ff3ff8, 1, 0, 0, 0);
 }
@@ -5469,7 +5469,7 @@ extern clm_eab89a5c6bdb4ec09aa4_Target DAT_01130b1c;
 extern int DAT_00e550c8;
 extern int DAT_0113084c;
 extern int DAT_00ffaf18;
-void __cdecl InitHkClass_hkPlaneShape() {
+void __cdecl InitHkClass_hkPlaneShape_7() {
     DAT_01130b1c.FUN_009b08a0(&DAT_00e550c8, &DAT_0113084c, 0, 0, 0, 0, 0, &DAT_00ffaf18, 3, 0, 0, 0);
 }
 
@@ -5487,7 +5487,7 @@ extern char DAT_00e5f99c[];
 extern char DAT_00ff3f50[];
 }
 
-void __cdecl InitHkClass_hkWorldObject()
+void __cdecl InitHkClass_hkWorldObject_6()
 {
     f3m_00d40190::DAT_0112d5f4.FUN_009b08a0(f3m_00d40190::DAT_00e55dd4, f3m_00d40190::DAT_0112a654, 0, 0, 0, f3m_00d40190::DAT_00e5f99c, 1, f3m_00d40190::DAT_00ff3f50, 6, 0, 0, 0);
 }
@@ -5504,7 +5504,7 @@ extern char DAT_00ffaeb8;
 extern char DAT_011305dc;
 }
 
-void __cdecl InitHkClass_hkPackedConvexVerticesShape() {
+void __cdecl InitHkClass_hkPackedConvexVerticesShape_7() {
     f3_00d43850::DAT_01130abc.FUN_009b08a0(&f3_00d43850::DAT_00e55094, &f3_00d43850::DAT_011305dc, 0, 0, 0, 0, 0, &f3_00d43850::DAT_00ffaeb8, 4, 0, 0, 0);
 }
 
@@ -5523,7 +5523,7 @@ extern char DAT_00ff6d78[];
 extern char DAT_00e5f870[];
 }
 
-void __cdecl InitHkClass_hkWorldCinfo()
+void __cdecl InitHkClass_hkWorldCinfo_6()
 {
     f3m_00d40150::DAT_0112d5c4.FUN_009b08a0(f3m_00d40150::DAT_00e55dc4, f3m_00d40150::DAT_0112a654, 0, 0, 0, f3m_00d40150::DAT_00e5f820, 4, f3m_00d40150::DAT_00ff6d78, 40, f3m_00d40150::DAT_00e5f870, 0, 0);
 }
@@ -5541,7 +5541,7 @@ extern char DAT_0112d534[];
 extern char DAT_00ff3e18[];
 }
 
-void __cdecl InitHkClass_hkCachingShapePhantom()
+void __cdecl InitHkClass_hkCachingShapePhantom_6()
 {
     f3m_00d40030::DAT_0112d4d4.FUN_009b08a0(f3m_00d40030::DAT_00e55d4c, f3m_00d40030::DAT_0112d534, 0, 0, 0, 0, 0, f3m_00d40030::DAT_00ff3e18, 1, 0, 0, 0);
 }
@@ -5558,7 +5558,7 @@ extern char DAT_00ffb2d8;
 extern char DAT_011305ac;
 }
 
-void __cdecl InitHkClass_hkTriSampledHeightFieldCollection() {
+void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_7() {
     f3_00d43ba0::DAT_01130dec.FUN_009b08a0(&f3_00d43ba0::DAT_00e55268, &f3_00d43ba0::DAT_011305ac, 0, 0, 0, 0, 0, &f3_00d43ba0::DAT_00ffb2d8, 2, 0, 0, 0);
 }
 
@@ -5575,7 +5575,7 @@ extern char DAT_00fff388;
 extern char DAT_011305dc;
 }
 
-void __cdecl InitHkClass_hkTriangleShape() {
+void __cdecl InitHkClass_hkTriangleShape_7() {
     f3_00d43b40::DAT_01130d8c.FUN_009b08a0(&f3_00d43b40::DAT_00e55234, &f3_00d43b40::DAT_011305dc, 0, 0, 0, 0, 0, &f3_00d43b40::DAT_00fff388, 7, &f3_00d43b40::DAT_00e60e08, 0, 0);
 }
 
@@ -5590,7 +5590,7 @@ extern char DAT_00e552cc;
 extern char DAT_00ffb34c;
 }
 
-void __cdecl InitHkClass_hkBridgeAtoms() {
+void __cdecl InitHkClass_hkBridgeAtoms_7() {
     f3_00d43c70::DAT_01130eac.FUN_009b08a0(&f3_00d43c70::DAT_00e552cc, 0, 0, 0, 0, 0, 0, &f3_00d43c70::DAT_00ffb34c, 1, 0, 0, 0);
 }
 
@@ -5605,7 +5605,7 @@ extern char DAT_00e55124;
 extern char DAT_011305dc;
 }
 
-void __cdecl InitHkClass_hkSphereShape() {
+void __cdecl InitHkClass_hkSphereShape_7() {
     f3_00d43980::DAT_01130bdc.FUN_009b08a0(&f3_00d43980::DAT_00e55124, &f3_00d43980::DAT_011305dc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -5622,7 +5622,7 @@ extern char DAT_01130e4c[];
 extern char DAT_00ffb31c[];
 }
 
-void __cdecl InitHkClass_hkBridgeConstraintAtom()
+void __cdecl InitHkClass_hkBridgeConstraintAtom_7()
 {
     f3m_00d43c40::DAT_01130e7c.FUN_009b08a0(f3m_00d43c40::DAT_00e552b4, f3m_00d43c40::DAT_01130e4c, 0, 0, 0, 0, 0, f3m_00d43c40::DAT_00ffb31c, 2, 0, 0, 0);
 }
@@ -5639,7 +5639,7 @@ extern char DAT_00e5528c[];
 extern char DAT_00e60e78[];
 }
 
-void __cdecl InitHkClass_hkWeldingUtility()
+void __cdecl InitHkClass_hkWeldingUtility_7()
 {
     f3m_00d43bd0::DAT_01130e1c.FUN_009b08a0(f3m_00d43bd0::DAT_00e5528c, 0, 0, 0, 0, f3m_00d43bd0::DAT_00e60e78, 3, 0, 0, 0, 0, 0);
 }
@@ -5657,7 +5657,7 @@ extern char DAT_0113054c[];
 extern char DAT_00ffb2a8[];
 }
 
-void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape()
+void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_7()
 {
     f3m_00d43b70::DAT_01130dbc.FUN_009b08a0(f3m_00d43b70::DAT_00e55244, f3m_00d43b70::DAT_0113054c, 0, 0, 0, 0, 0, f3m_00d43b70::DAT_00ffb2a8, 2, 0, 0, 0);
 }
@@ -5675,7 +5675,7 @@ extern char DAT_0113084c[];
 extern char DAT_00ffaf60[];
 }
 
-void __cdecl InitHkClass_hkSampledHeightFieldShape()
+void __cdecl InitHkClass_hkSampledHeightFieldShape_7()
 {
     f3m_00d438e0::DAT_01130b4c.FUN_009b08a0(f3m_00d438e0::DAT_00e550d8, f3m_00d438e0::DAT_0113084c, 0, 0, 0, 0, 0, f3m_00d438e0::DAT_00ffaf60, 7, 0, 0, 0);
 }
@@ -5692,7 +5692,7 @@ extern char DAT_00e55044[];
 extern char DAT_00ffae70[];
 }
 
-void __cdecl InitHkClass_hkPackedConvexVerticesShapeFourVectors()
+void __cdecl InitHkClass_hkPackedConvexVerticesShapeFourVectors_7()
 {
     f3m_00d43820::DAT_01130a8c.FUN_009b08a0(f3m_00d43820::DAT_00e55044, 0, 0, 0, 0, 0, 0, f3m_00d43820::DAT_00ffae70, 3, 0, 0, 0);
 }
@@ -5710,7 +5710,7 @@ extern char DAT_01130c0c[];
 extern char DAT_00ffae40[];
 }
 
-void __cdecl InitHkClass_hkMultiSphereShape()
+void __cdecl InitHkClass_hkMultiSphereShape_7()
 {
     f3m_00d437f0::DAT_01130a5c.FUN_009b08a0(f3m_00d437f0::DAT_00e55030, f3m_00d437f0::DAT_01130c0c, 0, 0, 0, 0, 0, f3m_00d437f0::DAT_00ffae40, 2, 0, 0, 0);
 }
@@ -5728,7 +5728,7 @@ extern char DAT_0113042c[];
 extern char DAT_00ffae10[];
 }
 
-void __cdecl InitHkClass_hkMultiRayShape()
+void __cdecl InitHkClass_hkMultiRayShape_7()
 {
     f3m_00d437c0::DAT_01130a2c.FUN_009b08a0(f3m_00d437c0::DAT_00e55020, f3m_00d437c0::DAT_0113042c, 0, 0, 0, 0, 0, f3m_00d437c0::DAT_00ffae10, 2, 0, 0, 0);
 }
@@ -5746,7 +5746,7 @@ extern char DAT_0113231c[];
 extern char DAT_00ffadb0[];
 }
 
-void __cdecl InitHkClass_hkRemoveTerminalsMoppModifier()
+void __cdecl InitHkClass_hkRemoveTerminalsMoppModifier_7()
 {
     f3m_00d43760::DAT_011309cc.FUN_009b08a0(f3m_00d43760::DAT_00e54fec, f3m_00d43760::DAT_0113231c, 0, 0, 0, 0, 0, f3m_00d43760::DAT_00ffadb0, 2, 0, 0, 0);
 }
@@ -5764,7 +5764,7 @@ extern char DAT_0112c874[];
 extern char DAT_00ff4330[];
 }
 
-void __cdecl InitHkClass_hkReorientAction()
+void __cdecl InitHkClass_hkReorientAction_6()
 {
     f3m_00d40490::DAT_0112d8f4.FUN_009b08a0(f3m_00d40490::DAT_00e55ec0, f3m_00d40490::DAT_0112c874, 0, 0, 0, 0, 0, f3m_00d40490::DAT_00ff4330, 4, 0, 0, 0);
 }
@@ -5782,7 +5782,7 @@ extern char DAT_0112eadc[];
 extern char DAT_00ff8038[];
 }
 
-void __cdecl InitHkClass_hkbAttributeModifier()
+void __cdecl InitHkClass_hkbAttributeModifier_12()
 {
     f3m_00d417d0::DAT_0112eb9c.FUN_009b08a0(f3m_00d417d0::DAT_00e4397c, f3m_00d417d0::DAT_0112eadc, 0, 0, 0, 0, 0, f3m_00d417d0::DAT_00ff8038, 1, 0, 0, 0);
 }
@@ -5800,7 +5800,7 @@ extern char DAT_0112eadc[];
 extern char DAT_00ff8458[];
 }
 
-void __cdecl InitHkClass_hkbHandIkModifier()
+void __cdecl InitHkClass_hkbHandIkModifier_12()
 {
     f3m_00d41980::DAT_0112ed4c.FUN_009b08a0(f3m_00d41980::DAT_00e319d8, f3m_00d41980::DAT_0112eadc, 0, 0, 0, 0, 0, f3m_00d41980::DAT_00ff8458, 11, 0, 0, 0);
 }
@@ -5818,7 +5818,7 @@ extern char DAT_0112eadc[];
 extern char DAT_00ff8560[];
 }
 
-void __cdecl InitHkClass_hkbLookAtModifier()
+void __cdecl InitHkClass_hkbLookAtModifier_12()
 {
     f3m_00d419b0::DAT_0112ed7c.FUN_009b08a0(f3m_00d419b0::DAT_00e31a58, f3m_00d419b0::DAT_0112eadc, 0, 0, 0, 0, 0, f3m_00d419b0::DAT_00ff8560, 11, 0, 0, 0);
 }
@@ -5836,7 +5836,7 @@ extern char DAT_011307ec[];
 extern char DAT_00ffb158[];
 }
 
-void __cdecl InitHkClass_hkStorageExtendedMeshShape()
+void __cdecl InitHkClass_hkStorageExtendedMeshShape_7()
 {
     f3m_00d43a40::DAT_01130c9c.FUN_009b08a0(f3m_00d43a40::DAT_00e551a8, f3m_00d43a40::DAT_011307ec, 0, 0, 0, 0, 0, f3m_00d43a40::DAT_00ffb158, 2, 0, 0, 0);
 }
@@ -5852,7 +5852,7 @@ extern char DAT_00e55358[];
 extern char DAT_01130e4c[];
 extern const char DAT_00ffb3ac[];
 
-void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom()
+void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_7()
 {
     DAT_01130f6c.FUN_009b08a0(DAT_00e55358, DAT_01130e4c, 0, 0, 0, 0, 0,
                              DAT_00ffb3ac, 2, 0, 0, 0);
@@ -5862,7 +5862,7 @@ void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom()
 
 // @f3 0x00d43cd0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkStiffSpringConstraintAtom.
-// InitHkClass_hkStiffSpringConstraintAtom registers one Havok class with the class registry constructor at 0x009b08a0. The body is one
+// InitHkClass_hkStiffSpringConstraintAtom_7 registers one Havok class with the class registry constructor at 0x009b08a0. The body is one
 // call: twelve pushes and the registered object in ecx, which is that argument list in reverse order.
 // Each parameter is typed from what the call passes there, because the family puts addresses in some
 // slots another registrant's declaration calls ints. Everything this needs is declared inside a
@@ -5881,7 +5881,7 @@ extern char DAT_00e55318[];
 extern char DAT_01130e4c[];
 extern char DAT_00ffb364[];
 
-void __cdecl InitHkClass_hkStiffSpringConstraintAtom()
+void __cdecl InitHkClass_hkStiffSpringConstraintAtom_7()
 {
     reinterpret_cast<Reg *>(&DAT_01130f0c)->FUN_009b08a0(
         DAT_00e55318,
@@ -5948,7 +5948,7 @@ extern hkClassInit DAT_01134104;
 extern const char DAT_00e34a5c[];
 }
 
-void __cdecl InitHkClass_hkBaseObject_2()
+void __cdecl InitHkClass_hkBaseObject_13()
 {
     f3m_00d47070::DAT_01134104.FUN_009b08a0(f3m_00d47070::DAT_00e34a5c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -5975,7 +5975,7 @@ extern hkClassInit DAT_01134dc4;
 extern const char DAT_00e54c80[];
 }
 
-void __cdecl InitHkClass_hkShapeCollectionFilter_2()
+void __cdecl InitHkClass_hkShapeCollectionFilter_8()
 {
     f3m_00d47db0::DAT_01134dc4.FUN_009b08a0(f3m_00d47db0::DAT_00e54c80, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6002,7 +6002,7 @@ extern hkClassInit DAT_01134e24;
 extern const char DAT_00e54cb0[];
 }
 
-void __cdecl InitHkClass_hkCollidableCollidableFilter_2()
+void __cdecl InitHkClass_hkCollidableCollidableFilter_8()
 {
     f3m_00d47e10::DAT_01134e24.FUN_009b08a0(f3m_00d47e10::DAT_00e54cb0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6029,7 +6029,7 @@ extern hkClassInit DAT_01134eb4;
 extern const char DAT_00e54cf8[];
 }
 
-void __cdecl InitHkClass_hkRayCollidableFilter_2()
+void __cdecl InitHkClass_hkRayCollidableFilter_8()
 {
     f3m_00d47eb0::DAT_01134eb4.FUN_009b08a0(f3m_00d47eb0::DAT_00e54cf8, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6056,7 +6056,7 @@ extern hkClassInit DAT_01134fa4;
 extern const char DAT_00e54d6c[];
 }
 
-void __cdecl InitHkClass_hkRayShapeCollectionFilter_2()
+void __cdecl InitHkClass_hkRayShapeCollectionFilter_8()
 {
     f3m_00d47fa0::DAT_01134fa4.FUN_009b08a0(f3m_00d47fa0::DAT_00e54d6c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6071,7 +6071,7 @@ extern const int DAT_00e34a5c;
 extern InitObj_0113873c DAT_0113873c;
 }
 
-void __cdecl InitHkClass_hkBaseObject_3()
+void __cdecl InitHkClass_hkBaseObject_14()
 {
     f3m_00d4b9a0::DAT_0113873c.FUN_009b08a0(&f3m_00d4b9a0::DAT_00e34a5c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6086,7 +6086,7 @@ extern const int DAT_00e54c80;
 extern InitObj_0113927c DAT_0113927c;
 }
 
-void __cdecl InitHkClass_hkShapeCollectionFilter_3()
+void __cdecl InitHkClass_hkShapeCollectionFilter_9()
 {
     f3m_00d4c560::DAT_0113927c.FUN_009b08a0(&f3m_00d4c560::DAT_00e54c80, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6097,7 +6097,7 @@ struct Registry_d510f0 { void FUN_009b08a0(const char* name, const void* a, int 
                                           int f, const void* g, int h, int i, int j, int k); };
 extern Registry_d510f0 DAT_0113db84;
 extern char DAT_01012ff8, DAT_00e54f94;
-void __cdecl InitHkClass_hkMeshMaterial_4()
+void __cdecl InitHkClass_hkMeshMaterial_10()
 {
     DAT_0113db84.FUN_009b08a0(&DAT_00e54f94, 0, 0, 0, 0, 0, 0,
                               &DAT_01012ff8, 1, 0, 0, 0);
@@ -6113,7 +6113,7 @@ extern const int DAT_00e54cb0;
 extern InitObj_011392dc DAT_011392dc;
 }
 
-void __cdecl InitHkClass_hkCollidableCollidableFilter_3()
+void __cdecl InitHkClass_hkCollidableCollidableFilter_9()
 {
     f3m_00d4c5c0::DAT_011392dc.FUN_009b08a0(&f3m_00d4c5c0::DAT_00e54cb0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6128,7 +6128,7 @@ extern const int DAT_00e54cf8;
 extern InitObj_0113936c DAT_0113936c;
 }
 
-void __cdecl InitHkClass_hkRayCollidableFilter_3()
+void __cdecl InitHkClass_hkRayCollidableFilter_9()
 {
     f3m_00d4c650::DAT_0113936c.FUN_009b08a0(&f3m_00d4c650::DAT_00e54cf8, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6144,7 +6144,7 @@ extern const int DAT_00ffba74;
 extern InitObj_0113147c DAT_0113147c;
 }
 
-void __cdecl InitHkClass_hkPropertyValue()
+void __cdecl InitHkClass_hkPropertyValue_7()
 {
     f3m_00d44270::DAT_0113147c.FUN_009b08a0(&f3m_00d44270::DAT_00e55654, 0, 0, 0, 0, 0, 0, &f3m_00d44270::DAT_00ffba74, 1, 0, 0, 0);
 }
@@ -6155,7 +6155,7 @@ struct Registry_d5bdb0 { void FUN_009b08a0(const char* name, const void* a, int 
                                           int f, const void* g, int h, int i, int j, int k); };
 extern Registry_d5bdb0 DAT_0114833c;
 extern char DAT_01025e08, DAT_00e5484c;
-void __cdecl InitHkClass_hkMeshBinding_7()
+void __cdecl InitHkClass_hkMeshBinding_13()
 {
     DAT_0114833c.FUN_009b08a0(&DAT_00e5484c, 0, 0, 0, 0, 0, 0,
                               &DAT_01025e08, 4, 0, 0, 0);
@@ -6172,7 +6172,7 @@ extern const int DAT_00ffba90;
 extern InitObj_011314ac DAT_011314ac;
 }
 
-void __cdecl InitHkClass_hkProperty()
+void __cdecl InitHkClass_hkProperty_7()
 {
     f3m_00d442a0::DAT_011314ac.FUN_009b08a0(&f3m_00d442a0::DAT_00e55664, 0, 0, 0, 0, 0, 0, &f3m_00d442a0::DAT_00ffba90, 3, 0, 0, 0);
 }
@@ -6188,7 +6188,7 @@ extern const int DAT_00ffbafc;
 extern InitObj_0113153c DAT_0113153c;
 }
 
-void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms()
+void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_7()
 {
     f3m_00d44340::DAT_0113153c.FUN_009b08a0(&f3m_00d44340::DAT_00e5569c, 0, 0, 0, 0, 0, 0, &f3m_00d44340::DAT_00ffbafc, 2, 0, 0, 0);
 }
@@ -6204,7 +6204,7 @@ extern const int DAT_0112f58c;
 extern InitObj_0113168c DAT_0113168c;
 }
 
-void __cdecl InitHkClass_hkParametricCurve()
+void __cdecl InitHkClass_hkParametricCurve_7()
 {
     f3m_00d44490::DAT_0113168c.FUN_009b08a0(&f3m_00d44490::DAT_00e55770, &f3m_00d44490::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6215,7 +6215,7 @@ struct Registry_d51220 { void FUN_009b08a0(const char* name, const void* a, int 
                                           int f, const void* g, int h, int i, int j, int k); };
 extern Registry_d51220 DAT_0113dca4;
 extern char DAT_01013108, DAT_00e55030, DAT_0113ddf4;
-void __cdecl InitHkClass_hkMultiSphereShape_4()
+void __cdecl InitHkClass_hkMultiSphereShape_10()
 {
     DAT_0113dca4.FUN_009b08a0(&DAT_00e55030, &DAT_0113ddf4, 0, 0, 0, 0, 0,
                               &DAT_01013108, 2, 0, 0, 0);
@@ -6227,7 +6227,7 @@ struct Registry_d52b70 { void FUN_009b08a0(const char* name, const void* a, int 
                                           int f, const void* g, int h, const void* i, int j, int k); };
 extern Registry_d52b70 DAT_0113f534;
 extern char DAT_01015048, DAT_00e55ee4, DAT_00e66a58;
-void __cdecl InitHkClass_hkCharacterProxyCinfo_5()
+void __cdecl InitHkClass_hkCharacterProxyCinfo_10()
 {
     DAT_0113f534.FUN_009b08a0(&DAT_00e55ee4, 0, 0, 0, 0, 0, 0,
                               &DAT_01015048, 0x13, &DAT_00e66a58, 0, 0);
@@ -6239,7 +6239,7 @@ struct Registry_d584a0 { void FUN_009b08a0(const char* name, const void* a, int 
                                           int f, const void* g, int h, const void* i, int j, int k); };
 extern Registry_d584a0 DAT_01144bd4;
 extern char DAT_01144cf4, DAT_00e43f7c, DAT_00e68ce4;
-void __cdecl InitHkClass_hkbTransitionEffect_6()
+void __cdecl InitHkClass_hkbTransitionEffect_17()
 {
     DAT_01144bd4.FUN_009b08a0(&DAT_00e43f7c, &DAT_01144cf4, 0, 0, 0,
                               &DAT_00e68ce4, 1, 0, 0, 0, 0, 0);
@@ -6255,7 +6255,7 @@ extern const int DAT_00e54d6c;
 extern InitObj_0113945c DAT_0113945c;
 }
 
-void __cdecl InitHkClass_hkRayShapeCollectionFilter_3()
+void __cdecl InitHkClass_hkRayShapeCollectionFilter_9()
 {
     f3m_00d4c740::DAT_0113945c.FUN_009b08a0(&f3m_00d4c740::DAT_00e54d6c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6270,7 +6270,7 @@ extern const int DAT_00e54d90;
 extern InitObj_011394bc DAT_011394bc;
 }
 
-void __cdecl InitHkClass_hkShapeContainer_3()
+void __cdecl InitHkClass_hkShapeContainer_9()
 {
     f3m_00d4c7a0::DAT_011394bc.FUN_009b08a0(&f3m_00d4c7a0::DAT_00e54d90, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6285,7 +6285,7 @@ extern const int DAT_00e34a5c;
 extern InitObj_0113c984 DAT_0113c984;
 }
 
-void __cdecl InitHkClass_hkBaseObject_4()
+void __cdecl InitHkClass_hkBaseObject_15()
 {
     f3m_00d4fe30::DAT_0113c984.FUN_009b08a0(&f3m_00d4fe30::DAT_00e34a5c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6300,7 +6300,7 @@ extern const int DAT_00e54c80;
 extern InitObj_0113d4c4 DAT_0113d4c4;
 }
 
-void __cdecl InitHkClass_hkShapeCollectionFilter_4()
+void __cdecl InitHkClass_hkShapeCollectionFilter_10()
 {
     f3m_00d509f0::DAT_0113d4c4.FUN_009b08a0(&f3m_00d509f0::DAT_00e54c80, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6315,7 +6315,7 @@ extern const int DAT_00e54cb0;
 extern InitObj_0113d524 DAT_0113d524;
 }
 
-void __cdecl InitHkClass_hkCollidableCollidableFilter_4()
+void __cdecl InitHkClass_hkCollidableCollidableFilter_10()
 {
     f3m_00d50a50::DAT_0113d524.FUN_009b08a0(&f3m_00d50a50::DAT_00e54cb0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6330,7 +6330,7 @@ extern const int DAT_00e54cf8;
 extern InitObj_0113d5b4 DAT_0113d5b4;
 }
 
-void __cdecl InitHkClass_hkRayCollidableFilter_4()
+void __cdecl InitHkClass_hkRayCollidableFilter_10()
 {
     f3m_00d50ae0::DAT_0113d5b4.FUN_009b08a0(&f3m_00d50ae0::DAT_00e54cf8, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6345,7 +6345,7 @@ extern const int DAT_00e54d6c;
 extern InitObj_0113d6a4 DAT_0113d6a4;
 }
 
-void __cdecl InitHkClass_hkRayShapeCollectionFilter_4()
+void __cdecl InitHkClass_hkRayShapeCollectionFilter_10()
 {
     f3m_00d50bd0::DAT_0113d6a4.FUN_009b08a0(&f3m_00d50bd0::DAT_00e54d6c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6358,7 +6358,7 @@ struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int 
 extern Registry DAT_011325ec;
 extern char DAT_00e55f78, DAT_011302ac, DAT_00ffd1c8;
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilter_2()
+void __cdecl InitHkClass_hkPairwiseCollisionFilter_7()
 {
     DAT_011325ec.FUN_009b08a0(&DAT_00e55f78, &DAT_011302ac, 0, 0, 1, 0, 0, &DAT_00ffd1c8, 1, 0, 0, 0);
 }
@@ -6375,7 +6375,7 @@ extern const int DAT_00e54d90;
 extern InitObj_0113d704 DAT_0113d704;
 }
 
-void __cdecl InitHkClass_hkShapeContainer_4()
+void __cdecl InitHkClass_hkShapeContainer_10()
 {
     f3m_00d50c30::DAT_0113d704.FUN_009b08a0(&f3m_00d50c30::DAT_00e54d90, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6390,7 +6390,7 @@ extern const int DAT_00e34a5c;
 extern InitObj_01140bcc DAT_01140bcc;
 }
 
-void __cdecl InitHkClass_hkBaseObject_5()
+void __cdecl InitHkClass_hkBaseObject_16()
 {
     f3m_00d542b0::DAT_01140bcc.FUN_009b08a0(&f3m_00d542b0::DAT_00e34a5c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6405,7 +6405,7 @@ extern const int DAT_00e54c80;
 extern InitObj_011416dc DAT_011416dc;
 }
 
-void __cdecl InitHkClass_hkShapeCollectionFilter_5()
+void __cdecl InitHkClass_hkShapeCollectionFilter_11()
 {
     f3m_00d54e40::DAT_011416dc.FUN_009b08a0(&f3m_00d54e40::DAT_00e54c80, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6420,7 +6420,7 @@ extern const int DAT_00e54cb0;
 extern InitObj_0114173c DAT_0114173c;
 }
 
-void __cdecl InitHkClass_hkCollidableCollidableFilter_5()
+void __cdecl InitHkClass_hkCollidableCollidableFilter_11()
 {
     f3m_00d54ea0::DAT_0114173c.FUN_009b08a0(&f3m_00d54ea0::DAT_00e54cb0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6435,7 +6435,7 @@ extern const int DAT_00e54cf8;
 extern InitObj_0114179c DAT_0114179c;
 }
 
-void __cdecl InitHkClass_hkRayCollidableFilter_5()
+void __cdecl InitHkClass_hkRayCollidableFilter_11()
 {
     f3m_00d54f00::DAT_0114179c.FUN_009b08a0(&f3m_00d54f00::DAT_00e54cf8, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6450,7 +6450,7 @@ extern const int DAT_00e54d6c;
 extern InitObj_0114185c DAT_0114185c;
 }
 
-void __cdecl InitHkClass_hkRayShapeCollectionFilter_5()
+void __cdecl InitHkClass_hkRayShapeCollectionFilter_11()
 {
     f3m_00d54fc0::DAT_0114185c.FUN_009b08a0(&f3m_00d54fc0::DAT_00e54d6c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6465,7 +6465,7 @@ extern const int DAT_00e54d90;
 extern InitObj_011418bc DAT_011418bc;
 }
 
-void __cdecl InitHkClass_hkShapeContainer_5()
+void __cdecl InitHkClass_hkShapeContainer_11()
 {
     f3m_00d55020::DAT_011418bc.FUN_009b08a0(&f3m_00d55020::DAT_00e54d90, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6480,7 +6480,7 @@ extern const int DAT_00e34a5c;
 extern InitObj_01144cc4 DAT_01144cc4;
 }
 
-void __cdecl InitHkClass_hkBaseObject_6()
+void __cdecl InitHkClass_hkBaseObject_17()
 {
     f3m_00d585b0::DAT_01144cc4.FUN_009b08a0(&f3m_00d585b0::DAT_00e34a5c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6495,7 +6495,7 @@ extern const int DAT_00e54c80;
 extern InitObj_011457d4 DAT_011457d4;
 }
 
-void __cdecl InitHkClass_hkShapeCollectionFilter_6()
+void __cdecl InitHkClass_hkShapeCollectionFilter_12()
 {
     f3m_00d59140::DAT_011457d4.FUN_009b08a0(&f3m_00d59140::DAT_00e54c80, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6510,7 +6510,7 @@ extern const int DAT_00e54cb0;
 extern InitObj_01145834 DAT_01145834;
 }
 
-void __cdecl InitHkClass_hkCollidableCollidableFilter_6()
+void __cdecl InitHkClass_hkCollidableCollidableFilter_12()
 {
     f3m_00d591a0::DAT_01145834.FUN_009b08a0(&f3m_00d591a0::DAT_00e54cb0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6525,7 +6525,7 @@ extern const int DAT_00e54cf8;
 extern InitObj_01145894 DAT_01145894;
 }
 
-void __cdecl InitHkClass_hkRayCollidableFilter_6()
+void __cdecl InitHkClass_hkRayCollidableFilter_12()
 {
     f3m_00d59200::DAT_01145894.FUN_009b08a0(&f3m_00d59200::DAT_00e54cf8, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6540,7 +6540,7 @@ extern const int DAT_00e54d6c;
 extern InitObj_01145954 DAT_01145954;
 }
 
-void __cdecl InitHkClass_hkRayShapeCollectionFilter_6()
+void __cdecl InitHkClass_hkRayShapeCollectionFilter_12()
 {
     f3m_00d592c0::DAT_01145954.FUN_009b08a0(&f3m_00d592c0::DAT_00e54d6c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6555,7 +6555,7 @@ extern const int DAT_00e54d90;
 extern InitObj_011459b4 DAT_011459b4;
 }
 
-void __cdecl InitHkClass_hkShapeContainer_6()
+void __cdecl InitHkClass_hkShapeContainer_12()
 {
     f3m_00d59320::DAT_011459b4.FUN_009b08a0(&f3m_00d59320::DAT_00e54d90, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6570,7 +6570,7 @@ extern const int DAT_00e34a5c;
 extern InitObj_01148c9c DAT_01148c9c;
 }
 
-void __cdecl InitHkClass_hkBaseObject_7()
+void __cdecl InitHkClass_hkBaseObject_18()
 {
     f3m_00d5c780::DAT_01148c9c.FUN_009b08a0(&f3m_00d5c780::DAT_00e34a5c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6585,7 +6585,7 @@ extern const int DAT_00e54c80;
 extern InitObj_011497ac DAT_011497ac;
 }
 
-void __cdecl InitHkClass_hkShapeCollectionFilter_7()
+void __cdecl InitHkClass_hkShapeCollectionFilter_13()
 {
     f3m_00d5d310::DAT_011497ac.FUN_009b08a0(&f3m_00d5d310::DAT_00e54c80, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6600,7 +6600,7 @@ extern const int DAT_00e54cb0;
 extern InitObj_0114980c DAT_0114980c;
 }
 
-void __cdecl InitHkClass_hkCollidableCollidableFilter_7()
+void __cdecl InitHkClass_hkCollidableCollidableFilter_13()
 {
     f3m_00d5d370::DAT_0114980c.FUN_009b08a0(&f3m_00d5d370::DAT_00e54cb0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6615,7 +6615,7 @@ extern const int DAT_00e54cf8;
 extern InitObj_0114986c DAT_0114986c;
 }
 
-void __cdecl InitHkClass_hkRayCollidableFilter_7()
+void __cdecl InitHkClass_hkRayCollidableFilter_13()
 {
     f3m_00d5d3d0::DAT_0114986c.FUN_009b08a0(&f3m_00d5d3d0::DAT_00e54cf8, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6630,7 +6630,7 @@ extern const int DAT_00e54d6c;
 extern InitObj_0114992c DAT_0114992c;
 }
 
-void __cdecl InitHkClass_hkRayShapeCollectionFilter_7()
+void __cdecl InitHkClass_hkRayShapeCollectionFilter_13()
 {
     f3m_00d5d490::DAT_0114992c.FUN_009b08a0(&f3m_00d5d490::DAT_00e54d6c, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6645,7 +6645,7 @@ extern const int DAT_00e54d90;
 extern InitObj_0114998c DAT_0114998c;
 }
 
-void __cdecl InitHkClass_hkShapeContainer_7()
+void __cdecl InitHkClass_hkShapeContainer_13()
 {
     f3m_00d5d4f0::DAT_0114998c.FUN_009b08a0(&f3m_00d5d4f0::DAT_00e54d90, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6661,7 +6661,7 @@ extern char DAT_00e55714;
 extern char DAT_00e6657c;
 extern char DAT_01013d60;
 }
-void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_4() {
+void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_10() {
     f3_00d51d20::DAT_0113e754.FUN_009b08a0(&f3_00d51d20::DAT_00e55714, 0, 0, 0, 0, &f3_00d51d20::DAT_00e6657c, 1, &f3_00d51d20::DAT_01013d60, 6, 0, 0, 0);
 }
 
@@ -6676,7 +6676,7 @@ extern char DAT_00e54e58;
 extern char DAT_01149b0c;
 extern char DAT_01028650;
 }
-void __cdecl InitHkClass_hkConvexTransformShape_7() {
+void __cdecl InitHkClass_hkConvexTransformShape_13() {
     f3m_00d5d700::DAT_01149b9c.FUN_009b08a0(&f3m_00d5d700::DAT_00e54e58, &f3m_00d5d700::DAT_01149b0c, 0, 0, 0, 0, 0, &f3m_00d5d700::DAT_01028650, 2, 0, 0, 0);
 }
 
@@ -6691,7 +6691,7 @@ extern Ctor009b08a0 DAT_0113e454;
 extern char DAT_00e55598[];
 extern char DAT_0113e3c4[];
 }
-void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_4()
+void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_10()
 {
     f3m_00d51a00::DAT_0113e454.FUN_009b08a0(f3m_00d51a00::DAT_00e55598, f3m_00d51a00::DAT_0113e3c4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6703,7 +6703,7 @@ extern char DAT_01146164[];
 extern int DAT_00e55358;
 struct F3Init_d59c20 { void FUN_009b08a0(void*, void*, int, int, int, int, int, void*, int, int, int, int); };
 extern F3Init_d59c20 DAT_01146284;
-void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_6() {
+void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_12() {
     DAT_01146284.FUN_009b08a0(&DAT_00e55358, DAT_01146164, 0, 0, 0, 0, 0, DAT_01021cdc, 2, 0, 0, 0);
 }
 
@@ -6717,7 +6717,7 @@ extern Obj_01140e3c DAT_01140e3c;
 extern char DAT_00e44b08[];
 extern char DAT_01019100[];
 }
-void __cdecl InitHkClass_hkMotionState_5() {
+void __cdecl InitHkClass_hkMotionState_16() {
     f3m_00d54540::DAT_01140e3c.FUN_009b08a0(f3m_00d54540::DAT_00e44b08, 0, 0, 0, 0, 0, 0, f3m_00d54540::DAT_01019100, 10, 0, 0, 0);
 }
 
@@ -6733,7 +6733,7 @@ extern char DAT_0113e604;
 extern char DAT_00e669e8;
 extern char DAT_01014d88;
 }
-void __cdecl InitHkClass_hkRagdollConstraintData_4() {
+void __cdecl InitHkClass_hkRagdollConstraintData_10() {
     f3_00d529f0::DAT_0113f3b4.FUN_009b08a0(&f3_00d529f0::DAT_00e55840, &f3_00d529f0::DAT_0113e604, 0, 0, 0, &f3_00d529f0::DAT_00e669e8, 1, &f3_00d529f0::DAT_01014d88, 1, 0, 0, 0);
 }
 
@@ -6750,7 +6750,7 @@ extern int DAT_00e55454;
 extern int DAT_01146164;
 extern int DAT_01021ec0;
 extern int DAT_00e693d0;
-void __cdecl InitHkClass_hkTwistLimitConstraintAtom_5()
+void __cdecl InitHkClass_hkTwistLimitConstraintAtom_12()
 {
     DAT_01146434.FUN_009b08a0(&DAT_00e55454, &DAT_01146164, 0, 0, 0, 0, 0, &DAT_01021ec0, 6, &DAT_00e693d0, 0, 0);
 }
@@ -6766,7 +6766,7 @@ extern Obj_0114a76c DAT_0114a76c;
 extern int DAT_00e55654;
 extern int DAT_0102941c;
 }
-void __cdecl InitHkClass_hkPropertyValue_7() {
+void __cdecl InitHkClass_hkPropertyValue_13() {
     f3_00d5e330::DAT_0114a76c.FUN_009b08a0(&f3_00d5e330::DAT_00e55654, 0, 0, 0, 0, 0, 0, &f3_00d5e330::DAT_0102941c, 1, 0, 0, 0);
 }
 
@@ -6792,7 +6792,7 @@ extern Ctor009b08a0 DAT_0114278c;
 extern const char DAT_00e5569c[];
 extern char DAT_0101b244[];
 }
-void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_5()
+void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_11()
 {
     f3m_00d55f60::DAT_0114278c.FUN_009b08a0(f3m_00d55f60::DAT_00e5569c, 0, 0, 0, 0, 0, 0, f3m_00d55f60::DAT_0101b244, 2, 0, 0, 0);
 }
@@ -6808,7 +6808,7 @@ extern F3Registrar_9b08a0_d4ce50 DAT_01139b1c;
 extern char DAT_00e550f4;
 extern char DAT_0100ba70[];
 
-void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_3()
+void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_9()
 {
     DAT_01139b1c.FUN_009b08a0(&DAT_00e550f4, 0, 0, 0, 0, 0, 0, DAT_0100ba70, 3, 0, 0, 0);
 }
@@ -6824,7 +6824,7 @@ extern char DAT_00e55534[];
 extern char DAT_01146164[];
 extern char DAT_01022208[];
 }
-void __cdecl InitHkClass_hkModifierConstraintAtom_6()
+void __cdecl InitHkClass_hkModifierConstraintAtom_12()
 {
     f3m_00d59f70::DAT_011465b4.FUN_009b08a0(
         f3m_00d59f70::DAT_00e55534,
@@ -6856,7 +6856,7 @@ extern hkClassInit DAT_01145d14;
 extern const char DAT_00e54f70[];
 extern const char DAT_01021778[];
 }
-void __cdecl InitHkClass_hkListShapeChildInfo_6()
+void __cdecl InitHkClass_hkListShapeChildInfo_12()
 {
     f3m_00d59690::DAT_01145d14.FUN_009b08a0(f3m_00d59690::DAT_00e54f70, 0, 0, 0, 0, 0, 0, f3m_00d59690::DAT_01021778, 2, 0, 0, 0);
 }
@@ -6884,7 +6884,7 @@ extern const char DAT_0114059c[];
 extern const char DAT_00e67258[];
 extern const char DAT_01018228[];
 }
-void __cdecl InitHkClass_hkbFootIkModifier_5()
+void __cdecl InitHkClass_hkbFootIkModifier_16()
 {
     f3m_00d53ce0::DAT_0114065c.FUN_009b08a0(
         &DAT_00e31ac4,
@@ -6907,7 +6907,7 @@ extern const int DAT_00ffbcd0;
 extern InitObj_011316ec DAT_011316ec;
 }
 
-void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms()
+void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_7()
 {
     f3m_00d44500::DAT_011316ec.FUN_009b08a0(&f3m_00d44500::DAT_00e557a0, 0, 0, 0, 0, 0, 0, &f3m_00d44500::DAT_00ffbcd0, 2, 0, 0, 0);
 }
@@ -6923,7 +6923,7 @@ extern const int DAT_00ffbde0;
 extern InitObj_011317ac DAT_011317ac;
 }
 
-void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms()
+void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_7()
 {
     f3m_00d445c0::DAT_011317ac.FUN_009b08a0(&f3m_00d445c0::DAT_00e55858, 0, 0, 0, 0, 0, 0, &f3m_00d445c0::DAT_00ffbde0, 2, 0, 0, 0);
 }
@@ -6939,7 +6939,7 @@ extern const int DAT_011314dc;
 extern InitObj_0113189c DAT_0113189c;
 }
 
-void __cdecl InitHkClass_hkConstraintChainData()
+void __cdecl InitHkClass_hkConstraintChainData_7()
 {
     f3m_00d446b0::DAT_0113189c.FUN_009b08a0(&f3m_00d446b0::DAT_00e558e8, &f3m_00d446b0::DAT_011314dc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -6955,7 +6955,7 @@ extern const int DAT_00ffc020;
 extern InitObj_0113192c DAT_0113192c;
 }
 
-void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo()
+void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_7()
 {
     f3m_00d44740::DAT_0113192c.FUN_009b08a0(&f3m_00d44740::DAT_00e5593c, 0, 0, 0, 0, 0, 0, &f3m_00d44740::DAT_00ffc020, 2, 0, 0, 0);
 }
@@ -6971,7 +6971,7 @@ extern const int DAT_00ffc148;
 extern InitObj_011319ec DAT_011319ec;
 }
 
-void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo()
+void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_7()
 {
     f3m_00d44800::DAT_011319ec.FUN_009b08a0(&f3m_00d44800::DAT_00e559a4, 0, 0, 0, 0, 0, 0, &f3m_00d44800::DAT_00ffc148, 6, 0, 0, 0);
 }
@@ -6987,7 +6987,7 @@ extern const int DAT_00ffc2b0;
 extern InitObj_01131a4c DAT_01131a4c;
 }
 
-void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo()
+void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_7()
 {
     f3m_00d44860::DAT_01131a4c.FUN_009b08a0(&f3m_00d44860::DAT_00e55a0c, 0, 0, 0, 0, 0, 0, &f3m_00d44860::DAT_00ffc2b0, 3, 0, 0, 0);
 }
@@ -7003,7 +7003,7 @@ extern const int DAT_00ffc3a0;
 extern InitObj_01131adc DAT_01131adc;
 }
 
-void __cdecl InitHkClass_hkGenericConstraintDataSchemeConstraintInfo()
+void __cdecl InitHkClass_hkGenericConstraintDataSchemeConstraintInfo_7()
 {
     f3m_00d448f0::DAT_01131adc.FUN_009b08a0(&f3m_00d448f0::DAT_00e55a64, 0, 0, 0, 0, 0, 0, &f3m_00d448f0::DAT_00ffc3a0, 4, 0, 0, 0);
 }
@@ -7019,7 +7019,7 @@ extern const int DAT_00ffc400;
 extern InitObj_01131b0c DAT_01131b0c;
 }
 
-void __cdecl InitHkClass_hkGenericConstraintDataScheme()
+void __cdecl InitHkClass_hkGenericConstraintDataScheme_7()
 {
     f3m_00d44920::DAT_01131b0c.FUN_009b08a0(&f3m_00d44920::DAT_00e55a90, 0, 0, 0, 0, 0, 0, &f3m_00d44920::DAT_00ffc400, 5, 0, 0, 0);
 }
@@ -7035,7 +7035,7 @@ extern const int DAT_00ffc5d0;
 extern InitObj_01131c8c DAT_01131c8c;
 }
 
-void __cdecl InitHkClass_hkPulleyConstraintDataAtoms()
+void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_7()
 {
     f3m_00d44ac0::DAT_01131c8c.FUN_009b08a0(&f3m_00d44ac0::DAT_00e55b74, 0, 0, 0, 0, 0, 0, &f3m_00d44ac0::DAT_00ffc5d0, 2, 0, 0, 0);
 }
@@ -7051,7 +7051,7 @@ extern const int DAT_00ffc618;
 extern InitObj_01131cec DAT_01131cec;
 }
 
-void __cdecl InitHkClass_hkEntitySmallArraySerializeOverrideType()
+void __cdecl InitHkClass_hkEntitySmallArraySerializeOverrideType_7()
 {
     f3m_00d44b20::DAT_01131cec.FUN_009b08a0(&f3m_00d44b20::DAT_00e55ba8, 0, 0, 0, 0, 0, 0, &f3m_00d44b20::DAT_00ffc618, 3, 0, 0, 0);
 }
@@ -7067,7 +7067,7 @@ extern const int DAT_00fff718;
 extern InitObj_01131d1c DAT_01131d1c;
 }
 
-void __cdecl InitHkClass_hkEntitySpuCollisionCallback()
+void __cdecl InitHkClass_hkEntitySpuCollisionCallback_7()
 {
     f3m_00d44b60::DAT_01131d1c.FUN_009b08a0(&f3m_00d44b60::DAT_00e55bd0, 0, 0, 0, 0, 0, 0, &f3m_00d44b60::DAT_00fff718, 4, 0, 0, 0);
 }
@@ -7083,7 +7083,7 @@ extern const int DAT_0112f58c;
 extern InitObj_01131d7c DAT_01131d7c;
 }
 
-void __cdecl InitHkClass_hkEntityDeactivator()
+void __cdecl InitHkClass_hkEntityDeactivator_7()
 {
     f3m_00d44bd0::DAT_01131d7c.FUN_009b08a0(&f3m_00d44bd0::DAT_00e55bfc, &f3m_00d44bd0::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7099,7 +7099,7 @@ extern InitObj_01131dac DAT_01131dac;
 extern const int DAT_01131e0c;
 }
 
-void __cdecl InitHkClass_hkFakeRigidBodyDeactivator()
+void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_7()
 {
     f3m_00d44c00::DAT_01131dac.FUN_009b08a0(&f3m_00d44c00::DAT_00e55c10, &f3m_00d44c00::DAT_01131e0c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7115,7 +7115,7 @@ extern const int DAT_01131d4c;
 extern InitObj_01131ddc DAT_01131ddc;
 }
 
-void __cdecl InitHkClass_hkRigidBody()
+void __cdecl InitHkClass_hkRigidBody_7()
 {
     f3m_00d44c30::DAT_01131ddc.FUN_009b08a0(&f3m_00d44c30::DAT_00e55c2c, &f3m_00d44c30::DAT_01131d4c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7131,7 +7131,7 @@ extern const int DAT_00ffc7fc;
 extern InitObj_01131e3c DAT_01131e3c;
 }
 
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample()
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_7()
 {
     f3m_00d44c90::DAT_01131e3c.FUN_009b08a0(&f3m_00d44c90::DAT_00e55c50, 0, 0, 0, 0, 0, 0, &f3m_00d44c90::DAT_00ffc7fc, 2, 0, 0, 0);
 }
@@ -7147,7 +7147,7 @@ extern const int DAT_01131e9c;
 extern InitObj_01131ecc DAT_01131ecc;
 }
 
-void __cdecl InitHkClass_hkBoxMotion()
+void __cdecl InitHkClass_hkBoxMotion_7()
 {
     f3m_00d44d30::DAT_01131ecc.FUN_009b08a0(&f3m_00d44d30::DAT_00e55ca0, &f3m_00d44d30::DAT_01131e9c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7163,7 +7163,7 @@ extern InitObj_01131efc DAT_01131efc;
 extern const int DAT_01131f2c;
 }
 
-void __cdecl InitHkClass_hkFixedRigidMotion()
+void __cdecl InitHkClass_hkFixedRigidMotion_7()
 {
     f3m_00d44d60::DAT_01131efc.FUN_009b08a0(&f3m_00d44d60::DAT_00e55cac, &f3m_00d44d60::DAT_01131f2c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7179,7 +7179,7 @@ extern const int DAT_01131f2c;
 extern InitObj_01131f5c DAT_01131f5c;
 }
 
-void __cdecl InitHkClass_hkMaxSizeMotion()
+void __cdecl InitHkClass_hkMaxSizeMotion_7()
 {
     f3m_00d44dc0::DAT_01131f5c.FUN_009b08a0(&f3m_00d44dc0::DAT_00e55cd8, &f3m_00d44dc0::DAT_01131f2c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7195,7 +7195,7 @@ extern const int DAT_01131e9c;
 extern InitObj_01131f8c DAT_01131f8c;
 }
 
-void __cdecl InitHkClass_hkSphereMotion()
+void __cdecl InitHkClass_hkSphereMotion_7()
 {
     f3m_00d44df0::DAT_01131f8c.FUN_009b08a0(&f3m_00d44df0::DAT_00e55ce8, &f3m_00d44df0::DAT_01131e9c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7211,7 +7211,7 @@ extern const int DAT_01131ecc;
 extern InitObj_01131fbc DAT_01131fbc;
 }
 
-void __cdecl InitHkClass_hkStabilizedBoxMotion()
+void __cdecl InitHkClass_hkStabilizedBoxMotion_7()
 {
     f3m_00d44e20::DAT_01131fbc.FUN_009b08a0(&f3m_00d44e20::DAT_00e55cf8, &f3m_00d44e20::DAT_01131ecc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7227,7 +7227,7 @@ extern const int DAT_01131f8c;
 extern InitObj_01131fec DAT_01131fec;
 }
 
-void __cdecl InitHkClass_hkStabilizedSphereMotion()
+void __cdecl InitHkClass_hkStabilizedSphereMotion_7()
 {
     f3m_00d44e50::DAT_01131fec.FUN_009b08a0(&f3m_00d44e50::DAT_00e55d10, &f3m_00d44e50::DAT_01131f8c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7245,7 +7245,7 @@ extern char DAT_00e55f78;
 extern char DAT_01134e54;
 extern char DAT_01005c40;
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilter_3()
+void __cdecl InitHkClass_hkPairwiseCollisionFilter_8()
 {
     // Disassembly pushes in order: 0,0,0,1,0x1005c40,0,0,1,0,0,0x1134e54,0xe55f78
     // First arg = last pushed: 0xe55f78, 0x1134e54, 0, 0, 1, 0, 0, 0x1005c40, 1, 0, 0, 0
@@ -7266,7 +7266,7 @@ extern const int DAT_01131ecc;
 extern InitObj_0113201c DAT_0113201c;
 }
 
-void __cdecl InitHkClass_hkThinBoxMotion()
+void __cdecl InitHkClass_hkThinBoxMotion_7()
 {
     f3m_00d44e80::DAT_0113201c.FUN_009b08a0(&f3m_00d44e80::DAT_00e55d2c, &f3m_00d44e80::DAT_01131ecc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7282,7 +7282,7 @@ extern const int DAT_00ffcb30;
 extern InitObj_0113222c DAT_0113222c;
 }
 
-void __cdecl InitHkClass_hkBroadPhaseHandle_2()
+void __cdecl InitHkClass_hkBroadPhaseHandle_7()
 {
     f3m_00d450d0::DAT_0113222c.FUN_009b08a0(&f3m_00d450d0::DAT_00e55e20, 0, 0, 0, 0, 0, 0, &f3m_00d450d0::DAT_00ffcb30, 1, 0, 0, 0);
 }
@@ -7298,7 +7298,7 @@ extern const int DAT_00ffcb90;
 extern InitObj_0113228c DAT_0113228c;
 }
 
-void __cdecl InitHkClass_hkMoppCodeReindexedTerminal_2()
+void __cdecl InitHkClass_hkMoppCodeReindexedTerminal_7()
 {
     f3m_00d45130::DAT_0113228c.FUN_009b08a0(&f3m_00d45130::DAT_00e55e4c, 0, 0, 0, 0, 0, 0, &f3m_00d45130::DAT_00ffcb90, 2, 0, 0, 0);
 }
@@ -7314,7 +7314,7 @@ extern const int DAT_00ffcbc0;
 extern InitObj_011322bc DAT_011322bc;
 }
 
-void __cdecl InitHkClass_hkMoppCodeCodeInfo_2()
+void __cdecl InitHkClass_hkMoppCodeCodeInfo_7()
 {
     f3m_00d45160::DAT_011322bc.FUN_009b08a0(&f3m_00d45160::DAT_00e55e68, 0, 0, 0, 0, 0, 0, &f3m_00d45160::DAT_00ffcbc0, 1, 0, 0, 0);
 }
@@ -7330,7 +7330,7 @@ extern const int DAT_00ffd198;
 extern InitObj_011325bc DAT_011325bc;
 }
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_2()
+void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_7()
 {
     f3m_00d45460::DAT_011325bc.FUN_009b08a0(&f3m_00d45460::DAT_00e55f50, 0, 0, 0, 0, 0, 0, &f3m_00d45460::DAT_00ffd198, 2, 0, 0, 0);
 }
@@ -7346,7 +7346,7 @@ extern const int DAT_00ffd1e0;
 extern InitObj_0113261c DAT_0113261c;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperTarget_2()
+void __cdecl InitHkClass_hkPoweredChainMapperTarget_7()
 {
     f3m_00d454c0::DAT_0113261c.FUN_009b08a0(&f3m_00d454c0::DAT_00e55f94, 0, 0, 0, 0, 0, 0, &f3m_00d454c0::DAT_00ffd1e0, 2, 0, 0, 0);
 }
@@ -7362,7 +7362,7 @@ extern const int DAT_00ffd210;
 extern InitObj_0113264c DAT_0113264c;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_2()
+void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_7()
 {
     f3m_00d454f0::DAT_0113264c.FUN_009b08a0(&f3m_00d454f0::DAT_00e55fb0, 0, 0, 0, 0, 0, 0, &f3m_00d454f0::DAT_00ffd210, 3, 0, 0, 0);
 }
@@ -7378,7 +7378,7 @@ extern const int DAT_00ffd330;
 extern InitObj_011326dc DAT_011326dc;
 }
 
-void __cdecl InitHkClass_hkRigidBodyDisplayBinding_2()
+void __cdecl InitHkClass_hkRigidBodyDisplayBinding_7()
 {
     f3m_00d45580::DAT_011326dc.FUN_009b08a0(&f3m_00d45580::DAT_00e56090, 0, 0, 0, 0, 0, 0, &f3m_00d45580::DAT_00ffd330, 3, 0, 0, 0);
 }
@@ -7394,7 +7394,7 @@ extern const int DAT_00ffd378;
 extern InitObj_0113270c DAT_0113270c;
 }
 
-void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_2()
+void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_7()
 {
     f3m_00d455b0::DAT_0113270c.FUN_009b08a0(&f3m_00d455b0::DAT_00e560ac, 0, 0, 0, 0, 0, 0, &f3m_00d455b0::DAT_00ffd378, 2, 0, 0, 0);
 }
@@ -7410,7 +7410,7 @@ extern const int DAT_00ffd3a8;
 extern InitObj_0113273c DAT_0113273c;
 }
 
-void __cdecl InitHkClass_hkDisplayBindingData_2()
+void __cdecl InitHkClass_hkDisplayBindingData_7()
 {
     f3m_00d455e0::DAT_0113273c.FUN_009b08a0(&f3m_00d455e0::DAT_00e560cc, 0, 0, 0, 0, 0, 0, &f3m_00d455e0::DAT_00ffd3a8, 2, 0, 0, 0);
 }
@@ -7426,7 +7426,7 @@ extern const int DAT_00ffd438;
 extern InitObj_011327fc DAT_011327fc;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_2()
+void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_7()
 {
     f3m_00d456a0::DAT_011327fc.FUN_009b08a0(&f3m_00d456a0::DAT_00e56130, 0, 0, 0, 0, 0, 0, &f3m_00d456a0::DAT_00ffd438, 2, 0, 0, 0);
 }
@@ -7442,7 +7442,7 @@ extern const int DAT_00ffd480;
 extern InitObj_0113285c DAT_0113285c;
 }
 
-void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_2()
+void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_7()
 {
     f3m_00d45700::DAT_0113285c.FUN_009b08a0(&f3m_00d45700::DAT_00e56184, 0, 0, 0, 0, 0, 0, &f3m_00d45700::DAT_00ffd480, 10, 0, 0, 0);
 }
@@ -7458,7 +7458,7 @@ extern const int DAT_00ffd720;
 extern InitObj_011328bc DAT_011328bc;
 }
 
-void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_2()
+void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_7()
 {
     f3m_00d45760::DAT_011328bc.FUN_009b08a0(&f3m_00d45760::DAT_00e561b8, 0, 0, 0, 0, 0, 0, &f3m_00d45760::DAT_00ffd720, 17, 0, 0, 0);
 }
@@ -7474,7 +7474,7 @@ extern const int DAT_0112f58c;
 extern InitObj_0113291c DAT_0113291c;
 }
 
-void __cdecl InitHkClass_hkVehicleAerodynamics_2()
+void __cdecl InitHkClass_hkVehicleAerodynamics_7()
 {
     f3m_00d457c0::DAT_0113291c.FUN_009b08a0(&f3m_00d457c0::DAT_00e561e8, &f3m_00d457c0::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7490,7 +7490,7 @@ extern const int DAT_0112f58c;
 extern InitObj_0113297c DAT_0113297c;
 }
 
-void __cdecl InitHkClass_hkVehicleBrake_2()
+void __cdecl InitHkClass_hkVehicleBrake_7()
 {
     f3m_00d45820::DAT_0113297c.FUN_009b08a0(&f3m_00d45820::DAT_00e56220, &f3m_00d45820::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7506,7 +7506,7 @@ extern const int DAT_0112f58c;
 extern InitObj_01132a0c DAT_01132a0c;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInputStatus_2()
+void __cdecl InitHkClass_hkVehicleDriverInputStatus_7()
 {
     f3m_00d458b0::DAT_01132a0c.FUN_009b08a0(&f3m_00d458b0::DAT_00e56274, &f3m_00d458b0::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7522,7 +7522,7 @@ extern const int DAT_0112f58c;
 extern InitObj_01132acc DAT_01132acc;
 }
 
-void __cdecl InitHkClass_hkVehicleEngine_2()
+void __cdecl InitHkClass_hkVehicleEngine_7()
 {
     f3m_00d45970::DAT_01132acc.FUN_009b08a0(&f3m_00d45970::DAT_00e562f0, &f3m_00d45970::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7538,7 +7538,7 @@ extern const int DAT_00ffdea0;
 extern InitObj_01132b5c DAT_01132b5c;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescription_2()
+void __cdecl InitHkClass_hkVehicleFrictionDescription_7()
 {
     f3m_00d45a00::DAT_01132b5c.FUN_009b08a0(&f3m_00d45a00::DAT_00e56344, 0, 0, 0, 0, 0, 0, &f3m_00d45a00::DAT_00ffdea0, 3, 0, 0, 0);
 }
@@ -7554,7 +7554,7 @@ extern const int DAT_00ffdee8;
 extern InitObj_01132b8c DAT_01132b8c;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_2()
+void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_7()
 {
     f3m_00d45a30::DAT_01132b8c.FUN_009b08a0(&f3m_00d45a30::DAT_00e56364, 0, 0, 0, 0, 0, 0, &f3m_00d45a30::DAT_00ffdee8, 9, 0, 0, 0);
 }
@@ -7570,7 +7570,7 @@ extern const int DAT_0112f58c;
 extern InitObj_01132bec DAT_01132bec;
 }
 
-void __cdecl InitHkClass_hkVehicleSteering_2()
+void __cdecl InitHkClass_hkVehicleSteering_7()
 {
     f3m_00d45a90::DAT_01132bec.FUN_009b08a0(&f3m_00d45a90::DAT_00e563a0, &f3m_00d45a90::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7586,7 +7586,7 @@ extern const int DAT_0112f58c;
 extern InitObj_01132a3c DAT_01132a3c;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInput_2()
+void __cdecl InitHkClass_hkVehicleDriverInput_7()
 {
     f3m_00d458e0::DAT_01132a3c.FUN_009b08a0(&f3m_00d458e0::DAT_00e56290, &f3m_00d458e0::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7602,7 +7602,7 @@ extern const int DAT_00ffdfc0;
 extern InitObj_01132bbc DAT_01132bbc;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatus_2()
+void __cdecl InitHkClass_hkVehicleFrictionStatus_7()
 {
     f3m_00d45a60::DAT_01132bbc.FUN_009b08a0(&f3m_00d45a60::DAT_00e56388, 0, 0, 0, 0, 0, 0, &f3m_00d45a60::DAT_00ffdfc0, 1, 0, 0, 0);
 }
@@ -7618,7 +7618,7 @@ extern const int DAT_00ffdb88;
 extern InitObj_011329ac DAT_011329ac;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_2()
+void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_7()
 {
     f3m_00d45850::DAT_011329ac.FUN_009b08a0(&f3m_00d45850::DAT_00e56230, 0, 0, 0, 0, 0, 0, &f3m_00d45850::DAT_00ffdb88, 3, 0, 0, 0);
 }
@@ -7634,7 +7634,7 @@ extern const int DAT_00ffddb0;
 extern InitObj_01132b2c DAT_01132b2c;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_2()
+void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_7()
 {
     f3m_00d459d0::DAT_01132b2c.FUN_009b08a0(&f3m_00d459d0::DAT_00e56318, 0, 0, 0, 0, 0, 0, &f3m_00d459d0::DAT_00ffddb0, 10, 0, 0, 0);
 }
@@ -7651,7 +7651,7 @@ extern char DAT_00e55858[];
 extern char DAT_0101b528[];
 }
 
-void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_5()
+void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_11()
 {
     f3m_00d561e0::DAT_011429fc.FUN_009b08a0(f3m_00d561e0::DAT_00e55858, 0, 0, 0, 0, 0, 0, f3m_00d561e0::DAT_0101b528, 2, 0, 0, 0);
 }
@@ -7667,7 +7667,7 @@ extern const int DAT_00ffe020;
 extern InitObj_01132c4c DAT_01132c4c;
 }
 
-void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_2()
+void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_7()
 {
     f3m_00d45af0::DAT_01132c4c.FUN_009b08a0(&f3m_00d45af0::DAT_00e563d0, 0, 0, 0, 0, 0, 0, &f3m_00d45af0::DAT_00ffe020, 3, 0, 0, 0);
 }
@@ -7683,7 +7683,7 @@ extern const int DAT_00ffe080;
 extern InitObj_01132cac DAT_01132cac;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_2()
+void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_7()
 {
     f3m_00d45b50::DAT_01132cac.FUN_009b08a0(&f3m_00d45b50::DAT_00e56414, 0, 0, 0, 0, 0, 0, &f3m_00d45b50::DAT_00ffe080, 3, 0, 0, 0);
 }
@@ -7699,7 +7699,7 @@ extern const int DAT_0112f58c;
 extern InitObj_01132d0c DAT_01132d0c;
 }
 
-void __cdecl InitHkClass_hkVehicleTransmission_2()
+void __cdecl InitHkClass_hkVehicleTransmission_7()
 {
     f3m_00d45bb0::DAT_01132d0c.FUN_009b08a0(&f3m_00d45bb0::DAT_00e5646c, &f3m_00d45bb0::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7715,7 +7715,7 @@ extern const int DAT_00ffe188;
 extern InitObj_01132d6c DAT_01132d6c;
 }
 
-void __cdecl InitHkClass_hkTyremarkPoint_2()
+void __cdecl InitHkClass_hkTyremarkPoint_7()
 {
     f3m_00d45c10::DAT_01132d6c.FUN_009b08a0(&f3m_00d45c10::DAT_00e564a4, 0, 0, 0, 0, 0, 0, &f3m_00d45c10::DAT_00ffe188, 2, 0, 0, 0);
 }
@@ -7731,7 +7731,7 @@ extern const int DAT_0112f58c;
 extern InitObj_01132dfc DAT_01132dfc;
 }
 
-void __cdecl InitHkClass_hkVehicleVelocityDamper_2()
+void __cdecl InitHkClass_hkVehicleVelocityDamper_7()
 {
     f3m_00d45ca0::DAT_01132dfc.FUN_009b08a0(&f3m_00d45ca0::DAT_00e564d8, &f3m_00d45ca0::DAT_0112f58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -7747,7 +7747,7 @@ extern const int DAT_00fffbe0;
 extern InitObj_01132f04 DAT_01132f04;
 }
 
-void __cdecl InitHkClass_hkAnimationContainer_2()
+void __cdecl InitHkClass_hkAnimationContainer_8()
 {
     f3m_00d45dc0::DAT_01132f04.FUN_009b08a0(&f3m_00d45dc0::DAT_00e546fc, 0, 0, 0, 0, 0, 0, &f3m_00d45dc0::DAT_00fffbe0, 5, 0, 0, 0);
 }
@@ -7774,7 +7774,7 @@ extern hkClassInit DAT_01146a34;
 extern const char DAT_00e557a0[];
 extern const char DAT_01022648[];
 }
-void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_6()
+void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_12()
 {
     f3m_00d5a420::DAT_01146a34.FUN_009b08a0(f3m_00d5a420::DAT_00e557a0, 0, 0, 0, 0, 0, 0, f3m_00d5a420::DAT_01022648, 2, 0, 0, 0);
 }
@@ -7790,7 +7790,7 @@ extern const char DAT_00e55ae0[];
 extern char DAT_0113ec94[];
 extern char DAT_0101462c[];
 }
-void __cdecl InitHkClass_hkLimitedForceConstraintMotor_4()
+void __cdecl InitHkClass_hkLimitedForceConstraintMotor_10()
 {
     f3m_00d522b0::DAT_0113ecc4.FUN_009b08a0(f3m_00d522b0::DAT_00e55ae0, f3m_00d522b0::DAT_0113ec94, 0, 0, 0, 0, 0, f3m_00d522b0::DAT_0101462c, 2, 0, 0, 0);
 }
@@ -7806,7 +7806,7 @@ extern Ctor009b08a0 DAT_0114869c;
 extern char DAT_00e43724[];
 extern char DAT_010264e8[];
 }
-void __cdecl InitHkClass_hkbClipTrigger_7()
+void __cdecl InitHkClass_hkbClipTrigger_18()
 {
     f3m_00d5c110::DAT_0114869c.FUN_009b08a0(f3m_00d5c110::DAT_00e43724, 0, 0, 0, 0, 0, 0, f3m_00d5c110::DAT_010264e8, 3, 0, 0, 0);
 }
@@ -7822,7 +7822,7 @@ extern const int DAT_00fffc5c;
 extern InitObj_01132f64 DAT_01132f64;
 }
 
-void __cdecl InitHkClass_hkAnnotationTrackAnnotation_2()
+void __cdecl InitHkClass_hkAnnotationTrackAnnotation_8()
 {
     f3m_00d45e30::DAT_01132f64.FUN_009b08a0(&f3m_00d45e30::DAT_00e54728, 0, 0, 0, 0, 0, 0, &f3m_00d45e30::DAT_00fffc5c, 2, 0, 0, 0);
 }
@@ -7839,7 +7839,7 @@ extern char DAT_011350f4;
 extern char DAT_01007c68;
 extern char DAT_00e629f4;
 }
-void __cdecl InitHkClass_hkMoppEmbeddedShape_2() {
+void __cdecl InitHkClass_hkMoppEmbeddedShape_8() {
     f3m_00d485e0::DAT_01135544.FUN_009b08a0(&f3m_00d485e0::DAT_00e54fd8, &f3m_00d485e0::DAT_011350f4, 0, 0, 1, 0, 0, &f3m_00d485e0::DAT_01007c68, 12, &f3m_00d485e0::DAT_00e629f4, 0, 0);
 }
 
@@ -7854,7 +7854,7 @@ extern const int DAT_00fffc8c;
 extern InitObj_01132f94 DAT_01132f94;
 }
 
-void __cdecl InitHkClass_hkAnnotationTrack_2()
+void __cdecl InitHkClass_hkAnnotationTrack_8()
 {
     f3m_00d45e60::DAT_01132f94.FUN_009b08a0(&f3m_00d45e60::DAT_00e54744, 0, 0, 0, 0, 0, 0, &f3m_00d45e60::DAT_00fffc8c, 2, 0, 0, 0);
 }
@@ -7870,7 +7870,7 @@ extern const int DAT_00fffcc0;
 extern InitObj_01132ff4 DAT_01132ff4;
 }
 
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_2()
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_8()
 {
     f3m_00d45ed0::DAT_01132ff4.FUN_009b08a0(&f3m_00d45ed0::DAT_00e5476c, 0, 0, 0, 0, 0, 0, &f3m_00d45ed0::DAT_00fffcc0, 6, 0, 0, 0);
 }
@@ -7886,7 +7886,7 @@ extern const int DAT_00fffe88;
 extern InitObj_01133084 DAT_01133084;
 }
 
-void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_2()
+void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_8()
 {
     f3m_00d45f60::DAT_01133084.FUN_009b08a0(&f3m_00d45f60::DAT_00e547e8, 0, 0, 0, 0, 0, 0, &f3m_00d45f60::DAT_00fffe88, 6, 0, 0, 0);
 }
@@ -7902,7 +7902,7 @@ extern const int DAT_01000008;
 extern InitObj_011330e4 DAT_011330e4;
 }
 
-void __cdecl InitHkClass_hkMeshBindingMapping_2()
+void __cdecl InitHkClass_hkMeshBindingMapping_8()
 {
     f3m_00d45fc0::DAT_011330e4.FUN_009b08a0(&f3m_00d45fc0::DAT_00e54834, 0, 0, 0, 0, 0, 0, &f3m_00d45fc0::DAT_01000008, 1, 0, 0, 0);
 }
@@ -7918,7 +7918,7 @@ extern const int DAT_01000020;
 extern InitObj_01133114 DAT_01133114;
 }
 
-void __cdecl InitHkClass_hkMeshBinding_2()
+void __cdecl InitHkClass_hkMeshBinding_8()
 {
     f3m_00d45ff0::DAT_01133114.FUN_009b08a0(&f3m_00d45ff0::DAT_00e5484c, 0, 0, 0, 0, 0, 0, &f3m_00d45ff0::DAT_01000020, 4, 0, 0, 0);
 }
@@ -7934,7 +7934,7 @@ extern const int DAT_010000a0;
 extern InitObj_01133174 DAT_01133174;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_2()
+void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_8()
 {
     f3m_00d46050::DAT_01133174.FUN_009b08a0(&f3m_00d46050::DAT_00e54870, 0, 0, 0, 0, 0, 0, &f3m_00d46050::DAT_010000a0, 3, 0, 0, 0);
 }
@@ -7950,7 +7950,7 @@ extern const int DAT_010000e8;
 extern InitObj_011331a4 DAT_011331a4;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_2()
+void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_8()
 {
     f3m_00d46080::DAT_011331a4.FUN_009b08a0(&f3m_00d46080::DAT_00e54894, 0, 0, 0, 0, 0, 0, &f3m_00d46080::DAT_010000e8, 6, 0, 0, 0);
 }
@@ -7966,7 +7966,7 @@ extern const int DAT_01000178;
 extern InitObj_011331d4 DAT_011331d4;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperData_2()
+void __cdecl InitHkClass_hkSkeletonMapperData_8()
 {
     f3m_00d460b0::DAT_011331d4.FUN_009b08a0(&f3m_00d460b0::DAT_00e548b8, 0, 0, 0, 0, 0, 0, &f3m_00d460b0::DAT_01000178, 6, 0, 0, 0);
 }
@@ -7982,7 +7982,7 @@ extern InitObj_01133204 DAT_01133204;
 extern const int DAT_01134134;
 }
 
-void __cdecl InitHkClass_hkAnimatedReferenceFrame_2()
+void __cdecl InitHkClass_hkAnimatedReferenceFrame_8()
 {
     f3m_00d460e0::DAT_01133204.FUN_009b08a0(&f3m_00d460e0::DAT_00e548d0, &f3m_00d460e0::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -8002,7 +8002,7 @@ extern char DAT_00e44068;
 
 }
 
-void __cdecl InitHkClass_hkbVariableSet_7()
+void __cdecl InitHkClass_hkbVariableSet_18()
 {
     f3_00d5c750::DAT_01148c6c.FUN_009b08a0(&f3_00d5c750::DAT_00e44068, 0, 0, 0, 0, 0, 0,
                                            &f3_00d5c750::DAT_010270e8, 2, &f3_00d5c750::DAT_00e6a4ec, 0, 0);
@@ -8019,7 +8019,7 @@ extern const int DAT_01000268;
 extern InitObj_01133264 DAT_01133264;
 }
 
-void __cdecl InitHkClass_hkBone_2()
+void __cdecl InitHkClass_hkBone_8()
 {
     f3m_00d46140::DAT_01133264.FUN_009b08a0(&f3m_00d46140::DAT_00e5490c, 0, 0, 0, 0, 0, 0, &f3m_00d46140::DAT_01000268, 2, 0, 0, 0);
 }
@@ -8035,7 +8035,7 @@ extern const int DAT_01000298;
 extern InitObj_01133294 DAT_01133294;
 }
 
-void __cdecl InitHkClass_hkBoneAttachment_2()
+void __cdecl InitHkClass_hkBoneAttachment_8()
 {
     f3m_00d46170::DAT_01133294.FUN_009b08a0(&f3m_00d46170::DAT_00e54914, 0, 0, 0, 0, 0, 0, &f3m_00d46170::DAT_01000298, 4, 0, 0, 0);
 }
@@ -8051,7 +8051,7 @@ extern const int DAT_010002f8;
 extern InitObj_011332c4 DAT_011332c4;
 }
 
-void __cdecl InitHkClass_hkSkeleton_2()
+void __cdecl InitHkClass_hkSkeleton_8()
 {
     f3m_00d461a0::DAT_011332c4.FUN_009b08a0(&f3m_00d461a0::DAT_00e54928, 0, 0, 0, 0, 0, 0, &f3m_00d461a0::DAT_010002f8, 4, 0, 0, 0);
 }
@@ -8067,7 +8067,7 @@ extern InitObj_01133474 DAT_01133474;
 extern const int DAT_01133b94;
 }
 
-void __cdecl InitHkClass_hkbGenerator_2()
+void __cdecl InitHkClass_hkbGenerator_13()
 {
     f3m_00d46360::DAT_01133474.FUN_009b08a0(&f3m_00d46360::DAT_00e435b8, &f3m_00d46360::DAT_01133b94, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -8083,7 +8083,7 @@ extern const int DAT_011334d4;
 extern InitObj_01133504 DAT_01133504;
 }
 
-void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_2()
+void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_13()
 {
     f3m_00d463f0::DAT_01133504.FUN_009b08a0(&f3m_00d463f0::DAT_00e436b0, &f3m_00d463f0::DAT_011334d4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -8099,7 +8099,7 @@ extern const int DAT_01000908;
 extern InitObj_01133594 DAT_01133594;
 }
 
-void __cdecl InitHkClass_hkbClipTrigger_2()
+void __cdecl InitHkClass_hkbClipTrigger_13()
 {
     f3m_00d464b0::DAT_01133594.FUN_009b08a0(&f3m_00d464b0::DAT_00e43724, 0, 0, 0, 0, 0, 0, &f3m_00d464b0::DAT_01000908, 3, 0, 0, 0);
 }
@@ -8115,7 +8115,7 @@ extern InitObj_01133684 DAT_01133684;
 extern const int DAT_01133b94;
 }
 
-void __cdecl InitHkClass_hkbModifier_2()
+void __cdecl InitHkClass_hkbModifier_13()
 {
     f3m_00d465c0::DAT_01133684.FUN_009b08a0(&f3m_00d465c0::DAT_00e4390c, &f3m_00d465c0::DAT_01133b94, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -8131,7 +8131,7 @@ extern const int DAT_010009a8;
 extern InitObj_011336b4 DAT_011336b4;
 }
 
-void __cdecl InitHkClass_hkbAttachmentModifierAttachmentProperties_2()
+void __cdecl InitHkClass_hkbAttachmentModifierAttachmentProperties_13()
 {
     f3m_00d465f0::DAT_011336b4.FUN_009b08a0(&f3m_00d465f0::DAT_00e43918, 0, 0, 0, 0, 0, 0, &f3m_00d465f0::DAT_010009a8, 9, 0, 0, 0);
 }
@@ -8147,7 +8147,7 @@ extern const int DAT_01000ab0;
 extern InitObj_01133714 DAT_01133714;
 }
 
-void __cdecl InitHkClass_hkbAttributeModifierAssignment_2()
+void __cdecl InitHkClass_hkbAttributeModifierAssignment_13()
 {
     f3m_00d46650::DAT_01133714.FUN_009b08a0(&f3m_00d46650::DAT_00e4395c, 0, 0, 0, 0, 0, 0, &f3m_00d46650::DAT_01000ab0, 2, 0, 0, 0);
 }
@@ -8163,7 +8163,7 @@ extern const int DAT_01000bd0;
 extern InitObj_011337a4 DAT_011337a4;
 }
 
-void __cdecl InitHkClass_hkbFootIkControlData_2()
+void __cdecl InitHkClass_hkbFootIkControlData_13()
 {
     f3m_00d466e0::DAT_011337a4.FUN_009b08a0(&f3m_00d466e0::DAT_00e31b04, 0, 0, 0, 0, 0, 0, &f3m_00d466e0::DAT_01000bd0, 1, 0, 0, 0);
 }
@@ -8179,7 +8179,7 @@ extern const int DAT_01000be8;
 extern InitObj_011337d4 DAT_011337d4;
 }
 
-void __cdecl InitHkClass_hkbFootIkModifierLeg_2()
+void __cdecl InitHkClass_hkbFootIkModifierLeg_13()
 {
     f3m_00d46710::DAT_011337d4.FUN_009b08a0(&f3m_00d46710::DAT_00e31aac, 0, 0, 0, 0, 0, 0, &f3m_00d46710::DAT_01000be8, 11, 0, 0, 0);
 }
@@ -8195,7 +8195,7 @@ extern char DAT_00e5c3fc;
 extern char DAT_00e62540;
 extern char DAT_01001fa0;
 }
-void __cdecl InitHkClass_hkMultiThreadLock_2() {
+void __cdecl InitHkClass_hkMultiThreadLock_5() {
     f3m_00d47270::DAT_011342e4.FUN_009b08a0(&f3m_00d47270::DAT_00e5c3fc, 0, 0, 0, 0, &f3m_00d47270::DAT_00e62540, 2, &f3m_00d47270::DAT_01001fa0, 3, 0, 0, 0);
 }
 
@@ -8210,7 +8210,7 @@ extern const int DAT_01000e70;
 extern InitObj_01133894 DAT_01133894;
 }
 
-void __cdecl InitHkClass_hkbHandIkControlPositionData_2()
+void __cdecl InitHkClass_hkbHandIkControlPositionData_4()
 {
     f3m_00d467d0::DAT_01133894.FUN_009b08a0(&f3m_00d467d0::DAT_00e5e2f8, 0, 0, 0, 0, 0, 0, &f3m_00d467d0::DAT_01000e70, 3, 0, 0, 0);
 }
@@ -8226,7 +8226,7 @@ extern const int DAT_01000eb8;
 extern InitObj_011338c4 DAT_011338c4;
 }
 
-void __cdecl InitHkClass_hkbHandIkControlNormalData_2()
+void __cdecl InitHkClass_hkbHandIkControlNormalData_4()
 {
     f3m_00d46800::DAT_011338c4.FUN_009b08a0(&f3m_00d46800::DAT_00e5e318, 0, 0, 0, 0, 0, 0, &f3m_00d46800::DAT_01000eb8, 3, 0, 0, 0);
 }
@@ -8242,7 +8242,7 @@ extern const int DAT_01001128;
 extern InitObj_011339b4 DAT_011339b4;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollControlData_2()
+void __cdecl InitHkClass_hkbPoweredRagdollControlData_13()
 {
     f3m_00d468f0::DAT_011339b4.FUN_009b08a0(&f3m_00d468f0::DAT_00e43a30, 0, 0, 0, 0, 0, 0, &f3m_00d468f0::DAT_01001128, 5, 0, 0, 0);
 }
@@ -8258,7 +8258,7 @@ extern const int DAT_010012a8;
 extern InitObj_01133aa4 DAT_01133aa4;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_2()
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_13()
 {
     f3m_00d469f0::DAT_01133aa4.FUN_009b08a0(&f3m_00d469f0::DAT_00e43af0, 0, 0, 0, 0, 0, 0, &f3m_00d469f0::DAT_010012a8, 13, 0, 0, 0);
 }
@@ -8274,7 +8274,7 @@ extern InitObj_01133bc4 DAT_01133bc4;
 extern const int DAT_01134134;
 }
 
-void __cdecl InitHkClass_hkbPredicate_2()
+void __cdecl InitHkClass_hkbPredicate_13()
 {
     f3m_00d46b10::DAT_01133bc4.FUN_009b08a0(&f3m_00d46b10::DAT_00e43bbc, &f3m_00d46b10::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -8290,7 +8290,7 @@ extern InitObj_01133ce4 DAT_01133ce4;
 extern const int DAT_01134134;
 }
 
-void __cdecl InitHkClass_hkbSequencedData_2()
+void __cdecl InitHkClass_hkbSequencedData_13()
 {
     f3m_00d46c30::DAT_01133ce4.FUN_009b08a0(&f3m_00d46c30::DAT_00e43c2c, &f3m_00d46c30::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -8305,7 +8305,7 @@ extern Obj_01134284 DAT_01134284;
 extern char DAT_00e449d0;
 extern char DAT_01001f78;
 }
-void __cdecl InitHkClass_hkMonitorStreamStringMap_2() {
+void __cdecl InitHkClass_hkMonitorStreamStringMap_13() {
     f3_00d47200::DAT_01134284.FUN_009b08a0(&f3_00d47200::DAT_00e449d0, 0, 0, 0, 0, 0, 0, &f3_00d47200::DAT_01001f78, 1, 0, 0, 0);
 }
 
@@ -8320,7 +8320,7 @@ extern const int DAT_01001778;
 extern InitObj_01133d14 DAT_01133d14;
 }
 
-void __cdecl InitHkClass_hkbEventSequencedDataSequencedEvent_2()
+void __cdecl InitHkClass_hkbEventSequencedDataSequencedEvent_13()
 {
     f3m_00d46c60::DAT_01133d14.FUN_009b08a0(&f3m_00d46c60::DAT_00e43c40, 0, 0, 0, 0, 0, 0, &f3m_00d46c60::DAT_01001778, 2, 0, 0, 0);
 }
@@ -8336,7 +8336,7 @@ extern const int DAT_010017d8;
 extern InitObj_01133d74 DAT_01133d74;
 }
 
-void __cdecl InitHkClass_hkbRealVariableSequencedDataRealVariableSample_2()
+void __cdecl InitHkClass_hkbRealVariableSequencedDataRealVariableSample_8()
 {
     f3m_00d46cc0::DAT_01133d74.FUN_009b08a0(&f3m_00d46cc0::DAT_00e5495c, 0, 0, 0, 0, 0, 0, &f3m_00d46cc0::DAT_010017d8, 2, 0, 0, 0);
 }
@@ -8352,7 +8352,7 @@ extern const int DAT_01001850;
 extern InitObj_01133dd4 DAT_01133dd4;
 }
 
-void __cdecl InitHkClass_hkbBoolVariableSequencedDataBoolVariableSample_2()
+void __cdecl InitHkClass_hkbBoolVariableSequencedDataBoolVariableSample_8()
 {
     f3m_00d46d20::DAT_01133dd4.FUN_009b08a0(&f3m_00d46d20::DAT_00e5498c, 0, 0, 0, 0, 0, 0, &f3m_00d46d20::DAT_01001850, 2, 0, 0, 0);
 }
@@ -8368,7 +8368,7 @@ extern const int DAT_010018c8;
 extern InitObj_01133e34 DAT_01133e34;
 }
 
-void __cdecl InitHkClass_hkbIntVariableSequencedDataIntVariableSample_2()
+void __cdecl InitHkClass_hkbIntVariableSequencedDataIntVariableSample_8()
 {
     f3m_00d46d80::DAT_01133e34.FUN_009b08a0(&f3m_00d46d80::DAT_00e549bc, 0, 0, 0, 0, 0, 0, &f3m_00d46d80::DAT_010018c8, 2, 0, 0, 0);
 }
@@ -8384,7 +8384,7 @@ extern const int DAT_01001940;
 extern InitObj_01133e94 DAT_01133e94;
 }
 
-void __cdecl InitHkClass_hkbStateMachineTimeInterval_2()
+void __cdecl InitHkClass_hkbStateMachineTimeInterval_13()
 {
     f3m_00d46de0::DAT_01133e94.FUN_009b08a0(&f3m_00d46de0::DAT_00e43d44, 0, 0, 0, 0, 0, 0, &f3m_00d46de0::DAT_01001940, 4, 0, 0, 0);
 }
@@ -8400,7 +8400,7 @@ extern const int DAT_01001a60;
 extern InitObj_01133ef4 DAT_01133ef4;
 }
 
-void __cdecl InitHkClass_hkbStateMachineStateInfo_2()
+void __cdecl InitHkClass_hkbStateMachineStateInfo_13()
 {
     f3m_00d46e40::DAT_01133ef4.FUN_009b08a0(&f3m_00d46e40::DAT_00e43de0, 0, 0, 0, 0, 0, 0, &f3m_00d46e40::DAT_01001a60, 5, 0, 0, 0);
 }
@@ -8416,7 +8416,7 @@ extern const int DAT_01133474;
 extern InitObj_01133f54 DAT_01133f54;
 }
 
-void __cdecl InitHkClass_hkbTransitionEffect_2()
+void __cdecl InitHkClass_hkbTransitionEffect_13()
 {
     f3m_00d46ea0::DAT_01133f54.FUN_009b08a0(&f3m_00d46ea0::DAT_00e43f7c, &f3m_00d46ea0::DAT_01133474, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -8432,7 +8432,7 @@ extern char DAT_00e551fc;
 extern char DAT_01139aec;
 extern char DAT_0100bbc0;
 }
-void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_3() {
+void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_9() {
     f3_00d4cf70::DAT_01139c3c.FUN_009b08a0(&f3_00d4cf70::DAT_00e551fc, &f3_00d4cf70::DAT_01139aec, 0, 0, 0, 0, 0, &f3_00d4cf70::DAT_0100bbc0, 2, 0, 0, 0);
 }
 
@@ -8447,7 +8447,7 @@ extern const int DAT_01001c78;
 extern InitObj_01133fb4 DAT_01133fb4;
 }
 
-void __cdecl InitHkClass_hkbVariableValue_2()
+void __cdecl InitHkClass_hkbVariableValue_13()
 {
     f3m_00d46f10::DAT_01133fb4.FUN_009b08a0(&f3m_00d46f10::DAT_00e44078, 0, 0, 0, 0, 0, 0, &f3m_00d46f10::DAT_01001c78, 1, 0, 0, 0);
 }
@@ -8463,7 +8463,7 @@ extern const int DAT_01001c98;
 extern InitObj_01134014 DAT_01134014;
 }
 
-void __cdecl InitHkClass_hkbVariableBindingSetBinding_2()
+void __cdecl InitHkClass_hkbVariableBindingSetBinding_13()
 {
     f3m_00d46f80::DAT_01134014.FUN_009b08a0(&f3m_00d46f80::DAT_00e43ff0, 0, 0, 0, 0, 0, 0, &f3m_00d46f80::DAT_01001c98, 5, 0, 0, 0);
 }
@@ -8479,7 +8479,7 @@ extern const int DAT_01001d28;
 extern InitObj_01134074 DAT_01134074;
 }
 
-void __cdecl InitHkClass_hkbVariableSetTarget_2()
+void __cdecl InitHkClass_hkbVariableSetTarget_13()
 {
     f3m_00d46fe0::DAT_01134074.FUN_009b08a0(&f3m_00d46fe0::DAT_00e44038, 0, 0, 0, 0, 0, 0, &f3m_00d46fe0::DAT_01001d28, 4, 0, 0, 0);
 }
@@ -8495,7 +8495,7 @@ extern const int DAT_01001d88;
 extern InitObj_011340a4 DAT_011340a4;
 }
 
-void __cdecl InitHkClass_hkbVariableSetVariable_2()
+void __cdecl InitHkClass_hkbVariableSetVariable_13()
 {
     f3m_00d47010::DAT_011340a4.FUN_009b08a0(&f3m_00d47010::DAT_00e44050, 0, 0, 0, 0, 0, 0, &f3m_00d47010::DAT_01001d88, 2, 0, 0, 0);
 }
@@ -8511,7 +8511,7 @@ extern const int DAT_01001eb0;
 extern InitObj_01134194 DAT_01134194;
 }
 
-void __cdecl InitHkClass_hkClassEnumItem_2()
+void __cdecl InitHkClass_hkClassEnumItem_13()
 {
     f3m_00d47100::DAT_01134194.FUN_009b08a0(&f3m_00d47100::DAT_00e44a7c, 0, 0, 0, 0, 0, 0, &f3m_00d47100::DAT_01001eb0, 2, 0, 0, 0);
 }
@@ -8527,7 +8527,7 @@ extern const int DAT_01001ee0;
 extern InitObj_011341c4 DAT_011341c4;
 }
 
-void __cdecl InitHkClass_hkClassEnum_2()
+void __cdecl InitHkClass_hkClassEnum_13()
 {
     f3m_00d47130::DAT_011341c4.FUN_009b08a0(&f3m_00d47130::DAT_00e44a8c, 0, 0, 0, 0, 0, 0, &f3m_00d47130::DAT_01001ee0, 2, 0, 0, 0);
 }
@@ -8544,7 +8544,7 @@ extern char DAT_0114a82c;
 extern char DAT_010299f8;
 }
 
-void __cdecl InitHkClass_hkConstraintChainInstance_7()
+void __cdecl InitHkClass_hkConstraintChainInstance_13()
 {
     f3m_00d5e7d0::DAT_0114abec.FUN_009b08a0(
         &f3m_00d5e7d0::DAT_00e55900, &f3m_00d5e7d0::DAT_0114a82c, 0, 0, 0, 0, 0,
@@ -8562,7 +8562,7 @@ extern char DAT_00e5551c;
 extern char DAT_01146164;
 extern char DAT_010221a8;
 }
-void __cdecl InitHkClass_hkPulleyConstraintAtom_6() {
+void __cdecl InitHkClass_hkPulleyConstraintAtom_12() {
     f3_00d59f40::DAT_01146584.FUN_009b08a0(&f3_00d59f40::DAT_00e5551c, &f3_00d59f40::DAT_01146164, 0, 0, 0, 0, 0, &f3_00d59f40::DAT_010221a8, 4, 0, 0, 0);
 }
 
@@ -8577,7 +8577,7 @@ extern const int DAT_01001f18;
 extern InitObj_01134224 DAT_01134224;
 }
 
-void __cdecl InitHkClass_hkBitField_2()
+void __cdecl InitHkClass_hkBitField_13()
 {
     f3m_00d471a0::DAT_01134224.FUN_009b08a0(&f3m_00d471a0::DAT_00e44978, 0, 0, 0, 0, 0, 0, &f3m_00d471a0::DAT_01001f18, 2, 0, 0, 0);
 }
@@ -8593,7 +8593,7 @@ extern const int DAT_01001f48;
 extern InitObj_01134254 DAT_01134254;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_2()
+void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_13()
 {
     f3m_00d471d0::DAT_01134254.FUN_009b08a0(&f3m_00d471d0::DAT_00e449ac, 0, 0, 0, 0, 0, 0, &f3m_00d471d0::DAT_01001f48, 2, 0, 0, 0);
 }
@@ -8609,7 +8609,7 @@ extern const int DAT_01001fe8;
 extern InitObj_01134314 DAT_01134314;
 }
 
-void __cdecl InitHkClass_hkAabb_2()
+void __cdecl InitHkClass_hkAabb_13()
 {
     f3m_00d472a0::DAT_01134314.FUN_009b08a0(&f3m_00d472a0::DAT_00e44abc, 0, 0, 0, 0, 0, 0, &f3m_00d472a0::DAT_01001fe8, 2, 0, 0, 0);
 }
@@ -8625,7 +8625,7 @@ extern const int DAT_01002018;
 extern InitObj_01134344 DAT_01134344;
 }
 
-void __cdecl InitHkClass_hkContactPoint_2()
+void __cdecl InitHkClass_hkContactPoint_13()
 {
     f3m_00d472d0::DAT_01134344.FUN_009b08a0(&f3m_00d472d0::DAT_00e44ae0, 0, 0, 0, 0, 0, 0, &f3m_00d472d0::DAT_01002018, 2, 0, 0, 0);
 }
@@ -8641,7 +8641,7 @@ extern const int DAT_010020a8;
 extern InitObj_011343a4 DAT_011343a4;
 }
 
-void __cdecl InitHkClass_hkMotionState_2()
+void __cdecl InitHkClass_hkMotionState_13()
 {
     f3m_00d47330::DAT_011343a4.FUN_009b08a0(&f3m_00d47330::DAT_00e44b08, 0, 0, 0, 0, 0, 0, &f3m_00d47330::DAT_010020a8, 11, 0, 0, 0);
 }
@@ -8657,7 +8657,7 @@ extern const int DAT_010021b0;
 extern InitObj_011343d4 DAT_011343d4;
 }
 
-void __cdecl InitHkClass_hkSphere_2()
+void __cdecl InitHkClass_hkSphere_13()
 {
     f3m_00d47360::DAT_011343d4.FUN_009b08a0(&f3m_00d47360::DAT_00e44ad4, 0, 0, 0, 0, 0, 0, &f3m_00d47360::DAT_010021b0, 1, 0, 0, 0);
 }
@@ -8673,7 +8673,7 @@ extern const int DAT_010021c8;
 extern InitObj_01134404 DAT_01134404;
 }
 
-void __cdecl InitHkClass_hkSweptTransform_2()
+void __cdecl InitHkClass_hkSweptTransform_13()
 {
     f3m_00d47390::DAT_01134404.FUN_009b08a0(&f3m_00d47390::DAT_00e44998, 0, 0, 0, 0, 0, 0, &f3m_00d47390::DAT_010021c8, 5, 0, 0, 0);
 }
@@ -8689,7 +8689,7 @@ extern const int DAT_01007650;
 extern InitObj_01134434 DAT_01134434;
 }
 
-void __cdecl InitHkClass_hkxAnimatedFloat_2()
+void __cdecl InitHkClass_hkxAnimatedFloat_13()
 {
     f3m_00d473d0::DAT_01134434.FUN_009b08a0(&f3m_00d473d0::DAT_00e44b18, 0, 0, 0, 0, 0, 0, &f3m_00d473d0::DAT_01007650, 2, 0, 0, 0);
 }
@@ -8705,7 +8705,7 @@ extern const int DAT_01007680;
 extern InitObj_01134464 DAT_01134464;
 }
 
-void __cdecl InitHkClass_hkxAnimatedMatrix_2()
+void __cdecl InitHkClass_hkxAnimatedMatrix_13()
 {
     f3m_00d47410::DAT_01134464.FUN_009b08a0(&f3m_00d47410::DAT_00e44b2c, 0, 0, 0, 0, 0, 0, &f3m_00d47410::DAT_01007680, 2, 0, 0, 0);
 }
@@ -8721,7 +8721,7 @@ extern const int DAT_01002240;
 extern InitObj_01134494 DAT_01134494;
 }
 
-void __cdecl InitHkClass_hkxAnimatedQuaternion_2()
+void __cdecl InitHkClass_hkxAnimatedQuaternion_13()
 {
     f3m_00d47440::DAT_01134494.FUN_009b08a0(&f3m_00d47440::DAT_00e44b40, 0, 0, 0, 0, 0, 0, &f3m_00d47440::DAT_01002240, 1, 0, 0, 0);
 }
@@ -8737,7 +8737,7 @@ extern const int DAT_010076b0;
 extern InitObj_011344c4 DAT_011344c4;
 }
 
-void __cdecl InitHkClass_hkxAnimatedVector_2()
+void __cdecl InitHkClass_hkxAnimatedVector_13()
 {
     f3m_00d47480::DAT_011344c4.FUN_009b08a0(&f3m_00d47480::DAT_00e44b58, 0, 0, 0, 0, 0, 0, &f3m_00d47480::DAT_010076b0, 2, 0, 0, 0);
 }
@@ -8753,7 +8753,7 @@ extern const int DAT_0100228c;
 extern InitObj_01134524 DAT_01134524;
 }
 
-void __cdecl InitHkClass_hkxAttributeGroup_2()
+void __cdecl InitHkClass_hkxAttributeGroup_13()
 {
     f3m_00d474e0::DAT_01134524.FUN_009b08a0(&f3m_00d474e0::DAT_00e31bc0, 0, 0, 0, 0, 0, 0, &f3m_00d474e0::DAT_0100228c, 2, 0, 0, 0);
 }
@@ -8769,7 +8769,7 @@ extern char DAT_00e560e4;
 extern char DAT_0113876c;
 extern char DAT_0100dcf8;
 }
-void __cdecl InitHkClass_hkPhysicsData_4() {
+void __cdecl InitHkClass_hkPhysicsData_9() {
     f3_00d4e950::DAT_0113b55c.FUN_009b08a0(&f3_00d4e950::DAT_00e560e4, &f3_00d4e950::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4e950::DAT_0100dcf8, 2, 0, 0, 0);
 }
 
@@ -8784,7 +8784,7 @@ extern const int DAT_010022bc;
 extern InitObj_01134554 DAT_01134554;
 }
 
-void __cdecl InitHkClass_hkxAttributeHolder_2()
+void __cdecl InitHkClass_hkxAttributeHolder_13()
 {
     f3m_00d47510::DAT_01134554.FUN_009b08a0(&f3m_00d47510::DAT_00e31b5c, 0, 0, 0, 0, 0, 0, &f3m_00d47510::DAT_010022bc, 1, 0, 0, 0);
 }
@@ -8800,7 +8800,7 @@ extern const int DAT_010022d4;
 extern InitObj_01134584 DAT_01134584;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedBool_2()
+void __cdecl InitHkClass_hkxSparselyAnimatedBool_13()
 {
     f3m_00d47540::DAT_01134584.FUN_009b08a0(&f3m_00d47540::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, &f3m_00d47540::DAT_010022d4, 2, 0, 0, 0);
 }
@@ -8816,7 +8816,7 @@ extern const int DAT_0100231c;
 extern InitObj_011345e4 DAT_011345e4;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedInt_2()
+void __cdecl InitHkClass_hkxSparselyAnimatedInt_13()
 {
     f3m_00d475a0::DAT_011345e4.FUN_009b08a0(&f3m_00d475a0::DAT_00e44b9c, 0, 0, 0, 0, 0, 0, &f3m_00d475a0::DAT_0100231c, 2, 0, 0, 0);
 }
@@ -8832,7 +8832,7 @@ extern const int DAT_0100234c;
 extern InitObj_01134614 DAT_01134614;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_2()
+void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_13()
 {
     f3m_00d475d0::DAT_01134614.FUN_009b08a0(&f3m_00d475d0::DAT_00e44bb4, 0, 0, 0, 0, 0, 0, &f3m_00d475d0::DAT_0100234c, 1, 0, 0, 0);
 }
@@ -8848,7 +8848,7 @@ extern const int DAT_01002364;
 extern InitObj_01134644 DAT_01134644;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedString_2()
+void __cdecl InitHkClass_hkxSparselyAnimatedString_13()
 {
     f3m_00d47600::DAT_01134644.FUN_009b08a0(&f3m_00d47600::DAT_00e44bd8, 0, 0, 0, 0, 0, 0, &f3m_00d47600::DAT_01002364, 2, 0, 0, 0);
 }
@@ -8864,7 +8864,7 @@ extern const int DAT_01002398;
 extern InitObj_01134674 DAT_01134674;
 }
 
-void __cdecl InitHkClass_hkxCamera_2()
+void __cdecl InitHkClass_hkxCamera_13()
 {
     f3m_00d47630::DAT_01134674.FUN_009b08a0(&f3m_00d47630::DAT_00e44bf4, 0, 0, 0, 0, 0, 0, &f3m_00d47630::DAT_01002398, 7, 0, 0, 0);
 }
@@ -8880,7 +8880,7 @@ extern const int DAT_01002440;
 extern InitObj_011346a4 DAT_011346a4;
 }
 
-void __cdecl InitHkClass_hkxEnvironmentVariable_2()
+void __cdecl InitHkClass_hkxEnvironmentVariable_13()
 {
     f3m_00d47660::DAT_011346a4.FUN_009b08a0(&f3m_00d47660::DAT_00e44c00, 0, 0, 0, 0, 0, 0, &f3m_00d47660::DAT_01002440, 2, 0, 0, 0);
 }
@@ -8896,7 +8896,7 @@ extern const int DAT_01002470;
 extern InitObj_011346d4 DAT_011346d4;
 }
 
-void __cdecl InitHkClass_hkxEnvironment_2()
+void __cdecl InitHkClass_hkxEnvironment_13()
 {
     f3m_00d47690::DAT_011346d4.FUN_009b08a0(&f3m_00d47690::DAT_00e44c18, 0, 0, 0, 0, 0, 0, &f3m_00d47690::DAT_01002470, 1, 0, 0, 0);
 }
@@ -8912,7 +8912,7 @@ extern const int DAT_01002488;
 extern InitObj_01134704 DAT_01134704;
 }
 
-void __cdecl InitHkClass_hkxNodeAnnotationData_2()
+void __cdecl InitHkClass_hkxNodeAnnotationData_13()
 {
     f3m_00d476c0::DAT_01134704.FUN_009b08a0(&f3m_00d476c0::DAT_00e44c28, 0, 0, 0, 0, 0, 0, &f3m_00d476c0::DAT_01002488, 2, 0, 0, 0);
 }
@@ -8928,7 +8928,7 @@ extern const int DAT_01002564;
 extern InitObj_01134794 DAT_01134794;
 }
 
-void __cdecl InitHkClass_hkxMaterialTextureStage_2()
+void __cdecl InitHkClass_hkxMaterialTextureStage_13()
 {
     f3m_00d47760::DAT_01134794.FUN_009b08a0(&f3m_00d47760::DAT_00e31ba0, 0, 0, 0, 0, 0, 0, &f3m_00d47760::DAT_01002564, 2, 0, 0, 0);
 }
@@ -8944,7 +8944,7 @@ extern const int DAT_01002658;
 extern InitObj_01134824 DAT_01134824;
 }
 
-void __cdecl InitHkClass_hkxTextureFile_2()
+void __cdecl InitHkClass_hkxTextureFile_13()
 {
     f3m_00d47800::DAT_01134824.FUN_009b08a0(&f3m_00d47800::DAT_00e44c60, 0, 0, 0, 0, 0, 0, &f3m_00d47800::DAT_01002658, 1, 0, 0, 0);
 }
@@ -8960,7 +8960,7 @@ extern const int DAT_01002670;
 extern InitObj_01134854 DAT_01134854;
 }
 
-void __cdecl InitHkClass_hkxTextureInplace_2()
+void __cdecl InitHkClass_hkxTextureInplace_13()
 {
     f3m_00d47830::DAT_01134854.FUN_009b08a0(&f3m_00d47830::DAT_00e44c70, 0, 0, 0, 0, 0, 0, &f3m_00d47830::DAT_01002670, 2, 0, 0, 0);
 }
@@ -8976,7 +8976,7 @@ extern const int DAT_010026d4;
 extern InitObj_011348e4 DAT_011348e4;
 }
 
-void __cdecl InitHkClass_hkxMesh_2()
+void __cdecl InitHkClass_hkxMesh_13()
 {
     f3m_00d478d0::DAT_011348e4.FUN_009b08a0(&f3m_00d478d0::DAT_00e31b98, 0, 0, 0, 0, 0, 0, &f3m_00d478d0::DAT_010026d4, 2, 0, 0, 0);
 }
@@ -8992,7 +8992,7 @@ extern const int DAT_01002708;
 extern InitObj_01134914 DAT_01134914;
 }
 
-void __cdecl InitHkClass_hkxMeshSection_2()
+void __cdecl InitHkClass_hkxMeshSection_13()
 {
     f3m_00d47900::DAT_01134914.FUN_009b08a0(&f3m_00d47900::DAT_00e31b88, 0, 0, 0, 0, 0, 0, &f3m_00d47900::DAT_01002708, 4, 0, 0, 0);
 }
@@ -9023,7 +9023,7 @@ extern const int DAT_01002768;
 extern InitObj_01134944 DAT_01134944;
 }
 
-void __cdecl InitHkClass_hkxVertexBuffer_2()
+void __cdecl InitHkClass_hkxVertexBuffer_13()
 {
     f3m_00d47930::DAT_01134944.FUN_009b08a0(&f3m_00d47930::DAT_00e44ca8, 0, 0, 0, 0, 0, 0, &f3m_00d47930::DAT_01002768, 2, 0, 0, 0);
 }
@@ -9039,7 +9039,7 @@ extern const int DAT_01002798;
 extern InitObj_01134974 DAT_01134974;
 }
 
-void __cdecl InitHkClass_hkxVertexFormat_2()
+void __cdecl InitHkClass_hkxVertexFormat_13()
 {
     f3m_00d47960::DAT_01134974.FUN_009b08a0(&f3m_00d47960::DAT_00e44cb8, 0, 0, 0, 0, 0, 0, &f3m_00d47960::DAT_01002798, 12, 0, 0, 0);
 }
@@ -9055,7 +9055,7 @@ extern const int DAT_010028b8;
 extern InitObj_011349a4 DAT_011349a4;
 }
 
-void __cdecl InitHkClass_hkxEdgeSelectionChannel_2()
+void __cdecl InitHkClass_hkxEdgeSelectionChannel_13()
 {
     f3m_00d47990::DAT_011349a4.FUN_009b08a0(&f3m_00d47990::DAT_00e44cc8, 0, 0, 0, 0, 0, 0, &f3m_00d47990::DAT_010028b8, 1, 0, 0, 0);
 }
@@ -9071,7 +9071,7 @@ extern const int DAT_010028d0;
 extern InitObj_011349d4 DAT_011349d4;
 }
 
-void __cdecl InitHkClass_hkxTriangleSelectionChannel_2()
+void __cdecl InitHkClass_hkxTriangleSelectionChannel_13()
 {
     f3m_00d479c0::DAT_011349d4.FUN_009b08a0(&f3m_00d479c0::DAT_00e44ce0, 0, 0, 0, 0, 0, 0, &f3m_00d479c0::DAT_010028d0, 1, 0, 0, 0);
 }
@@ -9087,7 +9087,7 @@ extern const int DAT_010028e8;
 extern InitObj_01134a04 DAT_01134a04;
 }
 
-void __cdecl InitHkClass_hkxVertexFloatDataChannel_2()
+void __cdecl InitHkClass_hkxVertexFloatDataChannel_13()
 {
     f3m_00d479f0::DAT_01134a04.FUN_009b08a0(&f3m_00d479f0::DAT_00e44cfc, 0, 0, 0, 0, 0, 0, &f3m_00d479f0::DAT_010028e8, 1, 0, 0, 0);
 }
@@ -9103,7 +9103,7 @@ extern const int DAT_01002900;
 extern InitObj_01134a34 DAT_01134a34;
 }
 
-void __cdecl InitHkClass_hkxVertexIntDataChannel_2()
+void __cdecl InitHkClass_hkxVertexIntDataChannel_13()
 {
     f3m_00d47a20::DAT_01134a34.FUN_009b08a0(&f3m_00d47a20::DAT_00e44d18, 0, 0, 0, 0, 0, 0, &f3m_00d47a20::DAT_01002900, 1, 0, 0, 0);
 }
@@ -9119,7 +9119,7 @@ extern const int DAT_01002918;
 extern InitObj_01134a64 DAT_01134a64;
 }
 
-void __cdecl InitHkClass_hkxVertexSelectionChannel_2()
+void __cdecl InitHkClass_hkxVertexSelectionChannel_13()
 {
     f3m_00d47a50::DAT_01134a64.FUN_009b08a0(&f3m_00d47a50::DAT_00e44d30, 0, 0, 0, 0, 0, 0, &f3m_00d47a50::DAT_01002918, 1, 0, 0, 0);
 }
@@ -9135,7 +9135,7 @@ extern const int DAT_01002930;
 extern InitObj_01134a94 DAT_01134a94;
 }
 
-void __cdecl InitHkClass_hkxVertexVectorDataChannel_2()
+void __cdecl InitHkClass_hkxVertexVectorDataChannel_13()
 {
     f3m_00d47a80::DAT_01134a94.FUN_009b08a0(&f3m_00d47a80::DAT_00e44d4c, 0, 0, 0, 0, 0, 0, &f3m_00d47a80::DAT_01002930, 1, 0, 0, 0);
 }
@@ -9151,7 +9151,7 @@ extern const int DAT_01002948;
 extern InitObj_01134ac4 DAT_01134ac4;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4C1T2_2()
+void __cdecl InitHkClass_hkxVertexP4N4C1T2_13()
 {
     f3m_00d47ab0::DAT_01134ac4.FUN_009b08a0(&f3m_00d47ab0::DAT_00e44d68, 0, 0, 0, 0, 0, 0, &f3m_00d47ab0::DAT_01002948, 6, 0, 0, 0);
 }
@@ -9167,7 +9167,7 @@ extern const int DAT_010029d8;
 extern InitObj_01134af4 DAT_01134af4;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_2()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_13()
 {
     f3m_00d47ae0::DAT_01134af4.FUN_009b08a0(&f3m_00d47ae0::DAT_00e44d7c, 0, 0, 0, 0, 0, 0, &f3m_00d47ae0::DAT_010029d8, 8, 0, 0, 0);
 }
@@ -9183,7 +9183,7 @@ extern const int DAT_01002a98;
 extern InitObj_01134b24 DAT_01134b24;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_2()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_13()
 {
     f3m_00d47b10::DAT_01134b24.FUN_009b08a0(&f3m_00d47b10::DAT_00e44d94, 0, 0, 0, 0, 0, 0, &f3m_00d47b10::DAT_01002a98, 9, 0, 0, 0);
 }
@@ -9199,7 +9199,7 @@ extern const int DAT_01002b70;
 extern InitObj_01134b54 DAT_01134b54;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_2()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_13()
 {
     f3m_00d47b40::DAT_01134b54.FUN_009b08a0(&f3m_00d47b40::DAT_00e44db0, 0, 0, 0, 0, 0, 0, &f3m_00d47b40::DAT_01002b70, 8, 0, 0, 0);
 }
@@ -9215,7 +9215,7 @@ extern const int DAT_01002c30;
 extern InitObj_01134b84 DAT_01134b84;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_2()
+void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_13()
 {
     f3m_00d47b70::DAT_01134b84.FUN_009b08a0(&f3m_00d47b70::DAT_00e44dc8, 0, 0, 0, 0, 0, 0, &f3m_00d47b70::DAT_01002c30, 7, 0, 0, 0);
 }
@@ -9231,7 +9231,7 @@ extern const int DAT_01002df8;
 extern InitObj_01134be4 DAT_01134be4;
 }
 
-void __cdecl InitHkClass_hkxSkinBinding_2()
+void __cdecl InitHkClass_hkxSkinBinding_13()
 {
     f3m_00d47bd0::DAT_01134be4.FUN_009b08a0(&f3m_00d47bd0::DAT_00e44e00, 0, 0, 0, 0, 0, 0, &f3m_00d47bd0::DAT_01002df8, 4, 0, 0, 0);
 }
@@ -9247,7 +9247,7 @@ extern const int DAT_01002e58;
 extern InitObj_01134c14 DAT_01134c14;
 }
 
-void __cdecl InitHkClass_hkPackfileHeader_2()
+void __cdecl InitHkClass_hkPackfileHeader_13()
 {
     f3m_00d47c00::DAT_01134c14.FUN_009b08a0(&f3m_00d47c00::DAT_00e44e10, 0, 0, 0, 0, 0, 0, &f3m_00d47c00::DAT_01002e58, 11, 0, 0, 0);
 }
@@ -9263,7 +9263,7 @@ extern char DAT_00e557c4;
 extern char DAT_01004778;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkPointToPlaneConstraintData_2() {
+void __cdecl InitHkClass_hkPointToPlaneConstraintData_8() {
     f3m_00d493e0::DAT_011362c4.FUN_009b08a0(&f3m_00d493e0::DAT_00e557c4, &f3m_00d493e0::DAT_01136084, 0, 0, 0, 0, 0, &f3m_00d493e0::DAT_01004778, 1, 0, 0, 0);
 }
 
@@ -9278,7 +9278,7 @@ extern const int DAT_01002f60;
 extern InitObj_01134c44 DAT_01134c44;
 }
 
-void __cdecl InitHkClass_hkPackfileSectionHeader_2()
+void __cdecl InitHkClass_hkPackfileSectionHeader_13()
 {
     f3m_00d47c30::DAT_01134c44.FUN_009b08a0(&f3m_00d47c30::DAT_00e44e24, 0, 0, 0, 0, 0, 0, &f3m_00d47c30::DAT_01002f60, 9, 0, 0, 0);
 }
@@ -9294,7 +9294,7 @@ extern const int DAT_01003038;
 extern InitObj_01134c74 DAT_01134c74;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_2()
+void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_13()
 {
     f3m_00d47c60::DAT_01134c74.FUN_009b08a0(&f3m_00d47c60::DAT_00e31bf0, 0, 0, 0, 0, 0, 0, &f3m_00d47c60::DAT_01003038, 3, 0, 0, 0);
 }
@@ -9310,7 +9310,7 @@ extern const int DAT_01003080;
 extern InitObj_01134ca4 DAT_01134ca4;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainer_2()
+void __cdecl InitHkClass_hkRootLevelContainer_13()
 {
     f3m_00d47c90::DAT_01134ca4.FUN_009b08a0(&f3m_00d47c90::DAT_00e31c14, 0, 0, 0, 0, 0, 0, &f3m_00d47c90::DAT_01003080, 1, 0, 0, 0);
 }
@@ -9326,7 +9326,7 @@ extern const int DAT_01003098;
 extern InitObj_01134cd4 DAT_01134cd4;
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_2()
+void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_3()
 {
     f3m_00d47cc0::DAT_01134cd4.FUN_009b08a0(&f3m_00d47cc0::DAT_00e6015c, 0, 0, 0, 0, 0, 0, &f3m_00d47cc0::DAT_01003098, 3, 0, 0, 0);
 }
@@ -9342,7 +9342,7 @@ extern const int DAT_010030e0;
 extern InitObj_01134d04 DAT_01134d04;
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArray_2()
+void __cdecl InitHkClass_hkVersioningExceptionsArray_3()
 {
     f3m_00d47cf0::DAT_01134d04.FUN_009b08a0(&f3m_00d47cf0::DAT_00e6018c, 0, 0, 0, 0, 0, 0, &f3m_00d47cf0::DAT_010030e0, 1, 0, 0, 0);
 }
@@ -9358,7 +9358,7 @@ extern const int DAT_01003140;
 extern InitObj_01134d64 DAT_01134d64;
 }
 
-void __cdecl InitHkClass_hkCdBody_2()
+void __cdecl InitHkClass_hkCdBody_8()
 {
     f3m_00d47d50::DAT_01134d64.FUN_009b08a0(&f3m_00d47d50::DAT_00e54c64, 0, 0, 0, 0, 0, 0, &f3m_00d47d50::DAT_01003140, 4, 0, 0, 0);
 }
@@ -9374,7 +9374,7 @@ extern const int DAT_01134e84;
 extern InitObj_01134ee4 DAT_01134ee4;
 }
 
-void __cdecl InitHkClass_hkDefaultConvexListFilter_2()
+void __cdecl InitHkClass_hkDefaultConvexListFilter_8()
 {
     f3m_00d47ee0::DAT_01134ee4.FUN_009b08a0(&f3m_00d47ee0::DAT_00e54d10, &f3m_00d47ee0::DAT_01134e84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9390,7 +9390,7 @@ extern const int DAT_01134e54;
 extern InitObj_01134f74 DAT_01134f74;
 }
 
-void __cdecl InitHkClass_hkNullCollisionFilter_2()
+void __cdecl InitHkClass_hkNullCollisionFilter_8()
 {
     f3m_00d47f70::DAT_01134f74.FUN_009b08a0(&f3m_00d47f70::DAT_00e54d54, &f3m_00d47f70::DAT_01134e54, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9406,7 +9406,7 @@ extern const int DAT_01003328;
 extern InitObj_01135064 DAT_01135064;
 }
 
-void __cdecl InitHkClass_hkShapeRayCastInput_2()
+void __cdecl InitHkClass_hkShapeRayCastInput_8()
 {
     f3m_00d48060::DAT_01135064.FUN_009b08a0(&f3m_00d48060::DAT_00e54dbc, 0, 0, 0, 0, 0, 0, &f3m_00d48060::DAT_01003328, 4, 0, 0, 0);
 }
@@ -9422,7 +9422,7 @@ extern const int DAT_01134fd4;
 extern InitObj_011350f4 DAT_011350f4;
 }
 
-void __cdecl InitHkClass_hkBvTreeShape_2()
+void __cdecl InitHkClass_hkBvTreeShape_8()
 {
     f3m_00d480f0::DAT_011350f4.FUN_009b08a0(&f3m_00d480f0::DAT_00e54de8, &f3m_00d480f0::DAT_01134fd4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9438,7 +9438,7 @@ extern const int DAT_01003588;
 extern InitObj_01135274 DAT_01135274;
 }
 
-void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_2()
+void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_8()
 {
     f3m_00d48270::DAT_01135274.FUN_009b08a0(&f3m_00d48270::DAT_00e54e88, 0, 0, 0, 0, 0, 0, &f3m_00d48270::DAT_01003588, 3, 0, 0, 0);
 }
@@ -9454,7 +9454,7 @@ extern const int DAT_01007848;
 extern InitObj_01135304 DAT_01135304;
 }
 
-void __cdecl InitHkClass_hkExtendedMeshShapeSubpart_2()
+void __cdecl InitHkClass_hkExtendedMeshShapeSubpart_8()
 {
     f3m_00d48330::DAT_01135304.FUN_009b08a0(&f3m_00d48330::DAT_00e54ed4, 0, 0, 0, 0, 0, 0, &f3m_00d48330::DAT_01007848, 7, 0, 0, 0);
 }
@@ -9470,7 +9470,7 @@ extern InitObj_011353c4 DAT_011353c4;
 extern const int DAT_011354e4;
 }
 
-void __cdecl InitHkClass_hkFastMeshShape_2()
+void __cdecl InitHkClass_hkFastMeshShape_8()
 {
     f3m_00d48420::DAT_011353c4.FUN_009b08a0(&f3m_00d48420::DAT_00e54f4c, &f3m_00d48420::DAT_011354e4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9486,7 +9486,7 @@ extern const int DAT_01134fd4;
 extern InitObj_011353f4 DAT_011353f4;
 }
 
-void __cdecl InitHkClass_hkHeightFieldShape_2()
+void __cdecl InitHkClass_hkHeightFieldShape_8()
 {
     f3m_00d48450::DAT_011353f4.FUN_009b08a0(&f3m_00d48450::DAT_00e54f5c, &f3m_00d48450::DAT_01134fd4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9502,7 +9502,7 @@ extern const int DAT_01003748;
 extern InitObj_01135424 DAT_01135424;
 }
 
-void __cdecl InitHkClass_hkListShapeChildInfo_2()
+void __cdecl InitHkClass_hkListShapeChildInfo_8()
 {
     f3m_00d48480::DAT_01135424.FUN_009b08a0(&f3m_00d48480::DAT_00e54f70, 0, 0, 0, 0, 0, 0, &f3m_00d48480::DAT_01003748, 3, 0, 0, 0);
 }
@@ -9518,7 +9518,7 @@ extern const int DAT_010037d8;
 extern InitObj_01135484 DAT_01135484;
 }
 
-void __cdecl InitHkClass_hkMeshMaterial_2()
+void __cdecl InitHkClass_hkMeshMaterial_8()
 {
     f3m_00d484e0::DAT_01135484.FUN_009b08a0(&f3m_00d484e0::DAT_00e54f94, 0, 0, 0, 0, 0, 0, &f3m_00d484e0::DAT_010037d8, 1, 0, 0, 0);
 }
@@ -9534,7 +9534,7 @@ extern const int DAT_01003858;
 extern InitObj_011355a4 DAT_011355a4;
 }
 
-void __cdecl InitHkClass_hkMultiRayShapeRay_2()
+void __cdecl InitHkClass_hkMultiRayShapeRay_8()
 {
     f3m_00d48640::DAT_011355a4.FUN_009b08a0(&f3m_00d48640::DAT_00e5500c, 0, 0, 0, 0, 0, 0, &f3m_00d48640::DAT_01003858, 2, 0, 0, 0);
 }
@@ -9550,7 +9550,7 @@ extern const int DAT_010038e8;
 extern InitObj_01135634 DAT_01135634;
 }
 
-void __cdecl InitHkClass_hkPackedConvexVerticesShapeFourVectors_2()
+void __cdecl InitHkClass_hkPackedConvexVerticesShapeFourVectors_8()
 {
     f3m_00d486d0::DAT_01135634.FUN_009b08a0(&f3m_00d486d0::DAT_00e55044, 0, 0, 0, 0, 0, 0, &f3m_00d486d0::DAT_010038e8, 3, 0, 0, 0);
 }
@@ -9566,7 +9566,7 @@ extern const int DAT_01134fd4;
 extern InitObj_01135694 DAT_01135694;
 }
 
-void __cdecl InitHkClass_hkPhantomCallbackShape_2()
+void __cdecl InitHkClass_hkPhantomCallbackShape_8()
 {
     f3m_00d48730::DAT_01135694.FUN_009b08a0(&f3m_00d48730::DAT_00e550b0, &f3m_00d48730::DAT_01134fd4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9582,7 +9582,7 @@ extern const int DAT_01003a80;
 extern InitObj_01135724 DAT_01135724;
 }
 
-void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_2()
+void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_8()
 {
     f3m_00d487c0::DAT_01135724.FUN_009b08a0(&f3m_00d487c0::DAT_00e550f4, 0, 0, 0, 0, 0, 0, &f3m_00d487c0::DAT_01003a80, 4, 0, 0, 0);
 }
@@ -9598,7 +9598,7 @@ extern const int DAT_01135184;
 extern InitObj_01135784 DAT_01135784;
 }
 
-void __cdecl InitHkClass_hkSphereShape_2()
+void __cdecl InitHkClass_hkSphereShape_8()
 {
     f3m_00d48830::DAT_01135784.FUN_009b08a0(&f3m_00d48830::DAT_00e55124, &f3m_00d48830::DAT_01135184, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9614,7 +9614,7 @@ extern char DAT_00e44aac;
 extern char DAT_00e643f8;
 extern char DAT_0100f210;
 }
-void __cdecl InitHkClass_hkClassMember_3() {
+void __cdecl InitHkClass_hkClassMember_14() {
     f3_00d4baa0::DAT_0113882c.FUN_009b08a0(&f3_00d4baa0::DAT_00e44aac, 0, 0, 0, 0, &f3_00d4baa0::DAT_00e643f8, 3, &f3_00d4baa0::DAT_0100f210, 8, 0, 0, 0);
 }
 
@@ -9629,7 +9629,7 @@ extern const int DAT_01134fd4;
 extern InitObj_011357b4 DAT_011357b4;
 }
 
-void __cdecl InitHkClass_hkSphereRepShape_2()
+void __cdecl InitHkClass_hkSphereRepShape_8()
 {
     f3m_00d48860::DAT_011357b4.FUN_009b08a0(&f3m_00d48860::DAT_00e55134, &f3m_00d48860::DAT_01134fd4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9645,7 +9645,7 @@ extern const int DAT_00e62ab0;
 extern InitObj_011359c4 DAT_011359c4;
 }
 
-void __cdecl InitHkClass_hkWeldingUtility_2()
+void __cdecl InitHkClass_hkWeldingUtility_8()
 {
     f3m_00d48a80::DAT_011359c4.FUN_009b08a0(&f3m_00d48a80::DAT_00e5528c, 0, 0, 0, 0, &f3m_00d48a80::DAT_00e62ab0, 3, 0, 0, 0, 0, 0);
 }
@@ -9661,7 +9661,7 @@ extern const int DAT_01003dc4;
 extern InitObj_01135a54 DAT_01135a54;
 }
 
-void __cdecl InitHkClass_hkBridgeAtoms_2()
+void __cdecl InitHkClass_hkBridgeAtoms_8()
 {
     f3m_00d48b20::DAT_01135a54.FUN_009b08a0(&f3m_00d48b20::DAT_00e552cc, 0, 0, 0, 0, 0, 0, &f3m_00d48b20::DAT_01003dc4, 1, 0, 0, 0);
 }
@@ -9677,7 +9677,7 @@ extern const int DAT_011359f4;
 extern InitObj_01135a84 DAT_01135a84;
 }
 
-void __cdecl InitHkClass_hkBallSocketConstraintAtom_2()
+void __cdecl InitHkClass_hkBallSocketConstraintAtom_8()
 {
     f3m_00d48b50::DAT_01135a84.FUN_009b08a0(&f3m_00d48b50::DAT_00e552fc, &f3m_00d48b50::DAT_011359f4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9693,7 +9693,7 @@ extern const int DAT_01135e44;
 extern InitObj_01135ed4 DAT_01135ed4;
 }
 
-void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_2()
+void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_8()
 {
     f3m_00d48fc0::DAT_01135ed4.FUN_009b08a0(&f3m_00d48fc0::DAT_00e55598, &f3m_00d48fc0::DAT_01135e44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9709,7 +9709,7 @@ extern const int DAT_010044ec;
 extern InitObj_01136024 DAT_01136024;
 }
 
-void __cdecl InitHkClass_hkPropertyValue_2()
+void __cdecl InitHkClass_hkPropertyValue_8()
 {
     f3m_00d49120::DAT_01136024.FUN_009b08a0(&f3m_00d49120::DAT_00e55654, 0, 0, 0, 0, 0, 0, &f3m_00d49120::DAT_010044ec, 1, 0, 0, 0);
 }
@@ -9725,7 +9725,7 @@ extern const int DAT_01004508;
 extern InitObj_01136054 DAT_01136054;
 }
 
-void __cdecl InitHkClass_hkProperty_2()
+void __cdecl InitHkClass_hkProperty_8()
 {
     f3m_00d49150::DAT_01136054.FUN_009b08a0(&f3m_00d49150::DAT_00e55664, 0, 0, 0, 0, 0, 0, &f3m_00d49150::DAT_01004508, 3, 0, 0, 0);
 }
@@ -9741,7 +9741,7 @@ extern const int DAT_01004574;
 extern InitObj_011360e4 DAT_011360e4;
 }
 
-void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_2()
+void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_8()
 {
     f3m_00d491f0::DAT_011360e4.FUN_009b08a0(&f3m_00d491f0::DAT_00e5569c, 0, 0, 0, 0, 0, 0, &f3m_00d491f0::DAT_01004574, 2, 0, 0, 0);
 }
@@ -9757,7 +9757,7 @@ extern Ctor009b08a0 DAT_0113ba3c;
 extern char DAT_00e563d0[];
 extern char DAT_0100e940[];
 }
-void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_4()
+void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_9()
 {
     f3m_00d4ee30::DAT_0113ba3c.FUN_009b08a0(f3m_00d4ee30::DAT_00e563d0, 0, 0, 0, 0, 0, 0, f3m_00d4ee30::DAT_0100e940, 3, 0, 0, 0);
 }
@@ -9773,7 +9773,7 @@ extern const int DAT_01134134;
 extern InitObj_01136234 DAT_01136234;
 }
 
-void __cdecl InitHkClass_hkParametricCurve_2()
+void __cdecl InitHkClass_hkParametricCurve_8()
 {
     f3m_00d49340::DAT_01136234.FUN_009b08a0(&f3m_00d49340::DAT_00e55770, &f3m_00d49340::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9789,7 +9789,7 @@ extern const int DAT_01004748;
 extern InitObj_01136294 DAT_01136294;
 }
 
-void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_2()
+void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_8()
 {
     f3m_00d493b0::DAT_01136294.FUN_009b08a0(&f3m_00d493b0::DAT_00e557a0, 0, 0, 0, 0, 0, 0, &f3m_00d493b0::DAT_01004748, 2, 0, 0, 0);
 }
@@ -9805,7 +9805,7 @@ extern const int DAT_01004858;
 extern InitObj_01136354 DAT_01136354;
 }
 
-void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_2()
+void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_8()
 {
     f3m_00d49470::DAT_01136354.FUN_009b08a0(&f3m_00d49470::DAT_00e55858, 0, 0, 0, 0, 0, 0, &f3m_00d49470::DAT_01004858, 2, 0, 0, 0);
 }
@@ -9821,7 +9821,7 @@ extern const int DAT_01136084;
 extern InitObj_01136444 DAT_01136444;
 }
 
-void __cdecl InitHkClass_hkConstraintChainData_2()
+void __cdecl InitHkClass_hkConstraintChainData_8()
 {
     f3m_00d49560::DAT_01136444.FUN_009b08a0(&f3m_00d49560::DAT_00e558e8, &f3m_00d49560::DAT_01136084, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9837,7 +9837,7 @@ extern const int DAT_01004a98;
 extern InitObj_011364d4 DAT_011364d4;
 }
 
-void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_2()
+void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_8()
 {
     f3m_00d495f0::DAT_011364d4.FUN_009b08a0(&f3m_00d495f0::DAT_00e5593c, 0, 0, 0, 0, 0, 0, &f3m_00d495f0::DAT_01004a98, 2, 0, 0, 0);
 }
@@ -9853,7 +9853,7 @@ extern const int DAT_01004bc0;
 extern InitObj_01136594 DAT_01136594;
 }
 
-void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_2()
+void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_8()
 {
     f3m_00d496b0::DAT_01136594.FUN_009b08a0(&f3m_00d496b0::DAT_00e559a4, 0, 0, 0, 0, 0, 0, &f3m_00d496b0::DAT_01004bc0, 6, 0, 0, 0);
 }
@@ -9869,7 +9869,7 @@ extern const int DAT_01004d28;
 extern InitObj_011365f4 DAT_011365f4;
 }
 
-void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_2()
+void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_8()
 {
     f3m_00d49710::DAT_011365f4.FUN_009b08a0(&f3m_00d49710::DAT_00e55a0c, 0, 0, 0, 0, 0, 0, &f3m_00d49710::DAT_01004d28, 3, 0, 0, 0);
 }
@@ -9885,7 +9885,7 @@ extern const int DAT_01004e18;
 extern InitObj_01136684 DAT_01136684;
 }
 
-void __cdecl InitHkClass_hkGenericConstraintDataSchemeConstraintInfo_2()
+void __cdecl InitHkClass_hkGenericConstraintDataSchemeConstraintInfo_8()
 {
     f3m_00d497a0::DAT_01136684.FUN_009b08a0(&f3m_00d497a0::DAT_00e55a64, 0, 0, 0, 0, 0, 0, &f3m_00d497a0::DAT_01004e18, 4, 0, 0, 0);
 }
@@ -9901,7 +9901,7 @@ extern const int DAT_01004e78;
 extern InitObj_011366b4 DAT_011366b4;
 }
 
-void __cdecl InitHkClass_hkGenericConstraintDataScheme_2()
+void __cdecl InitHkClass_hkGenericConstraintDataScheme_8()
 {
     f3m_00d497d0::DAT_011366b4.FUN_009b08a0(&f3m_00d497d0::DAT_00e55a90, 0, 0, 0, 0, 0, 0, &f3m_00d497d0::DAT_01004e78, 5, 0, 0, 0);
 }
@@ -9917,7 +9917,7 @@ extern const int DAT_01005048;
 extern InitObj_01136834 DAT_01136834;
 }
 
-void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_2()
+void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_8()
 {
     f3m_00d49970::DAT_01136834.FUN_009b08a0(&f3m_00d49970::DAT_00e55b74, 0, 0, 0, 0, 0, 0, &f3m_00d49970::DAT_01005048, 2, 0, 0, 0);
 }
@@ -9933,7 +9933,7 @@ extern const int DAT_01005090;
 extern InitObj_01136894 DAT_01136894;
 }
 
-void __cdecl InitHkClass_hkEntitySmallArraySerializeOverrideType_2()
+void __cdecl InitHkClass_hkEntitySmallArraySerializeOverrideType_8()
 {
     f3m_00d499d0::DAT_01136894.FUN_009b08a0(&f3m_00d499d0::DAT_00e55ba8, 0, 0, 0, 0, 0, 0, &f3m_00d499d0::DAT_01005090, 3, 0, 0, 0);
 }
@@ -9949,7 +9949,7 @@ extern const int DAT_01008190;
 extern InitObj_011368c4 DAT_011368c4;
 }
 
-void __cdecl InitHkClass_hkEntitySpuCollisionCallback_2()
+void __cdecl InitHkClass_hkEntitySpuCollisionCallback_8()
 {
     f3m_00d49a10::DAT_011368c4.FUN_009b08a0(&f3m_00d49a10::DAT_00e55bd0, 0, 0, 0, 0, 0, 0, &f3m_00d49a10::DAT_01008190, 4, 0, 0, 0);
 }
@@ -9965,7 +9965,7 @@ extern const int DAT_01134134;
 extern InitObj_01136924 DAT_01136924;
 }
 
-void __cdecl InitHkClass_hkEntityDeactivator_2()
+void __cdecl InitHkClass_hkEntityDeactivator_8()
 {
     f3m_00d49a80::DAT_01136924.FUN_009b08a0(&f3m_00d49a80::DAT_00e55bfc, &f3m_00d49a80::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9981,7 +9981,7 @@ extern InitObj_01136954 DAT_01136954;
 extern const int DAT_011369b4;
 }
 
-void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_2()
+void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_8()
 {
     f3m_00d49ab0::DAT_01136954.FUN_009b08a0(&f3m_00d49ab0::DAT_00e55c10, &f3m_00d49ab0::DAT_011369b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -9997,7 +9997,7 @@ extern const int DAT_011368f4;
 extern InitObj_01136984 DAT_01136984;
 }
 
-void __cdecl InitHkClass_hkRigidBody_2()
+void __cdecl InitHkClass_hkRigidBody_8()
 {
     f3m_00d49ae0::DAT_01136984.FUN_009b08a0(&f3m_00d49ae0::DAT_00e55c2c, &f3m_00d49ae0::DAT_011368f4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10013,7 +10013,7 @@ extern const int DAT_01005274;
 extern InitObj_011369e4 DAT_011369e4;
 }
 
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_2()
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_8()
 {
     f3m_00d49b40::DAT_011369e4.FUN_009b08a0(&f3m_00d49b40::DAT_00e55c50, 0, 0, 0, 0, 0, 0, &f3m_00d49b40::DAT_01005274, 2, 0, 0, 0);
 }
@@ -10029,7 +10029,7 @@ extern const int DAT_01136a44;
 extern InitObj_01136a74 DAT_01136a74;
 }
 
-void __cdecl InitHkClass_hkBoxMotion_2()
+void __cdecl InitHkClass_hkBoxMotion_8()
 {
     f3m_00d49be0::DAT_01136a74.FUN_009b08a0(&f3m_00d49be0::DAT_00e55ca0, &f3m_00d49be0::DAT_01136a44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10045,7 +10045,7 @@ extern InitObj_01136aa4 DAT_01136aa4;
 extern const int DAT_01136ad4;
 }
 
-void __cdecl InitHkClass_hkFixedRigidMotion_2()
+void __cdecl InitHkClass_hkFixedRigidMotion_8()
 {
     f3m_00d49c10::DAT_01136aa4.FUN_009b08a0(&f3m_00d49c10::DAT_00e55cac, &f3m_00d49c10::DAT_01136ad4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10061,7 +10061,7 @@ extern const int DAT_01136ad4;
 extern InitObj_01136b04 DAT_01136b04;
 }
 
-void __cdecl InitHkClass_hkMaxSizeMotion_2()
+void __cdecl InitHkClass_hkMaxSizeMotion_8()
 {
     f3m_00d49c70::DAT_01136b04.FUN_009b08a0(&f3m_00d49c70::DAT_00e55cd8, &f3m_00d49c70::DAT_01136ad4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10077,7 +10077,7 @@ extern const int DAT_01136a44;
 extern InitObj_01136b34 DAT_01136b34;
 }
 
-void __cdecl InitHkClass_hkSphereMotion_2()
+void __cdecl InitHkClass_hkSphereMotion_8()
 {
     f3m_00d49ca0::DAT_01136b34.FUN_009b08a0(&f3m_00d49ca0::DAT_00e55ce8, &f3m_00d49ca0::DAT_01136a44, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10093,7 +10093,7 @@ extern const int DAT_01136a74;
 extern InitObj_01136b64 DAT_01136b64;
 }
 
-void __cdecl InitHkClass_hkStabilizedBoxMotion_2()
+void __cdecl InitHkClass_hkStabilizedBoxMotion_8()
 {
     f3m_00d49cd0::DAT_01136b64.FUN_009b08a0(&f3m_00d49cd0::DAT_00e55cf8, &f3m_00d49cd0::DAT_01136a74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10109,7 +10109,7 @@ extern const int DAT_01136b34;
 extern InitObj_01136b94 DAT_01136b94;
 }
 
-void __cdecl InitHkClass_hkStabilizedSphereMotion_2()
+void __cdecl InitHkClass_hkStabilizedSphereMotion_8()
 {
     f3m_00d49d00::DAT_01136b94.FUN_009b08a0(&f3m_00d49d00::DAT_00e55d10, &f3m_00d49d00::DAT_01136b34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10125,7 +10125,7 @@ extern const int DAT_01136a74;
 extern InitObj_01136bc4 DAT_01136bc4;
 }
 
-void __cdecl InitHkClass_hkThinBoxMotion_2()
+void __cdecl InitHkClass_hkThinBoxMotion_8()
 {
     f3m_00d49d30::DAT_01136bc4.FUN_009b08a0(&f3m_00d49d30::DAT_00e55d2c, &f3m_00d49d30::DAT_01136a74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10142,7 +10142,7 @@ extern const char DAT_00e54d88[];
 extern const char DAT_0113c9b4[];
 extern const char DAT_01012aec[];
 }
-void __cdecl InitHkClass_hkShape_4()
+void __cdecl InitHkClass_hkShape_10()
 {
     f3m_00d50c00::DAT_0113d6d4.FUN_009b08a0(f3m_00d50c00::DAT_00e54d88, f3m_00d50c00::DAT_0113c9b4, 0, 0, 0, 0, 0, f3m_00d50c00::DAT_01012aec, 1, 0, 0, 0);
 }
@@ -10158,7 +10158,7 @@ extern const int DAT_010055a8;
 extern InitObj_01136dd4 DAT_01136dd4;
 }
 
-void __cdecl InitHkClass_hkBroadPhaseHandle_3()
+void __cdecl InitHkClass_hkBroadPhaseHandle_8()
 {
     f3m_00d49f80::DAT_01136dd4.FUN_009b08a0(&f3m_00d49f80::DAT_00e55e20, 0, 0, 0, 0, 0, 0, &f3m_00d49f80::DAT_010055a8, 1, 0, 0, 0);
 }
@@ -10174,7 +10174,7 @@ extern const int DAT_01005608;
 extern InitObj_01136e34 DAT_01136e34;
 }
 
-void __cdecl InitHkClass_hkMoppCodeReindexedTerminal_3()
+void __cdecl InitHkClass_hkMoppCodeReindexedTerminal_8()
 {
     f3m_00d49fe0::DAT_01136e34.FUN_009b08a0(&f3m_00d49fe0::DAT_00e55e4c, 0, 0, 0, 0, 0, 0, &f3m_00d49fe0::DAT_01005608, 2, 0, 0, 0);
 }
@@ -10190,7 +10190,7 @@ extern const int DAT_01005638;
 extern InitObj_01136e64 DAT_01136e64;
 }
 
-void __cdecl InitHkClass_hkMoppCodeCodeInfo_3()
+void __cdecl InitHkClass_hkMoppCodeCodeInfo_8()
 {
     f3m_00d4a010::DAT_01136e64.FUN_009b08a0(&f3m_00d4a010::DAT_00e55e68, 0, 0, 0, 0, 0, 0, &f3m_00d4a010::DAT_01005638, 1, 0, 0, 0);
 }
@@ -10206,7 +10206,7 @@ extern const int DAT_01005c10;
 extern InitObj_01137164 DAT_01137164;
 }
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_3()
+void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_8()
 {
     f3m_00d4a310::DAT_01137164.FUN_009b08a0(&f3m_00d4a310::DAT_00e55f50, 0, 0, 0, 0, 0, 0, &f3m_00d4a310::DAT_01005c10, 2, 0, 0, 0);
 }
@@ -10222,7 +10222,7 @@ extern const int DAT_01005c58;
 extern InitObj_011371c4 DAT_011371c4;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperTarget_3()
+void __cdecl InitHkClass_hkPoweredChainMapperTarget_8()
 {
     f3m_00d4a370::DAT_011371c4.FUN_009b08a0(&f3m_00d4a370::DAT_00e55f94, 0, 0, 0, 0, 0, 0, &f3m_00d4a370::DAT_01005c58, 2, 0, 0, 0);
 }
@@ -10238,7 +10238,7 @@ extern const int DAT_01005c88;
 extern InitObj_011371f4 DAT_011371f4;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_3()
+void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_8()
 {
     f3m_00d4a3a0::DAT_011371f4.FUN_009b08a0(&f3m_00d4a3a0::DAT_00e55fb0, 0, 0, 0, 0, 0, 0, &f3m_00d4a3a0::DAT_01005c88, 3, 0, 0, 0);
 }
@@ -10254,7 +10254,7 @@ extern const int DAT_01005da8;
 extern InitObj_01137284 DAT_01137284;
 }
 
-void __cdecl InitHkClass_hkRigidBodyDisplayBinding_3()
+void __cdecl InitHkClass_hkRigidBodyDisplayBinding_8()
 {
     f3m_00d4a430::DAT_01137284.FUN_009b08a0(&f3m_00d4a430::DAT_00e56090, 0, 0, 0, 0, 0, 0, &f3m_00d4a430::DAT_01005da8, 3, 0, 0, 0);
 }
@@ -10270,7 +10270,7 @@ extern const int DAT_01005df0;
 extern InitObj_011372b4 DAT_011372b4;
 }
 
-void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_3()
+void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_8()
 {
     f3m_00d4a460::DAT_011372b4.FUN_009b08a0(&f3m_00d4a460::DAT_00e560ac, 0, 0, 0, 0, 0, 0, &f3m_00d4a460::DAT_01005df0, 2, 0, 0, 0);
 }
@@ -10286,7 +10286,7 @@ extern const int DAT_01005e20;
 extern InitObj_011372e4 DAT_011372e4;
 }
 
-void __cdecl InitHkClass_hkDisplayBindingData_3()
+void __cdecl InitHkClass_hkDisplayBindingData_8()
 {
     f3m_00d4a490::DAT_011372e4.FUN_009b08a0(&f3m_00d4a490::DAT_00e560cc, 0, 0, 0, 0, 0, 0, &f3m_00d4a490::DAT_01005e20, 2, 0, 0, 0);
 }
@@ -10302,7 +10302,7 @@ extern const int DAT_01005eb0;
 extern InitObj_011373a4 DAT_011373a4;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_3()
+void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_8()
 {
     f3m_00d4a550::DAT_011373a4.FUN_009b08a0(&f3m_00d4a550::DAT_00e56130, 0, 0, 0, 0, 0, 0, &f3m_00d4a550::DAT_01005eb0, 2, 0, 0, 0);
 }
@@ -10318,7 +10318,7 @@ extern const int DAT_01005ef8;
 extern InitObj_01137404 DAT_01137404;
 }
 
-void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_3()
+void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_8()
 {
     f3m_00d4a5b0::DAT_01137404.FUN_009b08a0(&f3m_00d4a5b0::DAT_00e56184, 0, 0, 0, 0, 0, 0, &f3m_00d4a5b0::DAT_01005ef8, 10, 0, 0, 0);
 }
@@ -10335,7 +10335,7 @@ extern char DAT_00e43b10[];
 extern char DAT_0113810c[];
 extern char DAT_01009ae8[];
 }
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_3()
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_14()
 {
     f3m_00d4b6b0::DAT_0113846c.FUN_009b08a0(f3m_00d4b6b0::DAT_00e43b10, f3m_00d4b6b0::DAT_0113810c, 0, 0, 0, 0, 0, f3m_00d4b6b0::DAT_01009ae8, 1, 0, 0, 0);
 }
@@ -10351,7 +10351,7 @@ extern const int DAT_01006198;
 extern InitObj_01137464 DAT_01137464;
 }
 
-void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_3()
+void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_8()
 {
     f3m_00d4a610::DAT_01137464.FUN_009b08a0(&f3m_00d4a610::DAT_00e561b8, 0, 0, 0, 0, 0, 0, &f3m_00d4a610::DAT_01006198, 17, 0, 0, 0);
 }
@@ -10367,7 +10367,7 @@ extern const int DAT_01134134;
 extern InitObj_011374c4 DAT_011374c4;
 }
 
-void __cdecl InitHkClass_hkVehicleAerodynamics_3()
+void __cdecl InitHkClass_hkVehicleAerodynamics_8()
 {
     f3m_00d4a670::DAT_011374c4.FUN_009b08a0(&f3m_00d4a670::DAT_00e561e8, &f3m_00d4a670::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10383,7 +10383,7 @@ extern const int DAT_01134134;
 extern InitObj_01137524 DAT_01137524;
 }
 
-void __cdecl InitHkClass_hkVehicleBrake_3()
+void __cdecl InitHkClass_hkVehicleBrake_8()
 {
     f3m_00d4a6d0::DAT_01137524.FUN_009b08a0(&f3m_00d4a6d0::DAT_00e56220, &f3m_00d4a6d0::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10399,7 +10399,7 @@ extern const int DAT_01006600;
 extern InitObj_01137554 DAT_01137554;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_3()
+void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_8()
 {
     f3m_00d4a700::DAT_01137554.FUN_009b08a0(&f3m_00d4a700::DAT_00e56230, 0, 0, 0, 0, 0, 0, &f3m_00d4a700::DAT_01006600, 3, 0, 0, 0);
 }
@@ -10415,7 +10415,7 @@ extern const int DAT_01134134;
 extern InitObj_011375b4 DAT_011375b4;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInputStatus_3()
+void __cdecl InitHkClass_hkVehicleDriverInputStatus_8()
 {
     f3m_00d4a760::DAT_011375b4.FUN_009b08a0(&f3m_00d4a760::DAT_00e56274, &f3m_00d4a760::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10431,7 +10431,7 @@ extern const int DAT_01134134;
 extern InitObj_011375e4 DAT_011375e4;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInput_3()
+void __cdecl InitHkClass_hkVehicleDriverInput_8()
 {
     f3m_00d4a790::DAT_011375e4.FUN_009b08a0(&f3m_00d4a790::DAT_00e56290, &f3m_00d4a790::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10447,7 +10447,7 @@ extern const int DAT_01134134;
 extern InitObj_01137674 DAT_01137674;
 }
 
-void __cdecl InitHkClass_hkVehicleEngine_3()
+void __cdecl InitHkClass_hkVehicleEngine_8()
 {
     f3m_00d4a820::DAT_01137674.FUN_009b08a0(&f3m_00d4a820::DAT_00e562f0, &f3m_00d4a820::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10463,7 +10463,7 @@ extern const int DAT_01006828;
 extern InitObj_011376d4 DAT_011376d4;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_3()
+void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_8()
 {
     f3m_00d4a880::DAT_011376d4.FUN_009b08a0(&f3m_00d4a880::DAT_00e56318, 0, 0, 0, 0, 0, 0, &f3m_00d4a880::DAT_01006828, 10, 0, 0, 0);
 }
@@ -10479,7 +10479,7 @@ extern const int DAT_01006918;
 extern InitObj_01137704 DAT_01137704;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescription_3()
+void __cdecl InitHkClass_hkVehicleFrictionDescription_8()
 {
     f3m_00d4a8b0::DAT_01137704.FUN_009b08a0(&f3m_00d4a8b0::DAT_00e56344, 0, 0, 0, 0, 0, 0, &f3m_00d4a8b0::DAT_01006918, 3, 0, 0, 0);
 }
@@ -10495,7 +10495,7 @@ extern const int DAT_01006960;
 extern InitObj_01137734 DAT_01137734;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_3()
+void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_8()
 {
     f3m_00d4a8e0::DAT_01137734.FUN_009b08a0(&f3m_00d4a8e0::DAT_00e56364, 0, 0, 0, 0, 0, 0, &f3m_00d4a8e0::DAT_01006960, 9, 0, 0, 0);
 }
@@ -10511,7 +10511,7 @@ extern const int DAT_01006a38;
 extern InitObj_01137764 DAT_01137764;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatus_3()
+void __cdecl InitHkClass_hkVehicleFrictionStatus_8()
 {
     f3m_00d4a910::DAT_01137764.FUN_009b08a0(&f3m_00d4a910::DAT_00e56388, 0, 0, 0, 0, 0, 0, &f3m_00d4a910::DAT_01006a38, 1, 0, 0, 0);
 }
@@ -10527,7 +10527,7 @@ extern const int DAT_01134134;
 extern InitObj_01137794 DAT_01137794;
 }
 
-void __cdecl InitHkClass_hkVehicleSteering_3()
+void __cdecl InitHkClass_hkVehicleSteering_8()
 {
     f3m_00d4a940::DAT_01137794.FUN_009b08a0(&f3m_00d4a940::DAT_00e563a0, &f3m_00d4a940::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10543,7 +10543,7 @@ extern const int DAT_01006a98;
 extern InitObj_011377f4 DAT_011377f4;
 }
 
-void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_3()
+void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_8()
 {
     f3m_00d4a9a0::DAT_011377f4.FUN_009b08a0(&f3m_00d4a9a0::DAT_00e563d0, 0, 0, 0, 0, 0, 0, &f3m_00d4a9a0::DAT_01006a98, 3, 0, 0, 0);
 }
@@ -10559,7 +10559,7 @@ extern const int DAT_01006af8;
 extern InitObj_01137854 DAT_01137854;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_3()
+void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_8()
 {
     f3m_00d4aa00::DAT_01137854.FUN_009b08a0(&f3m_00d4aa00::DAT_00e56414, 0, 0, 0, 0, 0, 0, &f3m_00d4aa00::DAT_01006af8, 3, 0, 0, 0);
 }
@@ -10575,7 +10575,7 @@ extern const int DAT_01134134;
 extern InitObj_011378b4 DAT_011378b4;
 }
 
-void __cdecl InitHkClass_hkVehicleTransmission_3()
+void __cdecl InitHkClass_hkVehicleTransmission_8()
 {
     f3m_00d4aa60::DAT_011378b4.FUN_009b08a0(&f3m_00d4aa60::DAT_00e5646c, &f3m_00d4aa60::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10591,7 +10591,7 @@ extern const int DAT_01006c00;
 extern InitObj_01137914 DAT_01137914;
 }
 
-void __cdecl InitHkClass_hkTyremarkPoint_3()
+void __cdecl InitHkClass_hkTyremarkPoint_8()
 {
     f3m_00d4aac0::DAT_01137914.FUN_009b08a0(&f3m_00d4aac0::DAT_00e564a4, 0, 0, 0, 0, 0, 0, &f3m_00d4aac0::DAT_01006c00, 2, 0, 0, 0);
 }
@@ -10607,7 +10607,7 @@ extern const int DAT_01134134;
 extern InitObj_011379a4 DAT_011379a4;
 }
 
-void __cdecl InitHkClass_hkVehicleVelocityDamper_3()
+void __cdecl InitHkClass_hkVehicleVelocityDamper_8()
 {
     f3m_00d4ab50::DAT_011379a4.FUN_009b08a0(&f3m_00d4ab50::DAT_00e564d8, &f3m_00d4ab50::DAT_01134134, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10623,7 +10623,7 @@ extern const int DAT_01008610;
 extern InitObj_01137aac DAT_01137aac;
 }
 
-void __cdecl InitHkClass_hkAnimationContainer_3()
+void __cdecl InitHkClass_hkAnimationContainer_9()
 {
     f3m_00d4ac70::DAT_01137aac.FUN_009b08a0(&f3m_00d4ac70::DAT_00e546fc, 0, 0, 0, 0, 0, 0, &f3m_00d4ac70::DAT_01008610, 5, 0, 0, 0);
 }
@@ -10639,7 +10639,7 @@ extern const int DAT_0100868c;
 extern InitObj_01137b0c DAT_01137b0c;
 }
 
-void __cdecl InitHkClass_hkAnnotationTrackAnnotation_3()
+void __cdecl InitHkClass_hkAnnotationTrackAnnotation_9()
 {
     f3m_00d4ace0::DAT_01137b0c.FUN_009b08a0(&f3m_00d4ace0::DAT_00e54728, 0, 0, 0, 0, 0, 0, &f3m_00d4ace0::DAT_0100868c, 2, 0, 0, 0);
 }
@@ -10655,7 +10655,7 @@ extern const int DAT_010086bc;
 extern InitObj_01137b3c DAT_01137b3c;
 }
 
-void __cdecl InitHkClass_hkAnnotationTrack_3()
+void __cdecl InitHkClass_hkAnnotationTrack_9()
 {
     f3m_00d4ad10::DAT_01137b3c.FUN_009b08a0(&f3m_00d4ad10::DAT_00e54744, 0, 0, 0, 0, 0, 0, &f3m_00d4ad10::DAT_010086bc, 2, 0, 0, 0);
 }
@@ -10675,7 +10675,7 @@ extern char DAT_00e55858;
 extern char DAT_0100c7d8;
 
 }
-void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_3()
+void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_9()
 {
     f3m_00d4da50::DAT_0113a6bc.FUN_009b08a0(
         &f3m_00d4da50::DAT_00e55858,
@@ -10695,7 +10695,7 @@ extern const int DAT_010086f0;
 extern InitObj_01137b9c DAT_01137b9c;
 }
 
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_3()
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_9()
 {
     f3m_00d4ad80::DAT_01137b9c.FUN_009b08a0(&f3m_00d4ad80::DAT_00e5476c, 0, 0, 0, 0, 0, 0, &f3m_00d4ad80::DAT_010086f0, 6, 0, 0, 0);
 }
@@ -10711,7 +10711,7 @@ extern const int DAT_010088b8;
 extern InitObj_01137c2c DAT_01137c2c;
 }
 
-void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_3()
+void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_9()
 {
     f3m_00d4ae10::DAT_01137c2c.FUN_009b08a0(&f3m_00d4ae10::DAT_00e547e8, 0, 0, 0, 0, 0, 0, &f3m_00d4ae10::DAT_010088b8, 6, 0, 0, 0);
 }
@@ -10727,7 +10727,7 @@ extern const int DAT_01008a38;
 extern InitObj_01137c8c DAT_01137c8c;
 }
 
-void __cdecl InitHkClass_hkMeshBindingMapping_3()
+void __cdecl InitHkClass_hkMeshBindingMapping_9()
 {
     f3m_00d4ae70::DAT_01137c8c.FUN_009b08a0(&f3m_00d4ae70::DAT_00e54834, 0, 0, 0, 0, 0, 0, &f3m_00d4ae70::DAT_01008a38, 1, 0, 0, 0);
 }
@@ -10743,7 +10743,7 @@ extern const int DAT_01008a50;
 extern InitObj_01137cbc DAT_01137cbc;
 }
 
-void __cdecl InitHkClass_hkMeshBinding_3()
+void __cdecl InitHkClass_hkMeshBinding_9()
 {
     f3m_00d4aea0::DAT_01137cbc.FUN_009b08a0(&f3m_00d4aea0::DAT_00e5484c, 0, 0, 0, 0, 0, 0, &f3m_00d4aea0::DAT_01008a50, 4, 0, 0, 0);
 }
@@ -10759,7 +10759,7 @@ extern const int DAT_01008ad0;
 extern InitObj_01137d1c DAT_01137d1c;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_3()
+void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_9()
 {
     f3m_00d4af00::DAT_01137d1c.FUN_009b08a0(&f3m_00d4af00::DAT_00e54870, 0, 0, 0, 0, 0, 0, &f3m_00d4af00::DAT_01008ad0, 3, 0, 0, 0);
 }
@@ -10776,7 +10776,7 @@ extern char DAT_00e550d8[];
 extern char DAT_0113daf4[];
 extern char DAT_01013180[];
 }
-void __cdecl InitHkClass_hkSampledHeightFieldShape_4()
+void __cdecl InitHkClass_hkSampledHeightFieldShape_10()
 {
     f3m_00d512b0::DAT_0113dd34.FUN_009b08a0(f3m_00d512b0::DAT_00e550d8, f3m_00d512b0::DAT_0113daf4, 0, 0, 0, 0, 0, f3m_00d512b0::DAT_01013180, 7, 0, 0, 0);
 }
@@ -10792,7 +10792,7 @@ extern const int DAT_01008b18;
 extern InitObj_01137d4c DAT_01137d4c;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_3()
+void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_9()
 {
     f3m_00d4af30::DAT_01137d4c.FUN_009b08a0(&f3m_00d4af30::DAT_00e54894, 0, 0, 0, 0, 0, 0, &f3m_00d4af30::DAT_01008b18, 6, 0, 0, 0);
 }
@@ -10808,7 +10808,7 @@ extern const int DAT_01008ba8;
 extern InitObj_01137d7c DAT_01137d7c;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperData_3()
+void __cdecl InitHkClass_hkSkeletonMapperData_9()
 {
     f3m_00d4af60::DAT_01137d7c.FUN_009b08a0(&f3m_00d4af60::DAT_00e548b8, 0, 0, 0, 0, 0, 0, &f3m_00d4af60::DAT_01008ba8, 6, 0, 0, 0);
 }
@@ -10824,7 +10824,7 @@ extern InitObj_01137dac DAT_01137dac;
 extern const int DAT_0113876c;
 }
 
-void __cdecl InitHkClass_hkAnimatedReferenceFrame_3()
+void __cdecl InitHkClass_hkAnimatedReferenceFrame_9()
 {
     f3m_00d4af90::DAT_01137dac.FUN_009b08a0(&f3m_00d4af90::DAT_00e548d0, &f3m_00d4af90::DAT_0113876c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10840,7 +10840,7 @@ extern const int DAT_01008c98;
 extern InitObj_01137e0c DAT_01137e0c;
 }
 
-void __cdecl InitHkClass_hkBone_3()
+void __cdecl InitHkClass_hkBone_9()
 {
     f3m_00d4aff0::DAT_01137e0c.FUN_009b08a0(&f3m_00d4aff0::DAT_00e5490c, 0, 0, 0, 0, 0, 0, &f3m_00d4aff0::DAT_01008c98, 2, 0, 0, 0);
 }
@@ -10856,7 +10856,7 @@ extern const int DAT_01008cc8;
 extern InitObj_01137e3c DAT_01137e3c;
 }
 
-void __cdecl InitHkClass_hkBoneAttachment_3()
+void __cdecl InitHkClass_hkBoneAttachment_9()
 {
     f3m_00d4b020::DAT_01137e3c.FUN_009b08a0(&f3m_00d4b020::DAT_00e54914, 0, 0, 0, 0, 0, 0, &f3m_00d4b020::DAT_01008cc8, 4, 0, 0, 0);
 }
@@ -10872,7 +10872,7 @@ extern const int DAT_01008d28;
 extern InitObj_01137e6c DAT_01137e6c;
 }
 
-void __cdecl InitHkClass_hkSkeleton_3()
+void __cdecl InitHkClass_hkSkeleton_9()
 {
     f3m_00d4b050::DAT_01137e6c.FUN_009b08a0(&f3m_00d4b050::DAT_00e54928, 0, 0, 0, 0, 0, 0, &f3m_00d4b050::DAT_01008d28, 4, 0, 0, 0);
 }
@@ -10888,7 +10888,7 @@ extern const int DAT_01008d88;
 extern InitObj_01137e9c DAT_01137e9c;
 }
 
-void __cdecl InitHkClass_hkbBehavior_3()
+void __cdecl InitHkClass_hkbBehavior_10()
 {
     f3m_00d4b080::DAT_01137e9c.FUN_009b08a0(&f3m_00d4b080::DAT_00e51d70, 0, 0, 0, 0, 0, 0, &f3m_00d4b080::DAT_01008d88, 5, 0, 0, 0);
 }
@@ -10904,7 +10904,7 @@ extern InitObj_01137f5c DAT_01137f5c;
 extern const int DAT_011384fc;
 }
 
-void __cdecl InitHkClass_hkbGenerator_3()
+void __cdecl InitHkClass_hkbGenerator_14()
 {
     f3m_00d4b140::DAT_01137f5c.FUN_009b08a0(&f3m_00d4b140::DAT_00e435b8, &f3m_00d4b140::DAT_011384fc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10920,7 +10920,7 @@ extern const int DAT_01137f8c;
 extern InitObj_01137fbc DAT_01137fbc;
 }
 
-void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_3()
+void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_14()
 {
     f3m_00d4b1a0::DAT_01137fbc.FUN_009b08a0(&f3m_00d4b1a0::DAT_00e436b0, &f3m_00d4b1a0::DAT_01137f8c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10936,7 +10936,7 @@ extern const int DAT_010091f8;
 extern InitObj_0113804c DAT_0113804c;
 }
 
-void __cdecl InitHkClass_hkbClipTrigger_3()
+void __cdecl InitHkClass_hkbClipTrigger_14()
 {
     f3m_00d4b230::DAT_0113804c.FUN_009b08a0(&f3m_00d4b230::DAT_00e43724, 0, 0, 0, 0, 0, 0, &f3m_00d4b230::DAT_010091f8, 3, 0, 0, 0);
 }
@@ -10952,7 +10952,7 @@ extern InitObj_0113810c DAT_0113810c;
 extern const int DAT_011384fc;
 }
 
-void __cdecl InitHkClass_hkbModifier_3()
+void __cdecl InitHkClass_hkbModifier_14()
 {
     f3m_00d4b310::DAT_0113810c.FUN_009b08a0(&f3m_00d4b310::DAT_00e4390c, &f3m_00d4b310::DAT_011384fc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -10968,7 +10968,7 @@ extern const int DAT_010092b8;
 extern InitObj_0113816c DAT_0113816c;
 }
 
-void __cdecl InitHkClass_hkbFootIkGains_3()
+void __cdecl InitHkClass_hkbFootIkGains_14()
 {
     f3m_00d4b370::DAT_0113816c.FUN_009b08a0(&f3m_00d4b370::DAT_00e31ad8, 0, 0, 0, 0, 0, 0, &f3m_00d4b370::DAT_010092b8, 4, 0, 0, 0);
 }
@@ -10984,7 +10984,7 @@ extern const int DAT_01009318;
 extern InitObj_0113819c DAT_0113819c;
 }
 
-void __cdecl InitHkClass_hkbFootIkControlData_3()
+void __cdecl InitHkClass_hkbFootIkControlData_14()
 {
     f3m_00d4b3a0::DAT_0113819c.FUN_009b08a0(&f3m_00d4b3a0::DAT_00e31b04, 0, 0, 0, 0, 0, 0, &f3m_00d4b3a0::DAT_01009318, 2, 0, 0, 0);
 }
@@ -11000,7 +11000,7 @@ extern const int DAT_01009788;
 extern InitObj_0113834c DAT_0113834c;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollControlData_3()
+void __cdecl InitHkClass_hkbPoweredRagdollControlData_14()
 {
     f3m_00d4b570::DAT_0113834c.FUN_009b08a0(&f3m_00d4b570::DAT_00e43a30, 0, 0, 0, 0, 0, 0, &f3m_00d4b570::DAT_01009788, 6, 0, 0, 0);
 }
@@ -11016,7 +11016,7 @@ extern const int DAT_010098d8;
 extern InitObj_0113840c DAT_0113840c;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_3()
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_14()
 {
     f3m_00d4b650::DAT_0113840c.FUN_009b08a0(&f3m_00d4b650::DAT_00e43af0, 0, 0, 0, 0, 0, 0, &f3m_00d4b650::DAT_010098d8, 14, 0, 0, 0);
 }
@@ -11032,7 +11032,7 @@ extern InitObj_0113852c DAT_0113852c;
 extern const int DAT_0113876c;
 }
 
-void __cdecl InitHkClass_hkbPredicate_3()
+void __cdecl InitHkClass_hkbPredicate_14()
 {
     f3m_00d4b770::DAT_0113852c.FUN_009b08a0(&f3m_00d4b770::DAT_00e43bbc, &f3m_00d4b770::DAT_0113876c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -11064,7 +11064,7 @@ extern const int DAT_01009d00;
 extern InitObj_011385ec DAT_011385ec;
 }
 
-void __cdecl InitHkClass_hkbStateMachineStateInfo_3()
+void __cdecl InitHkClass_hkbStateMachineStateInfo_14()
 {
     f3m_00d4b830::DAT_011385ec.FUN_009b08a0(&f3m_00d4b830::DAT_00e43de0, 0, 0, 0, 0, 0, 0, &f3m_00d4b830::DAT_01009d00, 3, 0, 0, 0);
 }
@@ -11080,7 +11080,7 @@ extern const int DAT_01137f5c;
 extern InitObj_0113864c DAT_0113864c;
 }
 
-void __cdecl InitHkClass_hkbTransitionEffect_3()
+void __cdecl InitHkClass_hkbTransitionEffect_14()
 {
     f3m_00d4b890::DAT_0113864c.FUN_009b08a0(&f3m_00d4b890::DAT_00e43f7c, &f3m_00d4b890::DAT_01137f5c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -11096,7 +11096,7 @@ extern const int DAT_01009f38;
 extern InitObj_011386dc DAT_011386dc;
 }
 
-void __cdecl InitHkClass_hkbVariableSetVariable_3()
+void __cdecl InitHkClass_hkbVariableSetVariable_14()
 {
     f3m_00d4b940::DAT_011386dc.FUN_009b08a0(&f3m_00d4b940::DAT_00e44050, 0, 0, 0, 0, 0, 0, &f3m_00d4b940::DAT_01009f38, 2, 0, 0, 0);
 }
@@ -11112,7 +11112,7 @@ extern const int DAT_0100a0c4;
 extern InitObj_0113885c DAT_0113885c;
 }
 
-void __cdecl InitHkClass_hkBitField_3()
+void __cdecl InitHkClass_hkBitField_14()
 {
     f3m_00d4bad0::DAT_0113885c.FUN_009b08a0(&f3m_00d4bad0::DAT_00e44978, 0, 0, 0, 0, 0, 0, &f3m_00d4bad0::DAT_0100a0c4, 1, 0, 0, 0);
 }
@@ -11128,7 +11128,7 @@ extern const int DAT_0100a0dc;
 extern InitObj_0113888c DAT_0113888c;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_3()
+void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_14()
 {
     f3m_00d4bb00::DAT_0113888c.FUN_009b08a0(&f3m_00d4bb00::DAT_00e449ac, 0, 0, 0, 0, 0, 0, &f3m_00d4bb00::DAT_0100a0dc, 2, 0, 0, 0);
 }
@@ -11144,7 +11144,7 @@ extern const int DAT_0100a10c;
 extern InitObj_011388bc DAT_011388bc;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMap_3()
+void __cdecl InitHkClass_hkMonitorStreamStringMap_14()
 {
     f3m_00d4bb30::DAT_011388bc.FUN_009b08a0(&f3m_00d4bb30::DAT_00e449d0, 0, 0, 0, 0, 0, 0, &f3m_00d4bb30::DAT_0100a10c, 1, 0, 0, 0);
 }
@@ -11160,7 +11160,7 @@ extern const int DAT_0100a178;
 extern InitObj_0113894c DAT_0113894c;
 }
 
-void __cdecl InitHkClass_hkAabb_3()
+void __cdecl InitHkClass_hkAabb_14()
 {
     f3m_00d4bbd0::DAT_0113894c.FUN_009b08a0(&f3m_00d4bbd0::DAT_00e44abc, 0, 0, 0, 0, 0, 0, &f3m_00d4bbd0::DAT_0100a178, 2, 0, 0, 0);
 }
@@ -11176,7 +11176,7 @@ extern const int DAT_0100a1a8;
 extern InitObj_0113897c DAT_0113897c;
 }
 
-void __cdecl InitHkClass_hkContactPoint_3()
+void __cdecl InitHkClass_hkContactPoint_14()
 {
     f3m_00d4bc00::DAT_0113897c.FUN_009b08a0(&f3m_00d4bc00::DAT_00e44ae0, 0, 0, 0, 0, 0, 0, &f3m_00d4bc00::DAT_0100a1a8, 2, 0, 0, 0);
 }
@@ -11192,7 +11192,7 @@ extern const int DAT_0100a240;
 extern InitObj_011389dc DAT_011389dc;
 }
 
-void __cdecl InitHkClass_hkMotionState_3()
+void __cdecl InitHkClass_hkMotionState_14()
 {
     f3m_00d4bc60::DAT_011389dc.FUN_009b08a0(&f3m_00d4bc60::DAT_00e44b08, 0, 0, 0, 0, 0, 0, &f3m_00d4bc60::DAT_0100a240, 11, 0, 0, 0);
 }
@@ -11208,7 +11208,7 @@ extern const int DAT_0100a348;
 extern InitObj_01138a0c DAT_01138a0c;
 }
 
-void __cdecl InitHkClass_hkSphere_3()
+void __cdecl InitHkClass_hkSphere_14()
 {
     f3m_00d4bc90::DAT_01138a0c.FUN_009b08a0(&f3m_00d4bc90::DAT_00e44ad4, 0, 0, 0, 0, 0, 0, &f3m_00d4bc90::DAT_0100a348, 1, 0, 0, 0);
 }
@@ -11224,7 +11224,7 @@ extern const int DAT_0100a360;
 extern InitObj_01138a3c DAT_01138a3c;
 }
 
-void __cdecl InitHkClass_hkSweptTransform_3()
+void __cdecl InitHkClass_hkSweptTransform_14()
 {
     f3m_00d4bcc0::DAT_01138a3c.FUN_009b08a0(&f3m_00d4bcc0::DAT_00e44998, 0, 0, 0, 0, 0, 0, &f3m_00d4bcc0::DAT_0100a360, 5, 0, 0, 0);
 }
@@ -11240,7 +11240,7 @@ extern const int DAT_0100f360;
 extern InitObj_01138a6c DAT_01138a6c;
 }
 
-void __cdecl InitHkClass_hkxAnimatedFloat_3()
+void __cdecl InitHkClass_hkxAnimatedFloat_14()
 {
     f3m_00d4bd00::DAT_01138a6c.FUN_009b08a0(&f3m_00d4bd00::DAT_00e44b18, 0, 0, 0, 0, 0, 0, &f3m_00d4bd00::DAT_0100f360, 2, 0, 0, 0);
 }
@@ -11256,7 +11256,7 @@ extern const int DAT_0100f390;
 extern InitObj_01138a9c DAT_01138a9c;
 }
 
-void __cdecl InitHkClass_hkxAnimatedMatrix_3()
+void __cdecl InitHkClass_hkxAnimatedMatrix_14()
 {
     f3m_00d4bd40::DAT_01138a9c.FUN_009b08a0(&f3m_00d4bd40::DAT_00e44b2c, 0, 0, 0, 0, 0, 0, &f3m_00d4bd40::DAT_0100f390, 2, 0, 0, 0);
 }
@@ -11272,7 +11272,7 @@ extern const int DAT_0100a3d8;
 extern InitObj_01138acc DAT_01138acc;
 }
 
-void __cdecl InitHkClass_hkxAnimatedQuaternion_3()
+void __cdecl InitHkClass_hkxAnimatedQuaternion_14()
 {
     f3m_00d4bd70::DAT_01138acc.FUN_009b08a0(&f3m_00d4bd70::DAT_00e44b40, 0, 0, 0, 0, 0, 0, &f3m_00d4bd70::DAT_0100a3d8, 1, 0, 0, 0);
 }
@@ -11288,7 +11288,7 @@ extern const int DAT_0100a420;
 extern InitObj_01138b5c DAT_01138b5c;
 }
 
-void __cdecl InitHkClass_hkxAttributeGroup_3()
+void __cdecl InitHkClass_hkxAttributeGroup_14()
 {
     f3m_00d4be10::DAT_01138b5c.FUN_009b08a0(&f3m_00d4be10::DAT_00e31bc0, 0, 0, 0, 0, 0, 0, &f3m_00d4be10::DAT_0100a420, 2, 0, 0, 0);
 }
@@ -11304,7 +11304,7 @@ extern const int DAT_0100a450;
 extern InitObj_01138b8c DAT_01138b8c;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedBool_3()
+void __cdecl InitHkClass_hkxSparselyAnimatedBool_14()
 {
     f3m_00d4be40::DAT_01138b8c.FUN_009b08a0(&f3m_00d4be40::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, &f3m_00d4be40::DAT_0100a450, 2, 0, 0, 0);
 }
@@ -11320,7 +11320,7 @@ extern const int DAT_0100a498;
 extern InitObj_01138bec DAT_01138bec;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedInt_3()
+void __cdecl InitHkClass_hkxSparselyAnimatedInt_14()
 {
     f3m_00d4bea0::DAT_01138bec.FUN_009b08a0(&f3m_00d4bea0::DAT_00e44b9c, 0, 0, 0, 0, 0, 0, &f3m_00d4bea0::DAT_0100a498, 2, 0, 0, 0);
 }
@@ -11336,7 +11336,7 @@ extern const int DAT_0100a4c8;
 extern InitObj_01138c1c DAT_01138c1c;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_3()
+void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_14()
 {
     f3m_00d4bed0::DAT_01138c1c.FUN_009b08a0(&f3m_00d4bed0::DAT_00e44bb4, 0, 0, 0, 0, 0, 0, &f3m_00d4bed0::DAT_0100a4c8, 1, 0, 0, 0);
 }
@@ -11352,7 +11352,7 @@ extern const int DAT_0100a4e0;
 extern InitObj_01138c4c DAT_01138c4c;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedString_3()
+void __cdecl InitHkClass_hkxSparselyAnimatedString_14()
 {
     f3m_00d4bf00::DAT_01138c4c.FUN_009b08a0(&f3m_00d4bf00::DAT_00e44bd8, 0, 0, 0, 0, 0, 0, &f3m_00d4bf00::DAT_0100a4e0, 2, 0, 0, 0);
 }
@@ -11368,7 +11368,7 @@ extern const int DAT_0100a510;
 extern InitObj_01138c7c DAT_01138c7c;
 }
 
-void __cdecl InitHkClass_hkxCamera_3()
+void __cdecl InitHkClass_hkxCamera_14()
 {
     f3m_00d4bf30::DAT_01138c7c.FUN_009b08a0(&f3m_00d4bf30::DAT_00e44bf4, 0, 0, 0, 0, 0, 0, &f3m_00d4bf30::DAT_0100a510, 7, 0, 0, 0);
 }
@@ -11384,7 +11384,7 @@ extern const int DAT_0100a5b8;
 extern InitObj_01138cac DAT_01138cac;
 }
 
-void __cdecl InitHkClass_hkxEnvironmentVariable_3()
+void __cdecl InitHkClass_hkxEnvironmentVariable_14()
 {
     f3m_00d4bf60::DAT_01138cac.FUN_009b08a0(&f3m_00d4bf60::DAT_00e44c00, 0, 0, 0, 0, 0, 0, &f3m_00d4bf60::DAT_0100a5b8, 2, 0, 0, 0);
 }
@@ -11400,7 +11400,7 @@ extern const int DAT_0100a5e8;
 extern InitObj_01138cdc DAT_01138cdc;
 }
 
-void __cdecl InitHkClass_hkxEnvironment_3()
+void __cdecl InitHkClass_hkxEnvironment_14()
 {
     f3m_00d4bf90::DAT_01138cdc.FUN_009b08a0(&f3m_00d4bf90::DAT_00e44c18, 0, 0, 0, 0, 0, 0, &f3m_00d4bf90::DAT_0100a5e8, 1, 0, 0, 0);
 }
@@ -11416,7 +11416,7 @@ extern const int DAT_0100a600;
 extern InitObj_01138d0c DAT_01138d0c;
 }
 
-void __cdecl InitHkClass_hkxNodeAnnotationData_3()
+void __cdecl InitHkClass_hkxNodeAnnotationData_14()
 {
     f3m_00d4bfc0::DAT_01138d0c.FUN_009b08a0(&f3m_00d4bfc0::DAT_00e44c28, 0, 0, 0, 0, 0, 0, &f3m_00d4bfc0::DAT_0100a600, 2, 0, 0, 0);
 }
@@ -11432,7 +11432,7 @@ extern const int DAT_0100a630;
 extern InitObj_01138d3c DAT_01138d3c;
 }
 
-void __cdecl InitHkClass_hkxNode_3()
+void __cdecl InitHkClass_hkxNode_14()
 {
     f3m_00d4bff0::DAT_01138d3c.FUN_009b08a0(&f3m_00d4bff0::DAT_00e31bb8, 0, 0, 0, 0, 0, 0, &f3m_00d4bff0::DAT_0100a630, 8, 0, 0, 0);
 }
@@ -11448,7 +11448,7 @@ extern const int DAT_0100a6f8;
 extern InitObj_01138d9c DAT_01138d9c;
 }
 
-void __cdecl InitHkClass_hkxMaterialTextureStage_3()
+void __cdecl InitHkClass_hkxMaterialTextureStage_14()
 {
     f3m_00d4c060::DAT_01138d9c.FUN_009b08a0(&f3m_00d4c060::DAT_00e31ba0, 0, 0, 0, 0, 0, 0, &f3m_00d4c060::DAT_0100a6f8, 2, 0, 0, 0);
 }
@@ -11464,7 +11464,7 @@ extern const int DAT_0100a7ec;
 extern InitObj_01138e2c DAT_01138e2c;
 }
 
-void __cdecl InitHkClass_hkxTextureFile_3()
+void __cdecl InitHkClass_hkxTextureFile_14()
 {
     f3m_00d4c100::DAT_01138e2c.FUN_009b08a0(&f3m_00d4c100::DAT_00e44c60, 0, 0, 0, 0, 0, 0, &f3m_00d4c100::DAT_0100a7ec, 1, 0, 0, 0);
 }
@@ -11480,7 +11480,7 @@ extern const int DAT_0100a804;
 extern InitObj_01138e5c DAT_01138e5c;
 }
 
-void __cdecl InitHkClass_hkxTextureInplace_3()
+void __cdecl InitHkClass_hkxTextureInplace_14()
 {
     f3m_00d4c130::DAT_01138e5c.FUN_009b08a0(&f3m_00d4c130::DAT_00e44c70, 0, 0, 0, 0, 0, 0, &f3m_00d4c130::DAT_0100a804, 2, 0, 0, 0);
 }
@@ -11496,7 +11496,7 @@ extern const int DAT_0100a838;
 extern InitObj_01138ebc DAT_01138ebc;
 }
 
-void __cdecl InitHkClass_hkxMesh_3()
+void __cdecl InitHkClass_hkxMesh_14()
 {
     f3m_00d4c1a0::DAT_01138ebc.FUN_009b08a0(&f3m_00d4c1a0::DAT_00e31b98, 0, 0, 0, 0, 0, 0, &f3m_00d4c1a0::DAT_0100a838, 1, 0, 0, 0);
 }
@@ -11512,7 +11512,7 @@ extern const int DAT_0100a850;
 extern InitObj_01138eec DAT_01138eec;
 }
 
-void __cdecl InitHkClass_hkxMeshSection_3()
+void __cdecl InitHkClass_hkxMeshSection_14()
 {
     f3m_00d4c1d0::DAT_01138eec.FUN_009b08a0(&f3m_00d4c1d0::DAT_00e31b88, 0, 0, 0, 0, 0, 0, &f3m_00d4c1d0::DAT_0100a850, 3, 0, 0, 0);
 }
@@ -11528,7 +11528,7 @@ extern const int DAT_0100a898;
 extern InitObj_01138f1c DAT_01138f1c;
 }
 
-void __cdecl InitHkClass_hkxVertexBuffer_3()
+void __cdecl InitHkClass_hkxVertexBuffer_14()
 {
     f3m_00d4c200::DAT_01138f1c.FUN_009b08a0(&f3m_00d4c200::DAT_00e44ca8, 0, 0, 0, 0, 0, 0, &f3m_00d4c200::DAT_0100a898, 2, 0, 0, 0);
 }
@@ -11544,7 +11544,7 @@ extern const int DAT_0100a9e8;
 extern InitObj_01138f7c DAT_01138f7c;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4C1T2_3()
+void __cdecl InitHkClass_hkxVertexP4N4C1T2_14()
 {
     f3m_00d4c260::DAT_01138f7c.FUN_009b08a0(&f3m_00d4c260::DAT_00e44d68, 0, 0, 0, 0, 0, 0, &f3m_00d4c260::DAT_0100a9e8, 6, 0, 0, 0);
 }
@@ -11560,7 +11560,7 @@ extern const int DAT_0100aa78;
 extern InitObj_01138fac DAT_01138fac;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_3()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_14()
 {
     f3m_00d4c290::DAT_01138fac.FUN_009b08a0(&f3m_00d4c290::DAT_00e44d7c, 0, 0, 0, 0, 0, 0, &f3m_00d4c290::DAT_0100aa78, 8, 0, 0, 0);
 }
@@ -11576,7 +11576,7 @@ extern const int DAT_0100ab38;
 extern InitObj_01138fdc DAT_01138fdc;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_3()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_14()
 {
     f3m_00d4c2c0::DAT_01138fdc.FUN_009b08a0(&f3m_00d4c2c0::DAT_00e44d94, 0, 0, 0, 0, 0, 0, &f3m_00d4c2c0::DAT_0100ab38, 9, 0, 0, 0);
 }
@@ -11592,7 +11592,7 @@ extern const int DAT_0100ac10;
 extern InitObj_0113900c DAT_0113900c;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_3()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_14()
 {
     f3m_00d4c2f0::DAT_0113900c.FUN_009b08a0(&f3m_00d4c2f0::DAT_00e44db0, 0, 0, 0, 0, 0, 0, &f3m_00d4c2f0::DAT_0100ac10, 8, 0, 0, 0);
 }
@@ -11608,7 +11608,7 @@ extern const int DAT_0100acd0;
 extern InitObj_0113903c DAT_0113903c;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_3()
+void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_14()
 {
     f3m_00d4c320::DAT_0113903c.FUN_009b08a0(&f3m_00d4c320::DAT_00e44dc8, 0, 0, 0, 0, 0, 0, &f3m_00d4c320::DAT_0100acd0, 7, 0, 0, 0);
 }
@@ -11624,7 +11624,7 @@ extern const int DAT_0100ae98;
 extern InitObj_0113909c DAT_0113909c;
 }
 
-void __cdecl InitHkClass_hkxSkinBinding_3()
+void __cdecl InitHkClass_hkxSkinBinding_14()
 {
     f3m_00d4c380::DAT_0113909c.FUN_009b08a0(&f3m_00d4c380::DAT_00e44e00, 0, 0, 0, 0, 0, 0, &f3m_00d4c380::DAT_0100ae98, 4, 0, 0, 0);
 }
@@ -11640,7 +11640,7 @@ extern const int DAT_0100aef8;
 extern InitObj_011390cc DAT_011390cc;
 }
 
-void __cdecl InitHkClass_hkPackfileHeader_3()
+void __cdecl InitHkClass_hkPackfileHeader_14()
 {
     f3m_00d4c3b0::DAT_011390cc.FUN_009b08a0(&f3m_00d4c3b0::DAT_00e44e10, 0, 0, 0, 0, 0, 0, &f3m_00d4c3b0::DAT_0100aef8, 11, 0, 0, 0);
 }
@@ -11656,7 +11656,7 @@ extern const int DAT_0100b000;
 extern InitObj_011390fc DAT_011390fc;
 }
 
-void __cdecl InitHkClass_hkPackfileSectionHeader_3()
+void __cdecl InitHkClass_hkPackfileSectionHeader_14()
 {
     f3m_00d4c3e0::DAT_011390fc.FUN_009b08a0(&f3m_00d4c3e0::DAT_00e44e24, 0, 0, 0, 0, 0, 0, &f3m_00d4c3e0::DAT_0100b000, 9, 0, 0, 0);
 }
@@ -11672,7 +11672,7 @@ extern const int DAT_0100b0d8;
 extern InitObj_0113912c DAT_0113912c;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_3()
+void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_14()
 {
     f3m_00d4c410::DAT_0113912c.FUN_009b08a0(&f3m_00d4c410::DAT_00e31bf0, 0, 0, 0, 0, 0, 0, &f3m_00d4c410::DAT_0100b0d8, 3, 0, 0, 0);
 }
@@ -11688,7 +11688,7 @@ extern const int DAT_0100b120;
 extern InitObj_0113915c DAT_0113915c;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainer_3()
+void __cdecl InitHkClass_hkRootLevelContainer_14()
 {
     f3m_00d4c440::DAT_0113915c.FUN_009b08a0(&f3m_00d4c440::DAT_00e31c14, 0, 0, 0, 0, 0, 0, &f3m_00d4c440::DAT_0100b120, 1, 0, 0, 0);
 }
@@ -11704,7 +11704,7 @@ extern const int DAT_0100b138;
 extern InitObj_0113918c DAT_0113918c;
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_3()
+void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_4()
 {
     f3m_00d4c470::DAT_0113918c.FUN_009b08a0(&f3m_00d4c470::DAT_00e6015c, 0, 0, 0, 0, 0, 0, &f3m_00d4c470::DAT_0100b138, 3, 0, 0, 0);
 }
@@ -11720,7 +11720,7 @@ extern const int DAT_0100b180;
 extern InitObj_011391bc DAT_011391bc;
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArray_3()
+void __cdecl InitHkClass_hkVersioningExceptionsArray_4()
 {
     f3m_00d4c4a0::DAT_011391bc.FUN_009b08a0(&f3m_00d4c4a0::DAT_00e6018c, 0, 0, 0, 0, 0, 0, &f3m_00d4c4a0::DAT_0100b180, 1, 0, 0, 0);
 }
@@ -11747,7 +11747,7 @@ extern hkClassInit DAT_011433bc;
 extern const char DAT_00e55e20[];
 extern const char DAT_0101c1c8[];
 }
-void __cdecl InitHkClass_hkBroadPhaseHandle_6()
+void __cdecl InitHkClass_hkBroadPhaseHandle_11()
 {
     f3m_00d56c00::DAT_011433bc.FUN_009b08a0(f3m_00d56c00::DAT_00e55e20, 0, 0, 0, 0, 0, 0, f3m_00d56c00::DAT_0101c1c8, 1, 0, 0, 0);
 }
@@ -11763,7 +11763,7 @@ extern const int DAT_0100b1e0;
 extern InitObj_0113921c DAT_0113921c;
 }
 
-void __cdecl InitHkClass_hkCdBody_3()
+void __cdecl InitHkClass_hkCdBody_9()
 {
     f3m_00d4c500::DAT_0113921c.FUN_009b08a0(&f3m_00d4c500::DAT_00e54c64, 0, 0, 0, 0, 0, 0, &f3m_00d4c500::DAT_0100b1e0, 4, 0, 0, 0);
 }
@@ -11779,7 +11779,7 @@ extern const int DAT_0113876c;
 extern InitObj_0113930c DAT_0113930c;
 }
 
-void __cdecl InitHkClass_hkCollisionFilter_3()
+void __cdecl InitHkClass_hkCollisionFilter_9()
 {
     f3m_00d4c5f0::DAT_0113930c.FUN_009b08a0(&f3m_00d4c5f0::DAT_00e54cd0, &f3m_00d4c5f0::DAT_0113876c, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -11795,7 +11795,7 @@ extern const int DAT_0113933c;
 extern InitObj_0113939c DAT_0113939c;
 }
 
-void __cdecl InitHkClass_hkDefaultConvexListFilter_3()
+void __cdecl InitHkClass_hkDefaultConvexListFilter_9()
 {
     f3m_00d4c680::DAT_0113939c.FUN_009b08a0(&f3m_00d4c680::DAT_00e54d10, &f3m_00d4c680::DAT_0113933c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -11811,7 +11811,7 @@ extern const int DAT_0113930c;
 extern InitObj_0113942c DAT_0113942c;
 }
 
-void __cdecl InitHkClass_hkNullCollisionFilter_3()
+void __cdecl InitHkClass_hkNullCollisionFilter_9()
 {
     f3m_00d4c710::DAT_0113942c.FUN_009b08a0(&f3m_00d4c710::DAT_00e54d54, &f3m_00d4c710::DAT_0113930c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -11827,7 +11827,7 @@ extern const int DAT_0100b368;
 extern InitObj_0113951c DAT_0113951c;
 }
 
-void __cdecl InitHkClass_hkShapeRayCastInput_3()
+void __cdecl InitHkClass_hkShapeRayCastInput_9()
 {
     f3m_00d4c800::DAT_0113951c.FUN_009b08a0(&f3m_00d4c800::DAT_00e54dbc, 0, 0, 0, 0, 0, 0, &f3m_00d4c800::DAT_0100b368, 4, 0, 0, 0);
 }
@@ -11843,7 +11843,7 @@ extern const int DAT_0100b5a8;
 extern InitObj_0113972c DAT_0113972c;
 }
 
-void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_3()
+void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_9()
 {
     f3m_00d4ca10::DAT_0113972c.FUN_009b08a0(&f3m_00d4ca10::DAT_00e54e88, 0, 0, 0, 0, 0, 0, &f3m_00d4ca10::DAT_0100b5a8, 3, 0, 0, 0);
 }
@@ -11859,7 +11859,7 @@ extern const int DAT_0100f528;
 extern InitObj_011397bc DAT_011397bc;
 }
 
-void __cdecl InitHkClass_hkExtendedMeshShapeSubpart_3()
+void __cdecl InitHkClass_hkExtendedMeshShapeSubpart_9()
 {
     f3m_00d4cad0::DAT_011397bc.FUN_009b08a0(&f3m_00d4cad0::DAT_00e54ed4, 0, 0, 0, 0, 0, 0, &f3m_00d4cad0::DAT_0100f528, 7, 0, 0, 0);
 }
@@ -11875,7 +11875,7 @@ extern InitObj_0113987c DAT_0113987c;
 extern const int DAT_0113999c;
 }
 
-void __cdecl InitHkClass_hkFastMeshShape_3()
+void __cdecl InitHkClass_hkFastMeshShape_9()
 {
     f3m_00d4cba0::DAT_0113987c.FUN_009b08a0(&f3m_00d4cba0::DAT_00e54f4c, &f3m_00d4cba0::DAT_0113999c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -11891,7 +11891,7 @@ extern const int DAT_0113948c;
 extern InitObj_011398ac DAT_011398ac;
 }
 
-void __cdecl InitHkClass_hkHeightFieldShape_3()
+void __cdecl InitHkClass_hkHeightFieldShape_9()
 {
     f3m_00d4cbd0::DAT_011398ac.FUN_009b08a0(&f3m_00d4cbd0::DAT_00e54f5c, &f3m_00d4cbd0::DAT_0113948c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -11907,7 +11907,7 @@ extern const int DAT_0100b7f8;
 extern InitObj_011398dc DAT_011398dc;
 }
 
-void __cdecl InitHkClass_hkListShapeChildInfo_3()
+void __cdecl InitHkClass_hkListShapeChildInfo_9()
 {
     f3m_00d4cc00::DAT_011398dc.FUN_009b08a0(&f3m_00d4cc00::DAT_00e54f70, 0, 0, 0, 0, 0, 0, &f3m_00d4cc00::DAT_0100b7f8, 2, 0, 0, 0);
 }
@@ -11923,7 +11923,7 @@ extern const int DAT_0100b840;
 extern InitObj_0113993c DAT_0113993c;
 }
 
-void __cdecl InitHkClass_hkMeshMaterial_3()
+void __cdecl InitHkClass_hkMeshMaterial_9()
 {
     f3m_00d4cc60::DAT_0113993c.FUN_009b08a0(&f3m_00d4cc60::DAT_00e54f94, 0, 0, 0, 0, 0, 0, &f3m_00d4cc60::DAT_0100b840, 1, 0, 0, 0);
 }
@@ -11939,7 +11939,7 @@ extern const int DAT_0100f678;
 extern InitObj_0113996c DAT_0113996c;
 }
 
-void __cdecl InitHkClass_hkMeshShapeSubpart_3()
+void __cdecl InitHkClass_hkMeshShapeSubpart_9()
 {
     f3m_00d4cca0::DAT_0113996c.FUN_009b08a0(&f3m_00d4cca0::DAT_00e54fa4, 0, 0, 0, 0, 0, 0, &f3m_00d4cca0::DAT_0100f678, 13, 0, 0, 0);
 }
@@ -11950,7 +11950,7 @@ extern char DAT_00e55cd8[];
 extern char DAT_0114b18c[];
 extern Shim_d441d0 DAT_0114b1bc;
 namespace f3m_00d5edc0 {
-void __cdecl InitHkClass_hkMaxSizeMotion_7()
+void __cdecl InitHkClass_hkMaxSizeMotion_13()
 {
     DAT_0114b1bc.FUN_0x9b08a0(&DAT_00e55cd8, &DAT_0114b18c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -11967,7 +11967,7 @@ extern const int DAT_0100b8f0;
 extern InitObj_011399fc DAT_011399fc;
 }
 
-void __cdecl InitHkClass_hkMultiRayShapeRay_3()
+void __cdecl InitHkClass_hkMultiRayShapeRay_9()
 {
     f3m_00d4cd30::DAT_011399fc.FUN_009b08a0(&f3m_00d4cd30::DAT_00e5500c, 0, 0, 0, 0, 0, 0, &f3m_00d4cd30::DAT_0100b8f0, 2, 0, 0, 0);
 }
@@ -11983,7 +11983,7 @@ extern const int DAT_0113948c;
 extern InitObj_01139a8c DAT_01139a8c;
 }
 
-void __cdecl InitHkClass_hkPhantomCallbackShape_3()
+void __cdecl InitHkClass_hkPhantomCallbackShape_9()
 {
     f3m_00d4cdc0::DAT_01139a8c.FUN_009b08a0(&f3m_00d4cdc0::DAT_00e550b0, &f3m_00d4cdc0::DAT_0113948c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -11999,7 +11999,7 @@ extern const int DAT_0113963c;
 extern InitObj_01139b7c DAT_01139b7c;
 }
 
-void __cdecl InitHkClass_hkSphereShape_3()
+void __cdecl InitHkClass_hkSphereShape_9()
 {
     f3m_00d4ceb0::DAT_01139b7c.FUN_009b08a0(&f3m_00d4ceb0::DAT_00e55124, &f3m_00d4ceb0::DAT_0113963c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12015,7 +12015,7 @@ extern const int DAT_0113948c;
 extern InitObj_01139bac DAT_01139bac;
 }
 
-void __cdecl InitHkClass_hkSphereRepShape_3()
+void __cdecl InitHkClass_hkSphereRepShape_9()
 {
     f3m_00d4cee0::DAT_01139bac.FUN_009b08a0(&f3m_00d4cee0::DAT_00e55134, &f3m_00d4cee0::DAT_0113948c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12031,7 +12031,7 @@ extern const int DAT_0100bd00;
 extern InitObj_01139d8c DAT_01139d8c;
 }
 
-void __cdecl InitHkClass_hkBridgeAtoms_3()
+void __cdecl InitHkClass_hkBridgeAtoms_9()
 {
     f3m_00d4d0d0::DAT_01139d8c.FUN_009b08a0(&f3m_00d4d0d0::DAT_00e552cc, 0, 0, 0, 0, 0, 0, &f3m_00d4d0d0::DAT_0100bd00, 1, 0, 0, 0);
 }
@@ -12047,7 +12047,7 @@ extern const int DAT_01139d2c;
 extern InitObj_01139dbc DAT_01139dbc;
 }
 
-void __cdecl InitHkClass_hkBallSocketConstraintAtom_3()
+void __cdecl InitHkClass_hkBallSocketConstraintAtom_9()
 {
     f3m_00d4d100::DAT_01139dbc.FUN_009b08a0(&f3m_00d4d100::DAT_00e552fc, &f3m_00d4d100::DAT_01139d2c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12063,7 +12063,7 @@ extern const int DAT_0113a17c;
 extern InitObj_0113a20c DAT_0113a20c;
 }
 
-void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_3()
+void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_9()
 {
     f3m_00d4d570::DAT_0113a20c.FUN_009b08a0(&f3m_00d4d570::DAT_00e55598, &f3m_00d4d570::DAT_0113a17c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12079,7 +12079,7 @@ extern const int DAT_0100c410;
 extern InitObj_0113a35c DAT_0113a35c;
 }
 
-void __cdecl InitHkClass_hkPropertyValue_3()
+void __cdecl InitHkClass_hkPropertyValue_9()
 {
     f3m_00d4d6d0::DAT_0113a35c.FUN_009b08a0(&f3m_00d4d6d0::DAT_00e55654, 0, 0, 0, 0, 0, 0, &f3m_00d4d6d0::DAT_0100c410, 1, 0, 0, 0);
 }
@@ -12095,7 +12095,7 @@ extern const int DAT_0100c428;
 extern InitObj_0113a38c DAT_0113a38c;
 }
 
-void __cdecl InitHkClass_hkProperty_3()
+void __cdecl InitHkClass_hkProperty_9()
 {
     f3m_00d4d700::DAT_0113a38c.FUN_009b08a0(&f3m_00d4d700::DAT_00e55664, 0, 0, 0, 0, 0, 0, &f3m_00d4d700::DAT_0100c428, 3, 0, 0, 0);
 }
@@ -12127,7 +12127,7 @@ extern const int DAT_0100c4f8;
 extern InitObj_0113a44c DAT_0113a44c;
 }
 
-void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_3()
+void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_9()
 {
     f3m_00d4d7d0::DAT_0113a44c.FUN_009b08a0(&f3m_00d4d7d0::DAT_00e5569c, 0, 0, 0, 0, 0, 0, &f3m_00d4d7d0::DAT_0100c4f8, 2, 0, 0, 0);
 }
@@ -12154,7 +12154,7 @@ extern hkClassInit DAT_0113b5bc;
 extern const char DAT_00e56110[];
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkSerializedDisplayMarkerList_4()
+void __cdecl InitHkClass_hkSerializedDisplayMarkerList_9()
 {
     f3m_clm2e3c452824b14088b018::DAT_0113b5bc.FUN_009b08a0(f3m_clm2e3c452824b14088b018::DAT_00e56110, &f3m_clm2e3c452824b14088b018::DAT_0113876c, 0, 0, 0, 0, 0, (const void*)0x100dd40, 1, 0, 0, 0);
 }
@@ -12170,7 +12170,7 @@ extern const int DAT_0113876c;
 extern InitObj_0113a59c DAT_0113a59c;
 }
 
-void __cdecl InitHkClass_hkParametricCurve_3()
+void __cdecl InitHkClass_hkParametricCurve_9()
 {
     f3m_00d4d920::DAT_0113a59c.FUN_009b08a0(&f3m_00d4d920::DAT_00e55770, &f3m_00d4d920::DAT_0113876c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12186,7 +12186,7 @@ extern const int DAT_0100c6cc;
 extern InitObj_0113a5fc DAT_0113a5fc;
 }
 
-void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_3()
+void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_9()
 {
     f3m_00d4d990::DAT_0113a5fc.FUN_009b08a0(&f3m_00d4d990::DAT_00e557a0, 0, 0, 0, 0, 0, 0, &f3m_00d4d990::DAT_0100c6cc, 2, 0, 0, 0);
 }
@@ -12202,7 +12202,7 @@ extern const int DAT_0113a3bc;
 extern InitObj_0113a7ac DAT_0113a7ac;
 }
 
-void __cdecl InitHkClass_hkConstraintChainData_3()
+void __cdecl InitHkClass_hkConstraintChainData_9()
 {
     f3m_00d4db40::DAT_0113a7ac.FUN_009b08a0(&f3m_00d4db40::DAT_00e558e8, &f3m_00d4db40::DAT_0113a3bc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12218,7 +12218,7 @@ extern const int DAT_0100ca38;
 extern InitObj_0113a83c DAT_0113a83c;
 }
 
-void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_3()
+void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_9()
 {
     f3m_00d4dbd0::DAT_0113a83c.FUN_009b08a0(&f3m_00d4dbd0::DAT_00e5593c, 0, 0, 0, 0, 0, 0, &f3m_00d4dbd0::DAT_0100ca38, 2, 0, 0, 0);
 }
@@ -12234,7 +12234,7 @@ extern const int DAT_0100ccc0;
 extern InitObj_0113a95c DAT_0113a95c;
 }
 
-void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_3()
+void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_9()
 {
     f3m_00d4dcf0::DAT_0113a95c.FUN_009b08a0(&f3m_00d4dcf0::DAT_00e55a0c, 0, 0, 0, 0, 0, 0, &f3m_00d4dcf0::DAT_0100ccc0, 3, 0, 0, 0);
 }
@@ -12250,7 +12250,7 @@ extern const int DAT_0100cdb0;
 extern InitObj_0113a9ec DAT_0113a9ec;
 }
 
-void __cdecl InitHkClass_hkGenericConstraintDataScheme_3()
+void __cdecl InitHkClass_hkGenericConstraintDataScheme_9()
 {
     f3m_00d4dd80::DAT_0113a9ec.FUN_009b08a0(&f3m_00d4dd80::DAT_00e55a90, 0, 0, 0, 0, 0, 0, &f3m_00d4dd80::DAT_0100cdb0, 5, 0, 0, 0);
 }
@@ -12266,7 +12266,7 @@ extern const int DAT_0100cf80;
 extern InitObj_0113ab3c DAT_0113ab3c;
 }
 
-void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_3()
+void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_9()
 {
     f3m_00d4dee0::DAT_0113ab3c.FUN_009b08a0(&f3m_00d4dee0::DAT_00e55b74, 0, 0, 0, 0, 0, 0, &f3m_00d4dee0::DAT_0100cf80, 2, 0, 0, 0);
 }
@@ -12282,7 +12282,7 @@ extern const int DAT_0113876c;
 extern InitObj_0113abcc DAT_0113abcc;
 }
 
-void __cdecl InitHkClass_hkEntityDeactivator_3()
+void __cdecl InitHkClass_hkEntityDeactivator_9()
 {
     f3m_00d4df70::DAT_0113abcc.FUN_009b08a0(&f3m_00d4df70::DAT_00e55bfc, &f3m_00d4df70::DAT_0113876c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12298,7 +12298,7 @@ extern InitObj_0113abfc DAT_0113abfc;
 extern const int DAT_0113ac5c;
 }
 
-void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_3()
+void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_9()
 {
     f3m_00d4dfa0::DAT_0113abfc.FUN_009b08a0(&f3m_00d4dfa0::DAT_00e55c10, &f3m_00d4dfa0::DAT_0113ac5c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12314,7 +12314,7 @@ extern const int DAT_0113ab9c;
 extern InitObj_0113ac2c DAT_0113ac2c;
 }
 
-void __cdecl InitHkClass_hkRigidBody_3()
+void __cdecl InitHkClass_hkRigidBody_9()
 {
     f3m_00d4dfd0::DAT_0113ac2c.FUN_009b08a0(&f3m_00d4dfd0::DAT_00e55c2c, &f3m_00d4dfd0::DAT_0113ab9c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12330,7 +12330,7 @@ extern const int DAT_0100d148;
 extern InitObj_0113ac8c DAT_0113ac8c;
 }
 
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_3()
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_9()
 {
     f3m_00d4e030::DAT_0113ac8c.FUN_009b08a0(&f3m_00d4e030::DAT_00e55c50, 0, 0, 0, 0, 0, 0, &f3m_00d4e030::DAT_0100d148, 2, 0, 0, 0);
 }
@@ -12346,7 +12346,7 @@ extern const int DAT_0113acec;
 extern InitObj_0113ad1c DAT_0113ad1c;
 }
 
-void __cdecl InitHkClass_hkBoxMotion_3()
+void __cdecl InitHkClass_hkBoxMotion_9()
 {
     f3m_00d4e0d0::DAT_0113ad1c.FUN_009b08a0(&f3m_00d4e0d0::DAT_00e55ca0, &f3m_00d4e0d0::DAT_0113acec, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12362,7 +12362,7 @@ extern InitObj_0113ad4c DAT_0113ad4c;
 extern const int DAT_0113ad7c;
 }
 
-void __cdecl InitHkClass_hkFixedRigidMotion_3()
+void __cdecl InitHkClass_hkFixedRigidMotion_9()
 {
     f3m_00d4e100::DAT_0113ad4c.FUN_009b08a0(&f3m_00d4e100::DAT_00e55cac, &f3m_00d4e100::DAT_0113ad7c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12378,7 +12378,7 @@ extern char DAT_00e559f8;
 extern char DAT_0113a3bc;
 extern char DAT_0100d650;
 }
-void __cdecl InitHkClass_hkRagdollLimitsData_4() {
+void __cdecl InitHkClass_hkRagdollLimitsData_9() {
     f3_00d4e5c0::DAT_0113b1cc.FUN_009b08a0(&f3_00d4e5c0::DAT_00e559f8, &f3_00d4e5c0::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4e5c0::DAT_0100d650, 1, 0, 0, 0);
 }
 
@@ -12393,7 +12393,7 @@ extern const int DAT_0113ad7c;
 extern InitObj_0113adac DAT_0113adac;
 }
 
-void __cdecl InitHkClass_hkMaxSizeMotion_3()
+void __cdecl InitHkClass_hkMaxSizeMotion_9()
 {
     f3m_00d4e160::DAT_0113adac.FUN_009b08a0(&f3m_00d4e160::DAT_00e55cd8, &f3m_00d4e160::DAT_0113ad7c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12409,7 +12409,7 @@ extern const int DAT_0113acec;
 extern InitObj_0113addc DAT_0113addc;
 }
 
-void __cdecl InitHkClass_hkSphereMotion_3()
+void __cdecl InitHkClass_hkSphereMotion_9()
 {
     f3m_00d4e190::DAT_0113addc.FUN_009b08a0(&f3m_00d4e190::DAT_00e55ce8, &f3m_00d4e190::DAT_0113acec, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12425,7 +12425,7 @@ extern const int DAT_0113ad1c;
 extern InitObj_0113ae0c DAT_0113ae0c;
 }
 
-void __cdecl InitHkClass_hkStabilizedBoxMotion_3()
+void __cdecl InitHkClass_hkStabilizedBoxMotion_9()
 {
     f3m_00d4e1c0::DAT_0113ae0c.FUN_009b08a0(&f3m_00d4e1c0::DAT_00e55cf8, &f3m_00d4e1c0::DAT_0113ad1c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12441,7 +12441,7 @@ extern const int DAT_0113addc;
 extern InitObj_0113ae3c DAT_0113ae3c;
 }
 
-void __cdecl InitHkClass_hkStabilizedSphereMotion_3()
+void __cdecl InitHkClass_hkStabilizedSphereMotion_9()
 {
     f3m_00d4e1f0::DAT_0113ae3c.FUN_009b08a0(&f3m_00d4e1f0::DAT_00e55d10, &f3m_00d4e1f0::DAT_0113addc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12457,7 +12457,7 @@ extern const int DAT_0113ad1c;
 extern InitObj_0113ae6c DAT_0113ae6c;
 }
 
-void __cdecl InitHkClass_hkThinBoxMotion_3()
+void __cdecl InitHkClass_hkThinBoxMotion_9()
 {
     f3m_00d4e220::DAT_0113ae6c.FUN_009b08a0(&f3m_00d4e220::DAT_00e55d2c, &f3m_00d4e220::DAT_0113ad1c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12473,7 +12473,7 @@ extern const int DAT_0100d478;
 extern InitObj_0113b07c DAT_0113b07c;
 }
 
-void __cdecl InitHkClass_hkBroadPhaseHandle_4()
+void __cdecl InitHkClass_hkBroadPhaseHandle_9()
 {
     f3m_00d4e470::DAT_0113b07c.FUN_009b08a0(&f3m_00d4e470::DAT_00e55e20, 0, 0, 0, 0, 0, 0, &f3m_00d4e470::DAT_0100d478, 1, 0, 0, 0);
 }
@@ -12489,7 +12489,7 @@ extern const int DAT_0100d4d8;
 extern InitObj_0113b0dc DAT_0113b0dc;
 }
 
-void __cdecl InitHkClass_hkMoppCodeCodeInfo_4()
+void __cdecl InitHkClass_hkMoppCodeCodeInfo_9()
 {
     f3m_00d4e4d0::DAT_0113b0dc.FUN_009b08a0(&f3m_00d4e4d0::DAT_00e55e68, 0, 0, 0, 0, 0, 0, &f3m_00d4e4d0::DAT_0100d4d8, 1, 0, 0, 0);
 }
@@ -12505,7 +12505,7 @@ extern const int DAT_0100dab8;
 extern InitObj_0113b3ac DAT_0113b3ac;
 }
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_4()
+void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_9()
 {
     f3m_00d4e7a0::DAT_0113b3ac.FUN_009b08a0(&f3m_00d4e7a0::DAT_00e55f50, 0, 0, 0, 0, 0, 0, &f3m_00d4e7a0::DAT_0100dab8, 2, 0, 0, 0);
 }
@@ -12521,7 +12521,7 @@ extern const int DAT_0100db00;
 extern InitObj_0113b40c DAT_0113b40c;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperTarget_4()
+void __cdecl InitHkClass_hkPoweredChainMapperTarget_9()
 {
     f3m_00d4e800::DAT_0113b40c.FUN_009b08a0(&f3m_00d4e800::DAT_00e55f94, 0, 0, 0, 0, 0, 0, &f3m_00d4e800::DAT_0100db00, 2, 0, 0, 0);
 }
@@ -12537,7 +12537,7 @@ extern const int DAT_0100db30;
 extern InitObj_0113b43c DAT_0113b43c;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_4()
+void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_9()
 {
     f3m_00d4e830::DAT_0113b43c.FUN_009b08a0(&f3m_00d4e830::DAT_00e55fb0, 0, 0, 0, 0, 0, 0, &f3m_00d4e830::DAT_0100db30, 3, 0, 0, 0);
 }
@@ -12553,7 +12553,7 @@ extern const int DAT_0100dc50;
 extern InitObj_0113b4cc DAT_0113b4cc;
 }
 
-void __cdecl InitHkClass_hkRigidBodyDisplayBinding_4()
+void __cdecl InitHkClass_hkRigidBodyDisplayBinding_9()
 {
     f3m_00d4e8c0::DAT_0113b4cc.FUN_009b08a0(&f3m_00d4e8c0::DAT_00e56090, 0, 0, 0, 0, 0, 0, &f3m_00d4e8c0::DAT_0100dc50, 3, 0, 0, 0);
 }
@@ -12569,7 +12569,7 @@ extern const int DAT_0100dc98;
 extern InitObj_0113b4fc DAT_0113b4fc;
 }
 
-void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_4()
+void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_9()
 {
     f3m_00d4e8f0::DAT_0113b4fc.FUN_009b08a0(&f3m_00d4e8f0::DAT_00e560ac, 0, 0, 0, 0, 0, 0, &f3m_00d4e8f0::DAT_0100dc98, 2, 0, 0, 0);
 }
@@ -12585,7 +12585,7 @@ extern const int DAT_0100dcc8;
 extern InitObj_0113b52c DAT_0113b52c;
 }
 
-void __cdecl InitHkClass_hkDisplayBindingData_4()
+void __cdecl InitHkClass_hkDisplayBindingData_9()
 {
     f3m_00d4e920::DAT_0113b52c.FUN_009b08a0(&f3m_00d4e920::DAT_00e560cc, 0, 0, 0, 0, 0, 0, &f3m_00d4e920::DAT_0100dcc8, 2, 0, 0, 0);
 }
@@ -12601,7 +12601,7 @@ extern const int DAT_0100dd58;
 extern InitObj_0113b5ec DAT_0113b5ec;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_4()
+void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_9()
 {
     f3m_00d4e9e0::DAT_0113b5ec.FUN_009b08a0(&f3m_00d4e9e0::DAT_00e56130, 0, 0, 0, 0, 0, 0, &f3m_00d4e9e0::DAT_0100dd58, 2, 0, 0, 0);
 }
@@ -12617,7 +12617,7 @@ extern const int DAT_0100dda0;
 extern InitObj_0113b64c DAT_0113b64c;
 }
 
-void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_4()
+void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_9()
 {
     f3m_00d4ea40::DAT_0113b64c.FUN_009b08a0(&f3m_00d4ea40::DAT_00e56184, 0, 0, 0, 0, 0, 0, &f3m_00d4ea40::DAT_0100dda0, 10, 0, 0, 0);
 }
@@ -12633,7 +12633,7 @@ extern const int DAT_0100e040;
 extern InitObj_0113b6ac DAT_0113b6ac;
 }
 
-void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_4()
+void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_9()
 {
     f3m_00d4eaa0::DAT_0113b6ac.FUN_009b08a0(&f3m_00d4eaa0::DAT_00e561b8, 0, 0, 0, 0, 0, 0, &f3m_00d4eaa0::DAT_0100e040, 17, 0, 0, 0);
 }
@@ -12649,7 +12649,7 @@ extern const int DAT_0113876c;
 extern InitObj_0113b70c DAT_0113b70c;
 }
 
-void __cdecl InitHkClass_hkVehicleAerodynamics_4()
+void __cdecl InitHkClass_hkVehicleAerodynamics_9()
 {
     f3m_00d4eb00::DAT_0113b70c.FUN_009b08a0(&f3m_00d4eb00::DAT_00e561e8, &f3m_00d4eb00::DAT_0113876c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12665,7 +12665,7 @@ extern const int DAT_0113876c;
 extern InitObj_0113b76c DAT_0113b76c;
 }
 
-void __cdecl InitHkClass_hkVehicleBrake_4()
+void __cdecl InitHkClass_hkVehicleBrake_9()
 {
     f3m_00d4eb60::DAT_0113b76c.FUN_009b08a0(&f3m_00d4eb60::DAT_00e56220, &f3m_00d4eb60::DAT_0113876c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12681,7 +12681,7 @@ extern const int DAT_0100e4a8;
 extern InitObj_0113b79c DAT_0113b79c;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_4()
+void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_9()
 {
     f3m_00d4eb90::DAT_0113b79c.FUN_009b08a0(&f3m_00d4eb90::DAT_00e56230, 0, 0, 0, 0, 0, 0, &f3m_00d4eb90::DAT_0100e4a8, 3, 0, 0, 0);
 }
@@ -12697,7 +12697,7 @@ extern const int DAT_0113876c;
 extern InitObj_0113b7fc DAT_0113b7fc;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInputStatus_4()
+void __cdecl InitHkClass_hkVehicleDriverInputStatus_9()
 {
     f3m_00d4ebf0::DAT_0113b7fc.FUN_009b08a0(&f3m_00d4ebf0::DAT_00e56274, &f3m_00d4ebf0::DAT_0113876c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12713,7 +12713,7 @@ extern const int DAT_0113876c;
 extern InitObj_0113b82c DAT_0113b82c;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInput_4()
+void __cdecl InitHkClass_hkVehicleDriverInput_9()
 {
     f3m_00d4ec20::DAT_0113b82c.FUN_009b08a0(&f3m_00d4ec20::DAT_00e56290, &f3m_00d4ec20::DAT_0113876c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12729,7 +12729,7 @@ extern char DAT_00e44aac;
 extern char DAT_00e68f40;
 extern char DAT_01025098;
 }
-void __cdecl InitHkClass_hkClassMember_6() {
+void __cdecl InitHkClass_hkClassMember_17() {
     f3_00d586b0::DAT_01144db4.FUN_009b08a0(&f3_00d586b0::DAT_00e44aac, 0, 0, 0, 0, &f3_00d586b0::DAT_00e68f40, 3, &f3_00d586b0::DAT_01025098, 8, 0, 0, 0);
 }
 
@@ -12744,7 +12744,7 @@ extern const int DAT_0113876c;
 extern InitObj_0113b8bc DAT_0113b8bc;
 }
 
-void __cdecl InitHkClass_hkVehicleEngine_4()
+void __cdecl InitHkClass_hkVehicleEngine_9()
 {
     f3m_00d4ecb0::DAT_0113b8bc.FUN_009b08a0(&f3m_00d4ecb0::DAT_00e562f0, &f3m_00d4ecb0::DAT_0113876c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12760,7 +12760,7 @@ extern const int DAT_0100e6d0;
 extern InitObj_0113b91c DAT_0113b91c;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_4()
+void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_9()
 {
     f3m_00d4ed10::DAT_0113b91c.FUN_009b08a0(&f3m_00d4ed10::DAT_00e56318, 0, 0, 0, 0, 0, 0, &f3m_00d4ed10::DAT_0100e6d0, 10, 0, 0, 0);
 }
@@ -12776,7 +12776,7 @@ extern const int DAT_0100e7c0;
 extern InitObj_0113b94c DAT_0113b94c;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescription_4()
+void __cdecl InitHkClass_hkVehicleFrictionDescription_9()
 {
     f3m_00d4ed40::DAT_0113b94c.FUN_009b08a0(&f3m_00d4ed40::DAT_00e56344, 0, 0, 0, 0, 0, 0, &f3m_00d4ed40::DAT_0100e7c0, 3, 0, 0, 0);
 }
@@ -12792,7 +12792,7 @@ extern const int DAT_0100e808;
 extern InitObj_0113b97c DAT_0113b97c;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_4()
+void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_9()
 {
     f3m_00d4ed70::DAT_0113b97c.FUN_009b08a0(&f3m_00d4ed70::DAT_00e56364, 0, 0, 0, 0, 0, 0, &f3m_00d4ed70::DAT_0100e808, 9, 0, 0, 0);
 }
@@ -12808,7 +12808,7 @@ extern const int DAT_0100e8e0;
 extern InitObj_0113b9ac DAT_0113b9ac;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatus_4()
+void __cdecl InitHkClass_hkVehicleFrictionStatus_9()
 {
     f3m_00d4eda0::DAT_0113b9ac.FUN_009b08a0(&f3m_00d4eda0::DAT_00e56388, 0, 0, 0, 0, 0, 0, &f3m_00d4eda0::DAT_0100e8e0, 1, 0, 0, 0);
 }
@@ -12824,7 +12824,7 @@ extern const int DAT_0113876c;
 extern InitObj_0113b9dc DAT_0113b9dc;
 }
 
-void __cdecl InitHkClass_hkVehicleSteering_4()
+void __cdecl InitHkClass_hkVehicleSteering_9()
 {
     f3m_00d4edd0::DAT_0113b9dc.FUN_009b08a0(&f3m_00d4edd0::DAT_00e563a0, &f3m_00d4edd0::DAT_0113876c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12840,7 +12840,7 @@ extern const int DAT_0100e9a0;
 extern InitObj_0113ba9c DAT_0113ba9c;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_4()
+void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_9()
 {
     f3m_00d4ee90::DAT_0113ba9c.FUN_009b08a0(&f3m_00d4ee90::DAT_00e56414, 0, 0, 0, 0, 0, 0, &f3m_00d4ee90::DAT_0100e9a0, 3, 0, 0, 0);
 }
@@ -12856,7 +12856,7 @@ extern const int DAT_0113876c;
 extern InitObj_0113bafc DAT_0113bafc;
 }
 
-void __cdecl InitHkClass_hkVehicleTransmission_4()
+void __cdecl InitHkClass_hkVehicleTransmission_9()
 {
     f3m_00d4eef0::DAT_0113bafc.FUN_009b08a0(&f3m_00d4eef0::DAT_00e5646c, &f3m_00d4eef0::DAT_0113876c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12872,7 +12872,7 @@ extern const int DAT_0100eaa8;
 extern InitObj_0113bb5c DAT_0113bb5c;
 }
 
-void __cdecl InitHkClass_hkTyremarkPoint_4()
+void __cdecl InitHkClass_hkTyremarkPoint_9()
 {
     f3m_00d4ef50::DAT_0113bb5c.FUN_009b08a0(&f3m_00d4ef50::DAT_00e564a4, 0, 0, 0, 0, 0, 0, &f3m_00d4ef50::DAT_0100eaa8, 2, 0, 0, 0);
 }
@@ -12888,7 +12888,7 @@ extern const int DAT_0113876c;
 extern InitObj_0113bbec DAT_0113bbec;
 }
 
-void __cdecl InitHkClass_hkVehicleVelocityDamper_4()
+void __cdecl InitHkClass_hkVehicleVelocityDamper_9()
 {
     f3m_00d4efe0::DAT_0113bbec.FUN_009b08a0(&f3m_00d4efe0::DAT_00e564d8, &f3m_00d4efe0::DAT_0113876c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -12904,7 +12904,7 @@ extern const int DAT_0100fe74;
 extern InitObj_0113bd84 DAT_0113bd84;
 }
 
-void __cdecl InitHkClass_hkAnnotationTrack_4()
+void __cdecl InitHkClass_hkAnnotationTrack_10()
 {
     f3m_00d4f1a0::DAT_0113bd84.FUN_009b08a0(&f3m_00d4f1a0::DAT_00e54744, 0, 0, 0, 0, 0, 0, &f3m_00d4f1a0::DAT_0100fe74, 2, 0, 0, 0);
 }
@@ -12920,7 +12920,7 @@ extern const int DAT_0100fea8;
 extern InitObj_0113bde4 DAT_0113bde4;
 }
 
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_4()
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_10()
 {
     f3m_00d4f210::DAT_0113bde4.FUN_009b08a0(&f3m_00d4f210::DAT_00e5476c, 0, 0, 0, 0, 0, 0, &f3m_00d4f210::DAT_0100fea8, 6, 0, 0, 0);
 }
@@ -12952,7 +12952,7 @@ extern const int DAT_010101f0;
 extern InitObj_0113bed4 DAT_0113bed4;
 }
 
-void __cdecl InitHkClass_hkMeshBindingMapping_4()
+void __cdecl InitHkClass_hkMeshBindingMapping_10()
 {
     f3m_00d4f300::DAT_0113bed4.FUN_009b08a0(&f3m_00d4f300::DAT_00e54834, 0, 0, 0, 0, 0, 0, &f3m_00d4f300::DAT_010101f0, 1, 0, 0, 0);
 }
@@ -12968,7 +12968,7 @@ extern const int DAT_01010208;
 extern InitObj_0113bf04 DAT_0113bf04;
 }
 
-void __cdecl InitHkClass_hkMeshBinding_4()
+void __cdecl InitHkClass_hkMeshBinding_10()
 {
     f3m_00d4f330::DAT_0113bf04.FUN_009b08a0(&f3m_00d4f330::DAT_00e5484c, 0, 0, 0, 0, 0, 0, &f3m_00d4f330::DAT_01010208, 4, 0, 0, 0);
 }
@@ -12984,7 +12984,7 @@ extern const int DAT_01010288;
 extern InitObj_0113bf64 DAT_0113bf64;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_4()
+void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_10()
 {
     f3m_00d4f390::DAT_0113bf64.FUN_009b08a0(&f3m_00d4f390::DAT_00e54870, 0, 0, 0, 0, 0, 0, &f3m_00d4f390::DAT_01010288, 3, 0, 0, 0);
 }
@@ -13000,7 +13000,7 @@ extern const int DAT_010102d0;
 extern InitObj_0113bf94 DAT_0113bf94;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_4()
+void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_10()
 {
     f3m_00d4f3c0::DAT_0113bf94.FUN_009b08a0(&f3m_00d4f3c0::DAT_00e54894, 0, 0, 0, 0, 0, 0, &f3m_00d4f3c0::DAT_010102d0, 6, 0, 0, 0);
 }
@@ -13016,7 +13016,7 @@ extern const int DAT_01010360;
 extern InitObj_0113bfc4 DAT_0113bfc4;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperData_4()
+void __cdecl InitHkClass_hkSkeletonMapperData_10()
 {
     f3m_00d4f3f0::DAT_0113bfc4.FUN_009b08a0(&f3m_00d4f3f0::DAT_00e548b8, 0, 0, 0, 0, 0, 0, &f3m_00d4f3f0::DAT_01010360, 6, 0, 0, 0);
 }
@@ -13032,7 +13032,7 @@ extern InitObj_0113bff4 DAT_0113bff4;
 extern const int DAT_0113c9b4;
 }
 
-void __cdecl InitHkClass_hkAnimatedReferenceFrame_4()
+void __cdecl InitHkClass_hkAnimatedReferenceFrame_10()
 {
     f3m_00d4f420::DAT_0113bff4.FUN_009b08a0(&f3m_00d4f420::DAT_00e548d0, &f3m_00d4f420::DAT_0113c9b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -13048,7 +13048,7 @@ extern const int DAT_01010450;
 extern InitObj_0113c054 DAT_0113c054;
 }
 
-void __cdecl InitHkClass_hkBone_4()
+void __cdecl InitHkClass_hkBone_10()
 {
     f3m_00d4f480::DAT_0113c054.FUN_009b08a0(&f3m_00d4f480::DAT_00e5490c, 0, 0, 0, 0, 0, 0, &f3m_00d4f480::DAT_01010450, 2, 0, 0, 0);
 }
@@ -13064,7 +13064,7 @@ extern const int DAT_01010480;
 extern InitObj_0113c084 DAT_0113c084;
 }
 
-void __cdecl InitHkClass_hkBoneAttachment_4()
+void __cdecl InitHkClass_hkBoneAttachment_10()
 {
     f3m_00d4f4b0::DAT_0113c084.FUN_009b08a0(&f3m_00d4f4b0::DAT_00e54914, 0, 0, 0, 0, 0, 0, &f3m_00d4f4b0::DAT_01010480, 4, 0, 0, 0);
 }
@@ -13080,7 +13080,7 @@ extern const int DAT_010104e0;
 extern InitObj_0113c0b4 DAT_0113c0b4;
 }
 
-void __cdecl InitHkClass_hkSkeleton_4()
+void __cdecl InitHkClass_hkSkeleton_10()
 {
     f3m_00d4f4e0::DAT_0113c0b4.FUN_009b08a0(&f3m_00d4f4e0::DAT_00e54928, 0, 0, 0, 0, 0, 0, &f3m_00d4f4e0::DAT_010104e0, 4, 0, 0, 0);
 }
@@ -13096,7 +13096,7 @@ extern const int DAT_01010540;
 extern InitObj_0113c0e4 DAT_0113c0e4;
 }
 
-void __cdecl InitHkClass_hkbBehavior_4()
+void __cdecl InitHkClass_hkbBehavior_11()
 {
     f3m_00d4f510::DAT_0113c0e4.FUN_009b08a0(&f3m_00d4f510::DAT_00e51d70, 0, 0, 0, 0, 0, 0, &f3m_00d4f510::DAT_01010540, 5, 0, 0, 0);
 }
@@ -13112,7 +13112,7 @@ extern InitObj_0113c1a4 DAT_0113c1a4;
 extern const int DAT_0113c744;
 }
 
-void __cdecl InitHkClass_hkbGenerator_4()
+void __cdecl InitHkClass_hkbGenerator_15()
 {
     f3m_00d4f5d0::DAT_0113c1a4.FUN_009b08a0(&f3m_00d4f5d0::DAT_00e435b8, &f3m_00d4f5d0::DAT_0113c744, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -13128,7 +13128,7 @@ extern const int DAT_0113c1d4;
 extern InitObj_0113c204 DAT_0113c204;
 }
 
-void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_4()
+void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_15()
 {
     f3m_00d4f630::DAT_0113c204.FUN_009b08a0(&f3m_00d4f630::DAT_00e436b0, &f3m_00d4f630::DAT_0113c1d4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -13144,7 +13144,7 @@ extern const int DAT_010109b0;
 extern InitObj_0113c294 DAT_0113c294;
 }
 
-void __cdecl InitHkClass_hkbClipTrigger_4()
+void __cdecl InitHkClass_hkbClipTrigger_15()
 {
     f3m_00d4f6c0::DAT_0113c294.FUN_009b08a0(&f3m_00d4f6c0::DAT_00e43724, 0, 0, 0, 0, 0, 0, &f3m_00d4f6c0::DAT_010109b0, 3, 0, 0, 0);
 }
@@ -13160,7 +13160,7 @@ extern InitObj_0113c354 DAT_0113c354;
 extern const int DAT_0113c744;
 }
 
-void __cdecl InitHkClass_hkbModifier_4()
+void __cdecl InitHkClass_hkbModifier_15()
 {
     f3m_00d4f7a0::DAT_0113c354.FUN_009b08a0(&f3m_00d4f7a0::DAT_00e4390c, &f3m_00d4f7a0::DAT_0113c744, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -13176,7 +13176,7 @@ extern const int DAT_01010a70;
 extern InitObj_0113c3b4 DAT_0113c3b4;
 }
 
-void __cdecl InitHkClass_hkbFootIkGains_4()
+void __cdecl InitHkClass_hkbFootIkGains_15()
 {
     f3m_00d4f800::DAT_0113c3b4.FUN_009b08a0(&f3m_00d4f800::DAT_00e31ad8, 0, 0, 0, 0, 0, 0, &f3m_00d4f800::DAT_01010a70, 4, 0, 0, 0);
 }
@@ -13192,7 +13192,7 @@ extern const int DAT_01010f40;
 extern InitObj_0113c594 DAT_0113c594;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollControlData_4()
+void __cdecl InitHkClass_hkbPoweredRagdollControlData_15()
 {
     f3m_00d4fa00::DAT_0113c594.FUN_009b08a0(&f3m_00d4fa00::DAT_00e43a30, 0, 0, 0, 0, 0, 0, &f3m_00d4fa00::DAT_01010f40, 6, 0, 0, 0);
 }
@@ -13208,7 +13208,7 @@ extern const int DAT_01011090;
 extern InitObj_0113c654 DAT_0113c654;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_4()
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_15()
 {
     f3m_00d4fae0::DAT_0113c654.FUN_009b08a0(&f3m_00d4fae0::DAT_00e43af0, 0, 0, 0, 0, 0, 0, &f3m_00d4fae0::DAT_01011090, 14, 0, 0, 0);
 }
@@ -13224,7 +13224,7 @@ extern InitObj_0113c774 DAT_0113c774;
 extern const int DAT_0113c9b4;
 }
 
-void __cdecl InitHkClass_hkbPredicate_4()
+void __cdecl InitHkClass_hkbPredicate_15()
 {
     f3m_00d4fc00::DAT_0113c774.FUN_009b08a0(&f3m_00d4fc00::DAT_00e43bbc, &f3m_00d4fc00::DAT_0113c9b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -13256,7 +13256,7 @@ extern const int DAT_010114b8;
 extern InitObj_0113c834 DAT_0113c834;
 }
 
-void __cdecl InitHkClass_hkbStateMachineStateInfo_4()
+void __cdecl InitHkClass_hkbStateMachineStateInfo_15()
 {
     f3m_00d4fcc0::DAT_0113c834.FUN_009b08a0(&f3m_00d4fcc0::DAT_00e43de0, 0, 0, 0, 0, 0, 0, &f3m_00d4fcc0::DAT_010114b8, 3, 0, 0, 0);
 }
@@ -13272,7 +13272,7 @@ extern const int DAT_0113c1a4;
 extern InitObj_0113c894 DAT_0113c894;
 }
 
-void __cdecl InitHkClass_hkbTransitionEffect_4()
+void __cdecl InitHkClass_hkbTransitionEffect_15()
 {
     f3m_00d4fd20::DAT_0113c894.FUN_009b08a0(&f3m_00d4fd20::DAT_00e43f7c, &f3m_00d4fd20::DAT_0113c1a4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -13288,7 +13288,7 @@ extern const int DAT_010116f0;
 extern InitObj_0113c924 DAT_0113c924;
 }
 
-void __cdecl InitHkClass_hkbVariableSetVariable_4()
+void __cdecl InitHkClass_hkbVariableSetVariable_15()
 {
     f3m_00d4fdd0::DAT_0113c924.FUN_009b08a0(&f3m_00d4fdd0::DAT_00e44050, 0, 0, 0, 0, 0, 0, &f3m_00d4fdd0::DAT_010116f0, 2, 0, 0, 0);
 }
@@ -13304,7 +13304,7 @@ extern const int DAT_01011810;
 extern InitObj_0113ca14 DAT_0113ca14;
 }
 
-void __cdecl InitHkClass_hkClassEnumItem_3()
+void __cdecl InitHkClass_hkClassEnumItem_15()
 {
     f3m_00d4fec0::DAT_0113ca14.FUN_009b08a0(&f3m_00d4fec0::DAT_00e44a7c, 0, 0, 0, 0, 0, 0, &f3m_00d4fec0::DAT_01011810, 2, 0, 0, 0);
 }
@@ -13320,7 +13320,7 @@ extern const int DAT_01011840;
 extern InitObj_0113ca44 DAT_0113ca44;
 }
 
-void __cdecl InitHkClass_hkClassEnum_4()
+void __cdecl InitHkClass_hkClassEnum_15()
 {
     f3m_00d4fef0::DAT_0113ca44.FUN_009b08a0(&f3m_00d4fef0::DAT_00e44a8c, 0, 0, 0, 0, 0, 0, &f3m_00d4fef0::DAT_01011840, 2, 0, 0, 0);
 }
@@ -13348,7 +13348,7 @@ extern const char DAT_00e55cc0[];
 extern const char DAT_0114b0fc[];
 extern const char DAT_0102a230[];
 }
-void __cdecl InitHkClass_hkKeyframedRigidMotion_6()
+void __cdecl InitHkClass_hkKeyframedRigidMotion_13()
 {
     f3m_00d5ed90::DAT_0114b18c.FUN_009b08a0(f3m_00d5ed90::DAT_00e55cc0, f3m_00d5ed90::DAT_0114b0fc, 0, 0, 0, 0, 0, f3m_00d5ed90::DAT_0102a230, 2, 0, 0, 0);
 }
@@ -13364,7 +13364,7 @@ extern const int DAT_0101187c;
 extern InitObj_0113caa4 DAT_0113caa4;
 }
 
-void __cdecl InitHkClass_hkBitField_4()
+void __cdecl InitHkClass_hkBitField_15()
 {
     f3m_00d4ff60::DAT_0113caa4.FUN_009b08a0(&f3m_00d4ff60::DAT_00e44978, 0, 0, 0, 0, 0, 0, &f3m_00d4ff60::DAT_0101187c, 1, 0, 0, 0);
 }
@@ -13380,7 +13380,7 @@ extern const int DAT_01011894;
 extern InitObj_0113cad4 DAT_0113cad4;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_4()
+void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_15()
 {
     f3m_00d4ff90::DAT_0113cad4.FUN_009b08a0(&f3m_00d4ff90::DAT_00e449ac, 0, 0, 0, 0, 0, 0, &f3m_00d4ff90::DAT_01011894, 2, 0, 0, 0);
 }
@@ -13396,7 +13396,7 @@ extern const int DAT_010118c4;
 extern InitObj_0113cb04 DAT_0113cb04;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMap_4()
+void __cdecl InitHkClass_hkMonitorStreamStringMap_15()
 {
     f3m_00d4ffc0::DAT_0113cb04.FUN_009b08a0(&f3m_00d4ffc0::DAT_00e449d0, 0, 0, 0, 0, 0, 0, &f3m_00d4ffc0::DAT_010118c4, 1, 0, 0, 0);
 }
@@ -13412,7 +13412,7 @@ extern const int DAT_01011960;
 extern InitObj_0113cbc4 DAT_0113cbc4;
 }
 
-void __cdecl InitHkClass_hkContactPoint_4()
+void __cdecl InitHkClass_hkContactPoint_15()
 {
     f3m_00d50090::DAT_0113cbc4.FUN_009b08a0(&f3m_00d50090::DAT_00e44ae0, 0, 0, 0, 0, 0, 0, &f3m_00d50090::DAT_01011960, 2, 0, 0, 0);
 }
@@ -13428,7 +13428,7 @@ extern const int DAT_010119f8;
 extern InitObj_0113cc24 DAT_0113cc24;
 }
 
-void __cdecl InitHkClass_hkMotionState_4()
+void __cdecl InitHkClass_hkMotionState_15()
 {
     f3m_00d500f0::DAT_0113cc24.FUN_009b08a0(&f3m_00d500f0::DAT_00e44b08, 0, 0, 0, 0, 0, 0, &f3m_00d500f0::DAT_010119f8, 11, 0, 0, 0);
 }
@@ -13444,7 +13444,7 @@ extern const int DAT_01011b00;
 extern InitObj_0113cc54 DAT_0113cc54;
 }
 
-void __cdecl InitHkClass_hkSphere_4()
+void __cdecl InitHkClass_hkSphere_15()
 {
     f3m_00d50120::DAT_0113cc54.FUN_009b08a0(&f3m_00d50120::DAT_00e44ad4, 0, 0, 0, 0, 0, 0, &f3m_00d50120::DAT_01011b00, 1, 0, 0, 0);
 }
@@ -13460,7 +13460,7 @@ extern const int DAT_01011b18;
 extern InitObj_0113cc84 DAT_0113cc84;
 }
 
-void __cdecl InitHkClass_hkSweptTransform_4()
+void __cdecl InitHkClass_hkSweptTransform_15()
 {
     f3m_00d50150::DAT_0113cc84.FUN_009b08a0(&f3m_00d50150::DAT_00e44998, 0, 0, 0, 0, 0, 0, &f3m_00d50150::DAT_01011b18, 5, 0, 0, 0);
 }
@@ -13476,7 +13476,7 @@ extern const int DAT_01016b18;
 extern InitObj_0113ccb4 DAT_0113ccb4;
 }
 
-void __cdecl InitHkClass_hkxAnimatedFloat_4()
+void __cdecl InitHkClass_hkxAnimatedFloat_15()
 {
     f3m_00d50190::DAT_0113ccb4.FUN_009b08a0(&f3m_00d50190::DAT_00e44b18, 0, 0, 0, 0, 0, 0, &f3m_00d50190::DAT_01016b18, 2, 0, 0, 0);
 }
@@ -13492,7 +13492,7 @@ extern const int DAT_01016b48;
 extern InitObj_0113cce4 DAT_0113cce4;
 }
 
-void __cdecl InitHkClass_hkxAnimatedMatrix_4()
+void __cdecl InitHkClass_hkxAnimatedMatrix_15()
 {
     f3m_00d501d0::DAT_0113cce4.FUN_009b08a0(&f3m_00d501d0::DAT_00e44b2c, 0, 0, 0, 0, 0, 0, &f3m_00d501d0::DAT_01016b48, 2, 0, 0, 0);
 }
@@ -13508,7 +13508,7 @@ extern const int DAT_01011b90;
 extern InitObj_0113cd14 DAT_0113cd14;
 }
 
-void __cdecl InitHkClass_hkxAnimatedQuaternion_4()
+void __cdecl InitHkClass_hkxAnimatedQuaternion_15()
 {
     f3m_00d50200::DAT_0113cd14.FUN_009b08a0(&f3m_00d50200::DAT_00e44b40, 0, 0, 0, 0, 0, 0, &f3m_00d50200::DAT_01011b90, 1, 0, 0, 0);
 }
@@ -13524,7 +13524,7 @@ extern const int DAT_01016b78;
 extern InitObj_0113cd44 DAT_0113cd44;
 }
 
-void __cdecl InitHkClass_hkxAnimatedVector_4()
+void __cdecl InitHkClass_hkxAnimatedVector_15()
 {
     f3m_00d50240::DAT_0113cd44.FUN_009b08a0(&f3m_00d50240::DAT_00e44b58, 0, 0, 0, 0, 0, 0, &f3m_00d50240::DAT_01016b78, 2, 0, 0, 0);
 }
@@ -13540,7 +13540,7 @@ extern const int DAT_01011bd8;
 extern InitObj_0113cda4 DAT_0113cda4;
 }
 
-void __cdecl InitHkClass_hkxAttributeGroup_4()
+void __cdecl InitHkClass_hkxAttributeGroup_15()
 {
     f3m_00d502a0::DAT_0113cda4.FUN_009b08a0(&f3m_00d502a0::DAT_00e31bc0, 0, 0, 0, 0, 0, 0, &f3m_00d502a0::DAT_01011bd8, 2, 0, 0, 0);
 }
@@ -13556,7 +13556,7 @@ extern const int DAT_01011c08;
 extern InitObj_0113cdd4 DAT_0113cdd4;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedBool_4()
+void __cdecl InitHkClass_hkxSparselyAnimatedBool_15()
 {
     f3m_00d502d0::DAT_0113cdd4.FUN_009b08a0(&f3m_00d502d0::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, &f3m_00d502d0::DAT_01011c08, 2, 0, 0, 0);
 }
@@ -13572,7 +13572,7 @@ extern const int DAT_01011c50;
 extern InitObj_0113ce34 DAT_0113ce34;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedInt_4()
+void __cdecl InitHkClass_hkxSparselyAnimatedInt_15()
 {
     f3m_00d50330::DAT_0113ce34.FUN_009b08a0(&f3m_00d50330::DAT_00e44b9c, 0, 0, 0, 0, 0, 0, &f3m_00d50330::DAT_01011c50, 2, 0, 0, 0);
 }
@@ -13588,7 +13588,7 @@ extern char DAT_00e56484;
 extern char DAT_011378b4;
 extern char DAT_01006b58;
 }
-void __cdecl InitHkClass_hkVehicleDefaultTransmission_3() {
+void __cdecl InitHkClass_hkVehicleDefaultTransmission_8() {
     f3_00d4aa90::DAT_011378e4.FUN_009b08a0(&f3_00d4aa90::DAT_00e56484, &f3_00d4aa90::DAT_011378b4, 0, 0, 0, 0, 0, &f3_00d4aa90::DAT_01006b58, 7, 0, 0, 0);
 }
 
@@ -13603,7 +13603,7 @@ extern const int DAT_01011c80;
 extern InitObj_0113ce64 DAT_0113ce64;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_4()
+void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_15()
 {
     f3m_00d50360::DAT_0113ce64.FUN_009b08a0(&f3m_00d50360::DAT_00e44bb4, 0, 0, 0, 0, 0, 0, &f3m_00d50360::DAT_01011c80, 1, 0, 0, 0);
 }
@@ -13619,7 +13619,7 @@ extern const int DAT_01011c98;
 extern InitObj_0113ce94 DAT_0113ce94;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedString_4()
+void __cdecl InitHkClass_hkxSparselyAnimatedString_15()
 {
     f3m_00d50390::DAT_0113ce94.FUN_009b08a0(&f3m_00d50390::DAT_00e44bd8, 0, 0, 0, 0, 0, 0, &f3m_00d50390::DAT_01011c98, 2, 0, 0, 0);
 }
@@ -13635,7 +13635,7 @@ extern const int DAT_01011cc8;
 extern InitObj_0113cec4 DAT_0113cec4;
 }
 
-void __cdecl InitHkClass_hkxCamera_4()
+void __cdecl InitHkClass_hkxCamera_15()
 {
     f3m_00d503c0::DAT_0113cec4.FUN_009b08a0(&f3m_00d503c0::DAT_00e44bf4, 0, 0, 0, 0, 0, 0, &f3m_00d503c0::DAT_01011cc8, 7, 0, 0, 0);
 }
@@ -13651,7 +13651,7 @@ extern const int DAT_01011d70;
 extern InitObj_0113cef4 DAT_0113cef4;
 }
 
-void __cdecl InitHkClass_hkxEnvironmentVariable_4()
+void __cdecl InitHkClass_hkxEnvironmentVariable_15()
 {
     f3m_00d503f0::DAT_0113cef4.FUN_009b08a0(&f3m_00d503f0::DAT_00e44c00, 0, 0, 0, 0, 0, 0, &f3m_00d503f0::DAT_01011d70, 2, 0, 0, 0);
 }
@@ -13667,7 +13667,7 @@ extern const int DAT_01011da0;
 extern InitObj_0113cf24 DAT_0113cf24;
 }
 
-void __cdecl InitHkClass_hkxEnvironment_4()
+void __cdecl InitHkClass_hkxEnvironment_15()
 {
     f3m_00d50420::DAT_0113cf24.FUN_009b08a0(&f3m_00d50420::DAT_00e44c18, 0, 0, 0, 0, 0, 0, &f3m_00d50420::DAT_01011da0, 1, 0, 0, 0);
 }
@@ -13683,7 +13683,7 @@ extern const int DAT_01011db8;
 extern InitObj_0113cf54 DAT_0113cf54;
 }
 
-void __cdecl InitHkClass_hkxNodeAnnotationData_4()
+void __cdecl InitHkClass_hkxNodeAnnotationData_15()
 {
     f3m_00d50450::DAT_0113cf54.FUN_009b08a0(&f3m_00d50450::DAT_00e44c28, 0, 0, 0, 0, 0, 0, &f3m_00d50450::DAT_01011db8, 2, 0, 0, 0);
 }
@@ -13699,7 +13699,7 @@ extern const int DAT_01011eb0;
 extern InitObj_0113cfe4 DAT_0113cfe4;
 }
 
-void __cdecl InitHkClass_hkxMaterialTextureStage_4()
+void __cdecl InitHkClass_hkxMaterialTextureStage_15()
 {
     f3m_00d504f0::DAT_0113cfe4.FUN_009b08a0(&f3m_00d504f0::DAT_00e31ba0, 0, 0, 0, 0, 0, 0, &f3m_00d504f0::DAT_01011eb0, 2, 0, 0, 0);
 }
@@ -13727,7 +13727,7 @@ extern const char DAT_00e55244[];
 extern char DAT_011419ac[];
 extern char DAT_0101a9d0[];
 
-void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_5()
+void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_11()
 {
     DAT_0114200c.FUN_009b08a0(DAT_00e55244, DAT_011419ac, 0, 0, 0, 0, 0, DAT_0101a9d0, 1, 0, 0, 0);
 }
@@ -13744,7 +13744,7 @@ extern const int DAT_01011fa4;
 extern InitObj_0113d074 DAT_0113d074;
 }
 
-void __cdecl InitHkClass_hkxTextureFile_4()
+void __cdecl InitHkClass_hkxTextureFile_15()
 {
     f3m_00d50590::DAT_0113d074.FUN_009b08a0(&f3m_00d50590::DAT_00e44c60, 0, 0, 0, 0, 0, 0, &f3m_00d50590::DAT_01011fa4, 1, 0, 0, 0);
 }
@@ -13760,7 +13760,7 @@ extern const int DAT_01011fbc;
 extern InitObj_0113d0a4 DAT_0113d0a4;
 }
 
-void __cdecl InitHkClass_hkxTextureInplace_4()
+void __cdecl InitHkClass_hkxTextureInplace_15()
 {
     f3m_00d505c0::DAT_0113d0a4.FUN_009b08a0(&f3m_00d505c0::DAT_00e44c70, 0, 0, 0, 0, 0, 0, &f3m_00d505c0::DAT_01011fbc, 2, 0, 0, 0);
 }
@@ -13776,7 +13776,7 @@ extern const int DAT_01011ff0;
 extern InitObj_0113d104 DAT_0113d104;
 }
 
-void __cdecl InitHkClass_hkxMesh_4()
+void __cdecl InitHkClass_hkxMesh_15()
 {
     f3m_00d50630::DAT_0113d104.FUN_009b08a0(&f3m_00d50630::DAT_00e31b98, 0, 0, 0, 0, 0, 0, &f3m_00d50630::DAT_01011ff0, 1, 0, 0, 0);
 }
@@ -13792,7 +13792,7 @@ extern const int DAT_01012008;
 extern InitObj_0113d134 DAT_0113d134;
 }
 
-void __cdecl InitHkClass_hkxMeshSection_4()
+void __cdecl InitHkClass_hkxMeshSection_15()
 {
     f3m_00d50660::DAT_0113d134.FUN_009b08a0(&f3m_00d50660::DAT_00e31b88, 0, 0, 0, 0, 0, 0, &f3m_00d50660::DAT_01012008, 3, 0, 0, 0);
 }
@@ -13808,7 +13808,7 @@ extern const int DAT_01012050;
 extern InitObj_0113d164 DAT_0113d164;
 }
 
-void __cdecl InitHkClass_hkxVertexBuffer_4()
+void __cdecl InitHkClass_hkxVertexBuffer_15()
 {
     f3m_00d50690::DAT_0113d164.FUN_009b08a0(&f3m_00d50690::DAT_00e44ca8, 0, 0, 0, 0, 0, 0, &f3m_00d50690::DAT_01012050, 2, 0, 0, 0);
 }
@@ -13824,7 +13824,7 @@ extern const int DAT_01012080;
 extern InitObj_0113d194 DAT_0113d194;
 }
 
-void __cdecl InitHkClass_hkxVertexFormat_4()
+void __cdecl InitHkClass_hkxVertexFormat_15()
 {
     f3m_00d506c0::DAT_0113d194.FUN_009b08a0(&f3m_00d506c0::DAT_00e44cb8, 0, 0, 0, 0, 0, 0, &f3m_00d506c0::DAT_01012080, 12, 0, 0, 0);
 }
@@ -13840,7 +13840,7 @@ extern const int DAT_010121a0;
 extern InitObj_0113d1c4 DAT_0113d1c4;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4C1T2_4()
+void __cdecl InitHkClass_hkxVertexP4N4C1T2_15()
 {
     f3m_00d506f0::DAT_0113d1c4.FUN_009b08a0(&f3m_00d506f0::DAT_00e44d68, 0, 0, 0, 0, 0, 0, &f3m_00d506f0::DAT_010121a0, 6, 0, 0, 0);
 }
@@ -13856,7 +13856,7 @@ extern const int DAT_01012230;
 extern InitObj_0113d1f4 DAT_0113d1f4;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_4()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_15()
 {
     f3m_00d50720::DAT_0113d1f4.FUN_009b08a0(&f3m_00d50720::DAT_00e44d7c, 0, 0, 0, 0, 0, 0, &f3m_00d50720::DAT_01012230, 8, 0, 0, 0);
 }
@@ -13871,7 +13871,7 @@ extern Obj_01142c3c DAT_01142c3c;
 extern char DAT_00e559a4;
 extern char DAT_0101b8a8;
 }
-void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_5() {
+void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_11() {
     f3m_00d56420::DAT_01142c3c.FUN_009b08a0(&f3m_00d56420::DAT_00e559a4, 0, 0, 0, 0, 0, 0, &f3m_00d56420::DAT_0101b8a8, 6, 0, 0, 0);
 }
 
@@ -13886,7 +13886,7 @@ extern const int DAT_010122f0;
 extern InitObj_0113d224 DAT_0113d224;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_4()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_15()
 {
     f3m_00d50750::DAT_0113d224.FUN_009b08a0(&f3m_00d50750::DAT_00e44d94, 0, 0, 0, 0, 0, 0, &f3m_00d50750::DAT_010122f0, 9, 0, 0, 0);
 }
@@ -13902,7 +13902,7 @@ extern const int DAT_010123c8;
 extern InitObj_0113d254 DAT_0113d254;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_4()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_15()
 {
     f3m_00d50780::DAT_0113d254.FUN_009b08a0(&f3m_00d50780::DAT_00e44db0, 0, 0, 0, 0, 0, 0, &f3m_00d50780::DAT_010123c8, 8, 0, 0, 0);
 }
@@ -13918,7 +13918,7 @@ extern const int DAT_01012488;
 extern InitObj_0113d284 DAT_0113d284;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_4()
+void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_15()
 {
     f3m_00d507b0::DAT_0113d284.FUN_009b08a0(&f3m_00d507b0::DAT_00e44dc8, 0, 0, 0, 0, 0, 0, &f3m_00d507b0::DAT_01012488, 7, 0, 0, 0);
 }
@@ -13934,7 +13934,7 @@ extern const int DAT_01012650;
 extern InitObj_0113d2e4 DAT_0113d2e4;
 }
 
-void __cdecl InitHkClass_hkxSkinBinding_4()
+void __cdecl InitHkClass_hkxSkinBinding_15()
 {
     f3m_00d50810::DAT_0113d2e4.FUN_009b08a0(&f3m_00d50810::DAT_00e44e00, 0, 0, 0, 0, 0, 0, &f3m_00d50810::DAT_01012650, 4, 0, 0, 0);
 }
@@ -13950,7 +13950,7 @@ extern const int DAT_010126b0;
 extern InitObj_0113d314 DAT_0113d314;
 }
 
-void __cdecl InitHkClass_hkPackfileHeader_4()
+void __cdecl InitHkClass_hkPackfileHeader_15()
 {
     f3m_00d50840::DAT_0113d314.FUN_009b08a0(&f3m_00d50840::DAT_00e44e10, 0, 0, 0, 0, 0, 0, &f3m_00d50840::DAT_010126b0, 11, 0, 0, 0);
 }
@@ -13966,7 +13966,7 @@ extern const int DAT_010127b8;
 extern InitObj_0113d344 DAT_0113d344;
 }
 
-void __cdecl InitHkClass_hkPackfileSectionHeader_4()
+void __cdecl InitHkClass_hkPackfileSectionHeader_15()
 {
     f3m_00d50870::DAT_0113d344.FUN_009b08a0(&f3m_00d50870::DAT_00e44e24, 0, 0, 0, 0, 0, 0, &f3m_00d50870::DAT_010127b8, 9, 0, 0, 0);
 }
@@ -13982,7 +13982,7 @@ extern char DAT_00e564c8;
 extern char DAT_01140bfc;
 extern char DAT_0101d868;
 }
-void __cdecl InitHkClass_hkTyremarksInfo_6() {
+void __cdecl InitHkClass_hkTyremarksInfo_11() {
     f3_00d57740::DAT_01143efc.FUN_009b08a0(&f3_00d57740::DAT_00e564c8, &f3_00d57740::DAT_01140bfc, 0, 0, 0, 0, 0, &f3_00d57740::DAT_0101d868, 3, 0, 0, 0);
 }
 
@@ -13997,7 +13997,7 @@ extern const int DAT_01012890;
 extern InitObj_0113d374 DAT_0113d374;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_4()
+void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_15()
 {
     f3m_00d508a0::DAT_0113d374.FUN_009b08a0(&f3m_00d508a0::DAT_00e31bf0, 0, 0, 0, 0, 0, 0, &f3m_00d508a0::DAT_01012890, 3, 0, 0, 0);
 }
@@ -14013,7 +14013,7 @@ extern const int DAT_010128d8;
 extern InitObj_0113d3a4 DAT_0113d3a4;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainer_4()
+void __cdecl InitHkClass_hkRootLevelContainer_15()
 {
     f3m_00d508d0::DAT_0113d3a4.FUN_009b08a0(&f3m_00d508d0::DAT_00e31c14, 0, 0, 0, 0, 0, 0, &f3m_00d508d0::DAT_010128d8, 1, 0, 0, 0);
 }
@@ -14029,7 +14029,7 @@ extern const int DAT_010128f0;
 extern InitObj_0113d3d4 DAT_0113d3d4;
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_4()
+void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_5()
 {
     f3m_00d50900::DAT_0113d3d4.FUN_009b08a0(&f3m_00d50900::DAT_00e6015c, 0, 0, 0, 0, 0, 0, &f3m_00d50900::DAT_010128f0, 3, 0, 0, 0);
 }
@@ -14045,7 +14045,7 @@ extern const int DAT_01012938;
 extern InitObj_0113d404 DAT_0113d404;
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArray_4()
+void __cdecl InitHkClass_hkVersioningExceptionsArray_5()
 {
     f3m_00d50930::DAT_0113d404.FUN_009b08a0(&f3m_00d50930::DAT_00e6018c, 0, 0, 0, 0, 0, 0, &f3m_00d50930::DAT_01012938, 1, 0, 0, 0);
 }
@@ -14061,7 +14061,7 @@ extern const int DAT_01012998;
 extern InitObj_0113d464 DAT_0113d464;
 }
 
-void __cdecl InitHkClass_hkCdBody_4()
+void __cdecl InitHkClass_hkCdBody_10()
 {
     f3m_00d50990::DAT_0113d464.FUN_009b08a0(&f3m_00d50990::DAT_00e54c64, 0, 0, 0, 0, 0, 0, &f3m_00d50990::DAT_01012998, 4, 0, 0, 0);
 }
@@ -14077,7 +14077,7 @@ extern const int DAT_0113c9b4;
 extern InitObj_0113d554 DAT_0113d554;
 }
 
-void __cdecl InitHkClass_hkCollisionFilter_4()
+void __cdecl InitHkClass_hkCollisionFilter_10()
 {
     f3m_00d50a80::DAT_0113d554.FUN_009b08a0(&f3m_00d50a80::DAT_00e54cd0, &f3m_00d50a80::DAT_0113c9b4, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14093,7 +14093,7 @@ extern const int DAT_0113d584;
 extern InitObj_0113d5e4 DAT_0113d5e4;
 }
 
-void __cdecl InitHkClass_hkDefaultConvexListFilter_4()
+void __cdecl InitHkClass_hkDefaultConvexListFilter_10()
 {
     f3m_00d50b10::DAT_0113d5e4.FUN_009b08a0(&f3m_00d50b10::DAT_00e54d10, &f3m_00d50b10::DAT_0113d584, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14109,7 +14109,7 @@ extern const int DAT_0113d554;
 extern InitObj_0113d674 DAT_0113d674;
 }
 
-void __cdecl InitHkClass_hkNullCollisionFilter_4()
+void __cdecl InitHkClass_hkNullCollisionFilter_10()
 {
     f3m_00d50ba0::DAT_0113d674.FUN_009b08a0(&f3m_00d50ba0::DAT_00e54d54, &f3m_00d50ba0::DAT_0113d554, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14127,7 +14127,7 @@ extern char DAT_01140bfc[];
 extern char DAT_0101d8f8[];
 }
 
-void __cdecl InitHkClass_hkVehicleWheelCollide_6()
+void __cdecl InitHkClass_hkVehicleWheelCollide_11()
 {
     f3m_00d577d0::DAT_01143f8c.FUN_009b08a0(f3m_00d577d0::DAT_00e56510, f3m_00d577d0::DAT_01140bfc, 0, 0, 0, 0, 0, f3m_00d577d0::DAT_0101d8f8, 1, 0, 0, 0);
 }
@@ -14159,7 +14159,7 @@ extern const int DAT_01012d60;
 extern InitObj_0113d974 DAT_0113d974;
 }
 
-void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_4()
+void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_10()
 {
     f3m_00d50ea0::DAT_0113d974.FUN_009b08a0(&f3m_00d50ea0::DAT_00e54e88, 0, 0, 0, 0, 0, 0, &f3m_00d50ea0::DAT_01012d60, 3, 0, 0, 0);
 }
@@ -14175,7 +14175,7 @@ extern const int DAT_01016ce0;
 extern InitObj_0113da04 DAT_0113da04;
 }
 
-void __cdecl InitHkClass_hkExtendedMeshShapeSubpart_4()
+void __cdecl InitHkClass_hkExtendedMeshShapeSubpart_10()
 {
     f3m_00d50f60::DAT_0113da04.FUN_009b08a0(&f3m_00d50f60::DAT_00e54ed4, 0, 0, 0, 0, 0, 0, &f3m_00d50f60::DAT_01016ce0, 8, 0, 0, 0);
 }
@@ -14191,7 +14191,7 @@ extern InitObj_0113dac4 DAT_0113dac4;
 extern const int DAT_0113dbe4;
 }
 
-void __cdecl InitHkClass_hkFastMeshShape_4()
+void __cdecl InitHkClass_hkFastMeshShape_10()
 {
     f3m_00d51030::DAT_0113dac4.FUN_009b08a0(&f3m_00d51030::DAT_00e54f4c, &f3m_00d51030::DAT_0113dbe4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14207,7 +14207,7 @@ extern const int DAT_0113d6d4;
 extern InitObj_0113daf4 DAT_0113daf4;
 }
 
-void __cdecl InitHkClass_hkHeightFieldShape_4()
+void __cdecl InitHkClass_hkHeightFieldShape_10()
 {
     f3m_00d51060::DAT_0113daf4.FUN_009b08a0(&f3m_00d51060::DAT_00e54f5c, &f3m_00d51060::DAT_0113d6d4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14223,7 +14223,7 @@ extern const int DAT_01012fb0;
 extern InitObj_0113db24 DAT_0113db24;
 }
 
-void __cdecl InitHkClass_hkListShapeChildInfo_4()
+void __cdecl InitHkClass_hkListShapeChildInfo_10()
 {
     f3m_00d51090::DAT_0113db24.FUN_009b08a0(&f3m_00d51090::DAT_00e54f70, 0, 0, 0, 0, 0, 0, &f3m_00d51090::DAT_01012fb0, 2, 0, 0, 0);
 }
@@ -14239,7 +14239,7 @@ extern const int DAT_01016e30;
 extern InitObj_0113dbb4 DAT_0113dbb4;
 }
 
-void __cdecl InitHkClass_hkMeshShapeSubpart_4()
+void __cdecl InitHkClass_hkMeshShapeSubpart_10()
 {
     f3m_00d51130::DAT_0113dbb4.FUN_009b08a0(&f3m_00d51130::DAT_00e54fa4, 0, 0, 0, 0, 0, 0, &f3m_00d51130::DAT_01016e30, 13, 0, 0, 0);
 }
@@ -14255,7 +14255,7 @@ extern const int DAT_010130a8;
 extern InitObj_0113dc44 DAT_0113dc44;
 }
 
-void __cdecl InitHkClass_hkMultiRayShapeRay_4()
+void __cdecl InitHkClass_hkMultiRayShapeRay_10()
 {
     f3m_00d511c0::DAT_0113dc44.FUN_009b08a0(&f3m_00d511c0::DAT_00e5500c, 0, 0, 0, 0, 0, 0, &f3m_00d511c0::DAT_010130a8, 2, 0, 0, 0);
 }
@@ -14271,7 +14271,7 @@ extern const int DAT_0113d6d4;
 extern InitObj_0113dcd4 DAT_0113dcd4;
 }
 
-void __cdecl InitHkClass_hkPhantomCallbackShape_4()
+void __cdecl InitHkClass_hkPhantomCallbackShape_10()
 {
     f3m_00d51250::DAT_0113dcd4.FUN_009b08a0(&f3m_00d51250::DAT_00e550b0, &f3m_00d51250::DAT_0113d6d4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14287,7 +14287,7 @@ extern const int DAT_01013228;
 extern InitObj_0113dd64 DAT_0113dd64;
 }
 
-void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_4()
+void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_10()
 {
     f3m_00d512e0::DAT_0113dd64.FUN_009b08a0(&f3m_00d512e0::DAT_00e550f4, 0, 0, 0, 0, 0, 0, &f3m_00d512e0::DAT_01013228, 3, 0, 0, 0);
 }
@@ -14301,7 +14301,7 @@ extern F3Reg_d5acb0 DAT_011472a4;
 extern char DAT_00e55d2c[];
 extern char DAT_01147154[];
 
-void __cdecl InitHkClass_hkThinBoxMotion_6()
+void __cdecl InitHkClass_hkThinBoxMotion_12()
 {
     DAT_011472a4.FUN_009b08a0(DAT_00e55d2c, DAT_01147154, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14317,7 +14317,7 @@ extern const int DAT_0113d884;
 extern InitObj_0113ddc4 DAT_0113ddc4;
 }
 
-void __cdecl InitHkClass_hkSphereShape_4()
+void __cdecl InitHkClass_hkSphereShape_10()
 {
     f3m_00d51340::DAT_0113ddc4.FUN_009b08a0(&f3m_00d51340::DAT_00e55124, &f3m_00d51340::DAT_0113d884, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14333,7 +14333,7 @@ extern const int DAT_0113d6d4;
 extern InitObj_0113ddf4 DAT_0113ddf4;
 }
 
-void __cdecl InitHkClass_hkSphereRepShape_4()
+void __cdecl InitHkClass_hkSphereRepShape_10()
 {
     f3m_00d51370::DAT_0113ddf4.FUN_009b08a0(&f3m_00d51370::DAT_00e55134, &f3m_00d51370::DAT_0113d6d4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14349,7 +14349,7 @@ extern const int DAT_010134b8;
 extern InitObj_0113dfd4 DAT_0113dfd4;
 }
 
-void __cdecl InitHkClass_hkBridgeAtoms_4()
+void __cdecl InitHkClass_hkBridgeAtoms_10()
 {
     f3m_00d51560::DAT_0113dfd4.FUN_009b08a0(&f3m_00d51560::DAT_00e552cc, 0, 0, 0, 0, 0, 0, &f3m_00d51560::DAT_010134b8, 1, 0, 0, 0);
 }
@@ -14365,7 +14365,7 @@ extern const int DAT_0113df74;
 extern InitObj_0113e004 DAT_0113e004;
 }
 
-void __cdecl InitHkClass_hkBallSocketConstraintAtom_4()
+void __cdecl InitHkClass_hkBallSocketConstraintAtom_10()
 {
     f3m_00d51590::DAT_0113e004.FUN_009b08a0(&f3m_00d51590::DAT_00e552fc, &f3m_00d51590::DAT_0113df74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14381,7 +14381,7 @@ extern const int DAT_01013bc8;
 extern InitObj_0113e5a4 DAT_0113e5a4;
 }
 
-void __cdecl InitHkClass_hkPropertyValue_4()
+void __cdecl InitHkClass_hkPropertyValue_10()
 {
     f3m_00d51b60::DAT_0113e5a4.FUN_009b08a0(&f3m_00d51b60::DAT_00e55654, 0, 0, 0, 0, 0, 0, &f3m_00d51b60::DAT_01013bc8, 1, 0, 0, 0);
 }
@@ -14397,7 +14397,7 @@ extern const int DAT_01013be0;
 extern InitObj_0113e5d4 DAT_0113e5d4;
 }
 
-void __cdecl InitHkClass_hkProperty_4()
+void __cdecl InitHkClass_hkProperty_10()
 {
     f3m_00d51b90::DAT_0113e5d4.FUN_009b08a0(&f3m_00d51b90::DAT_00e55664, 0, 0, 0, 0, 0, 0, &f3m_00d51b90::DAT_01013be0, 3, 0, 0, 0);
 }
@@ -14413,7 +14413,7 @@ extern const int DAT_01013cb0;
 extern InitObj_0113e694 DAT_0113e694;
 }
 
-void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_4()
+void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_10()
 {
     f3m_00d51c60::DAT_0113e694.FUN_009b08a0(&f3m_00d51c60::DAT_00e5569c, 0, 0, 0, 0, 0, 0, &f3m_00d51c60::DAT_01013cb0, 2, 0, 0, 0);
 }
@@ -14429,7 +14429,7 @@ extern const int DAT_0113c9b4;
 extern InitObj_0113e7e4 DAT_0113e7e4;
 }
 
-void __cdecl InitHkClass_hkParametricCurve_4()
+void __cdecl InitHkClass_hkParametricCurve_10()
 {
     f3m_00d51db0::DAT_0113e7e4.FUN_009b08a0(&f3m_00d51db0::DAT_00e55770, &f3m_00d51db0::DAT_0113c9b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -14450,7 +14450,7 @@ extern const char DAT_00e44cb8[];
 extern const ClassMember DAT_0100a8c8[];
 }
 
-void __cdecl InitHkClass_hkxVertexFormat_3()
+void __cdecl InitHkClass_hkxVertexFormat_14()
 {
     using namespace ReflectionRegistrationD4C230;
     DAT_01138f4c.FUN_009b08a0(DAT_00e44cb8, 0, 0, 0, 0, 0, 0,
@@ -14473,7 +14473,7 @@ extern const char DAT_00e546fc[];
 extern const ClassMember DAT_0100fdc8[];
 }
 
-void __cdecl InitHkClass_hkAnimationContainer_4()
+void __cdecl InitHkClass_hkAnimationContainer_10()
 {
     using namespace ReflectionRegistrationD4F100;
     DAT_0113bcf4.FUN_009b08a0(DAT_00e546fc, 0, 0, 0, 0, 0, 0,
@@ -14496,7 +14496,7 @@ extern const char DAT_00e31b04[];
 extern const ClassMember DAT_01010ad0[];
 }
 
-void __cdecl InitHkClass_hkbFootIkControlData_4()
+void __cdecl InitHkClass_hkbFootIkControlData_15()
 {
     using namespace ReflectionRegistrationD4F830;
     DAT_0113c3e4.FUN_009b08a0(DAT_00e31b04, 0, 0, 0, 0, 0, 0,
@@ -14519,7 +14519,7 @@ extern const char DAT_00e31bb8[];
 extern const ClassMember DAT_01011de8[];
 }
 
-void __cdecl InitHkClass_hkxNode_4()
+void __cdecl InitHkClass_hkxNode_15()
 {
     using namespace ReflectionRegistrationD50480;
     DAT_0113cf84.FUN_009b08a0(DAT_00e31bb8, 0, 0, 0, 0, 0, 0,
@@ -14565,7 +14565,7 @@ extern const char DAT_00e54728[];
 extern const ClassMember DAT_010175fc[];
 }
 
-void __cdecl InitHkClass_hkAnnotationTrackAnnotation_5()
+void __cdecl InitHkClass_hkAnnotationTrackAnnotation_11()
 {
     using namespace ReflectionRegistrationD53600;
     DAT_0113ff9c.FUN_009b08a0(DAT_00e54728, 0, 0, 0, 0, 0, 0,
@@ -14588,7 +14588,7 @@ extern const char DAT_00e44c60[];
 extern const ClassMember DAT_01019698[];
 }
 
-void __cdecl InitHkClass_hkxTextureFile_5()
+void __cdecl InitHkClass_hkxTextureFile_16()
 {
     using namespace ReflectionRegistrationD549E0;
     DAT_0114128c.FUN_009b08a0(DAT_00e44c60, 0, 0, 0, 0, 0, 0,
@@ -14611,7 +14611,7 @@ extern const char DAT_00e55c50[];
 extern const ClassMember DAT_0101be94[];
 }
 
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_5()
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_11()
 {
     using namespace ReflectionRegistrationD567C0;
     DAT_01142fcc.FUN_009b08a0(DAT_00e55c50, 0, 0, 0, 0, 0, 0,
@@ -14634,7 +14634,7 @@ extern const char DAT_00e435b8[];
 extern const ReflectionClass DAT_01144a84;
 }
 
-void __cdecl InitHkClass_hkbGenerator_6()
+void __cdecl InitHkClass_hkbGenerator_17()
 {
     using namespace ReflectionRegistrationD57D50;
     DAT_011444e4.FUN_009b08a0(DAT_00e435b8, &DAT_01144a84, 0, 0, 0, 0, 0,
@@ -14657,7 +14657,7 @@ extern const char DAT_00e552fc[];
 extern const ReflectionClass DAT_01146164;
 }
 
-void __cdecl InitHkClass_hkBallSocketConstraintAtom_6()
+void __cdecl InitHkClass_hkBallSocketConstraintAtom_12()
 {
     ReflectionRegistrationD59B90::DAT_011461f4.FUN_009b08a0(ReflectionRegistrationD59B90::DAT_00e552fc, &ReflectionRegistrationD59B90::DAT_01146164, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0);
@@ -14674,7 +14674,7 @@ extern char DAT_00e55638;
 extern char DAT_00ffba58;
 extern char DAT_0113138c;
 }
-void __cdecl InitHkClass_hkUnaryAction() {
+void __cdecl InitHkClass_hkUnaryAction_7() {
     f3_00d44200::DAT_0113141c.FUN_009b08a0(&f3_00d44200::DAT_00e55638, &f3_00d44200::DAT_0113138c, 0, 0, 0, 0, 0, &f3_00d44200::DAT_00ffba58, 1, 0, 0, 0);
 }
 
@@ -14689,7 +14689,7 @@ extern char DAT_00e55648;
 extern char DAT_00e61080;
 extern char DAT_00fff4f0;
 }
-void __cdecl InitHkClass_hkMaterial() {
+void __cdecl InitHkClass_hkMaterial_7() {
     f3_00d44240::DAT_0113144c.FUN_009b08a0(&f3_00d44240::DAT_00e55648, 0, 0, 0, 0, &f3_00d44240::DAT_00e61080, 1, &f3_00d44240::DAT_00fff4f0, 3, 0, 0, 0);
 }
 
@@ -14705,7 +14705,7 @@ extern char DAT_00e61138;
 extern char DAT_00ffbad8;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkConstraintData() {
+void __cdecl InitHkClass_hkConstraintData_7() {
     f3_00d442d0::DAT_011314dc.FUN_009b08a0(&f3_00d442d0::DAT_00e55670, &f3_00d442d0::DAT_0112f58c, 0, 0, 0, &f3_00d442d0::DAT_00e61138, 1, &f3_00d442d0::DAT_00ffbad8, 1, 0, 0, 0);
 }
 
@@ -14721,7 +14721,7 @@ extern char DAT_00e61194;
 extern char DAT_00fff538;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkConstraintInstance() {
+void __cdecl InitHkClass_hkConstraintInstance_7() {
     f3_00d44310::DAT_0113150c.FUN_009b08a0(&f3_00d44310::DAT_00e55684, &f3_00d44310::DAT_0112f58c, 0, 0, 0, &f3_00d44310::DAT_00e61194, 3, &f3_00d44310::DAT_00fff538, 9, 0, 0, 0);
 }
 
@@ -14736,7 +14736,7 @@ extern char DAT_00e556c0;
 extern char DAT_00ffbb2c;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkBallAndSocketConstraintData() {
+void __cdecl InitHkClass_hkBallAndSocketConstraintData_7() {
     f3_00d44370::DAT_0113156c.FUN_009b08a0(&f3_00d44370::DAT_00e556c0, &f3_00d44370::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d44370::DAT_00ffbb2c, 1, 0, 0, 0);
 }
 
@@ -14751,7 +14751,7 @@ extern char DAT_00e556fc;
 extern char DAT_00ffbb90;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkHingeConstraintData() {
+void __cdecl InitHkClass_hkHingeConstraintData_7() {
     f3_00d443d0::DAT_011315cc.FUN_009b08a0(&f3_00d443d0::DAT_00e556fc, &f3_00d443d0::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d443d0::DAT_00ffbb90, 1, 0, 0, 0);
 }
 
@@ -14766,7 +14766,7 @@ extern char DAT_00e55714;
 extern char DAT_00e61204;
 extern char DAT_00ffbbb0;
 }
-void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms() {
+void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_7() {
     f3_00d44400::DAT_011315fc.FUN_009b08a0(&f3_00d44400::DAT_00e55714, 0, 0, 0, 0, &f3_00d44400::DAT_00e61204, 1, &f3_00d44400::DAT_00ffbbb0, 6, 0, 0, 0);
 }
 
@@ -14781,7 +14781,7 @@ extern char DAT_00e55738;
 extern char DAT_00ffbc40;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkLimitedHingeConstraintData() {
+void __cdecl InitHkClass_hkLimitedHingeConstraintData_7() {
     f3_00d44430::DAT_0113162c.FUN_009b08a0(&f3_00d44430::DAT_00e55738, &f3_00d44430::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d44430::DAT_00ffbc40, 1, 0, 0, 0);
 }
 
@@ -14796,7 +14796,7 @@ extern char DAT_00e55758;
 extern char DAT_00ffbc58;
 extern char DAT_0113168c;
 }
-void __cdecl InitHkClass_hkLinearParametricCurve() {
+void __cdecl InitHkClass_hkLinearParametricCurve_7() {
     f3_00d44460::DAT_0113165c.FUN_009b08a0(&f3_00d44460::DAT_00e55758, &f3_00d44460::DAT_0113168c, 0, 0, 0, 0, 0, &f3_00d44460::DAT_00ffbc58, 5, 0, 0, 0);
 }
 
@@ -14812,7 +14812,7 @@ extern char DAT_00e61240;
 extern char DAT_00fff610;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkPointToPathConstraintData() {
+void __cdecl InitHkClass_hkPointToPathConstraintData_7() {
     f3_00d444d0::DAT_011316bc.FUN_009b08a0(&f3_00d444d0::DAT_00e55784, &f3_00d444d0::DAT_011314dc, 0, 0, 0, &f3_00d444d0::DAT_00e61240, 1, &f3_00d444d0::DAT_00fff610, 5, 0, 0, 0);
 }
 
@@ -14827,7 +14827,7 @@ extern char DAT_00e557c4;
 extern char DAT_00ffbd00;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkPointToPlaneConstraintData() {
+void __cdecl InitHkClass_hkPointToPlaneConstraintData_7() {
     f3_00d44530::DAT_0113171c.FUN_009b08a0(&f3_00d44530::DAT_00e557c4, &f3_00d44530::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d44530::DAT_00ffbd00, 1, 0, 0, 0);
 }
 
@@ -14842,7 +14842,7 @@ extern char DAT_00e557e4;
 extern char DAT_00e61264;
 extern char DAT_00ffbd20;
 }
-void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms() {
+void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_7() {
     f3_00d44560::DAT_0113174c.FUN_009b08a0(&f3_00d44560::DAT_00e557e4, 0, 0, 0, 0, &f3_00d44560::DAT_00e61264, 1, &f3_00d44560::DAT_00ffbd20, 7, 0, 0, 0);
 }
 
@@ -14857,7 +14857,7 @@ extern char DAT_00e55804;
 extern char DAT_00ffbdc8;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkPrismaticConstraintData() {
+void __cdecl InitHkClass_hkPrismaticConstraintData_7() {
     f3_00d44590::DAT_0113177c.FUN_009b08a0(&f3_00d44590::DAT_00e55804, &f3_00d44590::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d44590::DAT_00ffbdc8, 1, 0, 0, 0);
 }
 
@@ -14872,7 +14872,7 @@ extern char DAT_00e5587c;
 extern char DAT_00ffbe10;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkStiffSpringConstraintData() {
+void __cdecl InitHkClass_hkStiffSpringConstraintData_7() {
     f3_00d445f0::DAT_011317dc.FUN_009b08a0(&f3_00d445f0::DAT_00e5587c, &f3_00d445f0::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d445f0::DAT_00ffbe10, 1, 0, 0, 0);
 }
 
@@ -14887,7 +14887,7 @@ extern char DAT_00e55898;
 extern char DAT_00e61298;
 extern char DAT_00ffbe28;
 }
-void __cdecl InitHkClass_hkWheelConstraintDataAtoms() {
+void __cdecl InitHkClass_hkWheelConstraintDataAtoms_7() {
     f3_00d44620::DAT_0113180c.FUN_009b08a0(&f3_00d44620::DAT_00e55898, 0, 0, 0, 0, &f3_00d44620::DAT_00e61298, 1, &f3_00d44620::DAT_00ffbe28, 7, 0, 0, 0);
 }
 
@@ -14902,7 +14902,7 @@ extern char DAT_00e558b4;
 extern char DAT_00ffbed0;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkWheelConstraintData() {
+void __cdecl InitHkClass_hkWheelConstraintData_7() {
     f3_00d44650::DAT_0113183c.FUN_009b08a0(&f3_00d44650::DAT_00e558b4, &f3_00d44650::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d44650::DAT_00ffbed0, 3, 0, 0, 0);
 }
 
@@ -14917,7 +14917,7 @@ extern char DAT_00e558cc;
 extern char DAT_00ffbf18;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkBreakableConstraintData() {
+void __cdecl InitHkClass_hkBreakableConstraintData_7() {
     f3_00d44680::DAT_0113186c.FUN_009b08a0(&f3_00d44680::DAT_00e558cc, &f3_00d44680::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d44680::DAT_00ffbf18, 8, 0, 0, 0);
 }
 
@@ -14932,7 +14932,7 @@ extern char DAT_00e55900;
 extern char DAT_00ffbfd8;
 extern char DAT_0113150c;
 }
-void __cdecl InitHkClass_hkConstraintChainInstance() {
+void __cdecl InitHkClass_hkConstraintChainInstance_7() {
     f3_00d446e0::DAT_011318cc.FUN_009b08a0(&f3_00d446e0::DAT_00e55900, &f3_00d446e0::DAT_0113150c, 0, 0, 0, 0, 0, &f3_00d446e0::DAT_00ffbfd8, 2, 0, 0, 0);
 }
 
@@ -14947,7 +14947,7 @@ extern char DAT_00e5591c;
 extern char DAT_00ffc008;
 extern char DAT_0113138c;
 }
-void __cdecl InitHkClass_hkConstraintChainInstanceAction() {
+void __cdecl InitHkClass_hkConstraintChainInstanceAction_7() {
     f3_00d44710::DAT_011318fc.FUN_009b08a0(&f3_00d44710::DAT_00e5591c, &f3_00d44710::DAT_0113138c, 0, 0, 0, 0, 0, &f3_00d44710::DAT_00ffc008, 1, 0, 0, 0);
 }
 
@@ -14962,7 +14962,7 @@ extern char DAT_00e55960;
 extern char DAT_00ffc050;
 extern char DAT_0113189c;
 }
-void __cdecl InitHkClass_hkBallSocketChainData() {
+void __cdecl InitHkClass_hkBallSocketChainData_7() {
     f3_00d44770::DAT_0113195c.FUN_009b08a0(&f3_00d44770::DAT_00e55960, &f3_00d44770::DAT_0113189c, 0, 0, 0, 0, 0, &f3_00d44770::DAT_00ffc050, 6, 0, 0, 0);
 }
 
@@ -14977,7 +14977,7 @@ extern char DAT_00e55978;
 extern char DAT_00e612c4;
 extern char DAT_00ffc0e8;
 }
-void __cdecl InitHkClass_hkHingeLimitsDataAtoms() {
+void __cdecl InitHkClass_hkHingeLimitsDataAtoms_7() {
     f3_00d447a0::DAT_0113198c.FUN_009b08a0(&f3_00d447a0::DAT_00e55978, 0, 0, 0, 0, &f3_00d447a0::DAT_00e612c4, 1, &f3_00d447a0::DAT_00ffc0e8, 3, 0, 0, 0);
 }
 
@@ -14992,7 +14992,7 @@ extern char DAT_00e55990;
 extern char DAT_00ffc130;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkHingeLimitsData() {
+void __cdecl InitHkClass_hkHingeLimitsData_7() {
     f3_00d447d0::DAT_011319bc.FUN_009b08a0(&f3_00d447d0::DAT_00e55990, &f3_00d447d0::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d447d0::DAT_00ffc130, 1, 0, 0, 0);
 }
 
@@ -15008,7 +15008,7 @@ extern char DAT_00e612d8;
 extern char DAT_00ffc1d8;
 extern char DAT_0113189c;
 }
-void __cdecl InitHkClass_hkPoweredChainData() {
+void __cdecl InitHkClass_hkPoweredChainData_7() {
     f3_00d44830::DAT_01131a1c.FUN_009b08a0(&f3_00d44830::DAT_00e559c8, &f3_00d44830::DAT_0113189c, 0, 0, 0, 0, 0, &f3_00d44830::DAT_00ffc1d8, 9, &f3_00d44830::DAT_00e612d8, 0, 0);
 }
 
@@ -15023,7 +15023,7 @@ extern char DAT_00e55a34;
 extern char DAT_00ffc2f8;
 extern char DAT_0113189c;
 }
-void __cdecl InitHkClass_hkStiffSpringChainData() {
+void __cdecl InitHkClass_hkStiffSpringChainData_7() {
     f3_00d44890::DAT_01131a7c.FUN_009b08a0(&f3_00d44890::DAT_00e55a34, &f3_00d44890::DAT_0113189c, 0, 0, 0, 0, 0, &f3_00d44890::DAT_00ffc2f8, 5, 0, 0, 0);
 }
 
@@ -15038,7 +15038,7 @@ extern char DAT_00e55a4c;
 extern char DAT_00ffc370;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkGenericConstraintData() {
+void __cdecl InitHkClass_hkGenericConstraintData_7() {
     f3_00d448c0::DAT_01131aac.FUN_009b08a0(&f3_00d448c0::DAT_00e55a4c, &f3_00d448c0::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d448c0::DAT_00ffc370, 2, 0, 0, 0);
 }
 
@@ -15053,7 +15053,7 @@ extern char DAT_00e55ab0;
 extern char DAT_00ffc478;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkMalleableConstraintData() {
+void __cdecl InitHkClass_hkMalleableConstraintData_7() {
     f3_00d44950::DAT_01131b3c.FUN_009b08a0(&f3_00d44950::DAT_00e55ab0, &f3_00d44950::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d44950::DAT_00ffc478, 3, 0, 0, 0);
 }
 
@@ -15069,7 +15069,7 @@ extern char DAT_00e6133c;
 extern char DAT_00fff688;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkConstraintMotor() {
+void __cdecl InitHkClass_hkConstraintMotor_7() {
     f3_00d44990::DAT_01131b6c.FUN_009b08a0(&f3_00d44990::DAT_00e55acc, &f3_00d44990::DAT_0112f58c, 0, 0, 0, &f3_00d44990::DAT_00e6133c, 1, &f3_00d44990::DAT_00fff688, 1, 0, 0, 0);
 }
 
@@ -15084,7 +15084,7 @@ extern char DAT_00e55ae0;
 extern char DAT_00ffc4c0;
 extern char DAT_01131b6c;
 }
-void __cdecl InitHkClass_hkLimitedForceConstraintMotor() {
+void __cdecl InitHkClass_hkLimitedForceConstraintMotor_7() {
     f3_00d449c0::DAT_01131b9c.FUN_009b08a0(&f3_00d449c0::DAT_00e55ae0, &f3_00d449c0::DAT_01131b6c, 0, 0, 0, 0, 0, &f3_00d449c0::DAT_00ffc4c0, 2, 0, 0, 0);
 }
 
@@ -15100,7 +15100,7 @@ extern char DAT_00e61378;
 extern char DAT_00fff6a0;
 extern char DAT_01131b9c;
 }
-void __cdecl InitHkClass_hkCallbackConstraintMotor() {
+void __cdecl InitHkClass_hkCallbackConstraintMotor_7() {
     f3_00d44a00::DAT_01131bcc.FUN_009b08a0(&f3_00d44a00::DAT_00e55b00, &f3_00d44a00::DAT_01131b9c, 0, 0, 0, &f3_00d44a00::DAT_00e61378, 1, &f3_00d44a00::DAT_00fff6a0, 5, 0, 0, 0);
 }
 
@@ -15115,7 +15115,7 @@ extern char DAT_00e55b1c;
 extern char DAT_00ffc4f8;
 extern char DAT_01131b9c;
 }
-void __cdecl InitHkClass_hkPositionConstraintMotor() {
+void __cdecl InitHkClass_hkPositionConstraintMotor_7() {
     f3_00d44a30::DAT_01131bfc.FUN_009b08a0(&f3_00d44a30::DAT_00e55b1c, &f3_00d44a30::DAT_01131b9c, 0, 0, 0, 0, 0, &f3_00d44a30::DAT_00ffc4f8, 4, 0, 0, 0);
 }
 
@@ -15130,7 +15130,7 @@ extern char DAT_00e55b38;
 extern char DAT_00ffc558;
 extern char DAT_01131b9c;
 }
-void __cdecl InitHkClass_hkSpringDamperConstraintMotor() {
+void __cdecl InitHkClass_hkSpringDamperConstraintMotor_7() {
     f3_00d44a60::DAT_01131c2c.FUN_009b08a0(&f3_00d44a60::DAT_00e55b38, &f3_00d44a60::DAT_01131b9c, 0, 0, 0, 0, 0, &f3_00d44a60::DAT_00ffc558, 2, 0, 0, 0);
 }
 
@@ -15145,7 +15145,7 @@ extern char DAT_00e55b58;
 extern char DAT_00ffc588;
 extern char DAT_01131b9c;
 }
-void __cdecl InitHkClass_hkVelocityConstraintMotor() {
+void __cdecl InitHkClass_hkVelocityConstraintMotor_7() {
     f3_00d44a90::DAT_01131c5c.FUN_009b08a0(&f3_00d44a90::DAT_00e55b58, &f3_00d44a90::DAT_01131b9c, 0, 0, 0, 0, 0, &f3_00d44a90::DAT_00ffc588, 3, 0, 0, 0);
 }
 
@@ -15160,7 +15160,7 @@ extern char DAT_00e55b90;
 extern char DAT_00ffc600;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkPulleyConstraintData() {
+void __cdecl InitHkClass_hkPulleyConstraintData_7() {
     f3_00d44af0::DAT_01131cbc.FUN_009b08a0(&f3_00d44af0::DAT_00e55b90, &f3_00d44af0::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d44af0::DAT_00ffc600, 1, 0, 0, 0);
 }
 
@@ -15177,7 +15177,7 @@ extern char DAT_00e613c0;
 extern char DAT_00ffc660;
 extern char DAT_0113219c;
 }
-void __cdecl InitHkClass_hkEntity() {
+void __cdecl InitHkClass_hkEntity_7() {
     f3_00d44b90::DAT_01131d4c.FUN_009b08a0(&f3_00d44b90::DAT_00e55bf0, &f3_00d44b90::DAT_0113219c, 0, 0, 0, &f3_00d44b90::DAT_00e613ac, 1, &f3_00d44b90::DAT_00ffc660, 17, &f3_00d44b90::DAT_00e613c0, 0, 0);
 }
 
@@ -15192,7 +15192,7 @@ extern char DAT_00e55c38;
 extern char DAT_00e61428;
 extern char DAT_01131d7c;
 }
-void __cdecl InitHkClass_hkRigidBodyDeactivator() {
+void __cdecl InitHkClass_hkRigidBodyDeactivator_7() {
     f3_00d44c60::DAT_01131e0c.FUN_009b08a0(&f3_00d44c60::DAT_00e55c38, &f3_00d44c60::DAT_01131d7c, 0, 0, 0, &f3_00d44c60::DAT_00e61428, 1, 0, 0, 0, 0, 0);
 }
 
@@ -15207,7 +15207,7 @@ extern char DAT_00e55c74;
 extern char DAT_00ffc830;
 extern char DAT_01131e0c;
 }
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator() {
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_7() {
     f3_00d44cc0::DAT_01131e6c.FUN_009b08a0(&f3_00d44cc0::DAT_00e55c74, &f3_00d44cc0::DAT_01131e0c, 0, 0, 0, 0, 0, &f3_00d44cc0::DAT_00ffc830, 7, 0, 0, 0);
 }
 
@@ -15223,7 +15223,7 @@ extern char DAT_00e61490;
 extern char DAT_00fff778;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkMotion() {
+void __cdecl InitHkClass_hkMotion_7() {
     f3_00d44d00::DAT_01131e9c.FUN_009b08a0(&f3_00d44d00::DAT_00e55c94, &f3_00d44d00::DAT_0112f58c, 0, 0, 0, &f3_00d44d00::DAT_00e61490, 1, &f3_00d44d00::DAT_00fff778, 8, 0, 0, 0);
 }
 
@@ -15238,7 +15238,7 @@ extern char DAT_00e55cc0;
 extern char DAT_00ffc8d8;
 extern char DAT_01131e9c;
 }
-void __cdecl InitHkClass_hkKeyframedRigidMotion() {
+void __cdecl InitHkClass_hkKeyframedRigidMotion_7() {
     f3_00d44d90::DAT_01131f2c.FUN_009b08a0(&f3_00d44d90::DAT_00e55cc0, &f3_00d44d90::DAT_01131e9c, 0, 0, 0, 0, 0, &f3_00d44d90::DAT_00ffc8d8, 2, 0, 0, 0);
 }
 
@@ -15253,7 +15253,7 @@ extern char DAT_00e55d3c;
 extern char DAT_00ffc908;
 extern char DAT_011320ac;
 }
-void __cdecl InitHkClass_hkAabbPhantom_2() {
+void __cdecl InitHkClass_hkAabbPhantom_7() {
     f3_00d44eb0::DAT_0113204c.FUN_009b08a0(&f3_00d44eb0::DAT_00e55d3c, &f3_00d44eb0::DAT_011320ac, 0, 0, 0, 0, 0, &f3_00d44eb0::DAT_00ffc908, 2, 0, 0, 0);
 }
 
@@ -15268,7 +15268,7 @@ extern char DAT_00e55d4c;
 extern char DAT_00ffc938;
 extern char DAT_011320dc;
 }
-void __cdecl InitHkClass_hkCachingShapePhantom_2() {
+void __cdecl InitHkClass_hkCachingShapePhantom_7() {
     f3_00d44ee0::DAT_0113207c.FUN_009b08a0(&f3_00d44ee0::DAT_00e55d4c, &f3_00d44ee0::DAT_011320dc, 0, 0, 0, 0, 0, &f3_00d44ee0::DAT_00ffc938, 1, 0, 0, 0);
 }
 
@@ -15283,7 +15283,7 @@ extern char DAT_00e55d64;
 extern char DAT_00ffc950;
 extern char DAT_0113219c;
 }
-void __cdecl InitHkClass_hkPhantom_2() {
+void __cdecl InitHkClass_hkPhantom_7() {
     f3_00d44f10::DAT_011320ac.FUN_009b08a0(&f3_00d44f10::DAT_00e55d64, &f3_00d44f10::DAT_0113219c, 0, 0, 0, 0, 0, &f3_00d44f10::DAT_00ffc950, 2, 0, 0, 0);
 }
 
@@ -15298,7 +15298,7 @@ extern char DAT_00e55d70;
 extern char DAT_00ffc980;
 extern char DAT_011320ac;
 }
-void __cdecl InitHkClass_hkShapePhantom_2() {
+void __cdecl InitHkClass_hkShapePhantom_7() {
     f3_00d44f40::DAT_011320dc.FUN_009b08a0(&f3_00d44f40::DAT_00e55d70, &f3_00d44f40::DAT_011320ac, 0, 0, 0, 0, 0, &f3_00d44f40::DAT_00ffc980, 1, 0, 0, 0);
 }
 
@@ -15313,7 +15313,7 @@ extern char DAT_00e55d80;
 extern char DAT_00ffc998;
 extern char DAT_011320dc;
 }
-void __cdecl InitHkClass_hkSimpleShapePhantom_2() {
+void __cdecl InitHkClass_hkSimpleShapePhantom_7() {
     f3_00d44f70::DAT_0113210c.FUN_009b08a0(&f3_00d44f70::DAT_00e55d80, &f3_00d44f70::DAT_011320dc, 0, 0, 0, 0, 0, &f3_00d44f70::DAT_00ffc998, 1, 0, 0, 0);
 }
 
@@ -15329,7 +15329,7 @@ extern char DAT_00e614a4;
 extern char DAT_00ffc9b0;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkPhysicsSystem_2() {
+void __cdecl InitHkClass_hkPhysicsSystem_7() {
     f3_00d44fa0::DAT_0113213c.FUN_009b08a0(&f3_00d44fa0::DAT_00e55d98, &f3_00d44fa0::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d44fa0::DAT_00ffc9b0, 7, &f3_00d44fa0::DAT_00e614a4, 0, 0);
 }
 
@@ -15346,7 +15346,7 @@ extern char DAT_00e615c8;
 extern char DAT_00fff838;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkWorldCinfo_2() {
+void __cdecl InitHkClass_hkWorldCinfo_7() {
     f3_00d45000::DAT_0113216c.FUN_009b08a0(&f3_00d45000::DAT_00e55dc4, &f3_00d45000::DAT_0112f58c, 0, 0, 0, &f3_00d45000::DAT_00e61578, 4, &f3_00d45000::DAT_00fff838, 39, &f3_00d45000::DAT_00e615c8, 0, 0);
 }
 
@@ -15362,7 +15362,7 @@ extern char DAT_00e616f0;
 extern char DAT_00ffca70;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkWorldObject_2() {
+void __cdecl InitHkClass_hkWorldObject_7() {
     f3_00d45040::DAT_0113219c.FUN_009b08a0(&f3_00d45040::DAT_00e55dd4, &f3_00d45040::DAT_0112f58c, 0, 0, 0, &f3_00d45040::DAT_00e616f0, 1, &f3_00d45040::DAT_00ffca70, 6, 0, 0, 0);
 }
 
@@ -15377,7 +15377,7 @@ extern char DAT_00e55de4;
 extern char DAT_00ffcb00;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkWorldMemoryWatchDog_2() {
+void __cdecl InitHkClass_hkWorldMemoryWatchDog_7() {
     f3_00d45070::DAT_011321cc.FUN_009b08a0(&f3_00d45070::DAT_00e55de4, &f3_00d45070::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d45070::DAT_00ffcb00, 1, 0, 0, 0);
 }
 
@@ -15392,7 +15392,7 @@ extern char DAT_00e55e0c;
 extern char DAT_00ffcb18;
 extern char DAT_011301ec;
 }
-void __cdecl InitHkClass_hkLinkedCollidable_2() {
+void __cdecl InitHkClass_hkLinkedCollidable_7() {
     f3_00d450a0::DAT_011321fc.FUN_009b08a0(&f3_00d450a0::DAT_00e55e0c, &f3_00d450a0::DAT_011301ec, 0, 0, 0, 0, 0, &f3_00d450a0::DAT_00ffcb18, 1, 0, 0, 0);
 }
 
@@ -15407,7 +15407,7 @@ extern char DAT_00e55e34;
 extern char DAT_00ffcb48;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkConvexPieceStreamData_2() {
+void __cdecl InitHkClass_hkConvexPieceStreamData_7() {
     f3_00d45100::DAT_0113225c.FUN_009b08a0(&f3_00d45100::DAT_00e55e34, &f3_00d45100::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d45100::DAT_00ffcb48, 3, 0, 0, 0);
 }
 
@@ -15422,7 +15422,7 @@ extern char DAT_00e55e7c;
 extern char DAT_00ffcbd8;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkMoppCode_2() {
+void __cdecl InitHkClass_hkMoppCode_7() {
     f3_00d45190::DAT_011322ec.FUN_009b08a0(&f3_00d45190::DAT_00e55e7c, &f3_00d45190::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d45190::DAT_00ffcbd8, 2, 0, 0, 0);
 }
 
@@ -15437,7 +15437,7 @@ extern char DAT_00e55820;
 extern char DAT_00e61748;
 extern char DAT_00ffcc10;
 }
-void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_2() {
+void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_7() {
     f3_00d451f0::DAT_0113234c.FUN_009b08a0(&f3_00d451f0::DAT_00e55820, 0, 0, 0, 0, &f3_00d451f0::DAT_00e61748, 1, &f3_00d451f0::DAT_00ffcc10, 7, 0, 0, 0);
 }
 
@@ -15453,7 +15453,7 @@ extern char DAT_00e6171c;
 extern char DAT_00ffccb8;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkRagdollConstraintData_2() {
+void __cdecl InitHkClass_hkRagdollConstraintData_7() {
     f3_00d45220::DAT_0113237c.FUN_009b08a0(&f3_00d45220::DAT_00e55840, &f3_00d45220::DAT_011314dc, 0, 0, 0, &f3_00d45220::DAT_00e6171c, 1, &f3_00d45220::DAT_00ffccb8, 1, 0, 0, 0);
 }
 
@@ -15468,7 +15468,7 @@ extern char DAT_00e559dc;
 extern char DAT_00e61774;
 extern char DAT_00ffccd0;
 }
-void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_2() {
+void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_7() {
     f3_00d45250::DAT_011323ac.FUN_009b08a0(&f3_00d45250::DAT_00e559dc, 0, 0, 0, 0, &f3_00d45250::DAT_00e61774, 1, &f3_00d45250::DAT_00ffccd0, 4, 0, 0, 0);
 }
 
@@ -15483,7 +15483,7 @@ extern char DAT_00e559f8;
 extern char DAT_00ffcd30;
 extern char DAT_011314dc;
 }
-void __cdecl InitHkClass_hkRagdollLimitsData_2() {
+void __cdecl InitHkClass_hkRagdollLimitsData_7() {
     f3_00d45280::DAT_011323dc.FUN_009b08a0(&f3_00d45280::DAT_00e559f8, &f3_00d45280::DAT_011314dc, 0, 0, 0, 0, 0, &f3_00d45280::DAT_00ffcd30, 1, 0, 0, 0);
 }
 
@@ -15498,7 +15498,7 @@ extern char DAT_00e55e88;
 extern char DAT_00ffcd48;
 extern char DAT_011313ec;
 }
-void __cdecl InitHkClass_hkAngularDashpotAction_2() {
+void __cdecl InitHkClass_hkAngularDashpotAction_7() {
     f3_00d452b0::DAT_0113240c.FUN_009b08a0(&f3_00d452b0::DAT_00e55e88, &f3_00d452b0::DAT_011313ec, 0, 0, 0, 0, 0, &f3_00d452b0::DAT_00ffcd48, 3, 0, 0, 0);
 }
 
@@ -15513,7 +15513,7 @@ extern char DAT_00e55ea0;
 extern char DAT_00ffcd90;
 extern char DAT_011313ec;
 }
-void __cdecl InitHkClass_hkDashpotAction_2() {
+void __cdecl InitHkClass_hkDashpotAction_7() {
     f3_00d452e0::DAT_0113243c.FUN_009b08a0(&f3_00d452e0::DAT_00e55ea0, &f3_00d452e0::DAT_011313ec, 0, 0, 0, 0, 0, &f3_00d452e0::DAT_00ffcd90, 4, 0, 0, 0);
 }
 
@@ -15528,7 +15528,7 @@ extern char DAT_00e55eb0;
 extern char DAT_00ffcdf0;
 extern char DAT_0113141c;
 }
-void __cdecl InitHkClass_hkMotorAction_2() {
+void __cdecl InitHkClass_hkMotorAction_7() {
     f3_00d45310::DAT_0113246c.FUN_009b08a0(&f3_00d45310::DAT_00e55eb0, &f3_00d45310::DAT_0113141c, 0, 0, 0, 0, 0, &f3_00d45310::DAT_00ffcdf0, 4, 0, 0, 0);
 }
 
@@ -15543,7 +15543,7 @@ extern char DAT_00e55ec0;
 extern char DAT_00ffce50;
 extern char DAT_0113141c;
 }
-void __cdecl InitHkClass_hkReorientAction_2() {
+void __cdecl InitHkClass_hkReorientAction_7() {
     f3_00d45340::DAT_0113249c.FUN_009b08a0(&f3_00d45340::DAT_00e55ec0, &f3_00d45340::DAT_0113141c, 0, 0, 0, 0, 0, &f3_00d45340::DAT_00ffce50, 4, 0, 0, 0);
 }
 
@@ -15558,7 +15558,7 @@ extern char DAT_00e55ed4;
 extern char DAT_00ffceb0;
 extern char DAT_011313ec;
 }
-void __cdecl InitHkClass_hkSpringAction_2() {
+void __cdecl InitHkClass_hkSpringAction_7() {
     f3_00d45370::DAT_011324cc.FUN_009b08a0(&f3_00d45370::DAT_00e55ed4, &f3_00d45370::DAT_011313ec, 0, 0, 0, 0, 0, &f3_00d45370::DAT_00ffceb0, 8, 0, 0, 0);
 }
 
@@ -15573,7 +15573,7 @@ extern char DAT_00e55ee4;
 extern char DAT_00e61788;
 extern char DAT_00ffcf70;
 }
-void __cdecl InitHkClass_hkCharacterProxyCinfo_2() {
+void __cdecl InitHkClass_hkCharacterProxyCinfo_7() {
     f3_00d453a0::DAT_011324fc.FUN_009b08a0(&f3_00d453a0::DAT_00e55ee4, 0, 0, 0, 0, 0, 0, &f3_00d453a0::DAT_00ffcf70, 19, &f3_00d453a0::DAT_00e61788, 0, 0);
 }
 
@@ -15588,7 +15588,7 @@ extern char DAT_00e55efc;
 extern char DAT_00ffd138;
 extern char DAT_011302ac;
 }
-void __cdecl InitHkClass_hkConstrainedSystemFilter_2() {
+void __cdecl InitHkClass_hkConstrainedSystemFilter_7() {
     f3_00d453d0::DAT_0113252c.FUN_009b08a0(&f3_00d453d0::DAT_00e55efc, &f3_00d453d0::DAT_011302ac, 0, 0, 1, 0, 0, &f3_00d453d0::DAT_00ffd138, 1, 0, 0, 0);
 }
 
@@ -15603,7 +15603,7 @@ extern char DAT_00e55f18;
 extern char DAT_00ffd150;
 extern char DAT_011302ac;
 }
-void __cdecl InitHkClass_hkDisableEntityCollisionFilter_2() {
+void __cdecl InitHkClass_hkDisableEntityCollisionFilter_7() {
     f3_00d45400::DAT_0113255c.FUN_009b08a0(&f3_00d45400::DAT_00e55f18, &f3_00d45400::DAT_011302ac, 0, 0, 1, 0, 0, &f3_00d45400::DAT_00ffd150, 1, 0, 0, 0);
 }
 
@@ -15618,7 +15618,7 @@ extern char DAT_00e55f38;
 extern char DAT_00ffd168;
 extern char DAT_011302ac;
 }
-void __cdecl InitHkClass_hkGroupCollisionFilter_2() {
+void __cdecl InitHkClass_hkGroupCollisionFilter_7() {
     f3_00d45430::DAT_0113258c.FUN_009b08a0(&f3_00d45430::DAT_00e55f38, &f3_00d45430::DAT_011302ac, 0, 0, 0, 0, 0, &f3_00d45430::DAT_00ffd168, 2, 0, 0, 0);
 }
 
@@ -15633,7 +15633,7 @@ extern char DAT_00e55fd0;
 extern char DAT_00ffd258;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkPoweredChainMapper_2() {
+void __cdecl InitHkClass_hkPoweredChainMapper_7() {
     f3_00d45520::DAT_0113267c.FUN_009b08a0(&f3_00d45520::DAT_00e55fd0, &f3_00d45520::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d45520::DAT_00ffd258, 3, 0, 0, 0);
 }
 
@@ -15648,7 +15648,7 @@ extern char DAT_00e5607c;
 extern char DAT_00ffd2a0;
 extern char DAT_0113141c;
 }
-void __cdecl InitHkClass_hkMouseSpringAction_2() {
+void __cdecl InitHkClass_hkMouseSpringAction_7() {
     f3_00d45550::DAT_011326ac.FUN_009b08a0(&f3_00d45550::DAT_00e5607c, &f3_00d45550::DAT_0113141c, 0, 0, 0, 0, 0, &f3_00d45550::DAT_00ffd2a0, 6, 0, 0, 0);
 }
 
@@ -15663,7 +15663,7 @@ extern char DAT_00e560e4;
 extern char DAT_00ffd3d8;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkPhysicsData_2() {
+void __cdecl InitHkClass_hkPhysicsData_7() {
     f3_00d45610::DAT_0113276c.FUN_009b08a0(&f3_00d45610::DAT_00e560e4, &f3_00d45610::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d45610::DAT_00ffd3d8, 2, 0, 0, 0);
 }
 
@@ -15678,7 +15678,7 @@ extern char DAT_00e560f4;
 extern char DAT_00ffd408;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkSerializedDisplayMarker_2() {
+void __cdecl InitHkClass_hkSerializedDisplayMarker_7() {
     f3_00d45640::DAT_0113279c.FUN_009b08a0(&f3_00d45640::DAT_00e560f4, &f3_00d45640::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d45640::DAT_00ffd408, 1, 0, 0, 0);
 }
 
@@ -15693,7 +15693,7 @@ extern char DAT_00e56110;
 extern char DAT_00ffd420;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkSerializedDisplayMarkerList_2() {
+void __cdecl InitHkClass_hkSerializedDisplayMarkerList_7() {
     f3_00d45670::DAT_011327cc.FUN_009b08a0(&f3_00d45670::DAT_00e56110, &f3_00d45670::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d45670::DAT_00ffd420, 1, 0, 0, 0);
 }
 
@@ -15708,7 +15708,7 @@ extern char DAT_00e56164;
 extern char DAT_00ffd468;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_2() {
+void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_7() {
     f3_00d456d0::DAT_0113282c.FUN_009b08a0(&f3_00d456d0::DAT_00e56164, &f3_00d456d0::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d456d0::DAT_00ffd468, 1, 0, 0, 0);
 }
 
@@ -15723,7 +15723,7 @@ extern char DAT_00e561a8;
 extern char DAT_00ffd570;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkVehicleData_2() {
+void __cdecl InitHkClass_hkVehicleData_7() {
     f3_00d45730::DAT_0113288c.FUN_009b08a0(&f3_00d45730::DAT_00e561a8, &f3_00d45730::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d45730::DAT_00ffd570, 18, 0, 0, 0);
 }
 
@@ -15738,7 +15738,7 @@ extern char DAT_00e561d4;
 extern char DAT_00ffd8b8;
 extern char DAT_0113141c;
 }
-void __cdecl InitHkClass_hkVehicleInstance_2() {
+void __cdecl InitHkClass_hkVehicleInstance_7() {
     f3_00d45790::DAT_011328ec.FUN_009b08a0(&f3_00d45790::DAT_00e561d4, &f3_00d45790::DAT_0113141c, 0, 0, 0, 0, 0, &f3_00d45790::DAT_00ffd8b8, 25, 0, 0, 0);
 }
 
@@ -15753,7 +15753,7 @@ extern char DAT_00e56200;
 extern char DAT_00ffdb10;
 extern char DAT_0113291c;
 }
-void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_2() {
+void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_7() {
     f3_00d457f0::DAT_0113294c.FUN_009b08a0(&f3_00d457f0::DAT_00e56200, &f3_00d457f0::DAT_0113291c, 0, 0, 0, 0, 0, &f3_00d457f0::DAT_00ffdb10, 5, 0, 0, 0);
 }
 
@@ -15768,7 +15768,7 @@ extern char DAT_00e5625c;
 extern char DAT_00ffdbd0;
 extern char DAT_0113297c;
 }
-void __cdecl InitHkClass_hkVehicleDefaultBrake_2() {
+void __cdecl InitHkClass_hkVehicleDefaultBrake_7() {
     f3_00d45880::DAT_011329dc.FUN_009b08a0(&f3_00d45880::DAT_00e5625c, &f3_00d45880::DAT_0113297c, 0, 0, 0, 0, 0, &f3_00d45880::DAT_00ffdbd0, 2, 0, 0, 0);
 }
 
@@ -15783,7 +15783,7 @@ extern char DAT_00e562a8;
 extern char DAT_00ffdc00;
 extern char DAT_01132a0c;
 }
-void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_2() {
+void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_7() {
     f3_00d45910::DAT_01132a6c.FUN_009b08a0(&f3_00d45910::DAT_00e562a8, &f3_00d45910::DAT_01132a0c, 0, 0, 0, 0, 0, &f3_00d45910::DAT_00ffdc00, 4, 0, 0, 0);
 }
 
@@ -15798,7 +15798,7 @@ extern char DAT_00e562cc;
 extern char DAT_00ffdc60;
 extern char DAT_01132a3c;
 }
-void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_2() {
+void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_7() {
     f3_00d45940::DAT_01132a9c.FUN_009b08a0(&f3_00d45940::DAT_00e562cc, &f3_00d45940::DAT_01132a3c, 0, 0, 0, 0, 0, &f3_00d45940::DAT_00ffdc60, 4, 0, 0, 0);
 }
 
@@ -15813,7 +15813,7 @@ extern char DAT_00e56300;
 extern char DAT_00ffdcc0;
 extern char DAT_01132acc;
 }
-void __cdecl InitHkClass_hkVehicleDefaultEngine_2() {
+void __cdecl InitHkClass_hkVehicleDefaultEngine_7() {
     f3_00d459a0::DAT_01132afc.FUN_009b08a0(&f3_00d459a0::DAT_00e56300, &f3_00d459a0::DAT_01132acc, 0, 0, 0, 0, 0, &f3_00d459a0::DAT_00ffdcc0, 10, 0, 0, 0);
 }
 
@@ -15828,7 +15828,7 @@ extern char DAT_00e563b4;
 extern char DAT_00ffdfd8;
 extern char DAT_01132bec;
 }
-void __cdecl InitHkClass_hkVehicleDefaultSteering_2() {
+void __cdecl InitHkClass_hkVehicleDefaultSteering_7() {
     f3_00d45ac0::DAT_01132c1c.FUN_009b08a0(&f3_00d45ac0::DAT_00e563b4, &f3_00d45ac0::DAT_01132bec, 0, 0, 0, 0, 0, &f3_00d45ac0::DAT_00ffdfd8, 3, 0, 0, 0);
 }
 
@@ -15843,7 +15843,7 @@ extern char DAT_00e56400;
 extern char DAT_00ffe068;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkVehicleSuspension_2() {
+void __cdecl InitHkClass_hkVehicleSuspension_7() {
     f3_00d45b20::DAT_01132c7c.FUN_009b08a0(&f3_00d45b20::DAT_00e56400, &f3_00d45b20::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d45b20::DAT_00ffe068, 1, 0, 0, 0);
 }
 
@@ -15858,7 +15858,7 @@ extern char DAT_00e56450;
 extern char DAT_00ffe0c8;
 extern char DAT_01132c7c;
 }
-void __cdecl InitHkClass_hkVehicleDefaultSuspension_2() {
+void __cdecl InitHkClass_hkVehicleDefaultSuspension_7() {
     f3_00d45b80::DAT_01132cdc.FUN_009b08a0(&f3_00d45b80::DAT_00e56450, &f3_00d45b80::DAT_01132c7c, 0, 0, 0, 0, 0, &f3_00d45b80::DAT_00ffe0c8, 1, 0, 0, 0);
 }
 
@@ -15873,7 +15873,7 @@ extern char DAT_00e56484;
 extern char DAT_00ffe0e0;
 extern char DAT_01132d0c;
 }
-void __cdecl InitHkClass_hkVehicleDefaultTransmission_2() {
+void __cdecl InitHkClass_hkVehicleDefaultTransmission_7() {
     f3_00d45be0::DAT_01132d3c.FUN_009b08a0(&f3_00d45be0::DAT_00e56484, &f3_00d45be0::DAT_01132d0c, 0, 0, 0, 0, 0, &f3_00d45be0::DAT_00ffe0e0, 7, 0, 0, 0);
 }
 
@@ -15888,7 +15888,7 @@ extern char DAT_00e564b4;
 extern char DAT_00ffe1b8;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkTyremarksWheel_2() {
+void __cdecl InitHkClass_hkTyremarksWheel_7() {
     f3_00d45c40::DAT_01132d9c.FUN_009b08a0(&f3_00d45c40::DAT_00e564b4, &f3_00d45c40::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d45c40::DAT_00ffe1b8, 3, 0, 0, 0);
 }
 
@@ -15903,7 +15903,7 @@ extern char DAT_00e564c8;
 extern char DAT_00ffe200;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkTyremarksInfo_2() {
+void __cdecl InitHkClass_hkTyremarksInfo_7() {
     f3_00d45c70::DAT_01132dcc.FUN_009b08a0(&f3_00d45c70::DAT_00e564c8, &f3_00d45c70::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d45c70::DAT_00ffe200, 3, 0, 0, 0);
 }
 
@@ -15918,7 +15918,7 @@ extern char DAT_00e564f0;
 extern char DAT_00ffe248;
 extern char DAT_01132dfc;
 }
-void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_2() {
+void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_7() {
     f3_00d45cd0::DAT_01132e2c.FUN_009b08a0(&f3_00d45cd0::DAT_00e564f0, &f3_00d45cd0::DAT_01132dfc, 0, 0, 0, 0, 0, &f3_00d45cd0::DAT_00ffe248, 3, 0, 0, 0);
 }
 
@@ -15933,7 +15933,7 @@ extern char DAT_00e56510;
 extern char DAT_00ffe290;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkVehicleWheelCollide_2() {
+void __cdecl InitHkClass_hkVehicleWheelCollide_7() {
     f3_00d45d00::DAT_01132e5c.FUN_009b08a0(&f3_00d45d00::DAT_00e56510, &f3_00d45d00::DAT_0112f58c, 0, 0, 0, 0, 0, &f3_00d45d00::DAT_00ffe290, 1, 0, 0, 0);
 }
 
@@ -15948,7 +15948,7 @@ extern char DAT_00e56528;
 extern char DAT_00ffe2a8;
 extern char DAT_0112f58c;
 }
-void __cdecl InitHkClass_hkRejectRayChassisListener_2() {
+void __cdecl InitHkClass_hkRejectRayChassisListener_7() {
     f3_00d45d30::DAT_01132e8c.FUN_009b08a0(&f3_00d45d30::DAT_00e56528, &f3_00d45d30::DAT_0112f58c, 0, 0, 1, 0, 0, &f3_00d45d30::DAT_00ffe2a8, 1, 0, 0, 0);
 }
 
@@ -15963,7 +15963,7 @@ extern char DAT_00e56544;
 extern char DAT_00ffe2c0;
 extern char DAT_01132e5c;
 }
-void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_2() {
+void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_7() {
     f3_00d45d60::DAT_01132ebc.FUN_009b08a0(&f3_00d45d60::DAT_00e56544, &f3_00d45d60::DAT_01132e5c, 0, 0, 0, 0, 0, &f3_00d45d60::DAT_00ffe2c0, 3, 0, 0, 0);
 }
 
@@ -15978,7 +15978,7 @@ extern char DAT_00e54714;
 extern char DAT_00e61e54;
 extern char DAT_01006d80;
 }
-void __cdecl InitHkClass_hkAnimationBinding_2() {
+void __cdecl InitHkClass_hkAnimationBinding_8() {
     f3_00d45e00::DAT_01132f34.FUN_009b08a0(&f3_00d45e00::DAT_00e54714, 0, 0, 0, 0, &f3_00d45e00::DAT_00e61e54, 1, &f3_00d45e00::DAT_01006d80, 3, 0, 0, 0);
 }
 
@@ -15994,7 +15994,7 @@ extern char DAT_00e61e88;
 extern char DAT_01006dc8;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkSkeletalAnimation_2() {
+void __cdecl InitHkClass_hkSkeletalAnimation_8() {
     f3_00d45ea0::DAT_01132fc4.FUN_009b08a0(&f3_00d45ea0::DAT_00e54758, &f3_00d45ea0::DAT_01134134, 0, 0, 0, &f3_00d45ea0::DAT_00e61e88, 1, &f3_00d45ea0::DAT_01006dc8, 5, 0, 0, 0);
 }
 
@@ -16009,7 +16009,7 @@ extern char DAT_00e547c8;
 extern char DAT_00fffe70;
 extern char DAT_01132fc4;
 }
-void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_2() {
+void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_8() {
     f3_00d45f30::DAT_01133054.FUN_009b08a0(&f3_00d45f30::DAT_00e547c8, &f3_00d45f30::DAT_01132fc4, 0, 0, 0, 0, 0, &f3_00d45f30::DAT_00fffe70, 1, 0, 0, 0);
 }
 
@@ -16024,7 +16024,7 @@ extern char DAT_00e54818;
 extern char DAT_00ffff18;
 extern char DAT_01132fc4;
 }
-void __cdecl InitHkClass_hkWaveletSkeletalAnimation_2() {
+void __cdecl InitHkClass_hkWaveletSkeletalAnimation_8() {
     f3_00d45f90::DAT_011330b4.FUN_009b08a0(&f3_00d45f90::DAT_00e54818, &f3_00d45f90::DAT_01132fc4, 0, 0, 0, 0, 0, &f3_00d45f90::DAT_00ffff18, 10, 0, 0, 0);
 }
 
@@ -16040,7 +16040,7 @@ extern char DAT_00e61eb4;
 extern char DAT_01000084;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkSkeletonMapper_2() {
+void __cdecl InitHkClass_hkSkeletonMapper_8() {
     f3_00d46020::DAT_01133144.FUN_009b08a0(&f3_00d46020::DAT_00e5485c, &f3_00d46020::DAT_01134134, 0, 0, 0, &f3_00d46020::DAT_00e61eb4, 1, &f3_00d46020::DAT_01000084, 1, 0, 0, 0);
 }
 
@@ -16055,7 +16055,7 @@ extern char DAT_00e548ec;
 extern char DAT_01000208;
 extern char DAT_01133204;
 }
-void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_2() {
+void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_8() {
     f3_00d46110::DAT_01133234.FUN_009b08a0(&f3_00d46110::DAT_00e548ec, &f3_00d46110::DAT_01133204, 0, 0, 0, 0, 0, &f3_00d46110::DAT_01000208, 4, 0, 0, 0);
 }
 
@@ -16071,7 +16071,7 @@ extern char DAT_00e61ee8;
 extern char DAT_01006e40;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkbAttachmentSetup_2() {
+void __cdecl InitHkClass_hkbAttachmentSetup_13() {
     f3_00d461e0::DAT_011332f4.FUN_009b08a0(&f3_00d461e0::DAT_00e43434, &f3_00d461e0::DAT_01134134, 0, 0, 0, &f3_00d461e0::DAT_00e61ee8, 1, &f3_00d461e0::DAT_01006e40, 13, 0, 0, 0);
 }
 
@@ -16086,7 +16086,7 @@ extern char DAT_00e51d48;
 extern char DAT_01000358;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkbBehaviorStringData_2() {
+void __cdecl InitHkClass_hkbBehaviorStringData_9() {
     f3_00d46210::DAT_01133324.FUN_009b08a0(&f3_00d46210::DAT_00e51d48, &f3_00d46210::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d46210::DAT_01000358, 3, 0, 0, 0);
 }
 
@@ -16101,7 +16101,7 @@ extern char DAT_00e51d60;
 extern char DAT_010003a0;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkbBehaviorData_2() {
+void __cdecl InitHkClass_hkbBehaviorData_9() {
     f3_00d46240::DAT_01133354.FUN_009b08a0(&f3_00d46240::DAT_00e51d60, &f3_00d46240::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d46240::DAT_010003a0, 3, 0, 0, 0);
 }
 
@@ -16116,7 +16116,7 @@ extern char DAT_00e51d70;
 extern char DAT_010003e8;
 extern char DAT_01133474;
 }
-void __cdecl InitHkClass_hkbBehavior_2() {
+void __cdecl InitHkClass_hkbBehavior_9() {
     f3_00d46270::DAT_01133384.FUN_009b08a0(&f3_00d46270::DAT_00e51d70, &f3_00d46270::DAT_01133474, 0, 0, 0, 0, 0, &f3_00d46270::DAT_010003e8, 9, 0, 0, 0);
 }
 
@@ -16132,7 +16132,7 @@ extern char DAT_00e61f1c;
 extern char DAT_00e61f30;
 extern char DAT_010004c8;
 }
-void __cdecl InitHkClass_hkbCharacterBoneInfo_2() {
+void __cdecl InitHkClass_hkbCharacterBoneInfo_13() {
     f3_00d462a0::DAT_011333b4.FUN_009b08a0(&f3_00d462a0::DAT_00e43530, 0, 0, 0, 0, &f3_00d462a0::DAT_00e61f1c, 1, &f3_00d462a0::DAT_010004c8, 14, &f3_00d462a0::DAT_00e61f30, 0, 0);
 }
 
@@ -16147,7 +16147,7 @@ extern char DAT_00e43570;
 extern char DAT_01000618;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkbCharacterStringData_2() {
+void __cdecl InitHkClass_hkbCharacterStringData_13() {
     f3_00d462d0::DAT_011333e4.FUN_009b08a0(&f3_00d462d0::DAT_00e43570, &f3_00d462d0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d462d0::DAT_01000618, 7, 0, 0, 0);
 }
 
@@ -16162,7 +16162,7 @@ extern char DAT_00e43548;
 extern char DAT_010006c0;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkbCharacterData_2() {
+void __cdecl InitHkClass_hkbCharacterData_13() {
     f3_00d46300::DAT_01133414.FUN_009b08a0(&f3_00d46300::DAT_00e43548, &f3_00d46300::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d46300::DAT_010006c0, 6, 0, 0, 0);
 }
 
@@ -16177,7 +16177,7 @@ extern char DAT_00e435ac;
 extern char DAT_00e61f78;
 extern char DAT_01000750;
 }
-void __cdecl InitHkClass_hkbEvent_2() {
+void __cdecl InitHkClass_hkbEvent_13() {
     f3_00d46330::DAT_01133444.FUN_009b08a0(&f3_00d46330::DAT_00e435ac, 0, 0, 0, 0, &f3_00d46330::DAT_00e61f78, 1, &f3_00d46330::DAT_01000750, 2, 0, 0, 0);
 }
 
@@ -16192,7 +16192,7 @@ extern char DAT_00e43674;
 extern char DAT_01000780;
 extern char DAT_01133474;
 }
-void __cdecl InitHkClass_hkbBehaviorReferenceGenerator_2() {
+void __cdecl InitHkClass_hkbBehaviorReferenceGenerator_13() {
     f3_00d46390::DAT_011334a4.FUN_009b08a0(&f3_00d46390::DAT_00e43674, &f3_00d46390::DAT_01133474, 0, 0, 0, 0, 0, &f3_00d46390::DAT_01000780, 2, 0, 0, 0);
 }
 
@@ -16208,7 +16208,7 @@ extern char DAT_00e61f8c;
 extern char DAT_010007b0;
 extern char DAT_01133474;
 }
-void __cdecl InitHkClass_hkbBinaryBlenderGenerator_2() {
+void __cdecl InitHkClass_hkbBinaryBlenderGenerator_13() {
     f3_00d463c0::DAT_011334d4.FUN_009b08a0(&f3_00d463c0::DAT_00e43694, &f3_00d463c0::DAT_01133474, 0, 0, 0, 0, 0, &f3_00d463c0::DAT_010007b0, 7, &f3_00d463c0::DAT_00e61f8c, 0, 0);
 }
 
@@ -16225,7 +16225,7 @@ extern char DAT_00e61fdc;
 extern char DAT_01006f78;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkbBlenderGeneratorChild_2() {
+void __cdecl InitHkClass_hkbBlenderGeneratorChild_13() {
     f3_00d46430::DAT_01133534.FUN_009b08a0(&f3_00d46430::DAT_00e43708, &f3_00d46430::DAT_01134134, 0, 0, 0, &f3_00d46430::DAT_00e61fc8, 1, &f3_00d46430::DAT_01006f78, 5, &f3_00d46430::DAT_00e61fdc, 0, 0);
 }
 
@@ -16242,7 +16242,7 @@ extern char DAT_00e62020;
 extern char DAT_01000860;
 extern char DAT_01133474;
 }
-void __cdecl InitHkClass_hkbBlenderGenerator_2() {
+void __cdecl InitHkClass_hkbBlenderGenerator_13() {
     f3_00d46470::DAT_01133564.FUN_009b08a0(&f3_00d46470::DAT_00e436d4, &f3_00d46470::DAT_01133474, 0, 0, 0, &f3_00d46470::DAT_00e6200c, 1, &f3_00d46470::DAT_01000860, 7, &f3_00d46470::DAT_00e62020, 0, 0);
 }
 
@@ -16258,7 +16258,7 @@ extern char DAT_00e62078;
 extern char DAT_01006ff0;
 extern char DAT_01133474;
 }
-void __cdecl InitHkClass_hkbClipGenerator_2() {
+void __cdecl InitHkClass_hkbClipGenerator_13() {
     f3_00d464f0::DAT_011335c4.FUN_009b08a0(&f3_00d464f0::DAT_00e43818, &f3_00d464f0::DAT_01133474, 0, 0, 0, &f3_00d464f0::DAT_00e62078, 2, &f3_00d464f0::DAT_01006ff0, 16, 0, 0, 0);
 }
 
@@ -16273,7 +16273,7 @@ extern char DAT_00e4382c;
 extern char DAT_01000958;
 extern char DAT_01133474;
 }
-void __cdecl InitHkClass_hkbModifierGenerator_2() {
+void __cdecl InitHkClass_hkbModifierGenerator_13() {
     f3_00d46520::DAT_011335f4.FUN_009b08a0(&f3_00d46520::DAT_00e4382c, &f3_00d46520::DAT_01133474, 0, 0, 0, 0, 0, &f3_00d46520::DAT_01000958, 2, 0, 0, 0);
 }
 
@@ -16289,7 +16289,7 @@ extern char DAT_00e620b0;
 extern char DAT_01007170;
 extern char DAT_01133564;
 }
-void __cdecl InitHkClass_hkbPoseMatchingGenerator_2() {
+void __cdecl InitHkClass_hkbPoseMatchingGenerator_13() {
     f3_00d46560::DAT_01133624.FUN_009b08a0(&f3_00d46560::DAT_00e43894, &f3_00d46560::DAT_01133564, 0, 0, 0, &f3_00d46560::DAT_00e620b0, 1, &f3_00d46560::DAT_01007170, 10, 0, 0, 0);
 }
 
@@ -16304,7 +16304,7 @@ extern char DAT_00e438f0;
 extern char DAT_0100098c;
 extern char DAT_01133474;
 }
-void __cdecl InitHkClass_hkbReferencePoseGenerator_2() {
+void __cdecl InitHkClass_hkbReferencePoseGenerator_13() {
     f3_00d46590::DAT_01133654.FUN_009b08a0(&f3_00d46590::DAT_00e438f0, &f3_00d46590::DAT_01133474, 0, 0, 0, 0, 0, &f3_00d46590::DAT_0100098c, 1, 0, 0, 0);
 }
 
@@ -16319,7 +16319,7 @@ extern char DAT_00e43944;
 extern char DAT_01000a80;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbAttachmentModifier_2() {
+void __cdecl InitHkClass_hkbAttachmentModifier_13() {
     f3_00d46620::DAT_011336e4.FUN_009b08a0(&f3_00d46620::DAT_00e43944, &f3_00d46620::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46620::DAT_01000a80, 2, 0, 0, 0);
 }
 
@@ -16334,7 +16334,7 @@ extern char DAT_00e4397c;
 extern char DAT_01000ae0;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbAttributeModifier_2() {
+void __cdecl InitHkClass_hkbAttributeModifier_13() {
     f3_00d46680::DAT_01133744.FUN_009b08a0(&f3_00d46680::DAT_00e4397c, &f3_00d46680::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46680::DAT_01000ae0, 1, 0, 0, 0);
 }
 
@@ -16349,7 +16349,7 @@ extern char DAT_00e31ad8;
 extern char DAT_00e620c4;
 extern char DAT_01000af8;
 }
-void __cdecl InitHkClass_hkbFootIkGains_2() {
+void __cdecl InitHkClass_hkbFootIkGains_13() {
     f3_00d466b0::DAT_01133774.FUN_009b08a0(&f3_00d466b0::DAT_00e31ad8, 0, 0, 0, 0, 0, 0, &f3_00d466b0::DAT_01000af8, 9, &f3_00d466b0::DAT_00e620c4, 0, 0);
 }
 
@@ -16364,7 +16364,7 @@ extern char DAT_00e31ac4;
 extern char DAT_01000cf0;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbFootIkModifier_2() {
+void __cdecl InitHkClass_hkbFootIkModifier_13() {
     f3_00d46740::DAT_01133804.FUN_009b08a0(&f3_00d46740::DAT_00e31ac4, &f3_00d46740::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46740::DAT_01000cf0, 11, 0, 0, 0);
 }
 
@@ -16379,7 +16379,7 @@ extern char DAT_00e31ae8;
 extern char DAT_01000df8;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbFootIkControlsModifier_2() {
+void __cdecl InitHkClass_hkbFootIkControlsModifier_13() {
     f3_00d46770::DAT_01133834.FUN_009b08a0(&f3_00d46770::DAT_00e31ae8, &f3_00d46770::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46770::DAT_01000df8, 1, 0, 0, 0);
 }
 
@@ -16395,7 +16395,7 @@ extern char DAT_00e620f4;
 extern char DAT_01000e10;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbGetUpModifier_2() {
+void __cdecl InitHkClass_hkbGetUpModifier_13() {
     f3_00d467a0::DAT_01133864.FUN_009b08a0(&f3_00d467a0::DAT_00e31a98, &f3_00d467a0::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d467a0::DAT_01000e10, 4, &f3_00d467a0::DAT_00e620f4, 0, 0);
 }
 
@@ -16410,7 +16410,7 @@ extern char DAT_00e319d8;
 extern char DAT_01000f00;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbHandIkModifier_2() {
+void __cdecl InitHkClass_hkbHandIkModifier_13() {
     f3_00d46830::DAT_011338f4.FUN_009b08a0(&f3_00d46830::DAT_00e319d8, &f3_00d46830::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46830::DAT_01000f00, 9, 0, 0, 0);
 }
 
@@ -16425,7 +16425,7 @@ extern char DAT_00e31a58;
 extern char DAT_01000fd8;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbLookAtModifier_2() {
+void __cdecl InitHkClass_hkbLookAtModifier_13() {
     f3_00d46860::DAT_01133924.FUN_009b08a0(&f3_00d46860::DAT_00e31a58, &f3_00d46860::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46860::DAT_01000fd8, 11, 0, 0, 0);
 }
 
@@ -16440,7 +16440,7 @@ extern char DAT_00e31a6c;
 extern char DAT_010010e0;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbKeyframeBonesModifier_2() {
+void __cdecl InitHkClass_hkbKeyframeBonesModifier_13() {
     f3_00d46890::DAT_01133954.FUN_009b08a0(&f3_00d46890::DAT_00e31a6c, &f3_00d46890::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46890::DAT_010010e0, 1, 0, 0, 0);
 }
 
@@ -16455,7 +16455,7 @@ extern char DAT_00e43a20;
 extern char DAT_010010f8;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkbKeyframeData_2() {
+void __cdecl InitHkClass_hkbKeyframeData_13() {
     f3_00d468c0::DAT_01133984.FUN_009b08a0(&f3_00d468c0::DAT_00e43a20, &f3_00d468c0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d468c0::DAT_010010f8, 2, 0, 0, 0);
 }
 
@@ -16471,7 +16471,7 @@ extern char DAT_00e62120;
 extern char DAT_01007260;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbPoweredRagdollModifier_2() {
+void __cdecl InitHkClass_hkbPoweredRagdollModifier_13() {
     f3_00d46930::DAT_011339e4.FUN_009b08a0(&f3_00d46930::DAT_00e43aa0, &f3_00d46930::DAT_01133684, 0, 0, 0, &f3_00d46930::DAT_00e62120, 1, &f3_00d46930::DAT_01007260, 11, 0, 0, 0);
 }
 
@@ -16486,7 +16486,7 @@ extern char DAT_00e43a50;
 extern char DAT_010011a0;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_2() {
+void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_13() {
     f3_00d46960::DAT_01133a14.FUN_009b08a0(&f3_00d46960::DAT_00e43a50, &f3_00d46960::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46960::DAT_010011a0, 2, 0, 0, 0);
 }
 
@@ -16502,7 +16502,7 @@ extern char DAT_00e62134;
 extern char DAT_010011d0;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbRagdollDriverModifier_2() {
+void __cdecl InitHkClass_hkbRagdollDriverModifier_13() {
     f3_00d46990::DAT_01133a44.FUN_009b08a0(&f3_00d46990::DAT_00e43abc, &f3_00d46990::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46990::DAT_010011d0, 8, &f3_00d46990::DAT_00e62134, 0, 0);
 }
 
@@ -16517,7 +16517,7 @@ extern char DAT_00e43ad8;
 extern char DAT_01001290;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbRagdollForceModifier_2() {
+void __cdecl InitHkClass_hkbRagdollForceModifier_13() {
     f3_00d469c0::DAT_01133a74.FUN_009b08a0(&f3_00d469c0::DAT_00e43ad8, &f3_00d469c0::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d469c0::DAT_01001290, 1, 0, 0, 0);
 }
 
@@ -16533,7 +16533,7 @@ extern char DAT_00e62158;
 extern char DAT_010013e0;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_2() {
+void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_13() {
     f3_00d46a20::DAT_01133ad4.FUN_009b08a0(&f3_00d46a20::DAT_00e43b34, &f3_00d46a20::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46a20::DAT_010013e0, 7, &f3_00d46a20::DAT_00e62158, 0, 0);
 }
 
@@ -16548,7 +16548,7 @@ extern char DAT_00e43b10;
 extern char DAT_01001488;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_2() {
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_13() {
     f3_00d46a50::DAT_01133b04.FUN_009b08a0(&f3_00d46a50::DAT_00e43b10, &f3_00d46a50::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46a50::DAT_01001488, 1, 0, 0, 0);
 }
 
@@ -16563,7 +16563,7 @@ extern char DAT_00e319ac;
 extern char DAT_010014a0;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbReachModifier_2() {
+void __cdecl InitHkClass_hkbReachModifier_13() {
     f3_00d46a80::DAT_01133b34.FUN_009b08a0(&f3_00d46a80::DAT_00e319ac, &f3_00d46a80::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46a80::DAT_010014a0, 12, 0, 0, 0);
 }
 
@@ -16578,7 +16578,7 @@ extern char DAT_00e43b60;
 extern char DAT_010015c0;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbModifierSequence_2() {
+void __cdecl InitHkClass_hkbModifierSequence_13() {
     f3_00d46ab0::DAT_01133b64.FUN_009b08a0(&f3_00d46ab0::DAT_00e43b60, &f3_00d46ab0::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46ab0::DAT_010015c0, 1, 0, 0, 0);
 }
 
@@ -16594,7 +16594,7 @@ extern char DAT_00e62190;
 extern char DAT_010015dc;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkbNode_2() {
+void __cdecl InitHkClass_hkbNode_13() {
     f3_00d46ae0::DAT_01133b94.FUN_009b08a0(&f3_00d46ae0::DAT_00e43bb4, &f3_00d46ae0::DAT_01134134, 0, 0, 0, &f3_00d46ae0::DAT_00e62190, 1, &f3_00d46ae0::DAT_010015dc, 2, 0, 0, 0);
 }
 
@@ -16609,7 +16609,7 @@ extern char DAT_00e43bcc;
 extern char DAT_0100160c;
 extern char DAT_01133bc4;
 }
-void __cdecl InitHkClass_hkbStringPredicate_2() {
+void __cdecl InitHkClass_hkbStringPredicate_13() {
     f3_00d46b40::DAT_01133bf4.FUN_009b08a0(&f3_00d46b40::DAT_00e43bcc, &f3_00d46b40::DAT_01133bc4, 0, 0, 0, 0, 0, &f3_00d46b40::DAT_0100160c, 1, 0, 0, 0);
 }
 
@@ -16624,7 +16624,7 @@ extern char DAT_00e43bf0;
 extern char DAT_01001628;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkbProjectStringData_2() {
+void __cdecl InitHkClass_hkbProjectStringData_13() {
     f3_00d46b70::DAT_01133c24.FUN_009b08a0(&f3_00d46b70::DAT_00e43bf0, &f3_00d46b70::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d46b70::DAT_01001628, 4, 0, 0, 0);
 }
 
@@ -16639,7 +16639,7 @@ extern char DAT_00e43be0;
 extern char DAT_01001688;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkbProjectData_2() {
+void __cdecl InitHkClass_hkbProjectData_13() {
     f3_00d46ba0::DAT_01133c54.FUN_009b08a0(&f3_00d46ba0::DAT_00e43be0, &f3_00d46ba0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d46ba0::DAT_01001688, 3, 0, 0, 0);
 }
 
@@ -16654,7 +16654,7 @@ extern char DAT_00e43c14;
 extern char DAT_010016d0;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkbSequenceStringData_2() {
+void __cdecl InitHkClass_hkbSequenceStringData_13() {
     f3_00d46bd0::DAT_01133c84.FUN_009b08a0(&f3_00d46bd0::DAT_00e43c14, &f3_00d46bd0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d46bd0::DAT_010016d0, 2, 0, 0, 0);
 }
 
@@ -16669,7 +16669,7 @@ extern char DAT_00e43c08;
 extern char DAT_01001700;
 extern char DAT_01133684;
 }
-void __cdecl InitHkClass_hkbSequence_2() {
+void __cdecl InitHkClass_hkbSequence_13() {
     f3_00d46c00::DAT_01133cb4.FUN_009b08a0(&f3_00d46c00::DAT_00e43c08, &f3_00d46c00::DAT_01133684, 0, 0, 0, 0, 0, &f3_00d46c00::DAT_01001700, 5, 0, 0, 0);
 }
 
@@ -16684,7 +16684,7 @@ extern char DAT_00e43c64;
 extern char DAT_010017a8;
 extern char DAT_01133ce4;
 }
-void __cdecl InitHkClass_hkbEventSequencedData_2() {
+void __cdecl InitHkClass_hkbEventSequencedData_13() {
     f3_00d46c90::DAT_01133d44.FUN_009b08a0(&f3_00d46c90::DAT_00e43c64, &f3_00d46c90::DAT_01133ce4, 0, 0, 0, 0, 0, &f3_00d46c90::DAT_010017a8, 2, 0, 0, 0);
 }
 
@@ -16699,7 +16699,7 @@ extern char DAT_00e43ca0;
 extern char DAT_01001808;
 extern char DAT_01133ce4;
 }
-void __cdecl InitHkClass_hkbRealVariableSequencedData_2() {
+void __cdecl InitHkClass_hkbRealVariableSequencedData_13() {
     f3_00d46cf0::DAT_01133da4.FUN_009b08a0(&f3_00d46cf0::DAT_00e43ca0, &f3_00d46cf0::DAT_01133ce4, 0, 0, 0, 0, 0, &f3_00d46cf0::DAT_01001808, 3, 0, 0, 0);
 }
 
@@ -16714,7 +16714,7 @@ extern char DAT_00e43ce4;
 extern char DAT_01001880;
 extern char DAT_01133ce4;
 }
-void __cdecl InitHkClass_hkbBoolVariableSequencedData_2() {
+void __cdecl InitHkClass_hkbBoolVariableSequencedData_13() {
     f3_00d46d50::DAT_01133e04.FUN_009b08a0(&f3_00d46d50::DAT_00e43ce4, &f3_00d46d50::DAT_01133ce4, 0, 0, 0, 0, 0, &f3_00d46d50::DAT_01001880, 3, 0, 0, 0);
 }
 
@@ -16729,7 +16729,7 @@ extern char DAT_00e43d28;
 extern char DAT_010018f8;
 extern char DAT_01133ce4;
 }
-void __cdecl InitHkClass_hkbIntVariableSequencedData_2() {
+void __cdecl InitHkClass_hkbIntVariableSequencedData_13() {
     f3_00d46db0::DAT_01133e64.FUN_009b08a0(&f3_00d46db0::DAT_00e43d28, &f3_00d46db0::DAT_01133ce4, 0, 0, 0, 0, 0, &f3_00d46db0::DAT_010018f8, 3, 0, 0, 0);
 }
 
@@ -16744,7 +16744,7 @@ extern char DAT_00e43d70;
 extern char DAT_00e62200;
 extern char DAT_010019a0;
 }
-void __cdecl InitHkClass_hkbStateMachineTransitionInfo_2() {
+void __cdecl InitHkClass_hkbStateMachineTransitionInfo_13() {
     f3_00d46e10::DAT_01133ec4.FUN_009b08a0(&f3_00d46e10::DAT_00e43d70, 0, 0, 0, 0, &f3_00d46e10::DAT_00e62200, 1, &f3_00d46e10::DAT_010019a0, 8, 0, 0, 0);
 }
 
@@ -16760,7 +16760,7 @@ extern char DAT_00e62218;
 extern char DAT_01001ad8;
 extern char DAT_01133474;
 }
-void __cdecl InitHkClass_hkbStateMachine_2() {
+void __cdecl InitHkClass_hkbStateMachine_13() {
     f3_00d46e70::DAT_01133f24.FUN_009b08a0(&f3_00d46e70::DAT_00e43f60, &f3_00d46e70::DAT_01133474, 0, 0, 0, 0, 0, &f3_00d46e70::DAT_01001ad8, 17, &f3_00d46e70::DAT_00e62218, 0, 0);
 }
 
@@ -16776,7 +16776,7 @@ extern char DAT_00e62290;
 extern char DAT_01007368;
 extern char DAT_01133f54;
 }
-void __cdecl InitHkClass_hkbBlendingTransitionEffect_2() {
+void __cdecl InitHkClass_hkbBlendingTransitionEffect_13() {
     f3_00d46ee0::DAT_01133f84.FUN_009b08a0(&f3_00d46ee0::DAT_00e43fb4, &f3_00d46ee0::DAT_01133f54, 0, 0, 0, &f3_00d46ee0::DAT_00e62290, 2, &f3_00d46ee0::DAT_01007368, 12, 0, 0, 0);
 }
 
@@ -16791,7 +16791,7 @@ extern char DAT_00e44028;
 extern char DAT_00e622e8;
 extern char DAT_01007488;
 }
-void __cdecl InitHkClass_hkbVariableInfo_2() {
+void __cdecl InitHkClass_hkbVariableInfo_13() {
     f3_00d46f50::DAT_01133fe4.FUN_009b08a0(&f3_00d46f50::DAT_00e44028, 0, 0, 0, 0, &f3_00d46f50::DAT_00e622e8, 1, &f3_00d46f50::DAT_01007488, 2, 0, 0, 0);
 }
 
@@ -16807,7 +16807,7 @@ extern char DAT_00e62314;
 extern char DAT_01001db8;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkbVariableSet_2() {
+void __cdecl InitHkClass_hkbVariableSet_13() {
     f3_00d47040::DAT_011340d4.FUN_009b08a0(&f3_00d47040::DAT_00e44068, &f3_00d47040::DAT_01134134, 0, 0, 0, &f3_00d47040::DAT_00e62314, 1, &f3_00d47040::DAT_01001db8, 1, 0, 0, 0);
 }
 
@@ -16822,7 +16822,7 @@ extern char DAT_00e44a4c;
 extern char DAT_01001dd0;
 extern char DAT_01134104;
 }
-void __cdecl InitHkClass_hkReferencedObject_2() {
+void __cdecl InitHkClass_hkReferencedObject_13() {
     f3_00d470a0::DAT_01134134.FUN_009b08a0(&f3_00d470a0::DAT_00e44a4c, &f3_00d470a0::DAT_01134104, 0, 0, 0, 0, 0, &f3_00d470a0::DAT_01001dd0, 2, 0, 0, 0);
 }
 
@@ -16837,7 +16837,7 @@ extern char DAT_00e44a74;
 extern char DAT_00e62330;
 extern char DAT_01001e08;
 }
-void __cdecl InitHkClass_hkClass_2() {
+void __cdecl InitHkClass_hkClass_13() {
     f3_00d470d0::DAT_01134164.FUN_009b08a0(&f3_00d470d0::DAT_00e44a74, 0, 0, 0, 0, &f3_00d470d0::DAT_00e62330, 1, &f3_00d470d0::DAT_01001e08, 7, 0, 0, 0);
 }
 
@@ -16852,7 +16852,7 @@ extern char DAT_00e44aac;
 extern char DAT_00e624b0;
 extern char DAT_010074b8;
 }
-void __cdecl InitHkClass_hkClassMember_2() {
+void __cdecl InitHkClass_hkClassMember_13() {
     f3_00d47170::DAT_011341f4.FUN_009b08a0(&f3_00d47170::DAT_00e44aac, 0, 0, 0, 0, &f3_00d47170::DAT_00e624b0, 3, &f3_00d47170::DAT_010074b8, 8, 0, 0, 0);
 }
 
@@ -16867,7 +16867,7 @@ extern char DAT_00e44a30;
 extern char DAT_00e62504;
 extern char DAT_01007578;
 }
-void __cdecl InitHkClass_hkMonitorStreamFrameInfo_2() {
+void __cdecl InitHkClass_hkMonitorStreamFrameInfo_13() {
     f3_00d47240::DAT_011342b4.FUN_009b08a0(&f3_00d47240::DAT_00e44a30, 0, 0, 0, 0, &f3_00d47240::DAT_00e62504, 1, &f3_00d47240::DAT_01007578, 9, 0, 0, 0);
 }
 
@@ -16882,7 +16882,7 @@ extern char DAT_00e44af0;
 extern char DAT_00e62578;
 extern char DAT_01002048;
 }
-void __cdecl InitHkClass_hkContactPointMaterial_2() {
+void __cdecl InitHkClass_hkContactPointMaterial_13() {
     f3_00d47300::DAT_01134374.FUN_009b08a0(&f3_00d47300::DAT_00e44af0, 0, 0, 0, 0, &f3_00d47300::DAT_00e62578, 1, &f3_00d47300::DAT_01002048, 4, 0, 0, 0);
 }
 
@@ -16897,7 +16897,7 @@ extern char DAT_00e31bd4;
 extern char DAT_00e625bc;
 extern char DAT_0100225c;
 }
-void __cdecl InitHkClass_hkxAttribute_2() {
+void __cdecl InitHkClass_hkxAttribute_13() {
     f3_00d474b0::DAT_011344f4.FUN_009b08a0(&f3_00d474b0::DAT_00e31bd4, 0, 0, 0, 0, &f3_00d474b0::DAT_00e625bc, 1, &f3_00d474b0::DAT_0100225c, 2, 0, 0, 0);
 }
 
@@ -16912,7 +16912,7 @@ extern char DAT_00e44b84;
 extern char DAT_01002304;
 extern char DAT_011345e4;
 }
-void __cdecl InitHkClass_hkxSparselyAnimatedEnum_2() {
+void __cdecl InitHkClass_hkxSparselyAnimatedEnum_13() {
     f3_00d47570::DAT_011345b4.FUN_009b08a0(&f3_00d47570::DAT_00e44b84, &f3_00d47570::DAT_011345e4, 0, 0, 0, 0, 0, &f3_00d47570::DAT_01002304, 1, 0, 0, 0);
 }
 
@@ -16927,7 +16927,7 @@ extern char DAT_00e31bb8;
 extern char DAT_010024b8;
 extern char DAT_01134554;
 }
-void __cdecl InitHkClass_hkxNode_2() {
+void __cdecl InitHkClass_hkxNode_13() {
     f3_00d476f0::DAT_01134734.FUN_009b08a0(&f3_00d476f0::DAT_00e31bb8, &f3_00d476f0::DAT_01134554, 0, 0, 0, 0, 0, &f3_00d476f0::DAT_010024b8, 7, 0, 0, 0);
 }
 
@@ -16942,7 +16942,7 @@ extern char DAT_00e44c40;
 extern char DAT_00e625e8;
 extern char DAT_010076e0;
 }
-void __cdecl InitHkClass_hkxLight_2() {
+void __cdecl InitHkClass_hkxLight_13() {
     f3_00d47730::DAT_01134764.FUN_009b08a0(&f3_00d47730::DAT_00e44c40, 0, 0, 0, 0, &f3_00d47730::DAT_00e625e8, 1, &f3_00d47730::DAT_010076e0, 5, 0, 0, 0);
 }
 
@@ -16958,7 +16958,7 @@ extern char DAT_00e6262c;
 extern char DAT_01002598;
 extern char DAT_01134554;
 }
-void __cdecl InitHkClass_hkxMaterial_2() {
+void __cdecl InitHkClass_hkxMaterial_13() {
     f3_00d47790::DAT_011347c4.FUN_009b08a0(&f3_00d47790::DAT_00e31be4, &f3_00d47790::DAT_01134554, 0, 0, 0, &f3_00d47790::DAT_00e6262c, 1, &f3_00d47790::DAT_01002598, 8, 0, 0, 0);
 }
 
@@ -16973,7 +16973,7 @@ extern char DAT_00e44c4c;
 extern char DAT_00e62668;
 extern char DAT_01007758;
 }
-void __cdecl InitHkClass_hkxMaterialEffect_2() {
+void __cdecl InitHkClass_hkxMaterialEffect_13() {
     f3_00d477d0::DAT_011347f4.FUN_009b08a0(&f3_00d477d0::DAT_00e44c4c, 0, 0, 0, 0, &f3_00d477d0::DAT_00e62668, 1, &f3_00d477d0::DAT_01007758, 3, 0, 0, 0);
 }
 
@@ -16988,7 +16988,7 @@ extern char DAT_00e44c98;
 extern char DAT_00e626a4;
 extern char DAT_010077a0;
 }
-void __cdecl InitHkClass_hkxIndexBuffer_2() {
+void __cdecl InitHkClass_hkxIndexBuffer_13() {
     f3_00d47870::DAT_01134884.FUN_009b08a0(&f3_00d47870::DAT_00e44c98, 0, 0, 0, 0, &f3_00d47870::DAT_00e626a4, 1, &f3_00d47870::DAT_010077a0, 5, 0, 0, 0);
 }
 
@@ -17003,7 +17003,7 @@ extern char DAT_00e31b70;
 extern char DAT_010026a4;
 extern char DAT_01134554;
 }
-void __cdecl InitHkClass_hkxMeshUserChannelInfo_2() {
+void __cdecl InitHkClass_hkxMeshUserChannelInfo_13() {
     f3_00d478a0::DAT_011348b4.FUN_009b08a0(&f3_00d478a0::DAT_00e31b70, &f3_00d478a0::DAT_01134554, 0, 0, 0, 0, 0, &f3_00d478a0::DAT_010026a4, 2, 0, 0, 0);
 }
 
@@ -17018,7 +17018,7 @@ extern char DAT_00e44de0;
 extern char DAT_00e626b8;
 extern char DAT_01002cd8;
 }
-void __cdecl InitHkClass_hkxScene_2() {
+void __cdecl InitHkClass_hkxScene_13() {
     f3_00d47ba0::DAT_01134bb4.FUN_009b08a0(&f3_00d47ba0::DAT_00e44de0, 0, 0, 0, 0, 0, 0, &f3_00d47ba0::DAT_01002cd8, 12, &f3_00d47ba0::DAT_00e626b8, 0, 0);
 }
 
@@ -17033,7 +17033,7 @@ extern char DAT_00e54a24;
 extern char DAT_010030f8;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkRagdollInstance_2() {
+void __cdecl InitHkClass_hkRagdollInstance_8() {
     f3_00d47d20::DAT_01134d34.FUN_009b08a0(&f3_00d47d20::DAT_00e54a24, &f3_00d47d20::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d47d20::DAT_010030f8, 3, 0, 0, 0);
 }
 
@@ -17049,7 +17049,7 @@ extern char DAT_00e62730;
 extern char DAT_010031a0;
 extern char DAT_01134d64;
 }
-void __cdecl InitHkClass_hkCollidable_2() {
+void __cdecl InitHkClass_hkCollidable_8() {
     f3_00d47d80::DAT_01134d94.FUN_009b08a0(&f3_00d47d80::DAT_00e54c70, &f3_00d47d80::DAT_01134d64, 0, 0, 0, &f3_00d47d80::DAT_00e62730, 1, &f3_00d47d80::DAT_010031a0, 5, 0, 0, 0);
 }
 
@@ -17064,7 +17064,7 @@ extern char DAT_00e54c98;
 extern char DAT_01003218;
 extern char DAT_01136dd4;
 }
-void __cdecl InitHkClass_hkTypedBroadPhaseHandle_2() {
+void __cdecl InitHkClass_hkTypedBroadPhaseHandle_8() {
     f3_00d47de0::DAT_01134df4.FUN_009b08a0(&f3_00d47de0::DAT_00e54c98, &f3_00d47de0::DAT_01136dd4, 0, 0, 0, 0, 0, &f3_00d47de0::DAT_01003218, 4, 0, 0, 0);
 }
 
@@ -17080,7 +17080,7 @@ extern char DAT_00e6276c;
 extern char DAT_01007818;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkCollisionFilter_2() {
+void __cdecl InitHkClass_hkCollisionFilter_8() {
     f3_00d47e50::DAT_01134e54.FUN_009b08a0(&f3_00d47e50::DAT_00e54cd0, &f3_00d47e50::DAT_01134134, 0, 0, 4, &f3_00d47e50::DAT_00e6276c, 1, &f3_00d47e50::DAT_01007818, 2, 0, 0, 0);
 }
 
@@ -17095,7 +17095,7 @@ extern char DAT_00e54ce4;
 extern char DAT_00e62798;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkConvexListFilter_2() {
+void __cdecl InitHkClass_hkConvexListFilter_8() {
     f3_00d47e80::DAT_01134e84.FUN_009b08a0(&f3_00d47e80::DAT_00e54ce4, &f3_00d47e80::DAT_01134134, 0, 0, 0, &f3_00d47e80::DAT_00e62798, 1, 0, 0, 0, 0, 0);
 }
 
@@ -17110,7 +17110,7 @@ extern char DAT_00e54d2c;
 extern char DAT_01003280;
 extern char DAT_01134e54;
 }
-void __cdecl InitHkClass_hkGroupFilter_2() {
+void __cdecl InitHkClass_hkGroupFilter_8() {
     f3_00d47f10::DAT_01134f14.FUN_009b08a0(&f3_00d47f10::DAT_00e54d2c, &f3_00d47f10::DAT_01134e54, 0, 0, 0, 0, 0, &f3_00d47f10::DAT_01003280, 3, 0, 0, 0);
 }
 
@@ -17125,7 +17125,7 @@ extern char DAT_00e54d3c;
 extern char DAT_010032c8;
 extern char DAT_01134e54;
 }
-void __cdecl InitHkClass_hkCollisionFilterList_2() {
+void __cdecl InitHkClass_hkCollisionFilterList_8() {
     f3_00d47f40::DAT_01134f44.FUN_009b08a0(&f3_00d47f40::DAT_00e54d3c, &f3_00d47f40::DAT_01134e54, 0, 0, 0, 0, 0, &f3_00d47f40::DAT_010032c8, 1, 0, 0, 0);
 }
 
@@ -17140,7 +17140,7 @@ extern char DAT_00e54d88;
 extern char DAT_010032e0;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkShape_2() {
+void __cdecl InitHkClass_hkShape_8() {
     f3_00d47fd0::DAT_01134fd4.FUN_009b08a0(&f3_00d47fd0::DAT_00e54d88, &f3_00d47fd0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d47fd0::DAT_010032e0, 2, 0, 0, 0);
 }
 
@@ -17155,7 +17155,7 @@ extern char DAT_00e54da4;
 extern char DAT_01003310;
 extern char DAT_01135004;
 }
-void __cdecl InitHkClass_hkSingleShapeContainer_2() {
+void __cdecl InitHkClass_hkSingleShapeContainer_8() {
     f3_00d48030::DAT_01135034.FUN_009b08a0(&f3_00d48030::DAT_00e54da4, &f3_00d48030::DAT_01135004, 0, 0, 0, 0, 0, &f3_00d48030::DAT_01003310, 1, 0, 0, 0);
 }
 
@@ -17170,7 +17170,7 @@ extern char DAT_00e54dd0;
 extern char DAT_01003388;
 extern char DAT_01135184;
 }
-void __cdecl InitHkClass_hkBoxShape_2() {
+void __cdecl InitHkClass_hkBoxShape_8() {
     f3_00d48090::DAT_01135094.FUN_009b08a0(&f3_00d48090::DAT_00e54dd0, &f3_00d48090::DAT_01135184, 0, 0, 0, 0, 0, &f3_00d48090::DAT_01003388, 1, 0, 0, 0);
 }
 
@@ -17185,7 +17185,7 @@ extern char DAT_00e54ddc;
 extern char DAT_010033a0;
 extern char DAT_01134fd4;
 }
-void __cdecl InitHkClass_hkBvShape_2() {
+void __cdecl InitHkClass_hkBvShape_8() {
     f3_00d480c0::DAT_011350c4.FUN_009b08a0(&f3_00d480c0::DAT_00e54ddc, &f3_00d480c0::DAT_01134fd4, 0, 0, 0, 0, 0, &f3_00d480c0::DAT_010033a0, 2, 0, 0, 0);
 }
 
@@ -17201,7 +17201,7 @@ extern char DAT_00e627c4;
 extern char DAT_010033d4;
 extern char DAT_01135184;
 }
-void __cdecl InitHkClass_hkCapsuleShape_2() {
+void __cdecl InitHkClass_hkCapsuleShape_8() {
     f3_00d48120::DAT_01135124.FUN_009b08a0(&f3_00d48120::DAT_00e54df8, &f3_00d48120::DAT_01135184, 0, 0, 0, &f3_00d48120::DAT_00e627c4, 1, &f3_00d48120::DAT_010033d4, 2, 0, 0, 0);
 }
 
@@ -17216,7 +17216,7 @@ extern char DAT_00e54e08;
 extern char DAT_01003404;
 extern char DAT_01134fd4;
 }
-void __cdecl InitHkClass_hkShapeCollection_2() {
+void __cdecl InitHkClass_hkShapeCollection_8() {
     f3_00d48150::DAT_01135154.FUN_009b08a0(&f3_00d48150::DAT_00e54e08, &f3_00d48150::DAT_01134fd4, 0, 0, 1, 0, 0, &f3_00d48150::DAT_01003404, 1, 0, 0, 0);
 }
 
@@ -17232,7 +17232,7 @@ extern char DAT_00e627f0;
 extern char DAT_01003420;
 extern char DAT_011357b4;
 }
-void __cdecl InitHkClass_hkConvexShape_2() {
+void __cdecl InitHkClass_hkConvexShape_8() {
     f3_00d48180::DAT_01135184.FUN_009b08a0(&f3_00d48180::DAT_00e54e1c, &f3_00d48180::DAT_011357b4, 0, 0, 0, &f3_00d48180::DAT_00e627f0, 1, &f3_00d48180::DAT_01003420, 1, 0, 0, 0);
 }
 
@@ -17247,7 +17247,7 @@ extern char DAT_00e54e2c;
 extern char DAT_01003438;
 extern char DAT_01135184;
 }
-void __cdecl InitHkClass_hkConvexListShape_2() {
+void __cdecl InitHkClass_hkConvexListShape_8() {
     f3_00d481b0::DAT_011351b4.FUN_009b08a0(&f3_00d481b0::DAT_00e54e2c, &f3_00d481b0::DAT_01135184, 0, 0, 1, 0, 0, &f3_00d481b0::DAT_01003438, 5, 0, 0, 0);
 }
 
@@ -17262,7 +17262,7 @@ extern char DAT_00e54e40;
 extern char DAT_010034b0;
 extern char DAT_01135154;
 }
-void __cdecl InitHkClass_hkConvexPieceMeshShape_2() {
+void __cdecl InitHkClass_hkConvexPieceMeshShape_8() {
     f3_00d481e0::DAT_011351e4.FUN_009b08a0(&f3_00d481e0::DAT_00e54e40, &f3_00d481e0::DAT_01135154, 0, 0, 0, 0, 0, &f3_00d481e0::DAT_010034b0, 3, 0, 0, 0);
 }
 
@@ -17277,7 +17277,7 @@ extern char DAT_00e54e58;
 extern char DAT_010034f8;
 extern char DAT_01135184;
 }
-void __cdecl InitHkClass_hkConvexTransformShape_2() {
+void __cdecl InitHkClass_hkConvexTransformShape_8() {
     f3_00d48210::DAT_01135214.FUN_009b08a0(&f3_00d48210::DAT_00e54e58, &f3_00d48210::DAT_01135184, 0, 0, 0, 0, 0, &f3_00d48210::DAT_010034f8, 3, 0, 0, 0);
 }
 
@@ -17292,7 +17292,7 @@ extern char DAT_00e54e70;
 extern char DAT_01003540;
 extern char DAT_01135184;
 }
-void __cdecl InitHkClass_hkConvexTranslateShape_2() {
+void __cdecl InitHkClass_hkConvexTranslateShape_8() {
     f3_00d48240::DAT_01135244.FUN_009b08a0(&f3_00d48240::DAT_00e54e70, &f3_00d48240::DAT_01135184, 0, 0, 0, 0, 0, &f3_00d48240::DAT_01003540, 3, 0, 0, 0);
 }
 
@@ -17307,7 +17307,7 @@ extern char DAT_00e54eac;
 extern char DAT_010035d0;
 extern char DAT_01135184;
 }
-void __cdecl InitHkClass_hkConvexVerticesShape_2() {
+void __cdecl InitHkClass_hkConvexVerticesShape_8() {
     f3_00d482a0::DAT_011352a4.FUN_009b08a0(&f3_00d482a0::DAT_00e54eac, &f3_00d482a0::DAT_01135184, 0, 0, 0, 0, 0, &f3_00d482a0::DAT_010035d0, 5, 0, 0, 0);
 }
 
@@ -17324,7 +17324,7 @@ extern char DAT_00e62840;
 extern char DAT_01003650;
 extern char DAT_01135184;
 }
-void __cdecl InitHkClass_hkCylinderShape_2() {
+void __cdecl InitHkClass_hkCylinderShape_8() {
     f3_00d482d0::DAT_011352d4.FUN_009b08a0(&f3_00d482d0::DAT_00e54ec4, &f3_00d482d0::DAT_01135184, 0, 0, 0, &f3_00d482d0::DAT_00e6282c, 1, &f3_00d482d0::DAT_01003650, 6, &f3_00d482d0::DAT_00e62840, 0, 0);
 }
 
@@ -17340,7 +17340,7 @@ extern char DAT_00e628e8;
 extern char DAT_010078f0;
 extern char DAT_01135304;
 }
-void __cdecl InitHkClass_hkExtendedMeshShapeTrianglesSubpart_2() {
+void __cdecl InitHkClass_hkExtendedMeshShapeTrianglesSubpart_8() {
     f3_00d48370::DAT_01135334.FUN_009b08a0(&f3_00d48370::DAT_00e54ef0, &f3_00d48370::DAT_01135304, 0, 0, 0, 0, 0, &f3_00d48370::DAT_010078f0, 8, &f3_00d48370::DAT_00e628e8, 0, 0);
 }
 
@@ -17355,7 +17355,7 @@ extern char DAT_00e54f14;
 extern char DAT_010036e8;
 extern char DAT_01135304;
 }
-void __cdecl InitHkClass_hkExtendedMeshShapeShapesSubpart_2() {
+void __cdecl InitHkClass_hkExtendedMeshShapeShapesSubpart_8() {
     f3_00d483a0::DAT_01135364.FUN_009b08a0(&f3_00d483a0::DAT_00e54f14, &f3_00d483a0::DAT_01135304, 0, 0, 0, 0, 0, &f3_00d483a0::DAT_010036e8, 4, 0, 0, 0);
 }
 
@@ -17372,7 +17372,7 @@ extern char DAT_00e6290c;
 extern char DAT_010079b0;
 extern char DAT_01135154;
 }
-void __cdecl InitHkClass_hkExtendedMeshShape_2() {
+void __cdecl InitHkClass_hkExtendedMeshShape_8() {
     f3_00d483e0::DAT_01135394.FUN_009b08a0(&f3_00d483e0::DAT_00e54f38, &f3_00d483e0::DAT_01135154, 0, 0, 0, &f3_00d483e0::DAT_00e628ac, 3, &f3_00d483e0::DAT_010079b0, 8, &f3_00d483e0::DAT_00e6290c, 0, 0);
 }
 
@@ -17387,7 +17387,7 @@ extern char DAT_00e54f88;
 extern char DAT_01003790;
 extern char DAT_01135154;
 }
-void __cdecl InitHkClass_hkListShape_2() {
+void __cdecl InitHkClass_hkListShape_8() {
     f3_00d484b0::DAT_01135454.FUN_009b08a0(&f3_00d484b0::DAT_00e54f88, &f3_00d484b0::DAT_01135154, 0, 0, 0, 0, 0, &f3_00d484b0::DAT_01003790, 3, 0, 0, 0);
 }
 
@@ -17402,7 +17402,7 @@ extern char DAT_00e54fa4;
 extern char DAT_00e62998;
 extern char DAT_01007a70;
 }
-void __cdecl InitHkClass_hkMeshShapeSubpart_2() {
+void __cdecl InitHkClass_hkMeshShapeSubpart_8() {
     f3_00d48520::DAT_011354b4.FUN_009b08a0(&f3_00d48520::DAT_00e54fa4, 0, 0, 0, 0, 0, 0, &f3_00d48520::DAT_01007a70, 14, &f3_00d48520::DAT_00e62998, 0, 0);
 }
 
@@ -17417,7 +17417,7 @@ extern char DAT_00e54fc4;
 extern char DAT_010037f8;
 extern char DAT_011350f4;
 }
-void __cdecl InitHkClass_hkMoppBvTreeShape_2() {
+void __cdecl InitHkClass_hkMoppBvTreeShape_8() {
     f3_00d485a0::DAT_01135514.FUN_009b08a0(&f3_00d485a0::DAT_00e54fc4, &f3_00d485a0::DAT_011350f4, 0, 0, 0, 0, 0, &f3_00d485a0::DAT_010037f8, 2, 0, 0, 0);
 }
 
@@ -17432,7 +17432,7 @@ extern char DAT_00e54fec;
 extern char DAT_01003828;
 extern char DAT_01136ec4;
 }
-void __cdecl InitHkClass_hkRemoveTerminalsMoppModifier_2() {
+void __cdecl InitHkClass_hkRemoveTerminalsMoppModifier_8() {
     f3_00d48610::DAT_01135574.FUN_009b08a0(&f3_00d48610::DAT_00e54fec, &f3_00d48610::DAT_01136ec4, 0, 0, 0, 0, 0, &f3_00d48610::DAT_01003828, 2, 0, 0, 0);
 }
 
@@ -17447,7 +17447,7 @@ extern char DAT_00e55020;
 extern char DAT_01003888;
 extern char DAT_01134fd4;
 }
-void __cdecl InitHkClass_hkMultiRayShape_2() {
+void __cdecl InitHkClass_hkMultiRayShape_8() {
     f3_00d48670::DAT_011355d4.FUN_009b08a0(&f3_00d48670::DAT_00e55020, &f3_00d48670::DAT_01134fd4, 0, 0, 0, 0, 0, &f3_00d48670::DAT_01003888, 2, 0, 0, 0);
 }
 
@@ -17462,7 +17462,7 @@ extern char DAT_00e55030;
 extern char DAT_010038b8;
 extern char DAT_011357b4;
 }
-void __cdecl InitHkClass_hkMultiSphereShape_2() {
+void __cdecl InitHkClass_hkMultiSphereShape_8() {
     f3_00d486a0::DAT_01135604.FUN_009b08a0(&f3_00d486a0::DAT_00e55030, &f3_00d486a0::DAT_011357b4, 0, 0, 0, 0, 0, &f3_00d486a0::DAT_010038b8, 2, 0, 0, 0);
 }
 
@@ -17477,7 +17477,7 @@ extern char DAT_00e55094;
 extern char DAT_01003930;
 extern char DAT_01135184;
 }
-void __cdecl InitHkClass_hkPackedConvexVerticesShape_2() {
+void __cdecl InitHkClass_hkPackedConvexVerticesShape_8() {
     f3_00d48700::DAT_01135664.FUN_009b08a0(&f3_00d48700::DAT_00e55094, &f3_00d48700::DAT_01135184, 0, 0, 0, 0, 0, &f3_00d48700::DAT_01003930, 4, 0, 0, 0);
 }
 
@@ -17492,7 +17492,7 @@ extern char DAT_00e550c8;
 extern char DAT_01003990;
 extern char DAT_011353f4;
 }
-void __cdecl InitHkClass_hkPlaneShape_2() {
+void __cdecl InitHkClass_hkPlaneShape_8() {
     f3_00d48760::DAT_011356c4.FUN_009b08a0(&f3_00d48760::DAT_00e550c8, &f3_00d48760::DAT_011353f4, 0, 0, 0, 0, 0, &f3_00d48760::DAT_01003990, 3, 0, 0, 0);
 }
 
@@ -17507,7 +17507,7 @@ extern char DAT_00e550d8;
 extern char DAT_010039d8;
 extern char DAT_011353f4;
 }
-void __cdecl InitHkClass_hkSampledHeightFieldShape_2() {
+void __cdecl InitHkClass_hkSampledHeightFieldShape_8() {
     f3_00d48790::DAT_011356f4.FUN_009b08a0(&f3_00d48790::DAT_00e550d8, &f3_00d48790::DAT_011353f4, 0, 0, 0, 0, 0, &f3_00d48790::DAT_010039d8, 7, 0, 0, 0);
 }
 
@@ -17523,7 +17523,7 @@ extern char DAT_00e62a28;
 extern char DAT_01007d88;
 extern char DAT_01135154;
 }
-void __cdecl InitHkClass_hkSimpleMeshShape_2() {
+void __cdecl InitHkClass_hkSimpleMeshShape_8() {
     f3_00d48800::DAT_01135754.FUN_009b08a0(&f3_00d48800::DAT_00e55110, &f3_00d48800::DAT_01135154, 0, 0, 0, 0, 0, &f3_00d48800::DAT_01007d88, 5, &f3_00d48800::DAT_00e62a28, 0, 0);
 }
 
@@ -17538,7 +17538,7 @@ extern char DAT_00e55148;
 extern char DAT_01003ae0;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkStorageExtendedMeshShapeMeshSubpartStorage_2() {
+void __cdecl InitHkClass_hkStorageExtendedMeshShapeMeshSubpartStorage_8() {
     f3_00d48890::DAT_011357e4.FUN_009b08a0(&f3_00d48890::DAT_00e55148, &f3_00d48890::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d48890::DAT_01003ae0, 6, 0, 0, 0);
 }
 
@@ -17553,7 +17553,7 @@ extern char DAT_00e55178;
 extern char DAT_01003b70;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkStorageExtendedMeshShapeShapeSubpartStorage_2() {
+void __cdecl InitHkClass_hkStorageExtendedMeshShapeShapeSubpartStorage_8() {
     f3_00d488c0::DAT_01135814.FUN_009b08a0(&f3_00d488c0::DAT_00e55178, &f3_00d488c0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d488c0::DAT_01003b70, 4, 0, 0, 0);
 }
 
@@ -17568,7 +17568,7 @@ extern char DAT_00e551a8;
 extern char DAT_01003bd0;
 extern char DAT_01135394;
 }
-void __cdecl InitHkClass_hkStorageExtendedMeshShape_2() {
+void __cdecl InitHkClass_hkStorageExtendedMeshShape_8() {
     f3_00d488f0::DAT_01135844.FUN_009b08a0(&f3_00d488f0::DAT_00e551a8, &f3_00d488f0::DAT_01135394, 0, 0, 0, 0, 0, &f3_00d488f0::DAT_01003bd0, 2, 0, 0, 0);
 }
 
@@ -17583,7 +17583,7 @@ extern char DAT_00e551c4;
 extern char DAT_01003c00;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_2() {
+void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_8() {
     f3_00d48920::DAT_01135874.FUN_009b08a0(&f3_00d48920::DAT_00e551c4, &f3_00d48920::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d48920::DAT_01003c00, 6, 0, 0, 0);
 }
 
@@ -17598,7 +17598,7 @@ extern char DAT_00e551e8;
 extern char DAT_01003c90;
 extern char DAT_011354e4;
 }
-void __cdecl InitHkClass_hkStorageMeshShape_2() {
+void __cdecl InitHkClass_hkStorageMeshShape_8() {
     f3_00d48950::DAT_011358a4.FUN_009b08a0(&f3_00d48950::DAT_00e551e8, &f3_00d48950::DAT_011354e4, 0, 0, 0, 0, 0, &f3_00d48950::DAT_01003c90, 1, 0, 0, 0);
 }
 
@@ -17613,7 +17613,7 @@ extern char DAT_00e551fc;
 extern char DAT_01003ca8;
 extern char DAT_011356f4;
 }
-void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_2() {
+void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_8() {
     f3_00d48980::DAT_011358d4.FUN_009b08a0(&f3_00d48980::DAT_00e551fc, &f3_00d48980::DAT_011356f4, 0, 0, 0, 0, 0, &f3_00d48980::DAT_01003ca8, 2, 0, 0, 0);
 }
 
@@ -17628,7 +17628,7 @@ extern char DAT_00e55220;
 extern char DAT_01003cd8;
 extern char DAT_01134fd4;
 }
-void __cdecl InitHkClass_hkTransformShape_2() {
+void __cdecl InitHkClass_hkTransformShape_8() {
     f3_00d489b0::DAT_01135904.FUN_009b08a0(&f3_00d489b0::DAT_00e55220, &f3_00d489b0::DAT_01134fd4, 0, 0, 0, 0, 0, &f3_00d489b0::DAT_01003cd8, 3, 0, 0, 0);
 }
 
@@ -17644,7 +17644,7 @@ extern char DAT_00e62a40;
 extern char DAT_01007e00;
 extern char DAT_01135184;
 }
-void __cdecl InitHkClass_hkTriangleShape_2() {
+void __cdecl InitHkClass_hkTriangleShape_8() {
     f3_00d489f0::DAT_01135934.FUN_009b08a0(&f3_00d489f0::DAT_00e55234, &f3_00d489f0::DAT_01135184, 0, 0, 0, 0, 0, &f3_00d489f0::DAT_01007e00, 7, &f3_00d489f0::DAT_00e62a40, 0, 0);
 }
 
@@ -17659,7 +17659,7 @@ extern char DAT_00e55244;
 extern char DAT_01003d20;
 extern char DAT_011350f4;
 }
-void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_2() {
+void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_8() {
     f3_00d48a20::DAT_01135964.FUN_009b08a0(&f3_00d48a20::DAT_00e55244, &f3_00d48a20::DAT_011350f4, 0, 0, 0, 0, 0, &f3_00d48a20::DAT_01003d20, 2, 0, 0, 0);
 }
 
@@ -17674,7 +17674,7 @@ extern char DAT_00e55268;
 extern char DAT_01003d50;
 extern char DAT_01135154;
 }
-void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_2() {
+void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_8() {
     f3_00d48a50::DAT_01135994.FUN_009b08a0(&f3_00d48a50::DAT_00e55268, &f3_00d48a50::DAT_01135154, 0, 0, 0, 0, 0, &f3_00d48a50::DAT_01003d50, 2, 0, 0, 0);
 }
 
@@ -17689,7 +17689,7 @@ extern char DAT_00e552a0;
 extern char DAT_00e62bf0;
 extern char DAT_01007ea8;
 }
-void __cdecl InitHkClass_hkConstraintAtom_2() {
+void __cdecl InitHkClass_hkConstraintAtom_8() {
     f3_00d48ac0::DAT_011359f4.FUN_009b08a0(&f3_00d48ac0::DAT_00e552a0, 0, 0, 0, 0, &f3_00d48ac0::DAT_00e62bf0, 2, &f3_00d48ac0::DAT_01007ea8, 1, 0, 0, 0);
 }
 
@@ -17704,7 +17704,7 @@ extern char DAT_00e552b4;
 extern char DAT_01003d94;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkBridgeConstraintAtom_2() {
+void __cdecl InitHkClass_hkBridgeConstraintAtom_8() {
     f3_00d48af0::DAT_01135a24.FUN_009b08a0(&f3_00d48af0::DAT_00e552b4, &f3_00d48af0::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48af0::DAT_01003d94, 2, 0, 0, 0);
 }
 
@@ -17719,7 +17719,7 @@ extern char DAT_00e55318;
 extern char DAT_01003ddc;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkStiffSpringConstraintAtom_2() {
+void __cdecl InitHkClass_hkStiffSpringConstraintAtom_8() {
     f3_00d48b80::DAT_01135ab4.FUN_009b08a0(&f3_00d48b80::DAT_00e55318, &f3_00d48b80::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48b80::DAT_01003ddc, 1, 0, 0, 0);
 }
 
@@ -17734,7 +17734,7 @@ extern char DAT_00e55334;
 extern char DAT_01003df4;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_2() {
+void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_8() {
     f3_00d48bb0::DAT_01135ae4.FUN_009b08a0(&f3_00d48bb0::DAT_00e55334, &f3_00d48bb0::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48bb0::DAT_01003df4, 2, 0, 0, 0);
 }
 
@@ -17749,7 +17749,7 @@ extern char DAT_00e55358;
 extern char DAT_01003e24;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_2() {
+void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_8() {
     f3_00d48be0::DAT_01135b14.FUN_009b08a0(&f3_00d48be0::DAT_00e55358, &f3_00d48be0::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48be0::DAT_01003e24, 2, 0, 0, 0);
 }
 
@@ -17764,7 +17764,7 @@ extern char DAT_00e55380;
 extern char DAT_01003e54;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_2() {
+void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_8() {
     f3_00d48c10::DAT_01135b44.FUN_009b08a0(&f3_00d48c10::DAT_00e55380, &f3_00d48c10::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48c10::DAT_01003e54, 2, 0, 0, 0);
 }
 
@@ -17779,7 +17779,7 @@ extern char DAT_00e553a4;
 extern char DAT_01003e84;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_2() {
+void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_8() {
     f3_00d48c40::DAT_01135b74.FUN_009b08a0(&f3_00d48c40::DAT_00e553a4, &f3_00d48c40::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48c40::DAT_01003e84, 1, 0, 0, 0);
 }
 
@@ -17794,7 +17794,7 @@ extern char DAT_00e553c4;
 extern char DAT_01003e9c;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkLinConstraintAtom_2() {
+void __cdecl InitHkClass_hkLinConstraintAtom_8() {
     f3_00d48c70::DAT_01135ba4.FUN_009b08a0(&f3_00d48c70::DAT_00e553c4, &f3_00d48c70::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48c70::DAT_01003e9c, 1, 0, 0, 0);
 }
 
@@ -17809,7 +17809,7 @@ extern char DAT_00e553d8;
 extern char DAT_01003eb8;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkLinSoftConstraintAtom_2() {
+void __cdecl InitHkClass_hkLinSoftConstraintAtom_8() {
     f3_00d48ca0::DAT_01135bd4.FUN_009b08a0(&f3_00d48ca0::DAT_00e553d8, &f3_00d48ca0::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48ca0::DAT_01003eb8, 3, 0, 0, 0);
 }
 
@@ -17824,7 +17824,7 @@ extern char DAT_00e553f0;
 extern char DAT_01003f00;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkLinLimitConstraintAtom_2() {
+void __cdecl InitHkClass_hkLinLimitConstraintAtom_8() {
     f3_00d48cd0::DAT_01135c04.FUN_009b08a0(&f3_00d48cd0::DAT_00e553f0, &f3_00d48cd0::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48cd0::DAT_01003f00, 3, 0, 0, 0);
 }
 
@@ -17839,7 +17839,7 @@ extern char DAT_00e5540c;
 extern char DAT_01003f48;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hk2dAngConstraintAtom_2() {
+void __cdecl InitHkClass_hk2dAngConstraintAtom_8() {
     f3_00d48d00::DAT_01135c34.FUN_009b08a0(&f3_00d48d00::DAT_00e5540c, &f3_00d48d00::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48d00::DAT_01003f48, 1, 0, 0, 0);
 }
 
@@ -17854,7 +17854,7 @@ extern char DAT_00e55424;
 extern char DAT_01003f60;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkAngConstraintAtom_2() {
+void __cdecl InitHkClass_hkAngConstraintAtom_8() {
     f3_00d48d30::DAT_01135c64.FUN_009b08a0(&f3_00d48d30::DAT_00e55424, &f3_00d48d30::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48d30::DAT_01003f60, 2, 0, 0, 0);
 }
 
@@ -17870,7 +17870,7 @@ extern char DAT_00e62c18;
 extern char DAT_01003f90;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkAngLimitConstraintAtom_2() {
+void __cdecl InitHkClass_hkAngLimitConstraintAtom_8() {
     f3_00d48d60::DAT_01135c94.FUN_009b08a0(&f3_00d48d60::DAT_00e55438, &f3_00d48d60::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48d60::DAT_01003f90, 5, &f3_00d48d60::DAT_00e62c18, 0, 0);
 }
 
@@ -17886,7 +17886,7 @@ extern char DAT_00e62c30;
 extern char DAT_01004008;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkTwistLimitConstraintAtom_2() {
+void __cdecl InitHkClass_hkTwistLimitConstraintAtom_8() {
     f3_00d48d90::DAT_01135cc4.FUN_009b08a0(&f3_00d48d90::DAT_00e55454, &f3_00d48d90::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48d90::DAT_01004008, 6, &f3_00d48d90::DAT_00e62c30, 0, 0);
 }
 
@@ -17901,7 +17901,7 @@ extern char DAT_00e5548c;
 extern char DAT_01004098;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkAngFrictionConstraintAtom_2() {
+void __cdecl InitHkClass_hkAngFrictionConstraintAtom_8() {
     f3_00d48e10::DAT_01135d24.FUN_009b08a0(&f3_00d48e10::DAT_00e5548c, &f3_00d48e10::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48e10::DAT_01004098, 4, 0, 0, 0);
 }
 
@@ -17916,7 +17916,7 @@ extern char DAT_00e554a8;
 extern char DAT_010040f8;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkAngMotorConstraintAtom_2() {
+void __cdecl InitHkClass_hkAngMotorConstraintAtom_8() {
     f3_00d48e40::DAT_01135d54.FUN_009b08a0(&f3_00d48e40::DAT_00e554a8, &f3_00d48e40::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48e40::DAT_010040f8, 7, 0, 0, 0);
 }
 
@@ -17931,7 +17931,7 @@ extern char DAT_00e554c4;
 extern char DAT_010041a0;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_2() {
+void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_8() {
     f3_00d48e70::DAT_01135d84.FUN_009b08a0(&f3_00d48e70::DAT_00e554c4, &f3_00d48e70::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48e70::DAT_010041a0, 5, 0, 0, 0);
 }
 
@@ -17946,7 +17946,7 @@ extern char DAT_00e554e4;
 extern char DAT_01004218;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkLinFrictionConstraintAtom_2() {
+void __cdecl InitHkClass_hkLinFrictionConstraintAtom_8() {
     f3_00d48ea0::DAT_01135db4.FUN_009b08a0(&f3_00d48ea0::DAT_00e554e4, &f3_00d48ea0::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48ea0::DAT_01004218, 3, 0, 0, 0);
 }
 
@@ -17961,7 +17961,7 @@ extern char DAT_00e55500;
 extern char DAT_01004260;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkLinMotorConstraintAtom_2() {
+void __cdecl InitHkClass_hkLinMotorConstraintAtom_8() {
     f3_00d48ed0::DAT_01135de4.FUN_009b08a0(&f3_00d48ed0::DAT_00e55500, &f3_00d48ed0::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48ed0::DAT_01004260, 6, 0, 0, 0);
 }
 
@@ -17976,7 +17976,7 @@ extern char DAT_00e5551c;
 extern char DAT_010042f0;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkPulleyConstraintAtom_2() {
+void __cdecl InitHkClass_hkPulleyConstraintAtom_8() {
     f3_00d48f00::DAT_01135e14.FUN_009b08a0(&f3_00d48f00::DAT_00e5551c, &f3_00d48f00::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48f00::DAT_010042f0, 4, 0, 0, 0);
 }
 
@@ -17991,7 +17991,7 @@ extern char DAT_00e55534;
 extern char DAT_01004350;
 extern char DAT_011359f4;
 }
-void __cdecl InitHkClass_hkModifierConstraintAtom_2() {
+void __cdecl InitHkClass_hkModifierConstraintAtom_8() {
     f3_00d48f30::DAT_01135e44.FUN_009b08a0(&f3_00d48f30::DAT_00e55534, &f3_00d48f30::DAT_011359f4, 0, 0, 0, 0, 0, &f3_00d48f30::DAT_01004350, 4, 0, 0, 0);
 }
 
@@ -18006,7 +18006,7 @@ extern char DAT_00e55550;
 extern char DAT_010043b0;
 extern char DAT_01135e44;
 }
-void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_2() {
+void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_8() {
     f3_00d48f60::DAT_01135e74.FUN_009b08a0(&f3_00d48f60::DAT_00e55550, &f3_00d48f60::DAT_01135e44, 0, 0, 0, 0, 0, &f3_00d48f60::DAT_010043b0, 2, 0, 0, 0);
 }
 
@@ -18021,7 +18021,7 @@ extern char DAT_00e55574;
 extern char DAT_010043e0;
 extern char DAT_01135e44;
 }
-void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_2() {
+void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_8() {
     f3_00d48f90::DAT_01135ea4.FUN_009b08a0(&f3_00d48f90::DAT_00e55574, &f3_00d48f90::DAT_01135e44, 0, 0, 0, 0, 0, &f3_00d48f90::DAT_010043e0, 2, 0, 0, 0);
 }
 
@@ -18036,7 +18036,7 @@ extern char DAT_00e555c0;
 extern char DAT_01004410;
 extern char DAT_01135e44;
 }
-void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_2() {
+void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_8() {
     f3_00d48ff0::DAT_01135f04.FUN_009b08a0(&f3_00d48ff0::DAT_00e555c0, &f3_00d48ff0::DAT_01135e44, 0, 0, 0, 0, 0, &f3_00d48ff0::DAT_01004410, 1, 0, 0, 0);
 }
 
@@ -18063,7 +18063,7 @@ extern const MemberInfo DAT_0101e618[];
 extern const Defaults DAT_00e68140;
 }
 
-void __cdecl InitHkClass_hkWorldCinfo_6()
+void __cdecl InitHkClass_hkWorldCinfo_11()
 {
     using namespace world_cinfo_reflection;
     DAT_011432fc.FUN_009b08a0(DAT_00e55dc4, &DAT_01140bfc, 0, 0, 0,
@@ -18112,7 +18112,7 @@ extern const MemberInfo DAT_01024be8[];
 extern const Defaults DAT_00e68a70;
 }
 
-void __cdecl InitHkClass_hkbClipGenerator_6()
+void __cdecl InitHkClass_hkbClipGenerator_17()
 {
     using namespace clip_generator_reflection;
     DAT_01144604.FUN_009b08a0(DAT_00e43818, &DAT_011444e4, 0, 0, 0,
@@ -18138,7 +18138,7 @@ extern const char DAT_00e44abc[];
 extern const MemberInfo DAT_01011930[];
 }
 
-void __cdecl InitHkClass_hkAabb_4()
+void __cdecl InitHkClass_hkAabb_15()
 {
     using namespace aabb_reflection;
     DAT_0113cb94.FUN_009b08a0(DAT_00e44abc, 0, 0, 0, 0,
@@ -18158,7 +18158,7 @@ struct ClassInfo {
 extern ClassInfo DAT_01135004;
 extern const char DAT_00e54d90[];
 }
-void __cdecl InitHkClass_hkShapeContainer_2()
+void __cdecl InitHkClass_hkShapeContainer_8()
 {
     using namespace shape_container_reflection;
     DAT_01135004.FUN_009b08a0(DAT_00e54d90, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0);
@@ -18218,7 +18218,7 @@ extern const MemberInfo DAT_01024ed0[];
 extern const Defaults DAT_00e68bdc;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollModifier_6()
+void __cdecl InitHkClass_hkbPoweredRagdollModifier_17()
 {
     using namespace f3m_00d581c0;
     DAT_01144904.FUN_009b08a0(DAT_00e43aa0, &DAT_01144694, 0, 0, 0,
@@ -18250,7 +18250,7 @@ extern const MemberInfo DAT_01024fd8[];
 extern const Defaults DAT_00e68d50;
 }
 
-void __cdecl InitHkClass_hkbBlendingTransitionEffect_6()
+void __cdecl InitHkClass_hkbBlendingTransitionEffect_17()
 {
     using namespace f3m_00d584e0;
     DAT_01144c04.FUN_009b08a0(DAT_00e43fb4, &DAT_01144bd4, 0, 0, 0,
@@ -18282,7 +18282,7 @@ extern const MemberInfo DAT_010216e8[];
 extern const Defaults DAT_00e69210;
 }
 
-void __cdecl InitHkClass_hkCylinderShape_6()
+void __cdecl InitHkClass_hkCylinderShape_12()
 {
     using namespace f3m_00d595f0;
     DAT_01145c84.FUN_009b08a0(DAT_00e54ec4, &DAT_01145b34, 0, 0, 0,
@@ -18313,7 +18313,7 @@ extern const MemberInfo DAT_010050d8[];
 extern const Defaults DAT_00e62ff0;
 }
 
-void __cdecl InitHkClass_hkEntity_2()
+void __cdecl InitHkClass_hkEntity_8()
 {
     using namespace f3m_00d49a40;
     DAT_011368f4.FUN_009b08a0(DAT_00e55bf0, &DAT_01136d44, 0, 0, 0,
@@ -18344,7 +18344,7 @@ extern const MemberInfo DAT_010082b0[];
 extern const Defaults DAT_00e631f8;
 }
 
-void __cdecl InitHkClass_hkWorldCinfo_3()
+void __cdecl InitHkClass_hkWorldCinfo_8()
 {
     using namespace f3m_00d49eb0;
     DAT_01136d14.FUN_009b08a0(DAT_00e55dc4, &DAT_01134134, 0, 0, 0,
@@ -18375,7 +18375,7 @@ extern const MemberInfo DAT_0100ece8[];
 extern const Defaults DAT_00e63ea8;
 }
 
-void __cdecl InitHkClass_hkbClipGenerator_3()
+void __cdecl InitHkClass_hkbClipGenerator_14()
 {
     using namespace f3m_00d4b270;
     DAT_0113807c.FUN_009b08a0(DAT_00e43818, &DAT_01137f5c, 0, 0, 0,
@@ -18437,7 +18437,7 @@ extern const MemberInfo DAT_0100efe8[];
 extern const Defaults DAT_00e6400c;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollModifier_3()
+void __cdecl InitHkClass_hkbPoweredRagdollModifier_14()
 {
     using namespace f3m_00d4b5b0;
     DAT_0113837c.FUN_009b08a0(DAT_00e43aa0, &DAT_0113810c, 0, 0, 0,
@@ -18468,7 +18468,7 @@ extern const MemberInfo DAT_0100f0f0[];
 extern const Defaults DAT_00e641f8;
 }
 
-void __cdecl InitHkClass_hkbBlendingTransitionEffect_3()
+void __cdecl InitHkClass_hkbBlendingTransitionEffect_14()
 {
     using namespace f3m_00d4b8d0;
     DAT_0113867c.FUN_009b08a0(DAT_00e43fb4, &DAT_0113864c, 0, 0, 0,
@@ -18499,7 +18499,7 @@ extern const MemberInfo DAT_0100b670[];
 extern const Defaults DAT_00e6470c;
 }
 
-void __cdecl InitHkClass_hkCylinderShape_3()
+void __cdecl InitHkClass_hkCylinderShape_9()
 {
     using namespace f3m_00d4ca70;
     DAT_0113978c.FUN_009b08a0(DAT_00e54ec4, &DAT_0113963c, 0, 0, 0,
@@ -18530,7 +18530,7 @@ extern const MemberInfo DAT_0100f7c8[];
 extern const Defaults DAT_00e64998;
 }
 
-void __cdecl InitHkClass_hkConeLimitConstraintAtom_3()
+void __cdecl InitHkClass_hkConeLimitConstraintAtom_9()
 {
     using namespace f3m_00d4d380;
     DAT_0113a02c.FUN_009b08a0(DAT_00e55470, &DAT_01139d2c, 0, 0, 0,
@@ -18561,7 +18561,7 @@ extern const MemberInfo DAT_0100fae0[];
 extern const Defaults DAT_00e64ea8;
 }
 
-void __cdecl InitHkClass_hkWorldCinfo_4()
+void __cdecl InitHkClass_hkWorldCinfo_9()
 {
     using namespace f3m_00d4e3a0;
     DAT_0113afbc.FUN_009b08a0(DAT_00e55dc4, &DAT_0113876c, 0, 0, 0,
@@ -18592,7 +18592,7 @@ extern const MemberInfo DAT_010164a0[];
 extern const Defaults DAT_00e658c0;
 }
 
-void __cdecl InitHkClass_hkbClipGenerator_4()
+void __cdecl InitHkClass_hkbClipGenerator_15()
 {
     using namespace f3m_00d4f700;
     DAT_0113c2c4.FUN_009b08a0(DAT_00e43818, &DAT_0113c1a4, 0, 0, 0,
@@ -18654,7 +18654,7 @@ extern const MemberInfo DAT_010167a0[];
 extern const Defaults DAT_00e65a24;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollModifier_4()
+void __cdecl InitHkClass_hkbPoweredRagdollModifier_15()
 {
     using namespace f3m_00d4fa40;
     DAT_0113c5c4.FUN_009b08a0(DAT_00e43aa0, &DAT_0113c354, 0, 0, 0,
@@ -18685,7 +18685,7 @@ extern const MemberInfo DAT_010168a8[];
 extern const Defaults DAT_00e65c10;
 }
 
-void __cdecl InitHkClass_hkbBlendingTransitionEffect_4()
+void __cdecl InitHkClass_hkbBlendingTransitionEffect_15()
 {
     using namespace f3m_00d4fd60;
     DAT_0113c8c4.FUN_009b08a0(DAT_00e43fb4, &DAT_0113c894, 0, 0, 0,
@@ -18716,7 +18716,7 @@ extern const MemberInfo DAT_01012e28[];
 extern const Defaults DAT_00e66124;
 }
 
-void __cdecl InitHkClass_hkCylinderShape_4()
+void __cdecl InitHkClass_hkCylinderShape_10()
 {
     using namespace f3m_00d50f00;
     DAT_0113d9d4.FUN_009b08a0(DAT_00e54ec4, &DAT_0113d884, 0, 0, 0,
@@ -18747,7 +18747,7 @@ extern const MemberInfo DAT_01016f80[];
 extern const Defaults DAT_00e663b0;
 }
 
-void __cdecl InitHkClass_hkConeLimitConstraintAtom_4()
+void __cdecl InitHkClass_hkConeLimitConstraintAtom_10()
 {
     using namespace f3m_00d51810;
     DAT_0113e274.FUN_009b08a0(DAT_00e55470, &DAT_0113df74, 0, 0, 0,
@@ -18778,7 +18778,7 @@ extern const MemberInfo DAT_01017298[];
 extern const Defaults DAT_00e668c0;
 }
 
-void __cdecl InitHkClass_hkWorldCinfo_5()
+void __cdecl InitHkClass_hkWorldCinfo_10()
 {
     using namespace f3m_00d52830;
     DAT_0113f204.FUN_009b08a0(DAT_00e55dc4, &DAT_0113c9b4, 0, 0, 0,
@@ -18809,7 +18809,7 @@ extern const MemberInfo DAT_0101d9b8[];
 extern const Defaults DAT_00e67218;
 }
 
-void __cdecl InitHkClass_hkbClipGenerator_5()
+void __cdecl InitHkClass_hkbClipGenerator_16()
 {
     using namespace f3m_00d53b80;
     DAT_0114050c.FUN_009b08a0(DAT_00e43818, &DAT_011403ec, 0, 0, 0,
@@ -18871,7 +18871,7 @@ extern const MemberInfo DAT_0101dcb8[];
 extern const Defaults DAT_00e6737c;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollModifier_5()
+void __cdecl InitHkClass_hkbPoweredRagdollModifier_16()
 {
     using namespace f3m_00d53ec0;
     DAT_0114080c.FUN_009b08a0(DAT_00e43aa0, &DAT_0114059c, 0, 0, 0,
@@ -18902,7 +18902,7 @@ extern const MemberInfo DAT_0101ddc0[];
 extern const Defaults DAT_00e67568;
 }
 
-void __cdecl InitHkClass_hkbBlendingTransitionEffect_5()
+void __cdecl InitHkClass_hkbBlendingTransitionEffect_16()
 {
     using namespace f3m_00d541e0;
     DAT_01140b0c.FUN_009b08a0(DAT_00e43fb4, &DAT_01140adc, 0, 0, 0,
@@ -18933,7 +18933,7 @@ extern const MemberInfo DAT_0101a4b8[];
 extern const Defaults DAT_00e67a30;
 }
 
-void __cdecl InitHkClass_hkCylinderShape_5()
+void __cdecl InitHkClass_hkCylinderShape_11()
 {
     using namespace f3m_00d552f0;
     DAT_01141b8c.FUN_009b08a0(DAT_00e54ec4, &DAT_01141a3c, 0, 0, 0,
@@ -18964,7 +18964,7 @@ extern const MemberInfo DAT_0101e348[];
 extern const Defaults DAT_00e67c30;
 }
 
-void __cdecl InitHkClass_hkConeLimitConstraintAtom_5()
+void __cdecl InitHkClass_hkConeLimitConstraintAtom_11()
 {
     using namespace f3m_00d55b10;
     DAT_0114236c.FUN_009b08a0(DAT_00e55470, &DAT_0114206c, 0, 0, 0,
@@ -18996,7 +18996,7 @@ extern const MemberInfo DAT_01025500[];
 extern const Defaults DAT_00e69410;
 }
 
-void __cdecl InitHkClass_hkConeLimitConstraintAtom_6()
+void __cdecl InitHkClass_hkConeLimitConstraintAtom_12()
 {
     using namespace f3m_00d59e10;
     DAT_01146464.FUN_009b08a0(DAT_00e55470, &DAT_01146164, 0, 0, 0,
@@ -19029,7 +19029,7 @@ extern const MemberInfo DAT_010257d0[];
 extern const Defaults DAT_00e69920;
 }
 
-void __cdecl InitHkClass_hkWorldCinfo_7()
+void __cdecl InitHkClass_hkWorldCinfo_12()
 {
     using namespace f3m_00d5ae30;
     DAT_011473f4.FUN_009b08a0(DAT_00e55dc4, &DAT_01144cf4, 0, 0, 0,
@@ -19061,7 +19061,7 @@ extern const MemberInfo DAT_0102bc78[];
 extern const Defaults DAT_00e6a26c;
 }
 
-void __cdecl InitHkClass_hkbClipGenerator_7()
+void __cdecl InitHkClass_hkbClipGenerator_18()
 {
     using namespace f3m_00d5c150;
     DAT_011486cc.FUN_009b08a0(DAT_00e43818, &DAT_011485ac, 0, 0, 0,
@@ -19123,7 +19123,7 @@ extern const MemberInfo DAT_0102bf30[];
 extern const Defaults DAT_00e6a3a8;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollModifier_7()
+void __cdecl InitHkClass_hkbPoweredRagdollModifier_18()
 {
     using namespace f3m_00d5c400;
     DAT_0114893c.FUN_009b08a0(DAT_00e43aa0, &DAT_0114875c, 0, 0, 0,
@@ -19154,7 +19154,7 @@ extern const MemberInfo DAT_01028778[];
 extern const Defaults DAT_00e6a948;
 }
 
-void __cdecl InitHkClass_hkCylinderShape_7()
+void __cdecl InitHkClass_hkCylinderShape_13()
 {
     using namespace f3m_00d5d7c0;
     DAT_01149c5c.FUN_009b08a0(DAT_00e54ec4, &DAT_01149b0c, 0, 0, 0,
@@ -19185,7 +19185,7 @@ extern const MemberInfo DAT_0102c518[];
 extern const Defaults DAT_00e6ab48;
 }
 
-void __cdecl InitHkClass_hkConeLimitConstraintAtom_7()
+void __cdecl InitHkClass_hkConeLimitConstraintAtom_13()
 {
     using namespace f3m_00d5dfe0;
     DAT_0114a43c.FUN_009b08a0(DAT_00e55470, &DAT_0114a13c, 0, 0, 0,
@@ -19216,7 +19216,7 @@ extern const MemberInfo DAT_0102c7e8[];
 extern const Defaults DAT_00e6b058;
 }
 
-void __cdecl InitHkClass_hkWorldCinfo_8()
+void __cdecl InitHkClass_hkWorldCinfo_13()
 {
     using namespace f3m_00d5f000;
     DAT_0114b3cc.FUN_009b08a0(DAT_00e55dc4, &DAT_01148ccc, 0, 0, 0,
@@ -19247,7 +19247,7 @@ extern const MemberInfo DAT_01007ec0[];
 extern const Defaults DAT_00e62c70;
 }
 
-void __cdecl InitHkClass_hkConeLimitConstraintAtom_2()
+void __cdecl InitHkClass_hkConeLimitConstraintAtom_8()
 {
     using namespace f3m_00d48dd0;
     DAT_01135cf4.FUN_009b08a0(DAT_00e55470, &DAT_011359f4, 0, 0, 0,
@@ -19278,7 +19278,7 @@ extern const MemberInfo DAT_01007bc0[];
 extern const Defaults DAT_00e629d4;
 }
 
-void __cdecl InitHkClass_hkMeshShape_2()
+void __cdecl InitHkClass_hkMeshShape_8()
 {
     using namespace f3m_00d48560;
     DAT_011354e4.FUN_009b08a0(DAT_00e54fb8, &DAT_01135154, 0, 0, 0,
@@ -19309,7 +19309,7 @@ extern const char DAT_00e44010[];
 extern const int DAT_01134134;
 extern const int DAT_01001d10;
 }
-void __cdecl InitHkClass_hkbVariableBindingSet_2()
+void __cdecl InitHkClass_hkbVariableBindingSet_13()
 {
     f3m_00d46fb0::DAT_01134044.FUN_009b08a0(
         f3m_00d46fb0::DAT_00e44010,
@@ -19341,7 +19341,7 @@ extern hkClassInit DAT_01138afc;
 extern const char DAT_00e44b58[];
 extern const int DAT_0100f3c0;
 }
-void __cdecl InitHkClass_hkxAnimatedVector_3()
+void __cdecl InitHkClass_hkxAnimatedVector_14()
 {
     f3m_00d4bdb0::DAT_01138afc.FUN_009b08a0(
         f3m_00d4bdb0::DAT_00e44b58,
@@ -19374,7 +19374,7 @@ extern const char DAT_00e55d80[];
 extern const int DAT_01136c84;
 extern const int DAT_01005410;
 }
-void __cdecl InitHkClass_hkSimpleShapePhantom_3()
+void __cdecl InitHkClass_hkSimpleShapePhantom_8()
 {
     f3m_00d49e20::DAT_01136cb4.FUN_009b08a0(
         f3m_00d49e20::DAT_00e55d80,
@@ -19405,7 +19405,7 @@ extern const EnumInfo DAT_00e66190[];
 extern const MemberInfo DAT_01012f20[];
 }
 
-void __cdecl InitHkClass_hkExtendedMeshShape_4()
+void __cdecl InitHkClass_hkExtendedMeshShape_10()
 {
     using namespace f3m_00d51000;
     DAT_0113da94.FUN_009b08a0(DAT_00e54f38, &DAT_0113d854, 0, 0, 0,
@@ -19434,7 +19434,7 @@ extern const EnumInfo DAT_00e660bc[];
 extern const MemberInfo DAT_01012be0[];
 }
 
-void __cdecl InitHkClass_hkCapsuleShape_4()
+void __cdecl InitHkClass_hkCapsuleShape_10()
 {
     using namespace f3m_00d50d50;
     DAT_0113d824.FUN_009b08a0(DAT_00e54df8, &DAT_0113d884, 0, 0, 0,
@@ -19462,7 +19462,7 @@ extern const MemberInfo DAT_01012c40[];
 extern const Defaults DAT_00e660d0;
 }
 
-void __cdecl InitHkClass_hkConvexListShape_4()
+void __cdecl InitHkClass_hkConvexListShape_10()
 {
     using namespace f3m_00d50de0;
     DAT_0113d8b4.FUN_009b08a0(&f3_00d43300::DAT_00e54e2c, &DAT_0113d884, 0, 0, 1,
@@ -19490,7 +19490,7 @@ extern const EnumInfo DAT_00e6620c[];
 extern const MemberInfo DAT_01013018[];
 }
 
-void __cdecl InitHkClass_hkMeshShape_4()
+void __cdecl InitHkClass_hkMeshShape_10()
 {
     using namespace f3m_00d51160;
     DAT_0113dbe4.FUN_009b08a0(&f3_00d436b0::DAT_00e54fb8, &DAT_0113d854, 0, 0, 0,
@@ -19518,7 +19518,7 @@ extern const MemberInfo DAT_010136f8[];
 extern const Defaults DAT_00e66370;
 }
 
-void __cdecl InitHkClass_hkTwistLimitConstraintAtom_3()
+void __cdecl InitHkClass_hkTwistLimitConstraintAtom_10()
 {
     using namespace f3m_00d517d0;
     DAT_0113e244.FUN_009b08a0(f3m_00d43ee0::DAT_00e55454, &DAT_0113df74, 0, 0, 0,
@@ -19547,7 +19547,7 @@ extern const EnumInfo DAT_00e664b0[];
 extern const MemberInfo DAT_01013c2c[];
 }
 
-void __cdecl InitHkClass_hkConstraintData_4()
+void __cdecl InitHkClass_hkConstraintData_10()
 {
     using namespace f3m_00d51bc0;
     DAT_0113e604.FUN_009b08a0(DAT_00e55670, &DAT_0113c9b4, 0, 0, 0,
@@ -19576,7 +19576,7 @@ extern const EnumInfo DAT_00e6650c[];
 extern const MemberInfo DAT_01017070[];
 }
 
-void __cdecl InitHkClass_hkConstraintInstance_4()
+void __cdecl InitHkClass_hkConstraintInstance_10()
 {
     using namespace f3m_00d51c30;
     DAT_0113e664.FUN_009b08a0(DAT_00e55684, &DAT_0113c9b4, 0, 0, 0,
@@ -19605,7 +19605,7 @@ extern const EnumInfo DAT_00e665b8[];
 extern const MemberInfo DAT_01017148[];
 }
 
-void __cdecl InitHkClass_hkPointToPathConstraintData_4()
+void __cdecl InitHkClass_hkPointToPathConstraintData_10()
 {
     using namespace f3m_00d51df0;
     DAT_0113e814.FUN_009b08a0(DAT_00e55784, &DAT_0113e604, 0, 0, 0,
@@ -19634,7 +19634,7 @@ extern const MemberInfo DAT_010143a0[];
 extern const Defaults DAT_00e66650;
 }
 
-void __cdecl InitHkClass_hkPoweredChainData_4()
+void __cdecl InitHkClass_hkPoweredChainData_10()
 {
     using namespace f3m_00d52150;
     DAT_0113eb74.FUN_009b08a0(DAT_00e559c8, &DAT_0113e9f4, 0, 0, 0,
@@ -19662,7 +19662,7 @@ extern const MemberInfo DAT_01013680[];
 extern const Defaults DAT_00e66358;
 }
 
-void __cdecl InitHkClass_hkAngLimitConstraintAtom_4()
+void __cdecl InitHkClass_hkAngLimitConstraintAtom_10()
 {
     using namespace f3m_00d517a0;
     DAT_0113e214.FUN_009b08a0(reinterpret_cast<const char*>(&::DAT_00e55438), &DAT_0113df74, 0, 0, 0,
@@ -19691,7 +19691,7 @@ extern const EnumInfo DAT_00e666ac[];
 extern const MemberInfo DAT_010171c0[];
 }
 
-void __cdecl InitHkClass_hkConstraintMotor_4()
+void __cdecl InitHkClass_hkConstraintMotor_10()
 {
     using namespace f3m_00d52280;
     DAT_0113ec94.FUN_009b08a0(DAT_00e55acc, &DAT_0113c9b4, 0, 0, 0,
@@ -19720,7 +19720,7 @@ extern const MemberInfo DAT_01014780[];
 extern const Defaults DAT_00e666c0;
 }
 
-void __cdecl InitHkClass_hkEntity_4()
+void __cdecl InitHkClass_hkEntity_10()
 {
     using namespace f3m_00d523d0;
     DAT_0113ede4.FUN_009b08a0(DAT_00e55bf0, &DAT_0113f234, 0, 0, 0,
@@ -19748,7 +19748,7 @@ extern const EnumInfo DAT_00e669bc[];
 extern const MemberInfo DAT_01014b70[];
 }
 
-void __cdecl InitHkClass_hkWorldObject_5()
+void __cdecl InitHkClass_hkWorldObject_10()
 {
     using namespace f3m_00d52870;
     DAT_0113f234.FUN_009b08a0(f3m_00d40190::DAT_00e55dd4, &DAT_0113c9b4, 0, 0, 0,
@@ -19777,7 +19777,7 @@ extern const EnumInfo DAT_00e66788[];
 extern const MemberInfo DAT_010171d8[];
 }
 
-void __cdecl InitHkClass_hkMotion_4()
+void __cdecl InitHkClass_hkMotion_10()
 {
     using namespace f3m_00d52530;
     DAT_0113ef34.FUN_009b08a0(DAT_00e55c94, &DAT_0113c9b4, 0, 0, 0,
@@ -19805,7 +19805,7 @@ extern const MemberInfo DAT_01014ab8[];
 extern const Defaults DAT_00e6679c;
 }
 
-void __cdecl InitHkClass_hkPhysicsSystem_5()
+void __cdecl InitHkClass_hkPhysicsSystem_10()
 {
     using namespace f3m_00d527d0;
     DAT_0113f1d4.FUN_009b08a0(reinterpret_cast<const char*>(&::DAT_00e55d98), &DAT_0113c9b4, 0, 0, 0,
@@ -19834,7 +19834,7 @@ extern const MemberInfo DAT_0101d970[];
 extern const Defaults DAT_00e670c8;
 }
 
-void __cdecl InitHkClass_hkAnimationBinding_5()
+void __cdecl InitHkClass_hkAnimationBinding_11()
 {
     using namespace f3m_00d535d0;
     DAT_0113ff6c.FUN_009b08a0(&f3_00d40f50::DAT_00e54714, 0, 0, 0, 0,
@@ -19862,7 +19862,7 @@ extern const EnumInfo DAT_00e670f0[];
 extern const MemberInfo DAT_01017990[];
 }
 
-void __cdecl InitHkClass_hkSkeletonMapper_5()
+void __cdecl InitHkClass_hkSkeletonMapper_11()
 {
     using namespace f3m_00d537e0;
     DAT_0114017c.FUN_009b08a0(f3m_00d41170::DAT_00e5485c, &DAT_01140bfc, 0, 0, 0,
@@ -19881,7 +19881,7 @@ extern char DAT_00e5560c;
 extern char DAT_01004428;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkAction_2() {
+void __cdecl InitHkClass_hkAction_8() {
     f3_00d49020::DAT_01135f34.FUN_009b08a0(&f3_00d49020::DAT_00e5560c, &f3_00d49020::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d49020::DAT_01004428, 4, 0, 0, 0);
 }
 
@@ -19896,7 +19896,7 @@ extern char DAT_00e55618;
 extern char DAT_01004488;
 extern char DAT_01135f34;
 }
-void __cdecl InitHkClass_hkArrayAction_2() {
+void __cdecl InitHkClass_hkArrayAction_8() {
     f3_00d49050::DAT_01135f64.FUN_009b08a0(&f3_00d49050::DAT_00e55618, &f3_00d49050::DAT_01135f34, 0, 0, 0, 0, 0, &f3_00d49050::DAT_01004488, 1, 0, 0, 0);
 }
 
@@ -19911,7 +19911,7 @@ extern char DAT_00e55628;
 extern char DAT_010044a0;
 extern char DAT_01135f34;
 }
-void __cdecl InitHkClass_hkBinaryAction_2() {
+void __cdecl InitHkClass_hkBinaryAction_8() {
     f3_00d49080::DAT_01135f94.FUN_009b08a0(&f3_00d49080::DAT_00e55628, &f3_00d49080::DAT_01135f34, 0, 0, 0, 0, 0, &f3_00d49080::DAT_010044a0, 2, 0, 0, 0);
 }
 
@@ -19926,7 +19926,7 @@ extern char DAT_00e55638;
 extern char DAT_010044d0;
 extern char DAT_01135f34;
 }
-void __cdecl InitHkClass_hkUnaryAction_2() {
+void __cdecl InitHkClass_hkUnaryAction_8() {
     f3_00d490b0::DAT_01135fc4.FUN_009b08a0(&f3_00d490b0::DAT_00e55638, &f3_00d490b0::DAT_01135f34, 0, 0, 0, 0, 0, &f3_00d490b0::DAT_010044d0, 1, 0, 0, 0);
 }
 
@@ -19941,7 +19941,7 @@ extern char DAT_00e55648;
 extern char DAT_00e62cb8;
 extern char DAT_01007f68;
 }
-void __cdecl InitHkClass_hkMaterial_2() {
+void __cdecl InitHkClass_hkMaterial_8() {
     f3_00d490f0::DAT_01135ff4.FUN_009b08a0(&f3_00d490f0::DAT_00e55648, 0, 0, 0, 0, &f3_00d490f0::DAT_00e62cb8, 1, &f3_00d490f0::DAT_01007f68, 3, 0, 0, 0);
 }
 
@@ -19957,7 +19957,7 @@ extern char DAT_00e62d70;
 extern char DAT_01004550;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkConstraintData_2() {
+void __cdecl InitHkClass_hkConstraintData_8() {
     f3_00d49180::DAT_01136084.FUN_009b08a0(&f3_00d49180::DAT_00e55670, &f3_00d49180::DAT_01134134, 0, 0, 0, &f3_00d49180::DAT_00e62d70, 1, &f3_00d49180::DAT_01004550, 1, 0, 0, 0);
 }
 
@@ -19973,7 +19973,7 @@ extern char DAT_00e62dcc;
 extern char DAT_01007fb0;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkConstraintInstance_2() {
+void __cdecl InitHkClass_hkConstraintInstance_8() {
     f3_00d491c0::DAT_011360b4.FUN_009b08a0(&f3_00d491c0::DAT_00e55684, &f3_00d491c0::DAT_01134134, 0, 0, 0, &f3_00d491c0::DAT_00e62dcc, 3, &f3_00d491c0::DAT_01007fb0, 9, 0, 0, 0);
 }
 
@@ -19988,7 +19988,7 @@ extern char DAT_00e556c0;
 extern char DAT_010045a4;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkBallAndSocketConstraintData_2() {
+void __cdecl InitHkClass_hkBallAndSocketConstraintData_8() {
     f3_00d49220::DAT_01136114.FUN_009b08a0(&f3_00d49220::DAT_00e556c0, &f3_00d49220::DAT_01136084, 0, 0, 0, 0, 0, &f3_00d49220::DAT_010045a4, 1, 0, 0, 0);
 }
 
@@ -20003,7 +20003,7 @@ extern char DAT_00e556e0;
 extern char DAT_00e62e10;
 extern char DAT_010045c0;
 }
-void __cdecl InitHkClass_hkHingeConstraintDataAtoms_2() {
+void __cdecl InitHkClass_hkHingeConstraintDataAtoms_8() {
     f3_00d49250::DAT_01136144.FUN_009b08a0(&f3_00d49250::DAT_00e556e0, 0, 0, 0, 0, &f3_00d49250::DAT_00e62e10, 1, &f3_00d49250::DAT_010045c0, 3, 0, 0, 0);
 }
 
@@ -20018,7 +20018,7 @@ extern char DAT_00e556fc;
 extern char DAT_01004608;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkHingeConstraintData_2() {
+void __cdecl InitHkClass_hkHingeConstraintData_8() {
     f3_00d49280::DAT_01136174.FUN_009b08a0(&f3_00d49280::DAT_00e556fc, &f3_00d49280::DAT_01136084, 0, 0, 0, 0, 0, &f3_00d49280::DAT_01004608, 1, 0, 0, 0);
 }
 
@@ -20033,7 +20033,7 @@ extern char DAT_00e55714;
 extern char DAT_00e62e3c;
 extern char DAT_01004628;
 }
-void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_2() {
+void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_8() {
     f3_00d492b0::DAT_011361a4.FUN_009b08a0(&f3_00d492b0::DAT_00e55714, 0, 0, 0, 0, &f3_00d492b0::DAT_00e62e3c, 1, &f3_00d492b0::DAT_01004628, 6, 0, 0, 0);
 }
 
@@ -20048,7 +20048,7 @@ extern char DAT_00e55738;
 extern char DAT_010046b8;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkLimitedHingeConstraintData_2() {
+void __cdecl InitHkClass_hkLimitedHingeConstraintData_8() {
     f3_00d492e0::DAT_011361d4.FUN_009b08a0(&f3_00d492e0::DAT_00e55738, &f3_00d492e0::DAT_01136084, 0, 0, 0, 0, 0, &f3_00d492e0::DAT_010046b8, 1, 0, 0, 0);
 }
 
@@ -20063,7 +20063,7 @@ extern char DAT_00e55758;
 extern char DAT_010046d0;
 extern char DAT_01136234;
 }
-void __cdecl InitHkClass_hkLinearParametricCurve_2() {
+void __cdecl InitHkClass_hkLinearParametricCurve_8() {
     f3_00d49310::DAT_01136204.FUN_009b08a0(&f3_00d49310::DAT_00e55758, &f3_00d49310::DAT_01136234, 0, 0, 0, 0, 0, &f3_00d49310::DAT_010046d0, 5, 0, 0, 0);
 }
 
@@ -20079,7 +20079,7 @@ extern char DAT_00e62e78;
 extern char DAT_01008088;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkPointToPathConstraintData_2() {
+void __cdecl InitHkClass_hkPointToPathConstraintData_8() {
     f3_00d49380::DAT_01136264.FUN_009b08a0(&f3_00d49380::DAT_00e55784, &f3_00d49380::DAT_01136084, 0, 0, 0, &f3_00d49380::DAT_00e62e78, 1, &f3_00d49380::DAT_01008088, 5, 0, 0, 0);
 }
 
@@ -20094,7 +20094,7 @@ extern char DAT_00e557e4;
 extern char DAT_00e62e9c;
 extern char DAT_01004798;
 }
-void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_2() {
+void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_8() {
     f3_00d49410::DAT_011362f4.FUN_009b08a0(&f3_00d49410::DAT_00e557e4, 0, 0, 0, 0, &f3_00d49410::DAT_00e62e9c, 1, &f3_00d49410::DAT_01004798, 7, 0, 0, 0);
 }
 
@@ -20109,7 +20109,7 @@ extern char DAT_00e55804;
 extern char DAT_01004840;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkPrismaticConstraintData_2() {
+void __cdecl InitHkClass_hkPrismaticConstraintData_8() {
     f3_00d49440::DAT_01136324.FUN_009b08a0(&f3_00d49440::DAT_00e55804, &f3_00d49440::DAT_01136084, 0, 0, 0, 0, 0, &f3_00d49440::DAT_01004840, 1, 0, 0, 0);
 }
 
@@ -20124,7 +20124,7 @@ extern char DAT_00e5587c;
 extern char DAT_01004888;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkStiffSpringConstraintData_2() {
+void __cdecl InitHkClass_hkStiffSpringConstraintData_8() {
     f3_00d494a0::DAT_01136384.FUN_009b08a0(&f3_00d494a0::DAT_00e5587c, &f3_00d494a0::DAT_01136084, 0, 0, 0, 0, 0, &f3_00d494a0::DAT_01004888, 1, 0, 0, 0);
 }
 
@@ -20139,7 +20139,7 @@ extern char DAT_00e55898;
 extern char DAT_00e62ed0;
 extern char DAT_010048a0;
 }
-void __cdecl InitHkClass_hkWheelConstraintDataAtoms_2() {
+void __cdecl InitHkClass_hkWheelConstraintDataAtoms_8() {
     f3_00d494d0::DAT_011363b4.FUN_009b08a0(&f3_00d494d0::DAT_00e55898, 0, 0, 0, 0, &f3_00d494d0::DAT_00e62ed0, 1, &f3_00d494d0::DAT_010048a0, 7, 0, 0, 0);
 }
 
@@ -20154,7 +20154,7 @@ extern char DAT_00e558b4;
 extern char DAT_01004948;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkWheelConstraintData_2() {
+void __cdecl InitHkClass_hkWheelConstraintData_8() {
     f3_00d49500::DAT_011363e4.FUN_009b08a0(&f3_00d49500::DAT_00e558b4, &f3_00d49500::DAT_01136084, 0, 0, 0, 0, 0, &f3_00d49500::DAT_01004948, 3, 0, 0, 0);
 }
 
@@ -20169,7 +20169,7 @@ extern char DAT_00e558cc;
 extern char DAT_01004990;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkBreakableConstraintData_2() {
+void __cdecl InitHkClass_hkBreakableConstraintData_8() {
     f3_00d49530::DAT_01136414.FUN_009b08a0(&f3_00d49530::DAT_00e558cc, &f3_00d49530::DAT_01136084, 0, 0, 0, 0, 0, &f3_00d49530::DAT_01004990, 8, 0, 0, 0);
 }
 
@@ -20184,7 +20184,7 @@ extern char DAT_00e55900;
 extern char DAT_01004a50;
 extern char DAT_011360b4;
 }
-void __cdecl InitHkClass_hkConstraintChainInstance_2() {
+void __cdecl InitHkClass_hkConstraintChainInstance_8() {
     f3_00d49590::DAT_01136474.FUN_009b08a0(&f3_00d49590::DAT_00e55900, &f3_00d49590::DAT_011360b4, 0, 0, 0, 0, 0, &f3_00d49590::DAT_01004a50, 2, 0, 0, 0);
 }
 
@@ -20199,7 +20199,7 @@ extern char DAT_00e5591c;
 extern char DAT_01004a80;
 extern char DAT_01135f34;
 }
-void __cdecl InitHkClass_hkConstraintChainInstanceAction_2() {
+void __cdecl InitHkClass_hkConstraintChainInstanceAction_8() {
     f3_00d495c0::DAT_011364a4.FUN_009b08a0(&f3_00d495c0::DAT_00e5591c, &f3_00d495c0::DAT_01135f34, 0, 0, 0, 0, 0, &f3_00d495c0::DAT_01004a80, 1, 0, 0, 0);
 }
 
@@ -20214,7 +20214,7 @@ extern char DAT_00e55960;
 extern char DAT_01004ac8;
 extern char DAT_01136444;
 }
-void __cdecl InitHkClass_hkBallSocketChainData_2() {
+void __cdecl InitHkClass_hkBallSocketChainData_8() {
     f3_00d49620::DAT_01136504.FUN_009b08a0(&f3_00d49620::DAT_00e55960, &f3_00d49620::DAT_01136444, 0, 0, 0, 0, 0, &f3_00d49620::DAT_01004ac8, 6, 0, 0, 0);
 }
 
@@ -20229,7 +20229,7 @@ extern char DAT_00e55978;
 extern char DAT_00e62efc;
 extern char DAT_01004b60;
 }
-void __cdecl InitHkClass_hkHingeLimitsDataAtoms_2() {
+void __cdecl InitHkClass_hkHingeLimitsDataAtoms_8() {
     f3_00d49650::DAT_01136534.FUN_009b08a0(&f3_00d49650::DAT_00e55978, 0, 0, 0, 0, &f3_00d49650::DAT_00e62efc, 1, &f3_00d49650::DAT_01004b60, 3, 0, 0, 0);
 }
 
@@ -20244,7 +20244,7 @@ extern char DAT_00e55990;
 extern char DAT_01004ba8;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkHingeLimitsData_2() {
+void __cdecl InitHkClass_hkHingeLimitsData_8() {
     f3_00d49680::DAT_01136564.FUN_009b08a0(&f3_00d49680::DAT_00e55990, &f3_00d49680::DAT_01136084, 0, 0, 0, 0, 0, &f3_00d49680::DAT_01004ba8, 1, 0, 0, 0);
 }
 
@@ -20260,7 +20260,7 @@ extern char DAT_00e62f10;
 extern char DAT_01004c50;
 extern char DAT_01136444;
 }
-void __cdecl InitHkClass_hkPoweredChainData_2() {
+void __cdecl InitHkClass_hkPoweredChainData_8() {
     f3_00d496e0::DAT_011365c4.FUN_009b08a0(&f3_00d496e0::DAT_00e559c8, &f3_00d496e0::DAT_01136444, 0, 0, 0, 0, 0, &f3_00d496e0::DAT_01004c50, 9, &f3_00d496e0::DAT_00e62f10, 0, 0);
 }
 
@@ -20275,7 +20275,7 @@ extern char DAT_00e55a34;
 extern char DAT_01004d70;
 extern char DAT_01136444;
 }
-void __cdecl InitHkClass_hkStiffSpringChainData_2() {
+void __cdecl InitHkClass_hkStiffSpringChainData_8() {
     f3_00d49740::DAT_01136624.FUN_009b08a0(&f3_00d49740::DAT_00e55a34, &f3_00d49740::DAT_01136444, 0, 0, 0, 0, 0, &f3_00d49740::DAT_01004d70, 5, 0, 0, 0);
 }
 
@@ -20290,7 +20290,7 @@ extern char DAT_00e55a4c;
 extern char DAT_01004de8;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkGenericConstraintData_2() {
+void __cdecl InitHkClass_hkGenericConstraintData_8() {
     f3_00d49770::DAT_01136654.FUN_009b08a0(&f3_00d49770::DAT_00e55a4c, &f3_00d49770::DAT_01136084, 0, 0, 0, 0, 0, &f3_00d49770::DAT_01004de8, 2, 0, 0, 0);
 }
 
@@ -20305,7 +20305,7 @@ extern char DAT_00e55ab0;
 extern char DAT_01004ef0;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkMalleableConstraintData_2() {
+void __cdecl InitHkClass_hkMalleableConstraintData_8() {
     f3_00d49800::DAT_011366e4.FUN_009b08a0(&f3_00d49800::DAT_00e55ab0, &f3_00d49800::DAT_01136084, 0, 0, 0, 0, 0, &f3_00d49800::DAT_01004ef0, 3, 0, 0, 0);
 }
 
@@ -20321,7 +20321,7 @@ extern char DAT_00e62f74;
 extern char DAT_01008100;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkConstraintMotor_2() {
+void __cdecl InitHkClass_hkConstraintMotor_8() {
     f3_00d49840::DAT_01136714.FUN_009b08a0(&f3_00d49840::DAT_00e55acc, &f3_00d49840::DAT_01134134, 0, 0, 0, &f3_00d49840::DAT_00e62f74, 1, &f3_00d49840::DAT_01008100, 1, 0, 0, 0);
 }
 
@@ -20336,7 +20336,7 @@ extern char DAT_00e55ae0;
 extern char DAT_01004f38;
 extern char DAT_01136714;
 }
-void __cdecl InitHkClass_hkLimitedForceConstraintMotor_2() {
+void __cdecl InitHkClass_hkLimitedForceConstraintMotor_8() {
     f3_00d49870::DAT_01136744.FUN_009b08a0(&f3_00d49870::DAT_00e55ae0, &f3_00d49870::DAT_01136714, 0, 0, 0, 0, 0, &f3_00d49870::DAT_01004f38, 2, 0, 0, 0);
 }
 
@@ -20352,7 +20352,7 @@ extern char DAT_00e62fb0;
 extern char DAT_01008118;
 extern char DAT_01136744;
 }
-void __cdecl InitHkClass_hkCallbackConstraintMotor_2() {
+void __cdecl InitHkClass_hkCallbackConstraintMotor_8() {
     f3_00d498b0::DAT_01136774.FUN_009b08a0(&f3_00d498b0::DAT_00e55b00, &f3_00d498b0::DAT_01136744, 0, 0, 0, &f3_00d498b0::DAT_00e62fb0, 1, &f3_00d498b0::DAT_01008118, 5, 0, 0, 0);
 }
 
@@ -20367,7 +20367,7 @@ extern char DAT_00e55b1c;
 extern char DAT_01004f70;
 extern char DAT_01136744;
 }
-void __cdecl InitHkClass_hkPositionConstraintMotor_2() {
+void __cdecl InitHkClass_hkPositionConstraintMotor_8() {
     f3_00d498e0::DAT_011367a4.FUN_009b08a0(&f3_00d498e0::DAT_00e55b1c, &f3_00d498e0::DAT_01136744, 0, 0, 0, 0, 0, &f3_00d498e0::DAT_01004f70, 4, 0, 0, 0);
 }
 
@@ -20382,7 +20382,7 @@ extern char DAT_00e55b38;
 extern char DAT_01004fd0;
 extern char DAT_01136744;
 }
-void __cdecl InitHkClass_hkSpringDamperConstraintMotor_2() {
+void __cdecl InitHkClass_hkSpringDamperConstraintMotor_8() {
     f3_00d49910::DAT_011367d4.FUN_009b08a0(&f3_00d49910::DAT_00e55b38, &f3_00d49910::DAT_01136744, 0, 0, 0, 0, 0, &f3_00d49910::DAT_01004fd0, 2, 0, 0, 0);
 }
 
@@ -20397,7 +20397,7 @@ extern const int DAT_01013e84;
 extern InitObj_0113e844 DAT_0113e844;
 }
 
-void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_4()
+void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_10()
 {
     f3m_00d51e20::DAT_0113e844.FUN_009b08a0(&f3m_00d51e20::DAT_00e557a0, 0, 0, 0, 0, 0, 0, &f3m_00d51e20::DAT_01013e84, 2, 0, 0, 0);
 }
@@ -20413,7 +20413,7 @@ extern char DAT_00e55b58;
 extern char DAT_01005000;
 extern char DAT_01136744;
 }
-void __cdecl InitHkClass_hkVelocityConstraintMotor_2() {
+void __cdecl InitHkClass_hkVelocityConstraintMotor_8() {
     f3_00d49940::DAT_01136804.FUN_009b08a0(&f3_00d49940::DAT_00e55b58, &f3_00d49940::DAT_01136744, 0, 0, 0, 0, 0, &f3_00d49940::DAT_01005000, 3, 0, 0, 0);
 }
 
@@ -20428,7 +20428,7 @@ extern char DAT_00e55b90;
 extern char DAT_01005078;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkPulleyConstraintData_2() {
+void __cdecl InitHkClass_hkPulleyConstraintData_8() {
     f3_00d499a0::DAT_01136864.FUN_009b08a0(&f3_00d499a0::DAT_00e55b90, &f3_00d499a0::DAT_01136084, 0, 0, 0, 0, 0, &f3_00d499a0::DAT_01005078, 1, 0, 0, 0);
 }
 
@@ -20443,7 +20443,7 @@ extern char DAT_00e55c38;
 extern char DAT_00e63058;
 extern char DAT_01136924;
 }
-void __cdecl InitHkClass_hkRigidBodyDeactivator_2() {
+void __cdecl InitHkClass_hkRigidBodyDeactivator_8() {
     f3_00d49b10::DAT_011369b4.FUN_009b08a0(&f3_00d49b10::DAT_00e55c38, &f3_00d49b10::DAT_01136924, 0, 0, 0, &f3_00d49b10::DAT_00e63058, 1, 0, 0, 0, 0, 0);
 }
 
@@ -20458,7 +20458,7 @@ extern char DAT_00e55c74;
 extern char DAT_010052a8;
 extern char DAT_011369b4;
 }
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_2() {
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_8() {
     f3_00d49b70::DAT_01136a14.FUN_009b08a0(&f3_00d49b70::DAT_00e55c74, &f3_00d49b70::DAT_011369b4, 0, 0, 0, 0, 0, &f3_00d49b70::DAT_010052a8, 7, 0, 0, 0);
 }
 
@@ -20474,7 +20474,7 @@ extern char DAT_00e630c0;
 extern char DAT_010081f0;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkMotion_2() {
+void __cdecl InitHkClass_hkMotion_8() {
     f3_00d49bb0::DAT_01136a44.FUN_009b08a0(&f3_00d49bb0::DAT_00e55c94, &f3_00d49bb0::DAT_01134134, 0, 0, 0, &f3_00d49bb0::DAT_00e630c0, 1, &f3_00d49bb0::DAT_010081f0, 8, 0, 0, 0);
 }
 
@@ -20504,7 +20504,7 @@ extern char DAT_00e55d3c;
 extern char DAT_01005380;
 extern char DAT_01136c54;
 }
-void __cdecl InitHkClass_hkAabbPhantom_3() {
+void __cdecl InitHkClass_hkAabbPhantom_8() {
     f3_00d49d60::DAT_01136bf4.FUN_009b08a0(&f3_00d49d60::DAT_00e55d3c, &f3_00d49d60::DAT_01136c54, 0, 0, 0, 0, 0, &f3_00d49d60::DAT_01005380, 2, 0, 0, 0);
 }
 
@@ -20519,7 +20519,7 @@ extern char DAT_00e55d4c;
 extern char DAT_010053b0;
 extern char DAT_01136c84;
 }
-void __cdecl InitHkClass_hkCachingShapePhantom_3() {
+void __cdecl InitHkClass_hkCachingShapePhantom_8() {
     f3_00d49d90::DAT_01136c24.FUN_009b08a0(&f3_00d49d90::DAT_00e55d4c, &f3_00d49d90::DAT_01136c84, 0, 0, 0, 0, 0, &f3_00d49d90::DAT_010053b0, 1, 0, 0, 0);
 }
 
@@ -20534,7 +20534,7 @@ extern const int DAT_01013f90;
 extern InitObj_0113e904 DAT_0113e904;
 }
 
-void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_4()
+void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_10()
 {
     f3m_00d51ee0::DAT_0113e904.FUN_009b08a0(&f3m_00d51ee0::DAT_00e55858, 0, 0, 0, 0, 0, 0, &f3m_00d51ee0::DAT_01013f90, 2, 0, 0, 0);
 }
@@ -20550,7 +20550,7 @@ extern char DAT_00e55d64;
 extern char DAT_010053c8;
 extern char DAT_01136d44;
 }
-void __cdecl InitHkClass_hkPhantom_3() {
+void __cdecl InitHkClass_hkPhantom_8() {
     f3_00d49dc0::DAT_01136c54.FUN_009b08a0(&f3_00d49dc0::DAT_00e55d64, &f3_00d49dc0::DAT_01136d44, 0, 0, 0, 0, 0, &f3_00d49dc0::DAT_010053c8, 2, 0, 0, 0);
 }
 
@@ -20574,7 +20574,7 @@ extern const MemberInfo DAT_01017f20[];
 extern const Defaults DAT_00e67190;
 }
 
-void __cdecl InitHkClass_hkbBinaryBlenderGenerator_5()
+void __cdecl InitHkClass_hkbBinaryBlenderGenerator_16()
 {
     using namespace f3m_00d53a80;
     DAT_0114041c.FUN_009b08a0(reinterpret_cast<const char*>(&::DAT_00e43694), &DAT_011403ec, 0, 0, 0,
@@ -20593,7 +20593,7 @@ extern char DAT_00e55d70;
 extern char DAT_010053f8;
 extern char DAT_01136c54;
 }
-void __cdecl InitHkClass_hkShapePhantom_3() {
+void __cdecl InitHkClass_hkShapePhantom_8() {
     f3_00d49df0::DAT_01136c84.FUN_009b08a0(&f3_00d49df0::DAT_00e55d70, &f3_00d49df0::DAT_01136c54, 0, 0, 0, 0, 0, &f3_00d49df0::DAT_010053f8, 1, 0, 0, 0);
 }
 
@@ -20608,7 +20608,7 @@ extern const int DAT_0113e604;
 extern InitObj_0113e9f4 DAT_0113e9f4;
 }
 
-void __cdecl InitHkClass_hkConstraintChainData_4()
+void __cdecl InitHkClass_hkConstraintChainData_10()
 {
     f3m_00d51fd0::DAT_0113e9f4.FUN_009b08a0(&f3m_00d51fd0::DAT_00e558e8, &f3m_00d51fd0::DAT_0113e604, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -20625,7 +20625,7 @@ extern char DAT_00e630d4;
 extern char DAT_01005428;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkPhysicsSystem_3() {
+void __cdecl InitHkClass_hkPhysicsSystem_8() {
     f3_00d49e50::DAT_01136ce4.FUN_009b08a0(&f3_00d49e50::DAT_00e55d98, &f3_00d49e50::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d49e50::DAT_01005428, 7, &f3_00d49e50::DAT_00e630d4, 0, 0);
 }
 
@@ -20641,7 +20641,7 @@ extern char DAT_00e63314;
 extern char DAT_010054e8;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkWorldObject_3() {
+void __cdecl InitHkClass_hkWorldObject_8() {
     f3_00d49ef0::DAT_01136d44.FUN_009b08a0(&f3_00d49ef0::DAT_00e55dd4, &f3_00d49ef0::DAT_01134134, 0, 0, 0, &f3_00d49ef0::DAT_00e63314, 1, &f3_00d49ef0::DAT_010054e8, 6, 0, 0, 0);
 }
 
@@ -20656,7 +20656,7 @@ extern char DAT_00e55574[];
 extern char DAT_011424bc[];
 extern char DAT_0101b050[];
 }
-void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_5() {
+void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_11() {
     f3m_00d55cd0::DAT_0114251c.FUN_009b08a0(f3m_00d55cd0::DAT_00e55574, f3m_00d55cd0::DAT_011424bc, 0, 0, 0, 0, 0, f3m_00d55cd0::DAT_0101b050, 2, 0, 0, 0);
 }
 
@@ -20671,7 +20671,7 @@ extern const int DAT_010141f0;
 extern InitObj_0113ea84 DAT_0113ea84;
 }
 
-void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_4()
+void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_10()
 {
     f3m_00d52060::DAT_0113ea84.FUN_009b08a0(&f3m_00d52060::DAT_00e5593c, 0, 0, 0, 0, 0, 0, &f3m_00d52060::DAT_010141f0, 2, 0, 0, 0);
 }
@@ -20687,7 +20687,7 @@ extern char DAT_00e55de4;
 extern char DAT_01005578;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkWorldMemoryWatchDog_3() {
+void __cdecl InitHkClass_hkWorldMemoryWatchDog_8() {
     f3_00d49f20::DAT_01136d74.FUN_009b08a0(&f3_00d49f20::DAT_00e55de4, &f3_00d49f20::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d49f20::DAT_01005578, 1, 0, 0, 0);
 }
 
@@ -20702,7 +20702,7 @@ extern char DAT_00e55e0c;
 extern char DAT_01005590;
 extern char DAT_01134d94;
 }
-void __cdecl InitHkClass_hkLinkedCollidable_3() {
+void __cdecl InitHkClass_hkLinkedCollidable_8() {
     f3_00d49f50::DAT_01136da4.FUN_009b08a0(&f3_00d49f50::DAT_00e55e0c, &f3_00d49f50::DAT_01134d94, 0, 0, 0, 0, 0, &f3_00d49f50::DAT_01005590, 1, 0, 0, 0);
 }
 
@@ -20717,7 +20717,7 @@ extern const int DAT_01014310;
 extern InitObj_0113eb44 DAT_0113eb44;
 }
 
-void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_4()
+void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_10()
 {
     f3m_00d52120::DAT_0113eb44.FUN_009b08a0(&f3m_00d52120::DAT_00e559a4, 0, 0, 0, 0, 0, 0, &f3m_00d52120::DAT_01014310, 6, 0, 0, 0);
 }
@@ -20733,7 +20733,7 @@ extern char DAT_00e55e34;
 extern char DAT_010055c0;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkConvexPieceStreamData_3() {
+void __cdecl InitHkClass_hkConvexPieceStreamData_8() {
     f3_00d49fb0::DAT_01136e04.FUN_009b08a0(&f3_00d49fb0::DAT_00e55e34, &f3_00d49fb0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d49fb0::DAT_010055c0, 3, 0, 0, 0);
 }
 
@@ -20748,7 +20748,7 @@ extern char DAT_00e55e7c;
 extern char DAT_01005650;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkMoppCode_3() {
+void __cdecl InitHkClass_hkMoppCode_8() {
     f3_00d4a040::DAT_01136e94.FUN_009b08a0(&f3_00d4a040::DAT_00e55e7c, &f3_00d4a040::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d4a040::DAT_01005650, 2, 0, 0, 0);
 }
 
@@ -20764,7 +20764,7 @@ extern char DAT_00e63340;
 extern char DAT_01005730;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkRagdollConstraintData_3() {
+void __cdecl InitHkClass_hkRagdollConstraintData_8() {
     f3_00d4a0d0::DAT_01136f24.FUN_009b08a0(&f3_00d4a0d0::DAT_00e55840, &f3_00d4a0d0::DAT_01136084, 0, 0, 0, &f3_00d4a0d0::DAT_00e63340, 1, &f3_00d4a0d0::DAT_01005730, 1, 0, 0, 0);
 }
 
@@ -20779,7 +20779,7 @@ extern const int DAT_01014478;
 extern InitObj_0113eba4 DAT_0113eba4;
 }
 
-void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_4()
+void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_10()
 {
     f3m_00d52180::DAT_0113eba4.FUN_009b08a0(&f3m_00d52180::DAT_00e55a0c, 0, 0, 0, 0, 0, 0, &f3m_00d52180::DAT_01014478, 3, 0, 0, 0);
 }
@@ -20795,7 +20795,7 @@ extern char DAT_00e559dc;
 extern char DAT_00e63398;
 extern char DAT_01005748;
 }
-void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_3() {
+void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_8() {
     f3_00d4a100::DAT_01136f54.FUN_009b08a0(&f3_00d4a100::DAT_00e559dc, 0, 0, 0, 0, &f3_00d4a100::DAT_00e63398, 1, &f3_00d4a100::DAT_01005748, 4, 0, 0, 0);
 }
 
@@ -20810,7 +20810,7 @@ extern char DAT_00e559f8;
 extern char DAT_010057a8;
 extern char DAT_01136084;
 }
-void __cdecl InitHkClass_hkRagdollLimitsData_3() {
+void __cdecl InitHkClass_hkRagdollLimitsData_8() {
     f3_00d4a130::DAT_01136f84.FUN_009b08a0(&f3_00d4a130::DAT_00e559f8, &f3_00d4a130::DAT_01136084, 0, 0, 0, 0, 0, &f3_00d4a130::DAT_010057a8, 1, 0, 0, 0);
 }
 
@@ -20825,7 +20825,7 @@ extern const int DAT_01014568;
 extern InitObj_0113ec34 DAT_0113ec34;
 }
 
-void __cdecl InitHkClass_hkGenericConstraintDataScheme_4()
+void __cdecl InitHkClass_hkGenericConstraintDataScheme_10()
 {
     f3m_00d52210::DAT_0113ec34.FUN_009b08a0(&f3m_00d52210::DAT_00e55a90, 0, 0, 0, 0, 0, 0, &f3m_00d52210::DAT_01014568, 5, 0, 0, 0);
 }
@@ -20841,7 +20841,7 @@ extern char DAT_00e55e88;
 extern char DAT_010057c0;
 extern char DAT_01135f94;
 }
-void __cdecl InitHkClass_hkAngularDashpotAction_3() {
+void __cdecl InitHkClass_hkAngularDashpotAction_8() {
     f3_00d4a160::DAT_01136fb4.FUN_009b08a0(&f3_00d4a160::DAT_00e55e88, &f3_00d4a160::DAT_01135f94, 0, 0, 0, 0, 0, &f3_00d4a160::DAT_010057c0, 3, 0, 0, 0);
 }
 
@@ -20856,7 +20856,7 @@ extern char DAT_00e55ea0;
 extern char DAT_01005808;
 extern char DAT_01135f94;
 }
-void __cdecl InitHkClass_hkDashpotAction_3() {
+void __cdecl InitHkClass_hkDashpotAction_8() {
     f3_00d4a190::DAT_01136fe4.FUN_009b08a0(&f3_00d4a190::DAT_00e55ea0, &f3_00d4a190::DAT_01135f94, 0, 0, 0, 0, 0, &f3_00d4a190::DAT_01005808, 4, 0, 0, 0);
 }
 
@@ -20871,7 +20871,7 @@ extern const int DAT_01014738;
 extern InitObj_0113ed84 DAT_0113ed84;
 }
 
-void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_4()
+void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_10()
 {
     f3m_00d52370::DAT_0113ed84.FUN_009b08a0(&f3m_00d52370::DAT_00e55b74, 0, 0, 0, 0, 0, 0, &f3m_00d52370::DAT_01014738, 2, 0, 0, 0);
 }
@@ -20887,7 +20887,7 @@ extern char DAT_00e55eb0;
 extern char DAT_01005868;
 extern char DAT_01135fc4;
 }
-void __cdecl InitHkClass_hkMotorAction_3() {
+void __cdecl InitHkClass_hkMotorAction_8() {
     f3_00d4a1c0::DAT_01137014.FUN_009b08a0(&f3_00d4a1c0::DAT_00e55eb0, &f3_00d4a1c0::DAT_01135fc4, 0, 0, 0, 0, 0, &f3_00d4a1c0::DAT_01005868, 4, 0, 0, 0);
 }
 
@@ -20902,7 +20902,7 @@ extern char DAT_00e55ec0;
 extern char DAT_010058c8;
 extern char DAT_01135fc4;
 }
-void __cdecl InitHkClass_hkReorientAction_3() {
+void __cdecl InitHkClass_hkReorientAction_8() {
     f3_00d4a1f0::DAT_01137044.FUN_009b08a0(&f3_00d4a1f0::DAT_00e55ec0, &f3_00d4a1f0::DAT_01135fc4, 0, 0, 0, 0, 0, &f3_00d4a1f0::DAT_010058c8, 4, 0, 0, 0);
 }
 
@@ -20917,7 +20917,7 @@ extern const int DAT_0113c9b4;
 extern InitObj_0113ee14 DAT_0113ee14;
 }
 
-void __cdecl InitHkClass_hkEntityDeactivator_4()
+void __cdecl InitHkClass_hkEntityDeactivator_10()
 {
     f3m_00d52400::DAT_0113ee14.FUN_009b08a0(&f3m_00d52400::DAT_00e55bfc, &f3m_00d52400::DAT_0113c9b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -20933,7 +20933,7 @@ extern char DAT_00e55ed4;
 extern char DAT_01005928;
 extern char DAT_01135f94;
 }
-void __cdecl InitHkClass_hkSpringAction_3() {
+void __cdecl InitHkClass_hkSpringAction_8() {
     f3_00d4a220::DAT_01137074.FUN_009b08a0(&f3_00d4a220::DAT_00e55ed4, &f3_00d4a220::DAT_01135f94, 0, 0, 0, 0, 0, &f3_00d4a220::DAT_01005928, 8, 0, 0, 0);
 }
 
@@ -20948,7 +20948,7 @@ extern char DAT_00e55ee4;
 extern char DAT_00e633b0;
 extern char DAT_010059e8;
 }
-void __cdecl InitHkClass_hkCharacterProxyCinfo_3() {
+void __cdecl InitHkClass_hkCharacterProxyCinfo_8() {
     f3_00d4a250::DAT_011370a4.FUN_009b08a0(&f3_00d4a250::DAT_00e55ee4, 0, 0, 0, 0, 0, 0, &f3_00d4a250::DAT_010059e8, 19, &f3_00d4a250::DAT_00e633b0, 0, 0);
 }
 
@@ -20963,7 +20963,7 @@ extern char DAT_00e55efc;
 extern char DAT_01005bb0;
 extern char DAT_01134e54;
 }
-void __cdecl InitHkClass_hkConstrainedSystemFilter_3() {
+void __cdecl InitHkClass_hkConstrainedSystemFilter_8() {
     f3_00d4a280::DAT_011370d4.FUN_009b08a0(&f3_00d4a280::DAT_00e55efc, &f3_00d4a280::DAT_01134e54, 0, 0, 1, 0, 0, &f3_00d4a280::DAT_01005bb0, 1, 0, 0, 0);
 }
 
@@ -20978,7 +20978,7 @@ extern char DAT_00e55f18;
 extern char DAT_01005bc8;
 extern char DAT_01134e54;
 }
-void __cdecl InitHkClass_hkDisableEntityCollisionFilter_3() {
+void __cdecl InitHkClass_hkDisableEntityCollisionFilter_8() {
     f3_00d4a2b0::DAT_01137104.FUN_009b08a0(&f3_00d4a2b0::DAT_00e55f18, &f3_00d4a2b0::DAT_01134e54, 0, 0, 1, 0, 0, &f3_00d4a2b0::DAT_01005bc8, 1, 0, 0, 0);
 }
 
@@ -20993,7 +20993,7 @@ extern char DAT_00e55f38;
 extern char DAT_01005be0;
 extern char DAT_01134e54;
 }
-void __cdecl InitHkClass_hkGroupCollisionFilter_3() {
+void __cdecl InitHkClass_hkGroupCollisionFilter_8() {
     f3_00d4a2e0::DAT_01137134.FUN_009b08a0(&f3_00d4a2e0::DAT_00e55f38, &f3_00d4a2e0::DAT_01134e54, 0, 0, 0, 0, 0, &f3_00d4a2e0::DAT_01005be0, 2, 0, 0, 0);
 }
 
@@ -21008,7 +21008,7 @@ extern char DAT_00e55fd0;
 extern char DAT_01005cd0;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkPoweredChainMapper_3() {
+void __cdecl InitHkClass_hkPoweredChainMapper_8() {
     f3_00d4a3d0::DAT_01137224.FUN_009b08a0(&f3_00d4a3d0::DAT_00e55fd0, &f3_00d4a3d0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d4a3d0::DAT_01005cd0, 3, 0, 0, 0);
 }
 
@@ -21023,7 +21023,7 @@ extern char DAT_00e5607c;
 extern char DAT_01005d18;
 extern char DAT_01135fc4;
 }
-void __cdecl InitHkClass_hkMouseSpringAction_3() {
+void __cdecl InitHkClass_hkMouseSpringAction_8() {
     f3_00d4a400::DAT_01137254.FUN_009b08a0(&f3_00d4a400::DAT_00e5607c, &f3_00d4a400::DAT_01135fc4, 0, 0, 0, 0, 0, &f3_00d4a400::DAT_01005d18, 6, 0, 0, 0);
 }
 
@@ -21032,7 +21032,7 @@ void __cdecl InitHkClass_hkMouseSpringAction_3() {
 extern Shim_d441d0 DAT_0113fc24;
 extern int DAT_0113c9b4;
 namespace f3m_00d53260 {
-void __cdecl InitHkClass_hkVehicleSteering_5()
+void __cdecl InitHkClass_hkVehicleSteering_10()
 {
     DAT_0113fc24.FUN_0x9b08a0(&DAT_00e563a0, &DAT_0113c9b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -21049,7 +21049,7 @@ extern char DAT_00e560e4;
 extern char DAT_01005e50;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkPhysicsData_3() {
+void __cdecl InitHkClass_hkPhysicsData_8() {
     f3_00d4a4c0::DAT_01137314.FUN_009b08a0(&f3_00d4a4c0::DAT_00e560e4, &f3_00d4a4c0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d4a4c0::DAT_01005e50, 2, 0, 0, 0);
 }
 
@@ -21064,7 +21064,7 @@ extern InitObj_0113ee44 DAT_0113ee44;
 extern const int DAT_0113eea4;
 }
 
-void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_4()
+void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_10()
 {
     f3m_00d52430::DAT_0113ee44.FUN_009b08a0(&f3m_00d52430::DAT_00e55c10, &f3m_00d52430::DAT_0113eea4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -21080,7 +21080,7 @@ extern char DAT_00e560f4;
 extern char DAT_01005e80;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkSerializedDisplayMarker_3() {
+void __cdecl InitHkClass_hkSerializedDisplayMarker_8() {
     f3_00d4a4f0::DAT_01137344.FUN_009b08a0(&f3_00d4a4f0::DAT_00e560f4, &f3_00d4a4f0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d4a4f0::DAT_01005e80, 1, 0, 0, 0);
 }
 
@@ -21104,7 +21104,7 @@ extern const MemberInfo DAT_01018010[];
 extern const Defaults DAT_00e671bc;
 }
 
-void __cdecl InitHkClass_hkbBlenderGenerator_5()
+void __cdecl InitHkClass_hkbBlenderGenerator_16()
 {
     using namespace f3m_00d53b10;
     DAT_011404ac.FUN_009b08a0(f3m_00d415c0::DAT_00e436d4, &DAT_011403ec, 0, 0, 0,
@@ -21123,7 +21123,7 @@ extern char DAT_00e56110;
 extern char DAT_01005e98;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkSerializedDisplayMarkerList_3() {
+void __cdecl InitHkClass_hkSerializedDisplayMarkerList_8() {
     f3_00d4a520::DAT_01137374.FUN_009b08a0(&f3_00d4a520::DAT_00e56110, &f3_00d4a520::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d4a520::DAT_01005e98, 1, 0, 0, 0);
 }
 
@@ -21138,7 +21138,7 @@ extern const int DAT_0113ede4;
 extern InitObj_0113ee74 DAT_0113ee74;
 }
 
-void __cdecl InitHkClass_hkRigidBody_4()
+void __cdecl InitHkClass_hkRigidBody_10()
 {
     f3m_00d52460::DAT_0113ee74.FUN_009b08a0(&f3m_00d52460::DAT_00e55c2c, &f3m_00d52460::DAT_0113ede4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -21154,7 +21154,7 @@ extern char DAT_00e56164;
 extern char DAT_01005ee0;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_3() {
+void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_8() {
     f3_00d4a580::DAT_011373d4.FUN_009b08a0(&f3_00d4a580::DAT_00e56164, &f3_00d4a580::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d4a580::DAT_01005ee0, 1, 0, 0, 0);
 }
 
@@ -21169,7 +21169,7 @@ extern char DAT_00e561a8;
 extern char DAT_01005fe8;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkVehicleData_3() {
+void __cdecl InitHkClass_hkVehicleData_8() {
     f3_00d4a5e0::DAT_01137434.FUN_009b08a0(&f3_00d4a5e0::DAT_00e561a8, &f3_00d4a5e0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d4a5e0::DAT_01005fe8, 18, 0, 0, 0);
 }
 
@@ -21184,7 +21184,7 @@ extern char DAT_00e561d4;
 extern char DAT_01006330;
 extern char DAT_01135fc4;
 }
-void __cdecl InitHkClass_hkVehicleInstance_3() {
+void __cdecl InitHkClass_hkVehicleInstance_8() {
     f3_00d4a640::DAT_01137494.FUN_009b08a0(&f3_00d4a640::DAT_00e561d4, &f3_00d4a640::DAT_01135fc4, 0, 0, 0, 0, 0, &f3_00d4a640::DAT_01006330, 25, 0, 0, 0);
 }
 
@@ -21199,7 +21199,7 @@ extern const int DAT_01014900;
 extern InitObj_0113eed4 DAT_0113eed4;
 }
 
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_4()
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_10()
 {
     f3m_00d524c0::DAT_0113eed4.FUN_009b08a0(&f3m_00d524c0::DAT_00e55c50, 0, 0, 0, 0, 0, 0, &f3m_00d524c0::DAT_01014900, 2, 0, 0, 0);
 }
@@ -21215,7 +21215,7 @@ extern char DAT_00e56200;
 extern char DAT_01006588;
 extern char DAT_011374c4;
 }
-void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_3() {
+void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_8() {
     f3_00d4a6a0::DAT_011374f4.FUN_009b08a0(&f3_00d4a6a0::DAT_00e56200, &f3_00d4a6a0::DAT_011374c4, 0, 0, 0, 0, 0, &f3_00d4a6a0::DAT_01006588, 5, 0, 0, 0);
 }
 
@@ -21242,7 +21242,7 @@ extern const char DAT_00e55820[];
 extern const char DAT_00e6336c[];
 extern const char DAT_01005688[];
 }
-void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_3()
+void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_8()
 {
     f3m_00d4a0a0::DAT_01136ef4.FUN_009b08a0(f3m_00d4a0a0::DAT_00e55820, 0, 0, 0, 0,
         f3m_00d4a0a0::DAT_00e6336c, 1, f3m_00d4a0a0::DAT_01005688, 7, 0, 0, 0);
@@ -21259,7 +21259,7 @@ extern char DAT_00e5625c;
 extern char DAT_01006648;
 extern char DAT_01137524;
 }
-void __cdecl InitHkClass_hkVehicleDefaultBrake_3() {
+void __cdecl InitHkClass_hkVehicleDefaultBrake_8() {
     f3_00d4a730::DAT_01137584.FUN_009b08a0(&f3_00d4a730::DAT_00e5625c, &f3_00d4a730::DAT_01137524, 0, 0, 0, 0, 0, &f3_00d4a730::DAT_01006648, 2, 0, 0, 0);
 }
 
@@ -21274,7 +21274,7 @@ extern const int DAT_0113ef34;
 extern InitObj_0113ef64 DAT_0113ef64;
 }
 
-void __cdecl InitHkClass_hkBoxMotion_4()
+void __cdecl InitHkClass_hkBoxMotion_10()
 {
     f3m_00d52560::DAT_0113ef64.FUN_009b08a0(&f3m_00d52560::DAT_00e55ca0, &f3m_00d52560::DAT_0113ef34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -21290,7 +21290,7 @@ extern char DAT_00e562a8;
 extern char DAT_01006678;
 extern char DAT_011375b4;
 }
-void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_3() {
+void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_8() {
     f3_00d4a7c0::DAT_01137614.FUN_009b08a0(&f3_00d4a7c0::DAT_00e562a8, &f3_00d4a7c0::DAT_011375b4, 0, 0, 0, 0, 0, &f3_00d4a7c0::DAT_01006678, 4, 0, 0, 0);
 }
 
@@ -21305,7 +21305,7 @@ extern char DAT_00e562cc;
 extern char DAT_010066d8;
 extern char DAT_011375e4;
 }
-void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_3() {
+void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_8() {
     f3_00d4a7f0::DAT_01137644.FUN_009b08a0(&f3_00d4a7f0::DAT_00e562cc, &f3_00d4a7f0::DAT_011375e4, 0, 0, 0, 0, 0, &f3_00d4a7f0::DAT_010066d8, 4, 0, 0, 0);
 }
 
@@ -21320,7 +21320,7 @@ extern char DAT_00e56300;
 extern char DAT_01006738;
 extern char DAT_01137674;
 }
-void __cdecl InitHkClass_hkVehicleDefaultEngine_3() {
+void __cdecl InitHkClass_hkVehicleDefaultEngine_8() {
     f3_00d4a850::DAT_011376a4.FUN_009b08a0(&f3_00d4a850::DAT_00e56300, &f3_00d4a850::DAT_01137674, 0, 0, 0, 0, 0, &f3_00d4a850::DAT_01006738, 10, 0, 0, 0);
 }
 
@@ -21335,7 +21335,7 @@ extern InitObj_0113ef94 DAT_0113ef94;
 extern const int DAT_0113efc4;
 }
 
-void __cdecl InitHkClass_hkFixedRigidMotion_4()
+void __cdecl InitHkClass_hkFixedRigidMotion_10()
 {
     f3m_00d52590::DAT_0113ef94.FUN_009b08a0(&f3m_00d52590::DAT_00e55cac, &f3m_00d52590::DAT_0113efc4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -21351,7 +21351,7 @@ extern char DAT_00e563b4;
 extern char DAT_01006a50;
 extern char DAT_01137794;
 }
-void __cdecl InitHkClass_hkVehicleDefaultSteering_3() {
+void __cdecl InitHkClass_hkVehicleDefaultSteering_8() {
     f3_00d4a970::DAT_011377c4.FUN_009b08a0(&f3_00d4a970::DAT_00e563b4, &f3_00d4a970::DAT_01137794, 0, 0, 0, 0, 0, &f3_00d4a970::DAT_01006a50, 3, 0, 0, 0);
 }
 
@@ -21366,7 +21366,7 @@ extern char DAT_00e56400;
 extern char DAT_01006ae0;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkVehicleSuspension_3() {
+void __cdecl InitHkClass_hkVehicleSuspension_8() {
     f3_00d4a9d0::DAT_01137824.FUN_009b08a0(&f3_00d4a9d0::DAT_00e56400, &f3_00d4a9d0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d4a9d0::DAT_01006ae0, 1, 0, 0, 0);
 }
 
@@ -21381,7 +21381,7 @@ extern const int DAT_0113efc4;
 extern InitObj_0113eff4 DAT_0113eff4;
 }
 
-void __cdecl InitHkClass_hkMaxSizeMotion_4()
+void __cdecl InitHkClass_hkMaxSizeMotion_10()
 {
     f3m_00d525f0::DAT_0113eff4.FUN_009b08a0(&f3m_00d525f0::DAT_00e55cd8, &f3m_00d525f0::DAT_0113efc4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -21397,7 +21397,7 @@ extern char DAT_00e56450;
 extern char DAT_01006b40;
 extern char DAT_01137824;
 }
-void __cdecl InitHkClass_hkVehicleDefaultSuspension_3() {
+void __cdecl InitHkClass_hkVehicleDefaultSuspension_8() {
     f3_00d4aa30::DAT_01137884.FUN_009b08a0(&f3_00d4aa30::DAT_00e56450, &f3_00d4aa30::DAT_01137824, 0, 0, 0, 0, 0, &f3_00d4aa30::DAT_01006b40, 1, 0, 0, 0);
 }
 
@@ -21412,7 +21412,7 @@ extern char DAT_00e564b4;
 extern char DAT_01006c30;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkTyremarksWheel_3() {
+void __cdecl InitHkClass_hkTyremarksWheel_8() {
     f3_00d4aaf0::DAT_01137944.FUN_009b08a0(&f3_00d4aaf0::DAT_00e564b4, &f3_00d4aaf0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d4aaf0::DAT_01006c30, 3, 0, 0, 0);
 }
 
@@ -21427,7 +21427,7 @@ extern char DAT_00e564c8;
 extern char DAT_01006c78;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkTyremarksInfo_3() {
+void __cdecl InitHkClass_hkTyremarksInfo_8() {
     f3_00d4ab20::DAT_01137974.FUN_009b08a0(&f3_00d4ab20::DAT_00e564c8, &f3_00d4ab20::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d4ab20::DAT_01006c78, 3, 0, 0, 0);
 }
 
@@ -21442,7 +21442,7 @@ extern const int DAT_0113ef34;
 extern InitObj_0113f024 DAT_0113f024;
 }
 
-void __cdecl InitHkClass_hkSphereMotion_4()
+void __cdecl InitHkClass_hkSphereMotion_10()
 {
     f3m_00d52620::DAT_0113f024.FUN_009b08a0(&f3m_00d52620::DAT_00e55ce8, &f3m_00d52620::DAT_0113ef34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -21458,7 +21458,7 @@ extern char DAT_00e564f0;
 extern char DAT_01006cc0;
 extern char DAT_011379a4;
 }
-void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_3() {
+void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_8() {
     f3_00d4ab80::DAT_011379d4.FUN_009b08a0(&f3_00d4ab80::DAT_00e564f0, &f3_00d4ab80::DAT_011379a4, 0, 0, 0, 0, 0, &f3_00d4ab80::DAT_01006cc0, 3, 0, 0, 0);
 }
 
@@ -21473,7 +21473,7 @@ extern char DAT_00e56510;
 extern char DAT_01006d08;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkVehicleWheelCollide_3() {
+void __cdecl InitHkClass_hkVehicleWheelCollide_8() {
     f3_00d4abb0::DAT_01137a04.FUN_009b08a0(&f3_00d4abb0::DAT_00e56510, &f3_00d4abb0::DAT_01134134, 0, 0, 0, 0, 0, &f3_00d4abb0::DAT_01006d08, 1, 0, 0, 0);
 }
 
@@ -21488,7 +21488,7 @@ extern char DAT_00e56528;
 extern char DAT_01006d20;
 extern char DAT_01134134;
 }
-void __cdecl InitHkClass_hkRejectRayChassisListener_3() {
+void __cdecl InitHkClass_hkRejectRayChassisListener_8() {
     f3_00d4abe0::DAT_01137a34.FUN_009b08a0(&f3_00d4abe0::DAT_00e56528, &f3_00d4abe0::DAT_01134134, 0, 0, 1, 0, 0, &f3_00d4abe0::DAT_01006d20, 1, 0, 0, 0);
 }
 
@@ -21503,7 +21503,7 @@ extern const int DAT_0113ef64;
 extern InitObj_0113f054 DAT_0113f054;
 }
 
-void __cdecl InitHkClass_hkStabilizedBoxMotion_4()
+void __cdecl InitHkClass_hkStabilizedBoxMotion_10()
 {
     f3m_00d52650::DAT_0113f054.FUN_009b08a0(&f3m_00d52650::DAT_00e55cf8, &f3m_00d52650::DAT_0113ef64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -21519,7 +21519,7 @@ extern char DAT_00e56544;
 extern char DAT_01006d38;
 extern char DAT_01137a04;
 }
-void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_3() {
+void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_8() {
     f3_00d4ac10::DAT_01137a64.FUN_009b08a0(&f3_00d4ac10::DAT_00e56544, &f3_00d4ac10::DAT_01137a04, 0, 0, 0, 0, 0, &f3_00d4ac10::DAT_01006d38, 3, 0, 0, 0);
 }
 
@@ -21535,7 +21535,7 @@ extern char DAT_00e63d0c;
 extern char DAT_00e63d20;
 extern char DAT_0100ec28;
 }
-void __cdecl InitHkClass_hkAnimationBinding_3() {
+void __cdecl InitHkClass_hkAnimationBinding_9() {
     f3_00d4acb0::DAT_01137adc.FUN_009b08a0(&f3_00d4acb0::DAT_00e54714, 0, 0, 0, 0, &f3_00d4acb0::DAT_00e63d0c, 1, &f3_00d4acb0::DAT_0100ec28, 3, &f3_00d4acb0::DAT_00e63d20, 0, 0);
 }
 
@@ -21551,7 +21551,7 @@ extern char DAT_00e63d50;
 extern char DAT_0100ec70;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkSkeletalAnimation_3() {
+void __cdecl InitHkClass_hkSkeletalAnimation_9() {
     f3_00d4ad50::DAT_01137b6c.FUN_009b08a0(&f3_00d4ad50::DAT_00e54758, &f3_00d4ad50::DAT_0113876c, 0, 0, 0, &f3_00d4ad50::DAT_00e63d50, 1, &f3_00d4ad50::DAT_0100ec70, 5, 0, 0, 0);
 }
 
@@ -21566,7 +21566,7 @@ extern char DAT_00e547a4;
 extern char DAT_01008780;
 extern char DAT_01137b6c;
 }
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_3() {
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_9() {
     f3_00d4adb0::DAT_01137bcc.FUN_009b08a0(&f3_00d4adb0::DAT_00e547a4, &f3_00d4adb0::DAT_01137b6c, 0, 0, 0, 0, 0, &f3_00d4adb0::DAT_01008780, 12, 0, 0, 0);
 }
 
@@ -21581,7 +21581,7 @@ extern char DAT_00e547c8;
 extern char DAT_010088a0;
 extern char DAT_01137b6c;
 }
-void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_3() {
+void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_9() {
     f3_00d4ade0::DAT_01137bfc.FUN_009b08a0(&f3_00d4ade0::DAT_00e547c8, &f3_00d4ade0::DAT_01137b6c, 0, 0, 0, 0, 0, &f3_00d4ade0::DAT_010088a0, 1, 0, 0, 0);
 }
 
@@ -21596,7 +21596,7 @@ extern char DAT_00e54818;
 extern char DAT_01008948;
 extern char DAT_01137b6c;
 }
-void __cdecl InitHkClass_hkWaveletSkeletalAnimation_3() {
+void __cdecl InitHkClass_hkWaveletSkeletalAnimation_9() {
     f3_00d4ae40::DAT_01137c5c.FUN_009b08a0(&f3_00d4ae40::DAT_00e54818, &f3_00d4ae40::DAT_01137b6c, 0, 0, 0, 0, 0, &f3_00d4ae40::DAT_01008948, 10, 0, 0, 0);
 }
 
@@ -21612,7 +21612,7 @@ extern char DAT_00e63d7c;
 extern char DAT_01008ab4;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkSkeletonMapper_3() {
+void __cdecl InitHkClass_hkSkeletonMapper_9() {
     f3_00d4aed0::DAT_01137cec.FUN_009b08a0(&f3_00d4aed0::DAT_00e5485c, &f3_00d4aed0::DAT_0113876c, 0, 0, 0, &f3_00d4aed0::DAT_00e63d7c, 1, &f3_00d4aed0::DAT_01008ab4, 1, 0, 0, 0);
 }
 
@@ -21627,7 +21627,7 @@ extern char DAT_00e548ec;
 extern char DAT_01008c38;
 extern char DAT_01137dac;
 }
-void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_3() {
+void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_9() {
     f3_00d4afc0::DAT_01137ddc.FUN_009b08a0(&f3_00d4afc0::DAT_00e548ec, &f3_00d4afc0::DAT_01137dac, 0, 0, 0, 0, 0, &f3_00d4afc0::DAT_01008c38, 4, 0, 0, 0);
 }
 
@@ -21642,7 +21642,7 @@ extern const int DAT_0113f024;
 extern InitObj_0113f084 DAT_0113f084;
 }
 
-void __cdecl InitHkClass_hkStabilizedSphereMotion_4()
+void __cdecl InitHkClass_hkStabilizedSphereMotion_10()
 {
     f3m_00d52680::DAT_0113f084.FUN_009b08a0(&f3m_00d52680::DAT_00e55d10, &f3m_00d52680::DAT_0113f024, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -21667,7 +21667,7 @@ extern const MemberInfo DAT_010183c0[];
 extern const Defaults DAT_00e672a4;
 }
 
-void __cdecl InitHkClass_hkbGetUpModifier_5()
+void __cdecl InitHkClass_hkbGetUpModifier_16()
 {
     using namespace f3m_00d53d40;
     DAT_011406bc.FUN_009b08a0(&f3_00d418f0::DAT_00e31a98, &DAT_0114059c, 0, 0, 0,
@@ -21686,7 +21686,7 @@ extern char DAT_00e43530;
 extern char DAT_00e63db0;
 extern char DAT_01008e00;
 }
-void __cdecl InitHkClass_hkbCharacterBoneInfo_3() {
+void __cdecl InitHkClass_hkbCharacterBoneInfo_14() {
     f3_00d4b0b0::DAT_01137ecc.FUN_009b08a0(&f3_00d4b0b0::DAT_00e43530, 0, 0, 0, 0, &f3_00d4b0b0::DAT_00e63db0, 1, &f3_00d4b0b0::DAT_01008e00, 11, 0, 0, 0);
 }
 
@@ -21701,7 +21701,7 @@ extern char DAT_00e4355c;
 extern char DAT_00e63dc4;
 extern char DAT_01008f08;
 }
-void __cdecl InitHkClass_hkbCharacterSetup() {
+void __cdecl InitHkClass_hkbCharacterSetup_12() {
     f3_00d4b0e0::DAT_01137efc.FUN_009b08a0(&f3_00d4b0e0::DAT_00e4355c, 0, 0, 0, 0, 0, 0, &f3_00d4b0e0::DAT_01008f08, 11, &f3_00d4b0e0::DAT_00e63dc4, 0, 0);
 }
 
@@ -21716,7 +21716,7 @@ extern const int DAT_0113ef64;
 extern InitObj_0113f0b4 DAT_0113f0b4;
 }
 
-void __cdecl InitHkClass_hkThinBoxMotion_4()
+void __cdecl InitHkClass_hkThinBoxMotion_10()
 {
     f3m_00d526b0::DAT_0113f0b4.FUN_009b08a0(&f3m_00d526b0::DAT_00e55d2c, &f3m_00d526b0::DAT_0113ef64, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -21732,7 +21732,7 @@ extern char DAT_00e435ac;
 extern char DAT_00e63e08;
 extern char DAT_01009014;
 }
-void __cdecl InitHkClass_hkbEvent_3() {
+void __cdecl InitHkClass_hkbEvent_14() {
     f3_00d4b110::DAT_01137f2c.FUN_009b08a0(&f3_00d4b110::DAT_00e435ac, 0, 0, 0, 0, &f3_00d4b110::DAT_00e63e08, 1, &f3_00d4b110::DAT_01009014, 2, 0, 0, 0);
 }
 
@@ -21748,7 +21748,7 @@ extern char DAT_00e63e1c;
 extern char DAT_01009048;
 extern char DAT_01137f5c;
 }
-void __cdecl InitHkClass_hkbBinaryBlenderGenerator_3() {
+void __cdecl InitHkClass_hkbBinaryBlenderGenerator_14() {
     f3_00d4b170::DAT_01137f8c.FUN_009b08a0(&f3_00d4b170::DAT_00e43694, &f3_00d4b170::DAT_01137f5c, 0, 0, 0, 0, 0, &f3_00d4b170::DAT_01009048, 7, &f3_00d4b170::DAT_00e63e1c, 0, 0);
 }
 
@@ -21763,7 +21763,7 @@ extern char DAT_00e43708;
 extern char DAT_010090f0;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkbBlenderGeneratorChild_3() {
+void __cdecl InitHkClass_hkbBlenderGeneratorChild_14() {
     f3_00d4b1d0::DAT_01137fec.FUN_009b08a0(&f3_00d4b1d0::DAT_00e43708, &f3_00d4b1d0::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4b1d0::DAT_010090f0, 3, 0, 0, 0);
 }
 
@@ -21778,7 +21778,7 @@ extern const int DAT_01014c30;
 extern InitObj_0113f2c4 DAT_0113f2c4;
 }
 
-void __cdecl InitHkClass_hkBroadPhaseHandle_5()
+void __cdecl InitHkClass_hkBroadPhaseHandle_10()
 {
     f3m_00d52900::DAT_0113f2c4.FUN_009b08a0(&f3m_00d52900::DAT_00e55e20, 0, 0, 0, 0, 0, 0, &f3m_00d52900::DAT_01014c30, 1, 0, 0, 0);
 }
@@ -21795,7 +21795,7 @@ extern char DAT_00e63e48;
 extern char DAT_01009138;
 extern char DAT_01137f5c;
 }
-void __cdecl InitHkClass_hkbBlenderGenerator_3() {
+void __cdecl InitHkClass_hkbBlenderGenerator_14() {
     f3_00d4b200::DAT_0113801c.FUN_009b08a0(&f3_00d4b200::DAT_00e436d4, &f3_00d4b200::DAT_01137f5c, 0, 0, 0, 0, 0, &f3_00d4b200::DAT_01009138, 8, &f3_00d4b200::DAT_00e63e48, 0, 0);
 }
 
@@ -21810,7 +21810,7 @@ extern char DAT_00e4382c;
 extern char DAT_01009240;
 extern char DAT_01137f5c;
 }
-void __cdecl InitHkClass_hkbModifierGenerator_3() {
+void __cdecl InitHkClass_hkbModifierGenerator_14() {
     f3_00d4b2b0::DAT_011380ac.FUN_009b08a0(&f3_00d4b2b0::DAT_00e4382c, &f3_00d4b2b0::DAT_01137f5c, 0, 0, 0, 0, 0, &f3_00d4b2b0::DAT_01009240, 2, 0, 0, 0);
 }
 
@@ -21825,7 +21825,7 @@ extern const int DAT_01014c90;
 extern InitObj_0113f324 DAT_0113f324;
 }
 
-void __cdecl InitHkClass_hkMoppCodeCodeInfo_5()
+void __cdecl InitHkClass_hkMoppCodeCodeInfo_10()
 {
     f3m_00d52960::DAT_0113f324.FUN_009b08a0(&f3m_00d52960::DAT_00e55e68, 0, 0, 0, 0, 0, 0, &f3m_00d52960::DAT_01014c90, 1, 0, 0, 0);
 }
@@ -21841,7 +21841,7 @@ extern char DAT_00e438f0;
 extern char DAT_01009270;
 extern char DAT_01137f5c;
 }
-void __cdecl InitHkClass_hkbReferencePoseGenerator_3() {
+void __cdecl InitHkClass_hkbReferencePoseGenerator_14() {
     f3_00d4b2e0::DAT_011380dc.FUN_009b08a0(&f3_00d4b2e0::DAT_00e438f0, &f3_00d4b2e0::DAT_01137f5c, 0, 0, 0, 0, 0, &f3_00d4b2e0::DAT_01009270, 1, 0, 0, 0);
 }
 
@@ -21865,7 +21865,7 @@ extern const MemberInfo DAT_01018630[];
 extern const Defaults DAT_00e67344;
 }
 
-void __cdecl InitHkClass_hkbKeyframeData_5()
+void __cdecl InitHkClass_hkbKeyframeData_16()
 {
     using namespace f3m_00d53e50;
     DAT_011407ac.FUN_009b08a0(f3m_00d41a10::DAT_00e43a20, &DAT_01140bfc, 0, 0, 0,
@@ -21884,7 +21884,7 @@ extern char DAT_00e4397c;
 extern char DAT_01009288;
 extern char DAT_0113810c;
 }
-void __cdecl InitHkClass_hkbAttributeModifier_3() {
+void __cdecl InitHkClass_hkbAttributeModifier_14() {
     f3_00d4b340::DAT_0113813c.FUN_009b08a0(&f3_00d4b340::DAT_00e4397c, &f3_00d4b340::DAT_0113810c, 0, 0, 0, 0, 0, &f3_00d4b340::DAT_01009288, 2, 0, 0, 0);
 }
 
@@ -21900,7 +21900,7 @@ extern char DAT_00e63ee8;
 extern char DAT_01009348;
 extern char DAT_0113810c;
 }
-void __cdecl InitHkClass_hkbFootIkModifier_3() {
+void __cdecl InitHkClass_hkbFootIkModifier_14() {
     f3_00d4b3d0::DAT_011381cc.FUN_009b08a0(&f3_00d4b3d0::DAT_00e31ac4, &f3_00d4b3d0::DAT_0113810c, 0, 0, 0, 0, 0, &f3_00d4b3d0::DAT_01009348, 16, &f3_00d4b3d0::DAT_00e63ee8, 0, 0);
 }
 
@@ -21915,7 +21915,7 @@ extern const int DAT_01015270;
 extern InitObj_0113f5f4 DAT_0113f5f4;
 }
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_5()
+void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_10()
 {
     f3m_00d52c30::DAT_0113f5f4.FUN_009b08a0(&f3m_00d52c30::DAT_00e55f50, 0, 0, 0, 0, 0, 0, &f3m_00d52c30::DAT_01015270, 2, 0, 0, 0);
 }
@@ -21947,7 +21947,7 @@ extern char DAT_00e63f34;
 extern char DAT_010094e0;
 extern char DAT_0113810c;
 }
-void __cdecl InitHkClass_hkbGetUpModifier_3() {
+void __cdecl InitHkClass_hkbGetUpModifier_14() {
     f3_00d4b430::DAT_0113822c.FUN_009b08a0(&f3_00d4b430::DAT_00e31a98, &f3_00d4b430::DAT_0113810c, 0, 0, 0, 0, 0, &f3_00d4b430::DAT_010094e0, 4, &f3_00d4b430::DAT_00e63f34, 0, 0);
 }
 
@@ -21962,7 +21962,7 @@ extern const int DAT_010152b8;
 extern InitObj_0113f654 DAT_0113f654;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperTarget_5()
+void __cdecl InitHkClass_hkPoweredChainMapperTarget_10()
 {
     f3m_00d52c90::DAT_0113f654.FUN_009b08a0(&f3m_00d52c90::DAT_00e55f94, 0, 0, 0, 0, 0, 0, &f3m_00d52c90::DAT_010152b8, 2, 0, 0, 0);
 }
@@ -21978,7 +21978,7 @@ extern char DAT_00e319d8;
 extern char DAT_01009540;
 extern char DAT_0113810c;
 }
-void __cdecl InitHkClass_hkbHandIkModifier_3() {
+void __cdecl InitHkClass_hkbHandIkModifier_14() {
     f3_00d4b460::DAT_0113825c.FUN_009b08a0(&f3_00d4b460::DAT_00e319d8, &f3_00d4b460::DAT_0113810c, 0, 0, 0, 0, 0, &f3_00d4b460::DAT_01009540, 9, 0, 0, 0);
 }
 
@@ -21993,7 +21993,7 @@ extern char DAT_00e31a58;
 extern char DAT_01009618;
 extern char DAT_0113810c;
 }
-void __cdecl InitHkClass_hkbLookAtModifier_3() {
+void __cdecl InitHkClass_hkbLookAtModifier_14() {
     f3_00d4b490::DAT_0113828c.FUN_009b08a0(&f3_00d4b490::DAT_00e31a58, &f3_00d4b490::DAT_0113810c, 0, 0, 0, 0, 0, &f3_00d4b490::DAT_01009618, 11, 0, 0, 0);
 }
 
@@ -22008,7 +22008,7 @@ extern const int DAT_010152e8;
 extern InitObj_0113f684 DAT_0113f684;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_5()
+void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_10()
 {
     f3m_00d52cc0::DAT_0113f684.FUN_009b08a0(&f3m_00d52cc0::DAT_00e55fb0, 0, 0, 0, 0, 0, 0, &f3m_00d52cc0::DAT_010152e8, 3, 0, 0, 0);
 }
@@ -22040,7 +22040,7 @@ extern char DAT_00e63fd4;
 extern char DAT_01009754;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkbKeyframeData_3() {
+void __cdecl InitHkClass_hkbKeyframeData_14() {
     f3_00d4b540::DAT_0113831c.FUN_009b08a0(&f3_00d4b540::DAT_00e43a20, &f3_00d4b540::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4b540::DAT_01009754, 2, &f3_00d4b540::DAT_00e63fd4, 0, 0);
 }
 
@@ -22055,7 +22055,7 @@ extern char DAT_00e43a50;
 extern char DAT_01009818;
 extern char DAT_0113810c;
 }
-void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_3() {
+void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_14() {
     f3_00d4b5f0::DAT_011383ac.FUN_009b08a0(&f3_00d4b5f0::DAT_00e43a50, &f3_00d4b5f0::DAT_0113810c, 0, 0, 0, 0, 0, &f3_00d4b5f0::DAT_01009818, 2, 0, 0, 0);
 }
 
@@ -22082,7 +22082,7 @@ extern char DAT_00e55ab0[];
 extern char DAT_0114a7cc[];
 extern char DAT_01029e38[];
 }
-void __cdecl InitHkClass_hkMalleableConstraintData_7()
+void __cdecl InitHkClass_hkMalleableConstraintData_13()
 {
     f3m_00d5ea10::DAT_0114ae2c.FUN_009b08a0(
         f3m_00d5ea10::DAT_00e55ab0,
@@ -22103,7 +22103,7 @@ extern const int DAT_01015408;
 extern InitObj_0113f714 DAT_0113f714;
 }
 
-void __cdecl InitHkClass_hkRigidBodyDisplayBinding_5()
+void __cdecl InitHkClass_hkRigidBodyDisplayBinding_10()
 {
     f3m_00d52d50::DAT_0113f714.FUN_009b08a0(&f3m_00d52d50::DAT_00e56090, 0, 0, 0, 0, 0, 0, &f3m_00d52d50::DAT_01015408, 3, 0, 0, 0);
 }
@@ -22120,7 +22120,7 @@ extern char DAT_00e64040;
 extern char DAT_01009848;
 extern char DAT_0113810c;
 }
-void __cdecl InitHkClass_hkbRagdollDriverModifier_3() {
+void __cdecl InitHkClass_hkbRagdollDriverModifier_14() {
     f3_00d4b620::DAT_011383dc.FUN_009b08a0(&f3_00d4b620::DAT_00e43abc, &f3_00d4b620::DAT_0113810c, 0, 0, 0, 0, 0, &f3_00d4b620::DAT_01009848, 6, &f3_00d4b620::DAT_00e64040, 0, 0);
 }
 
@@ -22136,7 +22136,7 @@ extern char DAT_00e64064;
 extern char DAT_01009a28;
 extern char DAT_0113810c;
 }
-void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_3() {
+void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_14() {
     f3_00d4b680::DAT_0113843c.FUN_009b08a0(&f3_00d4b680::DAT_00e43b34, &f3_00d4b680::DAT_0113810c, 0, 0, 0, 0, 0, &f3_00d4b680::DAT_01009a28, 8, &f3_00d4b680::DAT_00e64064, 0, 0);
 }
 
@@ -22151,7 +22151,7 @@ extern char DAT_00e319ac;
 extern char DAT_01009b00;
 extern char DAT_0113825c;
 }
-void __cdecl InitHkClass_hkbReachModifier_3() {
+void __cdecl InitHkClass_hkbReachModifier_14() {
     f3_00d4b6e0::DAT_0113849c.FUN_009b08a0(&f3_00d4b6e0::DAT_00e319ac, &f3_00d4b6e0::DAT_0113825c, 0, 0, 0, 0, 0, &f3_00d4b6e0::DAT_01009b00, 6, 0, 0, 0);
 }
 
@@ -22166,7 +22166,7 @@ extern char DAT_00e43b60;
 extern char DAT_01009b90;
 extern char DAT_0113810c;
 }
-void __cdecl InitHkClass_hkbModifierSequence_3() {
+void __cdecl InitHkClass_hkbModifierSequence_14() {
     f3_00d4b710::DAT_011384cc.FUN_009b08a0(&f3_00d4b710::DAT_00e43b60, &f3_00d4b710::DAT_0113810c, 0, 0, 0, 0, 0, &f3_00d4b710::DAT_01009b90, 1, 0, 0, 0);
 }
 
@@ -22182,7 +22182,7 @@ extern char DAT_00e640ac;
 extern char DAT_01009bac;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkbNode_3() {
+void __cdecl InitHkClass_hkbNode_14() {
     f3_00d4b740::DAT_011384fc.FUN_009b08a0(&f3_00d4b740::DAT_00e43bb4, &f3_00d4b740::DAT_0113876c, 0, 0, 0, &f3_00d4b740::DAT_00e640ac, 1, &f3_00d4b740::DAT_01009bac, 1, 0, 0, 0);
 }
 
@@ -22197,7 +22197,7 @@ extern char DAT_00e43bcc;
 extern char DAT_01009bc4;
 extern char DAT_0113852c;
 }
-void __cdecl InitHkClass_hkbStringPredicate_3() {
+void __cdecl InitHkClass_hkbStringPredicate_14() {
     f3_00d4b7a0::DAT_0113855c.FUN_009b08a0(&f3_00d4b7a0::DAT_00e43bcc, &f3_00d4b7a0::DAT_0113852c, 0, 0, 0, 0, 0, &f3_00d4b7a0::DAT_01009bc4, 1, 0, 0, 0);
 }
 
@@ -22213,7 +22213,7 @@ extern char DAT_00e64118;
 extern char DAT_00e6412c;
 extern char DAT_01009c40;
 }
-void __cdecl InitHkClass_hkbStateMachineTransitionInfo_3() {
+void __cdecl InitHkClass_hkbStateMachineTransitionInfo_14() {
     f3_00d4b800::DAT_011385bc.FUN_009b08a0(&f3_00d4b800::DAT_00e43d70, 0, 0, 0, 0, &f3_00d4b800::DAT_00e64118, 1, &f3_00d4b800::DAT_01009c40, 8, &f3_00d4b800::DAT_00e6412c, 0, 0);
 }
 
@@ -22228,7 +22228,7 @@ extern const int DAT_01015450;
 extern InitObj_0113f744 DAT_0113f744;
 }
 
-void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_5()
+void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_10()
 {
     f3m_00d52d80::DAT_0113f744.FUN_009b08a0(&f3m_00d52d80::DAT_00e560ac, 0, 0, 0, 0, 0, 0, &f3m_00d52d80::DAT_01015450, 2, 0, 0, 0);
 }
@@ -22245,7 +22245,7 @@ extern char DAT_00e64150;
 extern char DAT_01009d48;
 extern char DAT_01137f5c;
 }
-void __cdecl InitHkClass_hkbStateMachine_3() {
+void __cdecl InitHkClass_hkbStateMachine_14() {
     f3_00d4b860::DAT_0113861c.FUN_009b08a0(&f3_00d4b860::DAT_00e43f60, &f3_00d4b860::DAT_01137f5c, 0, 0, 0, 0, 0, &f3_00d4b860::DAT_01009d48, 16, &f3_00d4b860::DAT_00e64150, 0, 0);
 }
 
@@ -22260,7 +22260,7 @@ extern char DAT_00e44038;
 extern char DAT_00e6425c;
 extern char DAT_01009ed8;
 }
-void __cdecl InitHkClass_hkbVariableSetTarget_3() {
+void __cdecl InitHkClass_hkbVariableSetTarget_14() {
     f3_00d4b910::DAT_011386ac.FUN_009b08a0(&f3_00d4b910::DAT_00e44038, 0, 0, 0, 0, 0, 0, &f3_00d4b910::DAT_01009ed8, 4, &f3_00d4b910::DAT_00e6425c, 0, 0);
 }
 
@@ -22275,7 +22275,7 @@ extern const int DAT_01015480;
 extern InitObj_0113f774 DAT_0113f774;
 }
 
-void __cdecl InitHkClass_hkDisplayBindingData_5()
+void __cdecl InitHkClass_hkDisplayBindingData_10()
 {
     f3m_00d52db0::DAT_0113f774.FUN_009b08a0(&f3m_00d52db0::DAT_00e560cc, 0, 0, 0, 0, 0, 0, &f3m_00d52db0::DAT_01015480, 2, 0, 0, 0);
 }
@@ -22292,7 +22292,7 @@ extern char DAT_00e64248;
 extern char DAT_01009f68;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkbVariableSet_3() {
+void __cdecl InitHkClass_hkbVariableSet_14() {
     f3_00d4b970::DAT_0113870c.FUN_009b08a0(&f3_00d4b970::DAT_00e44068, &f3_00d4b970::DAT_0113876c, 0, 0, 0, &f3_00d4b970::DAT_00e64248, 1, &f3_00d4b970::DAT_01009f68, 1, 0, 0, 0);
 }
 
@@ -22307,7 +22307,7 @@ extern char DAT_00e44a4c;
 extern char DAT_01009f80;
 extern char DAT_0113873c;
 }
-void __cdecl InitHkClass_hkReferencedObject_3() {
+void __cdecl InitHkClass_hkReferencedObject_14() {
     f3_00d4b9d0::DAT_0113876c.FUN_009b08a0(&f3_00d4b9d0::DAT_00e44a4c, &f3_00d4b9d0::DAT_0113873c, 0, 0, 0, 0, 0, &f3_00d4b9d0::DAT_01009f80, 2, 0, 0, 0);
 }
 
@@ -22322,7 +22322,7 @@ extern const int DAT_01015510;
 extern InitObj_0113f834 DAT_0113f834;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_5()
+void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_10()
 {
     f3m_00d52e70::DAT_0113f834.FUN_009b08a0(&f3m_00d52e70::DAT_00e56130, 0, 0, 0, 0, 0, 0, &f3m_00d52e70::DAT_01015510, 2, 0, 0, 0);
 }
@@ -22338,7 +22338,7 @@ extern char DAT_00e44a74;
 extern char DAT_00e64278;
 extern char DAT_01009fb0;
 }
-void __cdecl InitHkClass_hkClass_3() {
+void __cdecl InitHkClass_hkClass_14() {
     f3_00d4ba00::DAT_0113879c.FUN_009b08a0(&f3_00d4ba00::DAT_00e44a74, 0, 0, 0, 0, &f3_00d4ba00::DAT_00e64278, 1, &f3_00d4ba00::DAT_01009fb0, 7, 0, 0, 0);
 }
 
@@ -22353,7 +22353,7 @@ extern char DAT_00e44a30;
 extern char DAT_00e6444c;
 extern char DAT_0100f2d0;
 }
-void __cdecl InitHkClass_hkMonitorStreamFrameInfo_3() {
+void __cdecl InitHkClass_hkMonitorStreamFrameInfo_14() {
     f3_00d4bb70::DAT_011388ec.FUN_009b08a0(&f3_00d4bb70::DAT_00e44a30, 0, 0, 0, 0, &f3_00d4bb70::DAT_00e6444c, 1, &f3_00d4bb70::DAT_0100f2d0, 6, 0, 0, 0);
 }
 
@@ -22368,7 +22368,7 @@ extern char DAT_00e5c3fc;
 extern char DAT_00e64488;
 extern char DAT_0100a130;
 }
-void __cdecl InitHkClass_hkMultiThreadLock_3() {
+void __cdecl InitHkClass_hkMultiThreadLock_6() {
     f3_00d4bba0::DAT_0113891c.FUN_009b08a0(&f3_00d4bba0::DAT_00e5c3fc, 0, 0, 0, 0, &f3_00d4bba0::DAT_00e64488, 2, &f3_00d4bba0::DAT_0100a130, 3, 0, 0, 0);
 }
 
@@ -22383,7 +22383,7 @@ extern const int DAT_01015558;
 extern InitObj_0113f894 DAT_0113f894;
 }
 
-void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_5()
+void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_10()
 {
     f3m_00d52ed0::DAT_0113f894.FUN_009b08a0(&f3m_00d52ed0::DAT_00e56184, 0, 0, 0, 0, 0, 0, &f3m_00d52ed0::DAT_01015558, 10, 0, 0, 0);
 }
@@ -22399,7 +22399,7 @@ extern char DAT_00e44af0;
 extern char DAT_00e644c0;
 extern char DAT_0100a1e0;
 }
-void __cdecl InitHkClass_hkContactPointMaterial_3() {
+void __cdecl InitHkClass_hkContactPointMaterial_14() {
     f3_00d4bc30::DAT_011389ac.FUN_009b08a0(&f3_00d4bc30::DAT_00e44af0, 0, 0, 0, 0, &f3_00d4bc30::DAT_00e644c0, 1, &f3_00d4bc30::DAT_0100a1e0, 4, 0, 0, 0);
 }
 
@@ -22414,7 +22414,7 @@ extern char DAT_00e31bd4;
 extern char DAT_00e64504;
 extern char DAT_0100a3f0;
 }
-void __cdecl InitHkClass_hkxAttribute_3() {
+void __cdecl InitHkClass_hkxAttribute_14() {
     f3_00d4bde0::DAT_01138b2c.FUN_009b08a0(&f3_00d4bde0::DAT_00e31bd4, 0, 0, 0, 0, &f3_00d4bde0::DAT_00e64504, 1, &f3_00d4bde0::DAT_0100a3f0, 2, 0, 0, 0);
 }
 
@@ -22429,7 +22429,7 @@ extern char DAT_00e44b84;
 extern char DAT_0100a480;
 extern char DAT_01138bec;
 }
-void __cdecl InitHkClass_hkxSparselyAnimatedEnum_3() {
+void __cdecl InitHkClass_hkxSparselyAnimatedEnum_14() {
     f3_00d4be70::DAT_01138bbc.FUN_009b08a0(&f3_00d4be70::DAT_00e44b84, &f3_00d4be70::DAT_01138bec, 0, 0, 0, 0, 0, &f3_00d4be70::DAT_0100a480, 1, 0, 0, 0);
 }
 
@@ -22444,7 +22444,7 @@ extern const int DAT_010157f8;
 extern InitObj_0113f8f4 DAT_0113f8f4;
 }
 
-void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_5()
+void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_10()
 {
     f3m_00d52f30::DAT_0113f8f4.FUN_009b08a0(&f3m_00d52f30::DAT_00e561b8, 0, 0, 0, 0, 0, 0, &f3m_00d52f30::DAT_010157f8, 17, 0, 0, 0);
 }
@@ -22460,7 +22460,7 @@ extern char DAT_00e44c40;
 extern char DAT_00e64530;
 extern char DAT_0100f3f0;
 }
-void __cdecl InitHkClass_hkxLight_3() {
+void __cdecl InitHkClass_hkxLight_14() {
     f3_00d4c030::DAT_01138d6c.FUN_009b08a0(&f3_00d4c030::DAT_00e44c40, 0, 0, 0, 0, &f3_00d4c030::DAT_00e64530, 1, &f3_00d4c030::DAT_0100f3f0, 5, 0, 0, 0);
 }
 
@@ -22475,7 +22475,7 @@ extern char DAT_00e31be4;
 extern char DAT_00e64574;
 extern char DAT_0100a728;
 }
-void __cdecl InitHkClass_hkxMaterial_3() {
+void __cdecl InitHkClass_hkxMaterial_14() {
     f3_00d4c090::DAT_01138dcc.FUN_009b08a0(&f3_00d4c090::DAT_00e31be4, 0, 0, 0, 0, &f3_00d4c090::DAT_00e64574, 1, &f3_00d4c090::DAT_0100a728, 8, 0, 0, 0);
 }
 
@@ -22490,7 +22490,7 @@ extern const int DAT_0113c9b4;
 extern InitObj_0113f954 DAT_0113f954;
 }
 
-void __cdecl InitHkClass_hkVehicleAerodynamics_5()
+void __cdecl InitHkClass_hkVehicleAerodynamics_10()
 {
     f3m_00d52f90::DAT_0113f954.FUN_009b08a0(&f3m_00d52f90::DAT_00e561e8, &f3m_00d52f90::DAT_0113c9b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -22506,7 +22506,7 @@ extern char DAT_00e44c4c;
 extern char DAT_00e645b0;
 extern char DAT_0100f468;
 }
-void __cdecl InitHkClass_hkxMaterialEffect_3() {
+void __cdecl InitHkClass_hkxMaterialEffect_14() {
     f3_00d4c0d0::DAT_01138dfc.FUN_009b08a0(&f3_00d4c0d0::DAT_00e44c4c, 0, 0, 0, 0, &f3_00d4c0d0::DAT_00e645b0, 1, &f3_00d4c0d0::DAT_0100f468, 3, 0, 0, 0);
 }
 
@@ -22521,7 +22521,7 @@ extern char DAT_00e44c98;
 extern char DAT_00e645ec;
 extern char DAT_0100f4b0;
 }
-void __cdecl InitHkClass_hkxIndexBuffer_3() {
+void __cdecl InitHkClass_hkxIndexBuffer_14() {
     f3_00d4c170::DAT_01138e8c.FUN_009b08a0(&f3_00d4c170::DAT_00e44c98, 0, 0, 0, 0, &f3_00d4c170::DAT_00e645ec, 1, &f3_00d4c170::DAT_0100f4b0, 5, 0, 0, 0);
 }
 
@@ -22536,7 +22536,7 @@ extern const int DAT_0113c9b4;
 extern InitObj_0113f9b4 DAT_0113f9b4;
 }
 
-void __cdecl InitHkClass_hkVehicleBrake_5()
+void __cdecl InitHkClass_hkVehicleBrake_10()
 {
     f3m_00d52ff0::DAT_0113f9b4.FUN_009b08a0(&f3m_00d52ff0::DAT_00e56220, &f3m_00d52ff0::DAT_0113c9b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -22552,7 +22552,7 @@ extern char DAT_00e44de0;
 extern char DAT_00e64600;
 extern char DAT_0100ad78;
 }
-void __cdecl InitHkClass_hkxScene_3() {
+void __cdecl InitHkClass_hkxScene_14() {
     f3_00d4c350::DAT_0113906c.FUN_009b08a0(&f3_00d4c350::DAT_00e44de0, 0, 0, 0, 0, 0, 0, &f3_00d4c350::DAT_0100ad78, 12, &f3_00d4c350::DAT_00e64600, 0, 0);
 }
 
@@ -22567,7 +22567,7 @@ extern char DAT_00e54a24;
 extern char DAT_0100b198;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkRagdollInstance_3() {
+void __cdecl InitHkClass_hkRagdollInstance_9() {
     f3_00d4c4d0::DAT_011391ec.FUN_009b08a0(&f3_00d4c4d0::DAT_00e54a24, &f3_00d4c4d0::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4c4d0::DAT_0100b198, 3, 0, 0, 0);
 }
 
@@ -22582,7 +22582,7 @@ extern char DAT_00e54c70;
 extern char DAT_0100b240;
 extern char DAT_0113921c;
 }
-void __cdecl InitHkClass_hkCollidable_3() {
+void __cdecl InitHkClass_hkCollidable_9() {
     f3_00d4c530::DAT_0113924c.FUN_009b08a0(&f3_00d4c530::DAT_00e54c70, &f3_00d4c530::DAT_0113921c, 0, 0, 0, 0, 0, &f3_00d4c530::DAT_0100b240, 3, 0, 0, 0);
 }
 
@@ -22597,7 +22597,7 @@ extern const int DAT_01015c60;
 extern InitObj_0113f9e4 DAT_0113f9e4;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_5()
+void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_10()
 {
     f3m_00d53020::DAT_0113f9e4.FUN_009b08a0(&f3m_00d53020::DAT_00e56230, 0, 0, 0, 0, 0, 0, &f3m_00d53020::DAT_01015c60, 3, 0, 0, 0);
 }
@@ -22613,7 +22613,7 @@ extern char DAT_00e54c98;
 extern char DAT_0100b288;
 extern char DAT_0113b07c;
 }
-void __cdecl InitHkClass_hkTypedBroadPhaseHandle_3() {
+void __cdecl InitHkClass_hkTypedBroadPhaseHandle_9() {
     f3_00d4c590::DAT_011392ac.FUN_009b08a0(&f3_00d4c590::DAT_00e54c98, &f3_00d4c590::DAT_0113b07c, 0, 0, 0, 0, 0, &f3_00d4c590::DAT_0100b288, 4, 0, 0, 0);
 }
 
@@ -22628,7 +22628,7 @@ extern char DAT_00e54ce4;
 extern char DAT_00e64678;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkConvexListFilter_3() {
+void __cdecl InitHkClass_hkConvexListFilter_9() {
     f3_00d4c620::DAT_0113933c.FUN_009b08a0(&f3_00d4c620::DAT_00e54ce4, &f3_00d4c620::DAT_0113876c, 0, 0, 0, &f3_00d4c620::DAT_00e64678, 1, 0, 0, 0, 0, 0);
 }
 
@@ -22643,7 +22643,7 @@ extern char DAT_00e54d2c;
 extern char DAT_0100b2ec;
 extern char DAT_0113930c;
 }
-void __cdecl InitHkClass_hkGroupFilter_3() {
+void __cdecl InitHkClass_hkGroupFilter_9() {
     f3_00d4c6b0::DAT_011393cc.FUN_009b08a0(&f3_00d4c6b0::DAT_00e54d2c, &f3_00d4c6b0::DAT_0113930c, 0, 0, 0, 0, 0, &f3_00d4c6b0::DAT_0100b2ec, 2, 0, 0, 0);
 }
 
@@ -22658,7 +22658,7 @@ extern char DAT_00e54d3c;
 extern char DAT_0100b31c;
 extern char DAT_0113930c;
 }
-void __cdecl InitHkClass_hkCollisionFilterList_3() {
+void __cdecl InitHkClass_hkCollisionFilterList_9() {
     f3_00d4c6e0::DAT_011393fc.FUN_009b08a0(&f3_00d4c6e0::DAT_00e54d3c, &f3_00d4c6e0::DAT_0113930c, 0, 0, 0, 0, 0, &f3_00d4c6e0::DAT_0100b31c, 1, 0, 0, 0);
 }
 
@@ -22682,7 +22682,7 @@ extern const MemberInfo DAT_01018728[];
 extern const Defaults DAT_00e673b0;
 }
 
-void __cdecl InitHkClass_hkbRagdollDriverModifier_5()
+void __cdecl InitHkClass_hkbRagdollDriverModifier_16()
 {
     using namespace f3m_00d53f30;
     DAT_0114086c.FUN_009b08a0(&f3_00d41ae0::DAT_00e43abc, &DAT_0114059c, 0, 0, 0,
@@ -22701,7 +22701,7 @@ extern char DAT_00e54d88;
 extern char DAT_0100b334;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkShape_3() {
+void __cdecl InitHkClass_hkShape_9() {
     f3_00d4c770::DAT_0113948c.FUN_009b08a0(&f3_00d4c770::DAT_00e54d88, &f3_00d4c770::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4c770::DAT_0100b334, 1, 0, 0, 0);
 }
 
@@ -22716,7 +22716,7 @@ extern char DAT_00e54da4;
 extern char DAT_0100b34c;
 extern char DAT_011394bc;
 }
-void __cdecl InitHkClass_hkSingleShapeContainer_3() {
+void __cdecl InitHkClass_hkSingleShapeContainer_9() {
     f3_00d4c7d0::DAT_011394ec.FUN_009b08a0(&f3_00d4c7d0::DAT_00e54da4, &f3_00d4c7d0::DAT_011394bc, 0, 0, 0, 0, 0, &f3_00d4c7d0::DAT_0100b34c, 1, 0, 0, 0);
 }
 
@@ -22731,7 +22731,7 @@ extern char DAT_00e54dd0;
 extern char DAT_0100b3c8;
 extern char DAT_0113963c;
 }
-void __cdecl InitHkClass_hkBoxShape_3() {
+void __cdecl InitHkClass_hkBoxShape_9() {
     f3_00d4c830::DAT_0113954c.FUN_009b08a0(&f3_00d4c830::DAT_00e54dd0, &f3_00d4c830::DAT_0113963c, 0, 0, 0, 0, 0, &f3_00d4c830::DAT_0100b3c8, 1, 0, 0, 0);
 }
 
@@ -22746,7 +22746,7 @@ extern const int DAT_0113c9b4;
 extern InitObj_0113fa44 DAT_0113fa44;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInputStatus_5()
+void __cdecl InitHkClass_hkVehicleDriverInputStatus_10()
 {
     f3m_00d53080::DAT_0113fa44.FUN_009b08a0(&f3m_00d53080::DAT_00e56274, &f3m_00d53080::DAT_0113c9b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -22762,7 +22762,7 @@ extern char DAT_00e54ddc;
 extern char DAT_0100b3e0;
 extern char DAT_0113948c;
 }
-void __cdecl InitHkClass_hkBvShape_3() {
+void __cdecl InitHkClass_hkBvShape_9() {
     f3_00d4c860::DAT_0113957c.FUN_009b08a0(&f3_00d4c860::DAT_00e54ddc, &f3_00d4c860::DAT_0113948c, 0, 0, 0, 0, 0, &f3_00d4c860::DAT_0100b3e0, 2, 0, 0, 0);
 }
 
@@ -22777,7 +22777,7 @@ extern char DAT_00e54de8;
 extern char DAT_0100b410;
 extern char DAT_0113948c;
 }
-void __cdecl InitHkClass_hkBvTreeShape_3() {
+void __cdecl InitHkClass_hkBvTreeShape_9() {
     f3_00d4c890::DAT_011395ac.FUN_009b08a0(&f3_00d4c890::DAT_00e54de8, &f3_00d4c890::DAT_0113948c, 0, 0, 0, 0, 0, &f3_00d4c890::DAT_0100b410, 1, 0, 0, 0);
 }
 
@@ -22792,7 +22792,7 @@ extern const int DAT_0113c9b4;
 extern InitObj_0113fa74 DAT_0113fa74;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInput_5()
+void __cdecl InitHkClass_hkVehicleDriverInput_10()
 {
     f3m_00d530b0::DAT_0113fa74.FUN_009b08a0(&f3m_00d530b0::DAT_00e56290, &f3m_00d530b0::DAT_0113c9b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -22809,7 +22809,7 @@ extern char DAT_00e646a4;
 extern char DAT_0100b428;
 extern char DAT_0113963c;
 }
-void __cdecl InitHkClass_hkCapsuleShape_3() {
+void __cdecl InitHkClass_hkCapsuleShape_9() {
     f3_00d4c8c0::DAT_011395dc.FUN_009b08a0(&f3_00d4c8c0::DAT_00e54df8, &f3_00d4c8c0::DAT_0113963c, 0, 0, 0, &f3_00d4c8c0::DAT_00e646a4, 1, &f3_00d4c8c0::DAT_0100b428, 2, 0, 0, 0);
 }
 
@@ -22824,7 +22824,7 @@ extern char DAT_00e54e08;
 extern char DAT_0100b458;
 extern char DAT_0113948c;
 }
-void __cdecl InitHkClass_hkShapeCollection_3() {
+void __cdecl InitHkClass_hkShapeCollection_9() {
     f3_00d4c8f0::DAT_0113960c.FUN_009b08a0(&f3_00d4c8f0::DAT_00e54e08, &f3_00d4c8f0::DAT_0113948c, 0, 0, 1, 0, 0, &f3_00d4c8f0::DAT_0100b458, 1, 0, 0, 0);
 }
 
@@ -22839,7 +22839,7 @@ extern char DAT_00e54e1c;
 extern char DAT_0100b470;
 extern char DAT_01139bac;
 }
-void __cdecl InitHkClass_hkConvexShape_3() {
+void __cdecl InitHkClass_hkConvexShape_9() {
     f3_00d4c920::DAT_0113963c.FUN_009b08a0(&f3_00d4c920::DAT_00e54e1c, &f3_00d4c920::DAT_01139bac, 0, 0, 0, 0, 0, &f3_00d4c920::DAT_0100b470, 1, 0, 0, 0);
 }
 
@@ -22854,7 +22854,7 @@ extern const int DAT_0113c9b4;
 extern InitObj_0113fb04 DAT_0113fb04;
 }
 
-void __cdecl InitHkClass_hkVehicleEngine_5()
+void __cdecl InitHkClass_hkVehicleEngine_10()
 {
     f3m_00d53140::DAT_0113fb04.FUN_009b08a0(&f3m_00d53140::DAT_00e562f0, &f3m_00d53140::DAT_0113c9b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -22871,7 +22871,7 @@ extern char DAT_00e646b8;
 extern char DAT_0100b488;
 extern char DAT_0113963c;
 }
-void __cdecl InitHkClass_hkConvexListShape_3() {
+void __cdecl InitHkClass_hkConvexListShape_9() {
     f3_00d4c950::DAT_0113966c.FUN_009b08a0(&f3_00d4c950::DAT_00e54e2c, &f3_00d4c950::DAT_0113963c, 0, 0, 1, 0, 0, &f3_00d4c950::DAT_0100b488, 5, &f3_00d4c950::DAT_00e646b8, 0, 0);
 }
 
@@ -22886,7 +22886,7 @@ extern char DAT_00e54e40;
 extern char DAT_0100b500;
 extern char DAT_0113960c;
 }
-void __cdecl InitHkClass_hkConvexPieceMeshShape_3() {
+void __cdecl InitHkClass_hkConvexPieceMeshShape_9() {
     f3_00d4c980::DAT_0113969c.FUN_009b08a0(&f3_00d4c980::DAT_00e54e40, &f3_00d4c980::DAT_0113960c, 0, 0, 0, 0, 0, &f3_00d4c980::DAT_0100b500, 3, 0, 0, 0);
 }
 
@@ -22901,7 +22901,7 @@ extern const int DAT_01015e88;
 extern InitObj_0113fb64 DAT_0113fb64;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_5()
+void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_10()
 {
     f3m_00d531a0::DAT_0113fb64.FUN_009b08a0(&f3m_00d531a0::DAT_00e56318, 0, 0, 0, 0, 0, 0, &f3m_00d531a0::DAT_01015e88, 10, 0, 0, 0);
 }
@@ -22917,7 +22917,7 @@ extern char DAT_00e54e58;
 extern char DAT_0100b548;
 extern char DAT_0113963c;
 }
-void __cdecl InitHkClass_hkConvexTransformShape_3() {
+void __cdecl InitHkClass_hkConvexTransformShape_9() {
     f3_00d4c9b0::DAT_011396cc.FUN_009b08a0(&f3_00d4c9b0::DAT_00e54e58, &f3_00d4c9b0::DAT_0113963c, 0, 0, 0, 0, 0, &f3_00d4c9b0::DAT_0100b548, 2, 0, 0, 0);
 }
 
@@ -22932,7 +22932,7 @@ extern char DAT_00e54e70;
 extern char DAT_0100b578;
 extern char DAT_0113963c;
 }
-void __cdecl InitHkClass_hkConvexTranslateShape_3() {
+void __cdecl InitHkClass_hkConvexTranslateShape_9() {
     f3_00d4c9e0::DAT_011396fc.FUN_009b08a0(&f3_00d4c9e0::DAT_00e54e70, &f3_00d4c9e0::DAT_0113963c, 0, 0, 0, 0, 0, &f3_00d4c9e0::DAT_0100b578, 2, 0, 0, 0);
 }
 
@@ -22947,7 +22947,7 @@ extern const int DAT_01015f78;
 extern InitObj_0113fb94 DAT_0113fb94;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescription_5()
+void __cdecl InitHkClass_hkVehicleFrictionDescription_10()
 {
     f3m_00d531d0::DAT_0113fb94.FUN_009b08a0(&f3m_00d531d0::DAT_00e56344, 0, 0, 0, 0, 0, 0, &f3m_00d531d0::DAT_01015f78, 3, 0, 0, 0);
 }
@@ -22963,7 +22963,7 @@ extern char DAT_00e54eac;
 extern char DAT_0100b5f0;
 extern char DAT_0113963c;
 }
-void __cdecl InitHkClass_hkConvexVerticesShape_3() {
+void __cdecl InitHkClass_hkConvexVerticesShape_9() {
     f3_00d4ca40::DAT_0113975c.FUN_009b08a0(&f3_00d4ca40::DAT_00e54eac, &f3_00d4ca40::DAT_0113963c, 0, 0, 0, 0, 0, &f3_00d4ca40::DAT_0100b5f0, 5, 0, 0, 0);
 }
 
@@ -22978,7 +22978,7 @@ extern char DAT_00e54ef0;
 extern char DAT_0100f5d0;
 extern char DAT_011397bc;
 }
-void __cdecl InitHkClass_hkExtendedMeshShapeTrianglesSubpart_3() {
+void __cdecl InitHkClass_hkExtendedMeshShapeTrianglesSubpart_9() {
     f3_00d4cb10::DAT_011397ec.FUN_009b08a0(&f3_00d4cb10::DAT_00e54ef0, &f3_00d4cb10::DAT_011397bc, 0, 0, 0, 0, 0, &f3_00d4cb10::DAT_0100f5d0, 7, 0, 0, 0);
 }
 
@@ -22993,7 +22993,7 @@ extern const int DAT_01015fc0;
 extern InitObj_0113fbc4 DAT_0113fbc4;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_5()
+void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_10()
 {
     f3m_00d53200::DAT_0113fbc4.FUN_009b08a0(&f3m_00d53200::DAT_00e56364, 0, 0, 0, 0, 0, 0, &f3m_00d53200::DAT_01015fc0, 9, 0, 0, 0);
 }
@@ -23009,7 +23009,7 @@ extern char DAT_00e54f14;
 extern char DAT_0100b708;
 extern char DAT_011397bc;
 }
-void __cdecl InitHkClass_hkExtendedMeshShapeShapesSubpart_3() {
+void __cdecl InitHkClass_hkExtendedMeshShapeShapesSubpart_9() {
     f3_00d4cb40::DAT_0113981c.FUN_009b08a0(&f3_00d4cb40::DAT_00e54f14, &f3_00d4cb40::DAT_011397bc, 0, 0, 0, 0, 0, &f3_00d4cb40::DAT_0100b708, 4, 0, 0, 0);
 }
 
@@ -23025,7 +23025,7 @@ extern char DAT_00e64778;
 extern char DAT_0100b768;
 extern char DAT_0113960c;
 }
-void __cdecl InitHkClass_hkExtendedMeshShape_3() {
+void __cdecl InitHkClass_hkExtendedMeshShape_9() {
     f3_00d4cb70::DAT_0113984c.FUN_009b08a0(&f3_00d4cb70::DAT_00e54f38, &f3_00d4cb70::DAT_0113960c, 0, 0, 0, &f3_00d4cb70::DAT_00e64778, 3, &f3_00d4cb70::DAT_0100b768, 6, 0, 0, 0);
 }
 
@@ -23040,7 +23040,7 @@ extern char DAT_00e54f88;
 extern char DAT_0100b828;
 extern char DAT_0113960c;
 }
-void __cdecl InitHkClass_hkListShape_3() {
+void __cdecl InitHkClass_hkListShape_9() {
     f3_00d4cc30::DAT_0113990c.FUN_009b08a0(&f3_00d4cc30::DAT_00e54f88, &f3_00d4cc30::DAT_0113960c, 0, 0, 0, 0, 0, &f3_00d4cc30::DAT_0100b828, 1, 0, 0, 0);
 }
 
@@ -23055,7 +23055,7 @@ extern const int DAT_01016098;
 extern InitObj_0113fbf4 DAT_0113fbf4;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatus_5()
+void __cdecl InitHkClass_hkVehicleFrictionStatus_10()
 {
     f3m_00d53230::DAT_0113fbf4.FUN_009b08a0(&f3m_00d53230::DAT_00e56388, 0, 0, 0, 0, 0, 0, &f3m_00d53230::DAT_01016098, 1, 0, 0, 0);
 }
@@ -23072,7 +23072,7 @@ extern char DAT_00e647f4;
 extern char DAT_0100b860;
 extern char DAT_0113960c;
 }
-void __cdecl InitHkClass_hkMeshShape_3() {
+void __cdecl InitHkClass_hkMeshShape_9() {
     f3_00d4ccd0::DAT_0113999c.FUN_009b08a0(&f3_00d4ccd0::DAT_00e54fb8, &f3_00d4ccd0::DAT_0113960c, 0, 0, 0, &f3_00d4ccd0::DAT_00e647f4, 2, &f3_00d4ccd0::DAT_0100b860, 5, 0, 0, 0);
 }
 
@@ -23087,7 +23087,7 @@ extern char DAT_00e54fc4;
 extern char DAT_0100b8d8;
 extern char DAT_011395ac;
 }
-void __cdecl InitHkClass_hkMoppBvTreeShape_3() {
+void __cdecl InitHkClass_hkMoppBvTreeShape_9() {
     f3_00d4cd00::DAT_011399cc.FUN_009b08a0(&f3_00d4cd00::DAT_00e54fc4, &f3_00d4cd00::DAT_011395ac, 0, 0, 0, 0, 0, &f3_00d4cd00::DAT_0100b8d8, 1, 0, 0, 0);
 }
 
@@ -23102,7 +23102,7 @@ extern const int DAT_010160f8;
 extern InitObj_0113fc84 DAT_0113fc84;
 }
 
-void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_5()
+void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_10()
 {
     f3m_00d532c0::DAT_0113fc84.FUN_009b08a0(&f3m_00d532c0::DAT_00e563d0, 0, 0, 0, 0, 0, 0, &f3m_00d532c0::DAT_010160f8, 3, 0, 0, 0);
 }
@@ -23127,7 +23127,7 @@ extern const MemberInfo DAT_01018908[];
 extern const Defaults DAT_00e673d4;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_5()
+void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_16()
 {
     using namespace f3m_00d53f90;
     DAT_011408cc.FUN_009b08a0(&f3_00d41b70::DAT_00e43b34, &DAT_0114059c, 0, 0, 0,
@@ -23146,7 +23146,7 @@ extern char DAT_00e55020;
 extern char DAT_0100b920;
 extern char DAT_0113948c;
 }
-void __cdecl InitHkClass_hkMultiRayShape_3() {
+void __cdecl InitHkClass_hkMultiRayShape_9() {
     f3_00d4cd60::DAT_01139a2c.FUN_009b08a0(&f3_00d4cd60::DAT_00e55020, &f3_00d4cd60::DAT_0113948c, 0, 0, 0, 0, 0, &f3_00d4cd60::DAT_0100b920, 2, 0, 0, 0);
 }
 
@@ -23161,7 +23161,7 @@ extern char DAT_00e55030;
 extern char DAT_0100b950;
 extern char DAT_01139bac;
 }
-void __cdecl InitHkClass_hkMultiSphereShape_3() {
+void __cdecl InitHkClass_hkMultiSphereShape_9() {
     f3_00d4cd90::DAT_01139a5c.FUN_009b08a0(&f3_00d4cd90::DAT_00e55030, &f3_00d4cd90::DAT_01139bac, 0, 0, 0, 0, 0, &f3_00d4cd90::DAT_0100b950, 2, 0, 0, 0);
 }
 
@@ -23176,7 +23176,7 @@ extern char DAT_00e550c8;
 extern char DAT_0100b980;
 extern char DAT_011398ac;
 }
-void __cdecl InitHkClass_hkPlaneShape_3() {
+void __cdecl InitHkClass_hkPlaneShape_9() {
     f3_00d4cdf0::DAT_01139abc.FUN_009b08a0(&f3_00d4cdf0::DAT_00e550c8, &f3_00d4cdf0::DAT_011398ac, 0, 0, 0, 0, 0, &f3_00d4cdf0::DAT_0100b980, 3, 0, 0, 0);
 }
 
@@ -23191,7 +23191,7 @@ extern char DAT_00e550d8;
 extern char DAT_0100b9c8;
 extern char DAT_011398ac;
 }
-void __cdecl InitHkClass_hkSampledHeightFieldShape_3() {
+void __cdecl InitHkClass_hkSampledHeightFieldShape_9() {
     f3_00d4ce20::DAT_01139aec.FUN_009b08a0(&f3_00d4ce20::DAT_00e550d8, &f3_00d4ce20::DAT_011398ac, 0, 0, 0, 0, 0, &f3_00d4ce20::DAT_0100b9c8, 7, 0, 0, 0);
 }
 
@@ -23206,7 +23206,7 @@ extern char DAT_00e55110;
 extern char DAT_0100bab8;
 extern char DAT_0113960c;
 }
-void __cdecl InitHkClass_hkSimpleMeshShape_3() {
+void __cdecl InitHkClass_hkSimpleMeshShape_9() {
     f3_00d4ce80::DAT_01139b4c.FUN_009b08a0(&f3_00d4ce80::DAT_00e55110, &f3_00d4ce80::DAT_0113960c, 0, 0, 0, 0, 0, &f3_00d4ce80::DAT_0100bab8, 4, 0, 0, 0);
 }
 
@@ -23221,7 +23221,7 @@ extern char DAT_00e551c4;
 extern char DAT_0100bb18;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_3() {
+void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_9() {
     f3_00d4cf10::DAT_01139bdc.FUN_009b08a0(&f3_00d4cf10::DAT_00e551c4, &f3_00d4cf10::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4cf10::DAT_0100bb18, 6, 0, 0, 0);
 }
 
@@ -23236,7 +23236,7 @@ extern char DAT_00e551e8;
 extern char DAT_0100bba8;
 extern char DAT_0113999c;
 }
-void __cdecl InitHkClass_hkStorageMeshShape_3() {
+void __cdecl InitHkClass_hkStorageMeshShape_9() {
     f3_00d4cf40::DAT_01139c0c.FUN_009b08a0(&f3_00d4cf40::DAT_00e551e8, &f3_00d4cf40::DAT_0113999c, 0, 0, 0, 0, 0, &f3_00d4cf40::DAT_0100bba8, 1, 0, 0, 0);
 }
 
@@ -23251,7 +23251,7 @@ extern const int DAT_01016158;
 extern InitObj_0113fce4 DAT_0113fce4;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_5()
+void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_10()
 {
     f3m_00d53320::DAT_0113fce4.FUN_009b08a0(&f3m_00d53320::DAT_00e56414, 0, 0, 0, 0, 0, 0, &f3m_00d53320::DAT_01016158, 3, 0, 0, 0);
 }
@@ -23267,7 +23267,7 @@ extern char DAT_00e55220;
 extern char DAT_0100bbf0;
 extern char DAT_0113948c;
 }
-void __cdecl InitHkClass_hkTransformShape_3() {
+void __cdecl InitHkClass_hkTransformShape_9() {
     f3_00d4cfa0::DAT_01139c6c.FUN_009b08a0(&f3_00d4cfa0::DAT_00e55220, &f3_00d4cfa0::DAT_0113948c, 0, 0, 0, 0, 0, &f3_00d4cfa0::DAT_0100bbf0, 3, 0, 0, 0);
 }
 
@@ -23282,7 +23282,7 @@ extern char DAT_00e55234;
 extern char DAT_0100bc38;
 extern char DAT_0113963c;
 }
-void __cdecl InitHkClass_hkTriangleShape_3() {
+void __cdecl InitHkClass_hkTriangleShape_9() {
     f3_00d4cfd0::DAT_01139c9c.FUN_009b08a0(&f3_00d4cfd0::DAT_00e55234, &f3_00d4cfd0::DAT_0113963c, 0, 0, 0, 0, 0, &f3_00d4cfd0::DAT_0100bc38, 3, 0, 0, 0);
 }
 
@@ -23297,7 +23297,7 @@ extern const int DAT_0113c9b4;
 extern InitObj_0113fd44 DAT_0113fd44;
 }
 
-void __cdecl InitHkClass_hkVehicleTransmission_5()
+void __cdecl InitHkClass_hkVehicleTransmission_10()
 {
     f3m_00d53380::DAT_0113fd44.FUN_009b08a0(&f3m_00d53380::DAT_00e5646c, &f3m_00d53380::DAT_0113c9b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -23313,7 +23313,7 @@ extern char DAT_00e55244;
 extern char DAT_0100bc80;
 extern char DAT_011395ac;
 }
-void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_3() {
+void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_9() {
     f3_00d4d000::DAT_01139ccc.FUN_009b08a0(&f3_00d4d000::DAT_00e55244, &f3_00d4d000::DAT_011395ac, 0, 0, 0, 0, 0, &f3_00d4d000::DAT_0100bc80, 1, 0, 0, 0);
 }
 
@@ -23328,7 +23328,7 @@ extern char DAT_00e55268;
 extern char DAT_0100bc98;
 extern char DAT_0113960c;
 }
-void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_3() {
+void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_9() {
     f3_00d4d030::DAT_01139cfc.FUN_009b08a0(&f3_00d4d030::DAT_00e55268, &f3_00d4d030::DAT_0113960c, 0, 0, 0, 0, 0, &f3_00d4d030::DAT_0100bc98, 2, 0, 0, 0);
 }
 
@@ -23343,7 +23343,7 @@ extern const int DAT_01016260;
 extern InitObj_0113fda4 DAT_0113fda4;
 }
 
-void __cdecl InitHkClass_hkTyremarkPoint_5()
+void __cdecl InitHkClass_hkTyremarkPoint_10()
 {
     f3m_00d533e0::DAT_0113fda4.FUN_009b08a0(&f3m_00d533e0::DAT_00e564a4, 0, 0, 0, 0, 0, 0, &f3m_00d533e0::DAT_01016260, 2, 0, 0, 0);
 }
@@ -23359,7 +23359,7 @@ extern char DAT_00e552a0;
 extern char DAT_00e64918;
 extern char DAT_0100f7b0;
 }
-void __cdecl InitHkClass_hkConstraintAtom_3() {
+void __cdecl InitHkClass_hkConstraintAtom_9() {
     f3_00d4d070::DAT_01139d2c.FUN_009b08a0(&f3_00d4d070::DAT_00e552a0, 0, 0, 0, 0, &f3_00d4d070::DAT_00e64918, 2, &f3_00d4d070::DAT_0100f7b0, 1, 0, 0, 0);
 }
 
@@ -23374,7 +23374,7 @@ extern char DAT_00e552b4;
 extern char DAT_0100bcd0;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkBridgeConstraintAtom_3() {
+void __cdecl InitHkClass_hkBridgeConstraintAtom_9() {
     f3_00d4d0a0::DAT_01139d5c.FUN_009b08a0(&f3_00d4d0a0::DAT_00e552b4, &f3_00d4d0a0::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d0a0::DAT_0100bcd0, 2, 0, 0, 0);
 }
 
@@ -23389,7 +23389,7 @@ extern const int DAT_0113c9b4;
 extern InitObj_0113fe34 DAT_0113fe34;
 }
 
-void __cdecl InitHkClass_hkVehicleVelocityDamper_5()
+void __cdecl InitHkClass_hkVehicleVelocityDamper_10()
 {
     f3m_00d53470::DAT_0113fe34.FUN_009b08a0(&f3m_00d53470::DAT_00e564d8, &f3m_00d53470::DAT_0113c9b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -23405,7 +23405,7 @@ extern char DAT_00e55318;
 extern char DAT_0100bd18;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkStiffSpringConstraintAtom_3() {
+void __cdecl InitHkClass_hkStiffSpringConstraintAtom_9() {
     f3_00d4d130::DAT_01139dec.FUN_009b08a0(&f3_00d4d130::DAT_00e55318, &f3_00d4d130::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d130::DAT_0100bd18, 1, 0, 0, 0);
 }
 
@@ -23420,7 +23420,7 @@ extern char DAT_00e55334;
 extern char DAT_0100bd30;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_3() {
+void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_9() {
     f3_00d4d160::DAT_01139e1c.FUN_009b08a0(&f3_00d4d160::DAT_00e55334, &f3_00d4d160::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d160::DAT_0100bd30, 2, 0, 0, 0);
 }
 
@@ -23435,7 +23435,7 @@ extern char DAT_00e55358;
 extern char DAT_0100bd60;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_3() {
+void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_9() {
     f3_00d4d190::DAT_01139e4c.FUN_009b08a0(&f3_00d4d190::DAT_00e55358, &f3_00d4d190::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d190::DAT_0100bd60, 2, 0, 0, 0);
 }
 
@@ -23450,7 +23450,7 @@ extern const int DAT_01017580;
 extern InitObj_0113ff3c DAT_0113ff3c;
 }
 
-void __cdecl InitHkClass_hkAnimationContainer_5()
+void __cdecl InitHkClass_hkAnimationContainer_11()
 {
     f3m_00d53590::DAT_0113ff3c.FUN_009b08a0(&f3m_00d53590::DAT_00e546fc, 0, 0, 0, 0, 0, 0, &f3m_00d53590::DAT_01017580, 5, 0, 0, 0);
 }
@@ -23466,7 +23466,7 @@ extern char DAT_00e55380;
 extern char DAT_0100bd90;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_3() {
+void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_9() {
     f3_00d4d1c0::DAT_01139e7c.FUN_009b08a0(&f3_00d4d1c0::DAT_00e55380, &f3_00d4d1c0::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d1c0::DAT_0100bd90, 2, 0, 0, 0);
 }
 
@@ -23481,7 +23481,7 @@ extern char DAT_00e553a4;
 extern char DAT_0100bdc0;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_3() {
+void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_9() {
     f3_00d4d1f0::DAT_01139eac.FUN_009b08a0(&f3_00d4d1f0::DAT_00e553a4, &f3_00d4d1f0::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d1f0::DAT_0100bdc0, 1, 0, 0, 0);
 }
 
@@ -23496,7 +23496,7 @@ extern const int DAT_0101762c;
 extern InitObj_0113ffcc DAT_0113ffcc;
 }
 
-void __cdecl InitHkClass_hkAnnotationTrack_5()
+void __cdecl InitHkClass_hkAnnotationTrack_11()
 {
     f3m_00d53630::DAT_0113ffcc.FUN_009b08a0(&f3m_00d53630::DAT_00e54744, 0, 0, 0, 0, 0, 0, &f3m_00d53630::DAT_0101762c, 2, 0, 0, 0);
 }
@@ -23512,7 +23512,7 @@ extern char DAT_00e553c4;
 extern char DAT_0100bdd8;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkLinConstraintAtom_3() {
+void __cdecl InitHkClass_hkLinConstraintAtom_9() {
     f3_00d4d220::DAT_01139edc.FUN_009b08a0(&f3_00d4d220::DAT_00e553c4, &f3_00d4d220::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d220::DAT_0100bdd8, 1, 0, 0, 0);
 }
 
@@ -23527,7 +23527,7 @@ extern char DAT_00e553d8;
 extern char DAT_0100bdf0;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkLinSoftConstraintAtom_3() {
+void __cdecl InitHkClass_hkLinSoftConstraintAtom_9() {
     f3_00d4d250::DAT_01139f0c.FUN_009b08a0(&f3_00d4d250::DAT_00e553d8, &f3_00d4d250::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d250::DAT_0100bdf0, 3, 0, 0, 0);
 }
 
@@ -23542,7 +23542,7 @@ extern const int DAT_010176c0;
 extern InitObj_0114002c DAT_0114002c;
 }
 
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_5()
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_11()
 {
     f3m_00d53690::DAT_0114002c.FUN_009b08a0(&f3m_00d53690::DAT_00e5476c, 0, 0, 0, 0, 0, 0, &f3m_00d53690::DAT_010176c0, 5, 0, 0, 0);
 }
@@ -23558,7 +23558,7 @@ extern char DAT_00e553f0;
 extern char DAT_0100be38;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkLinLimitConstraintAtom_3() {
+void __cdecl InitHkClass_hkLinLimitConstraintAtom_9() {
     f3_00d4d280::DAT_01139f3c.FUN_009b08a0(&f3_00d4d280::DAT_00e553f0, &f3_00d4d280::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d280::DAT_0100be38, 3, 0, 0, 0);
 }
 
@@ -23573,7 +23573,7 @@ extern char DAT_00e5540c;
 extern char DAT_0100be80;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hk2dAngConstraintAtom_3() {
+void __cdecl InitHkClass_hk2dAngConstraintAtom_9() {
     f3_00d4d2b0::DAT_01139f6c.FUN_009b08a0(&f3_00d4d2b0::DAT_00e5540c, &f3_00d4d2b0::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d2b0::DAT_0100be80, 1, 0, 0, 0);
 }
 
@@ -23588,7 +23588,7 @@ extern const int DAT_010177f8;
 extern InitObj_011400bc DAT_011400bc;
 }
 
-void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_4()
+void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_11()
 {
     f3m_00d53720::DAT_011400bc.FUN_009b08a0(&f3m_00d53720::DAT_00e547e8, 0, 0, 0, 0, 0, 0, &f3m_00d53720::DAT_010177f8, 5, 0, 0, 0);
 }
@@ -23604,7 +23604,7 @@ extern char DAT_00e55424;
 extern char DAT_0100be98;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkAngConstraintAtom_3() {
+void __cdecl InitHkClass_hkAngConstraintAtom_9() {
     f3_00d4d2e0::DAT_01139f9c.FUN_009b08a0(&f3_00d4d2e0::DAT_00e55424, &f3_00d4d2e0::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d2e0::DAT_0100be98, 2, 0, 0, 0);
 }
 
@@ -23620,7 +23620,7 @@ extern char DAT_00e64940;
 extern char DAT_0100bec8;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkAngLimitConstraintAtom_3() {
+void __cdecl InitHkClass_hkAngLimitConstraintAtom_9() {
     f3_00d4d310::DAT_01139fcc.FUN_009b08a0(&f3_00d4d310::DAT_00e55438, &f3_00d4d310::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d310::DAT_0100bec8, 5, &f3_00d4d310::DAT_00e64940, 0, 0);
 }
 
@@ -23660,7 +23660,7 @@ extern const EnumInfo DAT_00e6741c[];
 extern const MemberInfo DAT_01018a88[];
 }
 
-void __cdecl InitHkClass_hkbNode_5()
+void __cdecl InitHkClass_hkbNode_16()
 {
     using namespace f3m_00d54050;
     DAT_0114098c.FUN_009b08a0(f3m_00d41c30::DAT_00e43bb4, &DAT_01140bfc, 0, 0, 0,
@@ -23679,7 +23679,7 @@ extern char DAT_00e5548c;
 extern char DAT_0100bfd8;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkAngFrictionConstraintAtom_3() {
+void __cdecl InitHkClass_hkAngFrictionConstraintAtom_9() {
     f3_00d4d3c0::DAT_0113a05c.FUN_009b08a0(&f3_00d4d3c0::DAT_00e5548c, &f3_00d4d3c0::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d3c0::DAT_0100bfd8, 4, 0, 0, 0);
 }
 
@@ -23694,7 +23694,7 @@ extern char DAT_00e554a8;
 extern char DAT_0100c038;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkAngMotorConstraintAtom_3() {
+void __cdecl InitHkClass_hkAngMotorConstraintAtom_9() {
     f3_00d4d3f0::DAT_0113a08c.FUN_009b08a0(&f3_00d4d3f0::DAT_00e554a8, &f3_00d4d3f0::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d3f0::DAT_0100c038, 7, 0, 0, 0);
 }
 
@@ -23709,7 +23709,7 @@ extern char DAT_00e554c4;
 extern char DAT_0100c0e0;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_3() {
+void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_9() {
     f3_00d4d420::DAT_0113a0bc.FUN_009b08a0(&f3_00d4d420::DAT_00e554c4, &f3_00d4d420::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d420::DAT_0100c0e0, 5, 0, 0, 0);
 }
 
@@ -23724,7 +23724,7 @@ extern char DAT_00e554e4;
 extern char DAT_0100c158;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkLinFrictionConstraintAtom_3() {
+void __cdecl InitHkClass_hkLinFrictionConstraintAtom_9() {
     f3_00d4d450::DAT_0113a0ec.FUN_009b08a0(&f3_00d4d450::DAT_00e554e4, &f3_00d4d450::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d450::DAT_0100c158, 3, 0, 0, 0);
 }
 
@@ -23739,7 +23739,7 @@ extern const int DAT_01017918;
 extern InitObj_0114011c DAT_0114011c;
 }
 
-void __cdecl InitHkClass_hkMeshBindingMapping_5()
+void __cdecl InitHkClass_hkMeshBindingMapping_11()
 {
     f3m_00d53780::DAT_0114011c.FUN_009b08a0(&f3m_00d53780::DAT_00e54834, 0, 0, 0, 0, 0, 0, &f3m_00d53780::DAT_01017918, 1, 0, 0, 0);
 }
@@ -23755,7 +23755,7 @@ extern char DAT_00e55500;
 extern char DAT_0100c1a0;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkLinMotorConstraintAtom_3() {
+void __cdecl InitHkClass_hkLinMotorConstraintAtom_9() {
     f3_00d4d480::DAT_0113a11c.FUN_009b08a0(&f3_00d4d480::DAT_00e55500, &f3_00d4d480::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d480::DAT_0100c1a0, 6, 0, 0, 0);
 }
 
@@ -23770,7 +23770,7 @@ extern char DAT_00e5551c;
 extern char DAT_0100c230;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkPulleyConstraintAtom_3() {
+void __cdecl InitHkClass_hkPulleyConstraintAtom_9() {
     f3_00d4d4b0::DAT_0113a14c.FUN_009b08a0(&f3_00d4d4b0::DAT_00e5551c, &f3_00d4d4b0::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d4b0::DAT_0100c230, 4, 0, 0, 0);
 }
 
@@ -23785,7 +23785,7 @@ extern char DAT_00e55534;
 extern char DAT_0100c290;
 extern char DAT_01139d2c;
 }
-void __cdecl InitHkClass_hkModifierConstraintAtom_3() {
+void __cdecl InitHkClass_hkModifierConstraintAtom_9() {
     f3_00d4d4e0::DAT_0113a17c.FUN_009b08a0(&f3_00d4d4e0::DAT_00e55534, &f3_00d4d4e0::DAT_01139d2c, 0, 0, 0, 0, 0, &f3_00d4d4e0::DAT_0100c290, 3, 0, 0, 0);
 }
 
@@ -23800,7 +23800,7 @@ extern const int DAT_01017930;
 extern InitObj_0114014c DAT_0114014c;
 }
 
-void __cdecl InitHkClass_hkMeshBinding_5()
+void __cdecl InitHkClass_hkMeshBinding_11()
 {
     f3m_00d537b0::DAT_0114014c.FUN_009b08a0(&f3m_00d537b0::DAT_00e5484c, 0, 0, 0, 0, 0, 0, &f3m_00d537b0::DAT_01017930, 4, 0, 0, 0);
 }
@@ -23816,7 +23816,7 @@ extern char DAT_00e55550;
 extern char DAT_0100c2d8;
 extern char DAT_0113a17c;
 }
-void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_3() {
+void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_9() {
     f3_00d4d510::DAT_0113a1ac.FUN_009b08a0(&f3_00d4d510::DAT_00e55550, &f3_00d4d510::DAT_0113a17c, 0, 0, 0, 0, 0, &f3_00d4d510::DAT_0100c2d8, 2, 0, 0, 0);
 }
 
@@ -23831,7 +23831,7 @@ extern char DAT_00e55574;
 extern char DAT_0100c308;
 extern char DAT_0113a17c;
 }
-void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_3() {
+void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_9() {
     f3_00d4d540::DAT_0113a1dc.FUN_009b08a0(&f3_00d4d540::DAT_00e55574, &f3_00d4d540::DAT_0113a17c, 0, 0, 0, 0, 0, &f3_00d4d540::DAT_0100c308, 2, 0, 0, 0);
 }
 
@@ -23846,7 +23846,7 @@ extern const int DAT_010179a8;
 extern InitObj_011401ac DAT_011401ac;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_5()
+void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_11()
 {
     f3m_00d53810::DAT_011401ac.FUN_009b08a0(&f3m_00d53810::DAT_00e54870, 0, 0, 0, 0, 0, 0, &f3m_00d53810::DAT_010179a8, 3, 0, 0, 0);
 }
@@ -23862,7 +23862,7 @@ extern char DAT_00e555c0;
 extern char DAT_0100c338;
 extern char DAT_0113a17c;
 }
-void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_3() {
+void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_9() {
     f3_00d4d5a0::DAT_0113a23c.FUN_009b08a0(&f3_00d4d5a0::DAT_00e555c0, &f3_00d4d5a0::DAT_0113a17c, 0, 0, 0, 0, 0, &f3_00d4d5a0::DAT_0100c338, 1, 0, 0, 0);
 }
 
@@ -23887,7 +23887,7 @@ extern const MemberInfo DAT_01018b20[];
 extern const Defaults DAT_00e6749c;
 }
 
-void __cdecl InitHkClass_hkbStateMachineTransitionInfo_5()
+void __cdecl InitHkClass_hkbStateMachineTransitionInfo_16()
 {
     using namespace f3m_00d54110;
     DAT_01140a4c.FUN_009b08a0(&f3_00d41f60::DAT_00e43d70, 0, 0, 0, 0,
@@ -23906,7 +23906,7 @@ extern char DAT_00e5560c;
 extern char DAT_0100c350;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkAction_3() {
+void __cdecl InitHkClass_hkAction_9() {
     f3_00d4d5d0::DAT_0113a26c.FUN_009b08a0(&f3_00d4d5d0::DAT_00e5560c, &f3_00d4d5d0::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4d5d0::DAT_0100c350, 4, 0, 0, 0);
 }
 
@@ -23921,7 +23921,7 @@ extern const int DAT_010179f0;
 extern InitObj_011401dc DAT_011401dc;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_5()
+void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_11()
 {
     f3m_00d53840::DAT_011401dc.FUN_009b08a0(&f3m_00d53840::DAT_00e54894, 0, 0, 0, 0, 0, 0, &f3m_00d53840::DAT_010179f0, 6, 0, 0, 0);
 }
@@ -23937,7 +23937,7 @@ extern char DAT_00e55618;
 extern char DAT_0100c3b0;
 extern char DAT_0113a26c;
 }
-void __cdecl InitHkClass_hkArrayAction_3() {
+void __cdecl InitHkClass_hkArrayAction_9() {
     f3_00d4d600::DAT_0113a29c.FUN_009b08a0(&f3_00d4d600::DAT_00e55618, &f3_00d4d600::DAT_0113a26c, 0, 0, 0, 0, 0, &f3_00d4d600::DAT_0100c3b0, 1, 0, 0, 0);
 }
 
@@ -23952,7 +23952,7 @@ extern char DAT_00e55628;
 extern char DAT_0100c3c8;
 extern char DAT_0113a26c;
 }
-void __cdecl InitHkClass_hkBinaryAction_3() {
+void __cdecl InitHkClass_hkBinaryAction_9() {
     f3_00d4d630::DAT_0113a2cc.FUN_009b08a0(&f3_00d4d630::DAT_00e55628, &f3_00d4d630::DAT_0113a26c, 0, 0, 0, 0, 0, &f3_00d4d630::DAT_0100c3c8, 2, 0, 0, 0);
 }
 
@@ -23967,7 +23967,7 @@ extern const int DAT_01017a80;
 extern InitObj_0114020c DAT_0114020c;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperData_5()
+void __cdecl InitHkClass_hkSkeletonMapperData_11()
 {
     f3m_00d53870::DAT_0114020c.FUN_009b08a0(&f3m_00d53870::DAT_00e548b8, 0, 0, 0, 0, 0, 0, &f3m_00d53870::DAT_01017a80, 6, 0, 0, 0);
 }
@@ -23983,7 +23983,7 @@ extern char DAT_00e55638;
 extern char DAT_0100c3f8;
 extern char DAT_0113a26c;
 }
-void __cdecl InitHkClass_hkUnaryAction_3() {
+void __cdecl InitHkClass_hkUnaryAction_9() {
     f3_00d4d660::DAT_0113a2fc.FUN_009b08a0(&f3_00d4d660::DAT_00e55638, &f3_00d4d660::DAT_0113a26c, 0, 0, 0, 0, 0, &f3_00d4d660::DAT_0100c3f8, 1, 0, 0, 0);
 }
 
@@ -23998,7 +23998,7 @@ extern char DAT_00e55648;
 extern char DAT_00e649e0;
 extern char DAT_0100f870;
 }
-void __cdecl InitHkClass_hkMaterial_3() {
+void __cdecl InitHkClass_hkMaterial_9() {
     f3_00d4d6a0::DAT_0113a32c.FUN_009b08a0(&f3_00d4d6a0::DAT_00e55648, 0, 0, 0, 0, &f3_00d4d6a0::DAT_00e649e0, 1, &f3_00d4d6a0::DAT_0100f870, 3, 0, 0, 0);
 }
 
@@ -24014,7 +24014,7 @@ extern char DAT_00e64a98;
 extern char DAT_0100c474;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkConstraintData_3() {
+void __cdecl InitHkClass_hkConstraintData_9() {
     f3_00d4d730::DAT_0113a3bc.FUN_009b08a0(&f3_00d4d730::DAT_00e55670, &f3_00d4d730::DAT_0113876c, 0, 0, 0, &f3_00d4d730::DAT_00e64a98, 1, &f3_00d4d730::DAT_0100c474, 1, 0, 0, 0);
 }
 
@@ -24029,7 +24029,7 @@ extern InitObj_0114023c DAT_0114023c;
 extern const int DAT_01140bfc;
 }
 
-void __cdecl InitHkClass_hkAnimatedReferenceFrame_5()
+void __cdecl InitHkClass_hkAnimatedReferenceFrame_11()
 {
     f3m_00d538a0::DAT_0114023c.FUN_009b08a0(&f3m_00d538a0::DAT_00e548d0, &f3m_00d538a0::DAT_01140bfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -24046,7 +24046,7 @@ extern char DAT_00e64af4;
 extern char DAT_0100f8b8;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkConstraintInstance_3() {
+void __cdecl InitHkClass_hkConstraintInstance_9() {
     f3_00d4d7a0::DAT_0113a41c.FUN_009b08a0(&f3_00d4d7a0::DAT_00e55684, &f3_00d4d7a0::DAT_0113876c, 0, 0, 0, &f3_00d4d7a0::DAT_00e64af4, 3, &f3_00d4d7a0::DAT_0100f8b8, 9, 0, 0, 0);
 }
 
@@ -24061,7 +24061,7 @@ extern char DAT_00e556c0;
 extern char DAT_0100c528;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkBallAndSocketConstraintData_3() {
+void __cdecl InitHkClass_hkBallAndSocketConstraintData_9() {
     f3_00d4d800::DAT_0113a47c.FUN_009b08a0(&f3_00d4d800::DAT_00e556c0, &f3_00d4d800::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4d800::DAT_0100c528, 1, 0, 0, 0);
 }
 
@@ -24076,7 +24076,7 @@ extern const int DAT_01017b70;
 extern InitObj_0114029c DAT_0114029c;
 }
 
-void __cdecl InitHkClass_hkBone_5()
+void __cdecl InitHkClass_hkBone_11()
 {
     f3m_00d53900::DAT_0114029c.FUN_009b08a0(&f3m_00d53900::DAT_00e5490c, 0, 0, 0, 0, 0, 0, &f3m_00d53900::DAT_01017b70, 2, 0, 0, 0);
 }
@@ -24092,7 +24092,7 @@ extern char DAT_00e556e0;
 extern char DAT_00e64b38;
 extern char DAT_0100c548;
 }
-void __cdecl InitHkClass_hkHingeConstraintDataAtoms_3() {
+void __cdecl InitHkClass_hkHingeConstraintDataAtoms_9() {
     f3_00d4d830::DAT_0113a4ac.FUN_009b08a0(&f3_00d4d830::DAT_00e556e0, 0, 0, 0, 0, &f3_00d4d830::DAT_00e64b38, 1, &f3_00d4d830::DAT_0100c548, 3, 0, 0, 0);
 }
 
@@ -24107,7 +24107,7 @@ extern char DAT_00e556fc;
 extern char DAT_0100c590;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkHingeConstraintData_3() {
+void __cdecl InitHkClass_hkHingeConstraintData_9() {
     f3_00d4d860::DAT_0113a4dc.FUN_009b08a0(&f3_00d4d860::DAT_00e556fc, &f3_00d4d860::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4d860::DAT_0100c590, 1, 0, 0, 0);
 }
 
@@ -24122,7 +24122,7 @@ extern char DAT_00e55714;
 extern char DAT_00e64b64;
 extern char DAT_0100c5a8;
 }
-void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_3() {
+void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_9() {
     f3_00d4d890::DAT_0113a50c.FUN_009b08a0(&f3_00d4d890::DAT_00e55714, 0, 0, 0, 0, &f3_00d4d890::DAT_00e64b64, 1, &f3_00d4d890::DAT_0100c5a8, 6, 0, 0, 0);
 }
 
@@ -24137,7 +24137,7 @@ extern const int DAT_01017ba0;
 extern InitObj_011402cc DAT_011402cc;
 }
 
-void __cdecl InitHkClass_hkBoneAttachment_5()
+void __cdecl InitHkClass_hkBoneAttachment_11()
 {
     f3m_00d53930::DAT_011402cc.FUN_009b08a0(&f3m_00d53930::DAT_00e54914, 0, 0, 0, 0, 0, 0, &f3m_00d53930::DAT_01017ba0, 4, 0, 0, 0);
 }
@@ -24153,7 +24153,7 @@ extern char DAT_00e55738;
 extern char DAT_0100c638;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkLimitedHingeConstraintData_3() {
+void __cdecl InitHkClass_hkLimitedHingeConstraintData_9() {
     f3_00d4d8c0::DAT_0113a53c.FUN_009b08a0(&f3_00d4d8c0::DAT_00e55738, &f3_00d4d8c0::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4d8c0::DAT_0100c638, 1, 0, 0, 0);
 }
 
@@ -24168,7 +24168,7 @@ extern char DAT_00e55758;
 extern char DAT_0100c650;
 extern char DAT_0113a59c;
 }
-void __cdecl InitHkClass_hkLinearParametricCurve_3() {
+void __cdecl InitHkClass_hkLinearParametricCurve_9() {
     f3_00d4d8f0::DAT_0113a56c.FUN_009b08a0(&f3_00d4d8f0::DAT_00e55758, &f3_00d4d8f0::DAT_0113a59c, 0, 0, 0, 0, 0, &f3_00d4d8f0::DAT_0100c650, 5, 0, 0, 0);
 }
 
@@ -24184,7 +24184,7 @@ extern char DAT_00e64ba0;
 extern char DAT_0100f990;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkPointToPathConstraintData_3() {
+void __cdecl InitHkClass_hkPointToPathConstraintData_9() {
     f3_00d4d960::DAT_0113a5cc.FUN_009b08a0(&f3_00d4d960::DAT_00e55784, &f3_00d4d960::DAT_0113a3bc, 0, 0, 0, &f3_00d4d960::DAT_00e64ba0, 1, &f3_00d4d960::DAT_0100f990, 5, 0, 0, 0);
 }
 
@@ -24199,7 +24199,7 @@ extern char DAT_00e557c4;
 extern char DAT_0100c6fc;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkPointToPlaneConstraintData_3() {
+void __cdecl InitHkClass_hkPointToPlaneConstraintData_9() {
     f3_00d4d9c0::DAT_0113a62c.FUN_009b08a0(&f3_00d4d9c0::DAT_00e557c4, &f3_00d4d9c0::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4d9c0::DAT_0100c6fc, 1, 0, 0, 0);
 }
 
@@ -24214,7 +24214,7 @@ extern char DAT_00e557e4;
 extern char DAT_00e64bc4;
 extern char DAT_0100c718;
 }
-void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_3() {
+void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_9() {
     f3_00d4d9f0::DAT_0113a65c.FUN_009b08a0(&f3_00d4d9f0::DAT_00e557e4, 0, 0, 0, 0, &f3_00d4d9f0::DAT_00e64bc4, 1, &f3_00d4d9f0::DAT_0100c718, 7, 0, 0, 0);
 }
 
@@ -24229,7 +24229,7 @@ extern char DAT_00e55804;
 extern char DAT_0100c7c0;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkPrismaticConstraintData_3() {
+void __cdecl InitHkClass_hkPrismaticConstraintData_9() {
     f3_00d4da20::DAT_0113a68c.FUN_009b08a0(&f3_00d4da20::DAT_00e55804, &f3_00d4da20::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4da20::DAT_0100c7c0, 1, 0, 0, 0);
 }
 
@@ -24244,7 +24244,7 @@ extern char DAT_00e5587c;
 extern char DAT_0100c808;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkStiffSpringConstraintData_3() {
+void __cdecl InitHkClass_hkStiffSpringConstraintData_9() {
     f3_00d4da80::DAT_0113a6ec.FUN_009b08a0(&f3_00d4da80::DAT_00e5587c, &f3_00d4da80::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4da80::DAT_0100c808, 1, 0, 0, 0);
 }
 
@@ -24259,7 +24259,7 @@ extern const int DAT_01017c00;
 extern InitObj_011402fc DAT_011402fc;
 }
 
-void __cdecl InitHkClass_hkSkeleton_5()
+void __cdecl InitHkClass_hkSkeleton_11()
 {
     f3m_00d53960::DAT_011402fc.FUN_009b08a0(&f3m_00d53960::DAT_00e54928, 0, 0, 0, 0, 0, 0, &f3m_00d53960::DAT_01017c00, 4, 0, 0, 0);
 }
@@ -24275,7 +24275,7 @@ extern char DAT_00e55898;
 extern char DAT_00e64bf8;
 extern char DAT_0100c828;
 }
-void __cdecl InitHkClass_hkWheelConstraintDataAtoms_3() {
+void __cdecl InitHkClass_hkWheelConstraintDataAtoms_9() {
     f3_00d4dab0::DAT_0113a71c.FUN_009b08a0(&f3_00d4dab0::DAT_00e55898, 0, 0, 0, 0, &f3_00d4dab0::DAT_00e64bf8, 1, &f3_00d4dab0::DAT_0100c828, 7, 0, 0, 0);
 }
 
@@ -24290,7 +24290,7 @@ extern char DAT_00e558b4;
 extern char DAT_0100c8d0;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkWheelConstraintData_3() {
+void __cdecl InitHkClass_hkWheelConstraintData_9() {
     f3_00d4dae0::DAT_0113a74c.FUN_009b08a0(&f3_00d4dae0::DAT_00e558b4, &f3_00d4dae0::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4dae0::DAT_0100c8d0, 3, 0, 0, 0);
 }
 
@@ -24305,7 +24305,7 @@ extern char DAT_00e558cc;
 extern char DAT_0100c918;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkBreakableConstraintData_3() {
+void __cdecl InitHkClass_hkBreakableConstraintData_9() {
     f3_00d4db10::DAT_0113a77c.FUN_009b08a0(&f3_00d4db10::DAT_00e558cc, &f3_00d4db10::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4db10::DAT_0100c918, 9, 0, 0, 0);
 }
 
@@ -24320,7 +24320,7 @@ extern const int DAT_01017c60;
 extern InitObj_0114032c DAT_0114032c;
 }
 
-void __cdecl InitHkClass_hkbBehavior_5()
+void __cdecl InitHkClass_hkbBehavior_12()
 {
     f3m_00d53990::DAT_0114032c.FUN_009b08a0(&f3m_00d53990::DAT_00e51d70, 0, 0, 0, 0, 0, 0, &f3m_00d53990::DAT_01017c60, 5, 0, 0, 0);
 }
@@ -24336,7 +24336,7 @@ extern char DAT_00e55900;
 extern char DAT_0100c9f0;
 extern char DAT_0113a41c;
 }
-void __cdecl InitHkClass_hkConstraintChainInstance_3() {
+void __cdecl InitHkClass_hkConstraintChainInstance_9() {
     f3_00d4db70::DAT_0113a7dc.FUN_009b08a0(&f3_00d4db70::DAT_00e55900, &f3_00d4db70::DAT_0113a41c, 0, 0, 0, 0, 0, &f3_00d4db70::DAT_0100c9f0, 2, 0, 0, 0);
 }
 
@@ -24351,7 +24351,7 @@ extern char DAT_00e5591c;
 extern char DAT_0100ca20;
 extern char DAT_0113a26c;
 }
-void __cdecl InitHkClass_hkConstraintChainInstanceAction_3() {
+void __cdecl InitHkClass_hkConstraintChainInstanceAction_9() {
     f3_00d4dba0::DAT_0113a80c.FUN_009b08a0(&f3_00d4dba0::DAT_00e5591c, &f3_00d4dba0::DAT_0113a26c, 0, 0, 0, 0, 0, &f3_00d4dba0::DAT_0100ca20, 1, 0, 0, 0);
 }
 
@@ -24366,7 +24366,7 @@ extern InitObj_011403ec DAT_011403ec;
 extern const int DAT_0114098c;
 }
 
-void __cdecl InitHkClass_hkbGenerator_5()
+void __cdecl InitHkClass_hkbGenerator_16()
 {
     f3m_00d53a50::DAT_011403ec.FUN_009b08a0(&f3m_00d53a50::DAT_00e435b8, &f3m_00d53a50::DAT_0114098c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -24382,7 +24382,7 @@ extern char DAT_00e55960;
 extern char DAT_0100ca68;
 extern char DAT_0113a7ac;
 }
-void __cdecl InitHkClass_hkBallSocketChainData_3() {
+void __cdecl InitHkClass_hkBallSocketChainData_9() {
     f3_00d4dc00::DAT_0113a86c.FUN_009b08a0(&f3_00d4dc00::DAT_00e55960, &f3_00d4dc00::DAT_0113a7ac, 0, 0, 0, 0, 0, &f3_00d4dc00::DAT_0100ca68, 6, 0, 0, 0);
 }
 
@@ -24397,7 +24397,7 @@ extern char DAT_00e55978;
 extern char DAT_00e64c24;
 extern char DAT_0100caf8;
 }
-void __cdecl InitHkClass_hkHingeLimitsDataAtoms_3() {
+void __cdecl InitHkClass_hkHingeLimitsDataAtoms_9() {
     f3_00d4dc30::DAT_0113a89c.FUN_009b08a0(&f3_00d4dc30::DAT_00e55978, 0, 0, 0, 0, &f3_00d4dc30::DAT_00e64c24, 1, &f3_00d4dc30::DAT_0100caf8, 3, 0, 0, 0);
 }
 
@@ -24412,7 +24412,7 @@ extern char DAT_00e55990;
 extern char DAT_0100cb40;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkHingeLimitsData_3() {
+void __cdecl InitHkClass_hkHingeLimitsData_9() {
     f3_00d4dc60::DAT_0113a8cc.FUN_009b08a0(&f3_00d4dc60::DAT_00e55990, &f3_00d4dc60::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4dc60::DAT_0100cb40, 1, 0, 0, 0);
 }
 
@@ -24427,7 +24427,7 @@ extern const int DAT_0114041c;
 extern InitObj_0114044c DAT_0114044c;
 }
 
-void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_5()
+void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_16()
 {
     f3m_00d53ab0::DAT_0114044c.FUN_009b08a0(&f3m_00d53ab0::DAT_00e436b0, &f3m_00d53ab0::DAT_0114041c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -24444,7 +24444,7 @@ extern char DAT_00e64c38;
 extern char DAT_0100cbe8;
 extern char DAT_0113a7ac;
 }
-void __cdecl InitHkClass_hkPoweredChainData_3() {
+void __cdecl InitHkClass_hkPoweredChainData_9() {
     f3_00d4dcc0::DAT_0113a92c.FUN_009b08a0(&f3_00d4dcc0::DAT_00e559c8, &f3_00d4dcc0::DAT_0113a7ac, 0, 0, 0, 0, 0, &f3_00d4dcc0::DAT_0100cbe8, 9, &f3_00d4dcc0::DAT_00e64c38, 0, 0);
 }
 
@@ -24459,7 +24459,7 @@ extern char DAT_00e55a34;
 extern char DAT_0100cd08;
 extern char DAT_0113a7ac;
 }
-void __cdecl InitHkClass_hkStiffSpringChainData_3() {
+void __cdecl InitHkClass_hkStiffSpringChainData_9() {
     f3_00d4dd20::DAT_0113a98c.FUN_009b08a0(&f3_00d4dd20::DAT_00e55a34, &f3_00d4dd20::DAT_0113a7ac, 0, 0, 0, 0, 0, &f3_00d4dd20::DAT_0100cd08, 5, 0, 0, 0);
 }
 
@@ -24474,7 +24474,7 @@ extern const int DAT_010180d0;
 extern InitObj_011404dc DAT_011404dc;
 }
 
-void __cdecl InitHkClass_hkbClipTrigger_5()
+void __cdecl InitHkClass_hkbClipTrigger_16()
 {
     f3m_00d53b40::DAT_011404dc.FUN_009b08a0(&f3m_00d53b40::DAT_00e43724, 0, 0, 0, 0, 0, 0, &f3m_00d53b40::DAT_010180d0, 3, 0, 0, 0);
 }
@@ -24490,7 +24490,7 @@ extern char DAT_00e55a4c;
 extern char DAT_0100cd80;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkGenericConstraintData_3() {
+void __cdecl InitHkClass_hkGenericConstraintData_9() {
     f3_00d4dd50::DAT_0113a9bc.FUN_009b08a0(&f3_00d4dd50::DAT_00e55a4c, &f3_00d4dd50::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4dd50::DAT_0100cd80, 2, 0, 0, 0);
 }
 
@@ -24505,7 +24505,7 @@ extern char DAT_00e55ab0;
 extern char DAT_0100ce28;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkMalleableConstraintData_3() {
+void __cdecl InitHkClass_hkMalleableConstraintData_9() {
     f3_00d4ddb0::DAT_0113aa1c.FUN_009b08a0(&f3_00d4ddb0::DAT_00e55ab0, &f3_00d4ddb0::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4ddb0::DAT_0100ce28, 3, 0, 0, 0);
 }
 
@@ -24520,7 +24520,7 @@ extern InitObj_0114059c DAT_0114059c;
 extern const int DAT_0114098c;
 }
 
-void __cdecl InitHkClass_hkbModifier_5()
+void __cdecl InitHkClass_hkbModifier_16()
 {
     f3m_00d53c20::DAT_0114059c.FUN_009b08a0(&f3m_00d53c20::DAT_00e4390c, &f3m_00d53c20::DAT_0114098c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -24537,7 +24537,7 @@ extern char DAT_00e64c94;
 extern char DAT_0100fa08;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkConstraintMotor_3() {
+void __cdecl InitHkClass_hkConstraintMotor_9() {
     f3_00d4ddf0::DAT_0113aa4c.FUN_009b08a0(&f3_00d4ddf0::DAT_00e55acc, &f3_00d4ddf0::DAT_0113876c, 0, 0, 0, &f3_00d4ddf0::DAT_00e64c94, 1, &f3_00d4ddf0::DAT_0100fa08, 1, 0, 0, 0);
 }
 
@@ -24552,7 +24552,7 @@ extern char DAT_00e55ae0;
 extern char DAT_0100ce74;
 extern char DAT_0113aa4c;
 }
-void __cdecl InitHkClass_hkLimitedForceConstraintMotor_3() {
+void __cdecl InitHkClass_hkLimitedForceConstraintMotor_9() {
     f3_00d4de20::DAT_0113aa7c.FUN_009b08a0(&f3_00d4de20::DAT_00e55ae0, &f3_00d4de20::DAT_0113aa4c, 0, 0, 0, 0, 0, &f3_00d4de20::DAT_0100ce74, 2, 0, 0, 0);
 }
 
@@ -24567,7 +24567,7 @@ extern char DAT_00e55b1c;
 extern char DAT_0100cea8;
 extern char DAT_0113aa7c;
 }
-void __cdecl InitHkClass_hkPositionConstraintMotor_3() {
+void __cdecl InitHkClass_hkPositionConstraintMotor_9() {
     f3_00d4de50::DAT_0113aaac.FUN_009b08a0(&f3_00d4de50::DAT_00e55b1c, &f3_00d4de50::DAT_0113aa7c, 0, 0, 0, 0, 0, &f3_00d4de50::DAT_0100cea8, 4, 0, 0, 0);
 }
 
@@ -24582,7 +24582,7 @@ extern const int DAT_01018198;
 extern InitObj_011405fc DAT_011405fc;
 }
 
-void __cdecl InitHkClass_hkbFootIkGains_5()
+void __cdecl InitHkClass_hkbFootIkGains_16()
 {
     f3m_00d53c80::DAT_011405fc.FUN_009b08a0(&f3m_00d53c80::DAT_00e31ad8, 0, 0, 0, 0, 0, 0, &f3m_00d53c80::DAT_01018198, 4, 0, 0, 0);
 }
@@ -24598,7 +24598,7 @@ extern char DAT_00e55b38;
 extern char DAT_0100cf08;
 extern char DAT_0113aa7c;
 }
-void __cdecl InitHkClass_hkSpringDamperConstraintMotor_3() {
+void __cdecl InitHkClass_hkSpringDamperConstraintMotor_9() {
     f3_00d4de80::DAT_0113aadc.FUN_009b08a0(&f3_00d4de80::DAT_00e55b38, &f3_00d4de80::DAT_0113aa7c, 0, 0, 0, 0, 0, &f3_00d4de80::DAT_0100cf08, 2, 0, 0, 0);
 }
 
@@ -24613,7 +24613,7 @@ extern char DAT_00e55b58;
 extern char DAT_0100cf38;
 extern char DAT_0113aa7c;
 }
-void __cdecl InitHkClass_hkVelocityConstraintMotor_3() {
+void __cdecl InitHkClass_hkVelocityConstraintMotor_9() {
     f3_00d4deb0::DAT_0113ab0c.FUN_009b08a0(&f3_00d4deb0::DAT_00e55b58, &f3_00d4deb0::DAT_0113aa7c, 0, 0, 0, 0, 0, &f3_00d4deb0::DAT_0100cf38, 3, 0, 0, 0);
 }
 
@@ -24628,7 +24628,7 @@ extern const int DAT_010181f8;
 extern InitObj_0114062c DAT_0114062c;
 }
 
-void __cdecl InitHkClass_hkbFootIkControlData_5()
+void __cdecl InitHkClass_hkbFootIkControlData_16()
 {
     f3m_00d53cb0::DAT_0114062c.FUN_009b08a0(&f3m_00d53cb0::DAT_00e31b04, 0, 0, 0, 0, 0, 0, &f3m_00d53cb0::DAT_010181f8, 2, 0, 0, 0);
 }
@@ -24644,7 +24644,7 @@ extern char DAT_00e55b90;
 extern char DAT_0100cfb0;
 extern char DAT_0113a3bc;
 }
-void __cdecl InitHkClass_hkPulleyConstraintData_3() {
+void __cdecl InitHkClass_hkPulleyConstraintData_9() {
     f3_00d4df10::DAT_0113ab6c.FUN_009b08a0(&f3_00d4df10::DAT_00e55b90, &f3_00d4df10::DAT_0113a3bc, 0, 0, 0, 0, 0, &f3_00d4df10::DAT_0100cfb0, 1, 0, 0, 0);
 }
 
@@ -24660,7 +24660,7 @@ extern char DAT_00e64ca8;
 extern char DAT_0100cfc8;
 extern char DAT_0113afec;
 }
-void __cdecl InitHkClass_hkEntity_3() {
+void __cdecl InitHkClass_hkEntity_9() {
     f3_00d4df40::DAT_0113ab9c.FUN_009b08a0(&f3_00d4df40::DAT_00e55bf0, &f3_00d4df40::DAT_0113afec, 0, 0, 0, 0, 0, &f3_00d4df40::DAT_0100cfc8, 16, &f3_00d4df40::DAT_00e64ca8, 0, 0);
 }
 
@@ -24675,7 +24675,7 @@ extern char DAT_00e55c38;
 extern char DAT_00e64d0c;
 extern char DAT_0113abcc;
 }
-void __cdecl InitHkClass_hkRigidBodyDeactivator_3() {
+void __cdecl InitHkClass_hkRigidBodyDeactivator_9() {
     f3_00d4e000::DAT_0113ac5c.FUN_009b08a0(&f3_00d4e000::DAT_00e55c38, &f3_00d4e000::DAT_0113abcc, 0, 0, 0, &f3_00d4e000::DAT_00e64d0c, 1, 0, 0, 0, 0, 0);
 }
 
@@ -24690,7 +24690,7 @@ extern char DAT_00e55c74;
 extern char DAT_0100d178;
 extern char DAT_0113ac5c;
 }
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_3() {
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_9() {
     f3_00d4e060::DAT_0113acbc.FUN_009b08a0(&f3_00d4e060::DAT_00e55c74, &f3_00d4e060::DAT_0113ac5c, 0, 0, 0, 0, 0, &f3_00d4e060::DAT_0100d178, 7, 0, 0, 0);
 }
 
@@ -24706,7 +24706,7 @@ extern char DAT_00e64d70;
 extern char DAT_0100fa20;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkMotion_3() {
+void __cdecl InitHkClass_hkMotion_9() {
     f3_00d4e0a0::DAT_0113acec.FUN_009b08a0(&f3_00d4e0a0::DAT_00e55c94, &f3_00d4e0a0::DAT_0113876c, 0, 0, 0, &f3_00d4e0a0::DAT_00e64d70, 1, &f3_00d4e0a0::DAT_0100fa20, 8, 0, 0, 0);
 }
 
@@ -24720,7 +24720,7 @@ extern char DAT_00e554a8[];
 extern char DAT_01146164[];
 extern char DAT_01021fb0[];
 
-void __cdecl InitHkClass_hkAngMotorConstraintAtom_6()
+void __cdecl InitHkClass_hkAngMotorConstraintAtom_12()
 {
     DAT_011464c4.FUN_009b08a0(DAT_00e554a8, DAT_01146164, 0, 0, 0, 0, 0, DAT_01021fb0, 7, 0, 0, 0);
 }
@@ -24736,7 +24736,7 @@ extern char DAT_00e55cc0;
 extern char DAT_0100d224;
 extern char DAT_0113acec;
 }
-void __cdecl InitHkClass_hkKeyframedRigidMotion_2() {
+void __cdecl InitHkClass_hkKeyframedRigidMotion_9() {
     f3_00d4e130::DAT_0113ad7c.FUN_009b08a0(&f3_00d4e130::DAT_00e55cc0, &f3_00d4e130::DAT_0113acec, 0, 0, 0, 0, 0, &f3_00d4e130::DAT_0100d224, 2, 0, 0, 0);
 }
 
@@ -24751,7 +24751,7 @@ extern char DAT_00e55d3c;
 extern char DAT_0100d254;
 extern char DAT_0113aefc;
 }
-void __cdecl InitHkClass_hkAabbPhantom_4() {
+void __cdecl InitHkClass_hkAabbPhantom_9() {
     f3_00d4e250::DAT_0113ae9c.FUN_009b08a0(&f3_00d4e250::DAT_00e55d3c, &f3_00d4e250::DAT_0113aefc, 0, 0, 0, 0, 0, &f3_00d4e250::DAT_0100d254, 2, 0, 0, 0);
 }
 
@@ -24775,7 +24775,7 @@ extern const MemberInfo DAT_01018c28[];
 extern const Defaults DAT_00e674c0;
 }
 
-void __cdecl InitHkClass_hkbStateMachine_5()
+void __cdecl InitHkClass_hkbStateMachine_16()
 {
     using namespace f3m_00d54170;
     DAT_01140aac.FUN_009b08a0(f3m_00d41fc0::DAT_00e43f60, &DAT_011403ec, 0, 0, 0,
@@ -24794,7 +24794,7 @@ extern const int DAT_01018660;
 extern InitObj_011407dc DAT_011407dc;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollControlData_5()
+void __cdecl InitHkClass_hkbPoweredRagdollControlData_16()
 {
     f3m_00d53e80::DAT_011407dc.FUN_009b08a0(&f3m_00d53e80::DAT_00e43a30, 0, 0, 0, 0, 0, 0, &f3m_00d53e80::DAT_01018660, 6, 0, 0, 0);
 }
@@ -24810,7 +24810,7 @@ extern char DAT_00e55d4c;
 extern char DAT_0100d284;
 extern char DAT_0113af2c;
 }
-void __cdecl InitHkClass_hkCachingShapePhantom_4() {
+void __cdecl InitHkClass_hkCachingShapePhantom_9() {
     f3_00d4e280::DAT_0113aecc.FUN_009b08a0(&f3_00d4e280::DAT_00e55d4c, &f3_00d4e280::DAT_0113af2c, 0, 0, 0, 0, 0, &f3_00d4e280::DAT_0100d284, 1, 0, 0, 0);
 }
 
@@ -24825,7 +24825,7 @@ extern char DAT_00e55d64;
 extern char DAT_0100d29c;
 extern char DAT_0113afec;
 }
-void __cdecl InitHkClass_hkPhantom_4() {
+void __cdecl InitHkClass_hkPhantom_9() {
     f3_00d4e2b0::DAT_0113aefc.FUN_009b08a0(&f3_00d4e2b0::DAT_00e55d64, &f3_00d4e2b0::DAT_0113afec, 0, 0, 0, 0, 0, &f3_00d4e2b0::DAT_0100d29c, 2, 0, 0, 0);
 }
 
@@ -24840,7 +24840,7 @@ extern char DAT_00e55d70;
 extern char DAT_0100d2cc;
 extern char DAT_0113aefc;
 }
-void __cdecl InitHkClass_hkShapePhantom_4() {
+void __cdecl InitHkClass_hkShapePhantom_9() {
     f3_00d4e2e0::DAT_0113af2c.FUN_009b08a0(&f3_00d4e2e0::DAT_00e55d70, &f3_00d4e2e0::DAT_0113aefc, 0, 0, 0, 0, 0, &f3_00d4e2e0::DAT_0100d2cc, 1, 0, 0, 0);
 }
 
@@ -24855,7 +24855,7 @@ extern const int DAT_010187b8;
 extern InitObj_0114089c DAT_0114089c;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_5()
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_16()
 {
     f3m_00d53f60::DAT_0114089c.FUN_009b08a0(&f3m_00d53f60::DAT_00e43af0, 0, 0, 0, 0, 0, 0, &f3m_00d53f60::DAT_010187b8, 14, 0, 0, 0);
 }
@@ -24871,7 +24871,7 @@ extern char DAT_00e55d80;
 extern char DAT_0100d2e4;
 extern char DAT_0113af2c;
 }
-void __cdecl InitHkClass_hkSimpleShapePhantom_4() {
+void __cdecl InitHkClass_hkSimpleShapePhantom_9() {
     f3_00d4e310::DAT_0113af5c.FUN_009b08a0(&f3_00d4e310::DAT_00e55d80, &f3_00d4e310::DAT_0113af2c, 0, 0, 0, 0, 0, &f3_00d4e310::DAT_0100d2e4, 1, 0, 0, 0);
 }
 
@@ -24887,7 +24887,7 @@ extern char DAT_00e64d84;
 extern char DAT_0100d300;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkPhysicsSystem_4() {
+void __cdecl InitHkClass_hkPhysicsSystem_9() {
     f3_00d4e340::DAT_0113af8c.FUN_009b08a0(&f3_00d4e340::DAT_00e55d98, &f3_00d4e340::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4e340::DAT_0100d300, 7, &f3_00d4e340::DAT_00e64d84, 0, 0);
 }
 
@@ -24902,7 +24902,7 @@ extern InitObj_011409bc DAT_011409bc;
 extern const int DAT_01140bfc;
 }
 
-void __cdecl InitHkClass_hkbPredicate_5()
+void __cdecl InitHkClass_hkbPredicate_16()
 {
     f3m_00d54080::DAT_011409bc.FUN_009b08a0(&f3m_00d54080::DAT_00e43bbc, &f3m_00d54080::DAT_01140bfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -24919,7 +24919,7 @@ extern char DAT_00e64fa4;
 extern char DAT_0100d3b8;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkWorldObject_4() {
+void __cdecl InitHkClass_hkWorldObject_9() {
     f3_00d4e3e0::DAT_0113afec.FUN_009b08a0(&f3_00d4e3e0::DAT_00e55dd4, &f3_00d4e3e0::DAT_0113876c, 0, 0, 0, &f3_00d4e3e0::DAT_00e64fa4, 1, &f3_00d4e3e0::DAT_0100d3b8, 6, 0, 0, 0);
 }
 
@@ -24934,7 +24934,7 @@ extern char DAT_00e55de4;
 extern char DAT_0100d448;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkWorldMemoryWatchDog_4() {
+void __cdecl InitHkClass_hkWorldMemoryWatchDog_9() {
     f3_00d4e410::DAT_0113b01c.FUN_009b08a0(&f3_00d4e410::DAT_00e55de4, &f3_00d4e410::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4e410::DAT_0100d448, 1, 0, 0, 0);
 }
 
@@ -24949,7 +24949,7 @@ extern char DAT_00e55e0c;
 extern char DAT_0100d460;
 extern char DAT_0113924c;
 }
-void __cdecl InitHkClass_hkLinkedCollidable_4() {
+void __cdecl InitHkClass_hkLinkedCollidable_9() {
     f3_00d4e440::DAT_0113b04c.FUN_009b08a0(&f3_00d4e440::DAT_00e55e0c, &f3_00d4e440::DAT_0113924c, 0, 0, 0, 0, 0, &f3_00d4e440::DAT_0100d460, 1, 0, 0, 0);
 }
 
@@ -24980,7 +24980,7 @@ extern char DAT_00e55e34;
 extern char DAT_0100d490;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkConvexPieceStreamData_4() {
+void __cdecl InitHkClass_hkConvexPieceStreamData_9() {
     f3_00d4e4a0::DAT_0113b0ac.FUN_009b08a0(&f3_00d4e4a0::DAT_00e55e34, &f3_00d4e4a0::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4e4a0::DAT_0100d490, 3, 0, 0, 0);
 }
 
@@ -24995,7 +24995,7 @@ extern char DAT_00e55e7c;
 extern char DAT_0100d4f0;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkMoppCode_4() {
+void __cdecl InitHkClass_hkMoppCode_9() {
     f3_00d4e500::DAT_0113b10c.FUN_009b08a0(&f3_00d4e500::DAT_00e55e7c, &f3_00d4e500::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4e500::DAT_0100d4f0, 2, 0, 0, 0);
 }
 
@@ -25010,7 +25010,7 @@ extern char DAT_00e55820;
 extern char DAT_00e64ffc;
 extern char DAT_0100d528;
 }
-void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_4() {
+void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_9() {
     f3_00d4e530::DAT_0113b13c.FUN_009b08a0(&f3_00d4e530::DAT_00e55820, 0, 0, 0, 0, &f3_00d4e530::DAT_00e64ffc, 1, &f3_00d4e530::DAT_0100d528, 7, 0, 0, 0);
 }
 
@@ -25025,7 +25025,7 @@ extern const int DAT_01018be0;
 extern InitObj_01140a7c DAT_01140a7c;
 }
 
-void __cdecl InitHkClass_hkbStateMachineStateInfo_5()
+void __cdecl InitHkClass_hkbStateMachineStateInfo_16()
 {
     f3m_00d54140::DAT_01140a7c.FUN_009b08a0(&f3m_00d54140::DAT_00e43de0, 0, 0, 0, 0, 0, 0, &f3m_00d54140::DAT_01018be0, 3, 0, 0, 0);
 }
@@ -25057,7 +25057,7 @@ extern char DAT_00e559dc;
 extern char DAT_00e65028;
 extern char DAT_0100d5f0;
 }
-void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_4() {
+void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_9() {
     f3_00d4e590::DAT_0113b19c.FUN_009b08a0(&f3_00d4e590::DAT_00e559dc, 0, 0, 0, 0, &f3_00d4e590::DAT_00e65028, 1, &f3_00d4e590::DAT_0100d5f0, 4, 0, 0, 0);
 }
 
@@ -25072,7 +25072,7 @@ extern char DAT_00e55e88;
 extern char DAT_0100d668;
 extern char DAT_0113a2cc;
 }
-void __cdecl InitHkClass_hkAngularDashpotAction_4() {
+void __cdecl InitHkClass_hkAngularDashpotAction_9() {
     f3_00d4e5f0::DAT_0113b1fc.FUN_009b08a0(&f3_00d4e5f0::DAT_00e55e88, &f3_00d4e5f0::DAT_0113a2cc, 0, 0, 0, 0, 0, &f3_00d4e5f0::DAT_0100d668, 3, 0, 0, 0);
 }
 
@@ -25087,7 +25087,7 @@ extern const int DAT_011403ec;
 extern InitObj_01140adc DAT_01140adc;
 }
 
-void __cdecl InitHkClass_hkbTransitionEffect_5()
+void __cdecl InitHkClass_hkbTransitionEffect_16()
 {
     f3m_00d541a0::DAT_01140adc.FUN_009b08a0(&f3m_00d541a0::DAT_00e43f7c, &f3m_00d541a0::DAT_011403ec, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -25103,7 +25103,7 @@ extern char DAT_00e55ea0;
 extern char DAT_0100d6b0;
 extern char DAT_0113a2cc;
 }
-void __cdecl InitHkClass_hkDashpotAction_4() {
+void __cdecl InitHkClass_hkDashpotAction_9() {
     f3_00d4e620::DAT_0113b22c.FUN_009b08a0(&f3_00d4e620::DAT_00e55ea0, &f3_00d4e620::DAT_0113a2cc, 0, 0, 0, 0, 0, &f3_00d4e620::DAT_0100d6b0, 4, 0, 0, 0);
 }
 
@@ -25118,7 +25118,7 @@ extern char DAT_00e55eb0;
 extern char DAT_0100d710;
 extern char DAT_0113a2fc;
 }
-void __cdecl InitHkClass_hkMotorAction_4() {
+void __cdecl InitHkClass_hkMotorAction_9() {
     f3_00d4e650::DAT_0113b25c.FUN_009b08a0(&f3_00d4e650::DAT_00e55eb0, &f3_00d4e650::DAT_0113a2fc, 0, 0, 0, 0, 0, &f3_00d4e650::DAT_0100d710, 4, 0, 0, 0);
 }
 
@@ -25133,7 +25133,7 @@ extern const int DAT_01018e10;
 extern InitObj_01140b6c DAT_01140b6c;
 }
 
-void __cdecl InitHkClass_hkbVariableSetVariable_5()
+void __cdecl InitHkClass_hkbVariableSetVariable_16()
 {
     f3m_00d54250::DAT_01140b6c.FUN_009b08a0(&f3m_00d54250::DAT_00e44050, 0, 0, 0, 0, 0, 0, &f3m_00d54250::DAT_01018e10, 2, 0, 0, 0);
 }
@@ -25149,7 +25149,7 @@ extern char DAT_00e55ec0;
 extern char DAT_0100d770;
 extern char DAT_0113a2fc;
 }
-void __cdecl InitHkClass_hkReorientAction_4() {
+void __cdecl InitHkClass_hkReorientAction_9() {
     f3_00d4e680::DAT_0113b28c.FUN_009b08a0(&f3_00d4e680::DAT_00e55ec0, &f3_00d4e680::DAT_0113a2fc, 0, 0, 0, 0, 0, &f3_00d4e680::DAT_0100d770, 4, 0, 0, 0);
 }
 
@@ -25164,7 +25164,7 @@ extern char DAT_00e55ed4;
 extern char DAT_0100d7d0;
 extern char DAT_0113a2cc;
 }
-void __cdecl InitHkClass_hkSpringAction_4() {
+void __cdecl InitHkClass_hkSpringAction_9() {
     f3_00d4e6b0::DAT_0113b2bc.FUN_009b08a0(&f3_00d4e6b0::DAT_00e55ed4, &f3_00d4e6b0::DAT_0113a2cc, 0, 0, 0, 0, 0, &f3_00d4e6b0::DAT_0100d7d0, 8, 0, 0, 0);
 }
 
@@ -25179,7 +25179,7 @@ extern char DAT_00e55ee4;
 extern char DAT_00e65040;
 extern char DAT_0100d890;
 }
-void __cdecl InitHkClass_hkCharacterProxyCinfo_4() {
+void __cdecl InitHkClass_hkCharacterProxyCinfo_9() {
     f3_00d4e6e0::DAT_0113b2ec.FUN_009b08a0(&f3_00d4e6e0::DAT_00e55ee4, 0, 0, 0, 0, 0, 0, &f3_00d4e6e0::DAT_0100d890, 19, &f3_00d4e6e0::DAT_00e65040, 0, 0);
 }
 
@@ -25194,7 +25194,7 @@ extern const int DAT_01018f38;
 extern InitObj_01140c5c DAT_01140c5c;
 }
 
-void __cdecl InitHkClass_hkClassEnumItem_4()
+void __cdecl InitHkClass_hkClassEnumItem_16()
 {
     f3m_00d54340::DAT_01140c5c.FUN_009b08a0(&f3m_00d54340::DAT_00e44a7c, 0, 0, 0, 0, 0, 0, &f3m_00d54340::DAT_01018f38, 2, 0, 0, 0);
 }
@@ -25210,7 +25210,7 @@ extern char DAT_00e55efc;
 extern char DAT_0100da58;
 extern char DAT_0113930c;
 }
-void __cdecl InitHkClass_hkConstrainedSystemFilter_4() {
+void __cdecl InitHkClass_hkConstrainedSystemFilter_9() {
     f3_00d4e710::DAT_0113b31c.FUN_009b08a0(&f3_00d4e710::DAT_00e55efc, &f3_00d4e710::DAT_0113930c, 0, 0, 1, 0, 0, &f3_00d4e710::DAT_0100da58, 1, 0, 0, 0);
 }
 
@@ -25225,7 +25225,7 @@ extern char DAT_00e55f18;
 extern char DAT_0100da70;
 extern char DAT_0113930c;
 }
-void __cdecl InitHkClass_hkDisableEntityCollisionFilter_4() {
+void __cdecl InitHkClass_hkDisableEntityCollisionFilter_9() {
     f3_00d4e740::DAT_0113b34c.FUN_009b08a0(&f3_00d4e740::DAT_00e55f18, &f3_00d4e740::DAT_0113930c, 0, 0, 1, 0, 0, &f3_00d4e740::DAT_0100da70, 1, 0, 0, 0);
 }
 
@@ -25240,7 +25240,7 @@ extern char DAT_00e55f38;
 extern char DAT_0100da88;
 extern char DAT_0113930c;
 }
-void __cdecl InitHkClass_hkGroupCollisionFilter_4() {
+void __cdecl InitHkClass_hkGroupCollisionFilter_9() {
     f3_00d4e770::DAT_0113b37c.FUN_009b08a0(&f3_00d4e770::DAT_00e55f38, &f3_00d4e770::DAT_0113930c, 0, 0, 0, 0, 0, &f3_00d4e770::DAT_0100da88, 2, 0, 0, 0);
 }
 
@@ -25264,7 +25264,7 @@ extern const EnumInfo DAT_00e675b8[];
 extern const MemberInfo DAT_01018e40[];
 }
 
-void __cdecl InitHkClass_hkbVariableSet_5()
+void __cdecl InitHkClass_hkbVariableSet_16()
 {
     using namespace f3m_00d54280;
     DAT_01140b9c.FUN_009b08a0(&f3_00d42190::DAT_00e44068, &DAT_01140bfc, 0, 0, 0,
@@ -25283,7 +25283,7 @@ extern char DAT_00e55f78;
 extern char DAT_0100dae8;
 extern char DAT_0113930c;
 }
-void __cdecl InitHkClass_hkPairwiseCollisionFilter_4() {
+void __cdecl InitHkClass_hkPairwiseCollisionFilter_9() {
     f3_00d4e7d0::DAT_0113b3dc.FUN_009b08a0(&f3_00d4e7d0::DAT_00e55f78, &f3_00d4e7d0::DAT_0113930c, 0, 0, 1, 0, 0, &f3_00d4e7d0::DAT_0100dae8, 1, 0, 0, 0);
 }
 
@@ -25298,7 +25298,7 @@ extern char DAT_00e55fd0;
 extern char DAT_0100db78;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkPoweredChainMapper_4() {
+void __cdecl InitHkClass_hkPoweredChainMapper_9() {
     f3_00d4e860::DAT_0113b46c.FUN_009b08a0(&f3_00d4e860::DAT_00e55fd0, &f3_00d4e860::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4e860::DAT_0100db78, 3, 0, 0, 0);
 }
 
@@ -25313,7 +25313,7 @@ extern char DAT_00e5607c;
 extern char DAT_0100dbc0;
 extern char DAT_0113a2fc;
 }
-void __cdecl InitHkClass_hkMouseSpringAction_4() {
+void __cdecl InitHkClass_hkMouseSpringAction_9() {
     f3_00d4e890::DAT_0113b49c.FUN_009b08a0(&f3_00d4e890::DAT_00e5607c, &f3_00d4e890::DAT_0113a2fc, 0, 0, 0, 0, 0, &f3_00d4e890::DAT_0100dbc0, 6, 0, 0, 0);
 }
 
@@ -25328,7 +25328,7 @@ extern const int DAT_01018f68;
 extern InitObj_01140c8c DAT_01140c8c;
 }
 
-void __cdecl InitHkClass_hkClassEnum_5()
+void __cdecl InitHkClass_hkClassEnum_16()
 {
     f3m_00d54370::DAT_01140c8c.FUN_009b08a0(&f3m_00d54370::DAT_00e44a8c, 0, 0, 0, 0, 0, 0, &f3m_00d54370::DAT_01018f68, 2, 0, 0, 0);
 }
@@ -25344,7 +25344,7 @@ extern char DAT_00e547a4;
 extern char DAT_0100ff38;
 extern char DAT_0113bdb4;
 }
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_4() {
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_10() {
     f3_00d4f240::DAT_0113be14.FUN_009b08a0(&f3_00d4f240::DAT_00e547a4, &f3_00d4f240::DAT_0113bdb4, 0, 0, 0, 0, 0, &f3_00d4f240::DAT_0100ff38, 12, 0, 0, 0);
 }
 
@@ -25359,7 +25359,7 @@ extern char DAT_00e547c8;
 extern char DAT_01010058;
 extern char DAT_0113bdb4;
 }
-void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_4() {
+void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_10() {
     f3_00d4f270::DAT_0113be44.FUN_009b08a0(&f3_00d4f270::DAT_00e547c8, &f3_00d4f270::DAT_0113bdb4, 0, 0, 0, 0, 0, &f3_00d4f270::DAT_01010058, 1, 0, 0, 0);
 }
 
@@ -25374,7 +25374,7 @@ extern char DAT_00e54818;
 extern char DAT_01010100;
 extern char DAT_0113bdb4;
 }
-void __cdecl InitHkClass_hkWaveletSkeletalAnimation_4() {
+void __cdecl InitHkClass_hkWaveletSkeletalAnimation_10() {
     f3_00d4f2d0::DAT_0113bea4.FUN_009b08a0(&f3_00d4f2d0::DAT_00e54818, &f3_00d4f2d0::DAT_0113bdb4, 0, 0, 0, 0, 0, &f3_00d4f2d0::DAT_01010100, 10, 0, 0, 0);
 }
 
@@ -25389,7 +25389,7 @@ extern const int DAT_01018fa0;
 extern InitObj_01140cec DAT_01140cec;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_5()
+void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_16()
 {
     f3m_00d543e0::DAT_01140cec.FUN_009b08a0(&f3m_00d543e0::DAT_00e449ac, 0, 0, 0, 0, 0, 0, &f3m_00d543e0::DAT_01018fa0, 2, 0, 0, 0);
 }
@@ -25406,7 +25406,7 @@ extern char DAT_00e65794;
 extern char DAT_0101026c;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkSkeletonMapper_4() {
+void __cdecl InitHkClass_hkSkeletonMapper_10() {
     f3_00d4f360::DAT_0113bf34.FUN_009b08a0(&f3_00d4f360::DAT_00e5485c, &f3_00d4f360::DAT_0113c9b4, 0, 0, 0, &f3_00d4f360::DAT_00e65794, 1, &f3_00d4f360::DAT_0101026c, 1, 0, 0, 0);
 }
 
@@ -25421,7 +25421,7 @@ extern char DAT_00e548ec;
 extern char DAT_010103f0;
 extern char DAT_0113bff4;
 }
-void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_4() {
+void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_10() {
     f3_00d4f450::DAT_0113c024.FUN_009b08a0(&f3_00d4f450::DAT_00e548ec, &f3_00d4f450::DAT_0113bff4, 0, 0, 0, 0, 0, &f3_00d4f450::DAT_010103f0, 4, 0, 0, 0);
 }
 
@@ -25436,7 +25436,7 @@ extern const int DAT_01018fd0;
 extern InitObj_01140d1c DAT_01140d1c;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMap_5()
+void __cdecl InitHkClass_hkMonitorStreamStringMap_16()
 {
     f3m_00d54410::DAT_01140d1c.FUN_009b08a0(&f3m_00d54410::DAT_00e449d0, 0, 0, 0, 0, 0, 0, &f3m_00d54410::DAT_01018fd0, 1, 0, 0, 0);
 }
@@ -25452,7 +25452,7 @@ extern char DAT_00e43530;
 extern char DAT_00e657c8;
 extern char DAT_010105b8;
 }
-void __cdecl InitHkClass_hkbCharacterBoneInfo_4() {
+void __cdecl InitHkClass_hkbCharacterBoneInfo_15() {
     f3_00d4f540::DAT_0113c114.FUN_009b08a0(&f3_00d4f540::DAT_00e43530, 0, 0, 0, 0, &f3_00d4f540::DAT_00e657c8, 1, &f3_00d4f540::DAT_010105b8, 11, 0, 0, 0);
 }
 
@@ -25467,7 +25467,7 @@ extern char DAT_00e4355c;
 extern char DAT_00e657dc;
 extern char DAT_010106c0;
 }
-void __cdecl InitHkClass_hkbCharacterSetup_2() {
+void __cdecl InitHkClass_hkbCharacterSetup_13() {
     f3_00d4f570::DAT_0113c144.FUN_009b08a0(&f3_00d4f570::DAT_00e4355c, 0, 0, 0, 0, 0, 0, &f3_00d4f570::DAT_010106c0, 11, &f3_00d4f570::DAT_00e657dc, 0, 0);
 }
 
@@ -25482,7 +25482,7 @@ extern const int DAT_01019040;
 extern InitObj_01140dac DAT_01140dac;
 }
 
-void __cdecl InitHkClass_hkAabb_5()
+void __cdecl InitHkClass_hkAabb_16()
 {
     f3m_00d544b0::DAT_01140dac.FUN_009b08a0(&f3m_00d544b0::DAT_00e44abc, 0, 0, 0, 0, 0, 0, &f3m_00d544b0::DAT_01019040, 2, 0, 0, 0);
 }
@@ -25498,7 +25498,7 @@ extern char DAT_00e435ac;
 extern char DAT_00e65820;
 extern char DAT_010107cc;
 }
-void __cdecl InitHkClass_hkbEvent_4() {
+void __cdecl InitHkClass_hkbEvent_15() {
     f3_00d4f5a0::DAT_0113c174.FUN_009b08a0(&f3_00d4f5a0::DAT_00e435ac, 0, 0, 0, 0, &f3_00d4f5a0::DAT_00e65820, 1, &f3_00d4f5a0::DAT_010107cc, 2, 0, 0, 0);
 }
 
@@ -25514,7 +25514,7 @@ extern char DAT_00e65834;
 extern char DAT_01010800;
 extern char DAT_0113c1a4;
 }
-void __cdecl InitHkClass_hkbBinaryBlenderGenerator_4() {
+void __cdecl InitHkClass_hkbBinaryBlenderGenerator_15() {
     f3_00d4f600::DAT_0113c1d4.FUN_009b08a0(&f3_00d4f600::DAT_00e43694, &f3_00d4f600::DAT_0113c1a4, 0, 0, 0, 0, 0, &f3_00d4f600::DAT_01010800, 7, &f3_00d4f600::DAT_00e65834, 0, 0);
 }
 
@@ -25529,7 +25529,7 @@ extern char DAT_00e43708;
 extern char DAT_010108a8;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkbBlenderGeneratorChild_4() {
+void __cdecl InitHkClass_hkbBlenderGeneratorChild_15() {
     f3_00d4f660::DAT_0113c234.FUN_009b08a0(&f3_00d4f660::DAT_00e43708, &f3_00d4f660::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d4f660::DAT_010108a8, 3, 0, 0, 0);
 }
 
@@ -25544,7 +25544,7 @@ extern const int DAT_01019070;
 extern InitObj_01140ddc DAT_01140ddc;
 }
 
-void __cdecl InitHkClass_hkContactPoint_5()
+void __cdecl InitHkClass_hkContactPoint_16()
 {
     f3m_00d544e0::DAT_01140ddc.FUN_009b08a0(&f3m_00d544e0::DAT_00e44ae0, 0, 0, 0, 0, 0, 0, &f3m_00d544e0::DAT_01019070, 2, 0, 0, 0);
 }
@@ -25561,7 +25561,7 @@ extern char DAT_00e65860;
 extern char DAT_010108f0;
 extern char DAT_0113c1a4;
 }
-void __cdecl InitHkClass_hkbBlenderGenerator_4() {
+void __cdecl InitHkClass_hkbBlenderGenerator_15() {
     f3_00d4f690::DAT_0113c264.FUN_009b08a0(&f3_00d4f690::DAT_00e436d4, &f3_00d4f690::DAT_0113c1a4, 0, 0, 0, 0, 0, &f3_00d4f690::DAT_010108f0, 8, &f3_00d4f690::DAT_00e65860, 0, 0);
 }
 
@@ -25576,7 +25576,7 @@ extern char DAT_00e4382c;
 extern char DAT_010109f8;
 extern char DAT_0113c1a4;
 }
-void __cdecl InitHkClass_hkbModifierGenerator_4() {
+void __cdecl InitHkClass_hkbModifierGenerator_15() {
     f3_00d4f740::DAT_0113c2f4.FUN_009b08a0(&f3_00d4f740::DAT_00e4382c, &f3_00d4f740::DAT_0113c1a4, 0, 0, 0, 0, 0, &f3_00d4f740::DAT_010109f8, 2, 0, 0, 0);
 }
 
@@ -25591,7 +25591,7 @@ extern const int DAT_010191f0;
 extern InitObj_01140e6c DAT_01140e6c;
 }
 
-void __cdecl InitHkClass_hkSphere_5()
+void __cdecl InitHkClass_hkSphere_16()
 {
     f3m_00d54570::DAT_01140e6c.FUN_009b08a0(&f3m_00d54570::DAT_00e44ad4, 0, 0, 0, 0, 0, 0, &f3m_00d54570::DAT_010191f0, 1, 0, 0, 0);
 }
@@ -25607,7 +25607,7 @@ extern char DAT_00e438f0;
 extern char DAT_01010a28;
 extern char DAT_0113c1a4;
 }
-void __cdecl InitHkClass_hkbReferencePoseGenerator_4() {
+void __cdecl InitHkClass_hkbReferencePoseGenerator_15() {
     f3_00d4f770::DAT_0113c324.FUN_009b08a0(&f3_00d4f770::DAT_00e438f0, &f3_00d4f770::DAT_0113c1a4, 0, 0, 0, 0, 0, &f3_00d4f770::DAT_01010a28, 1, 0, 0, 0);
 }
 
@@ -25622,7 +25622,7 @@ extern char DAT_00e4397c;
 extern char DAT_01010a40;
 extern char DAT_0113c354;
 }
-void __cdecl InitHkClass_hkbAttributeModifier_4() {
+void __cdecl InitHkClass_hkbAttributeModifier_15() {
     f3_00d4f7d0::DAT_0113c384.FUN_009b08a0(&f3_00d4f7d0::DAT_00e4397c, &f3_00d4f7d0::DAT_0113c354, 0, 0, 0, 0, 0, &f3_00d4f7d0::DAT_01010a40, 2, 0, 0, 0);
 }
 
@@ -25638,7 +25638,7 @@ extern char DAT_00e65900;
 extern char DAT_01010b00;
 extern char DAT_0113c354;
 }
-void __cdecl InitHkClass_hkbFootIkModifier_4() {
+void __cdecl InitHkClass_hkbFootIkModifier_15() {
     f3_00d4f860::DAT_0113c414.FUN_009b08a0(&f3_00d4f860::DAT_00e31ac4, &f3_00d4f860::DAT_0113c354, 0, 0, 0, 0, 0, &f3_00d4f860::DAT_01010b00, 16, &f3_00d4f860::DAT_00e65900, 0, 0);
 }
 
@@ -25653,7 +25653,7 @@ extern const int DAT_01019208;
 extern InitObj_01140e9c DAT_01140e9c;
 }
 
-void __cdecl InitHkClass_hkSweptTransform_5()
+void __cdecl InitHkClass_hkSweptTransform_16()
 {
     f3m_00d545a0::DAT_01140e9c.FUN_009b08a0(&f3m_00d545a0::DAT_00e44998, 0, 0, 0, 0, 0, 0, &f3m_00d545a0::DAT_01019208, 5, 0, 0, 0);
 }
@@ -25669,7 +25669,7 @@ extern char DAT_00e31ae8;
 extern char DAT_01010c80;
 extern char DAT_0113c354;
 }
-void __cdecl InitHkClass_hkbFootIkControlsModifier_3() {
+void __cdecl InitHkClass_hkbFootIkControlsModifier_15() {
     f3_00d4f890::DAT_0113c444.FUN_009b08a0(&f3_00d4f890::DAT_00e31ae8, &f3_00d4f890::DAT_0113c354, 0, 0, 0, 0, 0, &f3_00d4f890::DAT_01010c80, 1, 0, 0, 0);
 }
 
@@ -25685,7 +25685,7 @@ extern char DAT_00e6594c;
 extern char DAT_01010c98;
 extern char DAT_0113c354;
 }
-void __cdecl InitHkClass_hkbGetUpModifier_4() {
+void __cdecl InitHkClass_hkbGetUpModifier_15() {
     f3_00d4f8c0::DAT_0113c474.FUN_009b08a0(&f3_00d4f8c0::DAT_00e31a98, &f3_00d4f8c0::DAT_0113c354, 0, 0, 0, 0, 0, &f3_00d4f8c0::DAT_01010c98, 4, &f3_00d4f8c0::DAT_00e6594c, 0, 0);
 }
 
@@ -25700,7 +25700,7 @@ extern const int DAT_0101e030;
 extern InitObj_01140ecc DAT_01140ecc;
 }
 
-void __cdecl InitHkClass_hkxAnimatedFloat_5()
+void __cdecl InitHkClass_hkxAnimatedFloat_16()
 {
     f3m_00d545e0::DAT_01140ecc.FUN_009b08a0(&f3m_00d545e0::DAT_00e44b18, 0, 0, 0, 0, 0, 0, &f3m_00d545e0::DAT_0101e030, 2, 0, 0, 0);
 }
@@ -25716,7 +25716,7 @@ extern char DAT_00e319d8;
 extern char DAT_01010cf8;
 extern char DAT_0113c354;
 }
-void __cdecl InitHkClass_hkbHandIkModifier_4() {
+void __cdecl InitHkClass_hkbHandIkModifier_15() {
     f3_00d4f8f0::DAT_0113c4a4.FUN_009b08a0(&f3_00d4f8f0::DAT_00e319d8, &f3_00d4f8f0::DAT_0113c354, 0, 0, 0, 0, 0, &f3_00d4f8f0::DAT_01010cf8, 9, 0, 0, 0);
 }
 
@@ -25731,7 +25731,7 @@ extern char DAT_00e31a58;
 extern char DAT_01010dd0;
 extern char DAT_0113c354;
 }
-void __cdecl InitHkClass_hkbLookAtModifier_4() {
+void __cdecl InitHkClass_hkbLookAtModifier_15() {
     f3_00d4f920::DAT_0113c4d4.FUN_009b08a0(&f3_00d4f920::DAT_00e31a58, &f3_00d4f920::DAT_0113c354, 0, 0, 0, 0, 0, &f3_00d4f920::DAT_01010dd0, 11, 0, 0, 0);
 }
 
@@ -25762,7 +25762,7 @@ extern char DAT_00e659ec;
 extern char DAT_01010f0c;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkbKeyframeData_4() {
+void __cdecl InitHkClass_hkbKeyframeData_15() {
     f3_00d4f9d0::DAT_0113c564.FUN_009b08a0(&f3_00d4f9d0::DAT_00e43a20, &f3_00d4f9d0::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d4f9d0::DAT_01010f0c, 2, &f3_00d4f9d0::DAT_00e659ec, 0, 0);
 }
 
@@ -25777,7 +25777,7 @@ extern char DAT_00e43a50;
 extern char DAT_01010fd0;
 extern char DAT_0113c354;
 }
-void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_4() {
+void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_15() {
     f3_00d4fa80::DAT_0113c5f4.FUN_009b08a0(&f3_00d4fa80::DAT_00e43a50, &f3_00d4fa80::DAT_0113c354, 0, 0, 0, 0, 0, &f3_00d4fa80::DAT_01010fd0, 2, 0, 0, 0);
 }
 
@@ -25793,7 +25793,7 @@ extern char DAT_00e65a58;
 extern char DAT_01011000;
 extern char DAT_0113c354;
 }
-void __cdecl InitHkClass_hkbRagdollDriverModifier_4() {
+void __cdecl InitHkClass_hkbRagdollDriverModifier_15() {
     f3_00d4fab0::DAT_0113c624.FUN_009b08a0(&f3_00d4fab0::DAT_00e43abc, &f3_00d4fab0::DAT_0113c354, 0, 0, 0, 0, 0, &f3_00d4fab0::DAT_01011000, 6, &f3_00d4fab0::DAT_00e65a58, 0, 0);
 }
 
@@ -25809,7 +25809,7 @@ extern char DAT_00e65a7c;
 extern char DAT_010111e0;
 extern char DAT_0113c354;
 }
-void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_4() {
+void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_15() {
     f3_00d4fb10::DAT_0113c684.FUN_009b08a0(&f3_00d4fb10::DAT_00e43b34, &f3_00d4fb10::DAT_0113c354, 0, 0, 0, 0, 0, &f3_00d4fb10::DAT_010111e0, 8, &f3_00d4fb10::DAT_00e65a7c, 0, 0);
 }
 
@@ -25824,7 +25824,7 @@ extern char DAT_00e43b10;
 extern char DAT_010112a0;
 extern char DAT_0113c354;
 }
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_4() {
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_15() {
     f3_00d4fb40::DAT_0113c6b4.FUN_009b08a0(&f3_00d4fb40::DAT_00e43b10, &f3_00d4fb40::DAT_0113c354, 0, 0, 0, 0, 0, &f3_00d4fb40::DAT_010112a0, 1, 0, 0, 0);
 }
 
@@ -25839,7 +25839,7 @@ extern const int DAT_0101e060;
 extern InitObj_01140efc DAT_01140efc;
 }
 
-void __cdecl InitHkClass_hkxAnimatedMatrix_5()
+void __cdecl InitHkClass_hkxAnimatedMatrix_16()
 {
     f3m_00d54620::DAT_01140efc.FUN_009b08a0(&f3m_00d54620::DAT_00e44b2c, 0, 0, 0, 0, 0, 0, &f3m_00d54620::DAT_0101e060, 2, 0, 0, 0);
 }
@@ -25855,7 +25855,7 @@ extern char DAT_00e319ac;
 extern char DAT_010112b8;
 extern char DAT_0113c4a4;
 }
-void __cdecl InitHkClass_hkbReachModifier_4() {
+void __cdecl InitHkClass_hkbReachModifier_15() {
     f3_00d4fb70::DAT_0113c6e4.FUN_009b08a0(&f3_00d4fb70::DAT_00e319ac, &f3_00d4fb70::DAT_0113c4a4, 0, 0, 0, 0, 0, &f3_00d4fb70::DAT_010112b8, 6, 0, 0, 0);
 }
 
@@ -25870,7 +25870,7 @@ extern char DAT_00e43b60;
 extern char DAT_01011348;
 extern char DAT_0113c354;
 }
-void __cdecl InitHkClass_hkbModifierSequence_4() {
+void __cdecl InitHkClass_hkbModifierSequence_15() {
     f3_00d4fba0::DAT_0113c714.FUN_009b08a0(&f3_00d4fba0::DAT_00e43b60, &f3_00d4fba0::DAT_0113c354, 0, 0, 0, 0, 0, &f3_00d4fba0::DAT_01011348, 1, 0, 0, 0);
 }
 
@@ -25885,7 +25885,7 @@ extern const int DAT_01019280;
 extern InitObj_01140f2c DAT_01140f2c;
 }
 
-void __cdecl InitHkClass_hkxAnimatedQuaternion_5()
+void __cdecl InitHkClass_hkxAnimatedQuaternion_16()
 {
     f3m_00d54650::DAT_01140f2c.FUN_009b08a0(&f3m_00d54650::DAT_00e44b40, 0, 0, 0, 0, 0, 0, &f3m_00d54650::DAT_01019280, 1, 0, 0, 0);
 }
@@ -25902,7 +25902,7 @@ extern char DAT_00e65ac4;
 extern char DAT_01011364;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkbNode_4() {
+void __cdecl InitHkClass_hkbNode_15() {
     f3_00d4fbd0::DAT_0113c744.FUN_009b08a0(&f3_00d4fbd0::DAT_00e43bb4, &f3_00d4fbd0::DAT_0113c9b4, 0, 0, 0, &f3_00d4fbd0::DAT_00e65ac4, 1, &f3_00d4fbd0::DAT_01011364, 1, 0, 0, 0);
 }
 
@@ -25917,7 +25917,7 @@ extern char DAT_00e43bcc;
 extern char DAT_0101137c;
 extern char DAT_0113c774;
 }
-void __cdecl InitHkClass_hkbStringPredicate_4() {
+void __cdecl InitHkClass_hkbStringPredicate_15() {
     f3_00d4fc30::DAT_0113c7a4.FUN_009b08a0(&f3_00d4fc30::DAT_00e43bcc, &f3_00d4fc30::DAT_0113c774, 0, 0, 0, 0, 0, &f3_00d4fc30::DAT_0101137c, 1, 0, 0, 0);
 }
 
@@ -25933,7 +25933,7 @@ extern char DAT_00e65b30;
 extern char DAT_00e65b44;
 extern char DAT_010113f8;
 }
-void __cdecl InitHkClass_hkbStateMachineTransitionInfo_4() {
+void __cdecl InitHkClass_hkbStateMachineTransitionInfo_15() {
     f3_00d4fc90::DAT_0113c804.FUN_009b08a0(&f3_00d4fc90::DAT_00e43d70, 0, 0, 0, 0, &f3_00d4fc90::DAT_00e65b30, 1, &f3_00d4fc90::DAT_010113f8, 8, &f3_00d4fc90::DAT_00e65b44, 0, 0);
 }
 
@@ -25948,7 +25948,7 @@ extern const int DAT_0101e090;
 extern InitObj_01140f5c DAT_01140f5c;
 }
 
-void __cdecl InitHkClass_hkxAnimatedVector_5()
+void __cdecl InitHkClass_hkxAnimatedVector_16()
 {
     f3m_00d54690::DAT_01140f5c.FUN_009b08a0(&f3m_00d54690::DAT_00e44b58, 0, 0, 0, 0, 0, 0, &f3m_00d54690::DAT_0101e090, 2, 0, 0, 0);
 }
@@ -25973,7 +25973,7 @@ extern const EnumInfo DAT_00e679e0[];
 extern const MemberInfo DAT_0101a2d0[];
 }
 
-void __cdecl InitHkClass_hkCapsuleShape_5()
+void __cdecl InitHkClass_hkCapsuleShape_11()
 {
     using namespace f3m_00d55140;
     DAT_011419dc.FUN_009b08a0(f3m_00d43270::DAT_00e54df8, &DAT_01141a3c, 0, 0, 0,
@@ -25993,7 +25993,7 @@ extern char DAT_00e65b68;
 extern char DAT_01011500;
 extern char DAT_0113c1a4;
 }
-void __cdecl InitHkClass_hkbStateMachine_4() {
+void __cdecl InitHkClass_hkbStateMachine_15() {
     f3_00d4fcf0::DAT_0113c864.FUN_009b08a0(&f3_00d4fcf0::DAT_00e43f60, &f3_00d4fcf0::DAT_0113c1a4, 0, 0, 0, 0, 0, &f3_00d4fcf0::DAT_01011500, 16, &f3_00d4fcf0::DAT_00e65b68, 0, 0);
 }
 
@@ -26008,7 +26008,7 @@ extern char DAT_00e44038;
 extern char DAT_00e65c74;
 extern char DAT_01011690;
 }
-void __cdecl InitHkClass_hkbVariableSetTarget_4() {
+void __cdecl InitHkClass_hkbVariableSetTarget_15() {
     f3_00d4fda0::DAT_0113c8f4.FUN_009b08a0(&f3_00d4fda0::DAT_00e44038, 0, 0, 0, 0, 0, 0, &f3_00d4fda0::DAT_01011690, 4, &f3_00d4fda0::DAT_00e65c74, 0, 0);
 }
 
@@ -26023,7 +26023,7 @@ extern const int DAT_010192cc;
 extern InitObj_01140fbc DAT_01140fbc;
 }
 
-void __cdecl InitHkClass_hkxAttributeGroup_5()
+void __cdecl InitHkClass_hkxAttributeGroup_16()
 {
     f3m_00d546f0::DAT_01140fbc.FUN_009b08a0(&f3m_00d546f0::DAT_00e31bc0, 0, 0, 0, 0, 0, 0, &f3m_00d546f0::DAT_010192cc, 2, 0, 0, 0);
 }
@@ -26040,7 +26040,7 @@ extern char DAT_00e65c60;
 extern char DAT_01011720;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkbVariableSet_4() {
+void __cdecl InitHkClass_hkbVariableSet_15() {
     f3_00d4fe00::DAT_0113c954.FUN_009b08a0(&f3_00d4fe00::DAT_00e44068, &f3_00d4fe00::DAT_0113c9b4, 0, 0, 0, &f3_00d4fe00::DAT_00e65c60, 1, &f3_00d4fe00::DAT_01011720, 1, 0, 0, 0);
 }
 
@@ -26055,7 +26055,7 @@ extern char DAT_00e44a4c;
 extern char DAT_01011738;
 extern char DAT_0113c984;
 }
-void __cdecl InitHkClass_hkReferencedObject_4() {
+void __cdecl InitHkClass_hkReferencedObject_15() {
     f3_00d4fe60::DAT_0113c9b4.FUN_009b08a0(&f3_00d4fe60::DAT_00e44a4c, &f3_00d4fe60::DAT_0113c984, 0, 0, 0, 0, 0, &f3_00d4fe60::DAT_01011738, 2, 0, 0, 0);
 }
 
@@ -26070,7 +26070,7 @@ extern char DAT_00e44a74;
 extern char DAT_00e65c90;
 extern char DAT_01011768;
 }
-void __cdecl InitHkClass_hkClass_4() {
+void __cdecl InitHkClass_hkClass_15() {
     f3_00d4fe90::DAT_0113c9e4.FUN_009b08a0(&f3_00d4fe90::DAT_00e44a74, 0, 0, 0, 0, &f3_00d4fe90::DAT_00e65c90, 1, &f3_00d4fe90::DAT_01011768, 7, 0, 0, 0);
 }
 
@@ -26085,7 +26085,7 @@ extern const int DAT_010192fc;
 extern InitObj_01140fec DAT_01140fec;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedBool_5()
+void __cdecl InitHkClass_hkxSparselyAnimatedBool_16()
 {
     f3m_00d54720::DAT_01140fec.FUN_009b08a0(&f3m_00d54720::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, &f3m_00d54720::DAT_010192fc, 2, 0, 0, 0);
 }
@@ -26101,7 +26101,7 @@ extern char DAT_00e44aac;
 extern char DAT_00e65e10;
 extern char DAT_010169c8;
 }
-void __cdecl InitHkClass_hkClassMember_4() {
+void __cdecl InitHkClass_hkClassMember_15() {
     f3_00d4ff30::DAT_0113ca74.FUN_009b08a0(&f3_00d4ff30::DAT_00e44aac, 0, 0, 0, 0, &f3_00d4ff30::DAT_00e65e10, 3, &f3_00d4ff30::DAT_010169c8, 8, 0, 0, 0);
 }
 
@@ -26116,7 +26116,7 @@ extern char DAT_00e44a30;
 extern char DAT_00e65e64;
 extern char DAT_01016a88;
 }
-void __cdecl InitHkClass_hkMonitorStreamFrameInfo_4() {
+void __cdecl InitHkClass_hkMonitorStreamFrameInfo_15() {
     f3_00d50000::DAT_0113cb34.FUN_009b08a0(&f3_00d50000::DAT_00e44a30, 0, 0, 0, 0, &f3_00d50000::DAT_00e65e64, 1, &f3_00d50000::DAT_01016a88, 6, 0, 0, 0);
 }
 
@@ -26131,7 +26131,7 @@ extern const int DAT_01019344;
 extern InitObj_0114104c DAT_0114104c;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedInt_5()
+void __cdecl InitHkClass_hkxSparselyAnimatedInt_16()
 {
     f3m_00d54780::DAT_0114104c.FUN_009b08a0(&f3m_00d54780::DAT_00e44b9c, 0, 0, 0, 0, 0, 0, &f3m_00d54780::DAT_01019344, 2, 0, 0, 0);
 }
@@ -26147,7 +26147,7 @@ extern char DAT_00e5c3fc;
 extern char DAT_00e65ea0;
 extern char DAT_010118e8;
 }
-void __cdecl InitHkClass_hkMultiThreadLock_4() {
+void __cdecl InitHkClass_hkMultiThreadLock_7() {
     f3_00d50030::DAT_0113cb64.FUN_009b08a0(&f3_00d50030::DAT_00e5c3fc, 0, 0, 0, 0, &f3_00d50030::DAT_00e65ea0, 2, &f3_00d50030::DAT_010118e8, 3, 0, 0, 0);
 }
 
@@ -26162,7 +26162,7 @@ extern char DAT_00e44af0;
 extern char DAT_00e65ed8;
 extern char DAT_01011998;
 }
-void __cdecl InitHkClass_hkContactPointMaterial_4() {
+void __cdecl InitHkClass_hkContactPointMaterial_15() {
     f3_00d500c0::DAT_0113cbf4.FUN_009b08a0(&f3_00d500c0::DAT_00e44af0, 0, 0, 0, 0, &f3_00d500c0::DAT_00e65ed8, 1, &f3_00d500c0::DAT_01011998, 4, 0, 0, 0);
 }
 
@@ -26177,7 +26177,7 @@ extern char DAT_00e31bd4;
 extern char DAT_00e65f1c;
 extern char DAT_01011ba8;
 }
-void __cdecl InitHkClass_hkxAttribute_4() {
+void __cdecl InitHkClass_hkxAttribute_15() {
     f3_00d50270::DAT_0113cd74.FUN_009b08a0(&f3_00d50270::DAT_00e31bd4, 0, 0, 0, 0, &f3_00d50270::DAT_00e65f1c, 1, &f3_00d50270::DAT_01011ba8, 2, 0, 0, 0);
 }
 
@@ -26201,7 +26201,7 @@ extern const EnumInfo DAT_00e67a8c[];
 extern const MemberInfo DAT_0101a5b0[];
 }
 
-void __cdecl InitHkClass_hkMeshShape_5()
+void __cdecl InitHkClass_hkMeshShape_11()
 {
     using namespace f3m_00d55460;
     DAT_01141cdc.FUN_009b08a0(&f3_00d436b0::DAT_00e54fb8, &DAT_01141a0c, 0, 0, 0,
@@ -26220,7 +26220,7 @@ extern const int DAT_01019374;
 extern InitObj_0114107c DAT_0114107c;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_5()
+void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_16()
 {
     f3m_00d547b0::DAT_0114107c.FUN_009b08a0(&f3m_00d547b0::DAT_00e44bb4, 0, 0, 0, 0, 0, 0, &f3m_00d547b0::DAT_01019374, 1, 0, 0, 0);
 }
@@ -26236,7 +26236,7 @@ extern char DAT_00e44b84;
 extern char DAT_01011c38;
 extern char DAT_0113ce34;
 }
-void __cdecl InitHkClass_hkxSparselyAnimatedEnum_4() {
+void __cdecl InitHkClass_hkxSparselyAnimatedEnum_15() {
     f3_00d50300::DAT_0113ce04.FUN_009b08a0(&f3_00d50300::DAT_00e44b84, &f3_00d50300::DAT_0113ce34, 0, 0, 0, 0, 0, &f3_00d50300::DAT_01011c38, 1, 0, 0, 0);
 }
 
@@ -26251,7 +26251,7 @@ extern char DAT_00e44c40;
 extern char DAT_00e65f48;
 extern char DAT_01016ba8;
 }
-void __cdecl InitHkClass_hkxLight_4() {
+void __cdecl InitHkClass_hkxLight_15() {
     f3_00d504c0::DAT_0113cfb4.FUN_009b08a0(&f3_00d504c0::DAT_00e44c40, 0, 0, 0, 0, &f3_00d504c0::DAT_00e65f48, 1, &f3_00d504c0::DAT_01016ba8, 5, 0, 0, 0);
 }
 
@@ -26266,7 +26266,7 @@ extern const int DAT_0101938c;
 extern InitObj_011410ac DAT_011410ac;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedString_5()
+void __cdecl InitHkClass_hkxSparselyAnimatedString_16()
 {
     f3m_00d547e0::DAT_011410ac.FUN_009b08a0(&f3m_00d547e0::DAT_00e44bd8, 0, 0, 0, 0, 0, 0, &f3m_00d547e0::DAT_0101938c, 2, 0, 0, 0);
 }
@@ -26282,7 +26282,7 @@ extern char DAT_00e31be4;
 extern char DAT_00e65f8c;
 extern char DAT_01011ee0;
 }
-void __cdecl InitHkClass_hkxMaterial_4() {
+void __cdecl InitHkClass_hkxMaterial_15() {
     f3_00d50520::DAT_0113d014.FUN_009b08a0(&f3_00d50520::DAT_00e31be4, 0, 0, 0, 0, &f3_00d50520::DAT_00e65f8c, 1, &f3_00d50520::DAT_01011ee0, 8, 0, 0, 0);
 }
 
@@ -26297,7 +26297,7 @@ extern char DAT_00e44c4c;
 extern char DAT_00e65fc8;
 extern char DAT_01016c20;
 }
-void __cdecl InitHkClass_hkxMaterialEffect_4() {
+void __cdecl InitHkClass_hkxMaterialEffect_15() {
     f3_00d50560::DAT_0113d044.FUN_009b08a0(&f3_00d50560::DAT_00e44c4c, 0, 0, 0, 0, &f3_00d50560::DAT_00e65fc8, 1, &f3_00d50560::DAT_01016c20, 3, 0, 0, 0);
 }
 
@@ -26312,7 +26312,7 @@ extern char DAT_00e44c98;
 extern char DAT_00e66004;
 extern char DAT_01016c68;
 }
-void __cdecl InitHkClass_hkxIndexBuffer_4() {
+void __cdecl InitHkClass_hkxIndexBuffer_15() {
     f3_00d50600::DAT_0113d0d4.FUN_009b08a0(&f3_00d50600::DAT_00e44c98, 0, 0, 0, 0, &f3_00d50600::DAT_00e66004, 1, &f3_00d50600::DAT_01016c68, 5, 0, 0, 0);
 }
 
@@ -26327,7 +26327,7 @@ extern char DAT_00e44de0;
 extern char DAT_00e66018;
 extern char DAT_01012530;
 }
-void __cdecl InitHkClass_hkxScene_4() {
+void __cdecl InitHkClass_hkxScene_15() {
     f3_00d507e0::DAT_0113d2b4.FUN_009b08a0(&f3_00d507e0::DAT_00e44de0, 0, 0, 0, 0, 0, 0, &f3_00d507e0::DAT_01012530, 12, &f3_00d507e0::DAT_00e66018, 0, 0);
 }
 
@@ -26342,7 +26342,7 @@ extern char DAT_00e54a24;
 extern char DAT_01012950;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkRagdollInstance_4() {
+void __cdecl InitHkClass_hkRagdollInstance_10() {
     f3_00d50960::DAT_0113d434.FUN_009b08a0(&f3_00d50960::DAT_00e54a24, &f3_00d50960::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d50960::DAT_01012950, 3, 0, 0, 0);
 }
 
@@ -26357,7 +26357,7 @@ extern char DAT_00e54c70;
 extern char DAT_010129f8;
 extern char DAT_0113d464;
 }
-void __cdecl InitHkClass_hkCollidable_4() {
+void __cdecl InitHkClass_hkCollidable_10() {
     f3_00d509c0::DAT_0113d494.FUN_009b08a0(&f3_00d509c0::DAT_00e54c70, &f3_00d509c0::DAT_0113d464, 0, 0, 0, 0, 0, &f3_00d509c0::DAT_010129f8, 3, 0, 0, 0);
 }
 
@@ -26372,7 +26372,7 @@ extern char DAT_00e54c98;
 extern char DAT_01012a40;
 extern char DAT_0113f2c4;
 }
-void __cdecl InitHkClass_hkTypedBroadPhaseHandle_4() {
+void __cdecl InitHkClass_hkTypedBroadPhaseHandle_10() {
     f3_00d50a20::DAT_0113d4f4.FUN_009b08a0(&f3_00d50a20::DAT_00e54c98, &f3_00d50a20::DAT_0113f2c4, 0, 0, 0, 0, 0, &f3_00d50a20::DAT_01012a40, 4, 0, 0, 0);
 }
 
@@ -26387,7 +26387,7 @@ extern const int DAT_010193c0;
 extern InitObj_011410dc DAT_011410dc;
 }
 
-void __cdecl InitHkClass_hkxCamera_5()
+void __cdecl InitHkClass_hkxCamera_16()
 {
     f3m_00d54810::DAT_011410dc.FUN_009b08a0(&f3m_00d54810::DAT_00e44bf4, 0, 0, 0, 0, 0, 0, &f3m_00d54810::DAT_010193c0, 7, 0, 0, 0);
 }
@@ -26403,7 +26403,7 @@ extern char DAT_00e54ce4;
 extern char DAT_00e66090;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkConvexListFilter_4() {
+void __cdecl InitHkClass_hkConvexListFilter_10() {
     f3_00d50ab0::DAT_0113d584.FUN_009b08a0(&f3_00d50ab0::DAT_00e54ce4, &f3_00d50ab0::DAT_0113c9b4, 0, 0, 0, &f3_00d50ab0::DAT_00e66090, 1, 0, 0, 0, 0, 0);
 }
 
@@ -26418,7 +26418,7 @@ extern char DAT_00e54d2c;
 extern char DAT_01012aa4;
 extern char DAT_0113d554;
 }
-void __cdecl InitHkClass_hkGroupFilter_4() {
+void __cdecl InitHkClass_hkGroupFilter_10() {
     f3_00d50b40::DAT_0113d614.FUN_009b08a0(&f3_00d50b40::DAT_00e54d2c, &f3_00d50b40::DAT_0113d554, 0, 0, 0, 0, 0, &f3_00d50b40::DAT_01012aa4, 2, 0, 0, 0);
 }
 
@@ -26433,7 +26433,7 @@ extern const int DAT_01019468;
 extern InitObj_0114110c DAT_0114110c;
 }
 
-void __cdecl InitHkClass_hkxEnvironmentVariable_5()
+void __cdecl InitHkClass_hkxEnvironmentVariable_16()
 {
     f3m_00d54840::DAT_0114110c.FUN_009b08a0(&f3m_00d54840::DAT_00e44c00, 0, 0, 0, 0, 0, 0, &f3m_00d54840::DAT_01019468, 2, 0, 0, 0);
 }
@@ -26449,7 +26449,7 @@ extern char DAT_00e54d3c;
 extern char DAT_01012ad4;
 extern char DAT_0113d554;
 }
-void __cdecl InitHkClass_hkCollisionFilterList_4() {
+void __cdecl InitHkClass_hkCollisionFilterList_10() {
     f3_00d50b70::DAT_0113d644.FUN_009b08a0(&f3_00d50b70::DAT_00e54d3c, &f3_00d50b70::DAT_0113d554, 0, 0, 0, 0, 0, &f3_00d50b70::DAT_01012ad4, 1, 0, 0, 0);
 }
 
@@ -26464,7 +26464,7 @@ extern char DAT_00e54da4;
 extern char DAT_01012b04;
 extern char DAT_0113d704;
 }
-void __cdecl InitHkClass_hkSingleShapeContainer_4() {
+void __cdecl InitHkClass_hkSingleShapeContainer_10() {
     f3_00d50c60::DAT_0113d734.FUN_009b08a0(&f3_00d50c60::DAT_00e54da4, &f3_00d50c60::DAT_0113d704, 0, 0, 0, 0, 0, &f3_00d50c60::DAT_01012b04, 1, 0, 0, 0);
 }
 
@@ -26479,7 +26479,7 @@ extern char DAT_00e54dd0;
 extern char DAT_01012b80;
 extern char DAT_0113d884;
 }
-void __cdecl InitHkClass_hkBoxShape_4() {
+void __cdecl InitHkClass_hkBoxShape_10() {
     f3_00d50cc0::DAT_0113d794.FUN_009b08a0(&f3_00d50cc0::DAT_00e54dd0, &f3_00d50cc0::DAT_0113d884, 0, 0, 0, 0, 0, &f3_00d50cc0::DAT_01012b80, 1, 0, 0, 0);
 }
 
@@ -26494,7 +26494,7 @@ extern const int DAT_01019498;
 extern InitObj_0114113c DAT_0114113c;
 }
 
-void __cdecl InitHkClass_hkxEnvironment_5()
+void __cdecl InitHkClass_hkxEnvironment_16()
 {
     f3m_00d54870::DAT_0114113c.FUN_009b08a0(&f3m_00d54870::DAT_00e44c18, 0, 0, 0, 0, 0, 0, &f3m_00d54870::DAT_01019498, 1, 0, 0, 0);
 }
@@ -26510,7 +26510,7 @@ extern char DAT_00e54ddc;
 extern char DAT_01012b98;
 extern char DAT_0113d6d4;
 }
-void __cdecl InitHkClass_hkBvShape_4() {
+void __cdecl InitHkClass_hkBvShape_10() {
     f3_00d50cf0::DAT_0113d7c4.FUN_009b08a0(&f3_00d50cf0::DAT_00e54ddc, &f3_00d50cf0::DAT_0113d6d4, 0, 0, 0, 0, 0, &f3_00d50cf0::DAT_01012b98, 2, 0, 0, 0);
 }
 
@@ -26525,7 +26525,7 @@ extern char DAT_00e54de8;
 extern char DAT_01012bc8;
 extern char DAT_0113d6d4;
 }
-void __cdecl InitHkClass_hkBvTreeShape_4() {
+void __cdecl InitHkClass_hkBvTreeShape_10() {
     f3_00d50d20::DAT_0113d7f4.FUN_009b08a0(&f3_00d50d20::DAT_00e54de8, &f3_00d50d20::DAT_0113d6d4, 0, 0, 0, 0, 0, &f3_00d50d20::DAT_01012bc8, 1, 0, 0, 0);
 }
 
@@ -26540,7 +26540,7 @@ extern const int DAT_010194b0;
 extern InitObj_0114116c DAT_0114116c;
 }
 
-void __cdecl InitHkClass_hkxNodeAnnotationData_5()
+void __cdecl InitHkClass_hkxNodeAnnotationData_16()
 {
     f3m_00d548a0::DAT_0114116c.FUN_009b08a0(&f3m_00d548a0::DAT_00e44c28, 0, 0, 0, 0, 0, 0, &f3m_00d548a0::DAT_010194b0, 2, 0, 0, 0);
 }
@@ -26556,7 +26556,7 @@ extern char DAT_00e54e08;
 extern char DAT_01012c10;
 extern char DAT_0113d6d4;
 }
-void __cdecl InitHkClass_hkShapeCollection_4() {
+void __cdecl InitHkClass_hkShapeCollection_10() {
     f3_00d50d80::DAT_0113d854.FUN_009b08a0(&f3_00d50d80::DAT_00e54e08, &f3_00d50d80::DAT_0113d6d4, 0, 0, 1, 0, 0, &f3_00d50d80::DAT_01012c10, 1, 0, 0, 0);
 }
 
@@ -26571,7 +26571,7 @@ extern char DAT_00e54e1c;
 extern char DAT_01012c28;
 extern char DAT_0113ddf4;
 }
-void __cdecl InitHkClass_hkConvexShape_4() {
+void __cdecl InitHkClass_hkConvexShape_10() {
     f3_00d50db0::DAT_0113d884.FUN_009b08a0(&f3_00d50db0::DAT_00e54e1c, &f3_00d50db0::DAT_0113ddf4, 0, 0, 0, 0, 0, &f3_00d50db0::DAT_01012c28, 1, 0, 0, 0);
 }
 
@@ -26586,7 +26586,7 @@ extern char DAT_00e54e40;
 extern char DAT_01012cb8;
 extern char DAT_0113d854;
 }
-void __cdecl InitHkClass_hkConvexPieceMeshShape_4() {
+void __cdecl InitHkClass_hkConvexPieceMeshShape_10() {
     f3_00d50e10::DAT_0113d8e4.FUN_009b08a0(&f3_00d50e10::DAT_00e54e40, &f3_00d50e10::DAT_0113d854, 0, 0, 0, 0, 0, &f3_00d50e10::DAT_01012cb8, 3, 0, 0, 0);
 }
 
@@ -26601,7 +26601,7 @@ extern const int DAT_010194e0;
 extern InitObj_0114119c DAT_0114119c;
 }
 
-void __cdecl InitHkClass_hkxNode_5()
+void __cdecl InitHkClass_hkxNode_16()
 {
     f3m_00d548d0::DAT_0114119c.FUN_009b08a0(&f3m_00d548d0::DAT_00e31bb8, 0, 0, 0, 0, 0, 0, &f3m_00d548d0::DAT_010194e0, 8, 0, 0, 0);
 }
@@ -26617,7 +26617,7 @@ extern char DAT_00e54e58;
 extern char DAT_01012d00;
 extern char DAT_0113d884;
 }
-void __cdecl InitHkClass_hkConvexTransformShape_4() {
+void __cdecl InitHkClass_hkConvexTransformShape_10() {
     f3_00d50e40::DAT_0113d914.FUN_009b08a0(&f3_00d50e40::DAT_00e54e58, &f3_00d50e40::DAT_0113d884, 0, 0, 0, 0, 0, &f3_00d50e40::DAT_01012d00, 2, 0, 0, 0);
 }
 
@@ -26632,7 +26632,7 @@ extern char DAT_00e54e70;
 extern char DAT_01012d30;
 extern char DAT_0113d884;
 }
-void __cdecl InitHkClass_hkConvexTranslateShape_4() {
+void __cdecl InitHkClass_hkConvexTranslateShape_10() {
     f3_00d50e70::DAT_0113d944.FUN_009b08a0(&f3_00d50e70::DAT_00e54e70, &f3_00d50e70::DAT_0113d884, 0, 0, 0, 0, 0, &f3_00d50e70::DAT_01012d30, 2, 0, 0, 0);
 }
 
@@ -26647,7 +26647,7 @@ extern const int DAT_010195a4;
 extern InitObj_011411fc DAT_011411fc;
 }
 
-void __cdecl InitHkClass_hkxMaterialTextureStage_5()
+void __cdecl InitHkClass_hkxMaterialTextureStage_16()
 {
     f3m_00d54940::DAT_011411fc.FUN_009b08a0(&f3m_00d54940::DAT_00e31ba0, 0, 0, 0, 0, 0, 0, &f3m_00d54940::DAT_010195a4, 2, 0, 0, 0);
 }
@@ -26663,7 +26663,7 @@ extern char DAT_00e54eac;
 extern char DAT_01012da8;
 extern char DAT_0113d884;
 }
-void __cdecl InitHkClass_hkConvexVerticesShape_4() {
+void __cdecl InitHkClass_hkConvexVerticesShape_10() {
     f3_00d50ed0::DAT_0113d9a4.FUN_009b08a0(&f3_00d50ed0::DAT_00e54eac, &f3_00d50ed0::DAT_0113d884, 0, 0, 0, 0, 0, &f3_00d50ed0::DAT_01012da8, 5, 0, 0, 0);
 }
 
@@ -26678,7 +26678,7 @@ extern char DAT_00e54ef0;
 extern char DAT_01016da0;
 extern char DAT_0113da04;
 }
-void __cdecl InitHkClass_hkExtendedMeshShapeTrianglesSubpart_4() {
+void __cdecl InitHkClass_hkExtendedMeshShapeTrianglesSubpart_10() {
     f3_00d50fa0::DAT_0113da34.FUN_009b08a0(&f3_00d50fa0::DAT_00e54ef0, &f3_00d50fa0::DAT_0113da04, 0, 0, 0, 0, 0, &f3_00d50fa0::DAT_01016da0, 6, 0, 0, 0);
 }
 
@@ -26693,7 +26693,7 @@ extern char DAT_00e54f14;
 extern char DAT_01012ec0;
 extern char DAT_0113da04;
 }
-void __cdecl InitHkClass_hkExtendedMeshShapeShapesSubpart_4() {
+void __cdecl InitHkClass_hkExtendedMeshShapeShapesSubpart_10() {
     f3_00d50fd0::DAT_0113da64.FUN_009b08a0(&f3_00d50fd0::DAT_00e54f14, &f3_00d50fd0::DAT_0113da04, 0, 0, 0, 0, 0, &f3_00d50fd0::DAT_01012ec0, 4, 0, 0, 0);
 }
 
@@ -26708,7 +26708,7 @@ extern const int DAT_010196b0;
 extern InitObj_011412bc DAT_011412bc;
 }
 
-void __cdecl InitHkClass_hkxTextureInplace_5()
+void __cdecl InitHkClass_hkxTextureInplace_16()
 {
     f3m_00d54a10::DAT_011412bc.FUN_009b08a0(&f3m_00d54a10::DAT_00e44c70, 0, 0, 0, 0, 0, 0, &f3m_00d54a10::DAT_010196b0, 2, 0, 0, 0);
 }
@@ -26724,7 +26724,7 @@ extern char DAT_00e54f88;
 extern char DAT_01012fe0;
 extern char DAT_0113d854;
 }
-void __cdecl InitHkClass_hkListShape_4() {
+void __cdecl InitHkClass_hkListShape_10() {
     f3_00d510c0::DAT_0113db54.FUN_009b08a0(&f3_00d510c0::DAT_00e54f88, &f3_00d510c0::DAT_0113d854, 0, 0, 0, 0, 0, &f3_00d510c0::DAT_01012fe0, 1, 0, 0, 0);
 }
 
@@ -26739,7 +26739,7 @@ extern char DAT_00e54fc4;
 extern char DAT_01013090;
 extern char DAT_0113d7f4;
 }
-void __cdecl InitHkClass_hkMoppBvTreeShape_4() {
+void __cdecl InitHkClass_hkMoppBvTreeShape_10() {
     f3_00d51190::DAT_0113dc14.FUN_009b08a0(&f3_00d51190::DAT_00e54fc4, &f3_00d51190::DAT_0113d7f4, 0, 0, 0, 0, 0, &f3_00d51190::DAT_01013090, 1, 0, 0, 0);
 }
 
@@ -26754,7 +26754,7 @@ extern const int DAT_010196e4;
 extern InitObj_0114131c DAT_0114131c;
 }
 
-void __cdecl InitHkClass_hkxMesh_5()
+void __cdecl InitHkClass_hkxMesh_16()
 {
     f3m_00d54a80::DAT_0114131c.FUN_009b08a0(&f3m_00d54a80::DAT_00e31b98, 0, 0, 0, 0, 0, 0, &f3m_00d54a80::DAT_010196e4, 1, 0, 0, 0);
 }
@@ -26770,7 +26770,7 @@ extern char DAT_00e55020;
 extern char DAT_010130d8;
 extern char DAT_0113d6d4;
 }
-void __cdecl InitHkClass_hkMultiRayShape_4() {
+void __cdecl InitHkClass_hkMultiRayShape_10() {
     f3_00d511f0::DAT_0113dc74.FUN_009b08a0(&f3_00d511f0::DAT_00e55020, &f3_00d511f0::DAT_0113d6d4, 0, 0, 0, 0, 0, &f3_00d511f0::DAT_010130d8, 2, 0, 0, 0);
 }
 
@@ -26785,7 +26785,7 @@ extern char DAT_00e550c8;
 extern char DAT_01013138;
 extern char DAT_0113daf4;
 }
-void __cdecl InitHkClass_hkPlaneShape_4() {
+void __cdecl InitHkClass_hkPlaneShape_10() {
     f3_00d51280::DAT_0113dd04.FUN_009b08a0(&f3_00d51280::DAT_00e550c8, &f3_00d51280::DAT_0113daf4, 0, 0, 0, 0, 0, &f3_00d51280::DAT_01013138, 3, 0, 0, 0);
 }
 
@@ -26800,7 +26800,7 @@ extern char DAT_00e55110;
 extern char DAT_01013270;
 extern char DAT_0113d854;
 }
-void __cdecl InitHkClass_hkSimpleMeshShape_4() {
+void __cdecl InitHkClass_hkSimpleMeshShape_10() {
     f3_00d51310::DAT_0113dd94.FUN_009b08a0(&f3_00d51310::DAT_00e55110, &f3_00d51310::DAT_0113d854, 0, 0, 0, 0, 0, &f3_00d51310::DAT_01013270, 4, 0, 0, 0);
 }
 
@@ -26815,7 +26815,7 @@ extern char DAT_00e551c4;
 extern char DAT_010132d0;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_4() {
+void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_10() {
     f3_00d513a0::DAT_0113de24.FUN_009b08a0(&f3_00d513a0::DAT_00e551c4, &f3_00d513a0::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d513a0::DAT_010132d0, 6, 0, 0, 0);
 }
 
@@ -26830,7 +26830,7 @@ extern char DAT_00e551e8;
 extern char DAT_01013360;
 extern char DAT_0113dbe4;
 }
-void __cdecl InitHkClass_hkStorageMeshShape_4() {
+void __cdecl InitHkClass_hkStorageMeshShape_10() {
     f3_00d513d0::DAT_0113de54.FUN_009b08a0(&f3_00d513d0::DAT_00e551e8, &f3_00d513d0::DAT_0113dbe4, 0, 0, 0, 0, 0, &f3_00d513d0::DAT_01013360, 1, 0, 0, 0);
 }
 
@@ -26845,7 +26845,7 @@ extern char DAT_00e551fc;
 extern char DAT_01013378;
 extern char DAT_0113dd34;
 }
-void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_4() {
+void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_10() {
     f3_00d51400::DAT_0113de84.FUN_009b08a0(&f3_00d51400::DAT_00e551fc, &f3_00d51400::DAT_0113dd34, 0, 0, 0, 0, 0, &f3_00d51400::DAT_01013378, 2, 0, 0, 0);
 }
 
@@ -26860,7 +26860,7 @@ extern char DAT_00e55220;
 extern char DAT_010133a8;
 extern char DAT_0113d6d4;
 }
-void __cdecl InitHkClass_hkTransformShape_4() {
+void __cdecl InitHkClass_hkTransformShape_10() {
     f3_00d51430::DAT_0113deb4.FUN_009b08a0(&f3_00d51430::DAT_00e55220, &f3_00d51430::DAT_0113d6d4, 0, 0, 0, 0, 0, &f3_00d51430::DAT_010133a8, 3, 0, 0, 0);
 }
 
@@ -26875,7 +26875,7 @@ extern char DAT_00e55234;
 extern char DAT_010133f0;
 extern char DAT_0113d884;
 }
-void __cdecl InitHkClass_hkTriangleShape_4() {
+void __cdecl InitHkClass_hkTriangleShape_10() {
     f3_00d51460::DAT_0113dee4.FUN_009b08a0(&f3_00d51460::DAT_00e55234, &f3_00d51460::DAT_0113d884, 0, 0, 0, 0, 0, &f3_00d51460::DAT_010133f0, 3, 0, 0, 0);
 }
 
@@ -26890,7 +26890,7 @@ extern char DAT_00e55244;
 extern char DAT_01013438;
 extern char DAT_0113d7f4;
 }
-void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_4() {
+void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_10() {
     f3_00d51490::DAT_0113df14.FUN_009b08a0(&f3_00d51490::DAT_00e55244, &f3_00d51490::DAT_0113d7f4, 0, 0, 0, 0, 0, &f3_00d51490::DAT_01013438, 1, 0, 0, 0);
 }
 
@@ -26905,7 +26905,7 @@ extern char DAT_00e55268;
 extern char DAT_01013450;
 extern char DAT_0113d854;
 }
-void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_4() {
+void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_10() {
     f3_00d514c0::DAT_0113df44.FUN_009b08a0(&f3_00d514c0::DAT_00e55268, &f3_00d514c0::DAT_0113d854, 0, 0, 0, 0, 0, &f3_00d514c0::DAT_01013450, 2, 0, 0, 0);
 }
 
@@ -26929,7 +26929,7 @@ extern const MemberInfo DAT_0101ac18[];
 extern const Defaults DAT_00e67bd8;
 }
 
-void __cdecl InitHkClass_hkAngLimitConstraintAtom_5()
+void __cdecl InitHkClass_hkAngLimitConstraintAtom_11()
 {
     using namespace f3m_00d55aa0;
     DAT_0114230c.FUN_009b08a0(reinterpret_cast<const char*>(&::DAT_00e55438), &DAT_0114206c, 0, 0, 0,
@@ -26948,7 +26948,7 @@ extern char DAT_00e552a0;
 extern char DAT_00e66330;
 extern char DAT_01016f68;
 }
-void __cdecl InitHkClass_hkConstraintAtom_4() {
+void __cdecl InitHkClass_hkConstraintAtom_10() {
     f3_00d51500::DAT_0113df74.FUN_009b08a0(&f3_00d51500::DAT_00e552a0, 0, 0, 0, 0, &f3_00d51500::DAT_00e66330, 2, &f3_00d51500::DAT_01016f68, 1, 0, 0, 0);
 }
 
@@ -26963,7 +26963,7 @@ extern char DAT_00e552b4;
 extern char DAT_01013488;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkBridgeConstraintAtom_4() {
+void __cdecl InitHkClass_hkBridgeConstraintAtom_10() {
     f3_00d51530::DAT_0113dfa4.FUN_009b08a0(&f3_00d51530::DAT_00e552b4, &f3_00d51530::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d51530::DAT_01013488, 2, 0, 0, 0);
 }
 
@@ -26978,7 +26978,7 @@ extern char DAT_00e55318;
 extern char DAT_010134d0;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkStiffSpringConstraintAtom_4() {
+void __cdecl InitHkClass_hkStiffSpringConstraintAtom_10() {
     f3_00d515c0::DAT_0113e034.FUN_009b08a0(&f3_00d515c0::DAT_00e55318, &f3_00d515c0::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d515c0::DAT_010134d0, 1, 0, 0, 0);
 }
 
@@ -26993,7 +26993,7 @@ extern char DAT_00e55334;
 extern char DAT_010134e8;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_4() {
+void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_10() {
     f3_00d515f0::DAT_0113e064.FUN_009b08a0(&f3_00d515f0::DAT_00e55334, &f3_00d515f0::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d515f0::DAT_010134e8, 2, 0, 0, 0);
 }
 
@@ -27008,7 +27008,7 @@ extern char DAT_00e55358;
 extern char DAT_01013518;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_4() {
+void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_10() {
     f3_00d51620::DAT_0113e094.FUN_009b08a0(&f3_00d51620::DAT_00e55358, &f3_00d51620::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d51620::DAT_01013518, 2, 0, 0, 0);
 }
 
@@ -27023,7 +27023,7 @@ extern char DAT_00e55380;
 extern char DAT_01013548;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_4() {
+void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_10() {
     f3_00d51650::DAT_0113e0c4.FUN_009b08a0(&f3_00d51650::DAT_00e55380, &f3_00d51650::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d51650::DAT_01013548, 2, 0, 0, 0);
 }
 
@@ -27038,7 +27038,7 @@ extern char DAT_00e553a4;
 extern char DAT_01013578;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_4() {
+void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_10() {
     f3_00d51680::DAT_0113e0f4.FUN_009b08a0(&f3_00d51680::DAT_00e553a4, &f3_00d51680::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d51680::DAT_01013578, 1, 0, 0, 0);
 }
 
@@ -27053,7 +27053,7 @@ extern char DAT_00e553c4;
 extern char DAT_01013590;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkLinConstraintAtom_4() {
+void __cdecl InitHkClass_hkLinConstraintAtom_10() {
     f3_00d516b0::DAT_0113e124.FUN_009b08a0(&f3_00d516b0::DAT_00e553c4, &f3_00d516b0::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d516b0::DAT_01013590, 1, 0, 0, 0);
 }
 
@@ -27068,7 +27068,7 @@ extern char DAT_00e553d8;
 extern char DAT_010135a8;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkLinSoftConstraintAtom_4() {
+void __cdecl InitHkClass_hkLinSoftConstraintAtom_10() {
     f3_00d516e0::DAT_0113e154.FUN_009b08a0(&f3_00d516e0::DAT_00e553d8, &f3_00d516e0::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d516e0::DAT_010135a8, 3, 0, 0, 0);
 }
 
@@ -27083,7 +27083,7 @@ extern const int DAT_01019700;
 extern InitObj_0114134c DAT_0114134c;
 }
 
-void __cdecl InitHkClass_hkxMeshSection_5()
+void __cdecl InitHkClass_hkxMeshSection_16()
 {
     f3m_00d54ab0::DAT_0114134c.FUN_009b08a0(&f3m_00d54ab0::DAT_00e31b88, 0, 0, 0, 0, 0, 0, &f3m_00d54ab0::DAT_01019700, 3, 0, 0, 0);
 }
@@ -27099,7 +27099,7 @@ extern char DAT_00e553f0;
 extern char DAT_010135f0;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkLinLimitConstraintAtom_4() {
+void __cdecl InitHkClass_hkLinLimitConstraintAtom_10() {
     f3_00d51710::DAT_0113e184.FUN_009b08a0(&f3_00d51710::DAT_00e553f0, &f3_00d51710::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d51710::DAT_010135f0, 3, 0, 0, 0);
 }
 
@@ -27114,7 +27114,7 @@ extern char DAT_00e5540c;
 extern char DAT_01013638;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hk2dAngConstraintAtom_4() {
+void __cdecl InitHkClass_hk2dAngConstraintAtom_10() {
     f3_00d51740::DAT_0113e1b4.FUN_009b08a0(&f3_00d51740::DAT_00e5540c, &f3_00d51740::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d51740::DAT_01013638, 1, 0, 0, 0);
 }
 
@@ -27129,7 +27129,7 @@ extern const int DAT_01019748;
 extern InitObj_0114137c DAT_0114137c;
 }
 
-void __cdecl InitHkClass_hkxVertexBuffer_5()
+void __cdecl InitHkClass_hkxVertexBuffer_16()
 {
     f3m_00d54ae0::DAT_0114137c.FUN_009b08a0(&f3m_00d54ae0::DAT_00e44ca8, 0, 0, 0, 0, 0, 0, &f3m_00d54ae0::DAT_01019748, 2, 0, 0, 0);
 }
@@ -27145,7 +27145,7 @@ extern char DAT_00e55424;
 extern char DAT_01013650;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkAngConstraintAtom_4() {
+void __cdecl InitHkClass_hkAngConstraintAtom_10() {
     f3_00d51770::DAT_0113e1e4.FUN_009b08a0(&f3_00d51770::DAT_00e55424, &f3_00d51770::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d51770::DAT_01013650, 2, 0, 0, 0);
 }
 
@@ -27160,7 +27160,7 @@ extern char DAT_00e5548c;
 extern char DAT_01013790;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkAngFrictionConstraintAtom_4() {
+void __cdecl InitHkClass_hkAngFrictionConstraintAtom_10() {
     f3_00d51850::DAT_0113e2a4.FUN_009b08a0(&f3_00d51850::DAT_00e5548c, &f3_00d51850::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d51850::DAT_01013790, 4, 0, 0, 0);
 }
 
@@ -27175,7 +27175,7 @@ extern char DAT_00e554a8;
 extern char DAT_010137f0;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkAngMotorConstraintAtom_4() {
+void __cdecl InitHkClass_hkAngMotorConstraintAtom_10() {
     f3_00d51880::DAT_0113e2d4.FUN_009b08a0(&f3_00d51880::DAT_00e554a8, &f3_00d51880::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d51880::DAT_010137f0, 7, 0, 0, 0);
 }
 
@@ -27190,7 +27190,7 @@ extern const int DAT_01019778;
 extern InitObj_011413ac DAT_011413ac;
 }
 
-void __cdecl InitHkClass_hkxVertexFormat_5()
+void __cdecl InitHkClass_hkxVertexFormat_16()
 {
     f3m_00d54b10::DAT_011413ac.FUN_009b08a0(&f3m_00d54b10::DAT_00e44cb8, 0, 0, 0, 0, 0, 0, &f3m_00d54b10::DAT_01019778, 12, 0, 0, 0);
 }
@@ -27206,7 +27206,7 @@ extern char DAT_00e554c4;
 extern char DAT_01013898;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_4() {
+void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_10() {
     f3_00d518b0::DAT_0113e304.FUN_009b08a0(&f3_00d518b0::DAT_00e554c4, &f3_00d518b0::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d518b0::DAT_01013898, 5, 0, 0, 0);
 }
 
@@ -27221,7 +27221,7 @@ extern char DAT_00e554e4;
 extern char DAT_01013910;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkLinFrictionConstraintAtom_4() {
+void __cdecl InitHkClass_hkLinFrictionConstraintAtom_10() {
     f3_00d518e0::DAT_0113e334.FUN_009b08a0(&f3_00d518e0::DAT_00e554e4, &f3_00d518e0::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d518e0::DAT_01013910, 3, 0, 0, 0);
 }
 
@@ -27235,7 +27235,7 @@ extern Obj_011469d4 DAT_011469d4;
 extern char DAT_00e55770;
 extern char DAT_01144cf4;
 }
-void __cdecl InitHkClass_hkParametricCurve_6() {
+void __cdecl InitHkClass_hkParametricCurve_12() {
     f3m_00d5a3b0::DAT_011469d4.FUN_009b08a0(&f3m_00d5a3b0::DAT_00e55770, &f3m_00d5a3b0::DAT_01144cf4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -27250,7 +27250,7 @@ extern const int DAT_01019898;
 extern InitObj_011413dc DAT_011413dc;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4C1T2_5()
+void __cdecl InitHkClass_hkxVertexP4N4C1T2_16()
 {
     f3m_00d54b40::DAT_011413dc.FUN_009b08a0(&f3m_00d54b40::DAT_00e44d68, 0, 0, 0, 0, 0, 0, &f3m_00d54b40::DAT_01019898, 6, 0, 0, 0);
 }
@@ -27266,7 +27266,7 @@ extern char DAT_00e55500;
 extern char DAT_01013958;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkLinMotorConstraintAtom_4() {
+void __cdecl InitHkClass_hkLinMotorConstraintAtom_10() {
     f3_00d51910::DAT_0113e364.FUN_009b08a0(&f3_00d51910::DAT_00e55500, &f3_00d51910::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d51910::DAT_01013958, 6, 0, 0, 0);
 }
 
@@ -27281,7 +27281,7 @@ extern char DAT_00e5551c;
 extern char DAT_010139e8;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkPulleyConstraintAtom_4() {
+void __cdecl InitHkClass_hkPulleyConstraintAtom_10() {
     f3_00d51940::DAT_0113e394.FUN_009b08a0(&f3_00d51940::DAT_00e5551c, &f3_00d51940::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d51940::DAT_010139e8, 4, 0, 0, 0);
 }
 
@@ -27296,7 +27296,7 @@ extern const int DAT_01019928;
 extern InitObj_0114140c DAT_0114140c;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_5()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_16()
 {
     f3m_00d54b70::DAT_0114140c.FUN_009b08a0(&f3m_00d54b70::DAT_00e44d7c, 0, 0, 0, 0, 0, 0, &f3m_00d54b70::DAT_01019928, 8, 0, 0, 0);
 }
@@ -27312,7 +27312,7 @@ extern char DAT_00e55534;
 extern char DAT_01013a48;
 extern char DAT_0113df74;
 }
-void __cdecl InitHkClass_hkModifierConstraintAtom_4() {
+void __cdecl InitHkClass_hkModifierConstraintAtom_10() {
     f3_00d51970::DAT_0113e3c4.FUN_009b08a0(&f3_00d51970::DAT_00e55534, &f3_00d51970::DAT_0113df74, 0, 0, 0, 0, 0, &f3_00d51970::DAT_01013a48, 3, 0, 0, 0);
 }
 
@@ -27327,7 +27327,7 @@ extern char DAT_00e55550;
 extern char DAT_01013a90;
 extern char DAT_0113e3c4;
 }
-void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_4() {
+void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_10() {
     f3_00d519a0::DAT_0113e3f4.FUN_009b08a0(&f3_00d519a0::DAT_00e55550, &f3_00d519a0::DAT_0113e3c4, 0, 0, 0, 0, 0, &f3_00d519a0::DAT_01013a90, 2, 0, 0, 0);
 }
 
@@ -27351,7 +27351,7 @@ extern const MemberInfo DAT_0101ac90[];
 extern const Defaults DAT_00e67bf0;
 }
 
-void __cdecl InitHkClass_hkTwistLimitConstraintAtom_4()
+void __cdecl InitHkClass_hkTwistLimitConstraintAtom_11()
 {
     using namespace f3m_00d55ad0;
     DAT_0114233c.FUN_009b08a0(f3m_00d43ee0::DAT_00e55454, &DAT_0114206c, 0, 0, 0,
@@ -27370,7 +27370,7 @@ extern char DAT_00e55574;
 extern char DAT_01013ac0;
 extern char DAT_0113e3c4;
 }
-void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_4() {
+void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_10() {
     f3_00d519d0::DAT_0113e424.FUN_009b08a0(&f3_00d519d0::DAT_00e55574, &f3_00d519d0::DAT_0113e3c4, 0, 0, 0, 0, 0, &f3_00d519d0::DAT_01013ac0, 2, 0, 0, 0);
 }
 
@@ -27385,7 +27385,7 @@ extern const int DAT_010199e8;
 extern InitObj_0114143c DAT_0114143c;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_5()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_16()
 {
     f3m_00d54ba0::DAT_0114143c.FUN_009b08a0(&f3m_00d54ba0::DAT_00e44d94, 0, 0, 0, 0, 0, 0, &f3m_00d54ba0::DAT_010199e8, 9, 0, 0, 0);
 }
@@ -27401,7 +27401,7 @@ extern char DAT_00e555c0;
 extern char DAT_01013af0;
 extern char DAT_0113e3c4;
 }
-void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_4() {
+void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_10() {
     f3_00d51a30::DAT_0113e484.FUN_009b08a0(&f3_00d51a30::DAT_00e555c0, &f3_00d51a30::DAT_0113e3c4, 0, 0, 0, 0, 0, &f3_00d51a30::DAT_01013af0, 1, 0, 0, 0);
 }
 
@@ -27416,7 +27416,7 @@ extern char DAT_00e5560c;
 extern char DAT_01013b08;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkAction_4() {
+void __cdecl InitHkClass_hkAction_10() {
     f3_00d51a60::DAT_0113e4b4.FUN_009b08a0(&f3_00d51a60::DAT_00e5560c, &f3_00d51a60::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d51a60::DAT_01013b08, 4, 0, 0, 0);
 }
 
@@ -27431,7 +27431,7 @@ extern const int DAT_01019ac0;
 extern InitObj_0114146c DAT_0114146c;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_5()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_16()
 {
     f3m_00d54bd0::DAT_0114146c.FUN_009b08a0(&f3m_00d54bd0::DAT_00e44db0, 0, 0, 0, 0, 0, 0, &f3m_00d54bd0::DAT_01019ac0, 8, 0, 0, 0);
 }
@@ -27447,7 +27447,7 @@ extern char DAT_00e55618;
 extern char DAT_01013b68;
 extern char DAT_0113e4b4;
 }
-void __cdecl InitHkClass_hkArrayAction_4() {
+void __cdecl InitHkClass_hkArrayAction_10() {
     f3_00d51a90::DAT_0113e4e4.FUN_009b08a0(&f3_00d51a90::DAT_00e55618, &f3_00d51a90::DAT_0113e4b4, 0, 0, 0, 0, 0, &f3_00d51a90::DAT_01013b68, 1, 0, 0, 0);
 }
 
@@ -27462,7 +27462,7 @@ extern char DAT_00e55628;
 extern char DAT_01013b80;
 extern char DAT_0113e4b4;
 }
-void __cdecl InitHkClass_hkBinaryAction_4() {
+void __cdecl InitHkClass_hkBinaryAction_10() {
     f3_00d51ac0::DAT_0113e514.FUN_009b08a0(&f3_00d51ac0::DAT_00e55628, &f3_00d51ac0::DAT_0113e4b4, 0, 0, 0, 0, 0, &f3_00d51ac0::DAT_01013b80, 2, 0, 0, 0);
 }
 
@@ -27477,7 +27477,7 @@ extern char DAT_00e55638;
 extern char DAT_01013bb0;
 extern char DAT_0113e4b4;
 }
-void __cdecl InitHkClass_hkUnaryAction_4() {
+void __cdecl InitHkClass_hkUnaryAction_10() {
     f3_00d51af0::DAT_0113e544.FUN_009b08a0(&f3_00d51af0::DAT_00e55638, &f3_00d51af0::DAT_0113e4b4, 0, 0, 0, 0, 0, &f3_00d51af0::DAT_01013bb0, 1, 0, 0, 0);
 }
 
@@ -27492,7 +27492,7 @@ extern const int DAT_01019b80;
 extern InitObj_0114149c DAT_0114149c;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_5()
+void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_16()
 {
     f3m_00d54c00::DAT_0114149c.FUN_009b08a0(&f3m_00d54c00::DAT_00e44dc8, 0, 0, 0, 0, 0, 0, &f3m_00d54c00::DAT_01019b80, 7, 0, 0, 0);
 }
@@ -27508,7 +27508,7 @@ extern char DAT_00e55648;
 extern char DAT_00e663f8;
 extern char DAT_01017028;
 }
-void __cdecl InitHkClass_hkMaterial_4() {
+void __cdecl InitHkClass_hkMaterial_10() {
     f3_00d51b30::DAT_0113e574.FUN_009b08a0(&f3_00d51b30::DAT_00e55648, 0, 0, 0, 0, &f3_00d51b30::DAT_00e663f8, 1, &f3_00d51b30::DAT_01017028, 3, 0, 0, 0);
 }
 
@@ -27523,7 +27523,7 @@ extern char DAT_00e556c0;
 extern char DAT_01013ce0;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkBallAndSocketConstraintData_4() {
+void __cdecl InitHkClass_hkBallAndSocketConstraintData_10() {
     f3_00d51c90::DAT_0113e6c4.FUN_009b08a0(&f3_00d51c90::DAT_00e556c0, &f3_00d51c90::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d51c90::DAT_01013ce0, 1, 0, 0, 0);
 }
 
@@ -27538,7 +27538,7 @@ extern char DAT_00e556e0;
 extern char DAT_00e66550;
 extern char DAT_01013d00;
 }
-void __cdecl InitHkClass_hkHingeConstraintDataAtoms_4() {
+void __cdecl InitHkClass_hkHingeConstraintDataAtoms_10() {
     f3_00d51cc0::DAT_0113e6f4.FUN_009b08a0(&f3_00d51cc0::DAT_00e556e0, 0, 0, 0, 0, &f3_00d51cc0::DAT_00e66550, 1, &f3_00d51cc0::DAT_01013d00, 3, 0, 0, 0);
 }
 
@@ -27553,7 +27553,7 @@ extern char DAT_00e556fc;
 extern char DAT_01013d48;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkHingeConstraintData_4() {
+void __cdecl InitHkClass_hkHingeConstraintData_10() {
     f3_00d51cf0::DAT_0113e724.FUN_009b08a0(&f3_00d51cf0::DAT_00e556fc, &f3_00d51cf0::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d51cf0::DAT_01013d48, 1, 0, 0, 0);
 }
 
@@ -27568,7 +27568,7 @@ extern char DAT_00e55738;
 extern char DAT_01013df0;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkLimitedHingeConstraintData_4() {
+void __cdecl InitHkClass_hkLimitedHingeConstraintData_10() {
     f3_00d51d50::DAT_0113e784.FUN_009b08a0(&f3_00d51d50::DAT_00e55738, &f3_00d51d50::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d51d50::DAT_01013df0, 1, 0, 0, 0);
 }
 
@@ -27583,7 +27583,7 @@ extern char DAT_00e55758;
 extern char DAT_01013e08;
 extern char DAT_0113e7e4;
 }
-void __cdecl InitHkClass_hkLinearParametricCurve_4() {
+void __cdecl InitHkClass_hkLinearParametricCurve_10() {
     f3_00d51d80::DAT_0113e7b4.FUN_009b08a0(&f3_00d51d80::DAT_00e55758, &f3_00d51d80::DAT_0113e7e4, 0, 0, 0, 0, 0, &f3_00d51d80::DAT_01013e08, 5, 0, 0, 0);
 }
 
@@ -27598,7 +27598,7 @@ extern const int DAT_01019d48;
 extern InitObj_011414fc DAT_011414fc;
 }
 
-void __cdecl InitHkClass_hkxSkinBinding_5()
+void __cdecl InitHkClass_hkxSkinBinding_16()
 {
     f3m_00d54c60::DAT_011414fc.FUN_009b08a0(&f3m_00d54c60::DAT_00e44e00, 0, 0, 0, 0, 0, 0, &f3m_00d54c60::DAT_01019d48, 4, 0, 0, 0);
 }
@@ -27614,7 +27614,7 @@ extern char DAT_00e557c4;
 extern char DAT_01013eb4;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkPointToPlaneConstraintData_4() {
+void __cdecl InitHkClass_hkPointToPlaneConstraintData_10() {
     f3_00d51e50::DAT_0113e874.FUN_009b08a0(&f3_00d51e50::DAT_00e557c4, &f3_00d51e50::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d51e50::DAT_01013eb4, 1, 0, 0, 0);
 }
 
@@ -27629,7 +27629,7 @@ extern char DAT_00e557e4;
 extern char DAT_00e665dc;
 extern char DAT_01013ed0;
 }
-void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_4() {
+void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_10() {
     f3_00d51e80::DAT_0113e8a4.FUN_009b08a0(&f3_00d51e80::DAT_00e557e4, 0, 0, 0, 0, &f3_00d51e80::DAT_00e665dc, 1, &f3_00d51e80::DAT_01013ed0, 7, 0, 0, 0);
 }
 
@@ -27644,7 +27644,7 @@ extern char DAT_00e55804;
 extern char DAT_01013f78;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkPrismaticConstraintData_4() {
+void __cdecl InitHkClass_hkPrismaticConstraintData_10() {
     f3_00d51eb0::DAT_0113e8d4.FUN_009b08a0(&f3_00d51eb0::DAT_00e55804, &f3_00d51eb0::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d51eb0::DAT_01013f78, 1, 0, 0, 0);
 }
 
@@ -27659,7 +27659,7 @@ extern const int DAT_01019da8;
 extern InitObj_0114152c DAT_0114152c;
 }
 
-void __cdecl InitHkClass_hkPackfileHeader_5()
+void __cdecl InitHkClass_hkPackfileHeader_16()
 {
     f3m_00d54c90::DAT_0114152c.FUN_009b08a0(&f3m_00d54c90::DAT_00e44e10, 0, 0, 0, 0, 0, 0, &f3m_00d54c90::DAT_01019da8, 11, 0, 0, 0);
 }
@@ -27675,7 +27675,7 @@ extern char DAT_00e5587c;
 extern char DAT_01013fc0;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkStiffSpringConstraintData_4() {
+void __cdecl InitHkClass_hkStiffSpringConstraintData_10() {
     f3_00d51f10::DAT_0113e934.FUN_009b08a0(&f3_00d51f10::DAT_00e5587c, &f3_00d51f10::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d51f10::DAT_01013fc0, 1, 0, 0, 0);
 }
 
@@ -27690,7 +27690,7 @@ extern char DAT_00e55898;
 extern char DAT_00e66610;
 extern char DAT_01013fe0;
 }
-void __cdecl InitHkClass_hkWheelConstraintDataAtoms_4() {
+void __cdecl InitHkClass_hkWheelConstraintDataAtoms_10() {
     f3_00d51f40::DAT_0113e964.FUN_009b08a0(&f3_00d51f40::DAT_00e55898, 0, 0, 0, 0, &f3_00d51f40::DAT_00e66610, 1, &f3_00d51f40::DAT_01013fe0, 7, 0, 0, 0);
 }
 
@@ -27705,7 +27705,7 @@ extern const int DAT_01019eb0;
 extern InitObj_0114155c DAT_0114155c;
 }
 
-void __cdecl InitHkClass_hkPackfileSectionHeader_5()
+void __cdecl InitHkClass_hkPackfileSectionHeader_16()
 {
     f3m_00d54cc0::DAT_0114155c.FUN_009b08a0(&f3m_00d54cc0::DAT_00e44e24, 0, 0, 0, 0, 0, 0, &f3m_00d54cc0::DAT_01019eb0, 9, 0, 0, 0);
 }
@@ -27721,7 +27721,7 @@ extern char DAT_00e558b4;
 extern char DAT_01014088;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkWheelConstraintData_4() {
+void __cdecl InitHkClass_hkWheelConstraintData_10() {
     f3_00d51f70::DAT_0113e994.FUN_009b08a0(&f3_00d51f70::DAT_00e558b4, &f3_00d51f70::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d51f70::DAT_01014088, 3, 0, 0, 0);
 }
 
@@ -27736,7 +27736,7 @@ extern char DAT_00e558cc;
 extern char DAT_010140d0;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkBreakableConstraintData_4() {
+void __cdecl InitHkClass_hkBreakableConstraintData_10() {
     f3_00d51fa0::DAT_0113e9c4.FUN_009b08a0(&f3_00d51fa0::DAT_00e558cc, &f3_00d51fa0::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d51fa0::DAT_010140d0, 9, 0, 0, 0);
 }
 
@@ -27751,7 +27751,7 @@ extern char DAT_00e55900;
 extern char DAT_010141a8;
 extern char DAT_0113e664;
 }
-void __cdecl InitHkClass_hkConstraintChainInstance_4() {
+void __cdecl InitHkClass_hkConstraintChainInstance_10() {
     f3_00d52000::DAT_0113ea24.FUN_009b08a0(&f3_00d52000::DAT_00e55900, &f3_00d52000::DAT_0113e664, 0, 0, 0, 0, 0, &f3_00d52000::DAT_010141a8, 2, 0, 0, 0);
 }
 
@@ -27766,7 +27766,7 @@ extern const int DAT_01019f88;
 extern InitObj_0114158c DAT_0114158c;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_5()
+void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_16()
 {
     f3m_00d54cf0::DAT_0114158c.FUN_009b08a0(&f3m_00d54cf0::DAT_00e31bf0, 0, 0, 0, 0, 0, 0, &f3m_00d54cf0::DAT_01019f88, 3, 0, 0, 0);
 }
@@ -27782,7 +27782,7 @@ extern char DAT_00e5591c;
 extern char DAT_010141d8;
 extern char DAT_0113e4b4;
 }
-void __cdecl InitHkClass_hkConstraintChainInstanceAction_4() {
+void __cdecl InitHkClass_hkConstraintChainInstanceAction_10() {
     f3_00d52030::DAT_0113ea54.FUN_009b08a0(&f3_00d52030::DAT_00e5591c, &f3_00d52030::DAT_0113e4b4, 0, 0, 0, 0, 0, &f3_00d52030::DAT_010141d8, 1, 0, 0, 0);
 }
 
@@ -27807,7 +27807,7 @@ extern const EnumInfo DAT_00e67d30[];
 extern const MemberInfo DAT_0101b1c0[];
 }
 
-void __cdecl InitHkClass_hkConstraintData_5()
+void __cdecl InitHkClass_hkConstraintData_11()
 {
     using namespace f3m_00d55ec0;
     DAT_011426fc.FUN_009b08a0(DAT_00e55670, &DAT_01140bfc, 0, 0, 0,
@@ -27826,7 +27826,7 @@ extern char DAT_00e55960;
 extern char DAT_01014220;
 extern char DAT_0113e9f4;
 }
-void __cdecl InitHkClass_hkBallSocketChainData_4() {
+void __cdecl InitHkClass_hkBallSocketChainData_10() {
     f3_00d52090::DAT_0113eab4.FUN_009b08a0(&f3_00d52090::DAT_00e55960, &f3_00d52090::DAT_0113e9f4, 0, 0, 0, 0, 0, &f3_00d52090::DAT_01014220, 6, 0, 0, 0);
 }
 
@@ -27841,7 +27841,7 @@ extern const int DAT_01019fd0;
 extern InitObj_011415bc DAT_011415bc;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainer_5()
+void __cdecl InitHkClass_hkRootLevelContainer_16()
 {
     f3m_00d54d20::DAT_011415bc.FUN_009b08a0(&f3m_00d54d20::DAT_00e31c14, 0, 0, 0, 0, 0, 0, &f3m_00d54d20::DAT_01019fd0, 1, 0, 0, 0);
 }
@@ -27857,7 +27857,7 @@ extern char DAT_00e55978;
 extern char DAT_00e6663c;
 extern char DAT_010142b0;
 }
-void __cdecl InitHkClass_hkHingeLimitsDataAtoms_4() {
+void __cdecl InitHkClass_hkHingeLimitsDataAtoms_10() {
     f3_00d520c0::DAT_0113eae4.FUN_009b08a0(&f3_00d520c0::DAT_00e55978, 0, 0, 0, 0, &f3_00d520c0::DAT_00e6663c, 1, &f3_00d520c0::DAT_010142b0, 3, 0, 0, 0);
 }
 
@@ -27872,7 +27872,7 @@ extern char DAT_00e55990;
 extern char DAT_010142f8;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkHingeLimitsData_4() {
+void __cdecl InitHkClass_hkHingeLimitsData_10() {
     f3_00d520f0::DAT_0113eb14.FUN_009b08a0(&f3_00d520f0::DAT_00e55990, &f3_00d520f0::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d520f0::DAT_010142f8, 1, 0, 0, 0);
 }
 
@@ -27887,7 +27887,7 @@ extern const int DAT_01019fe8;
 extern InitObj_011415ec DAT_011415ec;
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_5()
+void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_6()
 {
     f3m_00d54d50::DAT_011415ec.FUN_009b08a0(&f3m_00d54d50::DAT_00e6015c, 0, 0, 0, 0, 0, 0, &f3m_00d54d50::DAT_01019fe8, 3, 0, 0, 0);
 }
@@ -27903,7 +27903,7 @@ extern char DAT_00e55a34;
 extern char DAT_010144c0;
 extern char DAT_0113e9f4;
 }
-void __cdecl InitHkClass_hkStiffSpringChainData_4() {
+void __cdecl InitHkClass_hkStiffSpringChainData_10() {
     f3_00d521b0::DAT_0113ebd4.FUN_009b08a0(&f3_00d521b0::DAT_00e55a34, &f3_00d521b0::DAT_0113e9f4, 0, 0, 0, 0, 0, &f3_00d521b0::DAT_010144c0, 5, 0, 0, 0);
 }
 
@@ -27918,7 +27918,7 @@ extern char DAT_00e55a4c;
 extern char DAT_01014538;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkGenericConstraintData_4() {
+void __cdecl InitHkClass_hkGenericConstraintData_10() {
     f3_00d521e0::DAT_0113ec04.FUN_009b08a0(&f3_00d521e0::DAT_00e55a4c, &f3_00d521e0::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d521e0::DAT_01014538, 2, 0, 0, 0);
 }
 
@@ -27933,7 +27933,7 @@ extern char DAT_00e55ab0;
 extern char DAT_010145e0;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkMalleableConstraintData_4() {
+void __cdecl InitHkClass_hkMalleableConstraintData_10() {
     f3_00d52240::DAT_0113ec64.FUN_009b08a0(&f3_00d52240::DAT_00e55ab0, &f3_00d52240::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d52240::DAT_010145e0, 3, 0, 0, 0);
 }
 
@@ -27948,7 +27948,7 @@ extern const int DAT_0101a030;
 extern InitObj_0114161c DAT_0114161c;
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArray_5()
+void __cdecl InitHkClass_hkVersioningExceptionsArray_6()
 {
     f3m_00d54d80::DAT_0114161c.FUN_009b08a0(&f3m_00d54d80::DAT_00e6018c, 0, 0, 0, 0, 0, 0, &f3m_00d54d80::DAT_0101a030, 1, 0, 0, 0);
 }
@@ -27964,7 +27964,7 @@ extern char DAT_00e55b1c;
 extern char DAT_01014660;
 extern char DAT_0113ecc4;
 }
-void __cdecl InitHkClass_hkPositionConstraintMotor_4() {
+void __cdecl InitHkClass_hkPositionConstraintMotor_10() {
     f3_00d522e0::DAT_0113ecf4.FUN_009b08a0(&f3_00d522e0::DAT_00e55b1c, &f3_00d522e0::DAT_0113ecc4, 0, 0, 0, 0, 0, &f3_00d522e0::DAT_01014660, 4, 0, 0, 0);
 }
 
@@ -27979,7 +27979,7 @@ extern char DAT_00e55b38;
 extern char DAT_010146c0;
 extern char DAT_0113ecc4;
 }
-void __cdecl InitHkClass_hkSpringDamperConstraintMotor_4() {
+void __cdecl InitHkClass_hkSpringDamperConstraintMotor_10() {
     f3_00d52310::DAT_0113ed24.FUN_009b08a0(&f3_00d52310::DAT_00e55b38, &f3_00d52310::DAT_0113ecc4, 0, 0, 0, 0, 0, &f3_00d52310::DAT_010146c0, 2, 0, 0, 0);
 }
 
@@ -28004,7 +28004,7 @@ extern const EnumInfo DAT_00e67d8c[];
 extern const MemberInfo DAT_0101e438[];
 }
 
-void __cdecl InitHkClass_hkConstraintInstance_5()
+void __cdecl InitHkClass_hkConstraintInstance_11()
 {
     using namespace f3m_00d55f30;
     DAT_0114275c.FUN_009b08a0(DAT_00e55684, &DAT_01140bfc, 0, 0, 0,
@@ -28023,7 +28023,7 @@ extern const int DAT_0101a090;
 extern InitObj_0114167c DAT_0114167c;
 }
 
-void __cdecl InitHkClass_hkCdBody_5()
+void __cdecl InitHkClass_hkCdBody_11()
 {
     f3m_00d54de0::DAT_0114167c.FUN_009b08a0(&f3m_00d54de0::DAT_00e54c64, 0, 0, 0, 0, 0, 0, &f3m_00d54de0::DAT_0101a090, 4, 0, 0, 0);
 }
@@ -28039,7 +28039,7 @@ extern char DAT_00e55b58;
 extern char DAT_010146f0;
 extern char DAT_0113ecc4;
 }
-void __cdecl InitHkClass_hkVelocityConstraintMotor_4() {
+void __cdecl InitHkClass_hkVelocityConstraintMotor_10() {
     f3_00d52340::DAT_0113ed54.FUN_009b08a0(&f3_00d52340::DAT_00e55b58, &f3_00d52340::DAT_0113ecc4, 0, 0, 0, 0, 0, &f3_00d52340::DAT_010146f0, 3, 0, 0, 0);
 }
 
@@ -28054,7 +28054,7 @@ extern char DAT_00e55b90;
 extern char DAT_01014768;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkPulleyConstraintData_4() {
+void __cdecl InitHkClass_hkPulleyConstraintData_10() {
     f3_00d523a0::DAT_0113edb4.FUN_009b08a0(&f3_00d523a0::DAT_00e55b90, &f3_00d523a0::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d523a0::DAT_01014768, 1, 0, 0, 0);
 }
 
@@ -28069,7 +28069,7 @@ extern char DAT_00e55c38;
 extern char DAT_00e66724;
 extern char DAT_0113ee14;
 }
-void __cdecl InitHkClass_hkRigidBodyDeactivator_4() {
+void __cdecl InitHkClass_hkRigidBodyDeactivator_10() {
     f3_00d52490::DAT_0113eea4.FUN_009b08a0(&f3_00d52490::DAT_00e55c38, &f3_00d52490::DAT_0113ee14, 0, 0, 0, &f3_00d52490::DAT_00e66724, 1, 0, 0, 0, 0, 0);
 }
 
@@ -28084,7 +28084,7 @@ extern char DAT_00e55c74;
 extern char DAT_01014930;
 extern char DAT_0113eea4;
 }
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_4() {
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_10() {
     f3_00d524f0::DAT_0113ef04.FUN_009b08a0(&f3_00d524f0::DAT_00e55c74, &f3_00d524f0::DAT_0113eea4, 0, 0, 0, 0, 0, &f3_00d524f0::DAT_01014930, 7, 0, 0, 0);
 }
 
@@ -28099,7 +28099,7 @@ extern char DAT_00e55cc0;
 extern char DAT_010149dc;
 extern char DAT_0113ef34;
 }
-void __cdecl InitHkClass_hkKeyframedRigidMotion_3() {
+void __cdecl InitHkClass_hkKeyframedRigidMotion_10() {
     f3_00d525c0::DAT_0113efc4.FUN_009b08a0(&f3_00d525c0::DAT_00e55cc0, &f3_00d525c0::DAT_0113ef34, 0, 0, 0, 0, 0, &f3_00d525c0::DAT_010149dc, 2, 0, 0, 0);
 }
 
@@ -28114,7 +28114,7 @@ extern char DAT_00e55d3c;
 extern char DAT_01014a0c;
 extern char DAT_0113f144;
 }
-void __cdecl InitHkClass_hkAabbPhantom_5() {
+void __cdecl InitHkClass_hkAabbPhantom_10() {
     f3_00d526e0::DAT_0113f0e4.FUN_009b08a0(&f3_00d526e0::DAT_00e55d3c, &f3_00d526e0::DAT_0113f144, 0, 0, 0, 0, 0, &f3_00d526e0::DAT_01014a0c, 2, 0, 0, 0);
 }
 
@@ -28129,7 +28129,7 @@ extern const int DAT_01140bfc;
 extern InitObj_0114176c DAT_0114176c;
 }
 
-void __cdecl InitHkClass_hkCollisionFilter_5()
+void __cdecl InitHkClass_hkCollisionFilter_11()
 {
     f3m_00d54ed0::DAT_0114176c.FUN_009b08a0(&f3m_00d54ed0::DAT_00e54cd0, &f3m_00d54ed0::DAT_01140bfc, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -28145,7 +28145,7 @@ extern char DAT_00e55d4c;
 extern char DAT_01014a3c;
 extern char DAT_0113f174;
 }
-void __cdecl InitHkClass_hkCachingShapePhantom_5() {
+void __cdecl InitHkClass_hkCachingShapePhantom_10() {
     f3_00d52710::DAT_0113f114.FUN_009b08a0(&f3_00d52710::DAT_00e55d4c, &f3_00d52710::DAT_0113f174, 0, 0, 0, 0, 0, &f3_00d52710::DAT_01014a3c, 1, 0, 0, 0);
 }
 
@@ -28160,7 +28160,7 @@ extern char DAT_00e55d64;
 extern char DAT_01014a54;
 extern char DAT_0113f234;
 }
-void __cdecl InitHkClass_hkPhantom_5() {
+void __cdecl InitHkClass_hkPhantom_10() {
     f3_00d52740::DAT_0113f144.FUN_009b08a0(&f3_00d52740::DAT_00e55d64, &f3_00d52740::DAT_0113f234, 0, 0, 0, 0, 0, &f3_00d52740::DAT_01014a54, 2, 0, 0, 0);
 }
 
@@ -28175,7 +28175,7 @@ extern char DAT_00e55d70;
 extern char DAT_01014a84;
 extern char DAT_0113f144;
 }
-void __cdecl InitHkClass_hkShapePhantom_5() {
+void __cdecl InitHkClass_hkShapePhantom_10() {
     f3_00d52770::DAT_0113f174.FUN_009b08a0(&f3_00d52770::DAT_00e55d70, &f3_00d52770::DAT_0113f144, 0, 0, 0, 0, 0, &f3_00d52770::DAT_01014a84, 1, 0, 0, 0);
 }
 
@@ -28190,7 +28190,7 @@ extern const int DAT_0114176c;
 extern InitObj_0114182c DAT_0114182c;
 }
 
-void __cdecl InitHkClass_hkNullCollisionFilter_5()
+void __cdecl InitHkClass_hkNullCollisionFilter_11()
 {
     f3m_00d54f90::DAT_0114182c.FUN_009b08a0(&f3m_00d54f90::DAT_00e54d54, &f3m_00d54f90::DAT_0114176c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -28206,7 +28206,7 @@ extern char DAT_00e55d80;
 extern char DAT_01014a9c;
 extern char DAT_0113f174;
 }
-void __cdecl InitHkClass_hkSimpleShapePhantom_5() {
+void __cdecl InitHkClass_hkSimpleShapePhantom_10() {
     f3_00d527a0::DAT_0113f1a4.FUN_009b08a0(&f3_00d527a0::DAT_00e55d80, &f3_00d527a0::DAT_0113f174, 0, 0, 0, 0, 0, &f3_00d527a0::DAT_01014a9c, 1, 0, 0, 0);
 }
 
@@ -28221,7 +28221,7 @@ extern char DAT_00e55de4;
 extern char DAT_01014c00;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkWorldMemoryWatchDog_5() {
+void __cdecl InitHkClass_hkWorldMemoryWatchDog_10() {
     f3_00d528a0::DAT_0113f264.FUN_009b08a0(&f3_00d528a0::DAT_00e55de4, &f3_00d528a0::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d528a0::DAT_01014c00, 1, 0, 0, 0);
 }
 
@@ -28236,7 +28236,7 @@ extern const int DAT_0101a210;
 extern InitObj_0114191c DAT_0114191c;
 }
 
-void __cdecl InitHkClass_hkShapeRayCastInput_4()
+void __cdecl InitHkClass_hkShapeRayCastInput_11()
 {
     f3m_00d55080::DAT_0114191c.FUN_009b08a0(&f3m_00d55080::DAT_00e54dbc, 0, 0, 0, 0, 0, 0, &f3m_00d55080::DAT_0101a210, 4, 0, 0, 0);
 }
@@ -28252,7 +28252,7 @@ extern char DAT_00e55e0c;
 extern char DAT_01014c18;
 extern char DAT_0113d494;
 }
-void __cdecl InitHkClass_hkLinkedCollidable_5() {
+void __cdecl InitHkClass_hkLinkedCollidable_10() {
     f3_00d528d0::DAT_0113f294.FUN_009b08a0(&f3_00d528d0::DAT_00e55e0c, &f3_00d528d0::DAT_0113d494, 0, 0, 0, 0, 0, &f3_00d528d0::DAT_01014c18, 1, 0, 0, 0);
 }
 
@@ -28267,7 +28267,7 @@ extern char DAT_00e55e34;
 extern char DAT_01014c48;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkConvexPieceStreamData_5() {
+void __cdecl InitHkClass_hkConvexPieceStreamData_10() {
     f3_00d52930::DAT_0113f2f4.FUN_009b08a0(&f3_00d52930::DAT_00e55e34, &f3_00d52930::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d52930::DAT_01014c48, 3, 0, 0, 0);
 }
 
@@ -28282,7 +28282,7 @@ extern char DAT_00e55e7c;
 extern char DAT_01014ca8;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkMoppCode_5() {
+void __cdecl InitHkClass_hkMoppCode_10() {
     f3_00d52990::DAT_0113f354.FUN_009b08a0(&f3_00d52990::DAT_00e55e7c, &f3_00d52990::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d52990::DAT_01014ca8, 2, 0, 0, 0);
 }
 
@@ -28297,7 +28297,7 @@ extern const int DAT_0101a3f0;
 extern InitObj_01141b2c DAT_01141b2c;
 }
 
-void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_5()
+void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_11()
 {
     f3m_00d55290::DAT_01141b2c.FUN_009b08a0(&f3m_00d55290::DAT_00e54e88, 0, 0, 0, 0, 0, 0, &f3m_00d55290::DAT_0101a3f0, 3, 0, 0, 0);
 }
@@ -28313,7 +28313,7 @@ extern char DAT_00e55820;
 extern char DAT_00e66a14;
 extern char DAT_01014ce0;
 }
-void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_5() {
+void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_10() {
     f3_00d529c0::DAT_0113f384.FUN_009b08a0(&f3_00d529c0::DAT_00e55820, 0, 0, 0, 0, &f3_00d529c0::DAT_00e66a14, 1, &f3_00d529c0::DAT_01014ce0, 7, 0, 0, 0);
 }
 
@@ -28328,7 +28328,7 @@ extern char DAT_00e559dc;
 extern char DAT_00e66a40;
 extern char DAT_01014da8;
 }
-void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_5() {
+void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_10() {
     f3_00d52a20::DAT_0113f3e4.FUN_009b08a0(&f3_00d52a20::DAT_00e559dc, 0, 0, 0, 0, &f3_00d52a20::DAT_00e66a40, 1, &f3_00d52a20::DAT_01014da8, 4, 0, 0, 0);
 }
 
@@ -28343,7 +28343,7 @@ extern InitObj_01141bbc DAT_01141bbc;
 extern const int DAT_01141cdc;
 }
 
-void __cdecl InitHkClass_hkFastMeshShape_5()
+void __cdecl InitHkClass_hkFastMeshShape_11()
 {
     f3m_00d55330::DAT_01141bbc.FUN_009b08a0(&f3m_00d55330::DAT_00e54f4c, &f3m_00d55330::DAT_01141cdc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -28359,7 +28359,7 @@ extern char DAT_00e559f8;
 extern char DAT_01014e08;
 extern char DAT_0113e604;
 }
-void __cdecl InitHkClass_hkRagdollLimitsData_5() {
+void __cdecl InitHkClass_hkRagdollLimitsData_10() {
     f3_00d52a50::DAT_0113f414.FUN_009b08a0(&f3_00d52a50::DAT_00e559f8, &f3_00d52a50::DAT_0113e604, 0, 0, 0, 0, 0, &f3_00d52a50::DAT_01014e08, 1, 0, 0, 0);
 }
 
@@ -28374,7 +28374,7 @@ extern char DAT_00e55e88;
 extern char DAT_01014e20;
 extern char DAT_0113e514;
 }
-void __cdecl InitHkClass_hkAngularDashpotAction_5() {
+void __cdecl InitHkClass_hkAngularDashpotAction_10() {
     f3_00d52a80::DAT_0113f444.FUN_009b08a0(&f3_00d52a80::DAT_00e55e88, &f3_00d52a80::DAT_0113e514, 0, 0, 0, 0, 0, &f3_00d52a80::DAT_01014e20, 3, 0, 0, 0);
 }
 
@@ -28389,7 +28389,7 @@ extern char DAT_00e55ea0;
 extern char DAT_01014e68;
 extern char DAT_0113e514;
 }
-void __cdecl InitHkClass_hkDashpotAction_5() {
+void __cdecl InitHkClass_hkDashpotAction_10() {
     f3_00d52ab0::DAT_0113f474.FUN_009b08a0(&f3_00d52ab0::DAT_00e55ea0, &f3_00d52ab0::DAT_0113e514, 0, 0, 0, 0, 0, &f3_00d52ab0::DAT_01014e68, 4, 0, 0, 0);
 }
 
@@ -28404,7 +28404,7 @@ extern const int DAT_0114188c;
 extern InitObj_01141bec DAT_01141bec;
 }
 
-void __cdecl InitHkClass_hkHeightFieldShape_5()
+void __cdecl InitHkClass_hkHeightFieldShape_11()
 {
     f3m_00d55360::DAT_01141bec.FUN_009b08a0(&f3m_00d55360::DAT_00e54f5c, &f3m_00d55360::DAT_0114188c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -28420,7 +28420,7 @@ extern char DAT_00e55eb0;
 extern char DAT_01014ec8;
 extern char DAT_0113e544;
 }
-void __cdecl InitHkClass_hkMotorAction_5() {
+void __cdecl InitHkClass_hkMotorAction_10() {
     f3_00d52ae0::DAT_0113f4a4.FUN_009b08a0(&f3_00d52ae0::DAT_00e55eb0, &f3_00d52ae0::DAT_0113e544, 0, 0, 0, 0, 0, &f3_00d52ae0::DAT_01014ec8, 4, 0, 0, 0);
 }
 
@@ -28435,7 +28435,7 @@ extern char DAT_00e55ec0;
 extern char DAT_01014f28;
 extern char DAT_0113e544;
 }
-void __cdecl InitHkClass_hkReorientAction_5() {
+void __cdecl InitHkClass_hkReorientAction_10() {
     f3_00d52b10::DAT_0113f4d4.FUN_009b08a0(&f3_00d52b10::DAT_00e55ec0, &f3_00d52b10::DAT_0113e544, 0, 0, 0, 0, 0, &f3_00d52b10::DAT_01014f28, 4, 0, 0, 0);
 }
 
@@ -28450,7 +28450,7 @@ extern char DAT_00e55ed4;
 extern char DAT_01014f88;
 extern char DAT_0113e514;
 }
-void __cdecl InitHkClass_hkSpringAction_5() {
+void __cdecl InitHkClass_hkSpringAction_10() {
     f3_00d52b40::DAT_0113f504.FUN_009b08a0(&f3_00d52b40::DAT_00e55ed4, &f3_00d52b40::DAT_0113e514, 0, 0, 0, 0, 0, &f3_00d52b40::DAT_01014f88, 8, 0, 0, 0);
 }
 
@@ -28465,7 +28465,7 @@ extern const int DAT_0101a548;
 extern InitObj_01141c1c DAT_01141c1c;
 }
 
-void __cdecl InitHkClass_hkListShapeChildInfo_5()
+void __cdecl InitHkClass_hkListShapeChildInfo_11()
 {
     f3m_00d55390::DAT_01141c1c.FUN_009b08a0(&f3m_00d55390::DAT_00e54f70, 0, 0, 0, 0, 0, 0, &f3m_00d55390::DAT_0101a548, 2, 0, 0, 0);
 }
@@ -28481,7 +28481,7 @@ extern char DAT_00e55efc;
 extern char DAT_01015210;
 extern char DAT_0113d554;
 }
-void __cdecl InitHkClass_hkConstrainedSystemFilter_5() {
+void __cdecl InitHkClass_hkConstrainedSystemFilter_10() {
     f3_00d52ba0::DAT_0113f564.FUN_009b08a0(&f3_00d52ba0::DAT_00e55efc, &f3_00d52ba0::DAT_0113d554, 0, 0, 1, 0, 0, &f3_00d52ba0::DAT_01015210, 1, 0, 0, 0);
 }
 
@@ -28496,7 +28496,7 @@ extern char DAT_00e55f18;
 extern char DAT_01015228;
 extern char DAT_0113d554;
 }
-void __cdecl InitHkClass_hkDisableEntityCollisionFilter_5() {
+void __cdecl InitHkClass_hkDisableEntityCollisionFilter_10() {
     f3_00d52bd0::DAT_0113f594.FUN_009b08a0(&f3_00d52bd0::DAT_00e55f18, &f3_00d52bd0::DAT_0113d554, 0, 0, 1, 0, 0, &f3_00d52bd0::DAT_01015228, 1, 0, 0, 0);
 }
 
@@ -28511,7 +28511,7 @@ extern const int DAT_0101a590;
 extern InitObj_01141c7c DAT_01141c7c;
 }
 
-void __cdecl InitHkClass_hkMeshMaterial_5()
+void __cdecl InitHkClass_hkMeshMaterial_11()
 {
     f3m_00d553f0::DAT_01141c7c.FUN_009b08a0(&f3m_00d553f0::DAT_00e54f94, 0, 0, 0, 0, 0, 0, &f3m_00d553f0::DAT_0101a590, 1, 0, 0, 0);
 }
@@ -28527,7 +28527,7 @@ extern char DAT_00e55f38;
 extern char DAT_01015240;
 extern char DAT_0113d554;
 }
-void __cdecl InitHkClass_hkGroupCollisionFilter_5() {
+void __cdecl InitHkClass_hkGroupCollisionFilter_10() {
     f3_00d52c00::DAT_0113f5c4.FUN_009b08a0(&f3_00d52c00::DAT_00e55f38, &f3_00d52c00::DAT_0113d554, 0, 0, 0, 0, 0, &f3_00d52c00::DAT_01015240, 2, 0, 0, 0);
 }
 
@@ -28542,7 +28542,7 @@ extern char DAT_00e55f78;
 extern char DAT_010152a0;
 extern char DAT_0113d554;
 }
-void __cdecl InitHkClass_hkPairwiseCollisionFilter_5() {
+void __cdecl InitHkClass_hkPairwiseCollisionFilter_10() {
     f3_00d52c60::DAT_0113f624.FUN_009b08a0(&f3_00d52c60::DAT_00e55f78, &f3_00d52c60::DAT_0113d554, 0, 0, 1, 0, 0, &f3_00d52c60::DAT_010152a0, 1, 0, 0, 0);
 }
 
@@ -28557,7 +28557,7 @@ extern char DAT_00e55fd0;
 extern char DAT_01015330;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkPoweredChainMapper_5() {
+void __cdecl InitHkClass_hkPoweredChainMapper_10() {
     f3_00d52cf0::DAT_0113f6b4.FUN_009b08a0(&f3_00d52cf0::DAT_00e55fd0, &f3_00d52cf0::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d52cf0::DAT_01015330, 3, 0, 0, 0);
 }
 
@@ -28572,7 +28572,7 @@ extern char DAT_00e5607c;
 extern char DAT_01015378;
 extern char DAT_0113e544;
 }
-void __cdecl InitHkClass_hkMouseSpringAction_5() {
+void __cdecl InitHkClass_hkMouseSpringAction_10() {
     f3_00d52d20::DAT_0113f6e4.FUN_009b08a0(&f3_00d52d20::DAT_00e5607c, &f3_00d52d20::DAT_0113e544, 0, 0, 0, 0, 0, &f3_00d52d20::DAT_01015378, 6, 0, 0, 0);
 }
 
@@ -28587,7 +28587,7 @@ extern char DAT_00e560e4;
 extern char DAT_010154b0;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkPhysicsData_5() {
+void __cdecl InitHkClass_hkPhysicsData_10() {
     f3_00d52de0::DAT_0113f7a4.FUN_009b08a0(&f3_00d52de0::DAT_00e560e4, &f3_00d52de0::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d52de0::DAT_010154b0, 2, 0, 0, 0);
 }
 
@@ -28602,7 +28602,7 @@ extern char DAT_00e560f4;
 extern char DAT_010154e0;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkSerializedDisplayMarker_5() {
+void __cdecl InitHkClass_hkSerializedDisplayMarker_10() {
     f3_00d52e10::DAT_0113f7d4.FUN_009b08a0(&f3_00d52e10::DAT_00e560f4, &f3_00d52e10::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d52e10::DAT_010154e0, 1, 0, 0, 0);
 }
 
@@ -28617,7 +28617,7 @@ extern char DAT_00e56110;
 extern char DAT_010154f8;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkSerializedDisplayMarkerList_5() {
+void __cdecl InitHkClass_hkSerializedDisplayMarkerList_10() {
     f3_00d52e40::DAT_0113f804.FUN_009b08a0(&f3_00d52e40::DAT_00e56110, &f3_00d52e40::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d52e40::DAT_010154f8, 1, 0, 0, 0);
 }
 
@@ -28632,7 +28632,7 @@ extern const int DAT_0101e1f8;
 extern InitObj_01141cac DAT_01141cac;
 }
 
-void __cdecl InitHkClass_hkMeshShapeSubpart_5()
+void __cdecl InitHkClass_hkMeshShapeSubpart_11()
 {
     f3m_00d55430::DAT_01141cac.FUN_009b08a0(&f3m_00d55430::DAT_00e54fa4, 0, 0, 0, 0, 0, 0, &f3m_00d55430::DAT_0101e1f8, 13, 0, 0, 0);
 }
@@ -28648,7 +28648,7 @@ extern char DAT_00e56164;
 extern char DAT_01015540;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_5() {
+void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_10() {
     f3_00d52ea0::DAT_0113f864.FUN_009b08a0(&f3_00d52ea0::DAT_00e56164, &f3_00d52ea0::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d52ea0::DAT_01015540, 1, 0, 0, 0);
 }
 
@@ -28663,7 +28663,7 @@ extern char DAT_00e561a8;
 extern char DAT_01015648;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkVehicleData_5() {
+void __cdecl InitHkClass_hkVehicleData_10() {
     f3_00d52f00::DAT_0113f8c4.FUN_009b08a0(&f3_00d52f00::DAT_00e561a8, &f3_00d52f00::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d52f00::DAT_01015648, 18, 0, 0, 0);
 }
 
@@ -28678,7 +28678,7 @@ extern char DAT_00e561d4;
 extern char DAT_01015990;
 extern char DAT_0113e544;
 }
-void __cdecl InitHkClass_hkVehicleInstance_5() {
+void __cdecl InitHkClass_hkVehicleInstance_10() {
     f3_00d52f60::DAT_0113f924.FUN_009b08a0(&f3_00d52f60::DAT_00e561d4, &f3_00d52f60::DAT_0113e544, 0, 0, 0, 0, 0, &f3_00d52f60::DAT_01015990, 25, 0, 0, 0);
 }
 
@@ -28693,7 +28693,7 @@ extern const int DAT_0101a640;
 extern InitObj_01141d3c DAT_01141d3c;
 }
 
-void __cdecl InitHkClass_hkMultiRayShapeRay_5()
+void __cdecl InitHkClass_hkMultiRayShapeRay_11()
 {
     f3m_00d554c0::DAT_01141d3c.FUN_009b08a0(&f3m_00d554c0::DAT_00e5500c, 0, 0, 0, 0, 0, 0, &f3m_00d554c0::DAT_0101a640, 2, 0, 0, 0);
 }
@@ -28719,7 +28719,7 @@ extern const EnumInfo DAT_00e67e38[];
 extern const MemberInfo DAT_0101e510[];
 }
 
-void __cdecl InitHkClass_hkPointToPathConstraintData_5()
+void __cdecl InitHkClass_hkPointToPathConstraintData_11()
 {
     using namespace f3m_00d560f0;
     DAT_0114290c.FUN_009b08a0(DAT_00e55784, &DAT_011426fc, 0, 0, 0,
@@ -28738,7 +28738,7 @@ extern char DAT_00e56200;
 extern char DAT_01015be8;
 extern char DAT_0113f954;
 }
-void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_5() {
+void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_10() {
     f3_00d52fc0::DAT_0113f984.FUN_009b08a0(&f3_00d52fc0::DAT_00e56200, &f3_00d52fc0::DAT_0113f954, 0, 0, 0, 0, 0, &f3_00d52fc0::DAT_01015be8, 5, 0, 0, 0);
 }
 
@@ -28753,7 +28753,7 @@ extern char DAT_00e5625c;
 extern char DAT_01015ca8;
 extern char DAT_0113f9b4;
 }
-void __cdecl InitHkClass_hkVehicleDefaultBrake_5() {
+void __cdecl InitHkClass_hkVehicleDefaultBrake_10() {
     f3_00d53050::DAT_0113fa14.FUN_009b08a0(&f3_00d53050::DAT_00e5625c, &f3_00d53050::DAT_0113f9b4, 0, 0, 0, 0, 0, &f3_00d53050::DAT_01015ca8, 2, 0, 0, 0);
 }
 
@@ -28768,7 +28768,7 @@ extern const int DAT_0114188c;
 extern InitObj_01141dcc DAT_01141dcc;
 }
 
-void __cdecl InitHkClass_hkPhantomCallbackShape_5()
+void __cdecl InitHkClass_hkPhantomCallbackShape_11()
 {
     f3m_00d55550::DAT_01141dcc.FUN_009b08a0(&f3m_00d55550::DAT_00e550b0, &f3m_00d55550::DAT_0114188c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -28784,7 +28784,7 @@ extern char DAT_00e562a8;
 extern char DAT_01015cd8;
 extern char DAT_0113fa44;
 }
-void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_5() {
+void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_10() {
     f3_00d530e0::DAT_0113faa4.FUN_009b08a0(&f3_00d530e0::DAT_00e562a8, &f3_00d530e0::DAT_0113fa44, 0, 0, 0, 0, 0, &f3_00d530e0::DAT_01015cd8, 4, 0, 0, 0);
 }
 
@@ -28799,7 +28799,7 @@ extern char DAT_00e562cc;
 extern char DAT_01015d38;
 extern char DAT_0113fa74;
 }
-void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_5() {
+void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_10() {
     f3_00d53110::DAT_0113fad4.FUN_009b08a0(&f3_00d53110::DAT_00e562cc, &f3_00d53110::DAT_0113fa74, 0, 0, 0, 0, 0, &f3_00d53110::DAT_01015d38, 4, 0, 0, 0);
 }
 
@@ -28814,7 +28814,7 @@ extern const int DAT_0101a7c0;
 extern InitObj_01141e5c DAT_01141e5c;
 }
 
-void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_5()
+void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_11()
 {
     f3m_00d555e0::DAT_01141e5c.FUN_009b08a0(&f3m_00d555e0::DAT_00e550f4, 0, 0, 0, 0, 0, 0, &f3m_00d555e0::DAT_0101a7c0, 3, 0, 0, 0);
 }
@@ -28830,7 +28830,7 @@ extern char DAT_00e56300;
 extern char DAT_01015d98;
 extern char DAT_0113fb04;
 }
-void __cdecl InitHkClass_hkVehicleDefaultEngine_5() {
+void __cdecl InitHkClass_hkVehicleDefaultEngine_10() {
     f3_00d53170::DAT_0113fb34.FUN_009b08a0(&f3_00d53170::DAT_00e56300, &f3_00d53170::DAT_0113fb04, 0, 0, 0, 0, 0, &f3_00d53170::DAT_01015d98, 10, 0, 0, 0);
 }
 
@@ -28845,7 +28845,7 @@ extern char DAT_00e563b4;
 extern char DAT_010160b0;
 extern char DAT_0113fc24;
 }
-void __cdecl InitHkClass_hkVehicleDefaultSteering_5() {
+void __cdecl InitHkClass_hkVehicleDefaultSteering_10() {
     f3_00d53290::DAT_0113fc54.FUN_009b08a0(&f3_00d53290::DAT_00e563b4, &f3_00d53290::DAT_0113fc24, 0, 0, 0, 0, 0, &f3_00d53290::DAT_010160b0, 3, 0, 0, 0);
 }
 
@@ -28860,7 +28860,7 @@ extern const int DAT_01141a3c;
 extern InitObj_01141ebc DAT_01141ebc;
 }
 
-void __cdecl InitHkClass_hkSphereShape_5()
+void __cdecl InitHkClass_hkSphereShape_11()
 {
     f3m_00d55640::DAT_01141ebc.FUN_009b08a0(&f3m_00d55640::DAT_00e55124, &f3m_00d55640::DAT_01141a3c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -28876,7 +28876,7 @@ extern char DAT_00e56400;
 extern char DAT_01016140;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkVehicleSuspension_5() {
+void __cdecl InitHkClass_hkVehicleSuspension_10() {
     f3_00d532f0::DAT_0113fcb4.FUN_009b08a0(&f3_00d532f0::DAT_00e56400, &f3_00d532f0::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d532f0::DAT_01016140, 1, 0, 0, 0);
 }
 
@@ -28891,7 +28891,7 @@ extern char DAT_00e56450;
 extern char DAT_010161a0;
 extern char DAT_0113fcb4;
 }
-void __cdecl InitHkClass_hkVehicleDefaultSuspension_5() {
+void __cdecl InitHkClass_hkVehicleDefaultSuspension_10() {
     f3_00d53350::DAT_0113fd14.FUN_009b08a0(&f3_00d53350::DAT_00e56450, &f3_00d53350::DAT_0113fcb4, 0, 0, 0, 0, 0, &f3_00d53350::DAT_010161a0, 1, 0, 0, 0);
 }
 
@@ -28906,7 +28906,7 @@ extern const int DAT_0114188c;
 extern InitObj_01141eec DAT_01141eec;
 }
 
-void __cdecl InitHkClass_hkSphereRepShape_5()
+void __cdecl InitHkClass_hkSphereRepShape_11()
 {
     f3m_00d55670::DAT_01141eec.FUN_009b08a0(&f3m_00d55670::DAT_00e55134, &f3m_00d55670::DAT_0114188c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -28922,7 +28922,7 @@ extern char DAT_00e56484;
 extern char DAT_010161b8;
 extern char DAT_0113fd44;
 }
-void __cdecl InitHkClass_hkVehicleDefaultTransmission_5() {
+void __cdecl InitHkClass_hkVehicleDefaultTransmission_10() {
     f3_00d533b0::DAT_0113fd74.FUN_009b08a0(&f3_00d533b0::DAT_00e56484, &f3_00d533b0::DAT_0113fd44, 0, 0, 0, 0, 0, &f3_00d533b0::DAT_010161b8, 7, 0, 0, 0);
 }
 
@@ -28937,7 +28937,7 @@ extern char DAT_00e564b4;
 extern char DAT_01016290;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkTyremarksWheel_5() {
+void __cdecl InitHkClass_hkTyremarksWheel_10() {
     f3_00d53410::DAT_0113fdd4.FUN_009b08a0(&f3_00d53410::DAT_00e564b4, &f3_00d53410::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d53410::DAT_01016290, 3, 0, 0, 0);
 }
 
@@ -28952,7 +28952,7 @@ extern char DAT_00e564c8;
 extern char DAT_010162d8;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkTyremarksInfo_5() {
+void __cdecl InitHkClass_hkTyremarksInfo_10() {
     f3_00d53440::DAT_0113fe04.FUN_009b08a0(&f3_00d53440::DAT_00e564c8, &f3_00d53440::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d53440::DAT_010162d8, 3, 0, 0, 0);
 }
 
@@ -28967,7 +28967,7 @@ extern const int DAT_0101aa4c;
 extern InitObj_011420cc DAT_011420cc;
 }
 
-void __cdecl InitHkClass_hkBridgeAtoms_5()
+void __cdecl InitHkClass_hkBridgeAtoms_11()
 {
     f3m_00d55860::DAT_011420cc.FUN_009b08a0(&f3m_00d55860::DAT_00e552cc, 0, 0, 0, 0, 0, 0, &f3m_00d55860::DAT_0101aa4c, 1, 0, 0, 0);
 }
@@ -28983,7 +28983,7 @@ extern char DAT_00e564f0;
 extern char DAT_01016320;
 extern char DAT_0113fe34;
 }
-void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_5() {
+void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_10() {
     f3_00d534a0::DAT_0113fe64.FUN_009b08a0(&f3_00d534a0::DAT_00e564f0, &f3_00d534a0::DAT_0113fe34, 0, 0, 0, 0, 0, &f3_00d534a0::DAT_01016320, 3, 0, 0, 0);
 }
 
@@ -28998,7 +28998,7 @@ extern char DAT_00e56510;
 extern char DAT_01016368;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkVehicleWheelCollide_5() {
+void __cdecl InitHkClass_hkVehicleWheelCollide_10() {
     f3_00d534d0::DAT_0113fe94.FUN_009b08a0(&f3_00d534d0::DAT_00e56510, &f3_00d534d0::DAT_0113c9b4, 0, 0, 0, 0, 0, &f3_00d534d0::DAT_01016368, 1, 0, 0, 0);
 }
 
@@ -29013,7 +29013,7 @@ extern const int DAT_0114206c;
 extern InitObj_011420fc DAT_011420fc;
 }
 
-void __cdecl InitHkClass_hkBallSocketConstraintAtom_5()
+void __cdecl InitHkClass_hkBallSocketConstraintAtom_11()
 {
     f3m_00d55890::DAT_011420fc.FUN_009b08a0(&f3m_00d55890::DAT_00e552fc, &f3m_00d55890::DAT_0114206c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29029,7 +29029,7 @@ extern char DAT_00e56528;
 extern char DAT_01016380;
 extern char DAT_0113c9b4;
 }
-void __cdecl InitHkClass_hkRejectRayChassisListener_5() {
+void __cdecl InitHkClass_hkRejectRayChassisListener_10() {
     f3_00d53500::DAT_0113fec4.FUN_009b08a0(&f3_00d53500::DAT_00e56528, &f3_00d53500::DAT_0113c9b4, 0, 0, 1, 0, 0, &f3_00d53500::DAT_01016380, 1, 0, 0, 0);
 }
 
@@ -29044,7 +29044,7 @@ extern char DAT_00e56544;
 extern char DAT_01016398;
 extern char DAT_0113fe94;
 }
-void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_5() {
+void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_10() {
     f3_00d53530::DAT_0113fef4.FUN_009b08a0(&f3_00d53530::DAT_00e56544, &f3_00d53530::DAT_0113fe94, 0, 0, 0, 0, 0, &f3_00d53530::DAT_01016398, 3, 0, 0, 0);
 }
 
@@ -29069,7 +29069,7 @@ extern const MemberInfo DAT_0101b938[];
 extern const Defaults DAT_00e67ed0;
 }
 
-void __cdecl InitHkClass_hkPoweredChainData_5()
+void __cdecl InitHkClass_hkPoweredChainData_11()
 {
     using namespace f3m_00d56450;
     DAT_01142c6c.FUN_009b08a0(DAT_00e559c8, &DAT_01142aec, 0, 0, 0,
@@ -29088,7 +29088,7 @@ extern char DAT_00e54758;
 extern char DAT_01017660;
 extern char DAT_01140bfc;
 }
-void __cdecl InitHkClass_hkSkeletalAnimation_5() {
+void __cdecl InitHkClass_hkSkeletalAnimation_11() {
     f3_00d53660::DAT_0113fffc.FUN_009b08a0(&f3_00d53660::DAT_00e54758, &f3_00d53660::DAT_01140bfc, 0, 0, 0, 0, 0, &f3_00d53660::DAT_01017660, 4, 0, 0, 0);
 }
 
@@ -29103,7 +29103,7 @@ extern char DAT_00e547a4;
 extern char DAT_01017738;
 extern char DAT_0113fffc;
 }
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_5() {
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_11() {
     f3_00d536c0::DAT_0114005c.FUN_009b08a0(&f3_00d536c0::DAT_00e547a4, &f3_00d536c0::DAT_0113fffc, 0, 0, 0, 0, 0, &f3_00d536c0::DAT_01017738, 7, 0, 0, 0);
 }
 
@@ -29118,7 +29118,7 @@ extern char DAT_00e547c8;
 extern char DAT_010177e0;
 extern char DAT_0113fffc;
 }
-void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_5() {
+void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_11() {
     f3_00d536f0::DAT_0114008c.FUN_009b08a0(&f3_00d536f0::DAT_00e547c8, &f3_00d536f0::DAT_0113fffc, 0, 0, 0, 0, 0, &f3_00d536f0::DAT_010177e0, 1, 0, 0, 0);
 }
 
@@ -29133,7 +29133,7 @@ extern char DAT_00e54818;
 extern char DAT_01017870;
 extern char DAT_0113fffc;
 }
-void __cdecl InitHkClass_hkWaveletSkeletalAnimation_5() {
+void __cdecl InitHkClass_hkWaveletSkeletalAnimation_11() {
     f3_00d53750::DAT_011400ec.FUN_009b08a0(&f3_00d53750::DAT_00e54818, &f3_00d53750::DAT_0113fffc, 0, 0, 0, 0, 0, &f3_00d53750::DAT_01017870, 7, 0, 0, 0);
 }
 
@@ -29148,7 +29148,7 @@ extern const int DAT_011424bc;
 extern InitObj_0114254c DAT_0114254c;
 }
 
-void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_5()
+void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_11()
 {
     f3m_00d55d00::DAT_0114254c.FUN_009b08a0(&f3m_00d55d00::DAT_00e55598, &f3m_00d55d00::DAT_011424bc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29164,7 +29164,7 @@ extern char DAT_00e548ec;
 extern char DAT_01017b10;
 extern char DAT_0114023c;
 }
-void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_5() {
+void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_11() {
     f3_00d538d0::DAT_0114026c.FUN_009b08a0(&f3_00d538d0::DAT_00e548ec, &f3_00d538d0::DAT_0114023c, 0, 0, 0, 0, 0, &f3_00d538d0::DAT_01017b10, 4, 0, 0, 0);
 }
 
@@ -29179,7 +29179,7 @@ extern char DAT_00e43530;
 extern char DAT_00e67124;
 extern char DAT_01017ce0;
 }
-void __cdecl InitHkClass_hkbCharacterBoneInfo_5() {
+void __cdecl InitHkClass_hkbCharacterBoneInfo_16() {
     f3_00d539c0::DAT_0114035c.FUN_009b08a0(&f3_00d539c0::DAT_00e43530, 0, 0, 0, 0, &f3_00d539c0::DAT_00e67124, 1, &f3_00d539c0::DAT_01017ce0, 11, 0, 0, 0);
 }
 
@@ -29194,7 +29194,7 @@ extern const int DAT_0101b15c;
 extern InitObj_0114269c DAT_0114269c;
 }
 
-void __cdecl InitHkClass_hkPropertyValue_5()
+void __cdecl InitHkClass_hkPropertyValue_11()
 {
     f3m_00d55e60::DAT_0114269c.FUN_009b08a0(&f3m_00d55e60::DAT_00e55654, 0, 0, 0, 0, 0, 0, &f3m_00d55e60::DAT_0101b15c, 1, 0, 0, 0);
 }
@@ -29210,7 +29210,7 @@ extern char DAT_00e4355c;
 extern char DAT_00e67138;
 extern char DAT_01017de8;
 }
-void __cdecl InitHkClass_hkbCharacterSetup_3() {
+void __cdecl InitHkClass_hkbCharacterSetup_14() {
     f3_00d539f0::DAT_0114038c.FUN_009b08a0(&f3_00d539f0::DAT_00e4355c, 0, 0, 0, 0, 0, 0, &f3_00d539f0::DAT_01017de8, 11, &f3_00d539f0::DAT_00e67138, 0, 0);
 }
 
@@ -29225,7 +29225,7 @@ extern char DAT_00e435ac;
 extern char DAT_00e6717c;
 extern char DAT_01017ef0;
 }
-void __cdecl InitHkClass_hkbEvent_5() {
+void __cdecl InitHkClass_hkbEvent_16() {
     f3_00d53a20::DAT_011403bc.FUN_009b08a0(&f3_00d53a20::DAT_00e435ac, 0, 0, 0, 0, &f3_00d53a20::DAT_00e6717c, 1, &f3_00d53a20::DAT_01017ef0, 2, 0, 0, 0);
 }
 
@@ -29240,7 +29240,7 @@ extern char DAT_00e43708;
 extern char DAT_01017fc8;
 extern char DAT_01140bfc;
 }
-void __cdecl InitHkClass_hkbBlenderGeneratorChild_5() {
+void __cdecl InitHkClass_hkbBlenderGeneratorChild_16() {
     f3_00d53ae0::DAT_0114047c.FUN_009b08a0(&f3_00d53ae0::DAT_00e43708, &f3_00d53ae0::DAT_01140bfc, 0, 0, 0, 0, 0, &f3_00d53ae0::DAT_01017fc8, 3, 0, 0, 0);
 }
 
@@ -29255,7 +29255,7 @@ extern const int DAT_0101b178;
 extern InitObj_011426cc DAT_011426cc;
 }
 
-void __cdecl InitHkClass_hkProperty_5()
+void __cdecl InitHkClass_hkProperty_11()
 {
     f3m_00d55e90::DAT_011426cc.FUN_009b08a0(&f3m_00d55e90::DAT_00e55664, 0, 0, 0, 0, 0, 0, &f3m_00d55e90::DAT_0101b178, 3, 0, 0, 0);
 }
@@ -29271,7 +29271,7 @@ extern char DAT_00e4382c;
 extern char DAT_0101811c;
 extern char DAT_011403ec;
 }
-void __cdecl InitHkClass_hkbModifierGenerator_5() {
+void __cdecl InitHkClass_hkbModifierGenerator_16() {
     f3_00d53bc0::DAT_0114053c.FUN_009b08a0(&f3_00d53bc0::DAT_00e4382c, &f3_00d53bc0::DAT_011403ec, 0, 0, 0, 0, 0, &f3_00d53bc0::DAT_0101811c, 2, 0, 0, 0);
 }
 
@@ -29286,7 +29286,7 @@ extern char DAT_00e438f0;
 extern char DAT_0101814c;
 extern char DAT_011403ec;
 }
-void __cdecl InitHkClass_hkbReferencePoseGenerator_5() {
+void __cdecl InitHkClass_hkbReferencePoseGenerator_16() {
     f3_00d53bf0::DAT_0114056c.FUN_009b08a0(&f3_00d53bf0::DAT_00e438f0, &f3_00d53bf0::DAT_011403ec, 0, 0, 0, 0, 0, &f3_00d53bf0::DAT_0101814c, 1, 0, 0, 0);
 }
 
@@ -29317,7 +29317,7 @@ extern char DAT_00e4397c;
 extern char DAT_01018164;
 extern char DAT_0114059c;
 }
-void __cdecl InitHkClass_hkbAttributeModifier_5() {
+void __cdecl InitHkClass_hkbAttributeModifier_16() {
     f3_00d53c50::DAT_011405cc.FUN_009b08a0(&f3_00d53c50::DAT_00e4397c, &f3_00d53c50::DAT_0114059c, 0, 0, 0, 0, 0, &f3_00d53c50::DAT_01018164, 2, 0, 0, 0);
 }
 
@@ -29332,7 +29332,7 @@ extern char DAT_00e31ae8;
 extern char DAT_010183a8;
 extern char DAT_0114059c;
 }
-void __cdecl InitHkClass_hkbFootIkControlsModifier_4() {
+void __cdecl InitHkClass_hkbFootIkControlsModifier_16() {
     f3_00d53d10::DAT_0114068c.FUN_009b08a0(&f3_00d53d10::DAT_00e31ae8, &f3_00d53d10::DAT_0114059c, 0, 0, 0, 0, 0, &f3_00d53d10::DAT_010183a8, 1, 0, 0, 0);
 }
 
@@ -29347,7 +29347,7 @@ extern const int DAT_01140bfc;
 extern InitObj_011428dc DAT_011428dc;
 }
 
-void __cdecl InitHkClass_hkParametricCurve_5()
+void __cdecl InitHkClass_hkParametricCurve_11()
 {
     f3m_00d560b0::DAT_011428dc.FUN_009b08a0(&f3m_00d560b0::DAT_00e55770, &f3m_00d560b0::DAT_01140bfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29363,7 +29363,7 @@ extern char DAT_00e319d8;
 extern char DAT_01018420;
 extern char DAT_0114059c;
 }
-void __cdecl InitHkClass_hkbHandIkModifier_5() {
+void __cdecl InitHkClass_hkbHandIkModifier_16() {
     f3_00d53d70::DAT_011406ec.FUN_009b08a0(&f3_00d53d70::DAT_00e319d8, &f3_00d53d70::DAT_0114059c, 0, 0, 0, 0, 0, &f3_00d53d70::DAT_01018420, 9, 0, 0, 0);
 }
 
@@ -29378,7 +29378,7 @@ extern char DAT_00e31a58;
 extern char DAT_010184f8;
 extern char DAT_0114059c;
 }
-void __cdecl InitHkClass_hkbLookAtModifier_5() {
+void __cdecl InitHkClass_hkbLookAtModifier_16() {
     f3_00d53da0::DAT_0114071c.FUN_009b08a0(&f3_00d53da0::DAT_00e31a58, &f3_00d53da0::DAT_0114059c, 0, 0, 0, 0, 0, &f3_00d53da0::DAT_010184f8, 11, 0, 0, 0);
 }
 
@@ -29393,7 +29393,7 @@ extern const int DAT_0101b418;
 extern InitObj_0114293c DAT_0114293c;
 }
 
-void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_5()
+void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_11()
 {
     f3m_00d56120::DAT_0114293c.FUN_009b08a0(&f3m_00d56120::DAT_00e557a0, 0, 0, 0, 0, 0, 0, &f3m_00d56120::DAT_0101b418, 2, 0, 0, 0);
 }
@@ -29434,7 +29434,7 @@ extern const EnumInfo DAT_00e67f2c[];
 extern const MemberInfo DAT_0101e588[];
 }
 
-void __cdecl InitHkClass_hkConstraintMotor_5()
+void __cdecl InitHkClass_hkConstraintMotor_11()
 {
     using namespace f3m_00d56580;
     DAT_01142d8c.FUN_009b08a0(DAT_00e55acc, &DAT_01140bfc, 0, 0, 0,
@@ -29453,7 +29453,7 @@ extern char DAT_00e43a50;
 extern char DAT_010186f4;
 extern char DAT_0114059c;
 }
-void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_5() {
+void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_16() {
     f3_00d53f00::DAT_0114083c.FUN_009b08a0(&f3_00d53f00::DAT_00e43a50, &f3_00d53f00::DAT_0114059c, 0, 0, 0, 0, 0, &f3_00d53f00::DAT_010186f4, 2, 0, 0, 0);
 }
 
@@ -29468,7 +29468,7 @@ extern const int DAT_011426fc;
 extern InitObj_01142aec DAT_01142aec;
 }
 
-void __cdecl InitHkClass_hkConstraintChainData_5()
+void __cdecl InitHkClass_hkConstraintChainData_11()
 {
     f3m_00d562d0::DAT_01142aec.FUN_009b08a0(&f3m_00d562d0::DAT_00e558e8, &f3m_00d562d0::DAT_011426fc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29484,7 +29484,7 @@ extern char DAT_00e43b10;
 extern char DAT_010189c8;
 extern char DAT_0114059c;
 }
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_5() {
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_16() {
     f3_00d53fc0::DAT_011408fc.FUN_009b08a0(&f3_00d53fc0::DAT_00e43b10, &f3_00d53fc0::DAT_0114059c, 0, 0, 0, 0, 0, &f3_00d53fc0::DAT_010189c8, 1, 0, 0, 0);
 }
 
@@ -29499,7 +29499,7 @@ extern char DAT_00e319ac;
 extern char DAT_010189e0;
 extern char DAT_011406ec;
 }
-void __cdecl InitHkClass_hkbReachModifier_5() {
+void __cdecl InitHkClass_hkbReachModifier_16() {
     f3_00d53ff0::DAT_0114092c.FUN_009b08a0(&f3_00d53ff0::DAT_00e319ac, &f3_00d53ff0::DAT_011406ec, 0, 0, 0, 0, 0, &f3_00d53ff0::DAT_010189e0, 6, 0, 0, 0);
 }
 
@@ -29514,7 +29514,7 @@ extern char DAT_00e43b60;
 extern char DAT_01018a70;
 extern char DAT_0114059c;
 }
-void __cdecl InitHkClass_hkbModifierSequence_5() {
+void __cdecl InitHkClass_hkbModifierSequence_16() {
     f3_00d54020::DAT_0114095c.FUN_009b08a0(&f3_00d54020::DAT_00e43b60, &f3_00d54020::DAT_0114059c, 0, 0, 0, 0, 0, &f3_00d54020::DAT_01018a70, 1, 0, 0, 0);
 }
 
@@ -29529,7 +29529,7 @@ extern const int DAT_0101b780;
 extern InitObj_01142b7c DAT_01142b7c;
 }
 
-void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_5()
+void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_11()
 {
     f3m_00d56360::DAT_01142b7c.FUN_009b08a0(&f3m_00d56360::DAT_00e5593c, 0, 0, 0, 0, 0, 0, &f3m_00d56360::DAT_0101b780, 2, 0, 0, 0);
 }
@@ -29545,7 +29545,7 @@ extern char DAT_00e43bcc;
 extern char DAT_01018aa0;
 extern char DAT_011409bc;
 }
-void __cdecl InitHkClass_hkbStringPredicate_5() {
+void __cdecl InitHkClass_hkbStringPredicate_16() {
     f3_00d540b0::DAT_011409ec.FUN_009b08a0(&f3_00d540b0::DAT_00e43bcc, &f3_00d540b0::DAT_011409bc, 0, 0, 0, 0, 0, &f3_00d540b0::DAT_01018aa0, 1, 0, 0, 0);
 }
 
@@ -29560,7 +29560,7 @@ extern char DAT_00e44038;
 extern char DAT_00e675cc;
 extern char DAT_01018db0;
 }
-void __cdecl InitHkClass_hkbVariableSetTarget_5() {
+void __cdecl InitHkClass_hkbVariableSetTarget_16() {
     f3_00d54220::DAT_01140b3c.FUN_009b08a0(&f3_00d54220::DAT_00e44038, 0, 0, 0, 0, 0, 0, &f3_00d54220::DAT_01018db0, 4, &f3_00d54220::DAT_00e675cc, 0, 0);
 }
 
@@ -29575,7 +29575,7 @@ extern char DAT_00e44a4c;
 extern char DAT_01018e58;
 extern char DAT_01140bcc;
 }
-void __cdecl InitHkClass_hkReferencedObject_5() {
+void __cdecl InitHkClass_hkReferencedObject_16() {
     f3_00d542e0::DAT_01140bfc.FUN_009b08a0(&f3_00d542e0::DAT_00e44a4c, &f3_00d542e0::DAT_01140bcc, 0, 0, 0, 0, 0, &f3_00d542e0::DAT_01018e58, 2, 0, 0, 0);
 }
 
@@ -29600,7 +29600,7 @@ extern const MemberInfo DAT_0101bd10[];
 extern const Defaults DAT_00e67f40;
 }
 
-void __cdecl InitHkClass_hkEntity_5()
+void __cdecl InitHkClass_hkEntity_11()
 {
     using namespace f3m_00d566d0;
     DAT_01142edc.FUN_009b08a0(DAT_00e55bf0, &DAT_0114332c, 0, 0, 0,
@@ -29619,7 +29619,7 @@ extern char DAT_00e44a74;
 extern char DAT_00e675e8;
 extern char DAT_01018e90;
 }
-void __cdecl InitHkClass_hkClass_5() {
+void __cdecl InitHkClass_hkClass_16() {
     f3_00d54310::DAT_01140c2c.FUN_009b08a0(&f3_00d54310::DAT_00e44a74, 0, 0, 0, 0, &f3_00d54310::DAT_00e675e8, 1, &f3_00d54310::DAT_01018e90, 7, 0, 0, 0);
 }
 
@@ -29634,7 +29634,7 @@ extern char DAT_00e44aac;
 extern char DAT_00e67760;
 extern char DAT_0101dee0;
 }
-void __cdecl InitHkClass_hkClassMember_5() {
+void __cdecl InitHkClass_hkClassMember_16() {
     f3_00d543b0::DAT_01140cbc.FUN_009b08a0(&f3_00d543b0::DAT_00e44aac, 0, 0, 0, 0, &f3_00d543b0::DAT_00e67760, 3, &f3_00d543b0::DAT_0101dee0, 8, 0, 0, 0);
 }
 
@@ -29649,7 +29649,7 @@ extern char DAT_00e44a30;
 extern char DAT_00e677b4;
 extern char DAT_0101dfa0;
 }
-void __cdecl InitHkClass_hkMonitorStreamFrameInfo_5() {
+void __cdecl InitHkClass_hkMonitorStreamFrameInfo_16() {
     f3_00d54450::DAT_01140d4c.FUN_009b08a0(&f3_00d54450::DAT_00e44a30, 0, 0, 0, 0, &f3_00d54450::DAT_00e677b4, 1, &f3_00d54450::DAT_0101dfa0, 6, 0, 0, 0);
 }
 
@@ -29664,7 +29664,7 @@ extern const int DAT_0101ba10;
 extern InitObj_01142c9c DAT_01142c9c;
 }
 
-void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_5()
+void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_11()
 {
     f3m_00d56480::DAT_01142c9c.FUN_009b08a0(&f3m_00d56480::DAT_00e55a0c, 0, 0, 0, 0, 0, 0, &f3m_00d56480::DAT_0101ba10, 3, 0, 0, 0);
 }
@@ -29680,7 +29680,7 @@ extern char DAT_00e5c3fc;
 extern char DAT_00e677f0;
 extern char DAT_01018ff8;
 }
-void __cdecl InitHkClass_hkMultiThreadLock_5() {
+void __cdecl InitHkClass_hkMultiThreadLock_8() {
     f3_00d54480::DAT_01140d7c.FUN_009b08a0(&f3_00d54480::DAT_00e5c3fc, 0, 0, 0, 0, &f3_00d54480::DAT_00e677f0, 2, &f3_00d54480::DAT_01018ff8, 3, 0, 0, 0);
 }
 
@@ -29695,7 +29695,7 @@ extern const int DAT_0101bb00;
 extern InitObj_01142d2c DAT_01142d2c;
 }
 
-void __cdecl InitHkClass_hkGenericConstraintDataScheme_5()
+void __cdecl InitHkClass_hkGenericConstraintDataScheme_11()
 {
     f3m_00d56510::DAT_01142d2c.FUN_009b08a0(&f3m_00d56510::DAT_00e55a90, 0, 0, 0, 0, 0, 0, &f3m_00d56510::DAT_0101bb00, 5, 0, 0, 0);
 }
@@ -29711,7 +29711,7 @@ extern const int DAT_0101bcc8;
 extern InitObj_01142e7c DAT_01142e7c;
 }
 
-void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_5()
+void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_11()
 {
     f3m_00d56670::DAT_01142e7c.FUN_009b08a0(&f3m_00d56670::DAT_00e55b74, 0, 0, 0, 0, 0, 0, &f3m_00d56670::DAT_0101bcc8, 2, 0, 0, 0);
 }
@@ -29727,7 +29727,7 @@ extern const int DAT_01140bfc;
 extern InitObj_01142f0c DAT_01142f0c;
 }
 
-void __cdecl InitHkClass_hkEntityDeactivator_5()
+void __cdecl InitHkClass_hkEntityDeactivator_11()
 {
     f3m_00d56700::DAT_01142f0c.FUN_009b08a0(&f3m_00d56700::DAT_00e55bfc, &f3m_00d56700::DAT_01140bfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29743,7 +29743,7 @@ extern InitObj_01142f3c DAT_01142f3c;
 extern const int DAT_01142f9c;
 }
 
-void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_5()
+void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_11()
 {
     f3m_00d56730::DAT_01142f3c.FUN_009b08a0(&f3m_00d56730::DAT_00e55c10, &f3m_00d56730::DAT_01142f9c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29759,7 +29759,7 @@ extern const int DAT_01142edc;
 extern InitObj_01142f6c DAT_01142f6c;
 }
 
-void __cdecl InitHkClass_hkRigidBody_5()
+void __cdecl InitHkClass_hkRigidBody_11()
 {
     f3m_00d56760::DAT_01142f6c.FUN_009b08a0(&f3m_00d56760::DAT_00e55c2c, &f3m_00d56760::DAT_01142edc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29775,7 +29775,7 @@ extern const int DAT_0114302c;
 extern InitObj_0114305c DAT_0114305c;
 }
 
-void __cdecl InitHkClass_hkBoxMotion_5()
+void __cdecl InitHkClass_hkBoxMotion_11()
 {
     f3m_00d56860::DAT_0114305c.FUN_009b08a0(&f3m_00d56860::DAT_00e55ca0, &f3m_00d56860::DAT_0114302c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29791,7 +29791,7 @@ extern InitObj_0114308c DAT_0114308c;
 extern const int DAT_011430bc;
 }
 
-void __cdecl InitHkClass_hkFixedRigidMotion_5()
+void __cdecl InitHkClass_hkFixedRigidMotion_11()
 {
     f3m_00d56890::DAT_0114308c.FUN_009b08a0(&f3m_00d56890::DAT_00e55cac, &f3m_00d56890::DAT_011430bc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29807,7 +29807,7 @@ extern const int DAT_011430bc;
 extern InitObj_011430ec DAT_011430ec;
 }
 
-void __cdecl InitHkClass_hkMaxSizeMotion_5()
+void __cdecl InitHkClass_hkMaxSizeMotion_11()
 {
     f3m_00d568f0::DAT_011430ec.FUN_009b08a0(&f3m_00d568f0::DAT_00e55cd8, &f3m_00d568f0::DAT_011430bc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29823,7 +29823,7 @@ extern const int DAT_0114302c;
 extern InitObj_0114311c DAT_0114311c;
 }
 
-void __cdecl InitHkClass_hkSphereMotion_5()
+void __cdecl InitHkClass_hkSphereMotion_11()
 {
     f3m_00d56920::DAT_0114311c.FUN_009b08a0(&f3m_00d56920::DAT_00e55ce8, &f3m_00d56920::DAT_0114302c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29839,7 +29839,7 @@ extern const int DAT_0114305c;
 extern InitObj_0114314c DAT_0114314c;
 }
 
-void __cdecl InitHkClass_hkStabilizedBoxMotion_5()
+void __cdecl InitHkClass_hkStabilizedBoxMotion_11()
 {
     f3m_00d56950::DAT_0114314c.FUN_009b08a0(&f3m_00d56950::DAT_00e55cf8, &f3m_00d56950::DAT_0114305c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29855,7 +29855,7 @@ extern const int DAT_0114311c;
 extern InitObj_0114317c DAT_0114317c;
 }
 
-void __cdecl InitHkClass_hkStabilizedSphereMotion_5()
+void __cdecl InitHkClass_hkStabilizedSphereMotion_11()
 {
     f3m_00d56980::DAT_0114317c.FUN_009b08a0(&f3m_00d56980::DAT_00e55d10, &f3m_00d56980::DAT_0114311c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29871,7 +29871,7 @@ extern const int DAT_0114305c;
 extern InitObj_011431ac DAT_011431ac;
 }
 
-void __cdecl InitHkClass_hkThinBoxMotion_5()
+void __cdecl InitHkClass_hkThinBoxMotion_11()
 {
     f3m_00d569b0::DAT_011431ac.FUN_009b08a0(&f3m_00d569b0::DAT_00e55d2c, &f3m_00d569b0::DAT_0114305c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -29887,7 +29887,7 @@ extern const int DAT_0101c228;
 extern InitObj_0114341c DAT_0114341c;
 }
 
-void __cdecl InitHkClass_hkMoppCodeCodeInfo_6()
+void __cdecl InitHkClass_hkMoppCodeCodeInfo_11()
 {
     f3m_00d56c60::DAT_0114341c.FUN_009b08a0(&f3m_00d56c60::DAT_00e55e68, 0, 0, 0, 0, 0, 0, &f3m_00d56c60::DAT_0101c228, 1, 0, 0, 0);
 }
@@ -29903,7 +29903,7 @@ extern const int DAT_0101c800;
 extern InitObj_011436ec DAT_011436ec;
 }
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_6()
+void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_11()
 {
     f3m_00d56f30::DAT_011436ec.FUN_009b08a0(&f3m_00d56f30::DAT_00e55f50, 0, 0, 0, 0, 0, 0, &f3m_00d56f30::DAT_0101c800, 2, 0, 0, 0);
 }
@@ -29929,7 +29929,7 @@ extern const EnumInfo DAT_00e68008[];
 extern const MemberInfo DAT_0101e5a0[];
 }
 
-void __cdecl InitHkClass_hkMotion_5()
+void __cdecl InitHkClass_hkMotion_11()
 {
     using namespace f3m_00d56830;
     DAT_0114302c.FUN_009b08a0(DAT_00e55c94, &DAT_01140bfc, 0, 0, 0,
@@ -29948,7 +29948,7 @@ extern const int DAT_0101c848;
 extern InitObj_0114374c DAT_0114374c;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperTarget_6()
+void __cdecl InitHkClass_hkPoweredChainMapperTarget_11()
 {
     f3m_00d56f90::DAT_0114374c.FUN_009b08a0(&f3m_00d56f90::DAT_00e55f94, 0, 0, 0, 0, 0, 0, &f3m_00d56f90::DAT_0101c848, 2, 0, 0, 0);
 }
@@ -29964,7 +29964,7 @@ extern const int DAT_0101c878;
 extern InitObj_0114377c DAT_0114377c;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_6()
+void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_11()
 {
     f3m_00d56fc0::DAT_0114377c.FUN_009b08a0(&f3m_00d56fc0::DAT_00e55fb0, 0, 0, 0, 0, 0, 0, &f3m_00d56fc0::DAT_0101c878, 3, 0, 0, 0);
 }
@@ -29980,7 +29980,7 @@ extern const int DAT_0101c998;
 extern InitObj_0114380c DAT_0114380c;
 }
 
-void __cdecl InitHkClass_hkRigidBodyDisplayBinding_6()
+void __cdecl InitHkClass_hkRigidBodyDisplayBinding_11()
 {
     f3m_00d57050::DAT_0114380c.FUN_009b08a0(&f3m_00d57050::DAT_00e56090, 0, 0, 0, 0, 0, 0, &f3m_00d57050::DAT_0101c998, 3, 0, 0, 0);
 }
@@ -29996,7 +29996,7 @@ extern const int DAT_0101c9e0;
 extern InitObj_0114383c DAT_0114383c;
 }
 
-void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_6()
+void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_11()
 {
     f3m_00d57080::DAT_0114383c.FUN_009b08a0(&f3m_00d57080::DAT_00e560ac, 0, 0, 0, 0, 0, 0, &f3m_00d57080::DAT_0101c9e0, 2, 0, 0, 0);
 }
@@ -30012,7 +30012,7 @@ extern const int DAT_0101ca10;
 extern InitObj_0114386c DAT_0114386c;
 }
 
-void __cdecl InitHkClass_hkDisplayBindingData_6()
+void __cdecl InitHkClass_hkDisplayBindingData_11()
 {
     f3m_00d570b0::DAT_0114386c.FUN_009b08a0(&f3m_00d570b0::DAT_00e560cc, 0, 0, 0, 0, 0, 0, &f3m_00d570b0::DAT_0101ca10, 2, 0, 0, 0);
 }
@@ -30037,7 +30037,7 @@ extern const MemberInfo DAT_0101c048[];
 extern const Defaults DAT_00e6801c;
 }
 
-void __cdecl InitHkClass_hkPhysicsSystem_6()
+void __cdecl InitHkClass_hkPhysicsSystem_11()
 {
     using namespace f3m_00d56ad0;
     DAT_011432cc.FUN_009b08a0(reinterpret_cast<const char*>(&::DAT_00e55d98), &DAT_01140bfc, 0, 0, 0,
@@ -30056,7 +30056,7 @@ extern const int DAT_0101caa0;
 extern InitObj_0114392c DAT_0114392c;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_6()
+void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_11()
 {
     f3m_00d57170::DAT_0114392c.FUN_009b08a0(&f3m_00d57170::DAT_00e56130, 0, 0, 0, 0, 0, 0, &f3m_00d57170::DAT_0101caa0, 2, 0, 0, 0);
 }
@@ -30072,7 +30072,7 @@ extern const int DAT_0101cae8;
 extern InitObj_0114398c DAT_0114398c;
 }
 
-void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_6()
+void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_11()
 {
     f3m_00d571d0::DAT_0114398c.FUN_009b08a0(&f3m_00d571d0::DAT_00e56184, 0, 0, 0, 0, 0, 0, &f3m_00d571d0::DAT_0101cae8, 10, 0, 0, 0);
 }
@@ -30088,7 +30088,7 @@ extern const int DAT_0101cd88;
 extern InitObj_011439ec DAT_011439ec;
 }
 
-void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_6()
+void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_11()
 {
     f3m_00d57230::DAT_011439ec.FUN_009b08a0(&f3m_00d57230::DAT_00e561b8, 0, 0, 0, 0, 0, 0, &f3m_00d57230::DAT_0101cd88, 17, 0, 0, 0);
 }
@@ -30104,7 +30104,7 @@ extern const int DAT_01140bfc;
 extern InitObj_01143a4c DAT_01143a4c;
 }
 
-void __cdecl InitHkClass_hkVehicleAerodynamics_6()
+void __cdecl InitHkClass_hkVehicleAerodynamics_11()
 {
     f3m_00d57290::DAT_01143a4c.FUN_009b08a0(&f3m_00d57290::DAT_00e561e8, &f3m_00d57290::DAT_01140bfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -30120,7 +30120,7 @@ extern const int DAT_01140bfc;
 extern InitObj_01143aac DAT_01143aac;
 }
 
-void __cdecl InitHkClass_hkVehicleBrake_6()
+void __cdecl InitHkClass_hkVehicleBrake_11()
 {
     f3m_00d572f0::DAT_01143aac.FUN_009b08a0(&f3m_00d572f0::DAT_00e56220, &f3m_00d572f0::DAT_01140bfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -30136,7 +30136,7 @@ extern const int DAT_0101d1f0;
 extern InitObj_01143adc DAT_01143adc;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_6()
+void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_11()
 {
     f3m_00d57320::DAT_01143adc.FUN_009b08a0(&f3m_00d57320::DAT_00e56230, 0, 0, 0, 0, 0, 0, &f3m_00d57320::DAT_0101d1f0, 3, 0, 0, 0);
 }
@@ -30152,7 +30152,7 @@ extern const int DAT_01140bfc;
 extern InitObj_01143b3c DAT_01143b3c;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInputStatus_6()
+void __cdecl InitHkClass_hkVehicleDriverInputStatus_11()
 {
     f3m_00d57380::DAT_01143b3c.FUN_009b08a0(&f3m_00d57380::DAT_00e56274, &f3m_00d57380::DAT_01140bfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -30177,7 +30177,7 @@ extern const EnumInfo DAT_00e68218[];
 extern const MemberInfo DAT_0101c108[];
 }
 
-void __cdecl InitHkClass_hkWorldObject_6()
+void __cdecl InitHkClass_hkWorldObject_11()
 {
     using namespace f3m_00d56b70;
     DAT_0114332c.FUN_009b08a0(f3m_00d40190::DAT_00e55dd4, &DAT_01140bfc, 0, 0, 0,
@@ -30196,7 +30196,7 @@ extern const int DAT_01140bfc;
 extern InitObj_01143b6c DAT_01143b6c;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInput_6()
+void __cdecl InitHkClass_hkVehicleDriverInput_11()
 {
     f3m_00d573b0::DAT_01143b6c.FUN_009b08a0(&f3m_00d573b0::DAT_00e56290, &f3m_00d573b0::DAT_01140bfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -30212,7 +30212,7 @@ extern const int DAT_01140bfc;
 extern InitObj_01143bfc DAT_01143bfc;
 }
 
-void __cdecl InitHkClass_hkVehicleEngine_6()
+void __cdecl InitHkClass_hkVehicleEngine_11()
 {
     f3m_00d57440::DAT_01143bfc.FUN_009b08a0(&f3m_00d57440::DAT_00e562f0, &f3m_00d57440::DAT_01140bfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -30228,7 +30228,7 @@ extern const int DAT_0101d418;
 extern InitObj_01143c5c DAT_01143c5c;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_6()
+void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_11()
 {
     f3m_00d574a0::DAT_01143c5c.FUN_009b08a0(&f3m_00d574a0::DAT_00e56318, 0, 0, 0, 0, 0, 0, &f3m_00d574a0::DAT_0101d418, 10, 0, 0, 0);
 }
@@ -30253,7 +30253,7 @@ extern const EnumInfo DAT_00e68244[];
 extern const MemberInfo DAT_0101c320[];
 }
 
-void __cdecl InitHkClass_hkRagdollConstraintData_5()
+void __cdecl InitHkClass_hkRagdollConstraintData_11()
 {
     using namespace f3m_00d56cf0;
     DAT_011434ac.FUN_009b08a0(&f3m_00d40370::DAT_00e55840, &DAT_011426fc, 0, 0, 0,
@@ -30272,7 +30272,7 @@ extern const int DAT_0101d508;
 extern InitObj_01143c8c DAT_01143c8c;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescription_6()
+void __cdecl InitHkClass_hkVehicleFrictionDescription_11()
 {
     f3m_00d574d0::DAT_01143c8c.FUN_009b08a0(&f3m_00d574d0::DAT_00e56344, 0, 0, 0, 0, 0, 0, &f3m_00d574d0::DAT_0101d508, 3, 0, 0, 0);
 }
@@ -30288,7 +30288,7 @@ extern const int DAT_0101d550;
 extern InitObj_01143cbc DAT_01143cbc;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_6()
+void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_11()
 {
     f3m_00d57500::DAT_01143cbc.FUN_009b08a0(&f3m_00d57500::DAT_00e56364, 0, 0, 0, 0, 0, 0, &f3m_00d57500::DAT_0101d550, 9, 0, 0, 0);
 }
@@ -30304,7 +30304,7 @@ extern const int DAT_0101d628;
 extern InitObj_01143cec DAT_01143cec;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatus_6()
+void __cdecl InitHkClass_hkVehicleFrictionStatus_11()
 {
     f3m_00d57530::DAT_01143cec.FUN_009b08a0(&f3m_00d57530::DAT_00e56388, 0, 0, 0, 0, 0, 0, &f3m_00d57530::DAT_0101d628, 1, 0, 0, 0);
 }
@@ -30320,7 +30320,7 @@ extern const int DAT_01140bfc;
 extern InitObj_01143d1c DAT_01143d1c;
 }
 
-void __cdecl InitHkClass_hkVehicleSteering_6()
+void __cdecl InitHkClass_hkVehicleSteering_11()
 {
     f3m_00d57560::DAT_01143d1c.FUN_009b08a0(&f3m_00d57560::DAT_00e563a0, &f3m_00d57560::DAT_01140bfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -30336,7 +30336,7 @@ extern const int DAT_0101d688;
 extern InitObj_01143d7c DAT_01143d7c;
 }
 
-void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_6()
+void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_11()
 {
     f3m_00d575c0::DAT_01143d7c.FUN_009b08a0(&f3m_00d575c0::DAT_00e563d0, 0, 0, 0, 0, 0, 0, &f3m_00d575c0::DAT_0101d688, 3, 0, 0, 0);
 }
@@ -30352,7 +30352,7 @@ extern const int DAT_0101d6e8;
 extern InitObj_01143ddc DAT_01143ddc;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_6()
+void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_11()
 {
     f3m_00d57620::DAT_01143ddc.FUN_009b08a0(&f3m_00d57620::DAT_00e56414, 0, 0, 0, 0, 0, 0, &f3m_00d57620::DAT_0101d6e8, 3, 0, 0, 0);
 }
@@ -30368,7 +30368,7 @@ extern const int DAT_01140bfc;
 extern InitObj_01143e3c DAT_01143e3c;
 }
 
-void __cdecl InitHkClass_hkVehicleTransmission_6()
+void __cdecl InitHkClass_hkVehicleTransmission_11()
 {
     f3m_00d57680::DAT_01143e3c.FUN_009b08a0(&f3m_00d57680::DAT_00e5646c, &f3m_00d57680::DAT_01140bfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -30384,7 +30384,7 @@ extern const int DAT_0101d7f0;
 extern InitObj_01143e9c DAT_01143e9c;
 }
 
-void __cdecl InitHkClass_hkTyremarkPoint_6()
+void __cdecl InitHkClass_hkTyremarkPoint_11()
 {
     f3m_00d576e0::DAT_01143e9c.FUN_009b08a0(&f3m_00d576e0::DAT_00e564a4, 0, 0, 0, 0, 0, 0, &f3m_00d576e0::DAT_0101d7f0, 2, 0, 0, 0);
 }
@@ -30400,7 +30400,7 @@ extern const int DAT_01140bfc;
 extern InitObj_01143f2c DAT_01143f2c;
 }
 
-void __cdecl InitHkClass_hkVehicleVelocityDamper_6()
+void __cdecl InitHkClass_hkVehicleVelocityDamper_11()
 {
     f3m_00d57770::DAT_01143f2c.FUN_009b08a0(&f3m_00d57770::DAT_00e564d8, &f3m_00d57770::DAT_01140bfc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -30416,7 +30416,7 @@ extern const int DAT_0101e8a0;
 extern InitObj_01144034 DAT_01144034;
 }
 
-void __cdecl InitHkClass_hkAnimationContainer_6()
+void __cdecl InitHkClass_hkAnimationContainer_12()
 {
     f3m_00d57890::DAT_01144034.FUN_009b08a0(&f3m_00d57890::DAT_00e546fc, 0, 0, 0, 0, 0, 0, &f3m_00d57890::DAT_0101e8a0, 5, 0, 0, 0);
 }
@@ -30432,7 +30432,7 @@ extern const int DAT_0101e91c;
 extern InitObj_01144094 DAT_01144094;
 }
 
-void __cdecl InitHkClass_hkAnnotationTrackAnnotation_6()
+void __cdecl InitHkClass_hkAnnotationTrackAnnotation_12()
 {
     f3m_00d57900::DAT_01144094.FUN_009b08a0(&f3m_00d57900::DAT_00e54728, 0, 0, 0, 0, 0, 0, &f3m_00d57900::DAT_0101e91c, 2, 0, 0, 0);
 }
@@ -30448,7 +30448,7 @@ extern const int DAT_0101e94c;
 extern InitObj_011440c4 DAT_011440c4;
 }
 
-void __cdecl InitHkClass_hkAnnotationTrack_6()
+void __cdecl InitHkClass_hkAnnotationTrack_12()
 {
     f3m_00d57930::DAT_011440c4.FUN_009b08a0(&f3m_00d57930::DAT_00e54744, 0, 0, 0, 0, 0, 0, &f3m_00d57930::DAT_0101e94c, 2, 0, 0, 0);
 }
@@ -30474,7 +30474,7 @@ extern const MemberInfo DAT_01024ba0[];
 extern const Defaults DAT_00e68920;
 }
 
-void __cdecl InitHkClass_hkAnimationBinding_6()
+void __cdecl InitHkClass_hkAnimationBinding_12()
 {
     using namespace f3m_00d578d0;
     DAT_01144064.FUN_009b08a0(&f3_00d40f50::DAT_00e54714, 0, 0, 0, 0,
@@ -30493,7 +30493,7 @@ extern const int DAT_0101e9e0;
 extern InitObj_01144124 DAT_01144124;
 }
 
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_6()
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_12()
 {
     f3m_00d57990::DAT_01144124.FUN_009b08a0(&f3m_00d57990::DAT_00e5476c, 0, 0, 0, 0, 0, 0, &f3m_00d57990::DAT_0101e9e0, 5, 0, 0, 0);
 }
@@ -30509,7 +30509,7 @@ extern const int DAT_0101eb18;
 extern InitObj_011441b4 DAT_011441b4;
 }
 
-void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_5()
+void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_12()
 {
     f3m_00d57a20::DAT_011441b4.FUN_009b08a0(&f3m_00d57a20::DAT_00e547e8, 0, 0, 0, 0, 0, 0, &f3m_00d57a20::DAT_0101eb18, 5, 0, 0, 0);
 }
@@ -30525,7 +30525,7 @@ extern const int DAT_0101ec38;
 extern InitObj_01144214 DAT_01144214;
 }
 
-void __cdecl InitHkClass_hkMeshBindingMapping_6()
+void __cdecl InitHkClass_hkMeshBindingMapping_12()
 {
     f3m_00d57a80::DAT_01144214.FUN_009b08a0(&f3m_00d57a80::DAT_00e54834, 0, 0, 0, 0, 0, 0, &f3m_00d57a80::DAT_0101ec38, 1, 0, 0, 0);
 }
@@ -30541,7 +30541,7 @@ extern const int DAT_0101ec50;
 extern InitObj_01144244 DAT_01144244;
 }
 
-void __cdecl InitHkClass_hkMeshBinding_6()
+void __cdecl InitHkClass_hkMeshBinding_12()
 {
     f3m_00d57ab0::DAT_01144244.FUN_009b08a0(&f3m_00d57ab0::DAT_00e5484c, 0, 0, 0, 0, 0, 0, &f3m_00d57ab0::DAT_0101ec50, 4, 0, 0, 0);
 }
@@ -30557,7 +30557,7 @@ extern const int DAT_0101ecc8;
 extern InitObj_011442a4 DAT_011442a4;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_6()
+void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_12()
 {
     f3m_00d57b10::DAT_011442a4.FUN_009b08a0(&f3m_00d57b10::DAT_00e54870, 0, 0, 0, 0, 0, 0, &f3m_00d57b10::DAT_0101ecc8, 3, 0, 0, 0);
 }
@@ -30573,7 +30573,7 @@ extern const int DAT_0101ed10;
 extern InitObj_011442d4 DAT_011442d4;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_6()
+void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_12()
 {
     f3m_00d57b40::DAT_011442d4.FUN_009b08a0(&f3m_00d57b40::DAT_00e54894, 0, 0, 0, 0, 0, 0, &f3m_00d57b40::DAT_0101ed10, 6, 0, 0, 0);
 }
@@ -30599,7 +30599,7 @@ extern const EnumInfo DAT_00e68948[];
 extern const MemberInfo DAT_0101ecb0[];
 }
 
-void __cdecl InitHkClass_hkSkeletonMapper_6()
+void __cdecl InitHkClass_hkSkeletonMapper_12()
 {
     using namespace f3m_00d57ae0;
     DAT_01144274.FUN_009b08a0(f3m_00d41170::DAT_00e5485c, &DAT_01144cf4, 0, 0, 0,
@@ -30619,7 +30619,7 @@ extern const int DAT_0101eda0;
 extern InitObj_01144304 DAT_01144304;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperData_6()
+void __cdecl InitHkClass_hkSkeletonMapperData_12()
 {
     f3m_00d57b70::DAT_01144304.FUN_009b08a0(&f3m_00d57b70::DAT_00e548b8, 0, 0, 0, 0, 0, 0, &f3m_00d57b70::DAT_0101eda0, 6, 0, 0, 0);
 }
@@ -30635,7 +30635,7 @@ extern InitObj_01144334 DAT_01144334;
 extern const int DAT_01144cf4;
 }
 
-void __cdecl InitHkClass_hkAnimatedReferenceFrame_6()
+void __cdecl InitHkClass_hkAnimatedReferenceFrame_12()
 {
     f3m_00d57ba0::DAT_01144334.FUN_009b08a0(&f3m_00d57ba0::DAT_00e548d0, &f3m_00d57ba0::DAT_01144cf4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -30651,7 +30651,7 @@ extern const int DAT_0101ee90;
 extern InitObj_01144394 DAT_01144394;
 }
 
-void __cdecl InitHkClass_hkBone_6()
+void __cdecl InitHkClass_hkBone_12()
 {
     f3m_00d57c00::DAT_01144394.FUN_009b08a0(&f3m_00d57c00::DAT_00e5490c, 0, 0, 0, 0, 0, 0, &f3m_00d57c00::DAT_0101ee90, 2, 0, 0, 0);
 }
@@ -30667,7 +30667,7 @@ extern const int DAT_0101eec0;
 extern InitObj_011443c4 DAT_011443c4;
 }
 
-void __cdecl InitHkClass_hkBoneAttachment_6()
+void __cdecl InitHkClass_hkBoneAttachment_12()
 {
     f3m_00d57c30::DAT_011443c4.FUN_009b08a0(&f3m_00d57c30::DAT_00e54914, 0, 0, 0, 0, 0, 0, &f3m_00d57c30::DAT_0101eec0, 4, 0, 0, 0);
 }
@@ -30683,7 +30683,7 @@ extern const int DAT_0101ef20;
 extern InitObj_011443f4 DAT_011443f4;
 }
 
-void __cdecl InitHkClass_hkSkeleton_6()
+void __cdecl InitHkClass_hkSkeleton_12()
 {
     f3m_00d57c60::DAT_011443f4.FUN_009b08a0(&f3m_00d57c60::DAT_00e54928, 0, 0, 0, 0, 0, 0, &f3m_00d57c60::DAT_0101ef20, 4, 0, 0, 0);
 }
@@ -30699,7 +30699,7 @@ extern const int DAT_0101ef80;
 extern InitObj_01144424 DAT_01144424;
 }
 
-void __cdecl InitHkClass_hkbBehavior_6()
+void __cdecl InitHkClass_hkbBehavior_13()
 {
     f3m_00d57c90::DAT_01144424.FUN_009b08a0(&f3m_00d57c90::DAT_00e51d70, 0, 0, 0, 0, 0, 0, &f3m_00d57c90::DAT_0101ef80, 5, 0, 0, 0);
 }
@@ -30715,7 +30715,7 @@ extern const int DAT_01144514;
 extern InitObj_01144544 DAT_01144544;
 }
 
-void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_6()
+void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_17()
 {
     f3m_00d57db0::DAT_01144544.FUN_009b08a0(&f3m_00d57db0::DAT_00e436b0, &f3m_00d57db0::DAT_01144514, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -30740,7 +30740,7 @@ extern const MemberInfo DAT_0101f240[];
 extern const Defaults DAT_00e689e8;
 }
 
-void __cdecl InitHkClass_hkbBinaryBlenderGenerator_6()
+void __cdecl InitHkClass_hkbBinaryBlenderGenerator_17()
 {
     using namespace f3m_00d57d80;
     DAT_01144514.FUN_009b08a0(reinterpret_cast<const char*>(&::DAT_00e43694), &DAT_011444e4, 0, 0, 0,
@@ -30759,7 +30759,7 @@ extern const int DAT_0101f3d8;
 extern InitObj_011445d4 DAT_011445d4;
 }
 
-void __cdecl InitHkClass_hkbClipTrigger_6()
+void __cdecl InitHkClass_hkbClipTrigger_17()
 {
     f3m_00d57e40::DAT_011445d4.FUN_009b08a0(&f3m_00d57e40::DAT_00e43724, 0, 0, 0, 0, 0, 0, &f3m_00d57e40::DAT_0101f3d8, 3, 0, 0, 0);
 }
@@ -30784,7 +30784,7 @@ extern const MemberInfo DAT_0101f330[];
 extern const Defaults DAT_00e68a14;
 }
 
-void __cdecl InitHkClass_hkbBlenderGenerator_6()
+void __cdecl InitHkClass_hkbBlenderGenerator_17()
 {
     using namespace f3m_00d57e10;
     DAT_011445a4.FUN_009b08a0(f3m_00d415c0::DAT_00e436d4, &DAT_011444e4, 0, 0, 0,
@@ -30803,7 +30803,7 @@ extern InitObj_01144694 DAT_01144694;
 extern const int DAT_01144a84;
 }
 
-void __cdecl InitHkClass_hkbModifier_6()
+void __cdecl InitHkClass_hkbModifier_17()
 {
     f3m_00d57f20::DAT_01144694.FUN_009b08a0(&f3m_00d57f20::DAT_00e4390c, &f3m_00d57f20::DAT_01144a84, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -30819,7 +30819,7 @@ extern const int DAT_0101f4a0;
 extern InitObj_011446f4 DAT_011446f4;
 }
 
-void __cdecl InitHkClass_hkbFootIkGains_6()
+void __cdecl InitHkClass_hkbFootIkGains_17()
 {
     f3m_00d57f80::DAT_011446f4.FUN_009b08a0(&f3m_00d57f80::DAT_00e31ad8, 0, 0, 0, 0, 0, 0, &f3m_00d57f80::DAT_0101f4a0, 4, 0, 0, 0);
 }
@@ -30835,7 +30835,7 @@ extern const int DAT_0101f500;
 extern InitObj_01144724 DAT_01144724;
 }
 
-void __cdecl InitHkClass_hkbFootIkControlData_6()
+void __cdecl InitHkClass_hkbFootIkControlData_17()
 {
     f3m_00d57fb0::DAT_01144724.FUN_009b08a0(&f3m_00d57fb0::DAT_00e31b04, 0, 0, 0, 0, 0, 0, &f3m_00d57fb0::DAT_0101f500, 2, 0, 0, 0);
 }
@@ -30851,7 +30851,7 @@ extern const int DAT_0101f968;
 extern InitObj_011448d4 DAT_011448d4;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollControlData_6()
+void __cdecl InitHkClass_hkbPoweredRagdollControlData_17()
 {
     f3m_00d58180::DAT_011448d4.FUN_009b08a0(&f3m_00d58180::DAT_00e43a30, 0, 0, 0, 0, 0, 0, &f3m_00d58180::DAT_0101f968, 6, 0, 0, 0);
 }
@@ -30867,7 +30867,7 @@ extern const int DAT_0101fac0;
 extern InitObj_01144994 DAT_01144994;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_6()
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_17()
 {
     f3m_00d58260::DAT_01144994.FUN_009b08a0(&f3m_00d58260::DAT_00e43af0, 0, 0, 0, 0, 0, 0, &f3m_00d58260::DAT_0101fac0, 14, 0, 0, 0);
 }
@@ -30883,7 +30883,7 @@ extern InitObj_01144ab4 DAT_01144ab4;
 extern const int DAT_01144cf4;
 }
 
-void __cdecl InitHkClass_hkbPredicate_6()
+void __cdecl InitHkClass_hkbPredicate_17()
 {
     f3m_00d58380::DAT_01144ab4.FUN_009b08a0(&f3m_00d58380::DAT_00e43bbc, &f3m_00d58380::DAT_01144cf4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -30899,7 +30899,7 @@ extern const int DAT_0101fdc0;
 extern InitObj_01144b14 DAT_01144b14;
 }
 
-void __cdecl InitHkClass_hkbStateMachineTransitionInfo_6()
+void __cdecl InitHkClass_hkbStateMachineTransitionInfo_17()
 {
     f3m_00d583e0::DAT_01144b14.FUN_009b08a0(&f3m_00d583e0::DAT_00e43d70, 0, 0, 0, 0, 0, 0, &f3m_00d583e0::DAT_0101fdc0, 4, 0, 0, 0);
 }
@@ -30915,7 +30915,7 @@ extern const int DAT_0101fe20;
 extern InitObj_01144b44 DAT_01144b44;
 }
 
-void __cdecl InitHkClass_hkbStateMachineStateInfo_6()
+void __cdecl InitHkClass_hkbStateMachineStateInfo_17()
 {
     f3m_00d58410::DAT_01144b44.FUN_009b08a0(&f3m_00d58410::DAT_00e43de0, 0, 0, 0, 0, 0, 0, &f3m_00d58410::DAT_0101fe20, 3, 0, 0, 0);
 }
@@ -30947,7 +30947,7 @@ extern const int DAT_01020040;
 extern InitObj_01144c64 DAT_01144c64;
 }
 
-void __cdecl InitHkClass_hkbVariableSetVariable_6()
+void __cdecl InitHkClass_hkbVariableSetVariable_17()
 {
     f3m_00d58550::DAT_01144c64.FUN_009b08a0(&f3m_00d58550::DAT_00e44050, 0, 0, 0, 0, 0, 0, &f3m_00d58550::DAT_01020040, 2, 0, 0, 0);
 }
@@ -30963,7 +30963,7 @@ extern const int DAT_01020168;
 extern InitObj_01144d54 DAT_01144d54;
 }
 
-void __cdecl InitHkClass_hkClassEnumItem_5()
+void __cdecl InitHkClass_hkClassEnumItem_17()
 {
     f3m_00d58640::DAT_01144d54.FUN_009b08a0(&f3m_00d58640::DAT_00e44a7c, 0, 0, 0, 0, 0, 0, &f3m_00d58640::DAT_01020168, 2, 0, 0, 0);
 }
@@ -30979,7 +30979,7 @@ extern const int DAT_01020198;
 extern InitObj_01144d84 DAT_01144d84;
 }
 
-void __cdecl InitHkClass_hkClassEnum_6()
+void __cdecl InitHkClass_hkClassEnum_17()
 {
     f3m_00d58670::DAT_01144d84.FUN_009b08a0(&f3m_00d58670::DAT_00e44a8c, 0, 0, 0, 0, 0, 0, &f3m_00d58670::DAT_01020198, 2, 0, 0, 0);
 }
@@ -30995,7 +30995,7 @@ extern const int DAT_010201d0;
 extern InitObj_01144de4 DAT_01144de4;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_6()
+void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_17()
 {
     f3m_00d586e0::DAT_01144de4.FUN_009b08a0(&f3m_00d586e0::DAT_00e449ac, 0, 0, 0, 0, 0, 0, &f3m_00d586e0::DAT_010201d0, 2, 0, 0, 0);
 }
@@ -31011,7 +31011,7 @@ extern char DAT_00e5540c;
 extern char DAT_01146164;
 extern char DAT_01021e00;
 }
-void __cdecl InitHkClass_hk2dAngConstraintAtom_6() {
+void __cdecl InitHkClass_hk2dAngConstraintAtom_12() {
     f3m_00d59d40::DAT_011463a4.FUN_009b08a0(&f3m_00d59d40::DAT_00e5540c, &f3m_00d59d40::DAT_01146164, 0, 0, 0, 0, 0, &f3m_00d59d40::DAT_01021e00, 1, 0, 0, 0);
 }
 
@@ -31026,7 +31026,7 @@ extern const int DAT_01020200;
 extern InitObj_01144e14 DAT_01144e14;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMap_6()
+void __cdecl InitHkClass_hkMonitorStreamStringMap_17()
 {
     f3m_00d58710::DAT_01144e14.FUN_009b08a0(&f3m_00d58710::DAT_00e449d0, 0, 0, 0, 0, 0, 0, &f3m_00d58710::DAT_01020200, 1, 0, 0, 0);
 }
@@ -31042,7 +31042,7 @@ extern const int DAT_01020270;
 extern InitObj_01144ea4 DAT_01144ea4;
 }
 
-void __cdecl InitHkClass_hkAabb_6()
+void __cdecl InitHkClass_hkAabb_17()
 {
     f3m_00d587b0::DAT_01144ea4.FUN_009b08a0(&f3m_00d587b0::DAT_00e44abc, 0, 0, 0, 0, 0, 0, &f3m_00d587b0::DAT_01020270, 2, 0, 0, 0);
 }
@@ -31058,14 +31058,14 @@ extern const int DAT_010202a0;
 extern InitObj_01144ed4 DAT_01144ed4;
 }
 
-void __cdecl InitHkClass_hkContactPoint_6()
+void __cdecl InitHkClass_hkContactPoint_17()
 {
     f3m_00d587e0::DAT_01144ed4.FUN_009b08a0(&f3m_00d587e0::DAT_00e44ae0, 0, 0, 0, 0, 0, 0, &f3m_00d587e0::DAT_010202a0, 2, 0, 0, 0);
 }
 
 // @f3 0x00d59ee0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkLinFrictionConstraintAtom.
-// InitHkClass_hkLinFrictionConstraintAtom_6 — 44 B, /MT /O2 /GS /EHsc /Gy
+// InitHkClass_hkLinFrictionConstraintAtom_12 — 44 B, /MT /O2 /GS /EHsc /Gy
 // ORIG: 12 pushes (0,0,0,3,0x10220d0,0,0,0,0,0,0x1146164,0xe554e4), mov ecx,0x1146524, call 0x9b08a0, ret
 // Sibling twin in unit at f3m_00d43ff0 (line 1125): same FUN_009b08a0 thiscall, arg9=3.
 namespace f3m_00d59ee0 {
@@ -31077,7 +31077,7 @@ extern char DAT_00e554e4[];
 extern int  DAT_01146164;
 extern char DAT_010220d0[];
 }
-void __cdecl InitHkClass_hkLinFrictionConstraintAtom_6() {
+void __cdecl InitHkClass_hkLinFrictionConstraintAtom_12() {
     f3m_00d59ee0::DAT_01146524.FUN_009b08a0(
         f3m_00d59ee0::DAT_00e554e4,
         &f3m_00d59ee0::DAT_01146164,
@@ -31088,7 +31088,7 @@ void __cdecl InitHkClass_hkLinFrictionConstraintAtom_6() {
 
 // @f3 0x00d5b770
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkVehicleDefaultEngine.
-// InitHkClass_hkVehicleDefaultEngine_7 — 44 B, /MT /O2 /GS /EHsc /Gy
+// InitHkClass_hkVehicleDefaultEngine_12 — 44 B, /MT /O2 /GS /EHsc /Gy
 // ORIG: 12 pushes (0,0,0,0xa,0x1024558,0,0,0,0,0,0x1147cf4,0xe56300), mov ecx,0x1147d24, call 0x9b08a0, ret
 namespace f3m_00d5b770 {
 struct Obj_01147d24 {
@@ -31099,7 +31099,7 @@ extern char DAT_00e56300[];
 extern int  DAT_01147cf4;
 extern char DAT_01024558[];
 }
-void __cdecl InitHkClass_hkVehicleDefaultEngine_7() {
+void __cdecl InitHkClass_hkVehicleDefaultEngine_12() {
     f3m_00d5b770::DAT_01147d24.FUN_009b08a0(
         f3m_00d5b770::DAT_00e56300,
         &f3m_00d5b770::DAT_01147cf4,
@@ -31110,7 +31110,7 @@ void __cdecl InitHkClass_hkVehicleDefaultEngine_7() {
 
 // @f3 0x00d56540
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkMalleableConstraintData.
-// InitHkClass_hkMalleableConstraintData_5 — 44 B, /MT /O2 /GS /EHsc /Gy
+// InitHkClass_hkMalleableConstraintData_11 — 44 B, /MT /O2 /GS /EHsc /Gy
 // ORIG: 12 pushes (0,0,0,3,0x101bb78,0,0,0,0,0,0x11426fc,0xe55ab0), mov ecx,0x1142d5c, call 0x9b08a0, ret
 namespace f3m_00d56540 {
 struct Obj_01142d5c {
@@ -31121,7 +31121,7 @@ extern char DAT_00e55ab0[];
 extern int  DAT_011426fc;
 extern char DAT_0101bb78[];
 }
-void __cdecl InitHkClass_hkMalleableConstraintData_5() {
+void __cdecl InitHkClass_hkMalleableConstraintData_11() {
     f3m_00d56540::DAT_01142d5c.FUN_009b08a0(
         f3m_00d56540::DAT_00e55ab0,
         &f3m_00d56540::DAT_011426fc,
@@ -31132,7 +31132,7 @@ void __cdecl InitHkClass_hkMalleableConstraintData_5() {
 
 // @f3 0x00d58920
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxAnimatedMatrix.
-// InitHkClass_hkxAnimatedMatrix_6 — generated by tools/registrar_gen.py
+// InitHkClass_hkxAnimatedMatrix_17 — generated by tools/registrar_gen.py
 namespace f3m_00d58920 {
 struct Obj_01144ff4 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -31141,7 +31141,7 @@ extern Obj_01144ff4 DAT_01144ff4;
 extern char DAT_00e44b2c[];
 extern char DAT_01025218[];
 }
-void __cdecl InitHkClass_hkxAnimatedMatrix_6() {
+void __cdecl InitHkClass_hkxAnimatedMatrix_17() {
     f3m_00d58920::DAT_01144ff4.FUN_009b08a0(
         f3m_00d58920::DAT_00e44b2c, 0x0, 0x0, 0x0,
         0x0, 0x0, 0x0, f3m_00d58920::DAT_01025218,
@@ -31150,7 +31150,7 @@ void __cdecl InitHkClass_hkxAnimatedMatrix_6() {
 
 // @f3 0x00d5cc20
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkxSparselyAnimatedEnum.
-// InitHkClass_hkxSparselyAnimatedEnum_7 — generated by tools/registrar_gen.py
+// InitHkClass_hkxSparselyAnimatedEnum_18 — generated by tools/registrar_gen.py
 namespace f3m_00d5cc20 {
 struct Obj_011490ec {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -31160,7 +31160,7 @@ extern char DAT_00e44b84[];
 extern char DAT_0114911c[];
 extern char DAT_010275ec[];
 }
-void __cdecl InitHkClass_hkxSparselyAnimatedEnum_7() {
+void __cdecl InitHkClass_hkxSparselyAnimatedEnum_18() {
     f3m_00d5cc20::DAT_011490ec.FUN_009b08a0(
         f3m_00d5cc20::DAT_00e44b84, f3m_00d5cc20::DAT_0114911c, 0x0, 0x0,
         0x0, 0x0, 0x0, f3m_00d5cc20::DAT_010275ec,
@@ -31178,7 +31178,7 @@ extern const int DAT_01020330;
 extern InitObj_01144f34 DAT_01144f34;
 }
 
-void __cdecl InitHkClass_hkMotionState_6()
+void __cdecl InitHkClass_hkMotionState_17()
 {
     f3m_00d58840::DAT_01144f34.FUN_009b08a0(&f3m_00d58840::DAT_00e44b08, 0, 0, 0, 0, 0, 0, &f3m_00d58840::DAT_01020330, 10, 0, 0, 0);
 }
@@ -31194,7 +31194,7 @@ extern const int DAT_01020420;
 extern InitObj_01144f64 DAT_01144f64;
 }
 
-void __cdecl InitHkClass_hkSphere_6()
+void __cdecl InitHkClass_hkSphere_17()
 {
     f3m_00d58870::DAT_01144f64.FUN_009b08a0(&f3m_00d58870::DAT_00e44ad4, 0, 0, 0, 0, 0, 0, &f3m_00d58870::DAT_01020420, 1, 0, 0, 0);
 }
@@ -31210,7 +31210,7 @@ extern const int DAT_01020438;
 extern InitObj_01144f94 DAT_01144f94;
 }
 
-void __cdecl InitHkClass_hkSweptTransform_6()
+void __cdecl InitHkClass_hkSweptTransform_17()
 {
     f3m_00d588a0::DAT_01144f94.FUN_009b08a0(&f3m_00d588a0::DAT_00e44998, 0, 0, 0, 0, 0, 0, &f3m_00d588a0::DAT_01020438, 5, 0, 0, 0);
 }
@@ -31226,7 +31226,7 @@ extern const int DAT_010251e8;
 extern InitObj_01144fc4 DAT_01144fc4;
 }
 
-void __cdecl InitHkClass_hkxAnimatedFloat_6()
+void __cdecl InitHkClass_hkxAnimatedFloat_17()
 {
     f3m_00d588e0::DAT_01144fc4.FUN_009b08a0(&f3m_00d588e0::DAT_00e44b18, 0, 0, 0, 0, 0, 0, &f3m_00d588e0::DAT_010251e8, 2, 0, 0, 0);
 }
@@ -31242,7 +31242,7 @@ extern const int DAT_010204b0;
 extern InitObj_01145024 DAT_01145024;
 }
 
-void __cdecl InitHkClass_hkxAnimatedQuaternion_6()
+void __cdecl InitHkClass_hkxAnimatedQuaternion_17()
 {
     f3m_00d58950::DAT_01145024.FUN_009b08a0(&f3m_00d58950::DAT_00e44b40, 0, 0, 0, 0, 0, 0, &f3m_00d58950::DAT_010204b0, 1, 0, 0, 0);
 }
@@ -31258,7 +31258,7 @@ extern const int DAT_01025248;
 extern InitObj_01145054 DAT_01145054;
 }
 
-void __cdecl InitHkClass_hkxAnimatedVector_6()
+void __cdecl InitHkClass_hkxAnimatedVector_17()
 {
     f3m_00d58990::DAT_01145054.FUN_009b08a0(&f3m_00d58990::DAT_00e44b58, 0, 0, 0, 0, 0, 0, &f3m_00d58990::DAT_01025248, 2, 0, 0, 0);
 }
@@ -31274,7 +31274,7 @@ extern const int DAT_010204fc;
 extern InitObj_011450b4 DAT_011450b4;
 }
 
-void __cdecl InitHkClass_hkxAttributeGroup_6()
+void __cdecl InitHkClass_hkxAttributeGroup_17()
 {
     f3m_00d589f0::DAT_011450b4.FUN_009b08a0(&f3m_00d589f0::DAT_00e31bc0, 0, 0, 0, 0, 0, 0, &f3m_00d589f0::DAT_010204fc, 2, 0, 0, 0);
 }
@@ -31290,7 +31290,7 @@ extern const int DAT_0102052c;
 extern InitObj_011450e4 DAT_011450e4;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedBool_6()
+void __cdecl InitHkClass_hkxSparselyAnimatedBool_17()
 {
     f3m_00d58a20::DAT_011450e4.FUN_009b08a0(&f3m_00d58a20::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, &f3m_00d58a20::DAT_0102052c, 2, 0, 0, 0);
 }
@@ -31306,7 +31306,7 @@ extern const int DAT_01020574;
 extern InitObj_01145144 DAT_01145144;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedInt_6()
+void __cdecl InitHkClass_hkxSparselyAnimatedInt_17()
 {
     f3m_00d58a80::DAT_01145144.FUN_009b08a0(&f3m_00d58a80::DAT_00e44b9c, 0, 0, 0, 0, 0, 0, &f3m_00d58a80::DAT_01020574, 2, 0, 0, 0);
 }
@@ -31322,7 +31322,7 @@ extern const int DAT_010205a4;
 extern InitObj_01145174 DAT_01145174;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_6()
+void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_17()
 {
     f3m_00d58ab0::DAT_01145174.FUN_009b08a0(&f3m_00d58ab0::DAT_00e44bb4, 0, 0, 0, 0, 0, 0, &f3m_00d58ab0::DAT_010205a4, 1, 0, 0, 0);
 }
@@ -31338,7 +31338,7 @@ extern const int DAT_010205bc;
 extern InitObj_011451a4 DAT_011451a4;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedString_6()
+void __cdecl InitHkClass_hkxSparselyAnimatedString_17()
 {
     f3m_00d58ae0::DAT_011451a4.FUN_009b08a0(&f3m_00d58ae0::DAT_00e44bd8, 0, 0, 0, 0, 0, 0, &f3m_00d58ae0::DAT_010205bc, 2, 0, 0, 0);
 }
@@ -31354,7 +31354,7 @@ extern const int DAT_010205f0;
 extern InitObj_011451d4 DAT_011451d4;
 }
 
-void __cdecl InitHkClass_hkxCamera_6()
+void __cdecl InitHkClass_hkxCamera_17()
 {
     f3m_00d58b10::DAT_011451d4.FUN_009b08a0(&f3m_00d58b10::DAT_00e44bf4, 0, 0, 0, 0, 0, 0, &f3m_00d58b10::DAT_010205f0, 7, 0, 0, 0);
 }
@@ -31370,7 +31370,7 @@ extern const int DAT_01020698;
 extern InitObj_01145204 DAT_01145204;
 }
 
-void __cdecl InitHkClass_hkxEnvironmentVariable_6()
+void __cdecl InitHkClass_hkxEnvironmentVariable_17()
 {
     f3m_00d58b40::DAT_01145204.FUN_009b08a0(&f3m_00d58b40::DAT_00e44c00, 0, 0, 0, 0, 0, 0, &f3m_00d58b40::DAT_01020698, 2, 0, 0, 0);
 }
@@ -31386,7 +31386,7 @@ extern const int DAT_010206e0;
 extern InitObj_01145264 DAT_01145264;
 }
 
-void __cdecl InitHkClass_hkxNodeAnnotationData_6()
+void __cdecl InitHkClass_hkxNodeAnnotationData_17()
 {
     f3m_00d58ba0::DAT_01145264.FUN_009b08a0(&f3m_00d58ba0::DAT_00e44c28, 0, 0, 0, 0, 0, 0, &f3m_00d58ba0::DAT_010206e0, 2, 0, 0, 0);
 }
@@ -31402,7 +31402,7 @@ extern const int DAT_01020710;
 extern InitObj_01145294 DAT_01145294;
 }
 
-void __cdecl InitHkClass_hkxNode_6()
+void __cdecl InitHkClass_hkxNode_17()
 {
     f3m_00d58bd0::DAT_01145294.FUN_009b08a0(&f3m_00d58bd0::DAT_00e31bb8, 0, 0, 0, 0, 0, 0, &f3m_00d58bd0::DAT_01020710, 8, 0, 0, 0);
 }
@@ -31418,7 +31418,7 @@ extern const int DAT_010207d4;
 extern InitObj_011452f4 DAT_011452f4;
 }
 
-void __cdecl InitHkClass_hkxMaterialTextureStage_6()
+void __cdecl InitHkClass_hkxMaterialTextureStage_17()
 {
     f3m_00d58c40::DAT_011452f4.FUN_009b08a0(&f3m_00d58c40::DAT_00e31ba0, 0, 0, 0, 0, 0, 0, &f3m_00d58c40::DAT_010207d4, 2, 0, 0, 0);
 }
@@ -31434,7 +31434,7 @@ extern const int DAT_010208c8;
 extern InitObj_01145384 DAT_01145384;
 }
 
-void __cdecl InitHkClass_hkxTextureFile_6()
+void __cdecl InitHkClass_hkxTextureFile_17()
 {
     f3m_00d58ce0::DAT_01145384.FUN_009b08a0(&f3m_00d58ce0::DAT_00e44c60, 0, 0, 0, 0, 0, 0, &f3m_00d58ce0::DAT_010208c8, 1, 0, 0, 0);
 }
@@ -31450,7 +31450,7 @@ extern const int DAT_010208e0;
 extern InitObj_011453b4 DAT_011453b4;
 }
 
-void __cdecl InitHkClass_hkxTextureInplace_6()
+void __cdecl InitHkClass_hkxTextureInplace_17()
 {
     f3m_00d58d10::DAT_011453b4.FUN_009b08a0(&f3m_00d58d10::DAT_00e44c70, 0, 0, 0, 0, 0, 0, &f3m_00d58d10::DAT_010208e0, 2, 0, 0, 0);
 }
@@ -31466,7 +31466,7 @@ extern const int DAT_01020914;
 extern InitObj_01145414 DAT_01145414;
 }
 
-void __cdecl InitHkClass_hkxMesh_6()
+void __cdecl InitHkClass_hkxMesh_17()
 {
     f3m_00d58d80::DAT_01145414.FUN_009b08a0(&f3m_00d58d80::DAT_00e31b98, 0, 0, 0, 0, 0, 0, &f3m_00d58d80::DAT_01020914, 1, 0, 0, 0);
 }
@@ -31482,7 +31482,7 @@ extern const int DAT_01020930;
 extern InitObj_01145444 DAT_01145444;
 }
 
-void __cdecl InitHkClass_hkxMeshSection_6()
+void __cdecl InitHkClass_hkxMeshSection_17()
 {
     f3m_00d58db0::DAT_01145444.FUN_009b08a0(&f3m_00d58db0::DAT_00e31b88, 0, 0, 0, 0, 0, 0, &f3m_00d58db0::DAT_01020930, 3, 0, 0, 0);
 }
@@ -31497,7 +31497,7 @@ extern char DAT_00e56164[];
 extern char DAT_01140bfc[];
 extern char DAT_0101cad0[];
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_6()
+void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_11()
 {
     DAT_0114395c.FUN_009b08a0(DAT_00e56164, DAT_01140bfc, 0, 0, 0, 0, 0, DAT_0101cad0, 1, 0, 0, 0);
 }
@@ -31512,7 +31512,7 @@ extern char DAT_00e55eb0[];
 extern char DAT_0114a70c[];
 extern char DAT_0102a718[];
 
-void __cdecl InitHkClass_hkMotorAction_8()
+void __cdecl InitHkClass_hkMotorAction_13()
 {
     DAT_0114b66c.FUN_009b08a0(DAT_00e55eb0, DAT_0114a70c, 0, 0, 0, 0, 0, DAT_0102a718, 4, 0, 0, 0);
 }
@@ -31528,7 +31528,7 @@ extern const int DAT_01020978;
 extern InitObj_01145474 DAT_01145474;
 }
 
-void __cdecl InitHkClass_hkxVertexBuffer_6()
+void __cdecl InitHkClass_hkxVertexBuffer_17()
 {
     f3m_00d58de0::DAT_01145474.FUN_009b08a0(&f3m_00d58de0::DAT_00e44ca8, 0, 0, 0, 0, 0, 0, &f3m_00d58de0::DAT_01020978, 2, 0, 0, 0);
 }
@@ -31544,7 +31544,7 @@ extern const int DAT_010209a8;
 extern InitObj_011454a4 DAT_011454a4;
 }
 
-void __cdecl InitHkClass_hkxVertexFormat_6()
+void __cdecl InitHkClass_hkxVertexFormat_17()
 {
     f3m_00d58e10::DAT_011454a4.FUN_009b08a0(&f3m_00d58e10::DAT_00e44cb8, 0, 0, 0, 0, 0, 0, &f3m_00d58e10::DAT_010209a8, 12, 0, 0, 0);
 }
@@ -31560,7 +31560,7 @@ extern const int DAT_01020ac8;
 extern InitObj_011454d4 DAT_011454d4;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4C1T2_6()
+void __cdecl InitHkClass_hkxVertexP4N4C1T2_17()
 {
     f3m_00d58e40::DAT_011454d4.FUN_009b08a0(&f3m_00d58e40::DAT_00e44d68, 0, 0, 0, 0, 0, 0, &f3m_00d58e40::DAT_01020ac8, 6, 0, 0, 0);
 }
@@ -31576,7 +31576,7 @@ extern const int DAT_01020b58;
 extern InitObj_01145504 DAT_01145504;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_6()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_17()
 {
     f3m_00d58e70::DAT_01145504.FUN_009b08a0(&f3m_00d58e70::DAT_00e44d7c, 0, 0, 0, 0, 0, 0, &f3m_00d58e70::DAT_01020b58, 8, 0, 0, 0);
 }
@@ -31592,7 +31592,7 @@ extern const int DAT_01020c18;
 extern InitObj_01145534 DAT_01145534;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_6()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_17()
 {
     f3m_00d58ea0::DAT_01145534.FUN_009b08a0(&f3m_00d58ea0::DAT_00e44d94, 0, 0, 0, 0, 0, 0, &f3m_00d58ea0::DAT_01020c18, 9, 0, 0, 0);
 }
@@ -31608,7 +31608,7 @@ extern const int DAT_01020cf0;
 extern InitObj_01145564 DAT_01145564;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_6()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_17()
 {
     f3m_00d58ed0::DAT_01145564.FUN_009b08a0(&f3m_00d58ed0::DAT_00e44db0, 0, 0, 0, 0, 0, 0, &f3m_00d58ed0::DAT_01020cf0, 8, 0, 0, 0);
 }
@@ -31624,14 +31624,14 @@ extern const int DAT_01020db0;
 extern InitObj_01145594 DAT_01145594;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_6()
+void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_17()
 {
     f3m_00d58f00::DAT_01145594.FUN_009b08a0(&f3m_00d58f00::DAT_00e44dc8, 0, 0, 0, 0, 0, 0, &f3m_00d58f00::DAT_01020db0, 7, 0, 0, 0);
 }
 
 // @f3 0x00d5e050
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkAngMotorConstraintAtom.
-// InitHkClass_hkAngMotorConstraintAtom_7 — generated by tools/registrar_gen.py
+// InitHkClass_hkAngMotorConstraintAtom_13 — generated by tools/registrar_gen.py
 namespace f3m_00d5e050 {
 struct Obj_0114a49c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -31641,7 +31641,7 @@ extern char DAT_00e554a8[];
 extern char DAT_0114a13c[];
 extern char DAT_01029040[];
 }
-void __cdecl InitHkClass_hkAngMotorConstraintAtom_7() {
+void __cdecl InitHkClass_hkAngMotorConstraintAtom_13() {
     f3m_00d5e050::DAT_0114a49c.FUN_009b08a0(
         f3m_00d5e050::DAT_00e554a8, f3m_00d5e050::DAT_0114a13c, 0x0, 0x0,
         0x0, 0x0, 0x0, f3m_00d5e050::DAT_01029040,
@@ -31659,7 +31659,7 @@ extern const int DAT_01020f78;
 extern InitObj_011455f4 DAT_011455f4;
 }
 
-void __cdecl InitHkClass_hkxSkinBinding_6()
+void __cdecl InitHkClass_hkxSkinBinding_17()
 {
     f3m_00d58f60::DAT_011455f4.FUN_009b08a0(&f3m_00d58f60::DAT_00e44e00, 0, 0, 0, 0, 0, 0, &f3m_00d58f60::DAT_01020f78, 4, 0, 0, 0);
 }
@@ -31675,7 +31675,7 @@ extern const int DAT_01020fd8;
 extern InitObj_01145624 DAT_01145624;
 }
 
-void __cdecl InitHkClass_hkPackfileHeader_6()
+void __cdecl InitHkClass_hkPackfileHeader_17()
 {
     f3m_00d58f90::DAT_01145624.FUN_009b08a0(&f3m_00d58f90::DAT_00e44e10, 0, 0, 0, 0, 0, 0, &f3m_00d58f90::DAT_01020fd8, 11, 0, 0, 0);
 }
@@ -31691,7 +31691,7 @@ extern const int DAT_010210e0;
 extern InitObj_01145654 DAT_01145654;
 }
 
-void __cdecl InitHkClass_hkPackfileSectionHeader_6()
+void __cdecl InitHkClass_hkPackfileSectionHeader_17()
 {
     f3m_00d58fc0::DAT_01145654.FUN_009b08a0(&f3m_00d58fc0::DAT_00e44e24, 0, 0, 0, 0, 0, 0, &f3m_00d58fc0::DAT_010210e0, 9, 0, 0, 0);
 }
@@ -31707,7 +31707,7 @@ extern const int DAT_010211b8;
 extern InitObj_01145684 DAT_01145684;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_6()
+void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_17()
 {
     f3m_00d58ff0::DAT_01145684.FUN_009b08a0(&f3m_00d58ff0::DAT_00e31bf0, 0, 0, 0, 0, 0, 0, &f3m_00d58ff0::DAT_010211b8, 3, 0, 0, 0);
 }
@@ -31723,7 +31723,7 @@ extern const int DAT_01021200;
 extern InitObj_011456b4 DAT_011456b4;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainer_6()
+void __cdecl InitHkClass_hkRootLevelContainer_17()
 {
     f3m_00d59020::DAT_011456b4.FUN_009b08a0(&f3m_00d59020::DAT_00e31c14, 0, 0, 0, 0, 0, 0, &f3m_00d59020::DAT_01021200, 1, 0, 0, 0);
 }
@@ -31739,7 +31739,7 @@ extern const int DAT_01021218;
 extern InitObj_011456e4 DAT_011456e4;
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_6()
+void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_7()
 {
     f3m_00d59050::DAT_011456e4.FUN_009b08a0(&f3m_00d59050::DAT_00e6015c, 0, 0, 0, 0, 0, 0, &f3m_00d59050::DAT_01021218, 3, 0, 0, 0);
 }
@@ -31755,7 +31755,7 @@ extern const int DAT_01021260;
 extern InitObj_01145714 DAT_01145714;
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArray_6()
+void __cdecl InitHkClass_hkVersioningExceptionsArray_7()
 {
     f3m_00d59080::DAT_01145714.FUN_009b08a0(&f3m_00d59080::DAT_00e6018c, 0, 0, 0, 0, 0, 0, &f3m_00d59080::DAT_01021260, 1, 0, 0, 0);
 }
@@ -31771,7 +31771,7 @@ extern const int DAT_010212c0;
 extern InitObj_01145774 DAT_01145774;
 }
 
-void __cdecl InitHkClass_hkCdBody_6()
+void __cdecl InitHkClass_hkCdBody_12()
 {
     f3m_00d590e0::DAT_01145774.FUN_009b08a0(&f3m_00d590e0::DAT_00e54c64, 0, 0, 0, 0, 0, 0, &f3m_00d590e0::DAT_010212c0, 4, 0, 0, 0);
 }
@@ -31787,7 +31787,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01145864 DAT_01145864;
 }
 
-void __cdecl InitHkClass_hkCollisionFilter_6()
+void __cdecl InitHkClass_hkCollisionFilter_12()
 {
     f3m_00d591d0::DAT_01145864.FUN_009b08a0(&f3m_00d591d0::DAT_00e54cd0, &f3m_00d591d0::DAT_01144cf4, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -31803,7 +31803,7 @@ extern const int DAT_01145864;
 extern InitObj_01145924 DAT_01145924;
 }
 
-void __cdecl InitHkClass_hkNullCollisionFilter_6()
+void __cdecl InitHkClass_hkNullCollisionFilter_12()
 {
     f3m_00d59290::DAT_01145924.FUN_009b08a0(&f3m_00d59290::DAT_00e54d54, &f3m_00d59290::DAT_01145864, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -31819,7 +31819,7 @@ extern Ctor009b08a0 DAT_0114818c;
 extern char DAT_01025ad4[];
 extern char DAT_00e54728[];
 }
-void __cdecl InitHkClass_hkAnnotationTrackAnnotation_7()
+void __cdecl InitHkClass_hkAnnotationTrackAnnotation_13()
 {
     f3m_00d5bc00::DAT_0114818c.FUN_009b08a0(f3m_00d5bc00::DAT_00e54728, 0, 0, 0, 0, 0, 0, f3m_00d5bc00::DAT_01025ad4, 2, 0, 0, 0);
 }
@@ -31835,7 +31835,7 @@ extern const int DAT_01021440;
 extern InitObj_01145a14 DAT_01145a14;
 }
 
-void __cdecl InitHkClass_hkShapeRayCastInput_5()
+void __cdecl InitHkClass_hkShapeRayCastInput_12()
 {
     f3m_00d59380::DAT_01145a14.FUN_009b08a0(&f3m_00d59380::DAT_00e54dbc, 0, 0, 0, 0, 0, 0, &f3m_00d59380::DAT_01021440, 4, 0, 0, 0);
 }
@@ -31851,7 +31851,7 @@ extern const int DAT_01021620;
 extern InitObj_01145c24 DAT_01145c24;
 }
 
-void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_6()
+void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_12()
 {
     f3m_00d59590::DAT_01145c24.FUN_009b08a0(&f3m_00d59590::DAT_00e54e88, 0, 0, 0, 0, 0, 0, &f3m_00d59590::DAT_01021620, 3, 0, 0, 0);
 }
@@ -31867,7 +31867,7 @@ extern InitObj_01145cb4 DAT_01145cb4;
 extern const int DAT_01145dd4;
 }
 
-void __cdecl InitHkClass_hkFastMeshShape_6()
+void __cdecl InitHkClass_hkFastMeshShape_12()
 {
     f3m_00d59630::DAT_01145cb4.FUN_009b08a0(&f3m_00d59630::DAT_00e54f4c, &f3m_00d59630::DAT_01145dd4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -31883,7 +31883,7 @@ extern const int DAT_01145984;
 extern InitObj_01145ce4 DAT_01145ce4;
 }
 
-void __cdecl InitHkClass_hkHeightFieldShape_6()
+void __cdecl InitHkClass_hkHeightFieldShape_12()
 {
     f3m_00d59660::DAT_01145ce4.FUN_009b08a0(&f3m_00d59660::DAT_00e54f5c, &f3m_00d59660::DAT_01145984, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -31899,7 +31899,7 @@ extern const int DAT_010217c0;
 extern InitObj_01145d74 DAT_01145d74;
 }
 
-void __cdecl InitHkClass_hkMeshMaterial_6()
+void __cdecl InitHkClass_hkMeshMaterial_12()
 {
     f3m_00d596f0::DAT_01145d74.FUN_009b08a0(&f3m_00d596f0::DAT_00e54f94, 0, 0, 0, 0, 0, 0, &f3m_00d596f0::DAT_010217c0, 1, 0, 0, 0);
 }
@@ -31915,7 +31915,7 @@ extern const int DAT_010253b0;
 extern InitObj_01145da4 DAT_01145da4;
 }
 
-void __cdecl InitHkClass_hkMeshShapeSubpart_6()
+void __cdecl InitHkClass_hkMeshShapeSubpart_12()
 {
     f3m_00d59730::DAT_01145da4.FUN_009b08a0(&f3m_00d59730::DAT_00e54fa4, 0, 0, 0, 0, 0, 0, &f3m_00d59730::DAT_010253b0, 13, 0, 0, 0);
 }
@@ -31931,7 +31931,7 @@ extern const int DAT_01021870;
 extern InitObj_01145e34 DAT_01145e34;
 }
 
-void __cdecl InitHkClass_hkMultiRayShapeRay_6()
+void __cdecl InitHkClass_hkMultiRayShapeRay_12()
 {
     f3m_00d597c0::DAT_01145e34.FUN_009b08a0(&f3m_00d597c0::DAT_00e5500c, 0, 0, 0, 0, 0, 0, &f3m_00d597c0::DAT_01021870, 2, 0, 0, 0);
 }
@@ -31947,7 +31947,7 @@ extern const int DAT_01145984;
 extern InitObj_01145ec4 DAT_01145ec4;
 }
 
-void __cdecl InitHkClass_hkPhantomCallbackShape_6()
+void __cdecl InitHkClass_hkPhantomCallbackShape_12()
 {
     f3m_00d59850::DAT_01145ec4.FUN_009b08a0(&f3m_00d59850::DAT_00e550b0, &f3m_00d59850::DAT_01145984, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -31963,7 +31963,7 @@ extern const int DAT_010219f0;
 extern InitObj_01145f54 DAT_01145f54;
 }
 
-void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_6()
+void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_12()
 {
     f3m_00d598e0::DAT_01145f54.FUN_009b08a0(&f3m_00d598e0::DAT_00e550f4, 0, 0, 0, 0, 0, 0, &f3m_00d598e0::DAT_010219f0, 3, 0, 0, 0);
 }
@@ -31979,7 +31979,7 @@ extern const int DAT_01145b34;
 extern InitObj_01145fb4 DAT_01145fb4;
 }
 
-void __cdecl InitHkClass_hkSphereShape_6()
+void __cdecl InitHkClass_hkSphereShape_12()
 {
     f3m_00d59940::DAT_01145fb4.FUN_009b08a0(&f3m_00d59940::DAT_00e55124, &f3m_00d59940::DAT_01145b34, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -31995,7 +31995,7 @@ extern const int DAT_01145984;
 extern InitObj_01145fe4 DAT_01145fe4;
 }
 
-void __cdecl InitHkClass_hkSphereRepShape_6()
+void __cdecl InitHkClass_hkSphereRepShape_12()
 {
     f3m_00d59970::DAT_01145fe4.FUN_009b08a0(&f3m_00d59970::DAT_00e55134, &f3m_00d59970::DAT_01145984, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32011,7 +32011,7 @@ extern const int DAT_01021c7c;
 extern InitObj_011461c4 DAT_011461c4;
 }
 
-void __cdecl InitHkClass_hkBridgeAtoms_6()
+void __cdecl InitHkClass_hkBridgeAtoms_12()
 {
     f3m_00d59b60::DAT_011461c4.FUN_009b08a0(&f3m_00d59b60::DAT_00e552cc, 0, 0, 0, 0, 0, 0, &f3m_00d59b60::DAT_01021c7c, 1, 0, 0, 0);
 }
@@ -32027,7 +32027,7 @@ extern const int DAT_011465b4;
 extern InitObj_01146644 DAT_01146644;
 }
 
-void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_6()
+void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_12()
 {
     f3m_00d5a000::DAT_01146644.FUN_009b08a0(&f3m_00d5a000::DAT_00e55598, &f3m_00d5a000::DAT_011465b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32043,7 +32043,7 @@ extern const int DAT_0102238c;
 extern InitObj_01146794 DAT_01146794;
 }
 
-void __cdecl InitHkClass_hkPropertyValue_6()
+void __cdecl InitHkClass_hkPropertyValue_12()
 {
     f3m_00d5a160::DAT_01146794.FUN_009b08a0(&f3m_00d5a160::DAT_00e55654, 0, 0, 0, 0, 0, 0, &f3m_00d5a160::DAT_0102238c, 1, 0, 0, 0);
 }
@@ -32059,7 +32059,7 @@ extern const int DAT_010223a8;
 extern InitObj_011467c4 DAT_011467c4;
 }
 
-void __cdecl InitHkClass_hkProperty_6()
+void __cdecl InitHkClass_hkProperty_12()
 {
     f3m_00d5a190::DAT_011467c4.FUN_009b08a0(&f3m_00d5a190::DAT_00e55664, 0, 0, 0, 0, 0, 0, &f3m_00d5a190::DAT_010223a8, 3, 0, 0, 0);
 }
@@ -32091,7 +32091,7 @@ extern const int DAT_01022474;
 extern InitObj_01146884 DAT_01146884;
 }
 
-void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_6()
+void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_12()
 {
     f3m_00d5a260::DAT_01146884.FUN_009b08a0(&f3m_00d5a260::DAT_00e5569c, 0, 0, 0, 0, 0, 0, &f3m_00d5a260::DAT_01022474, 2, 0, 0, 0);
 }
@@ -32107,7 +32107,7 @@ extern const int DAT_01022758;
 extern InitObj_01146af4 DAT_01146af4;
 }
 
-void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_6()
+void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_12()
 {
     f3m_00d5a4e0::DAT_01146af4.FUN_009b08a0(&f3m_00d5a4e0::DAT_00e55858, 0, 0, 0, 0, 0, 0, &f3m_00d5a4e0::DAT_01022758, 2, 0, 0, 0);
 }
@@ -32123,7 +32123,7 @@ extern const int DAT_011467f4;
 extern InitObj_01146be4 DAT_01146be4;
 }
 
-void __cdecl InitHkClass_hkConstraintChainData_6()
+void __cdecl InitHkClass_hkConstraintChainData_12()
 {
     f3m_00d5a5d0::DAT_01146be4.FUN_009b08a0(&f3m_00d5a5d0::DAT_00e558e8, &f3m_00d5a5d0::DAT_011467f4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32139,7 +32139,7 @@ extern const int DAT_010229b0;
 extern InitObj_01146c74 DAT_01146c74;
 }
 
-void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_6()
+void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_12()
 {
     f3m_00d5a660::DAT_01146c74.FUN_009b08a0(&f3m_00d5a660::DAT_00e5593c, 0, 0, 0, 0, 0, 0, &f3m_00d5a660::DAT_010229b0, 2, 0, 0, 0);
 }
@@ -32155,7 +32155,7 @@ extern const int DAT_01022ad8;
 extern InitObj_01146d34 DAT_01146d34;
 }
 
-void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_6()
+void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_12()
 {
     f3m_00d5a720::DAT_01146d34.FUN_009b08a0(&f3m_00d5a720::DAT_00e559a4, 0, 0, 0, 0, 0, 0, &f3m_00d5a720::DAT_01022ad8, 6, 0, 0, 0);
 }
@@ -32171,7 +32171,7 @@ extern const int DAT_01022c40;
 extern InitObj_01146d94 DAT_01146d94;
 }
 
-void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_6()
+void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_12()
 {
     f3m_00d5a780::DAT_01146d94.FUN_009b08a0(&f3m_00d5a780::DAT_00e55a0c, 0, 0, 0, 0, 0, 0, &f3m_00d5a780::DAT_01022c40, 3, 0, 0, 0);
 }
@@ -32187,7 +32187,7 @@ extern const int DAT_01022d30;
 extern InitObj_01146e24 DAT_01146e24;
 }
 
-void __cdecl InitHkClass_hkGenericConstraintDataScheme_6()
+void __cdecl InitHkClass_hkGenericConstraintDataScheme_12()
 {
     f3m_00d5a810::DAT_01146e24.FUN_009b08a0(&f3m_00d5a810::DAT_00e55a90, 0, 0, 0, 0, 0, 0, &f3m_00d5a810::DAT_01022d30, 5, 0, 0, 0);
 }
@@ -32203,7 +32203,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147004 DAT_01147004;
 }
 
-void __cdecl InitHkClass_hkEntityDeactivator_6()
+void __cdecl InitHkClass_hkEntityDeactivator_12()
 {
     f3m_00d5aa00::DAT_01147004.FUN_009b08a0(&f3m_00d5aa00::DAT_00e55bfc, &f3m_00d5aa00::DAT_01144cf4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32219,7 +32219,7 @@ extern InitObj_01147034 DAT_01147034;
 extern const int DAT_01147094;
 }
 
-void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_6()
+void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_12()
 {
     f3m_00d5aa30::DAT_01147034.FUN_009b08a0(&f3m_00d5aa30::DAT_00e55c10, &f3m_00d5aa30::DAT_01147094, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32235,7 +32235,7 @@ extern const int DAT_01146fd4;
 extern InitObj_01147064 DAT_01147064;
 }
 
-void __cdecl InitHkClass_hkRigidBody_6()
+void __cdecl InitHkClass_hkRigidBody_12()
 {
     f3m_00d5aa60::DAT_01147064.FUN_009b08a0(&f3m_00d5aa60::DAT_00e55c2c, &f3m_00d5aa60::DAT_01146fd4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32251,7 +32251,7 @@ extern const int DAT_010230c4;
 extern InitObj_011470c4 DAT_011470c4;
 }
 
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_6()
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_12()
 {
     f3m_00d5aac0::DAT_011470c4.FUN_009b08a0(&f3m_00d5aac0::DAT_00e55c50, 0, 0, 0, 0, 0, 0, &f3m_00d5aac0::DAT_010230c4, 2, 0, 0, 0);
 }
@@ -32264,7 +32264,7 @@ extern Obj_01149f8c DAT_01149f8c;
 extern char DAT_01149b0c;
 extern char DAT_00e55124;
 }
-void __cdecl InitHkClass_hkSphereShape_7()
+void __cdecl InitHkClass_hkSphereShape_13()
 {
     f3m_00d5db10::DAT_01149f8c.FUN_009b08a0(&f3m_00d5db10::DAT_00e55124, &f3m_00d5db10::DAT_01149b0c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32280,7 +32280,7 @@ extern const int DAT_01147124;
 extern InitObj_01147154 DAT_01147154;
 }
 
-void __cdecl InitHkClass_hkBoxMotion_6()
+void __cdecl InitHkClass_hkBoxMotion_12()
 {
     f3m_00d5ab60::DAT_01147154.FUN_009b08a0(&f3m_00d5ab60::DAT_00e55ca0, &f3m_00d5ab60::DAT_01147124, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32296,7 +32296,7 @@ extern char DAT_00e31a98;
 extern char DAT_0114875c;
 extern char DAT_01026730;
 }
-void __cdecl InitHkClass_hkbGetUpModifier_7() {
+void __cdecl InitHkClass_hkbGetUpModifier_18() {
     f3_00d5c280::DAT_011487ec.FUN_009b08a0(&f3_00d5c280::DAT_00e31a98, &f3_00d5c280::DAT_0114875c, 0, 0, 0, 0, 0, &f3_00d5c280::DAT_01026730, 7, 0, 0, 0);
 }
 
@@ -32311,7 +32311,7 @@ extern InitObj_01147184 DAT_01147184;
 extern const int DAT_011471b4;
 }
 
-void __cdecl InitHkClass_hkFixedRigidMotion_6()
+void __cdecl InitHkClass_hkFixedRigidMotion_12()
 {
     f3m_00d5ab90::DAT_01147184.FUN_009b08a0(&f3m_00d5ab90::DAT_00e55cac, &f3m_00d5ab90::DAT_011471b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32327,7 +32327,7 @@ extern const int DAT_011471b4;
 extern InitObj_011471e4 DAT_011471e4;
 }
 
-void __cdecl InitHkClass_hkMaxSizeMotion_6()
+void __cdecl InitHkClass_hkMaxSizeMotion_12()
 {
     f3m_00d5abf0::DAT_011471e4.FUN_009b08a0(&f3m_00d5abf0::DAT_00e55cd8, &f3m_00d5abf0::DAT_011471b4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32343,7 +32343,7 @@ extern char DAT_00e560f4;
 extern char DAT_0100dd28;
 extern char DAT_0113876c;
 }
-void __cdecl InitHkClass_hkSerializedDisplayMarker_4() {
+void __cdecl InitHkClass_hkSerializedDisplayMarker_9() {
     f3_00d4e980::DAT_0113b58c.FUN_009b08a0(&f3_00d4e980::DAT_00e560f4, &f3_00d4e980::DAT_0113876c, 0, 0, 0, 0, 0, &f3_00d4e980::DAT_0100dd28, 1, 0, 0, 0);
 }
 
@@ -32358,7 +32358,7 @@ extern const int DAT_01147124;
 extern InitObj_01147214 DAT_01147214;
 }
 
-void __cdecl InitHkClass_hkSphereMotion_6()
+void __cdecl InitHkClass_hkSphereMotion_12()
 {
     f3m_00d5ac20::DAT_01147214.FUN_009b08a0(&f3m_00d5ac20::DAT_00e55ce8, &f3m_00d5ac20::DAT_01147124, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32374,7 +32374,7 @@ extern const int DAT_01147154;
 extern InitObj_01147244 DAT_01147244;
 }
 
-void __cdecl InitHkClass_hkStabilizedBoxMotion_6()
+void __cdecl InitHkClass_hkStabilizedBoxMotion_12()
 {
     f3m_00d5ac50::DAT_01147244.FUN_009b08a0(&f3m_00d5ac50::DAT_00e55cf8, &f3m_00d5ac50::DAT_01147154, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32390,7 +32390,7 @@ extern const int DAT_01147214;
 extern InitObj_01147274 DAT_01147274;
 }
 
-void __cdecl InitHkClass_hkStabilizedSphereMotion_6()
+void __cdecl InitHkClass_hkStabilizedSphereMotion_12()
 {
     f3m_00d5ac80::DAT_01147274.FUN_009b08a0(&f3m_00d5ac80::DAT_00e55d10, &f3m_00d5ac80::DAT_01147214, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32406,7 +32406,7 @@ extern const int DAT_010233f8;
 extern InitObj_011474b4 DAT_011474b4;
 }
 
-void __cdecl InitHkClass_hkBroadPhaseHandle_7()
+void __cdecl InitHkClass_hkBroadPhaseHandle_12()
 {
     f3m_00d5af00::DAT_011474b4.FUN_009b08a0(&f3m_00d5af00::DAT_00e55e20, 0, 0, 0, 0, 0, 0, &f3m_00d5af00::DAT_010233f8, 1, 0, 0, 0);
 }
@@ -32422,7 +32422,7 @@ extern const int DAT_01023458;
 extern InitObj_01147514 DAT_01147514;
 }
 
-void __cdecl InitHkClass_hkMoppCodeCodeInfo_7()
+void __cdecl InitHkClass_hkMoppCodeCodeInfo_12()
 {
     f3m_00d5af60::DAT_01147514.FUN_009b08a0(&f3m_00d5af60::DAT_00e55e68, 0, 0, 0, 0, 0, 0, &f3m_00d5af60::DAT_01023458, 1, 0, 0, 0);
 }
@@ -32438,7 +32438,7 @@ extern const int DAT_01023a30;
 extern InitObj_011477e4 DAT_011477e4;
 }
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_7()
+void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_12()
 {
     f3m_00d5b230::DAT_011477e4.FUN_009b08a0(&f3m_00d5b230::DAT_00e55f50, 0, 0, 0, 0, 0, 0, &f3m_00d5b230::DAT_01023a30, 2, 0, 0, 0);
 }
@@ -32459,7 +32459,7 @@ extern ClassDescriptor DAT_0113876c;
 extern const char DAT_00e56164[];
 extern const unsigned char DAT_0100dd88[];
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_4()
+void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_9()
 {
     DAT_0113b61c.FUN_009b08a0(DAT_00e56164, &DAT_0113876c,
         0, 0, 0, 0, 0, DAT_0100dd88, 1, 0, 0, 0);
@@ -32478,7 +32478,7 @@ extern const int DAT_01023a78;
 extern InitObj_01147844 DAT_01147844;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperTarget_7()
+void __cdecl InitHkClass_hkPoweredChainMapperTarget_12()
 {
     f3m_00d5b290::DAT_01147844.FUN_009b08a0(&f3m_00d5b290::DAT_00e55f94, 0, 0, 0, 0, 0, 0, &f3m_00d5b290::DAT_01023a78, 2, 0, 0, 0);
 }
@@ -32494,7 +32494,7 @@ extern const int DAT_01023aa8;
 extern InitObj_01147874 DAT_01147874;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_7()
+void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_12()
 {
     f3m_00d5b2c0::DAT_01147874.FUN_009b08a0(&f3m_00d5b2c0::DAT_00e55fb0, 0, 0, 0, 0, 0, 0, &f3m_00d5b2c0::DAT_01023aa8, 3, 0, 0, 0);
 }
@@ -32510,7 +32510,7 @@ extern const int DAT_01023bc8;
 extern InitObj_01147904 DAT_01147904;
 }
 
-void __cdecl InitHkClass_hkRigidBodyDisplayBinding_7()
+void __cdecl InitHkClass_hkRigidBodyDisplayBinding_12()
 {
     f3m_00d5b350::DAT_01147904.FUN_009b08a0(&f3m_00d5b350::DAT_00e56090, 0, 0, 0, 0, 0, 0, &f3m_00d5b350::DAT_01023bc8, 3, 0, 0, 0);
 }
@@ -32526,7 +32526,7 @@ extern const int DAT_01023c10;
 extern InitObj_01147934 DAT_01147934;
 }
 
-void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_7()
+void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_12()
 {
     f3m_00d5b380::DAT_01147934.FUN_009b08a0(&f3m_00d5b380::DAT_00e560ac, 0, 0, 0, 0, 0, 0, &f3m_00d5b380::DAT_01023c10, 2, 0, 0, 0);
 }
@@ -32542,7 +32542,7 @@ extern const int DAT_01023c40;
 extern InitObj_01147964 DAT_01147964;
 }
 
-void __cdecl InitHkClass_hkDisplayBindingData_7()
+void __cdecl InitHkClass_hkDisplayBindingData_12()
 {
     f3m_00d5b3b0::DAT_01147964.FUN_009b08a0(&f3m_00d5b3b0::DAT_00e560cc, 0, 0, 0, 0, 0, 0, &f3m_00d5b3b0::DAT_01023c40, 2, 0, 0, 0);
 }
@@ -32558,7 +32558,7 @@ extern const int DAT_01023cd0;
 extern InitObj_01147a24 DAT_01147a24;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_7()
+void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_12()
 {
     f3m_00d5b470::DAT_01147a24.FUN_009b08a0(&f3m_00d5b470::DAT_00e56130, 0, 0, 0, 0, 0, 0, &f3m_00d5b470::DAT_01023cd0, 2, 0, 0, 0);
 }
@@ -32574,7 +32574,7 @@ extern const int DAT_01023d18;
 extern InitObj_01147a84 DAT_01147a84;
 }
 
-void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_7()
+void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_12()
 {
     f3m_00d5b4d0::DAT_01147a84.FUN_009b08a0(&f3m_00d5b4d0::DAT_00e56184, 0, 0, 0, 0, 0, 0, &f3m_00d5b4d0::DAT_01023d18, 10, 0, 0, 0);
 }
@@ -32590,7 +32590,7 @@ extern const int DAT_01023fb8;
 extern InitObj_01147ae4 DAT_01147ae4;
 }
 
-void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_7()
+void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_12()
 {
     f3m_00d5b530::DAT_01147ae4.FUN_009b08a0(&f3m_00d5b530::DAT_00e561b8, 0, 0, 0, 0, 0, 0, &f3m_00d5b530::DAT_01023fb8, 17, 0, 0, 0);
 }
@@ -32606,7 +32606,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147b44 DAT_01147b44;
 }
 
-void __cdecl InitHkClass_hkVehicleAerodynamics_7()
+void __cdecl InitHkClass_hkVehicleAerodynamics_12()
 {
     f3m_00d5b590::DAT_01147b44.FUN_009b08a0(&f3m_00d5b590::DAT_00e561e8, &f3m_00d5b590::DAT_01144cf4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32622,7 +32622,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147ba4 DAT_01147ba4;
 }
 
-void __cdecl InitHkClass_hkVehicleBrake_7()
+void __cdecl InitHkClass_hkVehicleBrake_12()
 {
     f3m_00d5b5f0::DAT_01147ba4.FUN_009b08a0(&f3m_00d5b5f0::DAT_00e56220, &f3m_00d5b5f0::DAT_01144cf4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32638,7 +32638,7 @@ extern const int DAT_01024420;
 extern InitObj_01147bd4 DAT_01147bd4;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_7()
+void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_12()
 {
     f3m_00d5b620::DAT_01147bd4.FUN_009b08a0(&f3m_00d5b620::DAT_00e56230, 0, 0, 0, 0, 0, 0, &f3m_00d5b620::DAT_01024420, 3, 0, 0, 0);
 }
@@ -32654,7 +32654,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147c34 DAT_01147c34;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInputStatus_7()
+void __cdecl InitHkClass_hkVehicleDriverInputStatus_12()
 {
     f3m_00d5b680::DAT_01147c34.FUN_009b08a0(&f3m_00d5b680::DAT_00e56274, &f3m_00d5b680::DAT_01144cf4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32670,7 +32670,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147c64 DAT_01147c64;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInput_7()
+void __cdecl InitHkClass_hkVehicleDriverInput_12()
 {
     f3m_00d5b6b0::DAT_01147c64.FUN_009b08a0(&f3m_00d5b6b0::DAT_00e56290, &f3m_00d5b6b0::DAT_01144cf4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32686,7 +32686,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147cf4 DAT_01147cf4;
 }
 
-void __cdecl InitHkClass_hkVehicleEngine_7()
+void __cdecl InitHkClass_hkVehicleEngine_12()
 {
     f3m_00d5b740::DAT_01147cf4.FUN_009b08a0(&f3m_00d5b740::DAT_00e562f0, &f3m_00d5b740::DAT_01144cf4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32702,7 +32702,7 @@ extern const int DAT_01024648;
 extern InitObj_01147d54 DAT_01147d54;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_7()
+void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_12()
 {
     f3m_00d5b7a0::DAT_01147d54.FUN_009b08a0(&f3m_00d5b7a0::DAT_00e56318, 0, 0, 0, 0, 0, 0, &f3m_00d5b7a0::DAT_01024648, 10, 0, 0, 0);
 }
@@ -32723,7 +32723,7 @@ extern ClassDescriptor DAT_0113876c;
 extern const char DAT_00e561a8[];
 extern const unsigned char DAT_0100de90[];
 
-void __cdecl InitHkClass_hkVehicleData_4()
+void __cdecl InitHkClass_hkVehicleData_9()
 {
     DAT_0113b67c.FUN_009b08a0(DAT_00e561a8, &DAT_0113876c,
         0, 0, 0, 0, 0, DAT_0100de90, 18, 0, 0, 0);
@@ -32742,7 +32742,7 @@ extern const int DAT_01024738;
 extern InitObj_01147d84 DAT_01147d84;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescription_7()
+void __cdecl InitHkClass_hkVehicleFrictionDescription_12()
 {
     f3m_00d5b7d0::DAT_01147d84.FUN_009b08a0(&f3m_00d5b7d0::DAT_00e56344, 0, 0, 0, 0, 0, 0, &f3m_00d5b7d0::DAT_01024738, 3, 0, 0, 0);
 }
@@ -32765,7 +32765,7 @@ extern const unsigned char DAT_00e65724[];
 extern const unsigned char DAT_010163e0[];
 extern const unsigned char DAT_00e65738[];
 
-void __cdecl InitHkClass_hkAnimationBinding_4()
+void __cdecl InitHkClass_hkAnimationBinding_10()
 {
     DAT_0113bd24.FUN_009b08a0(DAT_00e54714, 0, 0, 0, 0,
         DAT_00e65724, 1, DAT_010163e0, 3, DAT_00e65738, 0, 0);
@@ -32784,7 +32784,7 @@ extern const int DAT_01024780;
 extern InitObj_01147db4 DAT_01147db4;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_7()
+void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_12()
 {
     f3m_00d5b800::DAT_01147db4.FUN_009b08a0(&f3m_00d5b800::DAT_00e56364, 0, 0, 0, 0, 0, 0, &f3m_00d5b800::DAT_01024780, 9, 0, 0, 0);
 }
@@ -32800,7 +32800,7 @@ extern const int DAT_01024858;
 extern InitObj_01147de4 DAT_01147de4;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatus_7()
+void __cdecl InitHkClass_hkVehicleFrictionStatus_12()
 {
     f3m_00d5b830::DAT_01147de4.FUN_009b08a0(&f3m_00d5b830::DAT_00e56388, 0, 0, 0, 0, 0, 0, &f3m_00d5b830::DAT_01024858, 1, 0, 0, 0);
 }
@@ -32816,7 +32816,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147e14 DAT_01147e14;
 }
 
-void __cdecl InitHkClass_hkVehicleSteering_7()
+void __cdecl InitHkClass_hkVehicleSteering_12()
 {
     f3m_00d5b860::DAT_01147e14.FUN_009b08a0(&f3m_00d5b860::DAT_00e563a0, &f3m_00d5b860::DAT_01144cf4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32832,7 +32832,7 @@ extern const int DAT_010248b8;
 extern InitObj_01147e74 DAT_01147e74;
 }
 
-void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_7()
+void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_12()
 {
     f3m_00d5b8c0::DAT_01147e74.FUN_009b08a0(&f3m_00d5b8c0::DAT_00e563d0, 0, 0, 0, 0, 0, 0, &f3m_00d5b8c0::DAT_010248b8, 3, 0, 0, 0);
 }
@@ -32848,7 +32848,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147f34 DAT_01147f34;
 }
 
-void __cdecl InitHkClass_hkVehicleTransmission_7()
+void __cdecl InitHkClass_hkVehicleTransmission_12()
 {
     f3m_00d5b980::DAT_01147f34.FUN_009b08a0(&f3m_00d5b980::DAT_00e5646c, &f3m_00d5b980::DAT_01144cf4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32864,7 +32864,7 @@ extern const int DAT_01024a20;
 extern InitObj_01147f94 DAT_01147f94;
 }
 
-void __cdecl InitHkClass_hkTyremarkPoint_7()
+void __cdecl InitHkClass_hkTyremarkPoint_12()
 {
     f3m_00d5b9e0::DAT_01147f94.FUN_009b08a0(&f3m_00d5b9e0::DAT_00e564a4, 0, 0, 0, 0, 0, 0, &f3m_00d5b9e0::DAT_01024a20, 2, 0, 0, 0);
 }
@@ -32880,7 +32880,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01148024 DAT_01148024;
 }
 
-void __cdecl InitHkClass_hkVehicleVelocityDamper_7()
+void __cdecl InitHkClass_hkVehicleVelocityDamper_12()
 {
     f3m_00d5ba70::DAT_01148024.FUN_009b08a0(&f3m_00d5ba70::DAT_00e564d8, &f3m_00d5ba70::DAT_01144cf4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -32896,7 +32896,7 @@ extern const int DAT_01025a58;
 extern InitObj_0114812c DAT_0114812c;
 }
 
-void __cdecl InitHkClass_hkAnimationContainer_7()
+void __cdecl InitHkClass_hkAnimationContainer_13()
 {
     f3m_00d5bb90::DAT_0114812c.FUN_009b08a0(&f3m_00d5bb90::DAT_00e546fc, 0, 0, 0, 0, 0, 0, &f3m_00d5bb90::DAT_01025a58, 5, 0, 0, 0);
 }
@@ -32912,7 +32912,7 @@ extern const int DAT_01025b04;
 extern InitObj_011481bc DAT_011481bc;
 }
 
-void __cdecl InitHkClass_hkAnnotationTrack_7()
+void __cdecl InitHkClass_hkAnnotationTrack_13()
 {
     f3m_00d5bc30::DAT_011481bc.FUN_009b08a0(&f3m_00d5bc30::DAT_00e54744, 0, 0, 0, 0, 0, 0, &f3m_00d5bc30::DAT_01025b04, 2, 0, 0, 0);
 }
@@ -32928,7 +32928,7 @@ extern const int DAT_01025b98;
 extern InitObj_0114821c DAT_0114821c;
 }
 
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_7()
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_13()
 {
     f3m_00d5bc90::DAT_0114821c.FUN_009b08a0(&f3m_00d5bc90::DAT_00e5476c, 0, 0, 0, 0, 0, 0, &f3m_00d5bc90::DAT_01025b98, 5, 0, 0, 0);
 }
@@ -32944,7 +32944,7 @@ extern const int DAT_01025cd0;
 extern InitObj_011482ac DAT_011482ac;
 }
 
-void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_6()
+void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_13()
 {
     f3m_00d5bd20::DAT_011482ac.FUN_009b08a0(&f3m_00d5bd20::DAT_00e547e8, 0, 0, 0, 0, 0, 0, &f3m_00d5bd20::DAT_01025cd0, 5, 0, 0, 0);
 }
@@ -32960,7 +32960,7 @@ extern const int DAT_01025df0;
 extern InitObj_0114830c DAT_0114830c;
 }
 
-void __cdecl InitHkClass_hkMeshBindingMapping_7()
+void __cdecl InitHkClass_hkMeshBindingMapping_13()
 {
     f3m_00d5bd80::DAT_0114830c.FUN_009b08a0(&f3m_00d5bd80::DAT_00e54834, 0, 0, 0, 0, 0, 0, &f3m_00d5bd80::DAT_01025df0, 1, 0, 0, 0);
 }
@@ -32976,7 +32976,7 @@ extern const int DAT_01025e80;
 extern InitObj_0114839c DAT_0114839c;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_7()
+void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_13()
 {
     f3m_00d5be10::DAT_0114839c.FUN_009b08a0(&f3m_00d5be10::DAT_00e54870, 0, 0, 0, 0, 0, 0, &f3m_00d5be10::DAT_01025e80, 3, 0, 0, 0);
 }
@@ -32992,7 +32992,7 @@ extern const int DAT_01025ec8;
 extern InitObj_011483cc DAT_011483cc;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_7()
+void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_13()
 {
     f3m_00d5be40::DAT_011483cc.FUN_009b08a0(&f3m_00d5be40::DAT_00e54894, 0, 0, 0, 0, 0, 0, &f3m_00d5be40::DAT_01025ec8, 6, 0, 0, 0);
 }
@@ -33008,7 +33008,7 @@ extern const int DAT_01025f58;
 extern InitObj_011483fc DAT_011483fc;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperData_7()
+void __cdecl InitHkClass_hkSkeletonMapperData_13()
 {
     f3m_00d5be70::DAT_011483fc.FUN_009b08a0(&f3m_00d5be70::DAT_00e548b8, 0, 0, 0, 0, 0, 0, &f3m_00d5be70::DAT_01025f58, 6, 0, 0, 0);
 }
@@ -33024,7 +33024,7 @@ extern InitObj_0114842c DAT_0114842c;
 extern const int DAT_01148ccc;
 }
 
-void __cdecl InitHkClass_hkAnimatedReferenceFrame_7()
+void __cdecl InitHkClass_hkAnimatedReferenceFrame_13()
 {
     f3m_00d5bea0::DAT_0114842c.FUN_009b08a0(&f3m_00d5bea0::DAT_00e548d0, &f3m_00d5bea0::DAT_01148ccc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -33040,7 +33040,7 @@ extern const int DAT_01026048;
 extern InitObj_0114848c DAT_0114848c;
 }
 
-void __cdecl InitHkClass_hkBone_7()
+void __cdecl InitHkClass_hkBone_13()
 {
     f3m_00d5bf00::DAT_0114848c.FUN_009b08a0(&f3m_00d5bf00::DAT_00e5490c, 0, 0, 0, 0, 0, 0, &f3m_00d5bf00::DAT_01026048, 2, 0, 0, 0);
 }
@@ -33056,7 +33056,7 @@ extern const int DAT_01026078;
 extern InitObj_011484bc DAT_011484bc;
 }
 
-void __cdecl InitHkClass_hkBoneAttachment_7()
+void __cdecl InitHkClass_hkBoneAttachment_13()
 {
     f3m_00d5bf30::DAT_011484bc.FUN_009b08a0(&f3m_00d5bf30::DAT_00e54914, 0, 0, 0, 0, 0, 0, &f3m_00d5bf30::DAT_01026078, 4, 0, 0, 0);
 }
@@ -33072,7 +33072,7 @@ extern const int DAT_010260d8;
 extern InitObj_011484ec DAT_011484ec;
 }
 
-void __cdecl InitHkClass_hkSkeleton_7()
+void __cdecl InitHkClass_hkSkeleton_13()
 {
     f3m_00d5bf60::DAT_011484ec.FUN_009b08a0(&f3m_00d5bf60::DAT_00e54928, 0, 0, 0, 0, 0, 0, &f3m_00d5bf60::DAT_010260d8, 4, 0, 0, 0);
 }
@@ -33088,7 +33088,7 @@ extern const int DAT_01026248;
 extern InitObj_0114854c DAT_0114854c;
 }
 
-void __cdecl InitHkClass_hkbCharacterData_3()
+void __cdecl InitHkClass_hkbCharacterData_14()
 {
     f3m_00d5bfc0::DAT_0114854c.FUN_009b08a0(&f3m_00d5bfc0::DAT_00e43548, 0, 0, 0, 0, 0, 0, &f3m_00d5bfc0::DAT_01026248, 12, 0, 0, 0);
 }
@@ -33104,7 +33104,7 @@ extern InitObj_011485ac DAT_011485ac;
 extern const int DAT_01148abc;
 }
 
-void __cdecl InitHkClass_hkbGenerator_7()
+void __cdecl InitHkClass_hkbGenerator_18()
 {
     f3m_00d5c020::DAT_011485ac.FUN_009b08a0(&f3m_00d5c020::DAT_00e435b8, &f3m_00d5c020::DAT_01148abc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -33120,14 +33120,14 @@ extern const int DAT_011485dc;
 extern InitObj_0114860c DAT_0114860c;
 }
 
-void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_7()
+void __cdecl InitHkClass_hkbAdditiveBinaryBlenderGenerator_18()
 {
     f3m_00d5c080::DAT_0114860c.FUN_009b08a0(&f3m_00d5c080::DAT_00e436b0, &f3m_00d5c080::DAT_011485dc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
 // @f3 0x00d5e920
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkPoweredChainData.
-// InitHkClass_hkPoweredChainData_7 — generated by tools/registrar_gen.py
+// InitHkClass_hkPoweredChainData_13 — generated by tools/registrar_gen.py
 namespace f3m_00d5e920 {
 struct Obj_0114ad3c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, void* a9, int a10, int a11);
@@ -33138,7 +33138,7 @@ extern char DAT_0114abbc[];
 extern char DAT_01029bf8[];
 extern char DAT_00e6ade8[];
 }
-void __cdecl InitHkClass_hkPoweredChainData_7() {
+void __cdecl InitHkClass_hkPoweredChainData_13() {
     f3m_00d5e920::DAT_0114ad3c.FUN_009b08a0(
         f3m_00d5e920::DAT_00e559c8, f3m_00d5e920::DAT_0114abbc, 0x0, 0x0,
         0x0, 0x0, 0x0, f3m_00d5e920::DAT_01029bf8,
@@ -33156,7 +33156,7 @@ extern InitObj_0114875c DAT_0114875c;
 extern const int DAT_01148abc;
 }
 
-void __cdecl InitHkClass_hkbModifier_7()
+void __cdecl InitHkClass_hkbModifier_18()
 {
     f3m_00d5c1f0::DAT_0114875c.FUN_009b08a0(&f3m_00d5c1f0::DAT_00e4390c, &f3m_00d5c1f0::DAT_01148abc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -33172,7 +33172,7 @@ extern const int DAT_01026a18;
 extern InitObj_0114890c DAT_0114890c;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollControlData_7()
+void __cdecl InitHkClass_hkbPoweredRagdollControlData_18()
 {
     f3m_00d5c3c0::DAT_0114890c.FUN_009b08a0(&f3m_00d5c3c0::DAT_00e43a30, 0, 0, 0, 0, 0, 0, &f3m_00d5c3c0::DAT_01026a18, 6, 0, 0, 0);
 }
@@ -33188,7 +33188,7 @@ extern const int DAT_01026b58;
 extern InitObj_011489cc DAT_011489cc;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_7()
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlData_18()
 {
     f3m_00d5c4a0::DAT_011489cc.FUN_009b08a0(&f3m_00d5c4a0::DAT_00e43af0, 0, 0, 0, 0, 0, 0, &f3m_00d5c4a0::DAT_01026b58, 13, 0, 0, 0);
 }
@@ -33204,7 +33204,7 @@ extern const int DAT_01026e58;
 extern InitObj_01148aec DAT_01148aec;
 }
 
-void __cdecl InitHkClass_hkbStateMachineTransitionInfo_7()
+void __cdecl InitHkClass_hkbStateMachineTransitionInfo_18()
 {
     f3m_00d5c5c0::DAT_01148aec.FUN_009b08a0(&f3m_00d5c5c0::DAT_00e43d70, 0, 0, 0, 0, 0, 0, &f3m_00d5c5c0::DAT_01026e58, 3, 0, 0, 0);
 }
@@ -33220,7 +33220,7 @@ extern const int DAT_01026ea0;
 extern InitObj_01148b1c DAT_01148b1c;
 }
 
-void __cdecl InitHkClass_hkbStateMachineStateInfo_7()
+void __cdecl InitHkClass_hkbStateMachineStateInfo_18()
 {
     f3m_00d5c5f0::DAT_01148b1c.FUN_009b08a0(&f3m_00d5c5f0::DAT_00e43de0, 0, 0, 0, 0, 0, 0, &f3m_00d5c5f0::DAT_01026ea0, 3, 0, 0, 0);
 }
@@ -33237,7 +33237,7 @@ extern char DAT_00e55fd0[];
 extern char DAT_01144cf4[];
 extern char DAT_01023af0[];
 }
-void __cdecl InitHkClass_hkPoweredChainMapper_7()
+void __cdecl InitHkClass_hkPoweredChainMapper_12()
 {
     f3m_00d5b2f0::DAT_011478a4.FUN_009b08a0(f3m_00d5b2f0::DAT_00e55fd0, f3m_00d5b2f0::DAT_01144cf4, 0, 0, 0, 0, 0, f3m_00d5b2f0::DAT_01023af0, 3, 0, 0, 0);
 }
@@ -33269,7 +33269,7 @@ extern const int DAT_01027058;
 extern InitObj_01148c0c DAT_01148c0c;
 }
 
-void __cdecl InitHkClass_hkbVariableSetTarget_7()
+void __cdecl InitHkClass_hkbVariableSetTarget_18()
 {
     f3m_00d5c6f0::DAT_01148c0c.FUN_009b08a0(&f3m_00d5c6f0::DAT_00e44038, 0, 0, 0, 0, 0, 0, &f3m_00d5c6f0::DAT_01027058, 4, 0, 0, 0);
 }
@@ -33285,7 +33285,7 @@ extern const int DAT_010270b8;
 extern InitObj_01148c3c DAT_01148c3c;
 }
 
-void __cdecl InitHkClass_hkbVariableSetVariable_7()
+void __cdecl InitHkClass_hkbVariableSetVariable_18()
 {
     f3m_00d5c720::DAT_01148c3c.FUN_009b08a0(&f3m_00d5c720::DAT_00e44050, 0, 0, 0, 0, 0, 0, &f3m_00d5c720::DAT_010270b8, 2, 0, 0, 0);
 }
@@ -33301,7 +33301,7 @@ extern const int DAT_010271f8;
 extern InitObj_01148d2c DAT_01148d2c;
 }
 
-void __cdecl InitHkClass_hkClassEnumItem_6()
+void __cdecl InitHkClass_hkClassEnumItem_18()
 {
     f3m_00d5c810::DAT_01148d2c.FUN_009b08a0(&f3m_00d5c810::DAT_00e44a7c, 0, 0, 0, 0, 0, 0, &f3m_00d5c810::DAT_010271f8, 2, 0, 0, 0);
 }
@@ -33323,7 +33323,7 @@ extern ClassDescriptor DAT_0113a2fc;
 extern const char DAT_00e561d4[];
 extern const unsigned char DAT_0100e1d8[];
 
-void __cdecl InitHkClass_hkVehicleInstance_4()
+void __cdecl InitHkClass_hkVehicleInstance_9()
 {
     DAT_0113b6dc.FUN_009b08a0(DAT_00e561d4, &DAT_0113a2fc, 0, 0, 0,
         0, 0, DAT_0100e1d8, 25, 0, 0, 0);
@@ -33348,7 +33348,7 @@ extern ClassDescriptor DAT_0113b70c;
 extern const char DAT_00e56200[];
 extern const unsigned char DAT_0100e430[];
 
-void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_4()
+void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_9()
 {
     DAT_0113b73c.FUN_009b08a0(DAT_00e56200, &DAT_0113b70c, 0, 0, 0,
         0, 0, DAT_0100e430, 5, 0, 0, 0);
@@ -33373,7 +33373,7 @@ extern ClassDescriptor DAT_0113b76c;
 extern const char DAT_00e5625c[];
 extern const unsigned char DAT_0100e4f0[];
 
-void __cdecl InitHkClass_hkVehicleDefaultBrake_4()
+void __cdecl InitHkClass_hkVehicleDefaultBrake_9()
 {
     DAT_0113b7cc.FUN_009b08a0(DAT_00e5625c, &DAT_0113b76c, 0, 0, 0,
         0, 0, DAT_0100e4f0, 2, 0, 0, 0);
@@ -33398,7 +33398,7 @@ extern ClassDescriptor DAT_0113b7fc;
 extern const char DAT_00e562a8[];
 extern const unsigned char DAT_0100e520[];
 
-void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_4()
+void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_9()
 {
     DAT_0113b85c.FUN_009b08a0(DAT_00e562a8, &DAT_0113b7fc,
         0, 0, 0, 0, 0, DAT_0100e520, 4, 0, 0, 0);
@@ -33423,7 +33423,7 @@ extern ClassDescriptor DAT_0113b82c;
 extern const char DAT_00e562cc[];
 extern const unsigned char DAT_0100e580[];
 
-void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_4()
+void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_9()
 {
     DAT_0113b88c.FUN_009b08a0(DAT_00e562cc, &DAT_0113b82c,
         0, 0, 0, 0, 0, DAT_0100e580, 4, 0, 0, 0);
@@ -33442,7 +33442,7 @@ extern const int DAT_01027228;
 extern InitObj_01148d5c DAT_01148d5c;
 }
 
-void __cdecl InitHkClass_hkClassEnum_7()
+void __cdecl InitHkClass_hkClassEnum_18()
 {
     f3m_00d5c840::DAT_01148d5c.FUN_009b08a0(&f3m_00d5c840::DAT_00e44a8c, 0, 0, 0, 0, 0, 0, &f3m_00d5c840::DAT_01027228, 2, 0, 0, 0);
 }
@@ -33464,7 +33464,7 @@ extern ClassDescriptor DAT_0113b8bc;
 extern const char DAT_00e56300[];
 extern const unsigned char DAT_0100e5e0[];
 
-void __cdecl InitHkClass_hkVehicleDefaultEngine_4()
+void __cdecl InitHkClass_hkVehicleDefaultEngine_9()
 {
     DAT_0113b8ec.FUN_009b08a0(DAT_00e56300, &DAT_0113b8bc,
         0, 0, 0, 0, 0, DAT_0100e5e0, 10, 0, 0, 0);
@@ -33483,7 +33483,7 @@ extern const int DAT_01027260;
 extern InitObj_01148dbc DAT_01148dbc;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_7()
+void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_18()
 {
     f3m_00d5c8b0::DAT_01148dbc.FUN_009b08a0(&f3m_00d5c8b0::DAT_00e449ac, 0, 0, 0, 0, 0, 0, &f3m_00d5c8b0::DAT_01027260, 2, 0, 0, 0);
 }
@@ -33499,7 +33499,7 @@ extern const int DAT_01027290;
 extern InitObj_01148dec DAT_01148dec;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamStringMap_7()
+void __cdecl InitHkClass_hkMonitorStreamStringMap_18()
 {
     f3m_00d5c8e0::DAT_01148dec.FUN_009b08a0(&f3m_00d5c8e0::DAT_00e449d0, 0, 0, 0, 0, 0, 0, &f3m_00d5c8e0::DAT_01027290, 1, 0, 0, 0);
 }
@@ -33515,7 +33515,7 @@ extern const int DAT_01027300;
 extern InitObj_01148e7c DAT_01148e7c;
 }
 
-void __cdecl InitHkClass_hkAabb_7()
+void __cdecl InitHkClass_hkAabb_18()
 {
     f3m_00d5c980::DAT_01148e7c.FUN_009b08a0(&f3m_00d5c980::DAT_00e44abc, 0, 0, 0, 0, 0, 0, &f3m_00d5c980::DAT_01027300, 2, 0, 0, 0);
 }
@@ -33531,7 +33531,7 @@ extern int DAT_00e553d8;
 extern char DAT_01146164;
 extern char DAT_01021d70;
 
-void __cdecl InitHkClass_hkLinSoftConstraintAtom_6()
+void __cdecl InitHkClass_hkLinSoftConstraintAtom_12()
 {
     DAT_01146344.FUN_009b08a0(&DAT_00e553d8, &DAT_01146164, 0, 0, 0, 0, 0, &DAT_01021d70, 3, 0, 0, 0);
 }
@@ -33548,7 +33548,7 @@ extern const int DAT_01027330;
 extern InitObj_01148eac DAT_01148eac;
 }
 
-void __cdecl InitHkClass_hkContactPoint_7()
+void __cdecl InitHkClass_hkContactPoint_18()
 {
     f3m_00d5c9b0::DAT_01148eac.FUN_009b08a0(&f3m_00d5c9b0::DAT_00e44ae0, 0, 0, 0, 0, 0, 0, &f3m_00d5c9b0::DAT_01027330, 2, 0, 0, 0);
 }
@@ -33564,7 +33564,7 @@ extern const int DAT_010273c0;
 extern InitObj_01148f0c DAT_01148f0c;
 }
 
-void __cdecl InitHkClass_hkMotionState_7()
+void __cdecl InitHkClass_hkMotionState_18()
 {
     f3m_00d5ca10::DAT_01148f0c.FUN_009b08a0(&f3m_00d5ca10::DAT_00e44b08, 0, 0, 0, 0, 0, 0, &f3m_00d5ca10::DAT_010273c0, 10, 0, 0, 0);
 }
@@ -33580,7 +33580,7 @@ extern const int DAT_010274b0;
 extern InitObj_01148f3c DAT_01148f3c;
 }
 
-void __cdecl InitHkClass_hkSphere_7()
+void __cdecl InitHkClass_hkSphere_18()
 {
     f3m_00d5ca40::DAT_01148f3c.FUN_009b08a0(&f3m_00d5ca40::DAT_00e44ad4, 0, 0, 0, 0, 0, 0, &f3m_00d5ca40::DAT_010274b0, 1, 0, 0, 0);
 }
@@ -33596,7 +33596,7 @@ extern const int DAT_010274c8;
 extern InitObj_01148f6c DAT_01148f6c;
 }
 
-void __cdecl InitHkClass_hkSweptTransform_7()
+void __cdecl InitHkClass_hkSweptTransform_18()
 {
     f3m_00d5ca70::DAT_01148f6c.FUN_009b08a0(&f3m_00d5ca70::DAT_00e44998, 0, 0, 0, 0, 0, 0, &f3m_00d5ca70::DAT_010274c8, 5, 0, 0, 0);
 }
@@ -33612,7 +33612,7 @@ extern const int DAT_0102c200;
 extern InitObj_01148f9c DAT_01148f9c;
 }
 
-void __cdecl InitHkClass_hkxAnimatedFloat_7()
+void __cdecl InitHkClass_hkxAnimatedFloat_18()
 {
     f3m_00d5cab0::DAT_01148f9c.FUN_009b08a0(&f3m_00d5cab0::DAT_00e44b18, 0, 0, 0, 0, 0, 0, &f3m_00d5cab0::DAT_0102c200, 2, 0, 0, 0);
 }
@@ -33628,7 +33628,7 @@ extern const int DAT_0102c260;
 extern InitObj_0114902c DAT_0114902c;
 }
 
-void __cdecl InitHkClass_hkxAnimatedVector_7()
+void __cdecl InitHkClass_hkxAnimatedVector_18()
 {
     f3m_00d5cb60::DAT_0114902c.FUN_009b08a0(&f3m_00d5cb60::DAT_00e44b58, 0, 0, 0, 0, 0, 0, &f3m_00d5cb60::DAT_0102c260, 2, 0, 0, 0);
 }
@@ -33644,7 +33644,7 @@ extern const int DAT_0102758c;
 extern InitObj_0114908c DAT_0114908c;
 }
 
-void __cdecl InitHkClass_hkxAttributeGroup_7()
+void __cdecl InitHkClass_hkxAttributeGroup_18()
 {
     f3m_00d5cbc0::DAT_0114908c.FUN_009b08a0(&f3m_00d5cbc0::DAT_00e31bc0, 0, 0, 0, 0, 0, 0, &f3m_00d5cbc0::DAT_0102758c, 2, 0, 0, 0);
 }
@@ -33660,7 +33660,7 @@ extern const int DAT_010275bc;
 extern InitObj_011490bc DAT_011490bc;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedBool_7()
+void __cdecl InitHkClass_hkxSparselyAnimatedBool_18()
 {
     f3m_00d5cbf0::DAT_011490bc.FUN_009b08a0(&f3m_00d5cbf0::DAT_00e44b6c, 0, 0, 0, 0, 0, 0, &f3m_00d5cbf0::DAT_010275bc, 2, 0, 0, 0);
 }
@@ -33676,7 +33676,7 @@ extern const int DAT_01027604;
 extern InitObj_0114911c DAT_0114911c;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedInt_7()
+void __cdecl InitHkClass_hkxSparselyAnimatedInt_18()
 {
     f3m_00d5cc50::DAT_0114911c.FUN_009b08a0(&f3m_00d5cc50::DAT_00e44b9c, 0, 0, 0, 0, 0, 0, &f3m_00d5cc50::DAT_01027604, 2, 0, 0, 0);
 }
@@ -33692,7 +33692,7 @@ extern const int DAT_01027634;
 extern InitObj_0114914c DAT_0114914c;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_7()
+void __cdecl InitHkClass_hkxSparselyAnimatedStringStringType_18()
 {
     f3m_00d5cc80::DAT_0114914c.FUN_009b08a0(&f3m_00d5cc80::DAT_00e44bb4, 0, 0, 0, 0, 0, 0, &f3m_00d5cc80::DAT_01027634, 1, 0, 0, 0);
 }
@@ -33708,7 +33708,7 @@ extern const int DAT_0102764c;
 extern InitObj_0114917c DAT_0114917c;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedString_7()
+void __cdecl InitHkClass_hkxSparselyAnimatedString_18()
 {
     f3m_00d5ccb0::DAT_0114917c.FUN_009b08a0(&f3m_00d5ccb0::DAT_00e44bd8, 0, 0, 0, 0, 0, 0, &f3m_00d5ccb0::DAT_0102764c, 2, 0, 0, 0);
 }
@@ -33724,7 +33724,7 @@ extern const int DAT_01027680;
 extern InitObj_011491ac DAT_011491ac;
 }
 
-void __cdecl InitHkClass_hkxCamera_7()
+void __cdecl InitHkClass_hkxCamera_18()
 {
     f3m_00d5cce0::DAT_011491ac.FUN_009b08a0(&f3m_00d5cce0::DAT_00e44bf4, 0, 0, 0, 0, 0, 0, &f3m_00d5cce0::DAT_01027680, 7, 0, 0, 0);
 }
@@ -33740,7 +33740,7 @@ extern const int DAT_01027728;
 extern InitObj_011491dc DAT_011491dc;
 }
 
-void __cdecl InitHkClass_hkxEnvironmentVariable_7()
+void __cdecl InitHkClass_hkxEnvironmentVariable_18()
 {
     f3m_00d5cd10::DAT_011491dc.FUN_009b08a0(&f3m_00d5cd10::DAT_00e44c00, 0, 0, 0, 0, 0, 0, &f3m_00d5cd10::DAT_01027728, 2, 0, 0, 0);
 }
@@ -33756,7 +33756,7 @@ extern const int DAT_01027758;
 extern InitObj_0114920c DAT_0114920c;
 }
 
-void __cdecl InitHkClass_hkxEnvironment_7()
+void __cdecl InitHkClass_hkxEnvironment_18()
 {
     f3m_00d5cd40::DAT_0114920c.FUN_009b08a0(&f3m_00d5cd40::DAT_00e44c18, 0, 0, 0, 0, 0, 0, &f3m_00d5cd40::DAT_01027758, 1, 0, 0, 0);
 }
@@ -33772,7 +33772,7 @@ extern const int DAT_01027770;
 extern InitObj_0114923c DAT_0114923c;
 }
 
-void __cdecl InitHkClass_hkxNodeAnnotationData_7()
+void __cdecl InitHkClass_hkxNodeAnnotationData_18()
 {
     f3m_00d5cd70::DAT_0114923c.FUN_009b08a0(&f3m_00d5cd70::DAT_00e44c28, 0, 0, 0, 0, 0, 0, &f3m_00d5cd70::DAT_01027770, 2, 0, 0, 0);
 }
@@ -33788,7 +33788,7 @@ extern const int DAT_010277a0;
 extern InitObj_0114926c DAT_0114926c;
 }
 
-void __cdecl InitHkClass_hkxNode_7()
+void __cdecl InitHkClass_hkxNode_18()
 {
     f3m_00d5cda0::DAT_0114926c.FUN_009b08a0(&f3m_00d5cda0::DAT_00e31bb8, 0, 0, 0, 0, 0, 0, &f3m_00d5cda0::DAT_010277a0, 8, 0, 0, 0);
 }
@@ -33804,7 +33804,7 @@ extern const int DAT_01027864;
 extern InitObj_011492cc DAT_011492cc;
 }
 
-void __cdecl InitHkClass_hkxMaterialTextureStage_7()
+void __cdecl InitHkClass_hkxMaterialTextureStage_18()
 {
     f3m_00d5ce10::DAT_011492cc.FUN_009b08a0(&f3m_00d5ce10::DAT_00e31ba0, 0, 0, 0, 0, 0, 0, &f3m_00d5ce10::DAT_01027864, 2, 0, 0, 0);
 }
@@ -33820,7 +33820,7 @@ extern const int DAT_01027958;
 extern InitObj_0114935c DAT_0114935c;
 }
 
-void __cdecl InitHkClass_hkxTextureFile_7()
+void __cdecl InitHkClass_hkxTextureFile_18()
 {
     f3m_00d5ceb0::DAT_0114935c.FUN_009b08a0(&f3m_00d5ceb0::DAT_00e44c60, 0, 0, 0, 0, 0, 0, &f3m_00d5ceb0::DAT_01027958, 1, 0, 0, 0);
 }
@@ -33836,7 +33836,7 @@ extern const int DAT_01027970;
 extern InitObj_0114938c DAT_0114938c;
 }
 
-void __cdecl InitHkClass_hkxTextureInplace_7()
+void __cdecl InitHkClass_hkxTextureInplace_18()
 {
     f3m_00d5cee0::DAT_0114938c.FUN_009b08a0(&f3m_00d5cee0::DAT_00e44c70, 0, 0, 0, 0, 0, 0, &f3m_00d5cee0::DAT_01027970, 2, 0, 0, 0);
 }
@@ -33852,7 +33852,7 @@ extern const int DAT_010279a4;
 extern InitObj_011493ec DAT_011493ec;
 }
 
-void __cdecl InitHkClass_hkxMesh_7()
+void __cdecl InitHkClass_hkxMesh_18()
 {
     f3m_00d5cf50::DAT_011493ec.FUN_009b08a0(&f3m_00d5cf50::DAT_00e31b98, 0, 0, 0, 0, 0, 0, &f3m_00d5cf50::DAT_010279a4, 1, 0, 0, 0);
 }
@@ -33868,7 +33868,7 @@ extern const int DAT_010279c0;
 extern InitObj_0114941c DAT_0114941c;
 }
 
-void __cdecl InitHkClass_hkxMeshSection_7()
+void __cdecl InitHkClass_hkxMeshSection_18()
 {
     f3m_00d5cf80::DAT_0114941c.FUN_009b08a0(&f3m_00d5cf80::DAT_00e31b88, 0, 0, 0, 0, 0, 0, &f3m_00d5cf80::DAT_010279c0, 3, 0, 0, 0);
 }
@@ -33884,7 +33884,7 @@ extern const int DAT_01027a08;
 extern InitObj_0114944c DAT_0114944c;
 }
 
-void __cdecl InitHkClass_hkxVertexBuffer_7()
+void __cdecl InitHkClass_hkxVertexBuffer_18()
 {
     f3m_00d5cfb0::DAT_0114944c.FUN_009b08a0(&f3m_00d5cfb0::DAT_00e44ca8, 0, 0, 0, 0, 0, 0, &f3m_00d5cfb0::DAT_01027a08, 2, 0, 0, 0);
 }
@@ -33900,7 +33900,7 @@ extern const int DAT_01027a38;
 extern InitObj_0114947c DAT_0114947c;
 }
 
-void __cdecl InitHkClass_hkxVertexFormat_7()
+void __cdecl InitHkClass_hkxVertexFormat_18()
 {
     f3m_00d5cfe0::DAT_0114947c.FUN_009b08a0(&f3m_00d5cfe0::DAT_00e44cb8, 0, 0, 0, 0, 0, 0, &f3m_00d5cfe0::DAT_01027a38, 12, 0, 0, 0);
 }
@@ -33922,7 +33922,7 @@ extern const char DAT_00e563b4[];
 extern ClassDescriptor DAT_0113b9dc;
 extern const unsigned char DAT_0100e8f8[];
 
-void __cdecl InitHkClass_hkVehicleDefaultSteering_4()
+void __cdecl InitHkClass_hkVehicleDefaultSteering_9()
 {
     DAT_0113ba0c.FUN_009b08a0(
         DAT_00e563b4, &DAT_0113b9dc, 0, 0, 0, 0,
@@ -33948,7 +33948,7 @@ extern const char DAT_00e56400[];
 extern ClassDescriptor DAT_0113876c;
 extern const unsigned char DAT_0100e988[];
 
-void __cdecl InitHkClass_hkVehicleSuspension_4()
+void __cdecl InitHkClass_hkVehicleSuspension_9()
 {
     DAT_0113ba6c.FUN_009b08a0(
         DAT_00e56400, &DAT_0113876c, 0, 0, 0, 0,
@@ -33974,7 +33974,7 @@ extern const char DAT_00e56450[];
 extern ClassDescriptor DAT_0113ba6c;
 extern const unsigned char DAT_0100e9e8[];
 
-void __cdecl InitHkClass_hkVehicleDefaultSuspension_4()
+void __cdecl InitHkClass_hkVehicleDefaultSuspension_9()
 {
     DAT_0113bacc.FUN_009b08a0(
         DAT_00e56450, &DAT_0113ba6c, 0, 0, 0, 0,
@@ -34000,7 +34000,7 @@ extern const char DAT_00e56484[];
 extern ClassDescriptor DAT_0113bafc;
 extern const unsigned char DAT_0100ea00[];
 
-void __cdecl InitHkClass_hkVehicleDefaultTransmission_4()
+void __cdecl InitHkClass_hkVehicleDefaultTransmission_9()
 {
     DAT_0113bb2c.FUN_009b08a0(
         DAT_00e56484, &DAT_0113bafc, 0, 0, 0, 0,
@@ -34026,7 +34026,7 @@ extern const char DAT_00e564b4[];
 extern ClassDescriptor DAT_0113876c;
 extern const unsigned char DAT_0100ead8[];
 
-void __cdecl InitHkClass_hkTyremarksWheel_4()
+void __cdecl InitHkClass_hkTyremarksWheel_9()
 {
     DAT_0113bb8c.FUN_009b08a0(
         DAT_00e564b4, &DAT_0113876c, 0, 0, 0, 0,
@@ -34052,7 +34052,7 @@ extern const char DAT_00e564c8[];
 extern ClassDescriptor DAT_0113876c;
 extern const unsigned char DAT_0100eb20[];
 
-void __cdecl InitHkClass_hkTyremarksInfo_4()
+void __cdecl InitHkClass_hkTyremarksInfo_9()
 {
     DAT_0113bbbc.FUN_009b08a0(
         DAT_00e564c8, &DAT_0113876c, 0, 0, 0, 0,
@@ -34072,7 +34072,7 @@ extern const int DAT_01027b58;
 extern InitObj_011494ac DAT_011494ac;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4C1T2_7()
+void __cdecl InitHkClass_hkxVertexP4N4C1T2_18()
 {
     f3m_00d5d010::DAT_011494ac.FUN_009b08a0(&f3m_00d5d010::DAT_00e44d68, 0, 0, 0, 0, 0, 0, &f3m_00d5d010::DAT_01027b58, 6, 0, 0, 0);
 }
@@ -34088,7 +34088,7 @@ extern const int DAT_01027be8;
 extern InitObj_011494dc DAT_011494dc;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_7()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4C1T2_18()
 {
     f3m_00d5d040::DAT_011494dc.FUN_009b08a0(&f3m_00d5d040::DAT_00e44d7c, 0, 0, 0, 0, 0, 0, &f3m_00d5d040::DAT_01027be8, 8, 0, 0, 0);
 }
@@ -34104,7 +34104,7 @@ extern const int DAT_01027ca8;
 extern InitObj_0114950c DAT_0114950c;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_7()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4C1Q2_18()
 {
     f3m_00d5d070::DAT_0114950c.FUN_009b08a0(&f3m_00d5d070::DAT_00e44d94, 0, 0, 0, 0, 0, 0, &f3m_00d5d070::DAT_01027ca8, 9, 0, 0, 0);
 }
@@ -34120,7 +34120,7 @@ extern const int DAT_01027d80;
 extern InitObj_0114953c DAT_0114953c;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_7()
+void __cdecl InitHkClass_hkxVertexP4N4T4B4W4I4Q4_18()
 {
     f3m_00d5d0a0::DAT_0114953c.FUN_009b08a0(&f3m_00d5d0a0::DAT_00e44db0, 0, 0, 0, 0, 0, 0, &f3m_00d5d0a0::DAT_01027d80, 8, 0, 0, 0);
 }
@@ -34136,7 +34136,7 @@ extern const int DAT_01027e40;
 extern InitObj_0114956c DAT_0114956c;
 }
 
-void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_7()
+void __cdecl InitHkClass_hkxVertexP4N4W4I4C1Q2_18()
 {
     f3m_00d5d0d0::DAT_0114956c.FUN_009b08a0(&f3m_00d5d0d0::DAT_00e44dc8, 0, 0, 0, 0, 0, 0, &f3m_00d5d0d0::DAT_01027e40, 7, 0, 0, 0);
 }
@@ -34152,7 +34152,7 @@ extern const int DAT_01028008;
 extern InitObj_011495cc DAT_011495cc;
 }
 
-void __cdecl InitHkClass_hkxSkinBinding_7()
+void __cdecl InitHkClass_hkxSkinBinding_18()
 {
     f3m_00d5d130::DAT_011495cc.FUN_009b08a0(&f3m_00d5d130::DAT_00e44e00, 0, 0, 0, 0, 0, 0, &f3m_00d5d130::DAT_01028008, 4, 0, 0, 0);
 }
@@ -34168,7 +34168,7 @@ extern const int DAT_01028068;
 extern InitObj_011495fc DAT_011495fc;
 }
 
-void __cdecl InitHkClass_hkPackfileHeader_7()
+void __cdecl InitHkClass_hkPackfileHeader_18()
 {
     f3m_00d5d160::DAT_011495fc.FUN_009b08a0(&f3m_00d5d160::DAT_00e44e10, 0, 0, 0, 0, 0, 0, &f3m_00d5d160::DAT_01028068, 11, 0, 0, 0);
 }
@@ -34184,7 +34184,7 @@ extern const int DAT_01028170;
 extern InitObj_0114962c DAT_0114962c;
 }
 
-void __cdecl InitHkClass_hkPackfileSectionHeader_7()
+void __cdecl InitHkClass_hkPackfileSectionHeader_18()
 {
     f3m_00d5d190::DAT_0114962c.FUN_009b08a0(&f3m_00d5d190::DAT_00e44e24, 0, 0, 0, 0, 0, 0, &f3m_00d5d190::DAT_01028170, 9, 0, 0, 0);
 }
@@ -34206,7 +34206,7 @@ extern const char DAT_00e564f0[];
 extern ClassDescriptor DAT_0113bbec;
 extern const unsigned char DAT_0100eb68[];
 
-void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_4()
+void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_9()
 {
     DAT_0113bc1c.FUN_009b08a0(
         DAT_00e564f0, &DAT_0113bbec, 0, 0, 0, 0,
@@ -34232,7 +34232,7 @@ extern const char DAT_00e56510[];
 extern ClassDescriptor DAT_0113876c;
 extern const unsigned char DAT_0100ebb0[];
 
-void __cdecl InitHkClass_hkVehicleWheelCollide_4()
+void __cdecl InitHkClass_hkVehicleWheelCollide_9()
 {
     DAT_0113bc4c.FUN_009b08a0(
         DAT_00e56510, &DAT_0113876c, 0, 0, 0, 0,
@@ -34252,7 +34252,7 @@ extern const int DAT_01028248;
 extern InitObj_0114965c DAT_0114965c;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_7()
+void __cdecl InitHkClass_hkRootLevelContainerNamedVariant_18()
 {
     f3m_00d5d1c0::DAT_0114965c.FUN_009b08a0(&f3m_00d5d1c0::DAT_00e31bf0, 0, 0, 0, 0, 0, 0, &f3m_00d5d1c0::DAT_01028248, 3, 0, 0, 0);
 }
@@ -34274,7 +34274,7 @@ extern const char DAT_00e56528[];
 extern ClassDescriptor DAT_0113876c;
 extern const unsigned char DAT_0100ebc8[];
 
-void __cdecl InitHkClass_hkRejectRayChassisListener_4()
+void __cdecl InitHkClass_hkRejectRayChassisListener_9()
 {
     DAT_0113bc7c.FUN_009b08a0(
         DAT_00e56528, &DAT_0113876c, 0, 0, 1, 0,
@@ -34300,7 +34300,7 @@ extern const char DAT_00e56544[];
 extern ClassDescriptor DAT_0113bc4c;
 extern const unsigned char DAT_0100ebe0[];
 
-void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_4()
+void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_9()
 {
     DAT_0113bcac.FUN_009b08a0(
         DAT_00e56544, &DAT_0113bc4c, 0, 0, 0, 0,
@@ -34327,7 +34327,7 @@ extern ClassDescriptor DAT_0113c9b4;
 extern const unsigned char DAT_00e65768[];
 extern const unsigned char DAT_01016428[];
 
-void __cdecl InitHkClass_hkSkeletalAnimation_4()
+void __cdecl InitHkClass_hkSkeletalAnimation_10()
 {
     DAT_0113bdb4.FUN_009b08a0(
         DAT_00e54758, &DAT_0113c9b4, 0, 0, 0, DAT_00e65768,
@@ -34353,7 +34353,7 @@ extern const char DAT_00e44af0[];
 extern const unsigned char DAT_00e67828[];
 extern const unsigned char DAT_010190a0[];
 
-void __cdecl InitHkClass_hkContactPointMaterial_5()
+void __cdecl InitHkClass_hkContactPointMaterial_16()
 {
     DAT_01140e0c.FUN_009b08a0(
         DAT_00e44af0, 0, 0, 0, 0, DAT_00e67828,
@@ -34373,7 +34373,7 @@ extern const int DAT_01028290;
 extern InitObj_0114968c DAT_0114968c;
 }
 
-void __cdecl InitHkClass_hkRootLevelContainer_7()
+void __cdecl InitHkClass_hkRootLevelContainer_18()
 {
     f3m_00d5d1f0::DAT_0114968c.FUN_009b08a0(&f3m_00d5d1f0::DAT_00e31c14, 0, 0, 0, 0, 0, 0, &f3m_00d5d1f0::DAT_01028290, 1, 0, 0, 0);
 }
@@ -34389,7 +34389,7 @@ extern const int DAT_010282a8;
 extern InitObj_011496bc DAT_011496bc;
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_7()
+void __cdecl InitHkClass_hkVersioningExceptionsArrayVersioningException_8()
 {
     f3m_00d5d220::DAT_011496bc.FUN_009b08a0(&f3m_00d5d220::DAT_00e6015c, 0, 0, 0, 0, 0, 0, &f3m_00d5d220::DAT_010282a8, 3, 0, 0, 0);
 }
@@ -34405,7 +34405,7 @@ extern const int DAT_010282f0;
 extern InitObj_011496ec DAT_011496ec;
 }
 
-void __cdecl InitHkClass_hkVersioningExceptionsArray_7()
+void __cdecl InitHkClass_hkVersioningExceptionsArray_8()
 {
     f3m_00d5d250::DAT_011496ec.FUN_009b08a0(&f3m_00d5d250::DAT_00e6018c, 0, 0, 0, 0, 0, 0, &f3m_00d5d250::DAT_010282f0, 1, 0, 0, 0);
 }
@@ -34421,7 +34421,7 @@ extern const int DAT_01028350;
 extern InitObj_0114974c DAT_0114974c;
 }
 
-void __cdecl InitHkClass_hkCdBody_7()
+void __cdecl InitHkClass_hkCdBody_13()
 {
     f3m_00d5d2b0::DAT_0114974c.FUN_009b08a0(&f3m_00d5d2b0::DAT_00e54c64, 0, 0, 0, 0, 0, 0, &f3m_00d5d2b0::DAT_01028350, 4, 0, 0, 0);
 }
@@ -34437,7 +34437,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114983c DAT_0114983c;
 }
 
-void __cdecl InitHkClass_hkCollisionFilter_7()
+void __cdecl InitHkClass_hkCollisionFilter_13()
 {
     f3m_00d5d3a0::DAT_0114983c.FUN_009b08a0(&f3m_00d5d3a0::DAT_00e54cd0, &f3m_00d5d3a0::DAT_01148ccc, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34453,7 +34453,7 @@ extern const int DAT_0114983c;
 extern InitObj_011498fc DAT_011498fc;
 }
 
-void __cdecl InitHkClass_hkNullCollisionFilter_7()
+void __cdecl InitHkClass_hkNullCollisionFilter_13()
 {
     f3m_00d5d460::DAT_011498fc.FUN_009b08a0(&f3m_00d5d460::DAT_00e54d54, &f3m_00d5d460::DAT_0114983c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34469,7 +34469,7 @@ extern const int DAT_010284d0;
 extern InitObj_011499ec DAT_011499ec;
 }
 
-void __cdecl InitHkClass_hkShapeRayCastInput_6()
+void __cdecl InitHkClass_hkShapeRayCastInput_13()
 {
     f3m_00d5d550::DAT_011499ec.FUN_009b08a0(&f3m_00d5d550::DAT_00e54dbc, 0, 0, 0, 0, 0, 0, &f3m_00d5d550::DAT_010284d0, 4, 0, 0, 0);
 }
@@ -34485,7 +34485,7 @@ extern const int DAT_010286b0;
 extern InitObj_01149bfc DAT_01149bfc;
 }
 
-void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_7()
+void __cdecl InitHkClass_hkConvexVerticesShapeFourVectors_13()
 {
     f3m_00d5d760::DAT_01149bfc.FUN_009b08a0(&f3m_00d5d760::DAT_00e54e88, 0, 0, 0, 0, 0, 0, &f3m_00d5d760::DAT_010286b0, 3, 0, 0, 0);
 }
@@ -34501,7 +34501,7 @@ extern InitObj_01149c8c DAT_01149c8c;
 extern const int DAT_01149dac;
 }
 
-void __cdecl InitHkClass_hkFastMeshShape_7()
+void __cdecl InitHkClass_hkFastMeshShape_13()
 {
     f3m_00d5d800::DAT_01149c8c.FUN_009b08a0(&f3m_00d5d800::DAT_00e54f4c, &f3m_00d5d800::DAT_01149dac, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34517,7 +34517,7 @@ extern const int DAT_0114995c;
 extern InitObj_01149cbc DAT_01149cbc;
 }
 
-void __cdecl InitHkClass_hkHeightFieldShape_7()
+void __cdecl InitHkClass_hkHeightFieldShape_13()
 {
     f3m_00d5d830::DAT_01149cbc.FUN_009b08a0(&f3m_00d5d830::DAT_00e54f5c, &f3m_00d5d830::DAT_0114995c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34533,7 +34533,7 @@ extern const int DAT_01028808;
 extern InitObj_01149cec DAT_01149cec;
 }
 
-void __cdecl InitHkClass_hkListShapeChildInfo_7()
+void __cdecl InitHkClass_hkListShapeChildInfo_13()
 {
     f3m_00d5d860::DAT_01149cec.FUN_009b08a0(&f3m_00d5d860::DAT_00e54f70, 0, 0, 0, 0, 0, 0, &f3m_00d5d860::DAT_01028808, 2, 0, 0, 0);
 }
@@ -34549,7 +34549,7 @@ extern const int DAT_01028850;
 extern InitObj_01149d4c DAT_01149d4c;
 }
 
-void __cdecl InitHkClass_hkMeshMaterial_7()
+void __cdecl InitHkClass_hkMeshMaterial_13()
 {
     f3m_00d5d8c0::DAT_01149d4c.FUN_009b08a0(&f3m_00d5d8c0::DAT_00e54f94, 0, 0, 0, 0, 0, 0, &f3m_00d5d8c0::DAT_01028850, 1, 0, 0, 0);
 }
@@ -34565,7 +34565,7 @@ extern const int DAT_0102c3c8;
 extern InitObj_01149d7c DAT_01149d7c;
 }
 
-void __cdecl InitHkClass_hkMeshShapeSubpart_7()
+void __cdecl InitHkClass_hkMeshShapeSubpart_13()
 {
     f3m_00d5d900::DAT_01149d7c.FUN_009b08a0(&f3m_00d5d900::DAT_00e54fa4, 0, 0, 0, 0, 0, 0, &f3m_00d5d900::DAT_0102c3c8, 13, 0, 0, 0);
 }
@@ -34581,7 +34581,7 @@ extern const int DAT_01028900;
 extern InitObj_01149e0c DAT_01149e0c;
 }
 
-void __cdecl InitHkClass_hkMultiRayShapeRay_7()
+void __cdecl InitHkClass_hkMultiRayShapeRay_13()
 {
     f3m_00d5d990::DAT_01149e0c.FUN_009b08a0(&f3m_00d5d990::DAT_00e5500c, 0, 0, 0, 0, 0, 0, &f3m_00d5d990::DAT_01028900, 2, 0, 0, 0);
 }
@@ -34597,7 +34597,7 @@ extern const int DAT_0114995c;
 extern InitObj_01149e9c DAT_01149e9c;
 }
 
-void __cdecl InitHkClass_hkPhantomCallbackShape_7()
+void __cdecl InitHkClass_hkPhantomCallbackShape_13()
 {
     f3m_00d5da20::DAT_01149e9c.FUN_009b08a0(&f3m_00d5da20::DAT_00e550b0, &f3m_00d5da20::DAT_0114995c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34613,7 +34613,7 @@ extern const int DAT_01028a80;
 extern InitObj_01149f2c DAT_01149f2c;
 }
 
-void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_7()
+void __cdecl InitHkClass_hkSimpleMeshShapeTriangle_13()
 {
     f3m_00d5dab0::DAT_01149f2c.FUN_009b08a0(&f3m_00d5dab0::DAT_00e550f4, 0, 0, 0, 0, 0, 0, &f3m_00d5dab0::DAT_01028a80, 3, 0, 0, 0);
 }
@@ -34629,7 +34629,7 @@ extern const int DAT_0114995c;
 extern InitObj_01149fbc DAT_01149fbc;
 }
 
-void __cdecl InitHkClass_hkSphereRepShape_7()
+void __cdecl InitHkClass_hkSphereRepShape_13()
 {
     f3m_00d5db40::DAT_01149fbc.FUN_009b08a0(&f3m_00d5db40::DAT_00e55134, &f3m_00d5db40::DAT_0114995c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34645,7 +34645,7 @@ extern const int DAT_01028d0c;
 extern InitObj_0114a19c DAT_0114a19c;
 }
 
-void __cdecl InitHkClass_hkBridgeAtoms_7()
+void __cdecl InitHkClass_hkBridgeAtoms_13()
 {
     f3m_00d5dd30::DAT_0114a19c.FUN_009b08a0(&f3m_00d5dd30::DAT_00e552cc, 0, 0, 0, 0, 0, 0, &f3m_00d5dd30::DAT_01028d0c, 1, 0, 0, 0);
 }
@@ -34661,7 +34661,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a1cc DAT_0114a1cc;
 }
 
-void __cdecl InitHkClass_hkBallSocketConstraintAtom_7()
+void __cdecl InitHkClass_hkBallSocketConstraintAtom_13()
 {
     f3m_00d5dd60::DAT_0114a1cc.FUN_009b08a0(&f3m_00d5dd60::DAT_00e552fc, &f3m_00d5dd60::DAT_0114a13c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34677,7 +34677,7 @@ extern const int DAT_0114a58c;
 extern InitObj_0114a61c DAT_0114a61c;
 }
 
-void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_7()
+void __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_13()
 {
     f3m_00d5e1d0::DAT_0114a61c.FUN_009b08a0(&f3m_00d5e1d0::DAT_00e55598, &f3m_00d5e1d0::DAT_0114a58c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34693,7 +34693,7 @@ extern const int DAT_01029438;
 extern InitObj_0114a79c DAT_0114a79c;
 }
 
-void __cdecl InitHkClass_hkProperty_7()
+void __cdecl InitHkClass_hkProperty_13()
 {
     f3m_00d5e360::DAT_0114a79c.FUN_009b08a0(&f3m_00d5e360::DAT_00e55664, 0, 0, 0, 0, 0, 0, &f3m_00d5e360::DAT_01029438, 3, 0, 0, 0);
 }
@@ -34725,7 +34725,7 @@ extern const int DAT_01029504;
 extern InitObj_0114a85c DAT_0114a85c;
 }
 
-void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_7()
+void __cdecl InitHkClass_hkBallAndSocketConstraintDataAtoms_13()
 {
     f3m_00d5e430::DAT_0114a85c.FUN_009b08a0(&f3m_00d5e430::DAT_00e5569c, 0, 0, 0, 0, 0, 0, &f3m_00d5e430::DAT_01029504, 2, 0, 0, 0);
 }
@@ -34741,7 +34741,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114a9ac DAT_0114a9ac;
 }
 
-void __cdecl InitHkClass_hkParametricCurve_7()
+void __cdecl InitHkClass_hkParametricCurve_13()
 {
     f3m_00d5e580::DAT_0114a9ac.FUN_009b08a0(&f3m_00d5e580::DAT_00e55770, &f3m_00d5e580::DAT_01148ccc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34757,7 +34757,7 @@ extern const int DAT_010296d8;
 extern InitObj_0114aa0c DAT_0114aa0c;
 }
 
-void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_7()
+void __cdecl InitHkClass_hkPointToPlaneConstraintDataAtoms_13()
 {
     f3m_00d5e5f0::DAT_0114aa0c.FUN_009b08a0(&f3m_00d5e5f0::DAT_00e557a0, 0, 0, 0, 0, 0, 0, &f3m_00d5e5f0::DAT_010296d8, 2, 0, 0, 0);
 }
@@ -34773,7 +34773,7 @@ extern const int DAT_010297e8;
 extern InitObj_0114aacc DAT_0114aacc;
 }
 
-void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_7()
+void __cdecl InitHkClass_hkStiffSpringConstraintDataAtoms_13()
 {
     f3m_00d5e6b0::DAT_0114aacc.FUN_009b08a0(&f3m_00d5e6b0::DAT_00e55858, 0, 0, 0, 0, 0, 0, &f3m_00d5e6b0::DAT_010297e8, 2, 0, 0, 0);
 }
@@ -34789,7 +34789,7 @@ extern const int DAT_0114a7cc;
 extern InitObj_0114abbc DAT_0114abbc;
 }
 
-void __cdecl InitHkClass_hkConstraintChainData_7()
+void __cdecl InitHkClass_hkConstraintChainData_13()
 {
     f3m_00d5e7a0::DAT_0114abbc.FUN_009b08a0(&f3m_00d5e7a0::DAT_00e558e8, &f3m_00d5e7a0::DAT_0114a7cc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -34805,7 +34805,7 @@ extern const int DAT_01029a40;
 extern InitObj_0114ac4c DAT_0114ac4c;
 }
 
-void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_7()
+void __cdecl InitHkClass_hkBallSocketChainDataConstraintInfo_13()
 {
     f3m_00d5e830::DAT_0114ac4c.FUN_009b08a0(&f3m_00d5e830::DAT_00e5593c, 0, 0, 0, 0, 0, 0, &f3m_00d5e830::DAT_01029a40, 2, 0, 0, 0);
 }
@@ -34821,7 +34821,7 @@ extern const int DAT_01029b68;
 extern InitObj_0114ad0c DAT_0114ad0c;
 }
 
-void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_7()
+void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_13()
 {
     f3m_00d5e8f0::DAT_0114ad0c.FUN_009b08a0(&f3m_00d5e8f0::DAT_00e559a4, 0, 0, 0, 0, 0, 0, &f3m_00d5e8f0::DAT_01029b68, 6, 0, 0, 0);
 }
@@ -34837,7 +34837,7 @@ extern const int DAT_01029cd0;
 extern InitObj_0114ad6c DAT_0114ad6c;
 }
 
-void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_7()
+void __cdecl InitHkClass_hkStiffSpringChainDataConstraintInfo_13()
 {
     f3m_00d5e950::DAT_0114ad6c.FUN_009b08a0(&f3m_00d5e950::DAT_00e55a0c, 0, 0, 0, 0, 0, 0, &f3m_00d5e950::DAT_01029cd0, 3, 0, 0, 0);
 }
@@ -34853,7 +34853,7 @@ extern const int DAT_01029dc0;
 extern InitObj_0114adfc DAT_0114adfc;
 }
 
-void __cdecl InitHkClass_hkGenericConstraintDataScheme_7()
+void __cdecl InitHkClass_hkGenericConstraintDataScheme_13()
 {
     f3m_00d5e9e0::DAT_0114adfc.FUN_009b08a0(&f3m_00d5e9e0::DAT_00e55a90, 0, 0, 0, 0, 0, 0, &f3m_00d5e9e0::DAT_01029dc0, 5, 0, 0, 0);
 }
@@ -34875,7 +34875,7 @@ extern const char DAT_00e31bd4[];
 extern const unsigned char DAT_00e6786c[];
 extern const unsigned char DAT_0101929c[];
 
-void __cdecl InitHkClass_hkxAttribute_5()
+void __cdecl InitHkClass_hkxAttribute_16()
 {
     DAT_01140f8c.FUN_009b08a0(
         DAT_00e31bd4, 0, 0, 0, 0, DAT_00e6786c,
@@ -34895,7 +34895,7 @@ extern const int DAT_01029f88;
 extern InitObj_0114af4c DAT_0114af4c;
 }
 
-void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_7()
+void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_13()
 {
     f3m_00d5eb40::DAT_0114af4c.FUN_009b08a0(&f3m_00d5eb40::DAT_00e55b74, 0, 0, 0, 0, 0, 0, &f3m_00d5eb40::DAT_01029f88, 2, 0, 0, 0);
 }
@@ -34917,7 +34917,7 @@ extern const char DAT_00e44b84[];
 extern ClassDescriptor DAT_0114104c;
 extern const unsigned char DAT_0101932c[];
 
-void __cdecl InitHkClass_hkxSparselyAnimatedEnum_5()
+void __cdecl InitHkClass_hkxSparselyAnimatedEnum_16()
 {
     DAT_0114101c.FUN_009b08a0(
         DAT_00e44b84, &DAT_0114104c, 0, 0, 0, 0,
@@ -34943,7 +34943,7 @@ extern const char DAT_00e44c40[];
 extern const unsigned char DAT_00e67898[];
 extern const unsigned char DAT_0101e0c0[];
 
-void __cdecl InitHkClass_hkxLight_5()
+void __cdecl InitHkClass_hkxLight_16()
 {
     DAT_011411cc.FUN_009b08a0(
         DAT_00e44c40, 0, 0, 0, 0, DAT_00e67898,
@@ -34969,7 +34969,7 @@ extern const char DAT_00e31be4[];
 extern const unsigned char DAT_00e678dc[];
 extern const unsigned char DAT_010195d8[];
 
-void __cdecl InitHkClass_hkxMaterial_5()
+void __cdecl InitHkClass_hkxMaterial_16()
 {
     DAT_0114122c.FUN_009b08a0(
         DAT_00e31be4, 0, 0, 0, 0, DAT_00e678dc,
@@ -34995,7 +34995,7 @@ extern const char DAT_00e44c4c[];
 extern const unsigned char DAT_00e67918[];
 extern const unsigned char DAT_0101e138[];
 
-void __cdecl InitHkClass_hkxMaterialEffect_5()
+void __cdecl InitHkClass_hkxMaterialEffect_16()
 {
     DAT_0114125c.FUN_009b08a0(
         DAT_00e44c4c, 0, 0, 0, 0, DAT_00e67918,
@@ -35021,7 +35021,7 @@ extern const char DAT_00e44c98[];
 extern const unsigned char DAT_00e67954[];
 extern const unsigned char DAT_0101e180[];
 
-void __cdecl InitHkClass_hkxIndexBuffer_5()
+void __cdecl InitHkClass_hkxIndexBuffer_16()
 {
     DAT_011412ec.FUN_009b08a0(
         DAT_00e44c98, 0, 0, 0, 0, DAT_00e67954,
@@ -35041,7 +35041,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114afdc DAT_0114afdc;
 }
 
-void __cdecl InitHkClass_hkEntityDeactivator_7()
+void __cdecl InitHkClass_hkEntityDeactivator_13()
 {
     f3m_00d5ebd0::DAT_0114afdc.FUN_009b08a0(&f3m_00d5ebd0::DAT_00e55bfc, &f3m_00d5ebd0::DAT_01148ccc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35057,7 +35057,7 @@ extern InitObj_0114b00c DAT_0114b00c;
 extern const int DAT_0114b06c;
 }
 
-void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_7()
+void __cdecl InitHkClass_hkFakeRigidBodyDeactivator_13()
 {
     f3m_00d5ec00::DAT_0114b00c.FUN_009b08a0(&f3m_00d5ec00::DAT_00e55c10, &f3m_00d5ec00::DAT_0114b06c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35073,7 +35073,7 @@ extern const int DAT_0114afac;
 extern InitObj_0114b03c DAT_0114b03c;
 }
 
-void __cdecl InitHkClass_hkRigidBody_7()
+void __cdecl InitHkClass_hkRigidBody_13()
 {
     f3m_00d5ec30::DAT_0114b03c.FUN_009b08a0(&f3m_00d5ec30::DAT_00e55c2c, &f3m_00d5ec30::DAT_0114afac, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35089,7 +35089,7 @@ extern const int DAT_0102a154;
 extern InitObj_0114b09c DAT_0114b09c;
 }
 
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_7()
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivatorSample_13()
 {
     f3m_00d5ec90::DAT_0114b09c.FUN_009b08a0(&f3m_00d5ec90::DAT_00e55c50, 0, 0, 0, 0, 0, 0, &f3m_00d5ec90::DAT_0102a154, 2, 0, 0, 0);
 }
@@ -35105,7 +35105,7 @@ extern const int DAT_0114b0fc;
 extern InitObj_0114b12c DAT_0114b12c;
 }
 
-void __cdecl InitHkClass_hkBoxMotion_7()
+void __cdecl InitHkClass_hkBoxMotion_13()
 {
     f3m_00d5ed30::DAT_0114b12c.FUN_009b08a0(&f3m_00d5ed30::DAT_00e55ca0, &f3m_00d5ed30::DAT_0114b0fc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35121,7 +35121,7 @@ extern InitObj_0114b15c DAT_0114b15c;
 extern const int DAT_0114b18c;
 }
 
-void __cdecl InitHkClass_hkFixedRigidMotion_7()
+void __cdecl InitHkClass_hkFixedRigidMotion_13()
 {
     f3m_00d5ed60::DAT_0114b15c.FUN_009b08a0(&f3m_00d5ed60::DAT_00e55cac, &f3m_00d5ed60::DAT_0114b18c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35137,7 +35137,7 @@ extern const int DAT_0114b0fc;
 extern InitObj_0114b1ec DAT_0114b1ec;
 }
 
-void __cdecl InitHkClass_hkSphereMotion_7()
+void __cdecl InitHkClass_hkSphereMotion_13()
 {
     f3m_00d5edf0::DAT_0114b1ec.FUN_009b08a0(&f3m_00d5edf0::DAT_00e55ce8, &f3m_00d5edf0::DAT_0114b0fc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35159,7 +35159,7 @@ extern const char DAT_00e44de0[];
 extern const unsigned char DAT_01019c28[];
 extern const unsigned char DAT_00e67968[];
 
-void __cdecl InitHkClass_hkxScene_5()
+void __cdecl InitHkClass_hkxScene_16()
 {
     DAT_011414cc.FUN_009b08a0(
         DAT_00e44de0, 0, 0, 0, 0, 0,
@@ -35185,7 +35185,7 @@ extern const char DAT_00e54a24[];
 extern ClassDescriptor DAT_01140bfc;
 extern const unsigned char DAT_0101a048[];
 
-void __cdecl InitHkClass_hkRagdollInstance_5()
+void __cdecl InitHkClass_hkRagdollInstance_11()
 {
     DAT_0114164c.FUN_009b08a0(
         DAT_00e54a24, &DAT_01140bfc, 0, 0, 0, 0,
@@ -35211,7 +35211,7 @@ extern const char DAT_00e54c70[];
 extern ClassDescriptor DAT_0114167c;
 extern const unsigned char DAT_0101a0f0[];
 
-void __cdecl InitHkClass_hkCollidable_5()
+void __cdecl InitHkClass_hkCollidable_11()
 {
     DAT_011416ac.FUN_009b08a0(
         DAT_00e54c70, &DAT_0114167c, 0, 0, 0, 0,
@@ -35237,7 +35237,7 @@ extern const char DAT_00e54c98[];
 extern ClassDescriptor DAT_011433bc;
 extern const unsigned char DAT_0101a138[];
 
-void __cdecl InitHkClass_hkTypedBroadPhaseHandle_5()
+void __cdecl InitHkClass_hkTypedBroadPhaseHandle_11()
 {
     DAT_0114170c.FUN_009b08a0(
         DAT_00e54c98, &DAT_011433bc, 0, 0, 0, 0,
@@ -35257,7 +35257,7 @@ extern const int DAT_0114b12c;
 extern InitObj_0114b21c DAT_0114b21c;
 }
 
-void __cdecl InitHkClass_hkStabilizedBoxMotion_7()
+void __cdecl InitHkClass_hkStabilizedBoxMotion_13()
 {
     f3m_00d5ee20::DAT_0114b21c.FUN_009b08a0(&f3m_00d5ee20::DAT_00e55cf8, &f3m_00d5ee20::DAT_0114b12c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35279,7 +35279,7 @@ extern const char DAT_00e54d2c[];
 extern ClassDescriptor DAT_0114176c;
 extern const unsigned char DAT_0101a198[];
 
-void __cdecl InitHkClass_hkGroupFilter_5()
+void __cdecl InitHkClass_hkGroupFilter_11()
 {
     DAT_011417cc.FUN_009b08a0(
         DAT_00e54d2c, &DAT_0114176c, 0, 0, 0, 0,
@@ -35305,7 +35305,7 @@ extern const char DAT_00e54d3c[];
 extern ClassDescriptor DAT_0114176c;
 extern const unsigned char DAT_0101a1c8[];
 
-void __cdecl InitHkClass_hkCollisionFilterList_5()
+void __cdecl InitHkClass_hkCollisionFilterList_11()
 {
     DAT_011417fc.FUN_009b08a0(
         DAT_00e54d3c, &DAT_0114176c, 0, 0, 0, 0,
@@ -35325,7 +35325,7 @@ extern const int DAT_0114b1ec;
 extern InitObj_0114b24c DAT_0114b24c;
 }
 
-void __cdecl InitHkClass_hkStabilizedSphereMotion_7()
+void __cdecl InitHkClass_hkStabilizedSphereMotion_13()
 {
     f3m_00d5ee50::DAT_0114b24c.FUN_009b08a0(&f3m_00d5ee50::DAT_00e55d10, &f3m_00d5ee50::DAT_0114b1ec, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35341,7 +35341,7 @@ extern const int DAT_0102a488;
 extern InitObj_0114b48c DAT_0114b48c;
 }
 
-void __cdecl InitHkClass_hkBroadPhaseHandle_8()
+void __cdecl InitHkClass_hkBroadPhaseHandle_13()
 {
     f3m_00d5f0d0::DAT_0114b48c.FUN_009b08a0(&f3m_00d5f0d0::DAT_00e55e20, 0, 0, 0, 0, 0, 0, &f3m_00d5f0d0::DAT_0102a488, 1, 0, 0, 0);
 }
@@ -35357,7 +35357,7 @@ extern const int DAT_0102a4e8;
 extern InitObj_0114b4ec DAT_0114b4ec;
 }
 
-void __cdecl InitHkClass_hkMoppCodeCodeInfo_8()
+void __cdecl InitHkClass_hkMoppCodeCodeInfo_13()
 {
     f3m_00d5f130::DAT_0114b4ec.FUN_009b08a0(&f3m_00d5f130::DAT_00e55e68, 0, 0, 0, 0, 0, 0, &f3m_00d5f130::DAT_0102a4e8, 1, 0, 0, 0);
 }
@@ -35373,7 +35373,7 @@ extern const int DAT_0102aac0;
 extern InitObj_0114b7bc DAT_0114b7bc;
 }
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_8()
+void __cdecl InitHkClass_hkPairwiseCollisionFilterCollisionPair_13()
 {
     f3m_00d5f400::DAT_0114b7bc.FUN_009b08a0(&f3m_00d5f400::DAT_00e55f50, 0, 0, 0, 0, 0, 0, &f3m_00d5f400::DAT_0102aac0, 2, 0, 0, 0);
 }
@@ -35389,7 +35389,7 @@ extern const int DAT_0102ab08;
 extern InitObj_0114b81c DAT_0114b81c;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperTarget_8()
+void __cdecl InitHkClass_hkPoweredChainMapperTarget_13()
 {
     f3m_00d5f460::DAT_0114b81c.FUN_009b08a0(&f3m_00d5f460::DAT_00e55f94, 0, 0, 0, 0, 0, 0, &f3m_00d5f460::DAT_0102ab08, 2, 0, 0, 0);
 }
@@ -35405,7 +35405,7 @@ extern const int DAT_0102ab38;
 extern InitObj_0114b84c DAT_0114b84c;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_8()
+void __cdecl InitHkClass_hkPoweredChainMapperLinkInfo_13()
 {
     f3m_00d5f490::DAT_0114b84c.FUN_009b08a0(&f3m_00d5f490::DAT_00e55fb0, 0, 0, 0, 0, 0, 0, &f3m_00d5f490::DAT_0102ab38, 3, 0, 0, 0);
 }
@@ -35427,7 +35427,7 @@ extern const char DAT_00e54d88[];
 extern ClassDescriptor DAT_01140bfc;
 extern const unsigned char DAT_0101a1e0[];
 
-void __cdecl InitHkClass_hkShape_5()
+void __cdecl InitHkClass_hkShape_11()
 {
     DAT_0114188c.FUN_009b08a0(
         DAT_00e54d88, &DAT_01140bfc, 0, 0, 0, 0,
@@ -35453,7 +35453,7 @@ extern const char DAT_00e54da4[];
 extern ClassDescriptor DAT_011418bc;
 extern const unsigned char DAT_0101a1f8[];
 
-void __cdecl InitHkClass_hkSingleShapeContainer_5()
+void __cdecl InitHkClass_hkSingleShapeContainer_11()
 {
     DAT_011418ec.FUN_009b08a0(
         DAT_00e54da4, &DAT_011418bc, 0, 0, 0, 0,
@@ -35479,7 +35479,7 @@ extern const char DAT_00e54dd0[];
 extern ClassDescriptor DAT_01141a3c;
 extern const unsigned char DAT_0101a270[];
 
-void __cdecl InitHkClass_hkBoxShape_5()
+void __cdecl InitHkClass_hkBoxShape_11()
 {
     DAT_0114194c.FUN_009b08a0(
         DAT_00e54dd0, &DAT_01141a3c, 0, 0, 0, 0,
@@ -35505,7 +35505,7 @@ extern const char DAT_00e54ddc[];
 extern ClassDescriptor DAT_0114188c;
 extern const unsigned char DAT_0101a288[];
 
-void __cdecl InitHkClass_hkBvShape_5()
+void __cdecl InitHkClass_hkBvShape_11()
 {
     DAT_0114197c.FUN_009b08a0(
         DAT_00e54ddc, &DAT_0114188c, 0, 0, 0, 0,
@@ -35525,7 +35525,7 @@ extern const int DAT_0102ac58;
 extern InitObj_0114b8dc DAT_0114b8dc;
 }
 
-void __cdecl InitHkClass_hkRigidBodyDisplayBinding_8()
+void __cdecl InitHkClass_hkRigidBodyDisplayBinding_13()
 {
     f3m_00d5f520::DAT_0114b8dc.FUN_009b08a0(&f3m_00d5f520::DAT_00e56090, 0, 0, 0, 0, 0, 0, &f3m_00d5f520::DAT_0102ac58, 3, 0, 0, 0);
 }
@@ -35547,7 +35547,7 @@ extern const char DAT_00e54de8[];
 extern ClassDescriptor DAT_0114188c;
 extern const unsigned char DAT_0101a2b8[];
 
-void __cdecl InitHkClass_hkBvTreeShape_5()
+void __cdecl InitHkClass_hkBvTreeShape_11()
 {
     DAT_011419ac.FUN_009b08a0(
         DAT_00e54de8, &DAT_0114188c, 0, 0, 0, 0,
@@ -35573,7 +35573,7 @@ extern const char DAT_00e54e08[];
 extern ClassDescriptor DAT_0114188c;
 extern const unsigned char DAT_0101a300[];
 
-void __cdecl InitHkClass_hkShapeCollection_5()
+void __cdecl InitHkClass_hkShapeCollection_11()
 {
     DAT_01141a0c.FUN_009b08a0(
         DAT_00e54e08, &DAT_0114188c, 0, 0, 1, 0,
@@ -35593,7 +35593,7 @@ extern const int DAT_0102aca0;
 extern InitObj_0114b90c DAT_0114b90c;
 }
 
-void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_8()
+void __cdecl InitHkClass_hkPhysicsSystemDisplayBinding_13()
 {
     f3m_00d5f550::DAT_0114b90c.FUN_009b08a0(&f3m_00d5f550::DAT_00e560ac, 0, 0, 0, 0, 0, 0, &f3m_00d5f550::DAT_0102aca0, 2, 0, 0, 0);
 }
@@ -35609,7 +35609,7 @@ extern const int DAT_0102acd0;
 extern InitObj_0114b93c DAT_0114b93c;
 }
 
-void __cdecl InitHkClass_hkDisplayBindingData_8()
+void __cdecl InitHkClass_hkDisplayBindingData_13()
 {
     f3m_00d5f580::DAT_0114b93c.FUN_009b08a0(&f3m_00d5f580::DAT_00e560cc, 0, 0, 0, 0, 0, 0, &f3m_00d5f580::DAT_0102acd0, 2, 0, 0, 0);
 }
@@ -35625,7 +35625,7 @@ extern const int DAT_0102ad60;
 extern InitObj_0114b9fc DAT_0114b9fc;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_8()
+void __cdecl InitHkClass_hkSerializedDisplayRbTransformsDisplayTransformPair_13()
 {
     f3m_00d5f640::DAT_0114b9fc.FUN_009b08a0(&f3m_00d5f640::DAT_00e56130, 0, 0, 0, 0, 0, 0, &f3m_00d5f640::DAT_0102ad60, 2, 0, 0, 0);
 }
@@ -35641,7 +35641,7 @@ extern const int DAT_0102ada8;
 extern InitObj_0114ba5c DAT_0114ba5c;
 }
 
-void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_8()
+void __cdecl InitHkClass_hkVehicleDataWheelComponentParams_13()
 {
     f3m_00d5f6a0::DAT_0114ba5c.FUN_009b08a0(&f3m_00d5f6a0::DAT_00e56184, 0, 0, 0, 0, 0, 0, &f3m_00d5f6a0::DAT_0102ada8, 10, 0, 0, 0);
 }
@@ -35657,7 +35657,7 @@ extern const int DAT_0102b048;
 extern InitObj_0114babc DAT_0114babc;
 }
 
-void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_8()
+void __cdecl InitHkClass_hkVehicleInstanceWheelInfo_13()
 {
     f3m_00d5f700::DAT_0114babc.FUN_009b08a0(&f3m_00d5f700::DAT_00e561b8, 0, 0, 0, 0, 0, 0, &f3m_00d5f700::DAT_0102b048, 17, 0, 0, 0);
 }
@@ -35673,7 +35673,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114bb1c DAT_0114bb1c;
 }
 
-void __cdecl InitHkClass_hkVehicleAerodynamics_8()
+void __cdecl InitHkClass_hkVehicleAerodynamics_13()
 {
     f3m_00d5f760::DAT_0114bb1c.FUN_009b08a0(&f3m_00d5f760::DAT_00e561e8, &f3m_00d5f760::DAT_01148ccc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35689,7 +35689,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114bb7c DAT_0114bb7c;
 }
 
-void __cdecl InitHkClass_hkVehicleBrake_8()
+void __cdecl InitHkClass_hkVehicleBrake_13()
 {
     f3m_00d5f7c0::DAT_0114bb7c.FUN_009b08a0(&f3m_00d5f7c0::DAT_00e56220, &f3m_00d5f7c0::DAT_01148ccc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35705,7 +35705,7 @@ extern const int DAT_0102b4b0;
 extern InitObj_0114bbac DAT_0114bbac;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_8()
+void __cdecl InitHkClass_hkVehicleDefaultBrakeWheelBrakingProperties_13()
 {
     f3m_00d5f7f0::DAT_0114bbac.FUN_009b08a0(&f3m_00d5f7f0::DAT_00e56230, 0, 0, 0, 0, 0, 0, &f3m_00d5f7f0::DAT_0102b4b0, 3, 0, 0, 0);
 }
@@ -35721,7 +35721,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114bc0c DAT_0114bc0c;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInputStatus_8()
+void __cdecl InitHkClass_hkVehicleDriverInputStatus_13()
 {
     f3m_00d5f850::DAT_0114bc0c.FUN_009b08a0(&f3m_00d5f850::DAT_00e56274, &f3m_00d5f850::DAT_01148ccc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35737,7 +35737,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114bc3c DAT_0114bc3c;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInput_8()
+void __cdecl InitHkClass_hkVehicleDriverInput_13()
 {
     f3m_00d5f880::DAT_0114bc3c.FUN_009b08a0(&f3m_00d5f880::DAT_00e56290, &f3m_00d5f880::DAT_01148ccc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35753,7 +35753,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114bccc DAT_0114bccc;
 }
 
-void __cdecl InitHkClass_hkVehicleEngine_8()
+void __cdecl InitHkClass_hkVehicleEngine_13()
 {
     f3m_00d5f910::DAT_0114bccc.FUN_009b08a0(&f3m_00d5f910::DAT_00e562f0, &f3m_00d5f910::DAT_01148ccc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -35775,7 +35775,7 @@ extern const char DAT_00e54e1c[];
 extern ClassDescriptor DAT_01141eec;
 extern const unsigned char DAT_0101a318[];
 
-void __cdecl InitHkClass_hkConvexShape_5()
+void __cdecl InitHkClass_hkConvexShape_11()
 {
     DAT_01141a3c.FUN_009b08a0(
         DAT_00e54e1c, &DAT_01141eec, 0, 0, 0, 0,
@@ -35801,7 +35801,7 @@ extern const char DAT_00e54e2c[];
 extern ClassDescriptor DAT_01141c4c;
 extern const unsigned char DAT_0101a330[];
 
-void __cdecl InitHkClass_hkConvexListShape_5()
+void __cdecl InitHkClass_hkConvexListShape_11()
 {
     DAT_01141a6c.FUN_009b08a0(
         DAT_00e54e2c, &DAT_01141c4c, 0, 0, 0, 0,
@@ -35827,7 +35827,7 @@ extern const char DAT_00e54e40[];
 extern ClassDescriptor DAT_01141a0c;
 extern const unsigned char DAT_0101a348[];
 
-void __cdecl InitHkClass_hkConvexPieceMeshShape_5()
+void __cdecl InitHkClass_hkConvexPieceMeshShape_11()
 {
     DAT_01141a9c.FUN_009b08a0(
         DAT_00e54e40, &DAT_01141a0c, 0, 0, 0, 0,
@@ -35853,7 +35853,7 @@ extern const char DAT_00e54e58[];
 extern ClassDescriptor DAT_01141a3c;
 extern const unsigned char DAT_0101a390[];
 
-void __cdecl InitHkClass_hkConvexTransformShape_5()
+void __cdecl InitHkClass_hkConvexTransformShape_11()
 {
     DAT_01141acc.FUN_009b08a0(
         DAT_00e54e58, &DAT_01141a3c, 0, 0, 0, 0,
@@ -35879,7 +35879,7 @@ extern const char DAT_00e54e70[];
 extern ClassDescriptor DAT_01141a3c;
 extern const unsigned char DAT_0101a3c0[];
 
-void __cdecl InitHkClass_hkConvexTranslateShape_5()
+void __cdecl InitHkClass_hkConvexTranslateShape_11()
 {
     DAT_01141afc.FUN_009b08a0(
         DAT_00e54e70, &DAT_01141a3c, 0, 0, 0, 0,
@@ -35899,7 +35899,7 @@ extern const int DAT_0102b6d8;
 extern InitObj_0114bd2c DAT_0114bd2c;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_8()
+void __cdecl InitHkClass_hkVehicleFrictionDescriptionAxisDescription_13()
 {
     f3m_00d5f970::DAT_0114bd2c.FUN_009b08a0(&f3m_00d5f970::DAT_00e56318, 0, 0, 0, 0, 0, 0, &f3m_00d5f970::DAT_0102b6d8, 10, 0, 0, 0);
 }
@@ -35921,7 +35921,7 @@ extern const char DAT_00e54eac[];
 extern ClassDescriptor DAT_01141a3c;
 extern const unsigned char DAT_0101a438[];
 
-void __cdecl InitHkClass_hkConvexVerticesShape_5()
+void __cdecl InitHkClass_hkConvexVerticesShape_11()
 {
     DAT_01141b5c.FUN_009b08a0(
         DAT_00e54eac, &DAT_01141a3c, 0, 0, 0, 0,
@@ -35941,7 +35941,7 @@ extern const int DAT_0102b7c8;
 extern InitObj_0114bd5c DAT_0114bd5c;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionDescription_8()
+void __cdecl InitHkClass_hkVehicleFrictionDescription_13()
 {
     f3m_00d5f9a0::DAT_0114bd5c.FUN_009b08a0(&f3m_00d5f9a0::DAT_00e56344, 0, 0, 0, 0, 0, 0, &f3m_00d5f9a0::DAT_0102b7c8, 3, 0, 0, 0);
 }
@@ -35957,7 +35957,7 @@ extern const int DAT_0102b810;
 extern InitObj_0114bd8c DAT_0114bd8c;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_8()
+void __cdecl InitHkClass_hkVehicleFrictionStatusAxisStatus_13()
 {
     f3m_00d5f9d0::DAT_0114bd8c.FUN_009b08a0(&f3m_00d5f9d0::DAT_00e56364, 0, 0, 0, 0, 0, 0, &f3m_00d5f9d0::DAT_0102b810, 9, 0, 0, 0);
 }
@@ -35973,7 +35973,7 @@ extern const int DAT_0102b8e8;
 extern InitObj_0114bdbc DAT_0114bdbc;
 }
 
-void __cdecl InitHkClass_hkVehicleFrictionStatus_8()
+void __cdecl InitHkClass_hkVehicleFrictionStatus_13()
 {
     f3m_00d5fa00::DAT_0114bdbc.FUN_009b08a0(&f3m_00d5fa00::DAT_00e56388, 0, 0, 0, 0, 0, 0, &f3m_00d5fa00::DAT_0102b8e8, 1, 0, 0, 0);
 }
@@ -35989,7 +35989,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114bdec DAT_0114bdec;
 }
 
-void __cdecl InitHkClass_hkVehicleSteering_8()
+void __cdecl InitHkClass_hkVehicleSteering_13()
 {
     f3m_00d5fa30::DAT_0114bdec.FUN_009b08a0(&f3m_00d5fa30::DAT_00e563a0, &f3m_00d5fa30::DAT_01148ccc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -36005,7 +36005,7 @@ extern const int DAT_0102b948;
 extern InitObj_0114be4c DAT_0114be4c;
 }
 
-void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_8()
+void __cdecl InitHkClass_hkVehicleSuspensionSuspensionWheelParameters_13()
 {
     f3m_00d5fa90::DAT_0114be4c.FUN_009b08a0(&f3m_00d5fa90::DAT_00e563d0, 0, 0, 0, 0, 0, 0, &f3m_00d5fa90::DAT_0102b948, 3, 0, 0, 0);
 }
@@ -36021,7 +36021,7 @@ extern const int DAT_0102b9a8;
 extern InitObj_0114beac DAT_0114beac;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_8()
+void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_13()
 {
     f3m_00d5faf0::DAT_0114beac.FUN_009b08a0(&f3m_00d5faf0::DAT_00e56414, 0, 0, 0, 0, 0, 0, &f3m_00d5faf0::DAT_0102b9a8, 3, 0, 0, 0);
 }
@@ -36037,7 +36037,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114bf0c DAT_0114bf0c;
 }
 
-void __cdecl InitHkClass_hkVehicleTransmission_8()
+void __cdecl InitHkClass_hkVehicleTransmission_13()
 {
     f3m_00d5fb50::DAT_0114bf0c.FUN_009b08a0(&f3m_00d5fb50::DAT_00e5646c, &f3m_00d5fb50::DAT_01148ccc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -36053,7 +36053,7 @@ extern const int DAT_0102bab0;
 extern InitObj_0114bf6c DAT_0114bf6c;
 }
 
-void __cdecl InitHkClass_hkTyremarkPoint_8()
+void __cdecl InitHkClass_hkTyremarkPoint_13()
 {
     f3m_00d5fbb0::DAT_0114bf6c.FUN_009b08a0(&f3m_00d5fbb0::DAT_00e564a4, 0, 0, 0, 0, 0, 0, &f3m_00d5fbb0::DAT_0102bab0, 2, 0, 0, 0);
 }
@@ -36069,7 +36069,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114bffc DAT_0114bffc;
 }
 
-void __cdecl InitHkClass_hkVehicleVelocityDamper_8()
+void __cdecl InitHkClass_hkVehicleVelocityDamper_13()
 {
     f3m_00d5fc40::DAT_0114bffc.FUN_009b08a0(&f3m_00d5fc40::DAT_00e564d8, &f3m_00d5fc40::DAT_01148ccc, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -36085,7 +36085,7 @@ extern const int DAT_0102ca70;
 extern InitObj_0114c104 DAT_0114c104;
 }
 
-void __cdecl InitHkClass_hkAnimationContainer_8()
+void __cdecl InitHkClass_hkAnimationContainer_14()
 {
     f3m_00d5fd60::DAT_0114c104.FUN_009b08a0(&f3m_00d5fd60::DAT_00e546fc, 0, 0, 0, 0, 0, 0, &f3m_00d5fd60::DAT_0102ca70, 5, 0, 0, 0);
 }
@@ -36101,7 +36101,7 @@ extern const int DAT_0102caec;
 extern InitObj_0114c164 DAT_0114c164;
 }
 
-void __cdecl InitHkClass_hkAnnotationTrackAnnotation_8()
+void __cdecl InitHkClass_hkAnnotationTrackAnnotation_14()
 {
     f3m_00d5fdd0::DAT_0114c164.FUN_009b08a0(&f3m_00d5fdd0::DAT_00e54728, 0, 0, 0, 0, 0, 0, &f3m_00d5fdd0::DAT_0102caec, 2, 0, 0, 0);
 }
@@ -36117,7 +36117,7 @@ extern const int DAT_0102cb1c;
 extern InitObj_0114c194 DAT_0114c194;
 }
 
-void __cdecl InitHkClass_hkAnnotationTrack_8()
+void __cdecl InitHkClass_hkAnnotationTrack_14()
 {
     f3m_00d5fe00::DAT_0114c194.FUN_009b08a0(&f3m_00d5fe00::DAT_00e54744, 0, 0, 0, 0, 0, 0, &f3m_00d5fe00::DAT_0102cb1c, 2, 0, 0, 0);
 }
@@ -36133,7 +36133,7 @@ extern const int DAT_0102cbb0;
 extern InitObj_0114c1f4 DAT_0114c1f4;
 }
 
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_8()
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimationQuantizationFormat_14()
 {
     f3m_00d5fe60::DAT_0114c1f4.FUN_009b08a0(&f3m_00d5fe60::DAT_00e5476c, 0, 0, 0, 0, 0, 0, &f3m_00d5fe60::DAT_0102cbb0, 5, 0, 0, 0);
 }
@@ -36149,7 +36149,7 @@ extern const int DAT_0102cce8;
 extern InitObj_0114c284 DAT_0114c284;
 }
 
-void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_7()
+void __cdecl InitHkClass_hkWaveletSkeletalAnimationQuantizationFormat_14()
 {
     f3m_00d5fef0::DAT_0114c284.FUN_009b08a0(&f3m_00d5fef0::DAT_00e547e8, 0, 0, 0, 0, 0, 0, &f3m_00d5fef0::DAT_0102cce8, 5, 0, 0, 0);
 }
@@ -36165,7 +36165,7 @@ extern const int DAT_0102ce08;
 extern InitObj_0114c2e4 DAT_0114c2e4;
 }
 
-void __cdecl InitHkClass_hkMeshBindingMapping_8()
+void __cdecl InitHkClass_hkMeshBindingMapping_14()
 {
     f3m_00d5ff50::DAT_0114c2e4.FUN_009b08a0(&f3m_00d5ff50::DAT_00e54834, 0, 0, 0, 0, 0, 0, &f3m_00d5ff50::DAT_0102ce08, 1, 0, 0, 0);
 }
@@ -36181,7 +36181,7 @@ extern const int DAT_0102ce20;
 extern InitObj_0114c314 DAT_0114c314;
 }
 
-void __cdecl InitHkClass_hkMeshBinding_8()
+void __cdecl InitHkClass_hkMeshBinding_14()
 {
     f3m_00d5ff80::DAT_0114c314.FUN_009b08a0(&f3m_00d5ff80::DAT_00e5484c, 0, 0, 0, 0, 0, 0, &f3m_00d5ff80::DAT_0102ce20, 4, 0, 0, 0);
 }
@@ -36197,14 +36197,14 @@ extern const int DAT_0102ce98;
 extern InitObj_0114c374 DAT_0114c374;
 }
 
-void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_8()
+void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_14()
 {
     f3m_00d5ffe0::DAT_0114c374.FUN_009b08a0(&f3m_00d5ffe0::DAT_00e54870, 0, 0, 0, 0, 0, 0, &f3m_00d5ffe0::DAT_0102ce98, 3, 0, 0, 0);
 }
 
 // @f3 0x00d573e0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkVehicleDriverInputAnalogStatus.
-// InitHkClass_hkVehicleDriverInputAnalogStatus_6 — generated by tools/registrar_gen.py
+// InitHkClass_hkVehicleDriverInputAnalogStatus_11 — generated by tools/registrar_gen.py
 namespace f3m_00d573e0 {
 struct Obj_01143b9c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -36214,7 +36214,7 @@ extern char DAT_00e562a8[];
 extern char DAT_01143b3c[];
 extern char DAT_0101d268[];
 }
-void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_6() {
+void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_11() {
     f3m_00d573e0::DAT_01143b9c.FUN_009b08a0(
         f3m_00d573e0::DAT_00e562a8, f3m_00d573e0::DAT_01143b3c, 0x0, 0x0,
         0x0, 0x0, 0x0, f3m_00d573e0::DAT_0101d268,
@@ -36231,7 +36231,7 @@ extern char DAT_00e55990[];
 extern char DAT_011467f4[];
 extern char DAT_01022ac0[];
 
-void __cdecl InitHkClass_hkHingeLimitsData_6()
+void __cdecl InitHkClass_hkHingeLimitsData_12()
 {
     DAT_01146d04.FUN_009b08a0(DAT_00e55990, DAT_011467f4, 0, 0, 0, 0, 0, DAT_01022ac0, 1, 0, 0, 0);
 }
@@ -36244,7 +36244,7 @@ struct Ctor009b08a0 {
 };
 extern Ctor009b08a0 DAT_011430bc;
 extern char DAT_00e55cc0, DAT_0114302c, DAT_0101bf70;
-void __cdecl InitHkClass_hkKeyframedRigidMotion_4()
+void __cdecl InitHkClass_hkKeyframedRigidMotion_11()
 {
     DAT_011430bc.FUN_009b08a0(&DAT_00e55cc0, &DAT_0114302c, 0, 0, 0, 0, 0,
                               &DAT_0101bf70, 2, 0, 0, 0);
@@ -36268,7 +36268,7 @@ extern const char DAT_00e54f88[];
 extern ClassDescriptor DAT_01141a0c;
 extern const unsigned char DAT_0101a578[];
 
-void __cdecl InitHkClass_hkListShape_5()
+void __cdecl InitHkClass_hkListShape_11()
 {
     DAT_01141c4c.FUN_009b08a0(
         DAT_00e54f88, &DAT_01141a0c, 0, 0, 0, 0,
@@ -36294,7 +36294,7 @@ extern const char DAT_00e54fc4[];
 extern ClassDescriptor DAT_011419ac;
 extern const unsigned char DAT_0101a628[];
 
-void __cdecl InitHkClass_hkMoppBvTreeShape_5()
+void __cdecl InitHkClass_hkMoppBvTreeShape_11()
 {
     DAT_01141d0c.FUN_009b08a0(
         DAT_00e54fc4, &DAT_011419ac, 0, 0, 0, 0,
@@ -36320,7 +36320,7 @@ extern const char DAT_00e55020[];
 extern ClassDescriptor DAT_0114188c;
 extern const unsigned char DAT_0101a670[];
 
-void __cdecl InitHkClass_hkMultiRayShape_5()
+void __cdecl InitHkClass_hkMultiRayShape_11()
 {
     DAT_01141d6c.FUN_009b08a0(
         DAT_00e55020, &DAT_0114188c, 0, 0, 0, 0,
@@ -36346,7 +36346,7 @@ extern const char DAT_00e55030[];
 extern ClassDescriptor DAT_01141eec;
 extern const unsigned char DAT_0101a6a0[];
 
-void __cdecl InitHkClass_hkMultiSphereShape_5()
+void __cdecl InitHkClass_hkMultiSphereShape_11()
 {
     DAT_01141d9c.FUN_009b08a0(
         DAT_00e55030, &DAT_01141eec, 0, 0, 0, 0,
@@ -36372,7 +36372,7 @@ extern const char DAT_00e550c8[];
 extern ClassDescriptor DAT_01141bec;
 extern const unsigned char DAT_0101a6d0[];
 
-void __cdecl InitHkClass_hkPlaneShape_5()
+void __cdecl InitHkClass_hkPlaneShape_11()
 {
     DAT_01141dfc.FUN_009b08a0(
         DAT_00e550c8, &DAT_01141bec, 0, 0, 0, 0,
@@ -36398,7 +36398,7 @@ extern const char DAT_00e550d8[];
 extern ClassDescriptor DAT_01141bec;
 extern const unsigned char DAT_0101a718[];
 
-void __cdecl InitHkClass_hkSampledHeightFieldShape_5()
+void __cdecl InitHkClass_hkSampledHeightFieldShape_11()
 {
     DAT_01141e2c.FUN_009b08a0(
         DAT_00e550d8, &DAT_01141bec, 0, 0, 0, 0,
@@ -36424,7 +36424,7 @@ extern const char DAT_00e55110[];
 extern ClassDescriptor DAT_01141a0c;
 extern const unsigned char DAT_0101a808[];
 
-void __cdecl InitHkClass_hkSimpleMeshShape_5()
+void __cdecl InitHkClass_hkSimpleMeshShape_11()
 {
     DAT_01141e8c.FUN_009b08a0(
         DAT_00e55110, &DAT_01141a0c, 0, 0, 0, 0,
@@ -36450,7 +36450,7 @@ extern const char DAT_00e551c4[];
 extern ClassDescriptor DAT_01140bfc;
 extern const unsigned char DAT_0101a868[];
 
-void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_5()
+void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_11()
 {
     DAT_01141f1c.FUN_009b08a0(
         DAT_00e551c4, &DAT_01140bfc, 0, 0, 0, 0,
@@ -36476,7 +36476,7 @@ extern const char DAT_00e551e8[];
 extern ClassDescriptor DAT_01141cdc;
 extern const unsigned char DAT_0101a8f8[];
 
-void __cdecl InitHkClass_hkStorageMeshShape_5()
+void __cdecl InitHkClass_hkStorageMeshShape_11()
 {
     DAT_01141f4c.FUN_009b08a0(
         DAT_00e551e8, &DAT_01141cdc, 0, 0, 0, 0,
@@ -36502,7 +36502,7 @@ extern const char DAT_00e551fc[];
 extern ClassDescriptor DAT_01141e2c;
 extern const unsigned char DAT_0101a910[];
 
-void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_5()
+void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_11()
 {
     DAT_01141f7c.FUN_009b08a0(
         DAT_00e551fc, &DAT_01141e2c, 0, 0, 0, 0,
@@ -36528,7 +36528,7 @@ extern const char DAT_00e55220[];
 extern ClassDescriptor DAT_0114188c;
 extern const unsigned char DAT_0101a940[];
 
-void __cdecl InitHkClass_hkTransformShape_5()
+void __cdecl InitHkClass_hkTransformShape_11()
 {
     DAT_01141fac.FUN_009b08a0(
         DAT_00e55220, &DAT_0114188c, 0, 0, 0, 0,
@@ -36554,7 +36554,7 @@ extern const char DAT_00e55234[];
 extern ClassDescriptor DAT_01141a3c;
 extern const unsigned char DAT_0101a988[];
 
-void __cdecl InitHkClass_hkTriangleShape_5()
+void __cdecl InitHkClass_hkTriangleShape_11()
 {
     DAT_01141fdc.FUN_009b08a0(
         DAT_00e55234, &DAT_01141a3c, 0, 0, 0, 0,
@@ -36580,7 +36580,7 @@ extern const char DAT_00e55268[];
 extern ClassDescriptor DAT_01141a0c;
 extern const unsigned char DAT_0101a9e8[];
 
-void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_5()
+void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_11()
 {
     DAT_0114203c.FUN_009b08a0(
         DAT_00e55268, &DAT_01141a0c, 0, 0, 0, 0,
@@ -36606,7 +36606,7 @@ extern const char DAT_00e552a0[];
 extern const unsigned char DAT_00e67bb0[];
 extern const unsigned char DAT_0101e330[];
 
-void __cdecl InitHkClass_hkConstraintAtom_5()
+void __cdecl InitHkClass_hkConstraintAtom_11()
 {
     DAT_0114206c.FUN_009b08a0(
         DAT_00e552a0, 0, 0, 0, 0, DAT_00e67bb0,
@@ -36632,7 +36632,7 @@ extern const char DAT_00e552b4[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101aa1c[];
 
-void __cdecl InitHkClass_hkBridgeConstraintAtom_5()
+void __cdecl InitHkClass_hkBridgeConstraintAtom_11()
 {
     DAT_0114209c.FUN_009b08a0(
         DAT_00e552b4, &DAT_0114206c, 0, 0, 0, 0,
@@ -36658,7 +36658,7 @@ extern const char DAT_00e55318[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101aa64[];
 
-void __cdecl InitHkClass_hkStiffSpringConstraintAtom_5()
+void __cdecl InitHkClass_hkStiffSpringConstraintAtom_11()
 {
     DAT_0114212c.FUN_009b08a0(
         DAT_00e55318, &DAT_0114206c, 0, 0, 0, 0,
@@ -36684,7 +36684,7 @@ extern const char DAT_00e55334[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101aa7c[];
 
-void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_5()
+void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_11()
 {
     DAT_0114215c.FUN_009b08a0(
         DAT_00e55334, &DAT_0114206c, 0, 0, 0, 0,
@@ -36710,7 +36710,7 @@ extern const char DAT_00e55358[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101aaac[];
 
-void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_5()
+void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_11()
 {
     DAT_0114218c.FUN_009b08a0(
         DAT_00e55358, &DAT_0114206c, 0, 0, 0, 0,
@@ -36736,7 +36736,7 @@ extern const char DAT_00e55380[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101aadc[];
 
-void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_5()
+void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_11()
 {
     DAT_011421bc.FUN_009b08a0(
         DAT_00e55380, &DAT_0114206c, 0, 0, 0, 0,
@@ -36762,7 +36762,7 @@ extern const char DAT_00e553a4[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101ab0c[];
 
-void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_5()
+void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_11()
 {
     DAT_011421ec.FUN_009b08a0(
         DAT_00e553a4, &DAT_0114206c, 0, 0, 0, 0,
@@ -36788,7 +36788,7 @@ extern const char DAT_00e553c4[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101ab24[];
 
-void __cdecl InitHkClass_hkLinConstraintAtom_5()
+void __cdecl InitHkClass_hkLinConstraintAtom_11()
 {
     DAT_0114221c.FUN_009b08a0(
         DAT_00e553c4, &DAT_0114206c, 0, 0, 0, 0,
@@ -36814,7 +36814,7 @@ extern const char DAT_00e553d8[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101ab40[];
 
-void __cdecl InitHkClass_hkLinSoftConstraintAtom_5()
+void __cdecl InitHkClass_hkLinSoftConstraintAtom_11()
 {
     DAT_0114224c.FUN_009b08a0(
         DAT_00e553d8, &DAT_0114206c, 0, 0, 0, 0,
@@ -36840,7 +36840,7 @@ extern const char DAT_00e553f0[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101ab88[];
 
-void __cdecl InitHkClass_hkLinLimitConstraintAtom_5()
+void __cdecl InitHkClass_hkLinLimitConstraintAtom_11()
 {
     DAT_0114227c.FUN_009b08a0(
         DAT_00e553f0, &DAT_0114206c, 0, 0, 0, 0,
@@ -36866,7 +36866,7 @@ extern const char DAT_00e5540c[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101abd0[];
 
-void __cdecl InitHkClass_hk2dAngConstraintAtom_5()
+void __cdecl InitHkClass_hk2dAngConstraintAtom_11()
 {
     DAT_011422ac.FUN_009b08a0(
         DAT_00e5540c, &DAT_0114206c, 0, 0, 0, 0,
@@ -36892,7 +36892,7 @@ extern const char DAT_00e55424[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101abe8[];
 
-void __cdecl InitHkClass_hkAngConstraintAtom_5()
+void __cdecl InitHkClass_hkAngConstraintAtom_11()
 {
     DAT_011422dc.FUN_009b08a0(
         DAT_00e55424, &DAT_0114206c, 0, 0, 0, 0,
@@ -36918,7 +36918,7 @@ extern const char DAT_00e5548c[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101ad20[];
 
-void __cdecl InitHkClass_hkAngFrictionConstraintAtom_5()
+void __cdecl InitHkClass_hkAngFrictionConstraintAtom_11()
 {
     DAT_0114239c.FUN_009b08a0(
         DAT_00e5548c, &DAT_0114206c, 0, 0, 0, 0,
@@ -36944,7 +36944,7 @@ extern const char DAT_00e554a8[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101ad80[];
 
-void __cdecl InitHkClass_hkAngMotorConstraintAtom_5()
+void __cdecl InitHkClass_hkAngMotorConstraintAtom_11()
 {
     DAT_011423cc.FUN_009b08a0(
         DAT_00e554a8, &DAT_0114206c, 0, 0, 0, 0,
@@ -36970,7 +36970,7 @@ extern const char DAT_00e554c4[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101ae28[];
 
-void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_5()
+void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_11()
 {
     DAT_011423fc.FUN_009b08a0(
         DAT_00e554c4, &DAT_0114206c, 0, 0, 0, 0,
@@ -36996,7 +36996,7 @@ extern const char DAT_00e554e4[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101aea0[];
 
-void __cdecl InitHkClass_hkLinFrictionConstraintAtom_5()
+void __cdecl InitHkClass_hkLinFrictionConstraintAtom_11()
 {
     DAT_0114242c.FUN_009b08a0(
         DAT_00e554e4, &DAT_0114206c, 0, 0, 0, 0,
@@ -37022,7 +37022,7 @@ extern const char DAT_00e55500[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101aee8[];
 
-void __cdecl InitHkClass_hkLinMotorConstraintAtom_5()
+void __cdecl InitHkClass_hkLinMotorConstraintAtom_11()
 {
     DAT_0114245c.FUN_009b08a0(
         DAT_00e55500, &DAT_0114206c, 0, 0, 0, 0,
@@ -37048,7 +37048,7 @@ extern const char DAT_00e5551c[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101af78[];
 
-void __cdecl InitHkClass_hkPulleyConstraintAtom_5()
+void __cdecl InitHkClass_hkPulleyConstraintAtom_11()
 {
     DAT_0114248c.FUN_009b08a0(
         DAT_00e5551c, &DAT_0114206c, 0, 0, 0, 0,
@@ -37074,7 +37074,7 @@ extern const char DAT_00e55534[];
 extern ClassDescriptor DAT_0114206c;
 extern const unsigned char DAT_0101afd8[];
 
-void __cdecl InitHkClass_hkModifierConstraintAtom_5()
+void __cdecl InitHkClass_hkModifierConstraintAtom_11()
 {
     DAT_011424bc.FUN_009b08a0(
         DAT_00e55534, &DAT_0114206c, 0, 0, 0, 0,
@@ -37100,7 +37100,7 @@ extern const char DAT_00e55550[];
 extern ClassDescriptor DAT_011424bc;
 extern const unsigned char DAT_0101b020[];
 
-void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_5()
+void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_11()
 {
     DAT_011424ec.FUN_009b08a0(
         DAT_00e55550, &DAT_011424bc, 0, 0, 0, 0,
@@ -37120,7 +37120,7 @@ extern char DAT_00e551c4;
 extern char DAT_01144cf4;
 extern char DAT_01021a98;
 }
-void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_6() {
+void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_12() {
     f3_00d599a0::DAT_01146014.FUN_009b08a0(&f3_00d599a0::DAT_00e551c4, &f3_00d599a0::DAT_01144cf4, 0, 0, 0, 0, 0, &f3_00d599a0::DAT_01021a98, 6, 0, 0, 0);
 }
 
@@ -37131,7 +37131,7 @@ struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int 
                                     int f, const void* g, int h, int i, int j, int k); };
 extern Registry DAT_0114aa9c;
 extern char DAT_00e55804, DAT_0114a7cc, DAT_010297d0;
-void __cdecl InitHkClass_hkPrismaticConstraintData_7()
+void __cdecl InitHkClass_hkPrismaticConstraintData_13()
 {
     DAT_0114aa9c.FUN_009b08a0(&DAT_00e55804, &DAT_0114a7cc, 0, 0, 0,
                               0, 0, &DAT_010297d0, 1, 0, 0, 0);
@@ -37149,7 +37149,7 @@ extern char DAT_00e55f78;
 extern char DAT_0114983c;
 extern char DAT_0102aaf0;
 }
-void __cdecl InitHkClass_hkPairwiseCollisionFilter_8() {
+void __cdecl InitHkClass_hkPairwiseCollisionFilter_13() {
     f3_00d5f430::DAT_0114b7ec.FUN_009b08a0(&f3_00d5f430::DAT_00e55f78, &f3_00d5f430::DAT_0114983c, 0, 0, 1, 0, 0, &f3_00d5f430::DAT_0102aaf0, 1, 0, 0, 0);
 }
 
@@ -37161,7 +37161,7 @@ struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int 
 extern Registry DAT_01146704;
 extern char DAT_011466a4, DAT_01022340;
 extern char DAT_00e55628[];
-void __cdecl InitHkClass_hkBinaryAction_6()
+void __cdecl InitHkClass_hkBinaryAction_12()
 {
     DAT_01146704.FUN_009b08a0(DAT_00e55628, &DAT_011466a4, 0, 0, 0, 0, 0, &DAT_01022340, 2, 0, 0, 0);
 }
@@ -37178,7 +37178,7 @@ extern char DAT_00e44de0;
 extern char DAT_01020e58;
 extern char DAT_00e69148;
 }
-void __cdecl InitHkClass_hkxScene_6() {
+void __cdecl InitHkClass_hkxScene_17() {
     f3m_00d58f30::DAT_011455c4.FUN_009b08a0(&f3m_00d58f30::DAT_00e44de0, 0, 0, 0, 0, 0, 0, &f3m_00d58f30::DAT_01020e58, 12, &f3m_00d58f30::DAT_00e69148, 0, 0);
 }
 
@@ -37193,7 +37193,7 @@ extern char DAT_011485ac[];
 extern char DAT_01026ee8[];
 extern char DAT_00e6a460[];
 
-void __cdecl InitHkClass_hkbStateMachine_7()
+void __cdecl InitHkClass_hkbStateMachine_18()
 {
     DAT_01148b4c.FUN_009b08a0(DAT_00e43f60, DAT_011485ac, 0, 0, 0, 0, 0, DAT_01026ee8, 0xc, DAT_00e6a460, 0, 0);
 }
@@ -37215,7 +37215,7 @@ extern const char DAT_00e555c0[];
 extern ClassDescriptor DAT_011424bc;
 extern const unsigned char DAT_0101b080[];
 
-void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_5()
+void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_11()
 {
     DAT_0114257c.FUN_009b08a0(
         DAT_00e555c0, &DAT_011424bc, 0, 0, 0, 0,
@@ -37241,7 +37241,7 @@ extern const char DAT_00e556e0[];
 extern const unsigned char DAT_00e67dd0[];
 extern const unsigned char DAT_0101b290[];
 
-void __cdecl InitHkClass_hkHingeConstraintDataAtoms_5()
+void __cdecl InitHkClass_hkHingeConstraintDataAtoms_11()
 {
     DAT_011427ec.FUN_009b08a0(
         DAT_00e556e0, 0, 0, 0, 0, DAT_00e67dd0,
@@ -37267,7 +37267,7 @@ extern const char DAT_00e556fc[];
 extern ClassDescriptor DAT_011426fc;
 extern const unsigned char DAT_0101b2d8[];
 
-void __cdecl InitHkClass_hkHingeConstraintData_5()
+void __cdecl InitHkClass_hkHingeConstraintData_11()
 {
     DAT_0114281c.FUN_009b08a0(
         DAT_00e556fc, &DAT_011426fc, 0, 0, 0, 0,
@@ -37293,7 +37293,7 @@ extern const char DAT_00e55714[];
 extern const unsigned char DAT_00e67dfc[];
 extern const unsigned char DAT_0101b2f8[];
 
-void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_5()
+void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_11()
 {
     DAT_0114284c.FUN_009b08a0(
         DAT_00e55714, 0, 0, 0, 0, DAT_00e67dfc,
@@ -37319,7 +37319,7 @@ extern const char DAT_00e55738[];
 extern ClassDescriptor DAT_011426fc;
 extern const unsigned char DAT_0101b388[];
 
-void __cdecl InitHkClass_hkLimitedHingeConstraintData_5()
+void __cdecl InitHkClass_hkLimitedHingeConstraintData_11()
 {
     DAT_0114287c.FUN_009b08a0(
         DAT_00e55738, &DAT_011426fc, 0, 0, 0, 0,
@@ -37345,7 +37345,7 @@ extern const char DAT_00e55758[];
 extern ClassDescriptor DAT_011428dc;
 extern const unsigned char DAT_0101b3a0[];
 
-void __cdecl InitHkClass_hkLinearParametricCurve_5()
+void __cdecl InitHkClass_hkLinearParametricCurve_11()
 {
     DAT_011428ac.FUN_009b08a0(
         DAT_00e55758, &DAT_011428dc, 0, 0, 0, 0,
@@ -37371,7 +37371,7 @@ extern const char DAT_00e557c4[];
 extern ClassDescriptor DAT_011426fc;
 extern const unsigned char DAT_0101b448[];
 
-void __cdecl InitHkClass_hkPointToPlaneConstraintData_5()
+void __cdecl InitHkClass_hkPointToPlaneConstraintData_11()
 {
     DAT_0114296c.FUN_009b08a0(
         DAT_00e557c4, &DAT_011426fc, 0, 0, 0, 0,
@@ -37397,7 +37397,7 @@ extern const char DAT_00e5560c[];
 extern ClassDescriptor DAT_01140bfc;
 extern const unsigned char DAT_0101b098[];
 
-void __cdecl InitHkClass_hkAction_5()
+void __cdecl InitHkClass_hkAction_11()
 {
     DAT_011425ac.FUN_009b08a0(
         DAT_00e5560c, &DAT_01140bfc, 0, 0, 0, 0,
@@ -37423,7 +37423,7 @@ extern const char DAT_00e55618[];
 extern ClassDescriptor DAT_011425ac;
 extern const unsigned char DAT_0101b0f8[];
 
-void __cdecl InitHkClass_hkArrayAction_5()
+void __cdecl InitHkClass_hkArrayAction_11()
 {
     DAT_011425dc.FUN_009b08a0(
         DAT_00e55618, &DAT_011425ac, 0, 0, 0, 0,
@@ -37449,7 +37449,7 @@ extern const char DAT_00e55628[];
 extern ClassDescriptor DAT_011425ac;
 extern const unsigned char DAT_0101b110[];
 
-void __cdecl InitHkClass_hkBinaryAction_5()
+void __cdecl InitHkClass_hkBinaryAction_11()
 {
     DAT_0114260c.FUN_009b08a0(
         DAT_00e55628, &DAT_011425ac, 0, 0, 0, 0,
@@ -37475,7 +37475,7 @@ extern const char DAT_00e55638[];
 extern ClassDescriptor DAT_011425ac;
 extern const unsigned char DAT_0101b140[];
 
-void __cdecl InitHkClass_hkUnaryAction_5()
+void __cdecl InitHkClass_hkUnaryAction_11()
 {
     DAT_0114263c.FUN_009b08a0(
         DAT_00e55638, &DAT_011425ac, 0, 0, 0, 0,
@@ -37501,7 +37501,7 @@ extern const char DAT_00e556c0[];
 extern ClassDescriptor DAT_011426fc;
 extern const unsigned char DAT_0101b274[];
 
-void __cdecl InitHkClass_hkBallAndSocketConstraintData_5()
+void __cdecl InitHkClass_hkBallAndSocketConstraintData_11()
 {
     DAT_011427bc.FUN_009b08a0(
         DAT_00e556c0, &DAT_011426fc, 0, 0, 0, 0,
@@ -37512,7 +37512,7 @@ void __cdecl InitHkClass_hkBallAndSocketConstraintData_5()
 
 // @f3 0x00d5a130
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkMaterial.
-// InitHkClass_hkMaterial_6 — generated by tools/registrar_gen.py
+// InitHkClass_hkMaterial_12 — generated by tools/registrar_gen.py
 namespace f3m_00d5a130 {
 struct Obj_01146764 {
     void __thiscall FUN_009b08a0(void* a0, int a1, int a2, int a3, int a4, void* a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -37522,7 +37522,7 @@ extern char DAT_00e55648[];
 extern char DAT_00e69458[];
 extern char DAT_010255a8[];
 }
-void __cdecl InitHkClass_hkMaterial_6() {
+void __cdecl InitHkClass_hkMaterial_12() {
     f3m_00d5a130::DAT_01146764.FUN_009b08a0(
         f3m_00d5a130::DAT_00e55648, 0x0, 0x0, 0x0,
         0x0, f3m_00d5a130::DAT_00e69458, 0x1, f3m_00d5a130::DAT_010255a8,
@@ -37540,14 +37540,14 @@ extern char DAT_00e561d4;
 extern char DAT_0114a70c;
 extern char DAT_0102b1e0;
 }
-void __cdecl InitHkClass_hkVehicleInstance_8()
+void __cdecl InitHkClass_hkVehicleInstance_13()
 {
     f3m_00d5f730::DAT_0114baec.FUN_009b08a0(&f3m_00d5f730::DAT_00e561d4, &f3m_00d5f730::DAT_0114a70c, 0, 0, 0, 0, 0, &f3m_00d5f730::DAT_0102b1e0, 25, 0, 0, 0);
 }
 
 // @f3 0x00d596c0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkListShape.
-// InitHkClass_hkListShape_6 — generated by tools/registrar_gen.py
+// InitHkClass_hkListShape_12 — generated by tools/registrar_gen.py
 namespace f3m_00d596c0 {
 struct Obj_01145d44 {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -37557,7 +37557,7 @@ extern char DAT_00e54f88[];
 extern char DAT_01145b04[];
 extern char DAT_010217a8[];
 }
-void __cdecl InitHkClass_hkListShape_6() {
+void __cdecl InitHkClass_hkListShape_12() {
     f3m_00d596c0::DAT_01145d44.FUN_009b08a0(
         f3m_00d596c0::DAT_00e54f88, f3m_00d596c0::DAT_01145b04, 0x0, 0x0,
         0x0, 0x0, 0x0, f3m_00d596c0::DAT_010217a8,
@@ -37571,7 +37571,7 @@ struct Registry { void FUN_009b08a0(const char* name, const void* a, int b, int 
                                     int f, const void* g, int h, int i, int j, int k); };
 extern Registry DAT_01142f9c;
 extern char DAT_00e55c38, DAT_01142f0c, DAT_00e67fa4;
-void __cdecl InitHkClass_hkRigidBodyDeactivator_5()
+void __cdecl InitHkClass_hkRigidBodyDeactivator_11()
 {
     DAT_01142f9c.FUN_009b08a0(&DAT_00e55c38, &DAT_01142f0c, 0, 0, 0,
                               &DAT_00e67fa4, 1, 0, 0, 0, 0, 0);
@@ -37598,7 +37598,7 @@ extern const MemberInfo DAT_0101f530[];
 extern const Defaults DAT_00e68ab8;
 }
 
-void __cdecl InitHkClass_hkbFootIkModifier_6()
+void __cdecl InitHkClass_hkbFootIkModifier_17()
 {
     using namespace f3m_00d57fe0;
     DAT_01144754.FUN_009b08a0(reinterpret_cast<const char*>(&::DAT_00e31ac4), &DAT_01144694, 0, 0, 0,
@@ -37626,7 +37626,7 @@ extern const MemberInfo DAT_0101f6c8[];
 extern const Defaults DAT_00e68b04;
 }
 
-void __cdecl InitHkClass_hkbGetUpModifier_6()
+void __cdecl InitHkClass_hkbGetUpModifier_17()
 {
     using namespace f3m_00d58040;
     DAT_011447b4.FUN_009b08a0(&f3_00d418f0::DAT_00e31a98, &DAT_01144694, 0, 0, 0,
@@ -37655,7 +37655,7 @@ extern const MemberInfo DAT_0101f938[];
 extern const Defaults DAT_00e68ba4;
 }
 
-void __cdecl InitHkClass_hkbKeyframeData_6()
+void __cdecl InitHkClass_hkbKeyframeData_17()
 {
     using namespace f3m_00d58150;
     DAT_011448a4.FUN_009b08a0(f3m_00d41a10::DAT_00e43a20, &DAT_01144cf4, 0, 0, 0,
@@ -37684,7 +37684,7 @@ extern const MemberInfo DAT_0101fa30[];
 extern const Defaults DAT_00e68c10;
 }
 
-void __cdecl InitHkClass_hkbRagdollDriverModifier_6()
+void __cdecl InitHkClass_hkbRagdollDriverModifier_17()
 {
     using namespace f3m_00d58230;
     DAT_01144964.FUN_009b08a0(&f3_00d41ae0::DAT_00e43abc, &DAT_01144694, 0, 0, 0,
@@ -37712,7 +37712,7 @@ extern const MemberInfo DAT_0101fc10[];
 extern const Defaults DAT_00e68c34;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_6()
+void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_17()
 {
     using namespace f3m_00d58290;
     DAT_011449c4.FUN_009b08a0(&f3_00d41b70::DAT_00e43b34, &DAT_01144694, 0, 0, 0,
@@ -37741,7 +37741,7 @@ extern const EnumInfo DAT_00e68c7c[];
 extern const MemberInfo DAT_0101fd90[];
 }
 
-void __cdecl InitHkClass_hkbNode_6()
+void __cdecl InitHkClass_hkbNode_17()
 {
     using namespace f3m_00d58350;
     DAT_01144a84.FUN_009b08a0(f3m_00d41c30::DAT_00e43bb4, &DAT_01144cf4, 0, 0, 0,
@@ -37770,7 +37770,7 @@ extern const MemberInfo DAT_0101fe68[];
 extern const Defaults DAT_00e68c90;
 }
 
-void __cdecl InitHkClass_hkbStateMachine_6()
+void __cdecl InitHkClass_hkbStateMachine_17()
 {
     using namespace f3m_00d58440;
     DAT_01144b74.FUN_009b08a0(f3m_00d41fc0::DAT_00e43f60, &DAT_011444e4, 0, 0, 0,
@@ -37799,7 +37799,7 @@ extern const EnumInfo DAT_00e68d9c[];
 extern const MemberInfo DAT_01020070[];
 }
 
-void __cdecl InitHkClass_hkbVariableSet_6()
+void __cdecl InitHkClass_hkbVariableSet_17()
 {
     using namespace f3m_00d58580;
     DAT_01144c94.FUN_009b08a0(&f3_00d42190::DAT_00e44068, &DAT_01144cf4, 0, 0, 0,
@@ -37828,7 +37828,7 @@ extern const EnumInfo DAT_00e691c0[];
 extern const MemberInfo DAT_01021500[];
 }
 
-void __cdecl InitHkClass_hkCapsuleShape_6()
+void __cdecl InitHkClass_hkCapsuleShape_12()
 {
     using namespace f3m_00d59440;
     DAT_01145ad4.FUN_009b08a0(f3m_00d43270::DAT_00e54df8, &DAT_01145b34, 0, 0, 0,
@@ -37856,7 +37856,7 @@ extern const EnumInfo DAT_00e6926c[];
 extern const MemberInfo DAT_010217e0[];
 }
 
-void __cdecl InitHkClass_hkMeshShape_6()
+void __cdecl InitHkClass_hkMeshShape_12()
 {
     using namespace f3m_00d59760;
     DAT_01145dd4.FUN_009b08a0(&f3_00d436b0::DAT_00e54fb8, &DAT_01145b04, 0, 0, 0,
@@ -37885,7 +37885,7 @@ extern const MemberInfo DAT_01021e48[];
 extern const Defaults DAT_00e693b8;
 }
 
-void __cdecl InitHkClass_hkAngLimitConstraintAtom_6()
+void __cdecl InitHkClass_hkAngLimitConstraintAtom_12()
 {
     using namespace f3m_00d59da0;
     DAT_01146404.FUN_009b08a0(reinterpret_cast<const char*>(&::DAT_00e55438), &DAT_01146164, 0, 0, 0,
@@ -37916,7 +37916,7 @@ extern const EnumInfo DAT_00e69510[];
 extern const MemberInfo DAT_010223f0[];
 }
 
-void __cdecl InitHkClass_hkConstraintData_6()
+void __cdecl InitHkClass_hkConstraintData_12()
 {
     using namespace f3m_00d5a1c0;
     DAT_011467f4.FUN_009b08a0(DAT_00e55670, &DAT_01144cf4, 0, 0, 0,
@@ -37947,7 +37947,7 @@ extern const EnumInfo DAT_00e6956c[];
 extern const MemberInfo DAT_010255f0[];
 }
 
-void __cdecl InitHkClass_hkConstraintInstance_6()
+void __cdecl InitHkClass_hkConstraintInstance_12()
 {
     using namespace f3m_00d5a230;
     DAT_01146854.FUN_009b08a0(DAT_00e55684, &DAT_01144cf4, 0, 0, 0,
@@ -37978,7 +37978,7 @@ extern const EnumInfo DAT_00e69618[];
 extern const MemberInfo DAT_010256c8[];
 }
 
-void __cdecl InitHkClass_hkPointToPathConstraintData_6()
+void __cdecl InitHkClass_hkPointToPathConstraintData_12()
 {
     using namespace f3m_00d5a3f0;
     DAT_01146a04.FUN_009b08a0(DAT_00e55784, &DAT_011467f4, 0, 0, 0,
@@ -38008,7 +38008,7 @@ extern const MemberInfo DAT_01022b68[];
 extern const Defaults DAT_00e696b0;
 }
 
-void __cdecl InitHkClass_hkPoweredChainData_6()
+void __cdecl InitHkClass_hkPoweredChainData_12()
 {
     using namespace f3m_00d5a750;
     DAT_01146d64.FUN_009b08a0(DAT_00e559c8, &DAT_01146be4, 0, 0, 0,
@@ -38038,7 +38038,7 @@ extern const EnumInfo DAT_00e6970c[];
 extern const MemberInfo DAT_01025740[];
 }
 
-void __cdecl InitHkClass_hkConstraintMotor_6()
+void __cdecl InitHkClass_hkConstraintMotor_12()
 {
     using namespace f3m_00d5a880;
     DAT_01146e84.FUN_009b08a0(DAT_00e55acc, &DAT_01144cf4, 0, 0, 0,
@@ -38068,7 +38068,7 @@ extern const MemberInfo DAT_01022f40[];
 extern const Defaults DAT_00e69720;
 }
 
-void __cdecl InitHkClass_hkEntity_6()
+void __cdecl InitHkClass_hkEntity_12()
 {
     using namespace f3m_00d5a9d0;
     DAT_01146fd4.FUN_009b08a0(DAT_00e55bf0, &DAT_01147424, 0, 0, 0,
@@ -38098,7 +38098,7 @@ extern const EnumInfo DAT_00e697e8[];
 extern const MemberInfo DAT_01025758[];
 }
 
-void __cdecl InitHkClass_hkMotion_6()
+void __cdecl InitHkClass_hkMotion_12()
 {
     using namespace f3m_00d5ab30;
     DAT_01147124.FUN_009b08a0(DAT_00e55c94, &DAT_01144cf4, 0, 0, 0,
@@ -38128,7 +38128,7 @@ extern const MemberInfo DAT_01023278[];
 extern const Defaults DAT_00e697fc;
 }
 
-void __cdecl InitHkClass_hkPhysicsSystem_7()
+void __cdecl InitHkClass_hkPhysicsSystem_12()
 {
     using namespace f3m_00d5add0;
     DAT_011473c4.FUN_009b08a0(reinterpret_cast<const char*>(&::DAT_00e55d98), &DAT_01144cf4, 0, 0, 0,
@@ -38158,7 +38158,7 @@ extern const EnumInfo DAT_00e699f8[];
 extern const MemberInfo DAT_01023338[];
 }
 
-void __cdecl InitHkClass_hkWorldObject_7()
+void __cdecl InitHkClass_hkWorldObject_12()
 {
     using namespace f3m_00d5ae70;
     DAT_01147424.FUN_009b08a0(f3m_00d40190::DAT_00e55dd4, &DAT_01144cf4, 0, 0, 0,
@@ -38188,7 +38188,7 @@ extern const EnumInfo DAT_00e69a24[];
 extern const MemberInfo DAT_01023550[];
 }
 
-void __cdecl InitHkClass_hkRagdollConstraintData_6()
+void __cdecl InitHkClass_hkRagdollConstraintData_12()
 {
     using namespace f3m_00d5aff0;
     DAT_011475a4.FUN_009b08a0(&f3m_00d40370::DAT_00e55840, &DAT_011467f4, 0, 0, 0,
@@ -38218,7 +38218,7 @@ extern const MemberInfo DAT_0102bc30[];
 extern const Defaults DAT_00e6a178;
 }
 
-void __cdecl InitHkClass_hkAnimationBinding_7()
+void __cdecl InitHkClass_hkAnimationBinding_13()
 {
     using namespace f3m_00d5bbd0;
     DAT_0114815c.FUN_009b08a0(&f3_00d40f50::DAT_00e54714, 0, 0, 0, 0,
@@ -38246,7 +38246,7 @@ extern const EnumInfo DAT_00e6a1a0[];
 extern const MemberInfo DAT_01025e68[];
 }
 
-void __cdecl InitHkClass_hkSkeletonMapper_7()
+void __cdecl InitHkClass_hkSkeletonMapper_13()
 {
     using namespace f3m_00d5bde0;
     DAT_0114836c.FUN_009b08a0(f3m_00d41170::DAT_00e5485c, &DAT_01148ccc, 0, 0, 0,
@@ -38275,7 +38275,7 @@ extern const MemberInfo DAT_01026380[];
 extern const Defaults DAT_00e6a204;
 }
 
-void __cdecl InitHkClass_hkbBinaryBlenderGenerator_7()
+void __cdecl InitHkClass_hkbBinaryBlenderGenerator_18()
 {
     using namespace f3m_00d5c050;
     DAT_011485dc.FUN_009b08a0(reinterpret_cast<const char*>(&::DAT_00e43694), &DAT_011485ac, 0, 0, 0,
@@ -38305,7 +38305,7 @@ extern const MemberInfo DAT_01026458[];
 extern const Defaults DAT_00e6a224;
 }
 
-void __cdecl InitHkClass_hkbBlenderGenerator_7()
+void __cdecl InitHkClass_hkbBlenderGenerator_18()
 {
     using namespace f3m_00d5c0e0;
     DAT_0114866c.FUN_009b08a0(f3m_00d415c0::DAT_00e436d4, &DAT_011485ac, 0, 0, 0,
@@ -38334,7 +38334,7 @@ extern const MemberInfo DAT_01026580[];
 extern const Defaults DAT_00e6a2a0;
 }
 
-void __cdecl InitHkClass_hkbFootIkModifier_7()
+void __cdecl InitHkClass_hkbFootIkModifier_18()
 {
     using namespace f3m_00d5c220;
     DAT_0114878c.FUN_009b08a0(reinterpret_cast<const char*>(&::DAT_00e31ac4), &DAT_0114875c, 0, 0, 0,
@@ -38362,7 +38362,7 @@ extern const MemberInfo DAT_010269e8[];
 extern const Defaults DAT_00e6a36c;
 }
 
-void __cdecl InitHkClass_hkbKeyframeData_7()
+void __cdecl InitHkClass_hkbKeyframeData_18()
 {
     using namespace f3m_00d5c390;
     DAT_011488dc.FUN_009b08a0(f3m_00d41a10::DAT_00e43a20, &DAT_01148ccc, 0, 0, 0,
@@ -38390,7 +38390,7 @@ extern const MemberInfo DAT_01026ae0[];
 extern const Defaults DAT_00e6a3e8;
 }
 
-void __cdecl InitHkClass_hkbRagdollDriverModifier_7()
+void __cdecl InitHkClass_hkbRagdollDriverModifier_18()
 {
     using namespace f3m_00d5c470;
     DAT_0114899c.FUN_009b08a0(&f3_00d41ae0::DAT_00e43abc, &DAT_0114875c, 0, 0, 0,
@@ -38408,7 +38408,7 @@ extern Obj_01146f74 DAT_01146f74;
 extern char DAT_00e55b74;
 extern char DAT_01022ef8;
 }
-void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_6() {
+void __cdecl InitHkClass_hkPulleyConstraintDataAtoms_12() {
     f3_00d5a970::DAT_01146f74.FUN_009b08a0(&f3_00d5a970::DAT_00e55b74, 0, 0, 0, 0, 0, 0, &f3_00d5a970::DAT_01022ef8, 2, 0, 0, 0);
 }
 
@@ -38423,7 +38423,7 @@ extern char DAT_00e556e0;
 extern char DAT_00ffbb48;
 extern char DAT_00e611d8;
 }
-void __cdecl InitHkClass_hkHingeConstraintDataAtoms() {
+void __cdecl InitHkClass_hkHingeConstraintDataAtoms_7() {
     f3_00d443a0::DAT_0113159c.FUN_009b08a0(&f3_00d443a0::DAT_00e556e0, 0, 0, 0, 0, &f3_00d443a0::DAT_00e611d8, 1, &f3_00d443a0::DAT_00ffbb48, 3, 0, 0, 0);
 }
 
@@ -38437,7 +38437,7 @@ extern Obj_0113a8fc DAT_0113a8fc;
 extern char DAT_00e559a4;
 extern char DAT_0100cb58;
 }
-void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_3() {
+void __cdecl InitHkClass_hkPoweredChainDataConstraintInfo_9() {
     f3_00d4dc90::DAT_0113a8fc.FUN_009b08a0(&f3_00d4dc90::DAT_00e559a4, 0, 0, 0, 0, 0, 0, &f3_00d4dc90::DAT_0100cb58, 6, 0, 0, 0);
 }
 
@@ -38451,7 +38451,7 @@ extern Obj_0113bd54 DAT_0113bd54;
 extern char DAT_00e54728;
 extern char DAT_0100fe44;
 }
-void __cdecl InitHkClass_hkAnnotationTrackAnnotation_4() {
+void __cdecl InitHkClass_hkAnnotationTrackAnnotation_10() {
     f3_00d4f170::DAT_0113bd54.FUN_009b08a0(&f3_00d4f170::DAT_00e54728, 0, 0, 0, 0, 0, 0, &f3_00d4f170::DAT_0100fe44, 2, 0, 0, 0);
 }
 
@@ -38465,7 +38465,7 @@ extern Obj_01145234 DAT_01145234;
 extern char DAT_00e44c18;
 extern char DAT_010206c8;
 }
-void __cdecl InitHkClass_hkxEnvironment_6() {
+void __cdecl InitHkClass_hkxEnvironment_17() {
     f3_00d58b70::DAT_01145234.FUN_009b08a0(&f3_00d58b70::DAT_00e44c18, 0, 0, 0, 0, 0, 0, &f3_00d58b70::DAT_010206c8, 1, 0, 0, 0);
 }
 
@@ -38479,7 +38479,7 @@ extern Obj_01147ed4 DAT_01147ed4;
 extern char DAT_00e56414;
 extern char DAT_01024918;
 }
-void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_7() {
+void __cdecl InitHkClass_hkVehicleDefaultSuspensionWheelSpringSuspensionParameters_12() {
     f3_00d5b920::DAT_01147ed4.FUN_009b08a0(&f3_00d5b920::DAT_00e56414, 0, 0, 0, 0, 0, 0, &f3_00d5b920::DAT_01024918, 3, 0, 0, 0);
 }
 
@@ -38493,7 +38493,7 @@ extern Obj_0114b27c DAT_0114b27c;
 extern char DAT_00e55d2c;
 extern char DAT_0114b12c;
 }
-void __cdecl InitHkClass_hkThinBoxMotion_7() {
+void __cdecl InitHkClass_hkThinBoxMotion_13() {
     f3_00d5ee80::DAT_0114b27c.FUN_009b08a0(&f3_00d5ee80::DAT_00e55d2c, &f3_00d5ee80::DAT_0114b12c, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -38508,13 +38508,13 @@ extern char DAT_00e556e0;
 extern char DAT_00e695b0;
 extern char DAT_010224c0;
 }
-void __cdecl InitHkClass_hkHingeConstraintDataAtoms_6() {
+void __cdecl InitHkClass_hkHingeConstraintDataAtoms_12() {
     f3m_00d5a2c0::DAT_011468e4.FUN_009b08a0(&f3m_00d5a2c0::DAT_00e556e0, 0, 0, 0, 0, &f3m_00d5a2c0::DAT_00e695b0, 1, &f3m_00d5a2c0::DAT_010224c0, 3, 0, 0, 0);
 }
 
 // @f3 0x00d5ddc0
 // name: invented. Start-up code: builds Havok's type description (hkClass) of hkSetLocalTransformsConstraintAtom.
-// InitHkClass_hkSetLocalTransformsConstraintAtom_7 — generated by tools/registrar_gen.py
+// InitHkClass_hkSetLocalTransformsConstraintAtom_13 — generated by tools/registrar_gen.py
 namespace f3m_00d5ddc0 {
 struct Obj_0114a22c {
     void __thiscall FUN_009b08a0(void* a0, void* a1, int a2, int a3, int a4, int a5, int a6, void* a7, int a8, int a9, int a10, int a11);
@@ -38524,7 +38524,7 @@ extern char DAT_00e55334[];
 extern char DAT_0114a13c[];
 extern char DAT_01028d3c[];
 }
-void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_7() {
+void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_13() {
     f3m_00d5ddc0::DAT_0114a22c.FUN_009b08a0(
         f3m_00d5ddc0::DAT_00e55334, f3m_00d5ddc0::DAT_0114a13c, 0x0, 0x0,
         0x0, 0x0, 0x0, f3m_00d5ddc0::DAT_01028d3c,
@@ -38542,7 +38542,7 @@ extern char DAT_00e55990;
 extern char DAT_0101b890;
 extern char DAT_011426fc;
 }
-void __cdecl InitHkClass_hkHingeLimitsData_5() {
+void __cdecl InitHkClass_hkHingeLimitsData_11() {
     f3m_00d563f0::DAT_01142c0c.FUN_009b08a0(&f3m_00d563f0::DAT_00e55990, &f3m_00d563f0::DAT_011426fc, 0, 0, 0, 0, 0, &f3m_00d563f0::DAT_0101b890, 1, 0, 0, 0);
 }
 
@@ -38569,7 +38569,7 @@ extern const char DAT_00e55f18[];
 extern void* DAT_0114176c;
 extern void* DAT_0101c7b8;
 }
-void __cdecl InitHkClass_hkDisableEntityCollisionFilter_6()
+void __cdecl InitHkClass_hkDisableEntityCollisionFilter_11()
 {
     f3m_00d56ed0::DAT_0114368c.FUN_009b08a0(
         f3m_00d56ed0::DAT_00e55f18,
@@ -38596,7 +38596,7 @@ extern char DAT_00e55b58[];
 extern char DAT_01142dbc[];
 extern char DAT_0101bc80[];
 
-void __cdecl InitHkClass_hkVelocityConstraintMotor_5()
+void __cdecl InitHkClass_hkVelocityConstraintMotor_11()
 {
     DAT_01142e4c.FUN_009b08a0(DAT_00e55b58, DAT_01142dbc, 0, 0, 0, 0, 0, DAT_0101bc80, 3, 0, 0, 0);
 }
@@ -38612,7 +38612,7 @@ extern char DAT_00e558cc;
 extern char DAT_0114a7cc;
 extern char DAT_01029920;
 }
-void __cdecl InitHkClass_hkBreakableConstraintData_7() {
+void __cdecl InitHkClass_hkBreakableConstraintData_13() {
     f3_00d5e770::DAT_0114ab8c.FUN_009b08a0(&f3_00d5e770::DAT_00e558cc, &f3_00d5e770::DAT_0114a7cc, 0, 0, 0, 0, 0, &f3_00d5e770::DAT_01029920, 9, 0, 0, 0);
 }
 
@@ -38628,7 +38628,7 @@ extern char DAT_00e54818[];
 extern char DAT_0114c1c4[];
 extern char DAT_0102cd60[];
 }
-void __cdecl InitHkClass_hkWaveletSkeletalAnimation_8()
+void __cdecl InitHkClass_hkWaveletSkeletalAnimation_14()
 {
     f3m_00d5ff20::DAT_0114c2b4.FUN_009b08a0(f3m_00d5ff20::DAT_00e54818, f3m_00d5ff20::DAT_0114c1c4, 0, 0, 0, 0, 0, f3m_00d5ff20::DAT_0102cd60, 7, 0, 0, 0);
 }
@@ -38645,7 +38645,7 @@ extern const int DAT_011426fc;
 extern InitObj_01142cfc DAT_01142cfc;
 }
 
-void __cdecl InitHkClass_hkGenericConstraintData_5()
+void __cdecl InitHkClass_hkGenericConstraintData_11()
 {
     f3m_00d564e0::DAT_01142cfc.FUN_009b08a0(&f3m_00d564e0::DAT_00e55a4c, &f3m_00d564e0::DAT_011426fc, 0, 0, 0, 0, 0, &f3m_00d564e0::DAT_0101bad0, 2, 0, 0, 0);
 }
@@ -38662,7 +38662,7 @@ extern const int DAT_01142d8c;
 extern InitObj_01142dbc DAT_01142dbc;
 }
 
-void __cdecl InitHkClass_hkLimitedForceConstraintMotor_5()
+void __cdecl InitHkClass_hkLimitedForceConstraintMotor_11()
 {
     f3m_00d565b0::DAT_01142dbc.FUN_009b08a0(&f3m_00d565b0::DAT_00e55ae0, &f3m_00d565b0::DAT_01142d8c, 0, 0, 0, 0, 0, &f3m_00d565b0::DAT_0101bbc0, 2, 0, 0, 0);
 }
@@ -38679,7 +38679,7 @@ extern const int DAT_01142dbc;
 extern InitObj_01142dec DAT_01142dec;
 }
 
-void __cdecl InitHkClass_hkPositionConstraintMotor_5()
+void __cdecl InitHkClass_hkPositionConstraintMotor_11()
 {
     f3m_00d565e0::DAT_01142dec.FUN_009b08a0(&f3m_00d565e0::DAT_00e55b1c, &f3m_00d565e0::DAT_01142dbc, 0, 0, 0, 0, 0, &f3m_00d565e0::DAT_0101bbf0, 4, 0, 0, 0);
 }
@@ -38696,7 +38696,7 @@ extern const int DAT_01142dbc;
 extern InitObj_01142e1c DAT_01142e1c;
 }
 
-void __cdecl InitHkClass_hkSpringDamperConstraintMotor_5()
+void __cdecl InitHkClass_hkSpringDamperConstraintMotor_11()
 {
     f3m_00d56610::DAT_01142e1c.FUN_009b08a0(&f3m_00d56610::DAT_00e55b38, &f3m_00d56610::DAT_01142dbc, 0, 0, 0, 0, 0, &f3m_00d56610::DAT_0101bc50, 2, 0, 0, 0);
 }
@@ -38713,7 +38713,7 @@ extern const int DAT_011426fc;
 extern InitObj_01142eac DAT_01142eac;
 }
 
-void __cdecl InitHkClass_hkPulleyConstraintData_5()
+void __cdecl InitHkClass_hkPulleyConstraintData_11()
 {
     f3m_00d566a0::DAT_01142eac.FUN_009b08a0(&f3m_00d566a0::DAT_00e55b90, &f3m_00d566a0::DAT_011426fc, 0, 0, 0, 0, 0, &f3m_00d566a0::DAT_0101bcf8, 1, 0, 0, 0);
 }
@@ -38730,7 +38730,7 @@ extern const int DAT_01142f9c;
 extern InitObj_01142ffc DAT_01142ffc;
 }
 
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_5()
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_11()
 {
     f3m_00d567f0::DAT_01142ffc.FUN_009b08a0(&f3m_00d567f0::DAT_00e55c74, &f3m_00d567f0::DAT_01142f9c, 0, 0, 0, 0, 0, &f3m_00d567f0::DAT_0101bec8, 7, 0, 0, 0);
 }
@@ -38747,7 +38747,7 @@ extern InitObj_011431dc DAT_011431dc;
 extern const int DAT_0114323c;
 }
 
-void __cdecl InitHkClass_hkAabbPhantom_6()
+void __cdecl InitHkClass_hkAabbPhantom_11()
 {
     f3m_00d569e0::DAT_011431dc.FUN_009b08a0(&f3m_00d569e0::DAT_00e55d3c, &f3m_00d569e0::DAT_0114323c, 0, 0, 0, 0, 0, &f3m_00d569e0::DAT_0101bfa0, 2, 0, 0, 0);
 }
@@ -38764,7 +38764,7 @@ extern InitObj_0114320c DAT_0114320c;
 extern const int DAT_0114326c;
 }
 
-void __cdecl InitHkClass_hkCachingShapePhantom_6()
+void __cdecl InitHkClass_hkCachingShapePhantom_11()
 {
     f3m_00d56a10::DAT_0114320c.FUN_009b08a0(&f3m_00d56a10::DAT_00e55d4c, &f3m_00d56a10::DAT_0114326c, 0, 0, 0, 0, 0, &f3m_00d56a10::DAT_0101bfd0, 1, 0, 0, 0);
 }
@@ -38781,7 +38781,7 @@ extern InitObj_0114323c DAT_0114323c;
 extern const int DAT_0114332c;
 }
 
-void __cdecl InitHkClass_hkPhantom_6()
+void __cdecl InitHkClass_hkPhantom_11()
 {
     f3m_00d56a40::DAT_0114323c.FUN_009b08a0(&f3m_00d56a40::DAT_00e55d64, &f3m_00d56a40::DAT_0114332c, 0, 0, 0, 0, 0, &f3m_00d56a40::DAT_0101bfe8, 2, 0, 0, 0);
 }
@@ -38798,7 +38798,7 @@ extern const int DAT_0114323c;
 extern InitObj_0114326c DAT_0114326c;
 }
 
-void __cdecl InitHkClass_hkShapePhantom_6()
+void __cdecl InitHkClass_hkShapePhantom_11()
 {
     f3m_00d56a70::DAT_0114326c.FUN_009b08a0(&f3m_00d56a70::DAT_00e55d70, &f3m_00d56a70::DAT_0114323c, 0, 0, 0, 0, 0, &f3m_00d56a70::DAT_0101c018, 1, 0, 0, 0);
 }
@@ -38815,7 +38815,7 @@ extern const int DAT_0114326c;
 extern InitObj_0114329c DAT_0114329c;
 }
 
-void __cdecl InitHkClass_hkSimpleShapePhantom_6()
+void __cdecl InitHkClass_hkSimpleShapePhantom_11()
 {
     f3m_00d56aa0::DAT_0114329c.FUN_009b08a0(&f3m_00d56aa0::DAT_00e55d80, &f3m_00d56aa0::DAT_0114326c, 0, 0, 0, 0, 0, &f3m_00d56aa0::DAT_0101c030, 1, 0, 0, 0);
 }
@@ -38832,7 +38832,7 @@ extern const int DAT_01140bfc;
 extern InitObj_0114335c DAT_0114335c;
 }
 
-void __cdecl InitHkClass_hkWorldMemoryWatchDog_6()
+void __cdecl InitHkClass_hkWorldMemoryWatchDog_11()
 {
     f3m_00d56ba0::DAT_0114335c.FUN_009b08a0(&f3m_00d56ba0::DAT_00e55de4, &f3m_00d56ba0::DAT_01140bfc, 0, 0, 0, 0, 0, &f3m_00d56ba0::DAT_0101c198, 1, 0, 0, 0);
 }
@@ -38849,7 +38849,7 @@ extern const int DAT_011416ac;
 extern InitObj_0114338c DAT_0114338c;
 }
 
-void __cdecl InitHkClass_hkLinkedCollidable_6()
+void __cdecl InitHkClass_hkLinkedCollidable_11()
 {
     f3m_00d56bd0::DAT_0114338c.FUN_009b08a0(&f3m_00d56bd0::DAT_00e55e0c, &f3m_00d56bd0::DAT_011416ac, 0, 0, 0, 0, 0, &f3m_00d56bd0::DAT_0101c1b0, 1, 0, 0, 0);
 }
@@ -38866,7 +38866,7 @@ extern const int DAT_01140bfc;
 extern InitObj_011433ec DAT_011433ec;
 }
 
-void __cdecl InitHkClass_hkConvexPieceStreamData_6()
+void __cdecl InitHkClass_hkConvexPieceStreamData_11()
 {
     f3m_00d56c30::DAT_011433ec.FUN_009b08a0(&f3m_00d56c30::DAT_00e55e34, &f3m_00d56c30::DAT_01140bfc, 0, 0, 0, 0, 0, &f3m_00d56c30::DAT_0101c1e0, 3, 0, 0, 0);
 }
@@ -38883,7 +38883,7 @@ extern const int DAT_01140bfc;
 extern InitObj_0114344c DAT_0114344c;
 }
 
-void __cdecl InitHkClass_hkMoppCode_6()
+void __cdecl InitHkClass_hkMoppCode_11()
 {
     f3m_00d56c90::DAT_0114344c.FUN_009b08a0(&f3m_00d56c90::DAT_00e55e7c, &f3m_00d56c90::DAT_01140bfc, 0, 0, 0, 0, 0, &f3m_00d56c90::DAT_0101c240, 2, 0, 0, 0);
 }
@@ -38900,7 +38900,7 @@ extern const int DAT_0101c278;
 extern InitObj_0114347c DAT_0114347c;
 }
 
-void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_6()
+void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_11()
 {
     f3m_00d56cc0::DAT_0114347c.FUN_009b08a0(&f3m_00d56cc0::DAT_00e55820, 0, 0, 0, 0, &f3m_00d56cc0::DAT_00e68270, 1, &f3m_00d56cc0::DAT_0101c278, 7, 0, 0, 0);
 }
@@ -38917,7 +38917,7 @@ extern const int DAT_0101c338;
 extern InitObj_011434dc DAT_011434dc;
 }
 
-void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_6()
+void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_11()
 {
     f3m_00d56d20::DAT_011434dc.FUN_009b08a0(&f3m_00d56d20::DAT_00e559dc, 0, 0, 0, 0, &f3m_00d56d20::DAT_00e6829c, 1, &f3m_00d56d20::DAT_0101c338, 4, 0, 0, 0);
 }
@@ -38934,7 +38934,7 @@ extern const int DAT_011426fc;
 extern InitObj_0114350c DAT_0114350c;
 }
 
-void __cdecl InitHkClass_hkRagdollLimitsData_6()
+void __cdecl InitHkClass_hkRagdollLimitsData_11()
 {
     f3m_00d56d50::DAT_0114350c.FUN_009b08a0(&f3m_00d56d50::DAT_00e559f8, &f3m_00d56d50::DAT_011426fc, 0, 0, 0, 0, 0, &f3m_00d56d50::DAT_0101c398, 1, 0, 0, 0);
 }
@@ -38951,7 +38951,7 @@ extern const int DAT_0114260c;
 extern InitObj_0114353c DAT_0114353c;
 }
 
-void __cdecl InitHkClass_hkAngularDashpotAction_6()
+void __cdecl InitHkClass_hkAngularDashpotAction_11()
 {
     f3m_00d56d80::DAT_0114353c.FUN_009b08a0(&f3m_00d56d80::DAT_00e55e88, &f3m_00d56d80::DAT_0114260c, 0, 0, 0, 0, 0, &f3m_00d56d80::DAT_0101c3b0, 3, 0, 0, 0);
 }
@@ -38968,7 +38968,7 @@ extern const int DAT_0114260c;
 extern InitObj_0114356c DAT_0114356c;
 }
 
-void __cdecl InitHkClass_hkDashpotAction_6()
+void __cdecl InitHkClass_hkDashpotAction_11()
 {
     f3m_00d56db0::DAT_0114356c.FUN_009b08a0(&f3m_00d56db0::DAT_00e55ea0, &f3m_00d56db0::DAT_0114260c, 0, 0, 0, 0, 0, &f3m_00d56db0::DAT_0101c3f8, 4, 0, 0, 0);
 }
@@ -38985,7 +38985,7 @@ extern const int DAT_0114263c;
 extern InitObj_0114359c DAT_0114359c;
 }
 
-void __cdecl InitHkClass_hkMotorAction_6()
+void __cdecl InitHkClass_hkMotorAction_11()
 {
     f3m_00d56de0::DAT_0114359c.FUN_009b08a0(&f3m_00d56de0::DAT_00e55eb0, &f3m_00d56de0::DAT_0114263c, 0, 0, 0, 0, 0, &f3m_00d56de0::DAT_0101c458, 4, 0, 0, 0);
 }
@@ -39002,7 +39002,7 @@ extern const int DAT_0114263c;
 extern InitObj_011435cc DAT_011435cc;
 }
 
-void __cdecl InitHkClass_hkReorientAction_6()
+void __cdecl InitHkClass_hkReorientAction_11()
 {
     f3m_00d56e10::DAT_011435cc.FUN_009b08a0(&f3m_00d56e10::DAT_00e55ec0, &f3m_00d56e10::DAT_0114263c, 0, 0, 0, 0, 0, &f3m_00d56e10::DAT_0101c4b8, 4, 0, 0, 0);
 }
@@ -39019,7 +39019,7 @@ extern const int DAT_0114260c;
 extern InitObj_011435fc DAT_011435fc;
 }
 
-void __cdecl InitHkClass_hkSpringAction_6()
+void __cdecl InitHkClass_hkSpringAction_11()
 {
     f3m_00d56e40::DAT_011435fc.FUN_009b08a0(&f3m_00d56e40::DAT_00e55ed4, &f3m_00d56e40::DAT_0114260c, 0, 0, 0, 0, 0, &f3m_00d56e40::DAT_0101c518, 8, 0, 0, 0);
 }
@@ -39036,7 +39036,7 @@ extern const int DAT_0101c5d8;
 extern InitObj_0114362c DAT_0114362c;
 }
 
-void __cdecl InitHkClass_hkCharacterProxyCinfo_6()
+void __cdecl InitHkClass_hkCharacterProxyCinfo_11()
 {
     f3m_00d56e70::DAT_0114362c.FUN_009b08a0(&f3m_00d56e70::DAT_00e55ee4, 0, 0, 0, 0, 0, 0, &f3m_00d56e70::DAT_0101c5d8, 19, &f3m_00d56e70::DAT_00e682b0, 0, 0);
 }
@@ -39053,7 +39053,7 @@ extern const int DAT_0114176c;
 extern InitObj_0114365c DAT_0114365c;
 }
 
-void __cdecl InitHkClass_hkConstrainedSystemFilter_6()
+void __cdecl InitHkClass_hkConstrainedSystemFilter_11()
 {
     f3m_00d56ea0::DAT_0114365c.FUN_009b08a0(&f3m_00d56ea0::DAT_00e55efc, &f3m_00d56ea0::DAT_0114176c, 0, 0, 1, 0, 0, &f3m_00d56ea0::DAT_0101c7a0, 1, 0, 0, 0);
 }
@@ -39070,7 +39070,7 @@ extern const int DAT_0114176c;
 extern InitObj_011436bc DAT_011436bc;
 }
 
-void __cdecl InitHkClass_hkGroupCollisionFilter_6()
+void __cdecl InitHkClass_hkGroupCollisionFilter_11()
 {
     f3m_00d56f00::DAT_011436bc.FUN_009b08a0(&f3m_00d56f00::DAT_00e55f38, &f3m_00d56f00::DAT_0114176c, 0, 0, 0, 0, 0, &f3m_00d56f00::DAT_0101c7d0, 2, 0, 0, 0);
 }
@@ -39087,7 +39087,7 @@ extern const int DAT_0114176c;
 extern InitObj_0114371c DAT_0114371c;
 }
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilter_6()
+void __cdecl InitHkClass_hkPairwiseCollisionFilter_11()
 {
     f3m_00d56f60::DAT_0114371c.FUN_009b08a0(&f3m_00d56f60::DAT_00e55f78, &f3m_00d56f60::DAT_0114176c, 0, 0, 1, 0, 0, &f3m_00d56f60::DAT_0101c830, 1, 0, 0, 0);
 }
@@ -39104,7 +39104,7 @@ extern const int DAT_01140bfc;
 extern InitObj_011437ac DAT_011437ac;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapper_6()
+void __cdecl InitHkClass_hkPoweredChainMapper_11()
 {
     f3m_00d56ff0::DAT_011437ac.FUN_009b08a0(&f3m_00d56ff0::DAT_00e55fd0, &f3m_00d56ff0::DAT_01140bfc, 0, 0, 0, 0, 0, &f3m_00d56ff0::DAT_0101c8c0, 3, 0, 0, 0);
 }
@@ -39121,7 +39121,7 @@ extern const int DAT_0114263c;
 extern InitObj_011437dc DAT_011437dc;
 }
 
-void __cdecl InitHkClass_hkMouseSpringAction_6()
+void __cdecl InitHkClass_hkMouseSpringAction_11()
 {
     f3m_00d57020::DAT_011437dc.FUN_009b08a0(&f3m_00d57020::DAT_00e5607c, &f3m_00d57020::DAT_0114263c, 0, 0, 0, 0, 0, &f3m_00d57020::DAT_0101c908, 6, 0, 0, 0);
 }
@@ -39138,7 +39138,7 @@ extern const int DAT_01140bfc;
 extern InitObj_0114389c DAT_0114389c;
 }
 
-void __cdecl InitHkClass_hkPhysicsData_6()
+void __cdecl InitHkClass_hkPhysicsData_11()
 {
     f3m_00d570e0::DAT_0114389c.FUN_009b08a0(&f3m_00d570e0::DAT_00e560e4, &f3m_00d570e0::DAT_01140bfc, 0, 0, 0, 0, 0, &f3m_00d570e0::DAT_0101ca40, 2, 0, 0, 0);
 }
@@ -39155,7 +39155,7 @@ extern const int DAT_01140bfc;
 extern InitObj_011438cc DAT_011438cc;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayMarker_6()
+void __cdecl InitHkClass_hkSerializedDisplayMarker_11()
 {
     f3m_00d57110::DAT_011438cc.FUN_009b08a0(&f3m_00d57110::DAT_00e560f4, &f3m_00d57110::DAT_01140bfc, 0, 0, 0, 0, 0, &f3m_00d57110::DAT_0101ca70, 1, 0, 0, 0);
 }
@@ -39172,7 +39172,7 @@ extern const int DAT_01140bfc;
 extern InitObj_011438fc DAT_011438fc;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayMarkerList_6()
+void __cdecl InitHkClass_hkSerializedDisplayMarkerList_11()
 {
     f3m_00d57140::DAT_011438fc.FUN_009b08a0(&f3m_00d57140::DAT_00e56110, &f3m_00d57140::DAT_01140bfc, 0, 0, 0, 0, 0, &f3m_00d57140::DAT_0101ca88, 1, 0, 0, 0);
 }
@@ -39189,7 +39189,7 @@ extern const int DAT_01140bfc;
 extern InitObj_011439bc DAT_011439bc;
 }
 
-void __cdecl InitHkClass_hkVehicleData_6()
+void __cdecl InitHkClass_hkVehicleData_11()
 {
     f3m_00d57200::DAT_011439bc.FUN_009b08a0(&f3m_00d57200::DAT_00e561a8, &f3m_00d57200::DAT_01140bfc, 0, 0, 0, 0, 0, &f3m_00d57200::DAT_0101cbd8, 18, 0, 0, 0);
 }
@@ -39206,7 +39206,7 @@ extern const int DAT_0114263c;
 extern InitObj_01143a1c DAT_01143a1c;
 }
 
-void __cdecl InitHkClass_hkVehicleInstance_6()
+void __cdecl InitHkClass_hkVehicleInstance_11()
 {
     f3m_00d57260::DAT_01143a1c.FUN_009b08a0(&f3m_00d57260::DAT_00e561d4, &f3m_00d57260::DAT_0114263c, 0, 0, 0, 0, 0, &f3m_00d57260::DAT_0101cf20, 25, 0, 0, 0);
 }
@@ -39223,7 +39223,7 @@ extern const int DAT_01143aac;
 extern InitObj_01143b0c DAT_01143b0c;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultBrake_6()
+void __cdecl InitHkClass_hkVehicleDefaultBrake_11()
 {
     f3m_00d57350::DAT_01143b0c.FUN_009b08a0(&f3m_00d57350::DAT_00e5625c, &f3m_00d57350::DAT_01143aac, 0, 0, 0, 0, 0, &f3m_00d57350::DAT_0101d238, 2, 0, 0, 0);
 }
@@ -39240,7 +39240,7 @@ extern const int DAT_01143d1c;
 extern InitObj_01143d4c DAT_01143d4c;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSteering_6()
+void __cdecl InitHkClass_hkVehicleDefaultSteering_11()
 {
     f3m_00d57590::DAT_01143d4c.FUN_009b08a0(&f3m_00d57590::DAT_00e563b4, &f3m_00d57590::DAT_01143d1c, 0, 0, 0, 0, 0, &f3m_00d57590::DAT_0101d640, 3, 0, 0, 0);
 }
@@ -39257,7 +39257,7 @@ extern const int DAT_01140bfc;
 extern InitObj_01143dac DAT_01143dac;
 }
 
-void __cdecl InitHkClass_hkVehicleSuspension_6()
+void __cdecl InitHkClass_hkVehicleSuspension_11()
 {
     f3m_00d575f0::DAT_01143dac.FUN_009b08a0(&f3m_00d575f0::DAT_00e56400, &f3m_00d575f0::DAT_01140bfc, 0, 0, 0, 0, 0, &f3m_00d575f0::DAT_0101d6d0, 1, 0, 0, 0);
 }
@@ -39274,7 +39274,7 @@ extern const int DAT_01143e3c;
 extern InitObj_01143e6c DAT_01143e6c;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultTransmission_6()
+void __cdecl InitHkClass_hkVehicleDefaultTransmission_11()
 {
     f3m_00d576b0::DAT_01143e6c.FUN_009b08a0(&f3m_00d576b0::DAT_00e56484, &f3m_00d576b0::DAT_01143e3c, 0, 0, 0, 0, 0, &f3m_00d576b0::DAT_0101d748, 7, 0, 0, 0);
 }
@@ -39291,7 +39291,7 @@ extern const int DAT_01140bfc;
 extern InitObj_01143ecc DAT_01143ecc;
 }
 
-void __cdecl InitHkClass_hkTyremarksWheel_6()
+void __cdecl InitHkClass_hkTyremarksWheel_11()
 {
     f3m_00d57710::DAT_01143ecc.FUN_009b08a0(&f3m_00d57710::DAT_00e564b4, &f3m_00d57710::DAT_01140bfc, 0, 0, 0, 0, 0, &f3m_00d57710::DAT_0101d820, 3, 0, 0, 0);
 }
@@ -39308,7 +39308,7 @@ extern const int DAT_01143f2c;
 extern InitObj_01143f5c DAT_01143f5c;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_6()
+void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_11()
 {
     f3m_00d577a0::DAT_01143f5c.FUN_009b08a0(&f3m_00d577a0::DAT_00e564f0, &f3m_00d577a0::DAT_01143f2c, 0, 0, 0, 0, 0, &f3m_00d577a0::DAT_0101d8b0, 3, 0, 0, 0);
 }
@@ -39325,7 +39325,7 @@ extern const int DAT_01140bfc;
 extern InitObj_01143fbc DAT_01143fbc;
 }
 
-void __cdecl InitHkClass_hkRejectRayChassisListener_6()
+void __cdecl InitHkClass_hkRejectRayChassisListener_11()
 {
     f3m_00d57800::DAT_01143fbc.FUN_009b08a0(&f3m_00d57800::DAT_00e56528, &f3m_00d57800::DAT_01140bfc, 0, 0, 1, 0, 0, &f3m_00d57800::DAT_0101d910, 1, 0, 0, 0);
 }
@@ -39342,7 +39342,7 @@ extern const int DAT_011440f4;
 extern InitObj_01144154 DAT_01144154;
 }
 
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_6()
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_12()
 {
     f3m_00d579c0::DAT_01144154.FUN_009b08a0(&f3m_00d579c0::DAT_00e547a4, &f3m_00d579c0::DAT_011440f4, 0, 0, 0, 0, 0, &f3m_00d579c0::DAT_0101ea58, 7, 0, 0, 0);
 }
@@ -39359,7 +39359,7 @@ extern const int DAT_011440f4;
 extern InitObj_011441e4 DAT_011441e4;
 }
 
-void __cdecl InitHkClass_hkWaveletSkeletalAnimation_6()
+void __cdecl InitHkClass_hkWaveletSkeletalAnimation_12()
 {
     f3m_00d57a50::DAT_011441e4.FUN_009b08a0(&f3m_00d57a50::DAT_00e54818, &f3m_00d57a50::DAT_011440f4, 0, 0, 0, 0, 0, &f3m_00d57a50::DAT_0101eb90, 7, 0, 0, 0);
 }
@@ -39376,7 +39376,7 @@ extern const int DAT_01144334;
 extern InitObj_01144364 DAT_01144364;
 }
 
-void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_6()
+void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_12()
 {
     f3m_00d57bd0::DAT_01144364.FUN_009b08a0(&f3m_00d57bd0::DAT_00e548ec, &f3m_00d57bd0::DAT_01144334, 0, 0, 0, 0, 0, &f3m_00d57bd0::DAT_0101ee30, 4, 0, 0, 0);
 }
@@ -39393,7 +39393,7 @@ extern const int DAT_0101f108;
 extern InitObj_01144484 DAT_01144484;
 }
 
-void __cdecl InitHkClass_hkbCharacterSetup_4()
+void __cdecl InitHkClass_hkbCharacterSetup_15()
 {
     f3m_00d57cf0::DAT_01144484.FUN_009b08a0(&f3m_00d57cf0::DAT_00e4355c, 0, 0, 0, 0, 0, 0, &f3m_00d57cf0::DAT_0101f108, 11, &f3m_00d57cf0::DAT_00e68990, 0, 0);
 }
@@ -39410,7 +39410,7 @@ extern const int DAT_0101f210;
 extern InitObj_011444b4 DAT_011444b4;
 }
 
-void __cdecl InitHkClass_hkbEvent_6()
+void __cdecl InitHkClass_hkbEvent_17()
 {
     f3m_00d57d20::DAT_011444b4.FUN_009b08a0(&f3m_00d57d20::DAT_00e435ac, 0, 0, 0, 0, &f3m_00d57d20::DAT_00e689d4, 1, &f3m_00d57d20::DAT_0101f210, 2, 0, 0, 0);
 }
@@ -39427,7 +39427,7 @@ extern const int DAT_011444e4;
 extern InitObj_01144634 DAT_01144634;
 }
 
-void __cdecl InitHkClass_hkbModifierGenerator_6()
+void __cdecl InitHkClass_hkbModifierGenerator_17()
 {
     f3m_00d57ec0::DAT_01144634.FUN_009b08a0(&f3m_00d57ec0::DAT_00e4382c, &f3m_00d57ec0::DAT_011444e4, 0, 0, 0, 0, 0, &f3m_00d57ec0::DAT_0101f424, 2, 0, 0, 0);
 }
@@ -39444,7 +39444,7 @@ extern const int DAT_011444e4;
 extern InitObj_01144664 DAT_01144664;
 }
 
-void __cdecl InitHkClass_hkbReferencePoseGenerator_6()
+void __cdecl InitHkClass_hkbReferencePoseGenerator_17()
 {
     f3m_00d57ef0::DAT_01144664.FUN_009b08a0(&f3m_00d57ef0::DAT_00e438f0, &f3m_00d57ef0::DAT_011444e4, 0, 0, 0, 0, 0, &f3m_00d57ef0::DAT_0101f454, 1, 0, 0, 0);
 }
@@ -39461,7 +39461,7 @@ extern const int DAT_01144694;
 extern InitObj_011446c4 DAT_011446c4;
 }
 
-void __cdecl InitHkClass_hkbAttributeModifier_6()
+void __cdecl InitHkClass_hkbAttributeModifier_17()
 {
     f3m_00d57f50::DAT_011446c4.FUN_009b08a0(&f3m_00d57f50::DAT_00e4397c, &f3m_00d57f50::DAT_01144694, 0, 0, 0, 0, 0, &f3m_00d57f50::DAT_0101f46c, 2, 0, 0, 0);
 }
@@ -39478,7 +39478,7 @@ extern const int DAT_01144694;
 extern InitObj_011447e4 DAT_011447e4;
 }
 
-void __cdecl InitHkClass_hkbHandIkModifier_6()
+void __cdecl InitHkClass_hkbHandIkModifier_17()
 {
     f3m_00d58070::DAT_011447e4.FUN_009b08a0(&f3m_00d58070::DAT_00e319d8, &f3m_00d58070::DAT_01144694, 0, 0, 0, 0, 0, &f3m_00d58070::DAT_0101f728, 9, 0, 0, 0);
 }
@@ -39495,7 +39495,7 @@ extern const int DAT_01144694;
 extern InitObj_01144814 DAT_01144814;
 }
 
-void __cdecl InitHkClass_hkbLookAtModifier_6()
+void __cdecl InitHkClass_hkbLookAtModifier_17()
 {
     f3m_00d580a0::DAT_01144814.FUN_009b08a0(&f3m_00d580a0::DAT_00e31a58, &f3m_00d580a0::DAT_01144694, 0, 0, 0, 0, 0, &f3m_00d580a0::DAT_0101f800, 11, 0, 0, 0);
 }
@@ -39512,7 +39512,7 @@ extern const int DAT_011447e4;
 extern InitObj_01144a24 DAT_01144a24;
 }
 
-void __cdecl InitHkClass_hkbReachModifier_6()
+void __cdecl InitHkClass_hkbReachModifier_17()
 {
     f3m_00d582f0::DAT_01144a24.FUN_009b08a0(&f3m_00d582f0::DAT_00e319ac, &f3m_00d582f0::DAT_011447e4, 0, 0, 0, 0, 0, &f3m_00d582f0::DAT_0101fce8, 6, 0, 0, 0);
 }
@@ -39529,7 +39529,7 @@ extern const int DAT_01144ab4;
 extern InitObj_01144ae4 DAT_01144ae4;
 }
 
-void __cdecl InitHkClass_hkbStringPredicate_6()
+void __cdecl InitHkClass_hkbStringPredicate_17()
 {
     f3m_00d583b0::DAT_01144ae4.FUN_009b08a0(&f3m_00d583b0::DAT_00e43bcc, &f3m_00d583b0::DAT_01144ab4, 0, 0, 0, 0, 0, &f3m_00d583b0::DAT_0101fda8, 1, 0, 0, 0);
 }
@@ -39546,7 +39546,7 @@ extern const int DAT_0101ffe0;
 extern InitObj_01144c34 DAT_01144c34;
 }
 
-void __cdecl InitHkClass_hkbVariableSetTarget_6()
+void __cdecl InitHkClass_hkbVariableSetTarget_17()
 {
     f3m_00d58520::DAT_01144c34.FUN_009b08a0(&f3m_00d58520::DAT_00e44038, 0, 0, 0, 0, 0, 0, &f3m_00d58520::DAT_0101ffe0, 4, &f3m_00d58520::DAT_00e68db0, 0, 0);
 }
@@ -39563,7 +39563,7 @@ extern const int DAT_01144cc4;
 extern InitObj_01144cf4 DAT_01144cf4;
 }
 
-void __cdecl InitHkClass_hkReferencedObject_6()
+void __cdecl InitHkClass_hkReferencedObject_17()
 {
     f3m_00d585e0::DAT_01144cf4.FUN_009b08a0(&f3m_00d585e0::DAT_00e44a4c, &f3m_00d585e0::DAT_01144cc4, 0, 0, 0, 0, 0, &f3m_00d585e0::DAT_01020088, 2, 0, 0, 0);
 }
@@ -39580,7 +39580,7 @@ extern const int DAT_010200c0;
 extern InitObj_01144d24 DAT_01144d24;
 }
 
-void __cdecl InitHkClass_hkClass_6()
+void __cdecl InitHkClass_hkClass_17()
 {
     f3m_00d58610::DAT_01144d24.FUN_009b08a0(&f3m_00d58610::DAT_00e44a74, 0, 0, 0, 0, &f3m_00d58610::DAT_00e68dcc, 1, &f3m_00d58610::DAT_010200c0, 7, 0, 0, 0);
 }
@@ -39597,7 +39597,7 @@ extern const int DAT_010202d0;
 extern InitObj_01144f04 DAT_01144f04;
 }
 
-void __cdecl InitHkClass_hkContactPointMaterial_6()
+void __cdecl InitHkClass_hkContactPointMaterial_17()
 {
     f3m_00d58810::DAT_01144f04.FUN_009b08a0(&f3m_00d58810::DAT_00e44af0, 0, 0, 0, 0, &f3m_00d58810::DAT_00e69008, 1, &f3m_00d58810::DAT_010202d0, 4, 0, 0, 0);
 }
@@ -39614,7 +39614,7 @@ extern InitObj_01145114 DAT_01145114;
 extern const int DAT_01145144;
 }
 
-void __cdecl InitHkClass_hkxSparselyAnimatedEnum_6()
+void __cdecl InitHkClass_hkxSparselyAnimatedEnum_17()
 {
     f3m_00d58a50::DAT_01145114.FUN_009b08a0(&f3m_00d58a50::DAT_00e44b84, &f3m_00d58a50::DAT_01145144, 0, 0, 0, 0, 0, &f3m_00d58a50::DAT_0102055c, 1, 0, 0, 0);
 }
@@ -39631,7 +39631,7 @@ extern const int DAT_01025278;
 extern InitObj_011452c4 DAT_011452c4;
 }
 
-void __cdecl InitHkClass_hkxLight_6()
+void __cdecl InitHkClass_hkxLight_17()
 {
     f3m_00d58c10::DAT_011452c4.FUN_009b08a0(&f3m_00d58c10::DAT_00e44c40, 0, 0, 0, 0, &f3m_00d58c10::DAT_00e69078, 1, &f3m_00d58c10::DAT_01025278, 5, 0, 0, 0);
 }
@@ -39648,7 +39648,7 @@ extern const int DAT_010252f0;
 extern InitObj_01145354 DAT_01145354;
 }
 
-void __cdecl InitHkClass_hkxMaterialEffect_6()
+void __cdecl InitHkClass_hkxMaterialEffect_17()
 {
     f3m_00d58cb0::DAT_01145354.FUN_009b08a0(&f3m_00d58cb0::DAT_00e44c4c, 0, 0, 0, 0, &f3m_00d58cb0::DAT_00e690f8, 1, &f3m_00d58cb0::DAT_010252f0, 3, 0, 0, 0);
 }
@@ -39665,7 +39665,7 @@ extern const int DAT_01025338;
 extern InitObj_011453e4 DAT_011453e4;
 }
 
-void __cdecl InitHkClass_hkxIndexBuffer_6()
+void __cdecl InitHkClass_hkxIndexBuffer_17()
 {
     f3m_00d58d50::DAT_011453e4.FUN_009b08a0(&f3m_00d58d50::DAT_00e44c98, 0, 0, 0, 0, &f3m_00d58d50::DAT_00e69134, 1, &f3m_00d58d50::DAT_01025338, 5, 0, 0, 0);
 }
@@ -39682,7 +39682,7 @@ extern const int DAT_01145774;
 extern InitObj_011457a4 DAT_011457a4;
 }
 
-void __cdecl InitHkClass_hkCollidable_6()
+void __cdecl InitHkClass_hkCollidable_12()
 {
     f3m_00d59110::DAT_011457a4.FUN_009b08a0(&f3m_00d59110::DAT_00e54c70, &f3m_00d59110::DAT_01145774, 0, 0, 0, 0, 0, &f3m_00d59110::DAT_01021320, 3, 0, 0, 0);
 }
@@ -39699,7 +39699,7 @@ extern InitObj_01145804 DAT_01145804;
 extern const int DAT_011474b4;
 }
 
-void __cdecl InitHkClass_hkTypedBroadPhaseHandle_6()
+void __cdecl InitHkClass_hkTypedBroadPhaseHandle_12()
 {
     f3m_00d59170::DAT_01145804.FUN_009b08a0(&f3m_00d59170::DAT_00e54c98, &f3m_00d59170::DAT_011474b4, 0, 0, 0, 0, 0, &f3m_00d59170::DAT_01021368, 4, 0, 0, 0);
 }
@@ -39716,7 +39716,7 @@ extern const int DAT_01145864;
 extern InitObj_011458c4 DAT_011458c4;
 }
 
-void __cdecl InitHkClass_hkGroupFilter_6()
+void __cdecl InitHkClass_hkGroupFilter_12()
 {
     f3m_00d59230::DAT_011458c4.FUN_009b08a0(&f3m_00d59230::DAT_00e54d2c, &f3m_00d59230::DAT_01145864, 0, 0, 0, 0, 0, &f3m_00d59230::DAT_010213c8, 2, 0, 0, 0);
 }
@@ -39733,7 +39733,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01145984 DAT_01145984;
 }
 
-void __cdecl InitHkClass_hkShape_6()
+void __cdecl InitHkClass_hkShape_12()
 {
     f3m_00d592f0::DAT_01145984.FUN_009b08a0(&f3m_00d592f0::DAT_00e54d88, &f3m_00d592f0::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d592f0::DAT_01021410, 1, 0, 0, 0);
 }
@@ -39750,7 +39750,7 @@ extern const int DAT_011459b4;
 extern InitObj_011459e4 DAT_011459e4;
 }
 
-void __cdecl InitHkClass_hkSingleShapeContainer_6()
+void __cdecl InitHkClass_hkSingleShapeContainer_12()
 {
     f3m_00d59350::DAT_011459e4.FUN_009b08a0(&f3m_00d59350::DAT_00e54da4, &f3m_00d59350::DAT_011459b4, 0, 0, 0, 0, 0, &f3m_00d59350::DAT_01021428, 1, 0, 0, 0);
 }
@@ -39767,7 +39767,7 @@ extern const int DAT_01145984;
 extern InitObj_01145a74 DAT_01145a74;
 }
 
-void __cdecl InitHkClass_hkBvShape_6()
+void __cdecl InitHkClass_hkBvShape_12()
 {
     f3m_00d593e0::DAT_01145a74.FUN_009b08a0(&f3m_00d593e0::DAT_00e54ddc, &f3m_00d593e0::DAT_01145984, 0, 0, 0, 0, 0, &f3m_00d593e0::DAT_010214b8, 2, 0, 0, 0);
 }
@@ -39784,7 +39784,7 @@ extern const int DAT_01145984;
 extern InitObj_01145aa4 DAT_01145aa4;
 }
 
-void __cdecl InitHkClass_hkBvTreeShape_6()
+void __cdecl InitHkClass_hkBvTreeShape_12()
 {
     f3m_00d59410::DAT_01145aa4.FUN_009b08a0(&f3m_00d59410::DAT_00e54de8, &f3m_00d59410::DAT_01145984, 0, 0, 0, 0, 0, &f3m_00d59410::DAT_010214e8, 1, 0, 0, 0);
 }
@@ -39801,7 +39801,7 @@ extern InitObj_01145b34 DAT_01145b34;
 extern const int DAT_01145fe4;
 }
 
-void __cdecl InitHkClass_hkConvexShape_6()
+void __cdecl InitHkClass_hkConvexShape_12()
 {
     f3m_00d594a0::DAT_01145b34.FUN_009b08a0(&f3m_00d594a0::DAT_00e54e1c, &f3m_00d594a0::DAT_01145fe4, 0, 0, 0, 0, 0, &f3m_00d594a0::DAT_01021548, 1, 0, 0, 0);
 }
@@ -39818,7 +39818,7 @@ extern InitObj_01145b64 DAT_01145b64;
 extern const int DAT_01145d44;
 }
 
-void __cdecl InitHkClass_hkConvexListShape_6()
+void __cdecl InitHkClass_hkConvexListShape_12()
 {
     f3m_00d594d0::DAT_01145b64.FUN_009b08a0(&f3m_00d594d0::DAT_00e54e2c, &f3m_00d594d0::DAT_01145d44, 0, 0, 0, 0, 0, &f3m_00d594d0::DAT_01021560, 1, 0, 0, 0);
 }
@@ -39835,7 +39835,7 @@ extern const int DAT_01145b04;
 extern InitObj_01145b94 DAT_01145b94;
 }
 
-void __cdecl InitHkClass_hkConvexPieceMeshShape_6()
+void __cdecl InitHkClass_hkConvexPieceMeshShape_12()
 {
     f3m_00d59500::DAT_01145b94.FUN_009b08a0(&f3m_00d59500::DAT_00e54e40, &f3m_00d59500::DAT_01145b04, 0, 0, 0, 0, 0, &f3m_00d59500::DAT_01021578, 3, 0, 0, 0);
 }
@@ -39852,7 +39852,7 @@ extern const int DAT_01145b34;
 extern InitObj_01145bf4 DAT_01145bf4;
 }
 
-void __cdecl InitHkClass_hkConvexTranslateShape_6()
+void __cdecl InitHkClass_hkConvexTranslateShape_12()
 {
     f3m_00d59560::DAT_01145bf4.FUN_009b08a0(&f3m_00d59560::DAT_00e54e70, &f3m_00d59560::DAT_01145b34, 0, 0, 0, 0, 0, &f3m_00d59560::DAT_010215f0, 2, 0, 0, 0);
 }
@@ -39869,7 +39869,7 @@ extern const int DAT_01145984;
 extern InitObj_01145e64 DAT_01145e64;
 }
 
-void __cdecl InitHkClass_hkMultiRayShape_6()
+void __cdecl InitHkClass_hkMultiRayShape_12()
 {
     f3m_00d597f0::DAT_01145e64.FUN_009b08a0(&f3m_00d597f0::DAT_00e55020, &f3m_00d597f0::DAT_01145984, 0, 0, 0, 0, 0, &f3m_00d597f0::DAT_010218a0, 2, 0, 0, 0);
 }
@@ -39886,7 +39886,7 @@ extern InitObj_01145e94 DAT_01145e94;
 extern const int DAT_01145fe4;
 }
 
-void __cdecl InitHkClass_hkMultiSphereShape_6()
+void __cdecl InitHkClass_hkMultiSphereShape_12()
 {
     f3m_00d59820::DAT_01145e94.FUN_009b08a0(&f3m_00d59820::DAT_00e55030, &f3m_00d59820::DAT_01145fe4, 0, 0, 0, 0, 0, &f3m_00d59820::DAT_010218d0, 2, 0, 0, 0);
 }
@@ -39903,7 +39903,7 @@ extern const int DAT_01145b04;
 extern InitObj_01145f84 DAT_01145f84;
 }
 
-void __cdecl InitHkClass_hkSimpleMeshShape_6()
+void __cdecl InitHkClass_hkSimpleMeshShape_12()
 {
     f3m_00d59910::DAT_01145f84.FUN_009b08a0(&f3m_00d59910::DAT_00e55110, &f3m_00d59910::DAT_01145b04, 0, 0, 0, 0, 0, &f3m_00d59910::DAT_01021a38, 4, 0, 0, 0);
 }
@@ -39920,7 +39920,7 @@ extern const int DAT_01145dd4;
 extern InitObj_01146044 DAT_01146044;
 }
 
-void __cdecl InitHkClass_hkStorageMeshShape_6()
+void __cdecl InitHkClass_hkStorageMeshShape_12()
 {
     f3m_00d599d0::DAT_01146044.FUN_009b08a0(&f3m_00d599d0::DAT_00e551e8, &f3m_00d599d0::DAT_01145dd4, 0, 0, 0, 0, 0, &f3m_00d599d0::DAT_01021b28, 1, 0, 0, 0);
 }
@@ -39937,7 +39937,7 @@ extern const int DAT_01145f24;
 extern InitObj_01146074 DAT_01146074;
 }
 
-void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_6()
+void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_12()
 {
     f3m_00d59a00::DAT_01146074.FUN_009b08a0(&f3m_00d59a00::DAT_00e551fc, &f3m_00d59a00::DAT_01145f24, 0, 0, 0, 0, 0, &f3m_00d59a00::DAT_01021b40, 2, 0, 0, 0);
 }
@@ -39954,7 +39954,7 @@ extern const int DAT_01145984;
 extern InitObj_011460a4 DAT_011460a4;
 }
 
-void __cdecl InitHkClass_hkTransformShape_6()
+void __cdecl InitHkClass_hkTransformShape_12()
 {
     f3m_00d59a30::DAT_011460a4.FUN_009b08a0(&f3m_00d59a30::DAT_00e55220, &f3m_00d59a30::DAT_01145984, 0, 0, 0, 0, 0, &f3m_00d59a30::DAT_01021b70, 3, 0, 0, 0);
 }
@@ -39971,7 +39971,7 @@ extern const int DAT_01145b34;
 extern InitObj_011460d4 DAT_011460d4;
 }
 
-void __cdecl InitHkClass_hkTriangleShape_6()
+void __cdecl InitHkClass_hkTriangleShape_12()
 {
     f3m_00d59a60::DAT_011460d4.FUN_009b08a0(&f3m_00d59a60::DAT_00e55234, &f3m_00d59a60::DAT_01145b34, 0, 0, 0, 0, 0, &f3m_00d59a60::DAT_01021bb8, 3, 0, 0, 0);
 }
@@ -39988,7 +39988,7 @@ extern const int DAT_01145aa4;
 extern InitObj_01146104 DAT_01146104;
 }
 
-void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_6()
+void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_12()
 {
     f3m_00d59a90::DAT_01146104.FUN_009b08a0(&f3m_00d59a90::DAT_00e55244, &f3m_00d59a90::DAT_01145aa4, 0, 0, 0, 0, 0, &f3m_00d59a90::DAT_01021c00, 1, 0, 0, 0);
 }
@@ -40005,7 +40005,7 @@ extern const int DAT_01146164;
 extern InitObj_01146194 DAT_01146194;
 }
 
-void __cdecl InitHkClass_hkBridgeConstraintAtom_6()
+void __cdecl InitHkClass_hkBridgeConstraintAtom_12()
 {
     f3m_00d59b30::DAT_01146194.FUN_009b08a0(&f3m_00d59b30::DAT_00e552b4, &f3m_00d59b30::DAT_01146164, 0, 0, 0, 0, 0, &f3m_00d59b30::DAT_01021c4c, 2, 0, 0, 0);
 }
@@ -40022,7 +40022,7 @@ extern const int DAT_01146164;
 extern InitObj_01146254 DAT_01146254;
 }
 
-void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_6()
+void __cdecl InitHkClass_hkSetLocalTransformsConstraintAtom_12()
 {
     f3m_00d59bf0::DAT_01146254.FUN_009b08a0(&f3m_00d59bf0::DAT_00e55334, &f3m_00d59bf0::DAT_01146164, 0, 0, 0, 0, 0, &f3m_00d59bf0::DAT_01021cac, 2, 0, 0, 0);
 }
@@ -40039,7 +40039,7 @@ extern const int DAT_01146164;
 extern InitObj_011462b4 DAT_011462b4;
 }
 
-void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_6()
+void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_12()
 {
     f3m_00d59c50::DAT_011462b4.FUN_009b08a0(&f3m_00d59c50::DAT_00e55380, &f3m_00d59c50::DAT_01146164, 0, 0, 0, 0, 0, &f3m_00d59c50::DAT_01021d0c, 2, 0, 0, 0);
 }
@@ -40056,7 +40056,7 @@ extern const int DAT_01146164;
 extern InitObj_01146314 DAT_01146314;
 }
 
-void __cdecl InitHkClass_hkLinConstraintAtom_6()
+void __cdecl InitHkClass_hkLinConstraintAtom_12()
 {
     f3m_00d59cb0::DAT_01146314.FUN_009b08a0(&f3m_00d59cb0::DAT_00e553c4, &f3m_00d59cb0::DAT_01146164, 0, 0, 0, 0, 0, &f3m_00d59cb0::DAT_01021d54, 1, 0, 0, 0);
 }
@@ -40073,7 +40073,7 @@ extern const int DAT_01146164;
 extern InitObj_01146374 DAT_01146374;
 }
 
-void __cdecl InitHkClass_hkLinLimitConstraintAtom_6()
+void __cdecl InitHkClass_hkLinLimitConstraintAtom_12()
 {
     f3m_00d59d10::DAT_01146374.FUN_009b08a0(&f3m_00d59d10::DAT_00e553f0, &f3m_00d59d10::DAT_01146164, 0, 0, 0, 0, 0, &f3m_00d59d10::DAT_01021db8, 3, 0, 0, 0);
 }
@@ -40090,7 +40090,7 @@ extern const int DAT_01146164;
 extern InitObj_011463d4 DAT_011463d4;
 }
 
-void __cdecl InitHkClass_hkAngConstraintAtom_6()
+void __cdecl InitHkClass_hkAngConstraintAtom_12()
 {
     f3m_00d59d70::DAT_011463d4.FUN_009b08a0(&f3m_00d59d70::DAT_00e55424, &f3m_00d59d70::DAT_01146164, 0, 0, 0, 0, 0, &f3m_00d59d70::DAT_01021e18, 2, 0, 0, 0);
 }
@@ -40107,7 +40107,7 @@ extern const int DAT_01146164;
 extern InitObj_01146494 DAT_01146494;
 }
 
-void __cdecl InitHkClass_hkAngFrictionConstraintAtom_6()
+void __cdecl InitHkClass_hkAngFrictionConstraintAtom_12()
 {
     f3m_00d59e50::DAT_01146494.FUN_009b08a0(&f3m_00d59e50::DAT_00e5548c, &f3m_00d59e50::DAT_01146164, 0, 0, 0, 0, 0, &f3m_00d59e50::DAT_01021f50, 4, 0, 0, 0);
 }
@@ -40124,7 +40124,7 @@ extern const int DAT_01146164;
 extern InitObj_011464f4 DAT_011464f4;
 }
 
-void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_6()
+void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_12()
 {
     f3m_00d59eb0::DAT_011464f4.FUN_009b08a0(&f3m_00d59eb0::DAT_00e554c4, &f3m_00d59eb0::DAT_01146164, 0, 0, 0, 0, 0, &f3m_00d59eb0::DAT_01022058, 5, 0, 0, 0);
 }
@@ -40141,7 +40141,7 @@ extern const int DAT_011465b4;
 extern InitObj_01146614 DAT_01146614;
 }
 
-void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_6()
+void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_12()
 {
     f3m_00d59fd0::DAT_01146614.FUN_009b08a0(&f3m_00d59fd0::DAT_00e55574, &f3m_00d59fd0::DAT_011465b4, 0, 0, 0, 0, 0, &f3m_00d59fd0::DAT_01022280, 2, 0, 0, 0);
 }
@@ -40158,7 +40158,7 @@ extern const int DAT_01144cf4;
 extern InitObj_011466a4 DAT_011466a4;
 }
 
-void __cdecl InitHkClass_hkAction_6()
+void __cdecl InitHkClass_hkAction_12()
 {
     f3m_00d5a060::DAT_011466a4.FUN_009b08a0(&f3m_00d5a060::DAT_00e5560c, &f3m_00d5a060::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d5a060::DAT_010222c8, 4, 0, 0, 0);
 }
@@ -40175,7 +40175,7 @@ extern const int DAT_011466a4;
 extern InitObj_011466d4 DAT_011466d4;
 }
 
-void __cdecl InitHkClass_hkArrayAction_6()
+void __cdecl InitHkClass_hkArrayAction_12()
 {
     f3m_00d5a090::DAT_011466d4.FUN_009b08a0(&f3m_00d5a090::DAT_00e55618, &f3m_00d5a090::DAT_011466a4, 0, 0, 0, 0, 0, &f3m_00d5a090::DAT_01022328, 1, 0, 0, 0);
 }
@@ -40192,7 +40192,7 @@ extern const int DAT_011467f4;
 extern InitObj_011468b4 DAT_011468b4;
 }
 
-void __cdecl InitHkClass_hkBallAndSocketConstraintData_6()
+void __cdecl InitHkClass_hkBallAndSocketConstraintData_12()
 {
     f3m_00d5a290::DAT_011468b4.FUN_009b08a0(&f3m_00d5a290::DAT_00e556c0, &f3m_00d5a290::DAT_011467f4, 0, 0, 0, 0, 0, &f3m_00d5a290::DAT_010224a4, 1, 0, 0, 0);
 }
@@ -40209,7 +40209,7 @@ extern const int DAT_011467f4;
 extern InitObj_01146914 DAT_01146914;
 }
 
-void __cdecl InitHkClass_hkHingeConstraintData_6()
+void __cdecl InitHkClass_hkHingeConstraintData_12()
 {
     f3m_00d5a2f0::DAT_01146914.FUN_009b08a0(&f3m_00d5a2f0::DAT_00e556fc, &f3m_00d5a2f0::DAT_011467f4, 0, 0, 0, 0, 0, &f3m_00d5a2f0::DAT_01022508, 1, 0, 0, 0);
 }
@@ -40226,7 +40226,7 @@ extern const int DAT_01022528;
 extern InitObj_01146944 DAT_01146944;
 }
 
-void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_6()
+void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_12()
 {
     f3m_00d5a320::DAT_01146944.FUN_009b08a0(&f3m_00d5a320::DAT_00e55714, 0, 0, 0, 0, &f3m_00d5a320::DAT_00e695dc, 1, &f3m_00d5a320::DAT_01022528, 6, 0, 0, 0);
 }
@@ -40243,7 +40243,7 @@ extern const int DAT_011467f4;
 extern InitObj_01146974 DAT_01146974;
 }
 
-void __cdecl InitHkClass_hkLimitedHingeConstraintData_6()
+void __cdecl InitHkClass_hkLimitedHingeConstraintData_12()
 {
     f3m_00d5a350::DAT_01146974.FUN_009b08a0(&f3m_00d5a350::DAT_00e55738, &f3m_00d5a350::DAT_011467f4, 0, 0, 0, 0, 0, &f3m_00d5a350::DAT_010225b8, 1, 0, 0, 0);
 }
@@ -40260,7 +40260,7 @@ extern InitObj_011469a4 DAT_011469a4;
 extern const int DAT_011469d4;
 }
 
-void __cdecl InitHkClass_hkLinearParametricCurve_6()
+void __cdecl InitHkClass_hkLinearParametricCurve_12()
 {
     f3m_00d5a380::DAT_011469a4.FUN_009b08a0(&f3m_00d5a380::DAT_00e55758, &f3m_00d5a380::DAT_011469d4, 0, 0, 0, 0, 0, &f3m_00d5a380::DAT_010225d0, 5, 0, 0, 0);
 }
@@ -40277,7 +40277,7 @@ extern const int DAT_011467f4;
 extern InitObj_01146ac4 DAT_01146ac4;
 }
 
-void __cdecl InitHkClass_hkPrismaticConstraintData_6()
+void __cdecl InitHkClass_hkPrismaticConstraintData_12()
 {
     f3m_00d5a4b0::DAT_01146ac4.FUN_009b08a0(&f3m_00d5a4b0::DAT_00e55804, &f3m_00d5a4b0::DAT_011467f4, 0, 0, 0, 0, 0, &f3m_00d5a4b0::DAT_01022740, 1, 0, 0, 0);
 }
@@ -40294,7 +40294,7 @@ extern const int DAT_010227a0;
 extern InitObj_01146b54 DAT_01146b54;
 }
 
-void __cdecl InitHkClass_hkWheelConstraintDataAtoms_6()
+void __cdecl InitHkClass_hkWheelConstraintDataAtoms_12()
 {
     f3m_00d5a540::DAT_01146b54.FUN_009b08a0(&f3m_00d5a540::DAT_00e55898, 0, 0, 0, 0, &f3m_00d5a540::DAT_00e69670, 1, &f3m_00d5a540::DAT_010227a0, 7, 0, 0, 0);
 }
@@ -40311,7 +40311,7 @@ extern const int DAT_011467f4;
 extern InitObj_01146b84 DAT_01146b84;
 }
 
-void __cdecl InitHkClass_hkWheelConstraintData_6()
+void __cdecl InitHkClass_hkWheelConstraintData_12()
 {
     f3m_00d5a570::DAT_01146b84.FUN_009b08a0(&f3m_00d5a570::DAT_00e558b4, &f3m_00d5a570::DAT_011467f4, 0, 0, 0, 0, 0, &f3m_00d5a570::DAT_01022848, 3, 0, 0, 0);
 }
@@ -40328,7 +40328,7 @@ extern const int DAT_01146854;
 extern InitObj_01146c14 DAT_01146c14;
 }
 
-void __cdecl InitHkClass_hkConstraintChainInstance_6()
+void __cdecl InitHkClass_hkConstraintChainInstance_12()
 {
     f3m_00d5a600::DAT_01146c14.FUN_009b08a0(&f3m_00d5a600::DAT_00e55900, &f3m_00d5a600::DAT_01146854, 0, 0, 0, 0, 0, &f3m_00d5a600::DAT_01022968, 2, 0, 0, 0);
 }
@@ -40345,7 +40345,7 @@ extern const int DAT_011466a4;
 extern InitObj_01146c44 DAT_01146c44;
 }
 
-void __cdecl InitHkClass_hkConstraintChainInstanceAction_6()
+void __cdecl InitHkClass_hkConstraintChainInstanceAction_12()
 {
     f3m_00d5a630::DAT_01146c44.FUN_009b08a0(&f3m_00d5a630::DAT_00e5591c, &f3m_00d5a630::DAT_011466a4, 0, 0, 0, 0, 0, &f3m_00d5a630::DAT_01022998, 1, 0, 0, 0);
 }
@@ -40362,7 +40362,7 @@ extern const int DAT_01146be4;
 extern InitObj_01146ca4 DAT_01146ca4;
 }
 
-void __cdecl InitHkClass_hkBallSocketChainData_6()
+void __cdecl InitHkClass_hkBallSocketChainData_12()
 {
     f3m_00d5a690::DAT_01146ca4.FUN_009b08a0(&f3m_00d5a690::DAT_00e55960, &f3m_00d5a690::DAT_01146be4, 0, 0, 0, 0, 0, &f3m_00d5a690::DAT_010229e0, 6, 0, 0, 0);
 }
@@ -40379,7 +40379,7 @@ extern const int DAT_01022a78;
 extern InitObj_01146cd4 DAT_01146cd4;
 }
 
-void __cdecl InitHkClass_hkHingeLimitsDataAtoms_6()
+void __cdecl InitHkClass_hkHingeLimitsDataAtoms_12()
 {
     f3m_00d5a6c0::DAT_01146cd4.FUN_009b08a0(&f3m_00d5a6c0::DAT_00e55978, 0, 0, 0, 0, &f3m_00d5a6c0::DAT_00e6969c, 1, &f3m_00d5a6c0::DAT_01022a78, 3, 0, 0, 0);
 }
@@ -40396,7 +40396,7 @@ extern const int DAT_01146be4;
 extern InitObj_01146dc4 DAT_01146dc4;
 }
 
-void __cdecl InitHkClass_hkStiffSpringChainData_6()
+void __cdecl InitHkClass_hkStiffSpringChainData_12()
 {
     f3m_00d5a7b0::DAT_01146dc4.FUN_009b08a0(&f3m_00d5a7b0::DAT_00e55a34, &f3m_00d5a7b0::DAT_01146be4, 0, 0, 0, 0, 0, &f3m_00d5a7b0::DAT_01022c88, 5, 0, 0, 0);
 }
@@ -40413,7 +40413,7 @@ extern const int DAT_01146e84;
 extern InitObj_01146eb4 DAT_01146eb4;
 }
 
-void __cdecl InitHkClass_hkLimitedForceConstraintMotor_6()
+void __cdecl InitHkClass_hkLimitedForceConstraintMotor_12()
 {
     f3m_00d5a8b0::DAT_01146eb4.FUN_009b08a0(&f3m_00d5a8b0::DAT_00e55ae0, &f3m_00d5a8b0::DAT_01146e84, 0, 0, 0, 0, 0, &f3m_00d5a8b0::DAT_01022df0, 2, 0, 0, 0);
 }
@@ -40430,7 +40430,7 @@ extern const int DAT_01146eb4;
 extern InitObj_01146f14 DAT_01146f14;
 }
 
-void __cdecl InitHkClass_hkSpringDamperConstraintMotor_6()
+void __cdecl InitHkClass_hkSpringDamperConstraintMotor_12()
 {
     f3m_00d5a910::DAT_01146f14.FUN_009b08a0(&f3m_00d5a910::DAT_00e55b38, &f3m_00d5a910::DAT_01146eb4, 0, 0, 0, 0, 0, &f3m_00d5a910::DAT_01022e80, 2, 0, 0, 0);
 }
@@ -40447,7 +40447,7 @@ extern const int DAT_01147004;
 extern InitObj_01147094 DAT_01147094;
 }
 
-void __cdecl InitHkClass_hkRigidBodyDeactivator_6()
+void __cdecl InitHkClass_hkRigidBodyDeactivator_12()
 {
     f3m_00d5aa90::DAT_01147094.FUN_009b08a0(&f3m_00d5aa90::DAT_00e55c38, &f3m_00d5aa90::DAT_01147004, 0, 0, 0, &f3m_00d5aa90::DAT_00e69784, 1, 0, 0, 0, 0, 0);
 }
@@ -40464,7 +40464,7 @@ extern const int DAT_01147094;
 extern InitObj_011470f4 DAT_011470f4;
 }
 
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_6()
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_12()
 {
     f3m_00d5aaf0::DAT_011470f4.FUN_009b08a0(&f3m_00d5aaf0::DAT_00e55c74, &f3m_00d5aaf0::DAT_01147094, 0, 0, 0, 0, 0, &f3m_00d5aaf0::DAT_010230f8, 7, 0, 0, 0);
 }
@@ -40481,7 +40481,7 @@ extern const int DAT_01147124;
 extern InitObj_011471b4 DAT_011471b4;
 }
 
-void __cdecl InitHkClass_hkKeyframedRigidMotion_5()
+void __cdecl InitHkClass_hkKeyframedRigidMotion_12()
 {
     f3m_00d5abc0::DAT_011471b4.FUN_009b08a0(&f3m_00d5abc0::DAT_00e55cc0, &f3m_00d5abc0::DAT_01147124, 0, 0, 0, 0, 0, &f3m_00d5abc0::DAT_010231a0, 2, 0, 0, 0);
 }
@@ -40498,7 +40498,7 @@ extern InitObj_011472d4 DAT_011472d4;
 extern const int DAT_01147334;
 }
 
-void __cdecl InitHkClass_hkAabbPhantom_7()
+void __cdecl InitHkClass_hkAabbPhantom_12()
 {
     f3m_00d5ace0::DAT_011472d4.FUN_009b08a0(&f3m_00d5ace0::DAT_00e55d3c, &f3m_00d5ace0::DAT_01147334, 0, 0, 0, 0, 0, &f3m_00d5ace0::DAT_010231d0, 2, 0, 0, 0);
 }
@@ -40515,7 +40515,7 @@ extern InitObj_01147304 DAT_01147304;
 extern const int DAT_01147364;
 }
 
-void __cdecl InitHkClass_hkCachingShapePhantom_7()
+void __cdecl InitHkClass_hkCachingShapePhantom_12()
 {
     f3m_00d5ad10::DAT_01147304.FUN_009b08a0(&f3m_00d5ad10::DAT_00e55d4c, &f3m_00d5ad10::DAT_01147364, 0, 0, 0, 0, 0, &f3m_00d5ad10::DAT_01023200, 1, 0, 0, 0);
 }
@@ -40532,7 +40532,7 @@ extern InitObj_01147334 DAT_01147334;
 extern const int DAT_01147424;
 }
 
-void __cdecl InitHkClass_hkPhantom_7()
+void __cdecl InitHkClass_hkPhantom_12()
 {
     f3m_00d5ad40::DAT_01147334.FUN_009b08a0(&f3m_00d5ad40::DAT_00e55d64, &f3m_00d5ad40::DAT_01147424, 0, 0, 0, 0, 0, &f3m_00d5ad40::DAT_01023218, 2, 0, 0, 0);
 }
@@ -40549,7 +40549,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147454 DAT_01147454;
 }
 
-void __cdecl InitHkClass_hkWorldMemoryWatchDog_7()
+void __cdecl InitHkClass_hkWorldMemoryWatchDog_12()
 {
     f3m_00d5aea0::DAT_01147454.FUN_009b08a0(&f3m_00d5aea0::DAT_00e55de4, &f3m_00d5aea0::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d5aea0::DAT_010233c8, 1, 0, 0, 0);
 }
@@ -40566,7 +40566,7 @@ extern const int DAT_01144cf4;
 extern InitObj_011474e4 DAT_011474e4;
 }
 
-void __cdecl InitHkClass_hkConvexPieceStreamData_7()
+void __cdecl InitHkClass_hkConvexPieceStreamData_12()
 {
     f3m_00d5af30::DAT_011474e4.FUN_009b08a0(&f3m_00d5af30::DAT_00e55e34, &f3m_00d5af30::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d5af30::DAT_01023410, 3, 0, 0, 0);
 }
@@ -40583,7 +40583,7 @@ extern const int DAT_01023568;
 extern InitObj_011475d4 DAT_011475d4;
 }
 
-void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_7()
+void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_12()
 {
     f3m_00d5b020::DAT_011475d4.FUN_009b08a0(&f3m_00d5b020::DAT_00e559dc, 0, 0, 0, 0, &f3m_00d5b020::DAT_00e69a7c, 1, &f3m_00d5b020::DAT_01023568, 4, 0, 0, 0);
 }
@@ -40600,7 +40600,7 @@ extern const int DAT_011467f4;
 extern InitObj_01147604 DAT_01147604;
 }
 
-void __cdecl InitHkClass_hkRagdollLimitsData_7()
+void __cdecl InitHkClass_hkRagdollLimitsData_12()
 {
     f3m_00d5b050::DAT_01147604.FUN_009b08a0(&f3m_00d5b050::DAT_00e559f8, &f3m_00d5b050::DAT_011467f4, 0, 0, 0, 0, 0, &f3m_00d5b050::DAT_010235c8, 1, 0, 0, 0);
 }
@@ -40617,7 +40617,7 @@ extern const int DAT_01146704;
 extern InitObj_01147634 DAT_01147634;
 }
 
-void __cdecl InitHkClass_hkAngularDashpotAction_7()
+void __cdecl InitHkClass_hkAngularDashpotAction_12()
 {
     f3m_00d5b080::DAT_01147634.FUN_009b08a0(&f3m_00d5b080::DAT_00e55e88, &f3m_00d5b080::DAT_01146704, 0, 0, 0, 0, 0, &f3m_00d5b080::DAT_010235e0, 3, 0, 0, 0);
 }
@@ -40634,7 +40634,7 @@ extern const int DAT_01146704;
 extern InitObj_01147664 DAT_01147664;
 }
 
-void __cdecl InitHkClass_hkDashpotAction_7()
+void __cdecl InitHkClass_hkDashpotAction_12()
 {
     f3m_00d5b0b0::DAT_01147664.FUN_009b08a0(&f3m_00d5b0b0::DAT_00e55ea0, &f3m_00d5b0b0::DAT_01146704, 0, 0, 0, 0, 0, &f3m_00d5b0b0::DAT_01023628, 4, 0, 0, 0);
 }
@@ -40651,7 +40651,7 @@ extern const int DAT_01146734;
 extern InitObj_01147694 DAT_01147694;
 }
 
-void __cdecl InitHkClass_hkMotorAction_7()
+void __cdecl InitHkClass_hkMotorAction_12()
 {
     f3m_00d5b0e0::DAT_01147694.FUN_009b08a0(&f3m_00d5b0e0::DAT_00e55eb0, &f3m_00d5b0e0::DAT_01146734, 0, 0, 0, 0, 0, &f3m_00d5b0e0::DAT_01023688, 4, 0, 0, 0);
 }
@@ -40668,7 +40668,7 @@ extern const int DAT_01146734;
 extern InitObj_011476c4 DAT_011476c4;
 }
 
-void __cdecl InitHkClass_hkReorientAction_7()
+void __cdecl InitHkClass_hkReorientAction_12()
 {
     f3m_00d5b110::DAT_011476c4.FUN_009b08a0(&f3m_00d5b110::DAT_00e55ec0, &f3m_00d5b110::DAT_01146734, 0, 0, 0, 0, 0, &f3m_00d5b110::DAT_010236e8, 4, 0, 0, 0);
 }
@@ -40685,7 +40685,7 @@ extern const int DAT_01023808;
 extern InitObj_01147724 DAT_01147724;
 }
 
-void __cdecl InitHkClass_hkCharacterProxyCinfo_7()
+void __cdecl InitHkClass_hkCharacterProxyCinfo_12()
 {
     f3m_00d5b170::DAT_01147724.FUN_009b08a0(&f3m_00d5b170::DAT_00e55ee4, 0, 0, 0, 0, 0, 0, &f3m_00d5b170::DAT_01023808, 19, &f3m_00d5b170::DAT_00e69a90, 0, 0);
 }
@@ -40702,7 +40702,7 @@ extern const int DAT_01145864;
 extern InitObj_01147754 DAT_01147754;
 }
 
-void __cdecl InitHkClass_hkConstrainedSystemFilter_7()
+void __cdecl InitHkClass_hkConstrainedSystemFilter_12()
 {
     f3m_00d5b1a0::DAT_01147754.FUN_009b08a0(&f3m_00d5b1a0::DAT_00e55efc, &f3m_00d5b1a0::DAT_01145864, 0, 0, 1, 0, 0, &f3m_00d5b1a0::DAT_010239d0, 1, 0, 0, 0);
 }
@@ -40719,7 +40719,7 @@ extern const int DAT_01145864;
 extern InitObj_011477b4 DAT_011477b4;
 }
 
-void __cdecl InitHkClass_hkGroupCollisionFilter_7()
+void __cdecl InitHkClass_hkGroupCollisionFilter_12()
 {
     f3m_00d5b200::DAT_011477b4.FUN_009b08a0(&f3m_00d5b200::DAT_00e55f38, &f3m_00d5b200::DAT_01145864, 0, 0, 0, 0, 0, &f3m_00d5b200::DAT_01023a00, 2, 0, 0, 0);
 }
@@ -40736,7 +40736,7 @@ extern const int DAT_01145864;
 extern InitObj_01147814 DAT_01147814;
 }
 
-void __cdecl InitHkClass_hkPairwiseCollisionFilter_7()
+void __cdecl InitHkClass_hkPairwiseCollisionFilter_12()
 {
     f3m_00d5b260::DAT_01147814.FUN_009b08a0(&f3m_00d5b260::DAT_00e55f78, &f3m_00d5b260::DAT_01145864, 0, 0, 1, 0, 0, &f3m_00d5b260::DAT_01023a60, 1, 0, 0, 0);
 }
@@ -40753,7 +40753,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147994 DAT_01147994;
 }
 
-void __cdecl InitHkClass_hkPhysicsData_7()
+void __cdecl InitHkClass_hkPhysicsData_12()
 {
     f3m_00d5b3e0::DAT_01147994.FUN_009b08a0(&f3m_00d5b3e0::DAT_00e560e4, &f3m_00d5b3e0::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d5b3e0::DAT_01023c70, 2, 0, 0, 0);
 }
@@ -40770,7 +40770,7 @@ extern const int DAT_01144cf4;
 extern InitObj_011479c4 DAT_011479c4;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayMarker_7()
+void __cdecl InitHkClass_hkSerializedDisplayMarker_12()
 {
     f3m_00d5b410::DAT_011479c4.FUN_009b08a0(&f3m_00d5b410::DAT_00e560f4, &f3m_00d5b410::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d5b410::DAT_01023ca0, 1, 0, 0, 0);
 }
@@ -40787,7 +40787,7 @@ extern const int DAT_01144cf4;
 extern InitObj_011479f4 DAT_011479f4;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayMarkerList_7()
+void __cdecl InitHkClass_hkSerializedDisplayMarkerList_12()
 {
     f3m_00d5b440::DAT_011479f4.FUN_009b08a0(&f3m_00d5b440::DAT_00e56110, &f3m_00d5b440::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d5b440::DAT_01023cb8, 1, 0, 0, 0);
 }
@@ -40804,7 +40804,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147a54 DAT_01147a54;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_7()
+void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_12()
 {
     f3m_00d5b4a0::DAT_01147a54.FUN_009b08a0(&f3m_00d5b4a0::DAT_00e56164, &f3m_00d5b4a0::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d5b4a0::DAT_01023d00, 1, 0, 0, 0);
 }
@@ -40821,7 +40821,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147ab4 DAT_01147ab4;
 }
 
-void __cdecl InitHkClass_hkVehicleData_7()
+void __cdecl InitHkClass_hkVehicleData_12()
 {
     f3m_00d5b500::DAT_01147ab4.FUN_009b08a0(&f3m_00d5b500::DAT_00e561a8, &f3m_00d5b500::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d5b500::DAT_01023e08, 18, 0, 0, 0);
 }
@@ -40838,7 +40838,7 @@ extern const int DAT_01146734;
 extern InitObj_01147b14 DAT_01147b14;
 }
 
-void __cdecl InitHkClass_hkVehicleInstance_7()
+void __cdecl InitHkClass_hkVehicleInstance_12()
 {
     f3m_00d5b560::DAT_01147b14.FUN_009b08a0(&f3m_00d5b560::DAT_00e561d4, &f3m_00d5b560::DAT_01146734, 0, 0, 0, 0, 0, &f3m_00d5b560::DAT_01024150, 25, 0, 0, 0);
 }
@@ -40855,7 +40855,7 @@ extern const int DAT_01147b44;
 extern InitObj_01147b74 DAT_01147b74;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_7()
+void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_12()
 {
     f3m_00d5b5c0::DAT_01147b74.FUN_009b08a0(&f3m_00d5b5c0::DAT_00e56200, &f3m_00d5b5c0::DAT_01147b44, 0, 0, 0, 0, 0, &f3m_00d5b5c0::DAT_010243a8, 5, 0, 0, 0);
 }
@@ -40872,7 +40872,7 @@ extern const int DAT_01147ba4;
 extern InitObj_01147c04 DAT_01147c04;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultBrake_7()
+void __cdecl InitHkClass_hkVehicleDefaultBrake_12()
 {
     f3m_00d5b650::DAT_01147c04.FUN_009b08a0(&f3m_00d5b650::DAT_00e5625c, &f3m_00d5b650::DAT_01147ba4, 0, 0, 0, 0, 0, &f3m_00d5b650::DAT_01024468, 2, 0, 0, 0);
 }
@@ -40889,7 +40889,7 @@ extern const int DAT_01147c34;
 extern InitObj_01147c94 DAT_01147c94;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_7()
+void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_12()
 {
     f3m_00d5b6e0::DAT_01147c94.FUN_009b08a0(&f3m_00d5b6e0::DAT_00e562a8, &f3m_00d5b6e0::DAT_01147c34, 0, 0, 0, 0, 0, &f3m_00d5b6e0::DAT_01024498, 4, 0, 0, 0);
 }
@@ -40906,7 +40906,7 @@ extern const int DAT_01147c64;
 extern InitObj_01147cc4 DAT_01147cc4;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_7()
+void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_12()
 {
     f3m_00d5b710::DAT_01147cc4.FUN_009b08a0(&f3m_00d5b710::DAT_00e562cc, &f3m_00d5b710::DAT_01147c64, 0, 0, 0, 0, 0, &f3m_00d5b710::DAT_010244f8, 4, 0, 0, 0);
 }
@@ -40923,7 +40923,7 @@ extern const int DAT_01147e14;
 extern InitObj_01147e44 DAT_01147e44;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSteering_7()
+void __cdecl InitHkClass_hkVehicleDefaultSteering_12()
 {
     f3m_00d5b890::DAT_01147e44.FUN_009b08a0(&f3m_00d5b890::DAT_00e563b4, &f3m_00d5b890::DAT_01147e14, 0, 0, 0, 0, 0, &f3m_00d5b890::DAT_01024870, 3, 0, 0, 0);
 }
@@ -40940,7 +40940,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147ea4 DAT_01147ea4;
 }
 
-void __cdecl InitHkClass_hkVehicleSuspension_7()
+void __cdecl InitHkClass_hkVehicleSuspension_12()
 {
     f3m_00d5b8f0::DAT_01147ea4.FUN_009b08a0(&f3m_00d5b8f0::DAT_00e56400, &f3m_00d5b8f0::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d5b8f0::DAT_01024900, 1, 0, 0, 0);
 }
@@ -40957,7 +40957,7 @@ extern const int DAT_01147ea4;
 extern InitObj_01147f04 DAT_01147f04;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSuspension_7()
+void __cdecl InitHkClass_hkVehicleDefaultSuspension_12()
 {
     f3m_00d5b950::DAT_01147f04.FUN_009b08a0(&f3m_00d5b950::DAT_00e56450, &f3m_00d5b950::DAT_01147ea4, 0, 0, 0, 0, 0, &f3m_00d5b950::DAT_01024960, 1, 0, 0, 0);
 }
@@ -40974,7 +40974,7 @@ extern const int DAT_01147f34;
 extern InitObj_01147f64 DAT_01147f64;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultTransmission_7()
+void __cdecl InitHkClass_hkVehicleDefaultTransmission_12()
 {
     f3m_00d5b9b0::DAT_01147f64.FUN_009b08a0(&f3m_00d5b9b0::DAT_00e56484, &f3m_00d5b9b0::DAT_01147f34, 0, 0, 0, 0, 0, &f3m_00d5b9b0::DAT_01024978, 7, 0, 0, 0);
 }
@@ -40991,7 +40991,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147fc4 DAT_01147fc4;
 }
 
-void __cdecl InitHkClass_hkTyremarksWheel_7()
+void __cdecl InitHkClass_hkTyremarksWheel_12()
 {
     f3m_00d5ba10::DAT_01147fc4.FUN_009b08a0(&f3m_00d5ba10::DAT_00e564b4, &f3m_00d5ba10::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d5ba10::DAT_01024a50, 3, 0, 0, 0);
 }
@@ -41008,7 +41008,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01147ff4 DAT_01147ff4;
 }
 
-void __cdecl InitHkClass_hkTyremarksInfo_7()
+void __cdecl InitHkClass_hkTyremarksInfo_12()
 {
     f3m_00d5ba40::DAT_01147ff4.FUN_009b08a0(&f3m_00d5ba40::DAT_00e564c8, &f3m_00d5ba40::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d5ba40::DAT_01024a98, 3, 0, 0, 0);
 }
@@ -41025,7 +41025,7 @@ extern const int DAT_01148024;
 extern InitObj_01148054 DAT_01148054;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_7()
+void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_12()
 {
     f3m_00d5baa0::DAT_01148054.FUN_009b08a0(&f3m_00d5baa0::DAT_00e564f0, &f3m_00d5baa0::DAT_01148024, 0, 0, 0, 0, 0, &f3m_00d5baa0::DAT_01024ae0, 3, 0, 0, 0);
 }
@@ -41042,7 +41042,7 @@ extern const int DAT_01144cf4;
 extern InitObj_01148084 DAT_01148084;
 }
 
-void __cdecl InitHkClass_hkVehicleWheelCollide_7()
+void __cdecl InitHkClass_hkVehicleWheelCollide_12()
 {
     f3m_00d5bad0::DAT_01148084.FUN_009b08a0(&f3m_00d5bad0::DAT_00e56510, &f3m_00d5bad0::DAT_01144cf4, 0, 0, 0, 0, 0, &f3m_00d5bad0::DAT_01024b28, 1, 0, 0, 0);
 }
@@ -41059,7 +41059,7 @@ extern const int DAT_01144cf4;
 extern InitObj_011480b4 DAT_011480b4;
 }
 
-void __cdecl InitHkClass_hkRejectRayChassisListener_7()
+void __cdecl InitHkClass_hkRejectRayChassisListener_12()
 {
     f3m_00d5bb00::DAT_011480b4.FUN_009b08a0(&f3m_00d5bb00::DAT_00e56528, &f3m_00d5bb00::DAT_01144cf4, 0, 0, 1, 0, 0, &f3m_00d5bb00::DAT_01024b40, 1, 0, 0, 0);
 }
@@ -41076,7 +41076,7 @@ extern const int DAT_01148084;
 extern InitObj_011480e4 DAT_011480e4;
 }
 
-void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_7()
+void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_12()
 {
     f3m_00d5bb30::DAT_011480e4.FUN_009b08a0(&f3m_00d5bb30::DAT_00e56544, &f3m_00d5bb30::DAT_01148084, 0, 0, 0, 0, 0, &f3m_00d5bb30::DAT_01024b58, 3, 0, 0, 0);
 }
@@ -41093,7 +41093,7 @@ extern InitObj_011481ec DAT_011481ec;
 extern const int DAT_01148ccc;
 }
 
-void __cdecl InitHkClass_hkSkeletalAnimation_7()
+void __cdecl InitHkClass_hkSkeletalAnimation_13()
 {
     f3m_00d5bc60::DAT_011481ec.FUN_009b08a0(&f3m_00d5bc60::DAT_00e54758, &f3m_00d5bc60::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5bc60::DAT_01025b38, 4, 0, 0, 0);
 }
@@ -41110,7 +41110,7 @@ extern const int DAT_011481ec;
 extern InitObj_0114824c DAT_0114824c;
 }
 
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_7()
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_13()
 {
     f3m_00d5bcc0::DAT_0114824c.FUN_009b08a0(&f3m_00d5bcc0::DAT_00e547a4, &f3m_00d5bcc0::DAT_011481ec, 0, 0, 0, 0, 0, &f3m_00d5bcc0::DAT_01025c10, 7, 0, 0, 0);
 }
@@ -41127,7 +41127,7 @@ extern const int DAT_011481ec;
 extern InitObj_0114827c DAT_0114827c;
 }
 
-void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_7()
+void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_13()
 {
     f3m_00d5bcf0::DAT_0114827c.FUN_009b08a0(&f3m_00d5bcf0::DAT_00e547c8, &f3m_00d5bcf0::DAT_011481ec, 0, 0, 0, 0, 0, &f3m_00d5bcf0::DAT_01025cb8, 1, 0, 0, 0);
 }
@@ -41144,7 +41144,7 @@ extern const int DAT_011481ec;
 extern InitObj_011482dc DAT_011482dc;
 }
 
-void __cdecl InitHkClass_hkWaveletSkeletalAnimation_7()
+void __cdecl InitHkClass_hkWaveletSkeletalAnimation_13()
 {
     f3m_00d5bd50::DAT_011482dc.FUN_009b08a0(&f3m_00d5bd50::DAT_00e54818, &f3m_00d5bd50::DAT_011481ec, 0, 0, 0, 0, 0, &f3m_00d5bd50::DAT_01025d48, 7, 0, 0, 0);
 }
@@ -41161,7 +41161,7 @@ extern const int DAT_0114842c;
 extern InitObj_0114845c DAT_0114845c;
 }
 
-void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_7()
+void __cdecl InitHkClass_hkDefaultAnimatedReferenceFrame_13()
 {
     f3m_00d5bed0::DAT_0114845c.FUN_009b08a0(&f3m_00d5bed0::DAT_00e548ec, &f3m_00d5bed0::DAT_0114842c, 0, 0, 0, 0, 0, &f3m_00d5bed0::DAT_01025fe8, 4, 0, 0, 0);
 }
@@ -41178,7 +41178,7 @@ extern const int DAT_01026140;
 extern InitObj_0114851c DAT_0114851c;
 }
 
-void __cdecl InitHkClass_hkbCharacterBoneInfo_7()
+void __cdecl InitHkClass_hkbCharacterBoneInfo_18()
 {
     f3m_00d5bf90::DAT_0114851c.FUN_009b08a0(&f3m_00d5bf90::DAT_00e43530, 0, 0, 0, 0, &f3m_00d5bf90::DAT_00e6a1d4, 1, &f3m_00d5bf90::DAT_01026140, 11, 0, 0, 0);
 }
@@ -41195,7 +41195,7 @@ extern const int DAT_01026368;
 extern InitObj_0114857c DAT_0114857c;
 }
 
-void __cdecl InitHkClass_hkbEvent_7()
+void __cdecl InitHkClass_hkbEvent_18()
 {
     f3m_00d5bff0::DAT_0114857c.FUN_009b08a0(&f3m_00d5bff0::DAT_00e435ac, 0, 0, 0, 0, &f3m_00d5bff0::DAT_00e6a1f0, 1, &f3m_00d5bff0::DAT_01026368, 1, 0, 0, 0);
 }
@@ -41212,7 +41212,7 @@ extern InitObj_0114863c DAT_0114863c;
 extern const int DAT_01148ccc;
 }
 
-void __cdecl InitHkClass_hkbBlenderGeneratorChild_7()
+void __cdecl InitHkClass_hkbBlenderGeneratorChild_18()
 {
     f3m_00d5c0b0::DAT_0114863c.FUN_009b08a0(&f3m_00d5c0b0::DAT_00e43708, &f3m_00d5c0b0::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5c0b0::DAT_01026410, 3, 0, 0, 0);
 }
@@ -41246,7 +41246,7 @@ extern const int DAT_011485ac;
 extern InitObj_0114872c DAT_0114872c;
 }
 
-void __cdecl InitHkClass_hkbReferencePoseGenerator_7()
+void __cdecl InitHkClass_hkbReferencePoseGenerator_18()
 {
     f3m_00d5c1c0::DAT_0114872c.FUN_009b08a0(&f3m_00d5c1c0::DAT_00e438f0, &f3m_00d5c1c0::DAT_011485ac, 0, 0, 0, 0, 0, &f3m_00d5c1c0::DAT_01026564, 1, 0, 0, 0);
 }
@@ -41280,7 +41280,7 @@ extern const int DAT_0114875c;
 extern InitObj_0114881c DAT_0114881c;
 }
 
-void __cdecl InitHkClass_hkbHandIkModifier_7()
+void __cdecl InitHkClass_hkbHandIkModifier_18()
 {
     f3m_00d5c2b0::DAT_0114881c.FUN_009b08a0(&f3m_00d5c2b0::DAT_00e319d8, &f3m_00d5c2b0::DAT_0114875c, 0, 0, 0, 0, 0, &f3m_00d5c2b0::DAT_010267d8, 9, 0, 0, 0);
 }
@@ -41297,7 +41297,7 @@ extern const int DAT_0114875c;
 extern InitObj_0114884c DAT_0114884c;
 }
 
-void __cdecl InitHkClass_hkbLookAtModifier_7()
+void __cdecl InitHkClass_hkbLookAtModifier_18()
 {
     f3m_00d5c2e0::DAT_0114884c.FUN_009b08a0(&f3m_00d5c2e0::DAT_00e31a58, &f3m_00d5c2e0::DAT_0114875c, 0, 0, 0, 0, 0, &f3m_00d5c2e0::DAT_010268b0, 11, 0, 0, 0);
 }
@@ -41331,7 +41331,7 @@ extern const int DAT_0114875c;
 extern InitObj_0114896c DAT_0114896c;
 }
 
-void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_7()
+void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_18()
 {
     f3m_00d5c440::DAT_0114896c.FUN_009b08a0(&f3m_00d5c440::DAT_00e43a50, &f3m_00d5c440::DAT_0114875c, 0, 0, 0, 0, 0, &f3m_00d5c440::DAT_01026aac, 2, 0, 0, 0);
 }
@@ -41348,7 +41348,7 @@ extern const int DAT_0114875c;
 extern InitObj_01148a2c DAT_01148a2c;
 }
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_7()
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_18()
 {
     f3m_00d5c500::DAT_01148a2c.FUN_009b08a0(&f3m_00d5c500::DAT_00e43b10, &f3m_00d5c500::DAT_0114875c, 0, 0, 0, 0, 0, &f3m_00d5c500::DAT_01026d80, 1, 0, 0, 0);
 }
@@ -41365,7 +41365,7 @@ extern const int DAT_0114881c;
 extern InitObj_01148a5c DAT_01148a5c;
 }
 
-void __cdecl InitHkClass_hkbReachModifier_7()
+void __cdecl InitHkClass_hkbReachModifier_18()
 {
     f3m_00d5c530::DAT_01148a5c.FUN_009b08a0(&f3m_00d5c530::DAT_00e319ac, &f3m_00d5c530::DAT_0114881c, 0, 0, 0, 0, 0, &f3m_00d5c530::DAT_01026d98, 6, 0, 0, 0);
 }
@@ -41382,7 +41382,7 @@ extern const int DAT_0114875c;
 extern InitObj_01148a8c DAT_01148a8c;
 }
 
-void __cdecl InitHkClass_hkbModifierSequence_7()
+void __cdecl InitHkClass_hkbModifierSequence_18()
 {
     f3m_00d5c560::DAT_01148a8c.FUN_009b08a0(&f3m_00d5c560::DAT_00e43b60, &f3m_00d5c560::DAT_0114875c, 0, 0, 0, 0, 0, &f3m_00d5c560::DAT_01026e28, 1, 0, 0, 0);
 }
@@ -41399,7 +41399,7 @@ extern InitObj_01148bac DAT_01148bac;
 extern const int DAT_01148ccc;
 }
 
-void __cdecl InitHkClass_hkbTransitionEffect_7()
+void __cdecl InitHkClass_hkbTransitionEffect_18()
 {
     f3m_00d5c680::DAT_01148bac.FUN_009b08a0(&f3m_00d5c680::DAT_00e43f7c, &f3m_00d5c680::DAT_01148ccc, 0, 0, 0, &f3m_00d5c680::DAT_00e6a4b4, 1, 0, 0, 0, 0, 0);
 }
@@ -41416,7 +41416,7 @@ extern const int DAT_01148c9c;
 extern InitObj_01148ccc DAT_01148ccc;
 }
 
-void __cdecl InitHkClass_hkReferencedObject_7()
+void __cdecl InitHkClass_hkReferencedObject_18()
 {
     f3m_00d5c7b0::DAT_01148ccc.FUN_009b08a0(&f3m_00d5c7b0::DAT_00e44a4c, &f3m_00d5c7b0::DAT_01148c9c, 0, 0, 0, 0, 0, &f3m_00d5c7b0::DAT_01027118, 2, 0, 0, 0);
 }
@@ -41433,7 +41433,7 @@ extern const int DAT_01027150;
 extern InitObj_01148cfc DAT_01148cfc;
 }
 
-void __cdecl InitHkClass_hkClass_7()
+void __cdecl InitHkClass_hkClass_18()
 {
     f3m_00d5c7e0::DAT_01148cfc.FUN_009b08a0(&f3m_00d5c7e0::DAT_00e44a74, 0, 0, 0, 0, &f3m_00d5c7e0::DAT_00e6a500, 1, &f3m_00d5c7e0::DAT_01027150, 7, 0, 0, 0);
 }
@@ -41450,7 +41450,7 @@ extern const int DAT_0102c0b0;
 extern InitObj_01148d8c DAT_01148d8c;
 }
 
-void __cdecl InitHkClass_hkClassMember_7()
+void __cdecl InitHkClass_hkClassMember_18()
 {
     f3m_00d5c880::DAT_01148d8c.FUN_009b08a0(&f3m_00d5c880::DAT_00e44aac, 0, 0, 0, 0, &f3m_00d5c880::DAT_00e6a678, 3, &f3m_00d5c880::DAT_0102c0b0, 8, 0, 0, 0);
 }
@@ -41467,7 +41467,7 @@ extern const int DAT_0102c170;
 extern InitObj_01148e1c DAT_01148e1c;
 }
 
-void __cdecl InitHkClass_hkMonitorStreamFrameInfo_7()
+void __cdecl InitHkClass_hkMonitorStreamFrameInfo_18()
 {
     f3m_00d5c920::DAT_01148e1c.FUN_009b08a0(&f3m_00d5c920::DAT_00e44a30, 0, 0, 0, 0, &f3m_00d5c920::DAT_00e6a6cc, 1, &f3m_00d5c920::DAT_0102c170, 6, 0, 0, 0);
 }
@@ -41484,7 +41484,7 @@ extern const int DAT_010272b8;
 extern InitObj_01148e4c DAT_01148e4c;
 }
 
-void __cdecl InitHkClass_hkMultiThreadLock_7()
+void __cdecl InitHkClass_hkMultiThreadLock_10()
 {
     f3m_00d5c950::DAT_01148e4c.FUN_009b08a0(&f3m_00d5c950::DAT_00e5c3fc, 0, 0, 0, 0, &f3m_00d5c950::DAT_00e6a708, 2, &f3m_00d5c950::DAT_010272b8, 3, 0, 0, 0);
 }
@@ -41501,7 +41501,7 @@ extern const int DAT_01027360;
 extern InitObj_01148edc DAT_01148edc;
 }
 
-void __cdecl InitHkClass_hkContactPointMaterial_7()
+void __cdecl InitHkClass_hkContactPointMaterial_18()
 {
     f3m_00d5c9e0::DAT_01148edc.FUN_009b08a0(&f3m_00d5c9e0::DAT_00e44af0, 0, 0, 0, 0, &f3m_00d5c9e0::DAT_00e6a740, 1, &f3m_00d5c9e0::DAT_01027360, 4, 0, 0, 0);
 }
@@ -41518,7 +41518,7 @@ extern const int DAT_0102755c;
 extern InitObj_0114905c DAT_0114905c;
 }
 
-void __cdecl InitHkClass_hkxAttribute_7()
+void __cdecl InitHkClass_hkxAttribute_18()
 {
     f3m_00d5cb90::DAT_0114905c.FUN_009b08a0(&f3m_00d5cb90::DAT_00e31bd4, 0, 0, 0, 0, &f3m_00d5cb90::DAT_00e6a784, 1, &f3m_00d5cb90::DAT_0102755c, 2, 0, 0, 0);
 }
@@ -41535,7 +41535,7 @@ extern const int DAT_0102c290;
 extern InitObj_0114929c DAT_0114929c;
 }
 
-void __cdecl InitHkClass_hkxLight_7()
+void __cdecl InitHkClass_hkxLight_18()
 {
     f3m_00d5cde0::DAT_0114929c.FUN_009b08a0(&f3m_00d5cde0::DAT_00e44c40, 0, 0, 0, 0, &f3m_00d5cde0::DAT_00e6a7b0, 1, &f3m_00d5cde0::DAT_0102c290, 5, 0, 0, 0);
 }
@@ -41552,7 +41552,7 @@ extern const int DAT_01027898;
 extern InitObj_011492fc DAT_011492fc;
 }
 
-void __cdecl InitHkClass_hkxMaterial_7()
+void __cdecl InitHkClass_hkxMaterial_18()
 {
     f3m_00d5ce40::DAT_011492fc.FUN_009b08a0(&f3m_00d5ce40::DAT_00e31be4, 0, 0, 0, 0, &f3m_00d5ce40::DAT_00e6a7f4, 1, &f3m_00d5ce40::DAT_01027898, 8, 0, 0, 0);
 }
@@ -41569,7 +41569,7 @@ extern const int DAT_0102c308;
 extern InitObj_0114932c DAT_0114932c;
 }
 
-void __cdecl InitHkClass_hkxMaterialEffect_7()
+void __cdecl InitHkClass_hkxMaterialEffect_18()
 {
     f3m_00d5ce80::DAT_0114932c.FUN_009b08a0(&f3m_00d5ce80::DAT_00e44c4c, 0, 0, 0, 0, &f3m_00d5ce80::DAT_00e6a830, 1, &f3m_00d5ce80::DAT_0102c308, 3, 0, 0, 0);
 }
@@ -41586,7 +41586,7 @@ extern const int DAT_0102c350;
 extern InitObj_011493bc DAT_011493bc;
 }
 
-void __cdecl InitHkClass_hkxIndexBuffer_7()
+void __cdecl InitHkClass_hkxIndexBuffer_18()
 {
     f3m_00d5cf20::DAT_011493bc.FUN_009b08a0(&f3m_00d5cf20::DAT_00e44c98, 0, 0, 0, 0, &f3m_00d5cf20::DAT_00e6a86c, 1, &f3m_00d5cf20::DAT_0102c350, 5, 0, 0, 0);
 }
@@ -41603,7 +41603,7 @@ extern const int DAT_01027ee8;
 extern InitObj_0114959c DAT_0114959c;
 }
 
-void __cdecl InitHkClass_hkxScene_7()
+void __cdecl InitHkClass_hkxScene_18()
 {
     f3m_00d5d100::DAT_0114959c.FUN_009b08a0(&f3m_00d5d100::DAT_00e44de0, 0, 0, 0, 0, 0, 0, &f3m_00d5d100::DAT_01027ee8, 12, &f3m_00d5d100::DAT_00e6a880, 0, 0);
 }
@@ -41620,7 +41620,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114971c DAT_0114971c;
 }
 
-void __cdecl InitHkClass_hkRagdollInstance_7()
+void __cdecl InitHkClass_hkRagdollInstance_13()
 {
     f3m_00d5d280::DAT_0114971c.FUN_009b08a0(&f3m_00d5d280::DAT_00e54a24, &f3m_00d5d280::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5d280::DAT_01028308, 3, 0, 0, 0);
 }
@@ -41637,7 +41637,7 @@ extern const int DAT_0114974c;
 extern InitObj_0114977c DAT_0114977c;
 }
 
-void __cdecl InitHkClass_hkCollidable_7()
+void __cdecl InitHkClass_hkCollidable_13()
 {
     f3m_00d5d2e0::DAT_0114977c.FUN_009b08a0(&f3m_00d5d2e0::DAT_00e54c70, &f3m_00d5d2e0::DAT_0114974c, 0, 0, 0, 0, 0, &f3m_00d5d2e0::DAT_010283b0, 3, 0, 0, 0);
 }
@@ -41654,7 +41654,7 @@ extern InitObj_011497dc DAT_011497dc;
 extern const int DAT_0114b48c;
 }
 
-void __cdecl InitHkClass_hkTypedBroadPhaseHandle_7()
+void __cdecl InitHkClass_hkTypedBroadPhaseHandle_13()
 {
     f3m_00d5d340::DAT_011497dc.FUN_009b08a0(&f3m_00d5d340::DAT_00e54c98, &f3m_00d5d340::DAT_0114b48c, 0, 0, 0, 0, 0, &f3m_00d5d340::DAT_010283f8, 4, 0, 0, 0);
 }
@@ -41671,7 +41671,7 @@ extern const int DAT_0114983c;
 extern InitObj_0114989c DAT_0114989c;
 }
 
-void __cdecl InitHkClass_hkGroupFilter_7()
+void __cdecl InitHkClass_hkGroupFilter_13()
 {
     f3m_00d5d400::DAT_0114989c.FUN_009b08a0(&f3m_00d5d400::DAT_00e54d2c, &f3m_00d5d400::DAT_0114983c, 0, 0, 0, 0, 0, &f3m_00d5d400::DAT_01028458, 2, 0, 0, 0);
 }
@@ -41688,7 +41688,7 @@ extern const int DAT_0114983c;
 extern InitObj_011498cc DAT_011498cc;
 }
 
-void __cdecl InitHkClass_hkCollisionFilterList_7()
+void __cdecl InitHkClass_hkCollisionFilterList_13()
 {
     f3m_00d5d430::DAT_011498cc.FUN_009b08a0(&f3m_00d5d430::DAT_00e54d3c, &f3m_00d5d430::DAT_0114983c, 0, 0, 0, 0, 0, &f3m_00d5d430::DAT_01028488, 1, 0, 0, 0);
 }
@@ -41705,7 +41705,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114995c DAT_0114995c;
 }
 
-void __cdecl InitHkClass_hkShape_7()
+void __cdecl InitHkClass_hkShape_13()
 {
     f3m_00d5d4c0::DAT_0114995c.FUN_009b08a0(&f3m_00d5d4c0::DAT_00e54d88, &f3m_00d5d4c0::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5d4c0::DAT_010284a0, 1, 0, 0, 0);
 }
@@ -41722,7 +41722,7 @@ extern const int DAT_0114998c;
 extern InitObj_011499bc DAT_011499bc;
 }
 
-void __cdecl InitHkClass_hkSingleShapeContainer_7()
+void __cdecl InitHkClass_hkSingleShapeContainer_13()
 {
     f3m_00d5d520::DAT_011499bc.FUN_009b08a0(&f3m_00d5d520::DAT_00e54da4, &f3m_00d5d520::DAT_0114998c, 0, 0, 0, 0, 0, &f3m_00d5d520::DAT_010284b8, 1, 0, 0, 0);
 }
@@ -41739,7 +41739,7 @@ extern InitObj_01149a1c DAT_01149a1c;
 extern const int DAT_01149b0c;
 }
 
-void __cdecl InitHkClass_hkBoxShape_7()
+void __cdecl InitHkClass_hkBoxShape_13()
 {
     f3m_00d5d580::DAT_01149a1c.FUN_009b08a0(&f3m_00d5d580::DAT_00e54dd0, &f3m_00d5d580::DAT_01149b0c, 0, 0, 0, 0, 0, &f3m_00d5d580::DAT_01028530, 1, 0, 0, 0);
 }
@@ -41756,7 +41756,7 @@ extern const int DAT_0114995c;
 extern InitObj_01149a4c DAT_01149a4c;
 }
 
-void __cdecl InitHkClass_hkBvShape_7()
+void __cdecl InitHkClass_hkBvShape_13()
 {
     f3m_00d5d5b0::DAT_01149a4c.FUN_009b08a0(&f3m_00d5d5b0::DAT_00e54ddc, &f3m_00d5d5b0::DAT_0114995c, 0, 0, 0, 0, 0, &f3m_00d5d5b0::DAT_01028548, 2, 0, 0, 0);
 }
@@ -41773,7 +41773,7 @@ extern const int DAT_0114995c;
 extern InitObj_01149a7c DAT_01149a7c;
 }
 
-void __cdecl InitHkClass_hkBvTreeShape_7()
+void __cdecl InitHkClass_hkBvTreeShape_13()
 {
     f3m_00d5d5e0::DAT_01149a7c.FUN_009b08a0(&f3m_00d5d5e0::DAT_00e54de8, &f3m_00d5d5e0::DAT_0114995c, 0, 0, 0, 0, 0, &f3m_00d5d5e0::DAT_01028578, 1, 0, 0, 0);
 }
@@ -41790,7 +41790,7 @@ extern const int DAT_0114995c;
 extern InitObj_01149adc DAT_01149adc;
 }
 
-void __cdecl InitHkClass_hkShapeCollection_7()
+void __cdecl InitHkClass_hkShapeCollection_13()
 {
     f3m_00d5d640::DAT_01149adc.FUN_009b08a0(&f3m_00d5d640::DAT_00e54e08, &f3m_00d5d640::DAT_0114995c, 0, 0, 1, 0, 0, &f3m_00d5d640::DAT_010285c0, 1, 0, 0, 0);
 }
@@ -41807,7 +41807,7 @@ extern InitObj_01149b0c DAT_01149b0c;
 extern const int DAT_01149fbc;
 }
 
-void __cdecl InitHkClass_hkConvexShape_7()
+void __cdecl InitHkClass_hkConvexShape_13()
 {
     f3m_00d5d670::DAT_01149b0c.FUN_009b08a0(&f3m_00d5d670::DAT_00e54e1c, &f3m_00d5d670::DAT_01149fbc, 0, 0, 0, 0, 0, &f3m_00d5d670::DAT_010285d8, 1, 0, 0, 0);
 }
@@ -41824,7 +41824,7 @@ extern InitObj_01149b3c DAT_01149b3c;
 extern const int DAT_01149d1c;
 }
 
-void __cdecl InitHkClass_hkConvexListShape_7()
+void __cdecl InitHkClass_hkConvexListShape_13()
 {
     f3m_00d5d6a0::DAT_01149b3c.FUN_009b08a0(&f3m_00d5d6a0::DAT_00e54e2c, &f3m_00d5d6a0::DAT_01149d1c, 0, 0, 0, 0, 0, &f3m_00d5d6a0::DAT_010285f0, 1, 0, 0, 0);
 }
@@ -41841,7 +41841,7 @@ extern const int DAT_01149adc;
 extern InitObj_01149b6c DAT_01149b6c;
 }
 
-void __cdecl InitHkClass_hkConvexPieceMeshShape_7()
+void __cdecl InitHkClass_hkConvexPieceMeshShape_13()
 {
     f3m_00d5d6d0::DAT_01149b6c.FUN_009b08a0(&f3m_00d5d6d0::DAT_00e54e40, &f3m_00d5d6d0::DAT_01149adc, 0, 0, 0, 0, 0, &f3m_00d5d6d0::DAT_01028608, 3, 0, 0, 0);
 }
@@ -41858,7 +41858,7 @@ extern const int DAT_01149b0c;
 extern InitObj_01149bcc DAT_01149bcc;
 }
 
-void __cdecl InitHkClass_hkConvexTranslateShape_7()
+void __cdecl InitHkClass_hkConvexTranslateShape_13()
 {
     f3m_00d5d730::DAT_01149bcc.FUN_009b08a0(&f3m_00d5d730::DAT_00e54e70, &f3m_00d5d730::DAT_01149b0c, 0, 0, 0, 0, 0, &f3m_00d5d730::DAT_01028680, 2, 0, 0, 0);
 }
@@ -41875,7 +41875,7 @@ extern const int DAT_01149b0c;
 extern InitObj_01149c2c DAT_01149c2c;
 }
 
-void __cdecl InitHkClass_hkConvexVerticesShape_7()
+void __cdecl InitHkClass_hkConvexVerticesShape_13()
 {
     f3m_00d5d790::DAT_01149c2c.FUN_009b08a0(&f3m_00d5d790::DAT_00e54eac, &f3m_00d5d790::DAT_01149b0c, 0, 0, 0, 0, 0, &f3m_00d5d790::DAT_010286f8, 5, 0, 0, 0);
 }
@@ -41892,7 +41892,7 @@ extern const int DAT_01149adc;
 extern InitObj_01149d1c DAT_01149d1c;
 }
 
-void __cdecl InitHkClass_hkListShape_7()
+void __cdecl InitHkClass_hkListShape_13()
 {
     f3m_00d5d890::DAT_01149d1c.FUN_009b08a0(&f3m_00d5d890::DAT_00e54f88, &f3m_00d5d890::DAT_01149adc, 0, 0, 0, 0, 0, &f3m_00d5d890::DAT_01028838, 1, 0, 0, 0);
 }
@@ -41909,7 +41909,7 @@ extern const int DAT_01149a7c;
 extern InitObj_01149ddc DAT_01149ddc;
 }
 
-void __cdecl InitHkClass_hkMoppBvTreeShape_7()
+void __cdecl InitHkClass_hkMoppBvTreeShape_13()
 {
     f3m_00d5d960::DAT_01149ddc.FUN_009b08a0(&f3m_00d5d960::DAT_00e54fc4, &f3m_00d5d960::DAT_01149a7c, 0, 0, 0, 0, 0, &f3m_00d5d960::DAT_010288e8, 1, 0, 0, 0);
 }
@@ -41926,7 +41926,7 @@ extern const int DAT_0114995c;
 extern InitObj_01149e3c DAT_01149e3c;
 }
 
-void __cdecl InitHkClass_hkMultiRayShape_7()
+void __cdecl InitHkClass_hkMultiRayShape_13()
 {
     f3m_00d5d9c0::DAT_01149e3c.FUN_009b08a0(&f3m_00d5d9c0::DAT_00e55020, &f3m_00d5d9c0::DAT_0114995c, 0, 0, 0, 0, 0, &f3m_00d5d9c0::DAT_01028930, 2, 0, 0, 0);
 }
@@ -41943,7 +41943,7 @@ extern InitObj_01149e6c DAT_01149e6c;
 extern const int DAT_01149fbc;
 }
 
-void __cdecl InitHkClass_hkMultiSphereShape_7()
+void __cdecl InitHkClass_hkMultiSphereShape_13()
 {
     f3m_00d5d9f0::DAT_01149e6c.FUN_009b08a0(&f3m_00d5d9f0::DAT_00e55030, &f3m_00d5d9f0::DAT_01149fbc, 0, 0, 0, 0, 0, &f3m_00d5d9f0::DAT_01028960, 2, 0, 0, 0);
 }
@@ -41960,7 +41960,7 @@ extern const int DAT_01149cbc;
 extern InitObj_01149ecc DAT_01149ecc;
 }
 
-void __cdecl InitHkClass_hkPlaneShape_7()
+void __cdecl InitHkClass_hkPlaneShape_13()
 {
     f3m_00d5da50::DAT_01149ecc.FUN_009b08a0(&f3m_00d5da50::DAT_00e550c8, &f3m_00d5da50::DAT_01149cbc, 0, 0, 0, 0, 0, &f3m_00d5da50::DAT_01028990, 3, 0, 0, 0);
 }
@@ -41977,7 +41977,7 @@ extern const int DAT_01149cbc;
 extern InitObj_01149efc DAT_01149efc;
 }
 
-void __cdecl InitHkClass_hkSampledHeightFieldShape_7()
+void __cdecl InitHkClass_hkSampledHeightFieldShape_13()
 {
     f3m_00d5da80::DAT_01149efc.FUN_009b08a0(&f3m_00d5da80::DAT_00e550d8, &f3m_00d5da80::DAT_01149cbc, 0, 0, 0, 0, 0, &f3m_00d5da80::DAT_010289d8, 7, 0, 0, 0);
 }
@@ -41994,7 +41994,7 @@ extern const int DAT_01149adc;
 extern InitObj_01149f5c DAT_01149f5c;
 }
 
-void __cdecl InitHkClass_hkSimpleMeshShape_7()
+void __cdecl InitHkClass_hkSimpleMeshShape_13()
 {
     f3m_00d5dae0::DAT_01149f5c.FUN_009b08a0(&f3m_00d5dae0::DAT_00e55110, &f3m_00d5dae0::DAT_01149adc, 0, 0, 0, 0, 0, &f3m_00d5dae0::DAT_01028ac8, 4, 0, 0, 0);
 }
@@ -42011,7 +42011,7 @@ extern const int DAT_01148ccc;
 extern InitObj_01149fec DAT_01149fec;
 }
 
-void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_7()
+void __cdecl InitHkClass_hkStorageMeshShapeSubpartStorage_13()
 {
     f3m_00d5db70::DAT_01149fec.FUN_009b08a0(&f3m_00d5db70::DAT_00e551c4, &f3m_00d5db70::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5db70::DAT_01028b28, 6, 0, 0, 0);
 }
@@ -42028,7 +42028,7 @@ extern const int DAT_01149dac;
 extern InitObj_0114a01c DAT_0114a01c;
 }
 
-void __cdecl InitHkClass_hkStorageMeshShape_7()
+void __cdecl InitHkClass_hkStorageMeshShape_13()
 {
     f3m_00d5dba0::DAT_0114a01c.FUN_009b08a0(&f3m_00d5dba0::DAT_00e551e8, &f3m_00d5dba0::DAT_01149dac, 0, 0, 0, 0, 0, &f3m_00d5dba0::DAT_01028bb8, 1, 0, 0, 0);
 }
@@ -42045,7 +42045,7 @@ extern const int DAT_01149efc;
 extern InitObj_0114a04c DAT_0114a04c;
 }
 
-void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_7()
+void __cdecl InitHkClass_hkStorageSampledHeightFieldShape_13()
 {
     f3m_00d5dbd0::DAT_0114a04c.FUN_009b08a0(&f3m_00d5dbd0::DAT_00e551fc, &f3m_00d5dbd0::DAT_01149efc, 0, 0, 0, 0, 0, &f3m_00d5dbd0::DAT_01028bd0, 2, 0, 0, 0);
 }
@@ -42062,7 +42062,7 @@ extern const int DAT_0114995c;
 extern InitObj_0114a07c DAT_0114a07c;
 }
 
-void __cdecl InitHkClass_hkTransformShape_7()
+void __cdecl InitHkClass_hkTransformShape_13()
 {
     f3m_00d5dc00::DAT_0114a07c.FUN_009b08a0(&f3m_00d5dc00::DAT_00e55220, &f3m_00d5dc00::DAT_0114995c, 0, 0, 0, 0, 0, &f3m_00d5dc00::DAT_01028c00, 3, 0, 0, 0);
 }
@@ -42079,7 +42079,7 @@ extern const int DAT_01149b0c;
 extern InitObj_0114a0ac DAT_0114a0ac;
 }
 
-void __cdecl InitHkClass_hkTriangleShape_7()
+void __cdecl InitHkClass_hkTriangleShape_13()
 {
     f3m_00d5dc30::DAT_0114a0ac.FUN_009b08a0(&f3m_00d5dc30::DAT_00e55234, &f3m_00d5dc30::DAT_01149b0c, 0, 0, 0, 0, 0, &f3m_00d5dc30::DAT_01028c48, 3, 0, 0, 0);
 }
@@ -42096,7 +42096,7 @@ extern const int DAT_01149a7c;
 extern InitObj_0114a0dc DAT_0114a0dc;
 }
 
-void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_7()
+void __cdecl InitHkClass_hkTriSampledHeightFieldBvTreeShape_13()
 {
     f3m_00d5dc60::DAT_0114a0dc.FUN_009b08a0(&f3m_00d5dc60::DAT_00e55244, &f3m_00d5dc60::DAT_01149a7c, 0, 0, 0, 0, 0, &f3m_00d5dc60::DAT_01028c90, 1, 0, 0, 0);
 }
@@ -42113,7 +42113,7 @@ extern const int DAT_01149adc;
 extern InitObj_0114a10c DAT_0114a10c;
 }
 
-void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_7()
+void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_13()
 {
     f3m_00d5dc90::DAT_0114a10c.FUN_009b08a0(&f3m_00d5dc90::DAT_00e55268, &f3m_00d5dc90::DAT_01149adc, 0, 0, 0, 0, 0, &f3m_00d5dc90::DAT_01028ca8, 2, 0, 0, 0);
 }
@@ -42130,7 +42130,7 @@ extern const int DAT_0102c500;
 extern InitObj_0114a13c DAT_0114a13c;
 }
 
-void __cdecl InitHkClass_hkConstraintAtom_7()
+void __cdecl InitHkClass_hkConstraintAtom_13()
 {
     f3m_00d5dcd0::DAT_0114a13c.FUN_009b08a0(&f3m_00d5dcd0::DAT_00e552a0, 0, 0, 0, 0, &f3m_00d5dcd0::DAT_00e6aac8, 2, &f3m_00d5dcd0::DAT_0102c500, 1, 0, 0, 0);
 }
@@ -42147,7 +42147,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a16c DAT_0114a16c;
 }
 
-void __cdecl InitHkClass_hkBridgeConstraintAtom_7()
+void __cdecl InitHkClass_hkBridgeConstraintAtom_13()
 {
     f3m_00d5dd00::DAT_0114a16c.FUN_009b08a0(&f3m_00d5dd00::DAT_00e552b4, &f3m_00d5dd00::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5dd00::DAT_01028cdc, 2, 0, 0, 0);
 }
@@ -42164,7 +42164,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a1fc DAT_0114a1fc;
 }
 
-void __cdecl InitHkClass_hkStiffSpringConstraintAtom_7()
+void __cdecl InitHkClass_hkStiffSpringConstraintAtom_13()
 {
     f3m_00d5dd90::DAT_0114a1fc.FUN_009b08a0(&f3m_00d5dd90::DAT_00e55318, &f3m_00d5dd90::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5dd90::DAT_01028d24, 1, 0, 0, 0);
 }
@@ -42181,7 +42181,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a25c DAT_0114a25c;
 }
 
-void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_7()
+void __cdecl InitHkClass_hkSetLocalTranslationsConstraintAtom_13()
 {
     f3m_00d5ddf0::DAT_0114a25c.FUN_009b08a0(&f3m_00d5ddf0::DAT_00e55358, &f3m_00d5ddf0::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5ddf0::DAT_01028d6c, 2, 0, 0, 0);
 }
@@ -42198,7 +42198,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a28c DAT_0114a28c;
 }
 
-void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_7()
+void __cdecl InitHkClass_hkSetLocalRotationsConstraintAtom_13()
 {
     f3m_00d5de20::DAT_0114a28c.FUN_009b08a0(&f3m_00d5de20::DAT_00e55380, &f3m_00d5de20::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5de20::DAT_01028d9c, 2, 0, 0, 0);
 }
@@ -42215,7 +42215,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a2bc DAT_0114a2bc;
 }
 
-void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_7()
+void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_13()
 {
     f3m_00d5de50::DAT_0114a2bc.FUN_009b08a0(&f3m_00d5de50::DAT_00e553a4, &f3m_00d5de50::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5de50::DAT_01028dcc, 1, 0, 0, 0);
 }
@@ -42232,7 +42232,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a2ec DAT_0114a2ec;
 }
 
-void __cdecl InitHkClass_hkLinConstraintAtom_7()
+void __cdecl InitHkClass_hkLinConstraintAtom_13()
 {
     f3m_00d5de80::DAT_0114a2ec.FUN_009b08a0(&f3m_00d5de80::DAT_00e553c4, &f3m_00d5de80::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5de80::DAT_01028de4, 1, 0, 0, 0);
 }
@@ -42249,7 +42249,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a31c DAT_0114a31c;
 }
 
-void __cdecl InitHkClass_hkLinSoftConstraintAtom_7()
+void __cdecl InitHkClass_hkLinSoftConstraintAtom_13()
 {
     f3m_00d5deb0::DAT_0114a31c.FUN_009b08a0(&f3m_00d5deb0::DAT_00e553d8, &f3m_00d5deb0::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5deb0::DAT_01028e00, 3, 0, 0, 0);
 }
@@ -42266,7 +42266,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a34c DAT_0114a34c;
 }
 
-void __cdecl InitHkClass_hkLinLimitConstraintAtom_7()
+void __cdecl InitHkClass_hkLinLimitConstraintAtom_13()
 {
     f3m_00d5dee0::DAT_0114a34c.FUN_009b08a0(&f3m_00d5dee0::DAT_00e553f0, &f3m_00d5dee0::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5dee0::DAT_01028e48, 3, 0, 0, 0);
 }
@@ -42283,7 +42283,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a37c DAT_0114a37c;
 }
 
-void __cdecl InitHkClass_hk2dAngConstraintAtom_7()
+void __cdecl InitHkClass_hk2dAngConstraintAtom_13()
 {
     f3m_00d5df10::DAT_0114a37c.FUN_009b08a0(&f3m_00d5df10::DAT_00e5540c, &f3m_00d5df10::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5df10::DAT_01028e90, 1, 0, 0, 0);
 }
@@ -42300,7 +42300,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a3ac DAT_0114a3ac;
 }
 
-void __cdecl InitHkClass_hkAngConstraintAtom_7()
+void __cdecl InitHkClass_hkAngConstraintAtom_13()
 {
     f3m_00d5df40::DAT_0114a3ac.FUN_009b08a0(&f3m_00d5df40::DAT_00e55424, &f3m_00d5df40::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5df40::DAT_01028ea8, 2, 0, 0, 0);
 }
@@ -42317,7 +42317,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a46c DAT_0114a46c;
 }
 
-void __cdecl InitHkClass_hkAngFrictionConstraintAtom_7()
+void __cdecl InitHkClass_hkAngFrictionConstraintAtom_13()
 {
     f3m_00d5e020::DAT_0114a46c.FUN_009b08a0(&f3m_00d5e020::DAT_00e5548c, &f3m_00d5e020::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5e020::DAT_01028fe0, 4, 0, 0, 0);
 }
@@ -42334,7 +42334,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a4cc DAT_0114a4cc;
 }
 
-void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_7()
+void __cdecl InitHkClass_hkRagdollMotorConstraintAtom_13()
 {
     f3m_00d5e080::DAT_0114a4cc.FUN_009b08a0(&f3m_00d5e080::DAT_00e554c4, &f3m_00d5e080::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5e080::DAT_010290e8, 5, 0, 0, 0);
 }
@@ -42351,7 +42351,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a4fc DAT_0114a4fc;
 }
 
-void __cdecl InitHkClass_hkLinFrictionConstraintAtom_7()
+void __cdecl InitHkClass_hkLinFrictionConstraintAtom_13()
 {
     f3m_00d5e0b0::DAT_0114a4fc.FUN_009b08a0(&f3m_00d5e0b0::DAT_00e554e4, &f3m_00d5e0b0::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5e0b0::DAT_01029160, 3, 0, 0, 0);
 }
@@ -42368,7 +42368,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a52c DAT_0114a52c;
 }
 
-void __cdecl InitHkClass_hkLinMotorConstraintAtom_7()
+void __cdecl InitHkClass_hkLinMotorConstraintAtom_13()
 {
     f3m_00d5e0e0::DAT_0114a52c.FUN_009b08a0(&f3m_00d5e0e0::DAT_00e55500, &f3m_00d5e0e0::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5e0e0::DAT_010291a8, 6, 0, 0, 0);
 }
@@ -42385,7 +42385,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a55c DAT_0114a55c;
 }
 
-void __cdecl InitHkClass_hkPulleyConstraintAtom_7()
+void __cdecl InitHkClass_hkPulleyConstraintAtom_13()
 {
     f3m_00d5e110::DAT_0114a55c.FUN_009b08a0(&f3m_00d5e110::DAT_00e5551c, &f3m_00d5e110::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5e110::DAT_01029238, 4, 0, 0, 0);
 }
@@ -42402,7 +42402,7 @@ extern const int DAT_0114a13c;
 extern InitObj_0114a58c DAT_0114a58c;
 }
 
-void __cdecl InitHkClass_hkModifierConstraintAtom_7()
+void __cdecl InitHkClass_hkModifierConstraintAtom_13()
 {
     f3m_00d5e140::DAT_0114a58c.FUN_009b08a0(&f3m_00d5e140::DAT_00e55534, &f3m_00d5e140::DAT_0114a13c, 0, 0, 0, 0, 0, &f3m_00d5e140::DAT_01029298, 3, 0, 0, 0);
 }
@@ -42419,7 +42419,7 @@ extern const int DAT_0114a58c;
 extern InitObj_0114a5bc DAT_0114a5bc;
 }
 
-void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_7()
+void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_13()
 {
     f3m_00d5e170::DAT_0114a5bc.FUN_009b08a0(&f3m_00d5e170::DAT_00e55550, &f3m_00d5e170::DAT_0114a58c, 0, 0, 0, 0, 0, &f3m_00d5e170::DAT_010292e0, 2, 0, 0, 0);
 }
@@ -42436,7 +42436,7 @@ extern const int DAT_0114a58c;
 extern InitObj_0114a5ec DAT_0114a5ec;
 }
 
-void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_7()
+void __cdecl InitHkClass_hkMassChangerModifierConstraintAtom_13()
 {
     f3m_00d5e1a0::DAT_0114a5ec.FUN_009b08a0(&f3m_00d5e1a0::DAT_00e55574, &f3m_00d5e1a0::DAT_0114a58c, 0, 0, 0, 0, 0, &f3m_00d5e1a0::DAT_01029310, 2, 0, 0, 0);
 }
@@ -42453,7 +42453,7 @@ extern const int DAT_0114a58c;
 extern InitObj_0114a64c DAT_0114a64c;
 }
 
-void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_7()
+void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_13()
 {
     f3m_00d5e200::DAT_0114a64c.FUN_009b08a0(&f3m_00d5e200::DAT_00e555c0, &f3m_00d5e200::DAT_0114a58c, 0, 0, 0, 0, 0, &f3m_00d5e200::DAT_01029340, 1, 0, 0, 0);
 }
@@ -42470,7 +42470,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114a67c DAT_0114a67c;
 }
 
-void __cdecl InitHkClass_hkAction_7()
+void __cdecl InitHkClass_hkAction_13()
 {
     f3m_00d5e230::DAT_0114a67c.FUN_009b08a0(&f3m_00d5e230::DAT_00e5560c, &f3m_00d5e230::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5e230::DAT_01029358, 4, 0, 0, 0);
 }
@@ -42487,7 +42487,7 @@ extern const int DAT_0114a67c;
 extern InitObj_0114a6ac DAT_0114a6ac;
 }
 
-void __cdecl InitHkClass_hkArrayAction_7()
+void __cdecl InitHkClass_hkArrayAction_13()
 {
     f3m_00d5e260::DAT_0114a6ac.FUN_009b08a0(&f3m_00d5e260::DAT_00e55618, &f3m_00d5e260::DAT_0114a67c, 0, 0, 0, 0, 0, &f3m_00d5e260::DAT_010293b8, 1, 0, 0, 0);
 }
@@ -42504,7 +42504,7 @@ extern const int DAT_0114a67c;
 extern InitObj_0114a6dc DAT_0114a6dc;
 }
 
-void __cdecl InitHkClass_hkBinaryAction_7()
+void __cdecl InitHkClass_hkBinaryAction_13()
 {
     f3m_00d5e290::DAT_0114a6dc.FUN_009b08a0(&f3m_00d5e290::DAT_00e55628, &f3m_00d5e290::DAT_0114a67c, 0, 0, 0, 0, 0, &f3m_00d5e290::DAT_010293d0, 2, 0, 0, 0);
 }
@@ -42521,7 +42521,7 @@ extern const int DAT_0114a67c;
 extern InitObj_0114a70c DAT_0114a70c;
 }
 
-void __cdecl InitHkClass_hkUnaryAction_7()
+void __cdecl InitHkClass_hkUnaryAction_13()
 {
     f3m_00d5e2c0::DAT_0114a70c.FUN_009b08a0(&f3m_00d5e2c0::DAT_00e55638, &f3m_00d5e2c0::DAT_0114a67c, 0, 0, 0, 0, 0, &f3m_00d5e2c0::DAT_01029400, 1, 0, 0, 0);
 }
@@ -42538,7 +42538,7 @@ extern const int DAT_0102c5c0;
 extern InitObj_0114a73c DAT_0114a73c;
 }
 
-void __cdecl InitHkClass_hkMaterial_7()
+void __cdecl InitHkClass_hkMaterial_13()
 {
     f3m_00d5e300::DAT_0114a73c.FUN_009b08a0(&f3m_00d5e300::DAT_00e55648, 0, 0, 0, 0, &f3m_00d5e300::DAT_00e6ab90, 1, &f3m_00d5e300::DAT_0102c5c0, 3, 0, 0, 0);
 }
@@ -42555,7 +42555,7 @@ extern const int DAT_0114a7cc;
 extern InitObj_0114a88c DAT_0114a88c;
 }
 
-void __cdecl InitHkClass_hkBallAndSocketConstraintData_7()
+void __cdecl InitHkClass_hkBallAndSocketConstraintData_13()
 {
     f3m_00d5e460::DAT_0114a88c.FUN_009b08a0(&f3m_00d5e460::DAT_00e556c0, &f3m_00d5e460::DAT_0114a7cc, 0, 0, 0, 0, 0, &f3m_00d5e460::DAT_01029534, 1, 0, 0, 0);
 }
@@ -42572,7 +42572,7 @@ extern const int DAT_01029550;
 extern InitObj_0114a8bc DAT_0114a8bc;
 }
 
-void __cdecl InitHkClass_hkHingeConstraintDataAtoms_7()
+void __cdecl InitHkClass_hkHingeConstraintDataAtoms_13()
 {
     f3m_00d5e490::DAT_0114a8bc.FUN_009b08a0(&f3m_00d5e490::DAT_00e556e0, 0, 0, 0, 0, &f3m_00d5e490::DAT_00e6ace8, 1, &f3m_00d5e490::DAT_01029550, 3, 0, 0, 0);
 }
@@ -42589,7 +42589,7 @@ extern const int DAT_0114a7cc;
 extern InitObj_0114a8ec DAT_0114a8ec;
 }
 
-void __cdecl InitHkClass_hkHingeConstraintData_7()
+void __cdecl InitHkClass_hkHingeConstraintData_13()
 {
     f3m_00d5e4c0::DAT_0114a8ec.FUN_009b08a0(&f3m_00d5e4c0::DAT_00e556fc, &f3m_00d5e4c0::DAT_0114a7cc, 0, 0, 0, 0, 0, &f3m_00d5e4c0::DAT_01029598, 1, 0, 0, 0);
 }
@@ -42606,7 +42606,7 @@ extern const int DAT_010295b8;
 extern InitObj_0114a91c DAT_0114a91c;
 }
 
-void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_7()
+void __cdecl InitHkClass_hkLimitedHingeConstraintDataAtoms_13()
 {
     f3m_00d5e4f0::DAT_0114a91c.FUN_009b08a0(&f3m_00d5e4f0::DAT_00e55714, 0, 0, 0, 0, &f3m_00d5e4f0::DAT_00e6ad14, 1, &f3m_00d5e4f0::DAT_010295b8, 6, 0, 0, 0);
 }
@@ -42623,7 +42623,7 @@ extern const int DAT_0114a7cc;
 extern InitObj_0114a94c DAT_0114a94c;
 }
 
-void __cdecl InitHkClass_hkLimitedHingeConstraintData_7()
+void __cdecl InitHkClass_hkLimitedHingeConstraintData_13()
 {
     f3m_00d5e520::DAT_0114a94c.FUN_009b08a0(&f3m_00d5e520::DAT_00e55738, &f3m_00d5e520::DAT_0114a7cc, 0, 0, 0, 0, 0, &f3m_00d5e520::DAT_01029648, 1, 0, 0, 0);
 }
@@ -42640,7 +42640,7 @@ extern InitObj_0114a97c DAT_0114a97c;
 extern const int DAT_0114a9ac;
 }
 
-void __cdecl InitHkClass_hkLinearParametricCurve_7()
+void __cdecl InitHkClass_hkLinearParametricCurve_13()
 {
     f3m_00d5e550::DAT_0114a97c.FUN_009b08a0(&f3m_00d5e550::DAT_00e55758, &f3m_00d5e550::DAT_0114a9ac, 0, 0, 0, 0, 0, &f3m_00d5e550::DAT_01029660, 5, 0, 0, 0);
 }
@@ -42657,7 +42657,7 @@ extern const int DAT_0114a7cc;
 extern InitObj_0114aa3c DAT_0114aa3c;
 }
 
-void __cdecl InitHkClass_hkPointToPlaneConstraintData_7()
+void __cdecl InitHkClass_hkPointToPlaneConstraintData_13()
 {
     f3m_00d5e620::DAT_0114aa3c.FUN_009b08a0(&f3m_00d5e620::DAT_00e557c4, &f3m_00d5e620::DAT_0114a7cc, 0, 0, 0, 0, 0, &f3m_00d5e620::DAT_01029708, 1, 0, 0, 0);
 }
@@ -42674,7 +42674,7 @@ extern const int DAT_01029728;
 extern InitObj_0114aa6c DAT_0114aa6c;
 }
 
-void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_7()
+void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_13()
 {
     f3m_00d5e650::DAT_0114aa6c.FUN_009b08a0(&f3m_00d5e650::DAT_00e557e4, 0, 0, 0, 0, &f3m_00d5e650::DAT_00e6ad74, 1, &f3m_00d5e650::DAT_01029728, 7, 0, 0, 0);
 }
@@ -42691,7 +42691,7 @@ extern const int DAT_0114a7cc;
 extern InitObj_0114aafc DAT_0114aafc;
 }
 
-void __cdecl InitHkClass_hkStiffSpringConstraintData_7()
+void __cdecl InitHkClass_hkStiffSpringConstraintData_13()
 {
     f3m_00d5e6e0::DAT_0114aafc.FUN_009b08a0(&f3m_00d5e6e0::DAT_00e5587c, &f3m_00d5e6e0::DAT_0114a7cc, 0, 0, 0, 0, 0, &f3m_00d5e6e0::DAT_01029818, 1, 0, 0, 0);
 }
@@ -42708,7 +42708,7 @@ extern const int DAT_01029830;
 extern InitObj_0114ab2c DAT_0114ab2c;
 }
 
-void __cdecl InitHkClass_hkWheelConstraintDataAtoms_7()
+void __cdecl InitHkClass_hkWheelConstraintDataAtoms_13()
 {
     f3m_00d5e710::DAT_0114ab2c.FUN_009b08a0(&f3m_00d5e710::DAT_00e55898, 0, 0, 0, 0, &f3m_00d5e710::DAT_00e6ada8, 1, &f3m_00d5e710::DAT_01029830, 7, 0, 0, 0);
 }
@@ -42725,7 +42725,7 @@ extern const int DAT_0114a7cc;
 extern InitObj_0114ab5c DAT_0114ab5c;
 }
 
-void __cdecl InitHkClass_hkWheelConstraintData_7()
+void __cdecl InitHkClass_hkWheelConstraintData_13()
 {
     f3m_00d5e740::DAT_0114ab5c.FUN_009b08a0(&f3m_00d5e740::DAT_00e558b4, &f3m_00d5e740::DAT_0114a7cc, 0, 0, 0, 0, 0, &f3m_00d5e740::DAT_010298d8, 3, 0, 0, 0);
 }
@@ -42742,7 +42742,7 @@ extern const int DAT_0114a67c;
 extern InitObj_0114ac1c DAT_0114ac1c;
 }
 
-void __cdecl InitHkClass_hkConstraintChainInstanceAction_7()
+void __cdecl InitHkClass_hkConstraintChainInstanceAction_13()
 {
     f3m_00d5e800::DAT_0114ac1c.FUN_009b08a0(&f3m_00d5e800::DAT_00e5591c, &f3m_00d5e800::DAT_0114a67c, 0, 0, 0, 0, 0, &f3m_00d5e800::DAT_01029a28, 1, 0, 0, 0);
 }
@@ -42759,7 +42759,7 @@ extern const int DAT_0114abbc;
 extern InitObj_0114ac7c DAT_0114ac7c;
 }
 
-void __cdecl InitHkClass_hkBallSocketChainData_7()
+void __cdecl InitHkClass_hkBallSocketChainData_13()
 {
     f3m_00d5e860::DAT_0114ac7c.FUN_009b08a0(&f3m_00d5e860::DAT_00e55960, &f3m_00d5e860::DAT_0114abbc, 0, 0, 0, 0, 0, &f3m_00d5e860::DAT_01029a70, 6, 0, 0, 0);
 }
@@ -42776,7 +42776,7 @@ extern const int DAT_01029b08;
 extern InitObj_0114acac DAT_0114acac;
 }
 
-void __cdecl InitHkClass_hkHingeLimitsDataAtoms_7()
+void __cdecl InitHkClass_hkHingeLimitsDataAtoms_13()
 {
     f3m_00d5e890::DAT_0114acac.FUN_009b08a0(&f3m_00d5e890::DAT_00e55978, 0, 0, 0, 0, &f3m_00d5e890::DAT_00e6add4, 1, &f3m_00d5e890::DAT_01029b08, 3, 0, 0, 0);
 }
@@ -42793,7 +42793,7 @@ extern const int DAT_0114a7cc;
 extern InitObj_0114acdc DAT_0114acdc;
 }
 
-void __cdecl InitHkClass_hkHingeLimitsData_7()
+void __cdecl InitHkClass_hkHingeLimitsData_13()
 {
     f3m_00d5e8c0::DAT_0114acdc.FUN_009b08a0(&f3m_00d5e8c0::DAT_00e55990, &f3m_00d5e8c0::DAT_0114a7cc, 0, 0, 0, 0, 0, &f3m_00d5e8c0::DAT_01029b50, 1, 0, 0, 0);
 }
@@ -42810,7 +42810,7 @@ extern const int DAT_0114abbc;
 extern InitObj_0114ad9c DAT_0114ad9c;
 }
 
-void __cdecl InitHkClass_hkStiffSpringChainData_7()
+void __cdecl InitHkClass_hkStiffSpringChainData_13()
 {
     f3m_00d5e980::DAT_0114ad9c.FUN_009b08a0(&f3m_00d5e980::DAT_00e55a34, &f3m_00d5e980::DAT_0114abbc, 0, 0, 0, 0, 0, &f3m_00d5e980::DAT_01029d18, 5, 0, 0, 0);
 }
@@ -42827,7 +42827,7 @@ extern const int DAT_0114a7cc;
 extern InitObj_0114adcc DAT_0114adcc;
 }
 
-void __cdecl InitHkClass_hkGenericConstraintData_7()
+void __cdecl InitHkClass_hkGenericConstraintData_13()
 {
     f3m_00d5e9b0::DAT_0114adcc.FUN_009b08a0(&f3m_00d5e9b0::DAT_00e55a4c, &f3m_00d5e9b0::DAT_0114a7cc, 0, 0, 0, 0, 0, &f3m_00d5e9b0::DAT_01029d90, 2, 0, 0, 0);
 }
@@ -42844,7 +42844,7 @@ extern const int DAT_0114ae5c;
 extern InitObj_0114ae8c DAT_0114ae8c;
 }
 
-void __cdecl InitHkClass_hkLimitedForceConstraintMotor_7()
+void __cdecl InitHkClass_hkLimitedForceConstraintMotor_13()
 {
     f3m_00d5ea80::DAT_0114ae8c.FUN_009b08a0(&f3m_00d5ea80::DAT_00e55ae0, &f3m_00d5ea80::DAT_0114ae5c, 0, 0, 0, 0, 0, &f3m_00d5ea80::DAT_01029e80, 2, 0, 0, 0);
 }
@@ -42861,7 +42861,7 @@ extern const int DAT_0114ae8c;
 extern InitObj_0114aebc DAT_0114aebc;
 }
 
-void __cdecl InitHkClass_hkPositionConstraintMotor_7()
+void __cdecl InitHkClass_hkPositionConstraintMotor_13()
 {
     f3m_00d5eab0::DAT_0114aebc.FUN_009b08a0(&f3m_00d5eab0::DAT_00e55b1c, &f3m_00d5eab0::DAT_0114ae8c, 0, 0, 0, 0, 0, &f3m_00d5eab0::DAT_01029eb0, 4, 0, 0, 0);
 }
@@ -42878,7 +42878,7 @@ extern const int DAT_0114ae8c;
 extern InitObj_0114aeec DAT_0114aeec;
 }
 
-void __cdecl InitHkClass_hkSpringDamperConstraintMotor_7()
+void __cdecl InitHkClass_hkSpringDamperConstraintMotor_13()
 {
     f3m_00d5eae0::DAT_0114aeec.FUN_009b08a0(&f3m_00d5eae0::DAT_00e55b38, &f3m_00d5eae0::DAT_0114ae8c, 0, 0, 0, 0, 0, &f3m_00d5eae0::DAT_01029f10, 2, 0, 0, 0);
 }
@@ -42895,7 +42895,7 @@ extern const int DAT_0114ae8c;
 extern InitObj_0114af1c DAT_0114af1c;
 }
 
-void __cdecl InitHkClass_hkVelocityConstraintMotor_7()
+void __cdecl InitHkClass_hkVelocityConstraintMotor_13()
 {
     f3m_00d5eb10::DAT_0114af1c.FUN_009b08a0(&f3m_00d5eb10::DAT_00e55b58, &f3m_00d5eb10::DAT_0114ae8c, 0, 0, 0, 0, 0, &f3m_00d5eb10::DAT_01029f40, 3, 0, 0, 0);
 }
@@ -42912,7 +42912,7 @@ extern const int DAT_0114a7cc;
 extern InitObj_0114af7c DAT_0114af7c;
 }
 
-void __cdecl InitHkClass_hkPulleyConstraintData_7()
+void __cdecl InitHkClass_hkPulleyConstraintData_13()
 {
     f3m_00d5eb70::DAT_0114af7c.FUN_009b08a0(&f3m_00d5eb70::DAT_00e55b90, &f3m_00d5eb70::DAT_0114a7cc, 0, 0, 0, 0, 0, &f3m_00d5eb70::DAT_01029fb8, 1, 0, 0, 0);
 }
@@ -42929,7 +42929,7 @@ extern const int DAT_0114afdc;
 extern InitObj_0114b06c DAT_0114b06c;
 }
 
-void __cdecl InitHkClass_hkRigidBodyDeactivator_7()
+void __cdecl InitHkClass_hkRigidBodyDeactivator_13()
 {
     f3m_00d5ec60::DAT_0114b06c.FUN_009b08a0(&f3m_00d5ec60::DAT_00e55c38, &f3m_00d5ec60::DAT_0114afdc, 0, 0, 0, &f3m_00d5ec60::DAT_00e6aebc, 1, 0, 0, 0, 0, 0);
 }
@@ -42946,7 +42946,7 @@ extern const int DAT_0114b06c;
 extern InitObj_0114b0cc DAT_0114b0cc;
 }
 
-void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_7()
+void __cdecl InitHkClass_hkSpatialRigidBodyDeactivator_13()
 {
     f3m_00d5ecc0::DAT_0114b0cc.FUN_009b08a0(&f3m_00d5ecc0::DAT_00e55c74, &f3m_00d5ecc0::DAT_0114b06c, 0, 0, 0, 0, 0, &f3m_00d5ecc0::DAT_0102a188, 7, 0, 0, 0);
 }
@@ -42963,7 +42963,7 @@ extern InitObj_0114b2ac DAT_0114b2ac;
 extern const int DAT_0114b30c;
 }
 
-void __cdecl InitHkClass_hkAabbPhantom_8()
+void __cdecl InitHkClass_hkAabbPhantom_13()
 {
     f3m_00d5eeb0::DAT_0114b2ac.FUN_009b08a0(&f3m_00d5eeb0::DAT_00e55d3c, &f3m_00d5eeb0::DAT_0114b30c, 0, 0, 0, 0, 0, &f3m_00d5eeb0::DAT_0102a260, 2, 0, 0, 0);
 }
@@ -42980,7 +42980,7 @@ extern InitObj_0114b2dc DAT_0114b2dc;
 extern const int DAT_0114b33c;
 }
 
-void __cdecl InitHkClass_hkCachingShapePhantom_8()
+void __cdecl InitHkClass_hkCachingShapePhantom_13()
 {
     f3m_00d5eee0::DAT_0114b2dc.FUN_009b08a0(&f3m_00d5eee0::DAT_00e55d4c, &f3m_00d5eee0::DAT_0114b33c, 0, 0, 0, 0, 0, &f3m_00d5eee0::DAT_0102a290, 1, 0, 0, 0);
 }
@@ -42997,7 +42997,7 @@ extern InitObj_0114b30c DAT_0114b30c;
 extern const int DAT_0114b3fc;
 }
 
-void __cdecl InitHkClass_hkPhantom_8()
+void __cdecl InitHkClass_hkPhantom_13()
 {
     f3m_00d5ef10::DAT_0114b30c.FUN_009b08a0(&f3m_00d5ef10::DAT_00e55d64, &f3m_00d5ef10::DAT_0114b3fc, 0, 0, 0, 0, 0, &f3m_00d5ef10::DAT_0102a2a8, 2, 0, 0, 0);
 }
@@ -43014,7 +43014,7 @@ extern const int DAT_0114b30c;
 extern InitObj_0114b33c DAT_0114b33c;
 }
 
-void __cdecl InitHkClass_hkShapePhantom_8()
+void __cdecl InitHkClass_hkShapePhantom_13()
 {
     f3m_00d5ef40::DAT_0114b33c.FUN_009b08a0(&f3m_00d5ef40::DAT_00e55d70, &f3m_00d5ef40::DAT_0114b30c, 0, 0, 0, 0, 0, &f3m_00d5ef40::DAT_0102a2d8, 1, 0, 0, 0);
 }
@@ -43031,7 +43031,7 @@ extern const int DAT_0114b33c;
 extern InitObj_0114b36c DAT_0114b36c;
 }
 
-void __cdecl InitHkClass_hkSimpleShapePhantom_8()
+void __cdecl InitHkClass_hkSimpleShapePhantom_13()
 {
     f3m_00d5ef70::DAT_0114b36c.FUN_009b08a0(&f3m_00d5ef70::DAT_00e55d80, &f3m_00d5ef70::DAT_0114b33c, 0, 0, 0, 0, 0, &f3m_00d5ef70::DAT_0102a2f0, 1, 0, 0, 0);
 }
@@ -43048,7 +43048,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114b42c DAT_0114b42c;
 }
 
-void __cdecl InitHkClass_hkWorldMemoryWatchDog_8()
+void __cdecl InitHkClass_hkWorldMemoryWatchDog_13()
 {
     f3m_00d5f070::DAT_0114b42c.FUN_009b08a0(&f3m_00d5f070::DAT_00e55de4, &f3m_00d5f070::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5f070::DAT_0102a458, 1, 0, 0, 0);
 }
@@ -43065,7 +43065,7 @@ extern const int DAT_0114977c;
 extern InitObj_0114b45c DAT_0114b45c;
 }
 
-void __cdecl InitHkClass_hkLinkedCollidable_8()
+void __cdecl InitHkClass_hkLinkedCollidable_13()
 {
     f3m_00d5f0a0::DAT_0114b45c.FUN_009b08a0(&f3m_00d5f0a0::DAT_00e55e0c, &f3m_00d5f0a0::DAT_0114977c, 0, 0, 0, 0, 0, &f3m_00d5f0a0::DAT_0102a470, 1, 0, 0, 0);
 }
@@ -43082,7 +43082,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114b4bc DAT_0114b4bc;
 }
 
-void __cdecl InitHkClass_hkConvexPieceStreamData_8()
+void __cdecl InitHkClass_hkConvexPieceStreamData_13()
 {
     f3m_00d5f100::DAT_0114b4bc.FUN_009b08a0(&f3m_00d5f100::DAT_00e55e34, &f3m_00d5f100::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5f100::DAT_0102a4a0, 3, 0, 0, 0);
 }
@@ -43099,7 +43099,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114b51c DAT_0114b51c;
 }
 
-void __cdecl InitHkClass_hkMoppCode_8()
+void __cdecl InitHkClass_hkMoppCode_13()
 {
     f3m_00d5f160::DAT_0114b51c.FUN_009b08a0(&f3m_00d5f160::DAT_00e55e7c, &f3m_00d5f160::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5f160::DAT_0102a500, 2, 0, 0, 0);
 }
@@ -43116,7 +43116,7 @@ extern const int DAT_0102a538;
 extern InitObj_0114b54c DAT_0114b54c;
 }
 
-void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_8()
+void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_13()
 {
     f3m_00d5f190::DAT_0114b54c.FUN_009b08a0(&f3m_00d5f190::DAT_00e55820, 0, 0, 0, 0, &f3m_00d5f190::DAT_00e6b188, 1, &f3m_00d5f190::DAT_0102a538, 7, 0, 0, 0);
 }
@@ -43133,7 +43133,7 @@ extern const int DAT_0102a5f8;
 extern InitObj_0114b5ac DAT_0114b5ac;
 }
 
-void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_8()
+void __cdecl InitHkClass_hkRagdollLimitsDataAtoms_13()
 {
     f3m_00d5f1f0::DAT_0114b5ac.FUN_009b08a0(&f3m_00d5f1f0::DAT_00e559dc, 0, 0, 0, 0, &f3m_00d5f1f0::DAT_00e6b1b4, 1, &f3m_00d5f1f0::DAT_0102a5f8, 4, 0, 0, 0);
 }
@@ -43150,7 +43150,7 @@ extern const int DAT_0114a7cc;
 extern InitObj_0114b5dc DAT_0114b5dc;
 }
 
-void __cdecl InitHkClass_hkRagdollLimitsData_8()
+void __cdecl InitHkClass_hkRagdollLimitsData_13()
 {
     f3m_00d5f220::DAT_0114b5dc.FUN_009b08a0(&f3m_00d5f220::DAT_00e559f8, &f3m_00d5f220::DAT_0114a7cc, 0, 0, 0, 0, 0, &f3m_00d5f220::DAT_0102a658, 1, 0, 0, 0);
 }
@@ -43167,7 +43167,7 @@ extern const int DAT_0114a6dc;
 extern InitObj_0114b60c DAT_0114b60c;
 }
 
-void __cdecl InitHkClass_hkAngularDashpotAction_8()
+void __cdecl InitHkClass_hkAngularDashpotAction_13()
 {
     f3m_00d5f250::DAT_0114b60c.FUN_009b08a0(&f3m_00d5f250::DAT_00e55e88, &f3m_00d5f250::DAT_0114a6dc, 0, 0, 0, 0, 0, &f3m_00d5f250::DAT_0102a670, 3, 0, 0, 0);
 }
@@ -43184,7 +43184,7 @@ extern const int DAT_0114a6dc;
 extern InitObj_0114b63c DAT_0114b63c;
 }
 
-void __cdecl InitHkClass_hkDashpotAction_8()
+void __cdecl InitHkClass_hkDashpotAction_13()
 {
     f3m_00d5f280::DAT_0114b63c.FUN_009b08a0(&f3m_00d5f280::DAT_00e55ea0, &f3m_00d5f280::DAT_0114a6dc, 0, 0, 0, 0, 0, &f3m_00d5f280::DAT_0102a6b8, 4, 0, 0, 0);
 }
@@ -43201,7 +43201,7 @@ extern const int DAT_0114a70c;
 extern InitObj_0114b69c DAT_0114b69c;
 }
 
-void __cdecl InitHkClass_hkReorientAction_8()
+void __cdecl InitHkClass_hkReorientAction_13()
 {
     f3m_00d5f2e0::DAT_0114b69c.FUN_009b08a0(&f3m_00d5f2e0::DAT_00e55ec0, &f3m_00d5f2e0::DAT_0114a70c, 0, 0, 0, 0, 0, &f3m_00d5f2e0::DAT_0102a778, 4, 0, 0, 0);
 }
@@ -43218,7 +43218,7 @@ extern const int DAT_0114a6dc;
 extern InitObj_0114b6cc DAT_0114b6cc;
 }
 
-void __cdecl InitHkClass_hkSpringAction_8()
+void __cdecl InitHkClass_hkSpringAction_13()
 {
     f3m_00d5f310::DAT_0114b6cc.FUN_009b08a0(&f3m_00d5f310::DAT_00e55ed4, &f3m_00d5f310::DAT_0114a6dc, 0, 0, 0, 0, 0, &f3m_00d5f310::DAT_0102a7d8, 8, 0, 0, 0);
 }
@@ -43235,7 +43235,7 @@ extern const int DAT_0102a898;
 extern InitObj_0114b6fc DAT_0114b6fc;
 }
 
-void __cdecl InitHkClass_hkCharacterProxyCinfo_8()
+void __cdecl InitHkClass_hkCharacterProxyCinfo_13()
 {
     f3m_00d5f340::DAT_0114b6fc.FUN_009b08a0(&f3m_00d5f340::DAT_00e55ee4, 0, 0, 0, 0, 0, 0, &f3m_00d5f340::DAT_0102a898, 19, &f3m_00d5f340::DAT_00e6b1c8, 0, 0);
 }
@@ -43252,7 +43252,7 @@ extern const int DAT_0114983c;
 extern InitObj_0114b72c DAT_0114b72c;
 }
 
-void __cdecl InitHkClass_hkConstrainedSystemFilter_8()
+void __cdecl InitHkClass_hkConstrainedSystemFilter_13()
 {
     f3m_00d5f370::DAT_0114b72c.FUN_009b08a0(&f3m_00d5f370::DAT_00e55efc, &f3m_00d5f370::DAT_0114983c, 0, 0, 1, 0, 0, &f3m_00d5f370::DAT_0102aa60, 1, 0, 0, 0);
 }
@@ -43269,7 +43269,7 @@ extern const int DAT_0114983c;
 extern InitObj_0114b75c DAT_0114b75c;
 }
 
-void __cdecl InitHkClass_hkDisableEntityCollisionFilter_8()
+void __cdecl InitHkClass_hkDisableEntityCollisionFilter_13()
 {
     f3m_00d5f3a0::DAT_0114b75c.FUN_009b08a0(&f3m_00d5f3a0::DAT_00e55f18, &f3m_00d5f3a0::DAT_0114983c, 0, 0, 1, 0, 0, &f3m_00d5f3a0::DAT_0102aa78, 1, 0, 0, 0);
 }
@@ -43286,7 +43286,7 @@ extern const int DAT_0114983c;
 extern InitObj_0114b78c DAT_0114b78c;
 }
 
-void __cdecl InitHkClass_hkGroupCollisionFilter_8()
+void __cdecl InitHkClass_hkGroupCollisionFilter_13()
 {
     f3m_00d5f3d0::DAT_0114b78c.FUN_009b08a0(&f3m_00d5f3d0::DAT_00e55f38, &f3m_00d5f3d0::DAT_0114983c, 0, 0, 0, 0, 0, &f3m_00d5f3d0::DAT_0102aa90, 2, 0, 0, 0);
 }
@@ -43303,7 +43303,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114b87c DAT_0114b87c;
 }
 
-void __cdecl InitHkClass_hkPoweredChainMapper_8()
+void __cdecl InitHkClass_hkPoweredChainMapper_13()
 {
     f3m_00d5f4c0::DAT_0114b87c.FUN_009b08a0(&f3m_00d5f4c0::DAT_00e55fd0, &f3m_00d5f4c0::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5f4c0::DAT_0102ab80, 3, 0, 0, 0);
 }
@@ -43320,7 +43320,7 @@ extern const int DAT_0114a70c;
 extern InitObj_0114b8ac DAT_0114b8ac;
 }
 
-void __cdecl InitHkClass_hkMouseSpringAction_8()
+void __cdecl InitHkClass_hkMouseSpringAction_13()
 {
     f3m_00d5f4f0::DAT_0114b8ac.FUN_009b08a0(&f3m_00d5f4f0::DAT_00e5607c, &f3m_00d5f4f0::DAT_0114a70c, 0, 0, 0, 0, 0, &f3m_00d5f4f0::DAT_0102abc8, 6, 0, 0, 0);
 }
@@ -43337,7 +43337,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114b96c DAT_0114b96c;
 }
 
-void __cdecl InitHkClass_hkPhysicsData_8()
+void __cdecl InitHkClass_hkPhysicsData_13()
 {
     f3m_00d5f5b0::DAT_0114b96c.FUN_009b08a0(&f3m_00d5f5b0::DAT_00e560e4, &f3m_00d5f5b0::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5f5b0::DAT_0102ad00, 2, 0, 0, 0);
 }
@@ -43354,7 +43354,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114b99c DAT_0114b99c;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayMarker_8()
+void __cdecl InitHkClass_hkSerializedDisplayMarker_13()
 {
     f3m_00d5f5e0::DAT_0114b99c.FUN_009b08a0(&f3m_00d5f5e0::DAT_00e560f4, &f3m_00d5f5e0::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5f5e0::DAT_0102ad30, 1, 0, 0, 0);
 }
@@ -43371,7 +43371,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114b9cc DAT_0114b9cc;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayMarkerList_8()
+void __cdecl InitHkClass_hkSerializedDisplayMarkerList_13()
 {
     f3m_00d5f610::DAT_0114b9cc.FUN_009b08a0(&f3m_00d5f610::DAT_00e56110, &f3m_00d5f610::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5f610::DAT_0102ad48, 1, 0, 0, 0);
 }
@@ -43388,7 +43388,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114ba2c DAT_0114ba2c;
 }
 
-void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_8()
+void __cdecl InitHkClass_hkSerializedDisplayRbTransforms_13()
 {
     f3m_00d5f670::DAT_0114ba2c.FUN_009b08a0(&f3m_00d5f670::DAT_00e56164, &f3m_00d5f670::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5f670::DAT_0102ad90, 1, 0, 0, 0);
 }
@@ -43405,7 +43405,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114ba8c DAT_0114ba8c;
 }
 
-void __cdecl InitHkClass_hkVehicleData_8()
+void __cdecl InitHkClass_hkVehicleData_13()
 {
     f3m_00d5f6d0::DAT_0114ba8c.FUN_009b08a0(&f3m_00d5f6d0::DAT_00e561a8, &f3m_00d5f6d0::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5f6d0::DAT_0102ae98, 18, 0, 0, 0);
 }
@@ -43422,7 +43422,7 @@ extern const int DAT_0114bb1c;
 extern InitObj_0114bb4c DAT_0114bb4c;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_8()
+void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_13()
 {
     f3m_00d5f790::DAT_0114bb4c.FUN_009b08a0(&f3m_00d5f790::DAT_00e56200, &f3m_00d5f790::DAT_0114bb1c, 0, 0, 0, 0, 0, &f3m_00d5f790::DAT_0102b438, 5, 0, 0, 0);
 }
@@ -43439,7 +43439,7 @@ extern const int DAT_0114bb7c;
 extern InitObj_0114bbdc DAT_0114bbdc;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultBrake_8()
+void __cdecl InitHkClass_hkVehicleDefaultBrake_13()
 {
     f3m_00d5f820::DAT_0114bbdc.FUN_009b08a0(&f3m_00d5f820::DAT_00e5625c, &f3m_00d5f820::DAT_0114bb7c, 0, 0, 0, 0, 0, &f3m_00d5f820::DAT_0102b4f8, 2, 0, 0, 0);
 }
@@ -43456,7 +43456,7 @@ extern const int DAT_0114bc0c;
 extern InitObj_0114bc6c DAT_0114bc6c;
 }
 
-void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_8()
+void __cdecl InitHkClass_hkVehicleDriverInputAnalogStatus_13()
 {
     f3m_00d5f8b0::DAT_0114bc6c.FUN_009b08a0(&f3m_00d5f8b0::DAT_00e562a8, &f3m_00d5f8b0::DAT_0114bc0c, 0, 0, 0, 0, 0, &f3m_00d5f8b0::DAT_0102b528, 4, 0, 0, 0);
 }
@@ -43473,7 +43473,7 @@ extern const int DAT_0114bc3c;
 extern InitObj_0114bc9c DAT_0114bc9c;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_8()
+void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_13()
 {
     f3m_00d5f8e0::DAT_0114bc9c.FUN_009b08a0(&f3m_00d5f8e0::DAT_00e562cc, &f3m_00d5f8e0::DAT_0114bc3c, 0, 0, 0, 0, 0, &f3m_00d5f8e0::DAT_0102b588, 4, 0, 0, 0);
 }
@@ -43490,7 +43490,7 @@ extern const int DAT_0114bccc;
 extern InitObj_0114bcfc DAT_0114bcfc;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultEngine_8()
+void __cdecl InitHkClass_hkVehicleDefaultEngine_13()
 {
     f3m_00d5f940::DAT_0114bcfc.FUN_009b08a0(&f3m_00d5f940::DAT_00e56300, &f3m_00d5f940::DAT_0114bccc, 0, 0, 0, 0, 0, &f3m_00d5f940::DAT_0102b5e8, 10, 0, 0, 0);
 }
@@ -43507,7 +43507,7 @@ extern const int DAT_0114bdec;
 extern InitObj_0114be1c DAT_0114be1c;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSteering_8()
+void __cdecl InitHkClass_hkVehicleDefaultSteering_13()
 {
     f3m_00d5fa60::DAT_0114be1c.FUN_009b08a0(&f3m_00d5fa60::DAT_00e563b4, &f3m_00d5fa60::DAT_0114bdec, 0, 0, 0, 0, 0, &f3m_00d5fa60::DAT_0102b900, 3, 0, 0, 0);
 }
@@ -43524,7 +43524,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114be7c DAT_0114be7c;
 }
 
-void __cdecl InitHkClass_hkVehicleSuspension_8()
+void __cdecl InitHkClass_hkVehicleSuspension_13()
 {
     f3m_00d5fac0::DAT_0114be7c.FUN_009b08a0(&f3m_00d5fac0::DAT_00e56400, &f3m_00d5fac0::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5fac0::DAT_0102b990, 1, 0, 0, 0);
 }
@@ -43541,7 +43541,7 @@ extern const int DAT_0114be7c;
 extern InitObj_0114bedc DAT_0114bedc;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultSuspension_8()
+void __cdecl InitHkClass_hkVehicleDefaultSuspension_13()
 {
     f3m_00d5fb20::DAT_0114bedc.FUN_009b08a0(&f3m_00d5fb20::DAT_00e56450, &f3m_00d5fb20::DAT_0114be7c, 0, 0, 0, 0, 0, &f3m_00d5fb20::DAT_0102b9f0, 1, 0, 0, 0);
 }
@@ -43558,7 +43558,7 @@ extern const int DAT_0114bf0c;
 extern InitObj_0114bf3c DAT_0114bf3c;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultTransmission_8()
+void __cdecl InitHkClass_hkVehicleDefaultTransmission_13()
 {
     f3m_00d5fb80::DAT_0114bf3c.FUN_009b08a0(&f3m_00d5fb80::DAT_00e56484, &f3m_00d5fb80::DAT_0114bf0c, 0, 0, 0, 0, 0, &f3m_00d5fb80::DAT_0102ba08, 7, 0, 0, 0);
 }
@@ -43575,7 +43575,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114bf9c DAT_0114bf9c;
 }
 
-void __cdecl InitHkClass_hkTyremarksWheel_8()
+void __cdecl InitHkClass_hkTyremarksWheel_13()
 {
     f3m_00d5fbe0::DAT_0114bf9c.FUN_009b08a0(&f3m_00d5fbe0::DAT_00e564b4, &f3m_00d5fbe0::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5fbe0::DAT_0102bae0, 3, 0, 0, 0);
 }
@@ -43592,7 +43592,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114bfcc DAT_0114bfcc;
 }
 
-void __cdecl InitHkClass_hkTyremarksInfo_8()
+void __cdecl InitHkClass_hkTyremarksInfo_13()
 {
     f3m_00d5fc10::DAT_0114bfcc.FUN_009b08a0(&f3m_00d5fc10::DAT_00e564c8, &f3m_00d5fc10::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5fc10::DAT_0102bb28, 3, 0, 0, 0);
 }
@@ -43609,7 +43609,7 @@ extern const int DAT_0114bffc;
 extern InitObj_0114c02c DAT_0114c02c;
 }
 
-void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_8()
+void __cdecl InitHkClass_hkVehicleDefaultVelocityDamper_13()
 {
     f3m_00d5fc70::DAT_0114c02c.FUN_009b08a0(&f3m_00d5fc70::DAT_00e564f0, &f3m_00d5fc70::DAT_0114bffc, 0, 0, 0, 0, 0, &f3m_00d5fc70::DAT_0102bb70, 3, 0, 0, 0);
 }
@@ -43626,7 +43626,7 @@ extern const int DAT_01148ccc;
 extern InitObj_0114c05c DAT_0114c05c;
 }
 
-void __cdecl InitHkClass_hkVehicleWheelCollide_8()
+void __cdecl InitHkClass_hkVehicleWheelCollide_13()
 {
     f3m_00d5fca0::DAT_0114c05c.FUN_009b08a0(&f3m_00d5fca0::DAT_00e56510, &f3m_00d5fca0::DAT_01148ccc, 0, 0, 0, 0, 0, &f3m_00d5fca0::DAT_0102bbb8, 1, 0, 0, 0);
 }
@@ -43643,7 +43643,7 @@ extern InitObj_0114c1c4 DAT_0114c1c4;
 extern const int DAT_0114ccd4;
 }
 
-void __cdecl InitHkClass_hkSkeletalAnimation_8()
+void __cdecl InitHkClass_hkSkeletalAnimation_14()
 {
     f3m_00d5fe30::DAT_0114c1c4.FUN_009b08a0(&f3m_00d5fe30::DAT_00e54758, &f3m_00d5fe30::DAT_0114ccd4, 0, 0, 0, 0, 0, &f3m_00d5fe30::DAT_0102cb50, 4, 0, 0, 0);
 }
@@ -43660,7 +43660,7 @@ extern const int DAT_0114c1c4;
 extern InitObj_0114c224 DAT_0114c224;
 }
 
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_8()
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_14()
 {
     f3m_00d5fe90::DAT_0114c224.FUN_009b08a0(&f3m_00d5fe90::DAT_00e547a4, &f3m_00d5fe90::DAT_0114c1c4, 0, 0, 0, 0, 0, &f3m_00d5fe90::DAT_0102cc28, 7, 0, 0, 0);
 }
@@ -43677,7 +43677,7 @@ extern const int DAT_0114c1c4;
 extern InitObj_0114c254 DAT_0114c254;
 }
 
-void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_8()
+void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_14()
 {
     f3m_00d5fec0::DAT_0114c254.FUN_009b08a0(&f3m_00d5fec0::DAT_00e547c8, &f3m_00d5fec0::DAT_0114c1c4, 0, 0, 0, 0, 0, &f3m_00d5fec0::DAT_0102ccd0, 1, 0, 0, 0);
 }
@@ -43693,7 +43693,7 @@ extern char DAT_00e547a4;
 extern char DAT_00fffd50;
 extern char DAT_01132fc4;
 }
-void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_2() {
+void __cdecl InitHkClass_hkDeltaCompressedSkeletalAnimation_8() {
     f3_00d45f00::DAT_01133024.FUN_009b08a0(&f3_00d45f00::DAT_00e547a4, &f3_00d45f00::DAT_01132fc4, 0, 0, 0, 0, 0, &f3_00d45f00::DAT_00fffd50, 12, 0, 0, 0);
 }
 
@@ -43708,7 +43708,7 @@ extern char DAT_00e55648;
 extern char DAT_0101e3f0;
 extern char DAT_00e67c78;
 }
-void __cdecl InitHkClass_hkMaterial_5() {
+void __cdecl InitHkClass_hkMaterial_11() {
     f3_00d55e30::DAT_0114266c.FUN_009b08a0(&f3_00d55e30::DAT_00e55648, 0, 0, 0, 0, &f3_00d55e30::DAT_00e67c78, 1, &f3_00d55e30::DAT_0101e3f0, 3, 0, 0, 0);
 }
 
@@ -43723,7 +43723,7 @@ extern char DAT_00e557e4;
 extern char DAT_0101b468;
 extern char DAT_00e67e5c;
 }
-void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_5() {
+void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_11() {
     f3_00d56180::DAT_0114299c.FUN_009b08a0(&f3_00d56180::DAT_00e557e4, 0, 0, 0, 0, &f3_00d56180::DAT_00e67e5c, 1, &f3_00d56180::DAT_0101b468, 7, 0, 0, 0);
 }
 
@@ -43738,7 +43738,7 @@ extern char DAT_00e55804;
 extern char DAT_0101b510;
 extern char DAT_011426fc;
 }
-void __cdecl InitHkClass_hkPrismaticConstraintData_5() {
+void __cdecl InitHkClass_hkPrismaticConstraintData_11() {
     f3_00d561b0::DAT_011429cc.FUN_009b08a0(&f3_00d561b0::DAT_00e55804, &f3_00d561b0::DAT_011426fc, 0, 0, 0, 0, 0, &f3_00d561b0::DAT_0101b510, 1, 0, 0, 0);
 }
 
@@ -43753,7 +43753,7 @@ extern char DAT_00e5587c;
 extern char DAT_0101b558;
 extern char DAT_011426fc;
 }
-void __cdecl InitHkClass_hkStiffSpringConstraintData_5() {
+void __cdecl InitHkClass_hkStiffSpringConstraintData_11() {
     f3_00d56210::DAT_01142a2c.FUN_009b08a0(&f3_00d56210::DAT_00e5587c, &f3_00d56210::DAT_011426fc, 0, 0, 0, 0, 0, &f3_00d56210::DAT_0101b558, 1, 0, 0, 0);
 }
 
@@ -43768,7 +43768,7 @@ extern char DAT_00e55898;
 extern char DAT_0101b570;
 extern char DAT_00e67e90;
 }
-void __cdecl InitHkClass_hkWheelConstraintDataAtoms_5() {
+void __cdecl InitHkClass_hkWheelConstraintDataAtoms_11() {
     f3_00d56240::DAT_01142a5c.FUN_009b08a0(&f3_00d56240::DAT_00e55898, 0, 0, 0, 0, &f3_00d56240::DAT_00e67e90, 1, &f3_00d56240::DAT_0101b570, 7, 0, 0, 0);
 }
 
@@ -43783,7 +43783,7 @@ extern char DAT_00e558b4;
 extern char DAT_0101b618;
 extern char DAT_011426fc;
 }
-void __cdecl InitHkClass_hkWheelConstraintData_5() {
+void __cdecl InitHkClass_hkWheelConstraintData_11() {
     f3_00d56270::DAT_01142a8c.FUN_009b08a0(&f3_00d56270::DAT_00e558b4, &f3_00d56270::DAT_011426fc, 0, 0, 0, 0, 0, &f3_00d56270::DAT_0101b618, 3, 0, 0, 0);
 }
 
@@ -43798,7 +43798,7 @@ extern char DAT_00e558cc;
 extern char DAT_0101b660;
 extern char DAT_011426fc;
 }
-void __cdecl InitHkClass_hkBreakableConstraintData_5() {
+void __cdecl InitHkClass_hkBreakableConstraintData_11() {
     f3_00d562a0::DAT_01142abc.FUN_009b08a0(&f3_00d562a0::DAT_00e558cc, &f3_00d562a0::DAT_011426fc, 0, 0, 0, 0, 0, &f3_00d562a0::DAT_0101b660, 9, 0, 0, 0);
 }
 
@@ -43813,7 +43813,7 @@ extern char DAT_00e55900;
 extern char DAT_0101b738;
 extern char DAT_0114275c;
 }
-void __cdecl InitHkClass_hkConstraintChainInstance_5() {
+void __cdecl InitHkClass_hkConstraintChainInstance_11() {
     f3_00d56300::DAT_01142b1c.FUN_009b08a0(&f3_00d56300::DAT_00e55900, &f3_00d56300::DAT_0114275c, 0, 0, 0, 0, 0, &f3_00d56300::DAT_0101b738, 2, 0, 0, 0);
 }
 
@@ -43828,7 +43828,7 @@ extern char DAT_00e56200;
 extern char DAT_0101d178;
 extern char DAT_01143a4c;
 }
-void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_6() {
+void __cdecl InitHkClass_hkVehicleDefaultAerodynamics_11() {
     f3_00d572c0::DAT_01143a7c.FUN_009b08a0(&f3_00d572c0::DAT_00e56200, &f3_00d572c0::DAT_01143a4c, 0, 0, 0, 0, 0, &f3_00d572c0::DAT_0101d178, 5, 0, 0, 0);
 }
 
@@ -43843,7 +43843,7 @@ extern char DAT_00e56300;
 extern char DAT_0101d328;
 extern char DAT_01143bfc;
 }
-void __cdecl InitHkClass_hkVehicleDefaultEngine_6() {
+void __cdecl InitHkClass_hkVehicleDefaultEngine_11() {
     f3_00d57470::DAT_01143c2c.FUN_009b08a0(&f3_00d57470::DAT_00e56300, &f3_00d57470::DAT_01143bfc, 0, 0, 0, 0, 0, &f3_00d57470::DAT_0101d328, 10, 0, 0, 0);
 }
 
@@ -43858,7 +43858,7 @@ extern char DAT_00e56450;
 extern char DAT_0101d730;
 extern char DAT_01143dac;
 }
-void __cdecl InitHkClass_hkVehicleDefaultSuspension_6() {
+void __cdecl InitHkClass_hkVehicleDefaultSuspension_11() {
     f3_00d57650::DAT_01143e0c.FUN_009b08a0(&f3_00d57650::DAT_00e56450, &f3_00d57650::DAT_01143dac, 0, 0, 0, 0, 0, &f3_00d57650::DAT_0101d730, 1, 0, 0, 0);
 }
 
@@ -43873,7 +43873,7 @@ extern char DAT_00e56544;
 extern char DAT_0101d928;
 extern char DAT_01143f8c;
 }
-void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_6() {
+void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_11() {
     f3_00d57830::DAT_01143fec.FUN_009b08a0(&f3_00d57830::DAT_00e56544, &f3_00d57830::DAT_01143f8c, 0, 0, 0, 0, 0, &f3_00d57830::DAT_0101d928, 3, 0, 0, 0);
 }
 
@@ -43888,7 +43888,7 @@ extern char DAT_00e547c8;
 extern char DAT_0101eb00;
 extern char DAT_011440f4;
 }
-void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_6() {
+void __cdecl InitHkClass_hkInterleavedSkeletalAnimation_12() {
     f3_00d579f0::DAT_01144184.FUN_009b08a0(&f3_00d579f0::DAT_00e547c8, &f3_00d579f0::DAT_011440f4, 0, 0, 0, 0, 0, &f3_00d579f0::DAT_0101eb00, 1, 0, 0, 0);
 }
 
@@ -43903,7 +43903,7 @@ extern char DAT_00e43530;
 extern char DAT_0101f000;
 extern char DAT_00e6897c;
 }
-void __cdecl InitHkClass_hkbCharacterBoneInfo_6() {
+void __cdecl InitHkClass_hkbCharacterBoneInfo_17() {
     f3_00d57cc0::DAT_01144454.FUN_009b08a0(&f3_00d57cc0::DAT_00e43530, 0, 0, 0, 0, &f3_00d57cc0::DAT_00e6897c, 1, &f3_00d57cc0::DAT_0101f000, 11, 0, 0, 0);
 }
 
@@ -43918,7 +43918,7 @@ extern char DAT_00e54758;
 extern char DAT_0101e980;
 extern char DAT_01144cf4;
 }
-void __cdecl InitHkClass_hkSkeletalAnimation_6() {
+void __cdecl InitHkClass_hkSkeletalAnimation_12() {
     f3_00d57960::DAT_011440f4.FUN_009b08a0(&f3_00d57960::DAT_00e54758, &f3_00d57960::DAT_01144cf4, 0, 0, 0, 0, 0, &f3_00d57960::DAT_0101e980, 4, 0, 0, 0);
 }
 
@@ -43933,7 +43933,7 @@ extern char DAT_00e43708;
 extern char DAT_0101f2e8;
 extern char DAT_01144cf4;
 }
-void __cdecl InitHkClass_hkbBlenderGeneratorChild_6() {
+void __cdecl InitHkClass_hkbBlenderGeneratorChild_17() {
     f3_00d57de0::DAT_01144574.FUN_009b08a0(&f3_00d57de0::DAT_00e43708, &f3_00d57de0::DAT_01144cf4, 0, 0, 0, 0, 0, &f3_00d57de0::DAT_0101f2e8, 3, 0, 0, 0);
 }
 
@@ -43948,7 +43948,7 @@ extern char DAT_00e31ae8;
 extern char DAT_0101f6b0;
 extern char DAT_01144694;
 }
-void __cdecl InitHkClass_hkbFootIkControlsModifier_5() {
+void __cdecl InitHkClass_hkbFootIkControlsModifier_17() {
     f3_00d58010::DAT_01144784.FUN_009b08a0(&f3_00d58010::DAT_00e31ae8, &f3_00d58010::DAT_01144694, 0, 0, 0, 0, 0, &f3_00d58010::DAT_0101f6b0, 1, 0, 0, 0);
 }
 
@@ -43963,7 +43963,7 @@ extern char DAT_00e43a50;
 extern char DAT_0101f9fc;
 extern char DAT_01144694;
 }
-void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_6() {
+void __cdecl InitHkClass_hkbPoweredRagdollControlsModifier_17() {
     f3_00d58200::DAT_01144934.FUN_009b08a0(&f3_00d58200::DAT_00e43a50, &f3_00d58200::DAT_01144694, 0, 0, 0, 0, 0, &f3_00d58200::DAT_0101f9fc, 2, 0, 0, 0);
 }
 
@@ -43978,7 +43978,7 @@ extern char DAT_00e43b60;
 extern char DAT_0101fd78;
 extern char DAT_01144694;
 }
-void __cdecl InitHkClass_hkbModifierSequence_6() {
+void __cdecl InitHkClass_hkbModifierSequence_17() {
     f3_00d58320::DAT_01144a54.FUN_009b08a0(&f3_00d58320::DAT_00e43b60, &f3_00d58320::DAT_01144694, 0, 0, 0, 0, 0, &f3_00d58320::DAT_0101fd78, 1, 0, 0, 0);
 }
 
@@ -43993,7 +43993,7 @@ extern char DAT_00e44a30;
 extern char DAT_01025158;
 extern char DAT_00e68f94;
 }
-void __cdecl InitHkClass_hkMonitorStreamFrameInfo_6() {
+void __cdecl InitHkClass_hkMonitorStreamFrameInfo_17() {
     f3_00d58750::DAT_01144e44.FUN_009b08a0(&f3_00d58750::DAT_00e44a30, 0, 0, 0, 0, &f3_00d58750::DAT_00e68f94, 1, &f3_00d58750::DAT_01025158, 6, 0, 0, 0);
 }
 
@@ -44008,7 +44008,7 @@ extern char DAT_00e31bd4;
 extern char DAT_010204cc;
 extern char DAT_00e6904c;
 }
-void __cdecl InitHkClass_hkxAttribute_6() {
+void __cdecl InitHkClass_hkxAttribute_17() {
     f3_00d589c0::DAT_01145084.FUN_009b08a0(&f3_00d589c0::DAT_00e31bd4, 0, 0, 0, 0, &f3_00d589c0::DAT_00e6904c, 1, &f3_00d589c0::DAT_010204cc, 2, 0, 0, 0);
 }
 
@@ -44023,7 +44023,7 @@ extern char DAT_00e31be4;
 extern char DAT_01020808;
 extern char DAT_00e690bc;
 }
-void __cdecl InitHkClass_hkxMaterial_6() {
+void __cdecl InitHkClass_hkxMaterial_17() {
     f3_00d58c70::DAT_01145324.FUN_009b08a0(&f3_00d58c70::DAT_00e31be4, 0, 0, 0, 0, &f3_00d58c70::DAT_00e690bc, 1, &f3_00d58c70::DAT_01020808, 8, 0, 0, 0);
 }
 
@@ -44038,7 +44038,7 @@ extern char DAT_00e5c3fc;
 extern char DAT_01020228;
 extern char DAT_00e68fd0;
 }
-void __cdecl InitHkClass_hkMultiThreadLock_6() {
+void __cdecl InitHkClass_hkMultiThreadLock_9() {
     f3_00d58780::DAT_01144e74.FUN_009b08a0(&f3_00d58780::DAT_00e5c3fc, 0, 0, 0, 0, &f3_00d58780::DAT_00e68fd0, 2, &f3_00d58780::DAT_01020228, 3, 0, 0, 0);
 }
 
@@ -44053,7 +44053,7 @@ extern char DAT_00e54a24;
 extern char DAT_01021278;
 extern char DAT_01144cf4;
 }
-void __cdecl InitHkClass_hkRagdollInstance_6() {
+void __cdecl InitHkClass_hkRagdollInstance_12() {
     f3_00d590b0::DAT_01145744.FUN_009b08a0(&f3_00d590b0::DAT_00e54a24, &f3_00d590b0::DAT_01144cf4, 0, 0, 0, 0, 0, &f3_00d590b0::DAT_01021278, 3, 0, 0, 0);
 }
 
@@ -44068,7 +44068,7 @@ extern char DAT_00e54d3c;
 extern char DAT_010213f8;
 extern char DAT_01145864;
 }
-void __cdecl InitHkClass_hkCollisionFilterList_6() {
+void __cdecl InitHkClass_hkCollisionFilterList_12() {
     f3_00d59260::DAT_011458f4.FUN_009b08a0(&f3_00d59260::DAT_00e54d3c, &f3_00d59260::DAT_01145864, 0, 0, 0, 0, 0, &f3_00d59260::DAT_010213f8, 1, 0, 0, 0);
 }
 
@@ -44083,7 +44083,7 @@ extern char DAT_00e54dd0;
 extern char DAT_010214a0;
 extern char DAT_01145b34;
 }
-void __cdecl InitHkClass_hkBoxShape_6() {
+void __cdecl InitHkClass_hkBoxShape_12() {
     f3_00d593b0::DAT_01145a44.FUN_009b08a0(&f3_00d593b0::DAT_00e54dd0, &f3_00d593b0::DAT_01145b34, 0, 0, 0, 0, 0, &f3_00d593b0::DAT_010214a0, 1, 0, 0, 0);
 }
 
@@ -44098,7 +44098,7 @@ extern char DAT_00e54e08;
 extern char DAT_01021530;
 extern char DAT_01145984;
 }
-void __cdecl InitHkClass_hkShapeCollection_6() {
+void __cdecl InitHkClass_hkShapeCollection_12() {
     f3_00d59470::DAT_01145b04.FUN_009b08a0(&f3_00d59470::DAT_00e54e08, &f3_00d59470::DAT_01145984, 0, 0, 1, 0, 0, &f3_00d59470::DAT_01021530, 1, 0, 0, 0);
 }
 
@@ -44113,7 +44113,7 @@ extern char DAT_00e54e58;
 extern char DAT_010215c0;
 extern char DAT_01145b34;
 }
-void __cdecl InitHkClass_hkConvexTransformShape_6() {
+void __cdecl InitHkClass_hkConvexTransformShape_12() {
     f3_00d59530::DAT_01145bc4.FUN_009b08a0(&f3_00d59530::DAT_00e54e58, &f3_00d59530::DAT_01145b34, 0, 0, 0, 0, 0, &f3_00d59530::DAT_010215c0, 2, 0, 0, 0);
 }
 
@@ -44128,7 +44128,7 @@ extern char DAT_00e54fc4;
 extern char DAT_01021858;
 extern char DAT_01145aa4;
 }
-void __cdecl InitHkClass_hkMoppBvTreeShape_6() {
+void __cdecl InitHkClass_hkMoppBvTreeShape_12() {
     f3_00d59790::DAT_01145e04.FUN_009b08a0(&f3_00d59790::DAT_00e54fc4, &f3_00d59790::DAT_01145aa4, 0, 0, 0, 0, 0, &f3_00d59790::DAT_01021858, 1, 0, 0, 0);
 }
 
@@ -44143,7 +44143,7 @@ extern char DAT_00e550c8;
 extern char DAT_01021900;
 extern char DAT_01145ce4;
 }
-void __cdecl InitHkClass_hkPlaneShape_6() {
+void __cdecl InitHkClass_hkPlaneShape_12() {
     f3_00d59880::DAT_01145ef4.FUN_009b08a0(&f3_00d59880::DAT_00e550c8, &f3_00d59880::DAT_01145ce4, 0, 0, 0, 0, 0, &f3_00d59880::DAT_01021900, 3, 0, 0, 0);
 }
 
@@ -44158,7 +44158,7 @@ extern char DAT_00e54eac;
 extern char DAT_01021668;
 extern char DAT_01145b34;
 }
-void __cdecl InitHkClass_hkConvexVerticesShape_6() {
+void __cdecl InitHkClass_hkConvexVerticesShape_12() {
     f3_00d595c0::DAT_01145c54.FUN_009b08a0(&f3_00d595c0::DAT_00e54eac, &f3_00d595c0::DAT_01145b34, 0, 0, 0, 0, 0, &f3_00d595c0::DAT_01021668, 5, 0, 0, 0);
 }
 
@@ -44173,7 +44173,7 @@ extern char DAT_00e550d8;
 extern char DAT_01021948;
 extern char DAT_01145ce4;
 }
-void __cdecl InitHkClass_hkSampledHeightFieldShape_6() {
+void __cdecl InitHkClass_hkSampledHeightFieldShape_12() {
     f3_00d598b0::DAT_01145f24.FUN_009b08a0(&f3_00d598b0::DAT_00e550d8, &f3_00d598b0::DAT_01145ce4, 0, 0, 0, 0, 0, &f3_00d598b0::DAT_01021948, 7, 0, 0, 0);
 }
 
@@ -44188,7 +44188,7 @@ extern char DAT_00e55268;
 extern char DAT_01021c18;
 extern char DAT_01145b04;
 }
-void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_6() {
+void __cdecl InitHkClass_hkTriSampledHeightFieldCollection_12() {
     f3_00d59ac0::DAT_01146134.FUN_009b08a0(&f3_00d59ac0::DAT_00e55268, &f3_00d59ac0::DAT_01145b04, 0, 0, 0, 0, 0, &f3_00d59ac0::DAT_01021c18, 2, 0, 0, 0);
 }
 
@@ -44203,7 +44203,7 @@ extern char DAT_00e55318;
 extern char DAT_01021c94;
 extern char DAT_01146164;
 }
-void __cdecl InitHkClass_hkStiffSpringConstraintAtom_6() {
+void __cdecl InitHkClass_hkStiffSpringConstraintAtom_12() {
     f3_00d59bc0::DAT_01146224.FUN_009b08a0(&f3_00d59bc0::DAT_00e55318, &f3_00d59bc0::DAT_01146164, 0, 0, 0, 0, 0, &f3_00d59bc0::DAT_01021c94, 1, 0, 0, 0);
 }
 
@@ -44218,7 +44218,7 @@ extern char DAT_00e553a4;
 extern char DAT_01021d3c;
 extern char DAT_01146164;
 }
-void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_6() {
+void __cdecl InitHkClass_hkOverwritePivotConstraintAtom_12() {
     f3_00d59c80::DAT_011462e4.FUN_009b08a0(&f3_00d59c80::DAT_00e553a4, &f3_00d59c80::DAT_01146164, 0, 0, 0, 0, 0, &f3_00d59c80::DAT_01021d3c, 1, 0, 0, 0);
 }
 
@@ -44233,7 +44233,7 @@ extern char DAT_00e552a0;
 extern char DAT_010254e8;
 extern char DAT_00e69390;
 }
-void __cdecl InitHkClass_hkConstraintAtom_6() {
+void __cdecl InitHkClass_hkConstraintAtom_12() {
     f3_00d59b00::DAT_01146164.FUN_009b08a0(&f3_00d59b00::DAT_00e552a0, 0, 0, 0, 0, &f3_00d59b00::DAT_00e69390, 2, &f3_00d59b00::DAT_010254e8, 1, 0, 0, 0);
 }
 
@@ -44248,7 +44248,7 @@ extern char DAT_00e55500;
 extern char DAT_01022118;
 extern char DAT_01146164;
 }
-void __cdecl InitHkClass_hkLinMotorConstraintAtom_6() {
+void __cdecl InitHkClass_hkLinMotorConstraintAtom_12() {
     f3_00d59f10::DAT_01146554.FUN_009b08a0(&f3_00d59f10::DAT_00e55500, &f3_00d59f10::DAT_01146164, 0, 0, 0, 0, 0, &f3_00d59f10::DAT_01022118, 6, 0, 0, 0);
 }
 
@@ -44263,7 +44263,7 @@ extern char DAT_00e555c0;
 extern char DAT_010222b0;
 extern char DAT_011465b4;
 }
-void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_6() {
+void __cdecl InitHkClass_hkMovingSurfaceModifierConstraintAtom_12() {
     f3_00d5a030::DAT_01146674.FUN_009b08a0(&f3_00d5a030::DAT_00e555c0, &f3_00d5a030::DAT_011465b4, 0, 0, 0, 0, 0, &f3_00d5a030::DAT_010222b0, 1, 0, 0, 0);
 }
 
@@ -44278,7 +44278,7 @@ extern char DAT_00e55638;
 extern char DAT_01022370;
 extern char DAT_011466a4;
 }
-void __cdecl InitHkClass_hkUnaryAction_6() {
+void __cdecl InitHkClass_hkUnaryAction_12() {
     f3_00d5a0f0::DAT_01146734.FUN_009b08a0(&f3_00d5a0f0::DAT_00e55638, &f3_00d5a0f0::DAT_011466a4, 0, 0, 0, 0, 0, &f3_00d5a0f0::DAT_01022370, 1, 0, 0, 0);
 }
 
@@ -44293,7 +44293,7 @@ extern char DAT_00e55550;
 extern char DAT_01022250;
 extern char DAT_011465b4;
 }
-void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_6() {
+void __cdecl InitHkClass_hkSoftContactModifierConstraintAtom_12() {
     f3_00d59fa0::DAT_011465e4.FUN_009b08a0(&f3_00d59fa0::DAT_00e55550, &f3_00d59fa0::DAT_011465b4, 0, 0, 0, 0, 0, &f3_00d59fa0::DAT_01022250, 2, 0, 0, 0);
 }
 
@@ -44308,7 +44308,7 @@ extern char DAT_00e557c4;
 extern char DAT_01022678;
 extern char DAT_011467f4;
 }
-void __cdecl InitHkClass_hkPointToPlaneConstraintData_6() {
+void __cdecl InitHkClass_hkPointToPlaneConstraintData_12() {
     f3_00d5a450::DAT_01146a64.FUN_009b08a0(&f3_00d5a450::DAT_00e557c4, &f3_00d5a450::DAT_011467f4, 0, 0, 0, 0, 0, &f3_00d5a450::DAT_01022678, 1, 0, 0, 0);
 }
 
@@ -44323,7 +44323,7 @@ extern char DAT_00e5587c;
 extern char DAT_01022788;
 extern char DAT_011467f4;
 }
-void __cdecl InitHkClass_hkStiffSpringConstraintData_6() {
+void __cdecl InitHkClass_hkStiffSpringConstraintData_12() {
     f3_00d5a510::DAT_01146b24.FUN_009b08a0(&f3_00d5a510::DAT_00e5587c, &f3_00d5a510::DAT_011467f4, 0, 0, 0, 0, 0, &f3_00d5a510::DAT_01022788, 1, 0, 0, 0);
 }
 
@@ -44338,7 +44338,7 @@ extern char DAT_00e558cc;
 extern char DAT_01022890;
 extern char DAT_011467f4;
 }
-void __cdecl InitHkClass_hkBreakableConstraintData_6() {
+void __cdecl InitHkClass_hkBreakableConstraintData_12() {
     f3_00d5a5a0::DAT_01146bb4.FUN_009b08a0(&f3_00d5a5a0::DAT_00e558cc, &f3_00d5a5a0::DAT_011467f4, 0, 0, 0, 0, 0, &f3_00d5a5a0::DAT_01022890, 9, 0, 0, 0);
 }
 
@@ -44353,7 +44353,7 @@ extern char DAT_00e557e4;
 extern char DAT_01022698;
 extern char DAT_00e6963c;
 }
-void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_6() {
+void __cdecl InitHkClass_hkPrismaticConstraintDataAtoms_12() {
     f3_00d5a480::DAT_01146a94.FUN_009b08a0(&f3_00d5a480::DAT_00e557e4, 0, 0, 0, 0, &f3_00d5a480::DAT_00e6963c, 1, &f3_00d5a480::DAT_01022698, 7, 0, 0, 0);
 }
 
@@ -44368,7 +44368,7 @@ extern char DAT_00e55a4c;
 extern char DAT_01022d00;
 extern char DAT_011467f4;
 }
-void __cdecl InitHkClass_hkGenericConstraintData_6() {
+void __cdecl InitHkClass_hkGenericConstraintData_12() {
     f3_00d5a7e0::DAT_01146df4.FUN_009b08a0(&f3_00d5a7e0::DAT_00e55a4c, &f3_00d5a7e0::DAT_011467f4, 0, 0, 0, 0, 0, &f3_00d5a7e0::DAT_01022d00, 2, 0, 0, 0);
 }
 
@@ -44383,7 +44383,7 @@ extern char DAT_00e55b1c;
 extern char DAT_01022e20;
 extern char DAT_01146eb4;
 }
-void __cdecl InitHkClass_hkPositionConstraintMotor_6() {
+void __cdecl InitHkClass_hkPositionConstraintMotor_12() {
     f3_00d5a8e0::DAT_01146ee4.FUN_009b08a0(&f3_00d5a8e0::DAT_00e55b1c, &f3_00d5a8e0::DAT_01146eb4, 0, 0, 0, 0, 0, &f3_00d5a8e0::DAT_01022e20, 4, 0, 0, 0);
 }
 
@@ -44398,7 +44398,7 @@ extern char DAT_00e55b90;
 extern char DAT_01022f28;
 extern char DAT_011467f4;
 }
-void __cdecl InitHkClass_hkPulleyConstraintData_6() {
+void __cdecl InitHkClass_hkPulleyConstraintData_12() {
     f3_00d5a9a0::DAT_01146fa4.FUN_009b08a0(&f3_00d5a9a0::DAT_00e55b90, &f3_00d5a9a0::DAT_011467f4, 0, 0, 0, 0, 0, &f3_00d5a9a0::DAT_01022f28, 1, 0, 0, 0);
 }
 
@@ -44413,7 +44413,7 @@ extern char DAT_00e55ab0;
 extern char DAT_01022da8;
 extern char DAT_011467f4;
 }
-void __cdecl InitHkClass_hkMalleableConstraintData_6() {
+void __cdecl InitHkClass_hkMalleableConstraintData_12() {
     f3_00d5a840::DAT_01146e54.FUN_009b08a0(&f3_00d5a840::DAT_00e55ab0, &f3_00d5a840::DAT_011467f4, 0, 0, 0, 0, 0, &f3_00d5a840::DAT_01022da8, 3, 0, 0, 0);
 }
 
@@ -44428,7 +44428,7 @@ extern char DAT_00e55b58;
 extern char DAT_01022eb0;
 extern char DAT_01146eb4;
 }
-void __cdecl InitHkClass_hkVelocityConstraintMotor_6() {
+void __cdecl InitHkClass_hkVelocityConstraintMotor_12() {
     f3_00d5a940::DAT_01146f44.FUN_009b08a0(&f3_00d5a940::DAT_00e55b58, &f3_00d5a940::DAT_01146eb4, 0, 0, 0, 0, 0, &f3_00d5a940::DAT_01022eb0, 3, 0, 0, 0);
 }
 
@@ -44443,7 +44443,7 @@ extern char DAT_00e55d70;
 extern char DAT_01023248;
 extern char DAT_01147334;
 }
-void __cdecl InitHkClass_hkShapePhantom_7() {
+void __cdecl InitHkClass_hkShapePhantom_12() {
     f3_00d5ad70::DAT_01147364.FUN_009b08a0(&f3_00d5ad70::DAT_00e55d70, &f3_00d5ad70::DAT_01147334, 0, 0, 0, 0, 0, &f3_00d5ad70::DAT_01023248, 1, 0, 0, 0);
 }
 
@@ -44458,7 +44458,7 @@ extern char DAT_00e55e0c;
 extern char DAT_010233e0;
 extern char DAT_011457a4;
 }
-void __cdecl InitHkClass_hkLinkedCollidable_7() {
+void __cdecl InitHkClass_hkLinkedCollidable_12() {
     f3_00d5aed0::DAT_01147484.FUN_009b08a0(&f3_00d5aed0::DAT_00e55e0c, &f3_00d5aed0::DAT_011457a4, 0, 0, 0, 0, 0, &f3_00d5aed0::DAT_010233e0, 1, 0, 0, 0);
 }
 
@@ -44473,7 +44473,7 @@ extern char DAT_00e55820;
 extern char DAT_010234a8;
 extern char DAT_00e69a50;
 }
-void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_7() {
+void __cdecl InitHkClass_hkRagdollConstraintDataAtoms_12() {
     f3_00d5afc0::DAT_01147574.FUN_009b08a0(&f3_00d5afc0::DAT_00e55820, 0, 0, 0, 0, &f3_00d5afc0::DAT_00e69a50, 1, &f3_00d5afc0::DAT_010234a8, 7, 0, 0, 0);
 }
 
@@ -44488,7 +44488,7 @@ extern char DAT_00e55d80;
 extern char DAT_01023260;
 extern char DAT_01147364;
 }
-void __cdecl InitHkClass_hkSimpleShapePhantom_7() {
+void __cdecl InitHkClass_hkSimpleShapePhantom_12() {
     f3_00d5ada0::DAT_01147394.FUN_009b08a0(&f3_00d5ada0::DAT_00e55d80, &f3_00d5ada0::DAT_01147364, 0, 0, 0, 0, 0, &f3_00d5ada0::DAT_01023260, 1, 0, 0, 0);
 }
 
@@ -44503,7 +44503,7 @@ extern char DAT_00e55e7c;
 extern char DAT_01023470;
 extern char DAT_01144cf4;
 }
-void __cdecl InitHkClass_hkMoppCode_7() {
+void __cdecl InitHkClass_hkMoppCode_12() {
     f3_00d5af90::DAT_01147544.FUN_009b08a0(&f3_00d5af90::DAT_00e55e7c, &f3_00d5af90::DAT_01144cf4, 0, 0, 0, 0, 0, &f3_00d5af90::DAT_01023470, 2, 0, 0, 0);
 }
 
@@ -44518,7 +44518,7 @@ extern char DAT_00e55ed4;
 extern char DAT_01023748;
 extern char DAT_01146704;
 }
-void __cdecl InitHkClass_hkSpringAction_7() {
+void __cdecl InitHkClass_hkSpringAction_12() {
     f3_00d5b140::DAT_011476f4.FUN_009b08a0(&f3_00d5b140::DAT_00e55ed4, &f3_00d5b140::DAT_01146704, 0, 0, 0, 0, 0, &f3_00d5b140::DAT_01023748, 8, 0, 0, 0);
 }
 
@@ -44533,7 +44533,7 @@ extern char DAT_00e55f18;
 extern char DAT_010239e8;
 extern char DAT_01145864;
 }
-void __cdecl InitHkClass_hkDisableEntityCollisionFilter_7() {
+void __cdecl InitHkClass_hkDisableEntityCollisionFilter_12() {
     f3_00d5b1d0::DAT_01147784.FUN_009b08a0(&f3_00d5b1d0::DAT_00e55f18, &f3_00d5b1d0::DAT_01145864, 0, 0, 1, 0, 0, &f3_00d5b1d0::DAT_010239e8, 1, 0, 0, 0);
 }
 
@@ -44563,7 +44563,7 @@ extern const char DAT_00e56528[];
 extern ClassMetadata DAT_01148ccc;
 extern ClassMember DAT_0102bbd0;
 extern ClassMetadata DAT_0114c08c;
-void __cdecl InitHkClass_hkRejectRayChassisListener_8() {
+void __cdecl InitHkClass_hkRejectRayChassisListener_13() {
     DAT_0114c08c.FUN_009b08a0(DAT_00e56528, &DAT_01148ccc,
         0, 0, 1, 0, 0, &DAT_0102bbd0, 1, 0, 0, 0);
 }
@@ -44586,7 +44586,7 @@ extern const char DAT_00e5591c[];
 extern ClassDescriptor DAT_011425ac;
 extern const unsigned char DAT_0101b768[];
 
-void __cdecl InitHkClass_hkConstraintChainInstanceAction_5()
+void __cdecl InitHkClass_hkConstraintChainInstanceAction_11()
 {
     DAT_01142b4c.FUN_009b08a0(
         DAT_00e5591c, &DAT_011425ac, 0, 0, 0, 0,
@@ -44612,7 +44612,7 @@ extern const char DAT_00e55960[];
 extern ClassDescriptor DAT_01142aec;
 extern const unsigned char DAT_0101b7b0[];
 
-void __cdecl InitHkClass_hkBallSocketChainData_5()
+void __cdecl InitHkClass_hkBallSocketChainData_11()
 {
     DAT_01142bac.FUN_009b08a0(
         DAT_00e55960, &DAT_01142aec, 0, 0, 0, 0,
@@ -44638,7 +44638,7 @@ extern const char DAT_00e55978[];
 extern const unsigned char DAT_00e67ebc[];
 extern const unsigned char DAT_0101b848[];
 
-void __cdecl InitHkClass_hkHingeLimitsDataAtoms_5()
+void __cdecl InitHkClass_hkHingeLimitsDataAtoms_11()
 {
     DAT_01142bdc.FUN_009b08a0(
         DAT_00e55978, 0, 0, 0, 0, DAT_00e67ebc,
@@ -44664,7 +44664,7 @@ extern const char DAT_00e55a34[];
 extern ClassDescriptor DAT_01142aec;
 extern const unsigned char DAT_0101ba58[];
 
-void __cdecl InitHkClass_hkStiffSpringChainData_5()
+void __cdecl InitHkClass_hkStiffSpringChainData_11()
 {
     DAT_01142ccc.FUN_009b08a0(
         DAT_00e55a34, &DAT_01142aec, 0, 0, 0, 0,
@@ -44691,7 +44691,7 @@ extern ClassDescriptor DAT_0114875c;
 extern const unsigned char DAT_01026c90[];
 extern const unsigned char DAT_00e6a400[];
 
-void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_7()
+void __cdecl InitHkClass_hkbRigidBodyRagdollModifier_18()
 {
     DAT_011489fc.FUN_009b08a0(
         DAT_00e43b34, &DAT_0114875c, 0, 0, 0, 0,
@@ -44718,7 +44718,7 @@ extern ClassDescriptor DAT_01148ccc;
 extern const unsigned char DAT_00e6a44c[];
 extern const unsigned char DAT_01026e40[];
 
-void __cdecl InitHkClass_hkbNode_7()
+void __cdecl InitHkClass_hkbNode_18()
 {
     DAT_01148abc.FUN_009b08a0(
         DAT_00e43bb4, &DAT_01148ccc, 0, 0, 0, DAT_00e6a44c,
@@ -44745,7 +44745,7 @@ extern ClassDescriptor DAT_01148bac;
 extern const unsigned char DAT_00e6a4d8[];
 extern const unsigned char DAT_0102c080[];
 
-void __cdecl InitHkClass_hkbBlendingTransitionEffect_7()
+void __cdecl InitHkClass_hkbBlendingTransitionEffect_18()
 {
     DAT_01148bdc.FUN_009b08a0(
         DAT_00e43fb4, &DAT_01148bac, 0, 0, 0, DAT_00e6a4d8,
@@ -44772,7 +44772,7 @@ extern ClassDescriptor DAT_01149b0c;
 extern const unsigned char DAT_00e6a8f8[];
 extern const unsigned char DAT_01028590[];
 
-void __cdecl InitHkClass_hkCapsuleShape_7()
+void __cdecl InitHkClass_hkCapsuleShape_13()
 {
     DAT_01149aac.FUN_009b08a0(
         DAT_00e54df8, &DAT_01149b0c, 0, 0, 0, DAT_00e6a8f8,
@@ -44799,7 +44799,7 @@ extern ClassDescriptor DAT_01149adc;
 extern const unsigned char DAT_00e6a9a4[];
 extern const unsigned char DAT_01028870[];
 
-void __cdecl InitHkClass_hkMeshShape_7()
+void __cdecl InitHkClass_hkMeshShape_13()
 {
     DAT_01149dac.FUN_009b08a0(
         DAT_00e54fb8, &DAT_01149adc, 0, 0, 0, DAT_00e6a9a4,
@@ -44826,7 +44826,7 @@ extern ClassDescriptor DAT_0114a13c;
 extern const unsigned char DAT_01028ed8[];
 extern const unsigned char DAT_00e6aaf0[];
 
-void __cdecl InitHkClass_hkAngLimitConstraintAtom_7()
+void __cdecl InitHkClass_hkAngLimitConstraintAtom_13()
 {
     DAT_0114a3dc.FUN_009b08a0(
         DAT_00e55438, &DAT_0114a13c, 0, 0, 0, 0,
@@ -44853,7 +44853,7 @@ extern ClassDescriptor DAT_0114a13c;
 extern const unsigned char DAT_01028f50[];
 extern const unsigned char DAT_00e6ab08[];
 
-void __cdecl InitHkClass_hkTwistLimitConstraintAtom_6()
+void __cdecl InitHkClass_hkTwistLimitConstraintAtom_13()
 {
     DAT_0114a40c.FUN_009b08a0(
         DAT_00e55454, &DAT_0114a13c, 0, 0, 0, 0,
@@ -44880,7 +44880,7 @@ extern ClassDescriptor DAT_01148ccc;
 extern const unsigned char DAT_00e6aca4[];
 extern const unsigned char DAT_0102c608[];
 
-void __cdecl InitHkClass_hkConstraintInstance_7()
+void __cdecl InitHkClass_hkConstraintInstance_13()
 {
     DAT_0114a82c.FUN_009b08a0(
         DAT_00e55684, &DAT_01148ccc, 0, 0, 0, DAT_00e6aca4,
@@ -44907,7 +44907,7 @@ extern ClassDescriptor DAT_0114a7cc;
 extern const unsigned char DAT_00e6ad50[];
 extern const unsigned char DAT_0102c6e0[];
 
-void __cdecl InitHkClass_hkPointToPathConstraintData_7()
+void __cdecl InitHkClass_hkPointToPathConstraintData_13()
 {
     DAT_0114a9dc.FUN_009b08a0(
         DAT_00e55784, &DAT_0114a7cc, 0, 0, 0, DAT_00e6ad50,
@@ -44934,7 +44934,7 @@ extern ClassDescriptor DAT_01148ccc;
 extern const unsigned char DAT_00e6ae44[];
 extern const unsigned char DAT_0102c758[];
 
-void __cdecl InitHkClass_hkConstraintMotor_7()
+void __cdecl InitHkClass_hkConstraintMotor_13()
 {
     DAT_0114ae5c.FUN_009b08a0(
         DAT_00e55acc, &DAT_01148ccc, 0, 0, 0, DAT_00e6ae44,
@@ -44961,7 +44961,7 @@ extern ClassDescriptor DAT_0114b3fc;
 extern const unsigned char DAT_01029fd0[];
 extern const unsigned char DAT_00e6ae58[];
 
-void __cdecl InitHkClass_hkEntity_7()
+void __cdecl InitHkClass_hkEntity_13()
 {
     DAT_0114afac.FUN_009b08a0(
         DAT_00e55bf0, &DAT_0114b3fc, 0, 0, 0, 0,
@@ -44988,7 +44988,7 @@ extern ClassDescriptor DAT_01148ccc;
 extern const unsigned char DAT_0102a308[];
 extern const unsigned char DAT_00e6af34[];
 
-void __cdecl InitHkClass_hkPhysicsSystem_8()
+void __cdecl InitHkClass_hkPhysicsSystem_13()
 {
     DAT_0114b39c.FUN_009b08a0(
         DAT_00e55d98, &DAT_01148ccc, 0, 0, 0, 0,
@@ -45015,7 +45015,7 @@ extern ClassDescriptor DAT_01148ccc;
 extern const unsigned char DAT_00e6b130[];
 extern const unsigned char DAT_0102a3c8[];
 
-void __cdecl InitHkClass_hkWorldObject_8()
+void __cdecl InitHkClass_hkWorldObject_13()
 {
     DAT_0114b3fc.FUN_009b08a0(
         DAT_00e55dd4, &DAT_01148ccc, 0, 0, 0, DAT_00e6b130,
@@ -45042,7 +45042,7 @@ extern ClassDescriptor DAT_0114a7cc;
 extern const unsigned char DAT_00e6b15c[];
 extern const unsigned char DAT_0102a5e0[];
 
-void __cdecl InitHkClass_hkRagdollConstraintData_7()
+void __cdecl InitHkClass_hkRagdollConstraintData_13()
 {
     DAT_0114b57c.FUN_009b08a0(
         DAT_00e55840, &DAT_0114a7cc, 0, 0, 0, DAT_00e6b15c,
@@ -45069,7 +45069,7 @@ extern const unsigned char DAT_00e6b864[];
 extern const unsigned char DAT_01032c10[];
 extern const unsigned char DAT_00e6b878[];
 
-void __cdecl InitHkClass_hkAnimationBinding_8()
+void __cdecl InitHkClass_hkAnimationBinding_14()
 {
     DAT_0114c134.FUN_009b08a0(
         DAT_00e54714, 0, 0, 0, 0, DAT_00e6b864,
@@ -45096,7 +45096,7 @@ extern ClassDescriptor DAT_0114ccd4;
 extern const unsigned char DAT_00e6b8a0[];
 extern const unsigned char DAT_0102ce80[];
 
-void __cdecl InitHkClass_hkSkeletonMapper_8()
+void __cdecl InitHkClass_hkSkeletonMapper_14()
 {
     DAT_0114c344.FUN_009b08a0(
         DAT_00e5485c, &DAT_0114ccd4, 0, 0, 0, DAT_00e6b8a0,
@@ -45133,7 +45133,7 @@ extern ClassMember DAT_0102bbe8[];
 extern ClassMetadata DAT_0114c0bc;
 }
 
-void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_8()
+void __cdecl InitHkClass_hkVehicleRaycastWheelCollide_13()
 {
     f3m_00d5fd00::DAT_0114c0bc.FUN_009b08a0(
         f3m_00d5fd00::DAT_00e56544, &f3m_00d5fd00::DAT_0114c05c,
@@ -45151,7 +45151,7 @@ extern char DAT_00e5607c;
 extern char DAT_01023b38;
 extern char DAT_01146734;
 }
-void __cdecl InitHkClass_hkMouseSpringAction_7() {
+void __cdecl InitHkClass_hkMouseSpringAction_12() {
     f3_00d5b320::DAT_011478d4.FUN_009b08a0(&f3_00d5b320::DAT_00e5607c, &f3_00d5b320::DAT_01146734, 0, 0, 0, 0, 0, &f3_00d5b320::DAT_01023b38, 6, 0, 0, 0);
 }
 
@@ -45166,7 +45166,7 @@ extern char DAT_00e562cc;
 extern char DAT_0101d2c8;
 extern char DAT_01143b6c;
 }
-void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_6() {
+void __cdecl InitHkClass_hkVehicleDefaultAnalogDriverInput_11() {
     f3_00d57410::DAT_01143bcc.FUN_009b08a0(&f3_00d57410::DAT_00e562cc, &f3_00d57410::DAT_01143b6c, 0, 0, 0, 0, 0, &f3_00d57410::DAT_0101d2c8, 4, 0, 0, 0);
 }
 
@@ -45181,7 +45181,7 @@ extern char DAT_00e43b10;
 extern char DAT_0101fcd0;
 extern char DAT_01144694;
 }
-void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_6() {
+void __cdecl InitHkClass_hkbRigidBodyRagdollControlsModifier_17() {
     f3_00d582c0::DAT_011449f4.FUN_009b08a0(&f3_00d582c0::DAT_00e43b10, &f3_00d582c0::DAT_01144694, 0, 0, 0, 0, 0, &f3_00d582c0::DAT_0101fcd0, 1, 0, 0, 0);
 }
 
@@ -45196,7 +45196,7 @@ extern char DAT_00e55670;
 extern char DAT_01029480;
 extern char DAT_00e6ac48; extern char DAT_01148ccc;
 }
-void __cdecl InitHkClass_hkConstraintData_7() {
+void __cdecl InitHkClass_hkConstraintData_13() {
     f3_00d5e390::DAT_0114a7cc.FUN_009b08a0(&f3_00d5e390::DAT_00e55670, &f3_00d5e390::DAT_01148ccc, 0, 0, 0, &f3_00d5e390::DAT_00e6ac48, 1, &f3_00d5e390::DAT_01029480, 1, 0, 0, 0);
 }
 
@@ -45211,7 +45211,7 @@ extern char DAT_00e55c94;
 extern char DAT_0102c770;
 extern char DAT_00e6af20; extern char DAT_01148ccc;
 }
-void __cdecl InitHkClass_hkMotion_7() {
+void __cdecl InitHkClass_hkMotion_13() {
     f3_00d5ed00::DAT_0114b0fc.FUN_009b08a0(&f3_00d5ed00::DAT_00e55c94, &f3_00d5ed00::DAT_01148ccc, 0, 0, 0, &f3_00d5ed00::DAT_00e6af20, 1, &f3_00d5ed00::DAT_0102c770, 5, 0, 0, 0);
 }
 
@@ -45224,7 +45224,7 @@ struct ClassReg
 };
 extern ClassReg DAT_0112e5cc;
 extern char DAT_00ff75f8;
-void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping()
+void __cdecl InitHkClass_hkSkeletonMapperDataSimpleMapping_7()
 {
     DAT_0112e5cc.FUN_009b08a0("hkSkeletonMapperDataSimpleMapping", 0, 0, 0, 0, 0, 0, &DAT_00ff75f8, 3, 0, 0, 0);
 }
@@ -45239,7 +45239,7 @@ struct ClassReg
 };
 extern ClassReg DAT_0112e5fc;
 extern char DAT_00ff7640;
-void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping()
+void __cdecl InitHkClass_hkSkeletonMapperDataChainMapping_7()
 {
     DAT_0112e5fc.FUN_009b08a0("hkSkeletonMapperDataChainMapping", 0, 0, 0, 0, 0, 0, &DAT_00ff7640, 6, 0, 0, 0);
 }
@@ -45254,7 +45254,7 @@ struct ClassReg
 };
 extern ClassReg DAT_0112e8cc;
 extern char DAT_0112efec;
-void __cdecl InitHkClass_hkbGenerator()
+void __cdecl InitHkClass_hkbGenerator_12()
 {
     DAT_0112e8cc.FUN_009b08a0("hkbGenerator", &DAT_0112efec, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -45284,7 +45284,7 @@ struct ClassReg
 };
 extern ClassReg DAT_011387fc;
 extern char DAT_0100a088;
-void __cdecl InitHkClass_hkClassEnum_3()
+void __cdecl InitHkClass_hkClassEnum_14()
 {
     DAT_011387fc.FUN_009b08a0("hkClassEnum", 0, 0, 0, 0, 0, 0, &DAT_0100a088, 2, 0, 0, 0);
 }
@@ -45299,7 +45299,7 @@ struct ClassReg
 };
 extern ClassReg DAT_01148fcc;
 extern char DAT_0102c230;
-void __cdecl InitHkClass_hkxAnimatedMatrix_7()
+void __cdecl InitHkClass_hkxAnimatedMatrix_18()
 {
     DAT_01148fcc.FUN_009b08a0("hkxAnimatedMatrix", 0, 0, 0, 0, 0, 0, &DAT_0102c230, 2, 0, 0, 0);
 }
@@ -45314,7 +45314,7 @@ struct ClassReg
 };
 extern ClassReg DAT_01148ffc;
 extern char DAT_01027540;
-void __cdecl InitHkClass_hkxAnimatedQuaternion_7()
+void __cdecl InitHkClass_hkxAnimatedQuaternion_18()
 {
     DAT_01148ffc.FUN_009b08a0("hkxAnimatedQuaternion", 0, 0, 0, 0, 0, 0, &DAT_01027540, 1, 0, 0, 0);
 }
@@ -45330,7 +45330,7 @@ struct ClassReg
 extern ClassReg DAT_0112e8fc;
 extern char DAT_0112e8cc;
 extern char DAT_00ff7cd8;
-void __cdecl InitHkClass_hkbBehaviorReferenceGenerator()
+void __cdecl InitHkClass_hkbBehaviorReferenceGenerator_12()
 {
     DAT_0112e8fc.FUN_009b08a0("hkbBehaviorReferenceGenerator", &DAT_0112e8cc, 0, 0, 0, 0, 0, &DAT_00ff7cd8, 2, 0, 0, 0);
 }

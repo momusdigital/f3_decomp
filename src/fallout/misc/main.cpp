@@ -2407,7 +2407,7 @@ struct Receiver86
     void* FUN_0086bf40(unsigned int);
     void FUN_006eb980();
     void* FUN_00717e50();
-    void BSSimpleArray_ScalarDeletingDestructor(void*);
+    void BSSimpleArray_ScalarDeletingDestructor_48(void*);
     void FUN_0086bb20(void*);
     void FUN_0086bc10(void*);
     int FUN_00aa47c0(void*, int);
@@ -2465,7 +2465,7 @@ struct Receiver86
     void FUN_004fb090(void*);
     void FUN_006ecd40(int(__cdecl*)(...));
     void FUN_006ff880(int);
-    void BSSimpleArray_ScalarDeletingDestructor_2(const void*);
+    void BSSimpleArray_ScalarDeletingDestructor_49(const void*);
 };
 struct Setting86
 {
@@ -2491,7 +2491,7 @@ int __cdecl FUN_006ecd40(...);
 
 Receiver86* __cdecl FUN_006ff580();
 int __cdecl FUN_006ff880(...);
-int __cdecl BSSimpleArray_ScalarDeletingDestructor_2(...);
+int __cdecl BSSimpleArray_ScalarDeletingDestructor_49(...);
 int __cdecl FUN_00403df0(...);
 int __cdecl FUN_00b012f0(...);
 
@@ -2568,7 +2568,7 @@ int __cdecl FUN_006eb980(...);
 int __cdecl FUN_0086bf10(...);
 int __cdecl FUN_0086bf40(...);
 int __cdecl FUN_00717e50(...);
-int __cdecl BSSimpleArray_ScalarDeletingDestructor(...);
+int __cdecl BSSimpleArray_ScalarDeletingDestructor_48(...);
 int __cdecl FUN_0086bb20(...);
 int __cdecl FUN_0086bc10(...);
 int __cdecl FUN_00aa47c0(...);
@@ -3223,7 +3223,7 @@ struct RenderHolder
 extern RenderHolder DAT_011dec64;
 struct RenderTextureSource
 {
-    RenderNode* BSTextureManager_BorrowRenderedTexture();
+    RenderNode* BSTextureManager_BorrowRenderedTexture_2();
 };
 extern RenderTextureSource* __stdcall FUN_004a0ea0(void*, int, int, int, int);
 extern void* __cdecl FUN_0043c4b0();
@@ -3351,7 +3351,7 @@ extern MenuTargetPointer g_011ded3c;
 struct TextureMgr
 {
     void BSTextureManager_ReturnRenderedTexture(MenuTarget*);
-    MenuTarget* BSTextureManager_BorrowRenderedTexture(NiRenderer*, int, int, int, int);
+    MenuTarget* BSTextureManager_BorrowRenderedTexture_2(NiRenderer*, int, int, int, int);
 };
 TextureMgr* __stdcall FUN_004a0ea0();
 extern bool DAT_011f9426;
@@ -3513,7 +3513,7 @@ struct P1
 
 struct Mgr
 {
-    BSRenderedTexture* BSTextureManager_BorrowRenderedTexture();
+    BSRenderedTexture* BSTextureManager_BorrowRenderedTexture_2();
 };
 Mgr* __stdcall FUN_004a0ea0(P1* a, int b, int c, int d, int e);
 

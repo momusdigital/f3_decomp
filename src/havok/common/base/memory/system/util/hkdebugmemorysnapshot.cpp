@@ -99,7 +99,7 @@ template <typename T> inline void hkDeallocateDebug(T* p, int n)
 typedef unsigned int hkSnapshotAddress;
 
 bool __cdecl LessThan(const hkSnapshotAddress* a, const hkSnapshotAddress* b);
-void __cdecl hkAlgorithm_quickSortRecursive(const hkSnapshotAddress** p, int lo, int hi,
+void __cdecl hkAlgorithm_quickSortRecursive_4(const hkSnapshotAddress** p, int lo, int hi,
                           bool(__cdecl* cmp)(const hkSnapshotAddress*, const hkSnapshotAddress*));
 
 inline void hkQuickSortQ(const hkSnapshotAddress** p, int size,
@@ -107,7 +107,7 @@ inline void hkQuickSortQ(const hkSnapshotAddress** p, int size,
 {
     if (size > 1)
     {
-        hkAlgorithm_quickSortRecursive(p, 0, size - 1, cmp);
+        hkAlgorithm_quickSortRecursive_4(p, 0, size - 1, cmp);
     }
 }
 

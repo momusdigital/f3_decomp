@@ -414,7 +414,7 @@ FUN_00d6a280::FUN_00d6a280(int a) : FUN_00ddccb0(a)
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (0x20).
 struct PrimaryBase
 {
-    virtual void InitHkClass_hkPoweredChainMapperLinkInfo_3();
+    virtual void InitHkClass_hkPoweredChainMapperLinkInfo_16();
     int unk04;
     int unk08;
     int unk0C;
@@ -426,14 +426,14 @@ struct PrimaryBase
 
 struct SecondaryBase
 {
-    virtual void InitHkClass_hkPoweredChainMapperLinkInfo_3();
+    virtual void InitHkClass_hkPoweredChainMapperLinkInfo_16();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d6a880
-    virtual void InitHkClass_hkPoweredChainMapperLinkInfo_3();
+    virtual void InitHkClass_hkPoweredChainMapperLinkInfo_16();
 };
 
 Derived::Derived()
@@ -543,7 +543,7 @@ int __cdecl hkpWorldMemoryViewer_getProcessTag()
 }  // namespace fnv_00d6a870
 
 namespace fnv_00d6a8b0 {
-// InitHkClass_hkPoweredChainMapper_3 - hkpMidphaseViewer: tears the viewer down and, when the
+// InitHkClass_hkPoweredChainMapper_16 - hkpMidphaseViewer: tears the viewer down and, when the
 // deleting flag is set, unregisters it from the physics world.
 struct hkpWorldViewerRegistry
 {
@@ -568,7 +568,7 @@ struct hkpMidphaseViewer
     void* unk00;
     unsigned short unk04;
     void FUN_00d6a750();
-    void* InitHkClass_hkPoweredChainMapper_3(int flags);
+    void* InitHkClass_hkPoweredChainMapper_16(int flags);
 };
 
 }  // namespace fnv_00d6a8b0

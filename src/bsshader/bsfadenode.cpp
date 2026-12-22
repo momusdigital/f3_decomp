@@ -349,14 +349,14 @@ struct Strings
     void* vtable;
     char** data;
     unsigned short capacity, size, count, grow;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
     void Add(char*& text)
     {
         unsigned int index = size;
         if (index >= capacity)
-            NiTArray_SetSize_3(index + grow);
-        NiTArray_SetAt(index, text);
+            NiTArray_SetSize(index + grow);
+        NiTArray_SetAt_4(index, text);
     }
 };
 struct Extra
@@ -390,8 +390,8 @@ struct Extra
 extern const char* DAT_011f9140;
 extern void* DAT_01202ddc;
 char* __cdecl NiGetViewerString_2(const char*);
-char* __cdecl NiGetViewerString_8(const char*, float);
-char* __cdecl NiGetViewerString_6(const char*, int);
+char* __cdecl NiGetViewerString_10(const char*, float);
+char* __cdecl NiGetViewerString_8(const char*, int);
 struct ViewerBool
 {
     bool value;
@@ -481,13 +481,13 @@ void FadeViewer::BSFadeNode_GetViewerStrings(Strings* strings)
         text = (char*)_g_memoryManager.Allocate(64);
         FUN_00406d00(text, 64, "eMultType = %d", multType);
         strings->Add(text);
-        text = NiGetViewerString_8("fLastFade", lastFade);
+        text = NiGetViewerString_10("fLastFade", lastFade);
         strings->Add(text);
-        text = NiGetViewerString_8("fCurrentFade", currentFade);
+        text = NiGetViewerString_10("fCurrentFade", currentFade);
         strings->Add(text);
-        text = NiGetViewerString_8("fTimeSinceUpdate", timeSinceUpdate);
+        text = NiGetViewerString_10("fTimeSinceUpdate", timeSinceUpdate);
         strings->Add(text);
-        text = NiGetViewerString_6("iFrameCounter", frameCounter);
+        text = NiGetViewerString_8("iFrameCounter", frameCounter);
         strings->Add(text);
     }
     {

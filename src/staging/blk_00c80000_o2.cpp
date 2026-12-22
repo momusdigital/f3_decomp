@@ -192,11 +192,11 @@ void __cdecl _delete(void* ptr, unsigned int size);
 struct FUN_00c9af20_class
 {
     void bhkBlendController_Destructor();
-    void* bhkBlendController_ScalarDeletingDestructor(int flag);
+    void* bhkBlendController_ScalarDeletingDestructor_2(int flag);
 };
 // @fnv 0x00c9af20
 // name: inferred, medium confidence: bhkBlendController::ScalarDeletingDestructor
-void* FUN_00c9af20_class::bhkBlendController_ScalarDeletingDestructor(int aiFlags)
+void* FUN_00c9af20_class::bhkBlendController_ScalarDeletingDestructor_2(int aiFlags)
 {
     bhkBlendController_Destructor();
     if (aiFlags & 1)
@@ -449,12 +449,12 @@ struct FUN_00c9ae80_class
 {
     void* m_p0;
     void* m_p4;
-    void* __thiscall NiTArray_ScalarDeletingDestructor(unsigned char b);
+    void* __thiscall NiTArray_ScalarDeletingDestructor_18(unsigned char b);
 };
 // Sets m_p0 to DAT_010c6b04, frees m_p4 with NiFree, and if bit 0 of b is set deallocates this via g_memoryManager, returning this.
 // @fnv 0x00c9ae80
 // pdb: NiTArray<CombatGroup *,NiTMallocInterface<CombatGroup *> >::`scalar deleting destructor' | CombatManager.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall FUN_00c9ae80_class::NiTArray_ScalarDeletingDestructor(unsigned char abFree)
+void* __thiscall FUN_00c9ae80_class::NiTArray_ScalarDeletingDestructor_18(unsigned char abFree)
 {
     void* p = m_p4;
     m_p0 = &DAT_010c6b04;
@@ -663,7 +663,7 @@ struct DynCastHelper
     NiObject* __thiscall DynamicCast(unsigned int const* rtti);
 };
 
-int* __cdecl BSUtilities_GetObjectByName(int, int, int);
+int* __cdecl BSUtilities_GetObjectByName_2(int, int, int);
 
 struct StringHolder
 {
@@ -699,7 +699,7 @@ float GetFloatProperty(int aiObject, char const* apName)
         {
             {
                 StringHolder str(apName);
-                object = BSUtilities_GetObjectByName(aiObject, reinterpret_cast<int>(&str.p), 0);
+                object = BSUtilities_GetObjectByName_2(aiObject, reinterpret_cast<int>(&str.p), 0);
             }
 
             if (object == 0)
@@ -1198,14 +1198,14 @@ struct RefOwner
 {
     RefObject* item;
     RefNode* head;
-    void __thiscall NiPointer_OperatorAssign(int* param);
-    void __thiscall BSSimpleList_AddHead(int* param);
+    void __thiscall NiPointer_OperatorAssign_9(int* param);
+    void __thiscall BSSimpleList_AddHead_3(int* param);
 };
-// If *param is set, prepends a RefNode holding item to head (when item exists) and calls NiPointer_OperatorAssign(param).
+// If *param is set, prepends a RefNode holding item to head (when item exists) and calls NiPointer_OperatorAssign_9(param).
 // @fnv 0x00c80a30
 // pdb: BSSimpleList<NiPointer<ObstacleData> >::AddHead | NavMeshObstacleManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: item
-void RefOwner::BSSimpleList_AddHead(int* param)
+void RefOwner::BSSimpleList_AddHead_3(int* param)
 {
     if (*param)
     {
@@ -1215,10 +1215,10 @@ void RefOwner::BSSimpleList_AddHead(int* param)
             RefNode* node = memory ? new (memory) RefNode(item) : 0;
             node->next = head;
             head = node;
-            NiPointer_OperatorAssign(param);
+            NiPointer_OperatorAssign_9(param);
             return;
         }
-        NiPointer_OperatorAssign(param);
+        NiPointer_OperatorAssign_9(param);
     }
 }
 
@@ -4478,7 +4478,7 @@ struct S_00c89a30_Obj
     virtual void v53(S_00c89a30_Obj* o, int f);
     int unk04;
     S_00c89a30_Owner* unk08;
-    void bhkWorld_Add(S_00c89a30_Owner* owner);
+    void bhkWorld_Add_2(S_00c89a30_Owner* owner);
     bool bhkConstraint_Add(S_00c89a30_Obj* other);
 };
 // @f3 0x008fc120
@@ -8064,9 +8064,9 @@ unsigned char* __stdcall CallAndStoreResult(unsigned char* output, FUN_00c84900_
     return output;
 }
 
-char* __cdecl FUN_00a7d5e0(const char* prefix, const char* str);
-char* __cdecl NiGetViewerString_7(const char* prefix, unsigned int val);
-char* __cdecl NiGetViewerString(const char* prefix, bool val);
+char* __cdecl NiGetViewerString_12(const char* prefix, const char* str);
+char* __cdecl NiGetViewerString_9(const char* prefix, unsigned int val);
+char* __cdecl NiGetViewerString_3(const char* prefix, bool val);
 
 extern const char* kFilterLayers[];
 extern const char* kFilterParts[];
@@ -8120,14 +8120,14 @@ void HavokFilterInfo::AppendToViewerStrings(ViewerStrings* pkStrings)
     char acBuffer[128];
 
     sprintf_s(acBuffer, sizeof(acBuffer), "0x%08X", m_uFilterInfo);
-    AddString(pkStrings, FUN_00a7d5e0("COLFILTER", acBuffer));
+    AddString(pkStrings, NiGetViewerString_12("COLFILTER", acBuffer));
 
     sprintf_s(acBuffer, sizeof(acBuffer), "0x%X", GetGroup());
-    AddString(pkStrings, FUN_00a7d5e0("-GROUP", acBuffer));
+    AddString(pkStrings, NiGetViewerString_12("-GROUP", acBuffer));
 
-    AddString(pkStrings, FUN_00a7d5e0("-LAYER", kFilterLayers[GetLayer()]));
+    AddString(pkStrings, NiGetViewerString_12("-LAYER", kFilterLayers[GetLayer()]));
 
-    AddString(pkStrings, NiGetViewerString("-LINK", GetLink()));
+    AddString(pkStrings, NiGetViewerString_3("-LINK", GetLink()));
 
     if (GetLayer() == 8)
         goto LABEL_PART_STR;
@@ -8135,16 +8135,16 @@ void HavokFilterInfo::AppendToViewerStrings(ViewerStrings* pkStrings)
     {
     LABEL_PART_STR:
         const char* pszPart = kFilterParts[GetPart()];
-        AddString(pkStrings, FUN_00a7d5e0("-PART", pszPart));
+        AddString(pkStrings, NiGetViewerString_12("-PART", pszPart));
     }
     else if (GetLink())
     {
-        AddString(pkStrings, NiGetViewerString_7("-PART", GetPart()));
+        AddString(pkStrings, NiGetViewerString_9("-PART", GetPart()));
     }
 
-    AddString(pkStrings, NiGetViewerString("-NOCOL", GetNoCol()));
+    AddString(pkStrings, NiGetViewerString_3("-NOCOL", GetNoCol()));
 
-    AddString(pkStrings, NiGetViewerString("-SCALED", GetScaled()));
+    AddString(pkStrings, NiGetViewerString_3("-SCALED", GetScaled()));
 }
 
 struct FUN_00c84d50_arg
@@ -16520,12 +16520,12 @@ struct FUN_00c90030_Matrix
 
 struct FUN_00c90030_Transform
 {
-    void* __thiscall NiMatrix3_OperatorMultiply_2(void* a, void* b, void* c, void* d);
+    void* __thiscall NiMatrix3_OperatorMultiply(void* a, void* b, void* c, void* d);
 };
 
 struct FUN_00c90030_Result
 {
-    void* __thiscall NiMatrix3_OperatorMultiply_2();
+    void* __thiscall NiMatrix3_OperatorMultiply();
 };
 
 struct FUN_00c90030_Outer
@@ -16643,11 +16643,11 @@ void __thiscall FUN_00c90030_holder::bhkBlendCollisionObjectAddRotation_UpdateWo
     FUN_00c90030_Source* source = unk08;
     FUN_00c90030_Outer* outer = *reinterpret_cast<FUN_00c90030_Outer**>(reinterpret_cast<char*>(source) + 0x18);
 
-    void* result = outer->unk68.NiMatrix3_OperatorMultiply_2(&local24, reinterpret_cast<char*>(source) + 0x34, &local00, &matrixCopy);
+    void* result = outer->unk68.NiMatrix3_OperatorMultiply(&local24, reinterpret_cast<char*>(source) + 0x34, &local00, &matrixCopy);
 
     FUN_00c90030_Result* resultObject = reinterpret_cast<FUN_00c90030_Result*>(result);
 
-    void* matrix = resultObject->NiMatrix3_OperatorMultiply_2();
+    void* matrix = resultObject->NiMatrix3_OperatorMultiply();
 
     memcpy(reinterpret_cast<char*>(source) + 0x68, matrix, 9 * sizeof(int));
 }

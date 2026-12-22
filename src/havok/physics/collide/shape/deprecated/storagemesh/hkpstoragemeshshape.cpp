@@ -243,7 +243,7 @@ class hkReferencedObjectD4BC
     hkInt16 m_sReferenceCount;
 };
 
-class InitHkClass_hkContactPoint_3 : public hkReferencedObjectD4BC
+class InitHkClass_hkContactPoint_14 : public hkReferencedObjectD4BC
 {
   public:
     hkArrayD4BC<hkReal> m_kVertices;
@@ -253,12 +253,12 @@ class InitHkClass_hkContactPoint_3 : public hkReferencedObjectD4BC
     hkArrayD4BC<hkUint32> m_kMaterials;
     hkArrayD4BC<hkUint16> m_kMaterialIndices16;
 
-    virtual ~InitHkClass_hkContactPoint_3() throw();
+    virtual ~InitHkClass_hkContactPoint_14() throw();
 };
 
 // Destructor that releases the six hkArray members of the object via their own destructors.
 // @fnv 0x00d4bc00
-InitHkClass_hkContactPoint_3::~InitHkClass_hkContactPoint_3() throw()
+InitHkClass_hkContactPoint_14::~InitHkClass_hkContactPoint_14() throw()
 {}
 }  // namespace fnv_00d4bc00
 
@@ -285,19 +285,19 @@ struct hkMemoryRouterD4BD
 };
 extern "C" hkMemoryRouterD4BD& __cdecl FUN_00c85750();
 
-class InitHkClass_hkContactPoint_3
+class InitHkClass_hkContactPoint_14
 {
   public:
-    virtual ~InitHkClass_hkContactPoint_3() throw();
+    virtual ~InitHkClass_hkContactPoint_14() throw();
     hkUint16 m_usMemSizeAndFlags;
     hkInt16 m_sReferenceCount;
 
     static void operator delete(void* p) throw()
     {
-        FUN_00c85750().heap().ReleaseBlock(p, static_cast<InitHkClass_hkContactPoint_3*>(p)->m_usMemSizeAndFlags);
+        FUN_00c85750().heap().ReleaseBlock(p, static_cast<InitHkClass_hkContactPoint_14*>(p)->m_usMemSizeAndFlags);
     }
 
-    InitHkClass_hkContactPoint_3* DestroyAndFree(unsigned int uiFlags) throw();
+    InitHkClass_hkContactPoint_14* DestroyAndFree(unsigned int uiFlags) throw();
 };
 
 }  // namespace fnv_00d4bd30

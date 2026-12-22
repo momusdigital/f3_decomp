@@ -41,7 +41,7 @@ int __thiscall FUN_00d2f220_class::InitializeWithGlobal(int aiValue)
 }
 
 extern "C" void __cdecl hkpListAgent_createListBAgent();
-extern "C" void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_2();
+extern "C" void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_3();
 extern "C" void __cdecl QueryClosestPoints();
 extern "C" void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_4();
 
@@ -52,7 +52,7 @@ extern "C" void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_4();
 void __cdecl FUN_00d36bb0(void** p)
 {
     p[0] = (void*)&hkpListAgent_createListBAgent;
-    p[1] = (void*)&hkpSymmetricAgentLinearCast_staticGetPenetrations_2;
+    p[1] = (void*)&hkpSymmetricAgentLinearCast_staticGetPenetrations_3;
     p[2] = (void*)&QueryClosestPoints;
     p[3] = (void*)&hkpSymmetricAgentLinearCast_staticLinearCast_4;
     ((char*)p)[0x10] = 0;
@@ -98,8 +98,8 @@ void __cdecl hkpSphereTriangleAgent_initAgentFunc(void* apObject)
 
 void __cdecl CreateTargetAgent(void);
 void __cdecl QueryD3DCollector(void);
-void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_3(void);
-void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_5(void);
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_8(void);
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_6(void);
 
 // Fills the first four pointer slots of p with four function pointers and sets the bytes at offsets 0x10 and 0x11 to 1 and 0.
 // @fnv 0x00d3dc10
@@ -109,8 +109,8 @@ void hkpSphereTriangleAgent_initAgentFuncInverse(void* apObject)
 {
     ((void**)apObject)[0] = (void*)CreateTargetAgent;
     ((void**)apObject)[1] = (void*)QueryD3DCollector;
-    ((void**)apObject)[2] = (void*)hkpSymmetricAgentLinearCast_staticGetClosestPoints_3;
-    ((void**)apObject)[3] = (void*)hkpSymmetricAgentLinearCast_staticLinearCast_5;
+    ((void**)apObject)[2] = (void*)hkpSymmetricAgentLinearCast_staticGetClosestPoints_8;
+    ((void**)apObject)[3] = (void*)hkpSymmetricAgentLinearCast_staticLinearCast_6;
     ((unsigned char*)apObject)[0x10] = 1;
     ((unsigned char*)apObject)[0x11] = 0;
 }
@@ -162,7 +162,7 @@ struct Agent {
 };
 void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations();
 void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints();
-void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_2();
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast();
 void __cdecl hkpBvTreeAgent_staticGetPenetrations();
 void __cdecl hkpBvTreeAgent_staticGetClosestPoints();
 void __cdecl hkpMoppAgent_staticLinearCast_2();
@@ -171,7 +171,7 @@ void __cdecl CreateAgentForBodyPair();
 void __cdecl FUN_009ba5e0();
 void __cdecl FUN_009b59a0();
 void __cdecl FUN_009b70d0();
-void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast();
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_2();
 void __cdecl FUN_009b8200();
 void __cdecl hkpBvTreeAgent_staticGetPenetrations_2();
 void __cdecl FUN_009ba1b0();
@@ -186,7 +186,7 @@ void __cdecl hkpBvTreeAgent_registerAgent(Agent* pAgent)
     f.a = (void*)&FUN_009ba5e0;
     f.b = (void*)&FUN_009b59a0;
     f.c = (void*)&FUN_009b70d0;
-    f.d = (void*)&hkpSymmetricAgentLinearCast_staticLinearCast;
+    f.d = (void*)&hkpSymmetricAgentLinearCast_staticLinearCast_2;
     f.e = 1;
     f.f = 1;
     pAgent->hkpCollisionDispatcher_registerCollisionAgent(&f, 9, -1);
@@ -488,7 +488,7 @@ public:
 
 void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations();
 void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints();
-void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_2();
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast();
 void __cdecl hkpBvTreeAgent_staticGetPenetrations();
 void __cdecl hkpBvTreeAgent_staticGetClosestPoints();
 void __cdecl hkpMoppAgent_staticLinearCast_2();
@@ -499,7 +499,7 @@ void __cdecl CreateAgentForBodyPair();
 void __cdecl FUN_009ba5e0();
 void __cdecl FUN_009b59a0();
 void __cdecl FUN_009b70d0();
-void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_3();
+void __cdecl FUN_009b59e0();
 void __cdecl FUN_009b8200();
 void __cdecl hkpBvTreeAgent_staticGetPenetrations_2();
 void __cdecl FUN_009ba1b0();
@@ -515,7 +515,7 @@ void __cdecl hkpMoppAgent_registerAgent(D2F2C0Dispatcher* dispatcher)
         f.m_pCreateFunc = FUN_009ba5e0;
         f.m_pQueryPenetrationsFunc = FUN_009b59a0;
         f.m_getClosestPointsFunc = FUN_009b70d0;
-        f.m_pLinearCastFunc = hkpSymmetricAgentLinearCast_staticLinearCast_3;
+        f.m_pLinearCastFunc = FUN_009b59e0;
         f.m_bIsFlipped = true;
         f.m_bIsPredictive = false;
         dispatcher->registerCollisionAgent(f, 11, -1);
@@ -545,12 +545,12 @@ void __cdecl hkpMoppAgent_registerAgent(D2F2C0Dispatcher* dispatcher)
 
 struct CallTarget_00d2f760 { int hkpBvTreeAgent_updateShapeCollectionFilter(int, int, int, int); };
 struct SearchObject {
-    int hkpSymmetricAgentLinearCast_updateShapeCollectionFilter(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
+    int hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_2(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3);
 };
 // @fnv 0x00d2f3d0
 // pdb: hkpSymmetricAgentLinearCast<hkpMoppAgent>::updateShapeCollectionFilter | hkpMoppAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, constraintOwner
-int SearchObject::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
+int SearchObject::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_2(unsigned int arg0, unsigned int arg1, unsigned int arg2, unsigned int arg3)
 {
     unsigned int uiResult = (unsigned int)((CallTarget_00d2f760*)this)->hkpBvTreeAgent_updateShapeCollectionFilter((int)arg1, (int)arg0, (int)arg2, (int)arg3);
     return (int)uiResult;
@@ -577,13 +577,13 @@ extern float DAT_0104da48;
 extern unsigned char DAT_010ce7fc;
 struct FnvCpu_FUN_00d31730_CpuObject {
     void hkpBvTreeAgent_getClosestPoints(void*, void*, unsigned int, FnvCpu_FUN_00d31730_CpuCallData*);
-    void hkpSymmetricAgentLinearCast_getClosestPoints(void*, void*, unsigned int, unsigned int);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_2(void*, void*, unsigned int, unsigned int);
 };
 // Builds a call data struct from the arguments and DAT globals, then forwards it to hkpBvTreeAgent_getClosestPoints with second and first swapped.
 // @fnv 0x00d31730
 // pdb: hkpSymmetricAgentLinearCast<hkpMoppAgent>::getClosestPoints | hkpMoppAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void FnvCpu_FUN_00d31730_CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints(void* first, void* second, unsigned int third, unsigned int fourth)
+void FnvCpu_FUN_00d31730_CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints_2(void* first, void* second, unsigned int third, unsigned int fourth)
 {
     FnvCpu_FUN_00d31730_CpuCallData data;
     data.value = fourth;
@@ -709,13 +709,13 @@ void* __cdecl hkpListAgent_createListAAgent(int a1, int a2, int a3, int a4)
 
 struct FUN_00d36cc0_Obj {
     void __thiscall hkpListAgent_updateShapeCollectionFilter(int a1, int a2, int a3, int a4);
-    void __thiscall hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_3(int param_1, int param_2, int param_3, int param_4);
+    void __thiscall hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_4(int param_1, int param_2, int param_3, int param_4);
 };
 
 // @fnv 0x00d36cc0
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpSymmetricAgentLinearCast<class hkpListAgent>::updateShapeCollectionFilter | hkpListAgent.obj | tesv_win, caller_sim, low
-void __thiscall FUN_00d36cc0_Obj::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_3(int param_1, int param_2, int param_3, int param_4) {
+void __thiscall FUN_00d36cc0_Obj::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_4(int param_1, int param_2, int param_3, int param_4) {
     this->hkpListAgent_updateShapeCollectionFilter(param_2, param_1, param_3, param_4);
 }
 
@@ -724,13 +724,13 @@ extern float DAT_0104da48;
 extern unsigned char DAT_010ce7fc;
 struct FnvCpu_FUN_00d36ce0_CpuObject {
     void hkpListAgent_getClosestPoints(void*, void*, unsigned int, FnvCpu_FUN_00d36ce0_CpuCallData*);
-    void hkpSymmetricAgentLinearCast_getClosestPoints_2(void*, void*, unsigned int, unsigned int);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_3(void*, void*, unsigned int, unsigned int);
 };
 // Builds a call-data struct from fourth, DAT_0104da48 and DAT_010ce7fc, then forwards second, first and third to hkpListAgent_getClosestPoints.
 // @fnv 0x00d36ce0
 // pdb: hkpSymmetricAgentLinearCast<hkpListAgent>::getClosestPoints | hkpListAgent.obj | fnv360_0822_retail, objrun, high
 // pdb params: bodyA, bodyB, input, collector
-void FnvCpu_FUN_00d36ce0_CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints_2(void* first, void* second, unsigned int third, unsigned int fourth)
+void FnvCpu_FUN_00d36ce0_CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints_3(void* first, void* second, unsigned int third, unsigned int fourth)
 {
     FnvCpu_FUN_00d36ce0_CpuCallData data;
     data.value = fourth;
@@ -774,14 +774,14 @@ public:
 class D37B90Agent {
 public:
     void hkpMultiRayConvexAgent_getClosestPoints(void* pkA, void* pkB, void* pkInput, D37B90Collector* pkCollector);
-    void hkpSymmetricAgentLinearCast_getClosestPoints_3(void* pkA, void* pkB, void* pkInput, int iFilter);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_4(void* pkA, void* pkB, void* pkInput, int iFilter);
 };
 
 // Constructs a D37B90Collector with iFilter and runs hkpMultiRayConvexAgent_getClosestPoints with pkB, pkA, pkInput and the collector.
 // @fnv 0x00d37b90
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>::getClosestPoints | hkpMultiRayConvexAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void D37B90Agent::hkpSymmetricAgentLinearCast_getClosestPoints_3(void* pkA, void* pkB, void* pkInput, int iFilter)
+void D37B90Agent::hkpSymmetricAgentLinearCast_getClosestPoints_4(void* pkA, void* pkB, void* pkInput, int iFilter)
 {
     D37B90Collector kCollector(iFilter);
     hkpMultiRayConvexAgent_getClosestPoints(pkB, pkA, pkInput, &kCollector);
@@ -906,13 +906,13 @@ extern float DAT_0104da48;
 extern unsigned char DAT_010ce7fc;
 struct FnvCpu_FUN_00d3f480_CpuObject {
     void hkpSphereCapsuleAgent_getClosestPoints(void*, void*, unsigned int, FnvCpu_FUN_00d3f480_CpuCallData*);
-    void hkpSymmetricAgentLinearCast_getClosestPoints_4(void*, void*, unsigned int, unsigned int);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_9(void*, void*, unsigned int, unsigned int);
 };
 // Builds a call-data record from the fourth argument, a global float and a global byte, then forwards it with the other arguments to hkpSphereCapsuleAgent_getClosestPoints.
 // @fnv 0x00d3f480
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereCapsuleAgent>::getClosestPoints | hkpSphereCapsuleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void FnvCpu_FUN_00d3f480_CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints_4(void* first, void* second, unsigned int third, unsigned int fourth)
+void FnvCpu_FUN_00d3f480_CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints_9(void* first, void* second, unsigned int third, unsigned int fourth)
 {
     FnvCpu_FUN_00d3f480_CpuCallData data;
     data.value = fourth;
@@ -936,7 +936,7 @@ void* __cdecl hkpSphereCapsuleAgent_staticGetClosestPoints(void* a, void* b, voi
 // @fnv 0x00d3f4c0
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereCapsuleAgent>::staticGetClosestPoints | hkpSphereCapsuleAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void* __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_4(void* a, void* b, void* c, int iValue)
+void* __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_9(void* a, void* b, void* c, int iValue)
 {
     S_00d3f4c0_Obj obj(iValue);
     return hkpSphereCapsuleAgent_staticGetClosestPoints(b, a, c, &obj);
@@ -1139,13 +1139,13 @@ extern int DAT_010ce81c;
 struct SpawnedBuf { void* m_iWordAt00; unsigned char m_iWordAt04; int m_8; };
 struct Wrapper {
     void hkpMultiRayConvexAgent_getPenetrations(int,int,int,SpawnedBuf*);
-    void hkpSymmetricAgentLinearCast_getPenetrations_5(int a,int b,int c,int d);
+    void hkpSymmetricAgentLinearCast_getPenetrations_6(int a,int b,int c,int d);
 };
 // Builds a SpawnedBuf pointing at DAT_010ce81c with the given value and passes it to hkpMultiRayConvexAgent_getPenetrations along with b, a and c.
 // @fnv 0x00d37bd0
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>::getPenetrations | hkpMultiRayConvexAgent.obj | fnv360_0822_debug, objrun, high
 // pdb params: bodyA, bodyB, input, collector
-void Wrapper::hkpSymmetricAgentLinearCast_getPenetrations_5(int a,int b,int c,int d) {
+void Wrapper::hkpSymmetricAgentLinearCast_getPenetrations_6(int a,int b,int c,int d) {
     SpawnedBuf s;
     s.m_8=d; s.m_iWordAt04=0; s.m_iWordAt00=&DAT_010ce81c;
     hkpMultiRayConvexAgent_getPenetrations(b,a,c,&s);
@@ -1159,8 +1159,8 @@ void FUN_00d3d8c0();
 void hkpIterativeLinearCastAgent_staticLinearCast();
 void CreateTargetAgent();
 void QueryD3DCollector();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints_3();
-void hkpSymmetricAgentLinearCast_staticLinearCast_5();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_8();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 
 struct AgentFuncsD3D {
     AgentFuncsD3D() : m_bA(false), m_bB(false) {}
@@ -1187,8 +1187,8 @@ static void InitFuncsA(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateTargetAgent;
     pkFuncs->m_pfnB = QueryD3DCollector;
-    pkFuncs->m_pfnC = hkpSymmetricAgentLinearCast_staticGetClosestPoints_3;
-    pkFuncs->m_pfnD = hkpSymmetricAgentLinearCast_staticLinearCast_5;
+    pkFuncs->m_pfnC = hkpSymmetricAgentLinearCast_staticGetClosestPoints_8;
+    pkFuncs->m_pfnD = hkpSymmetricAgentLinearCast_staticLinearCast_6;
     pkFuncs->m_bA = true;
     pkFuncs->m_bB = false;
 }
@@ -1671,11 +1671,11 @@ struct FUN_00d34aa0_Obj {
     virtual void vf1C();
 
     void __thiscall hkpConvexListAgent_updateShapeCollectionFilter(int a, int b, int c, int d);
-    virtual void __thiscall hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_2(int a, int b, int c, int d);
+    virtual void __thiscall hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_3(int a, int b, int c, int d);
 };
 // @fnv 0x00d34aa0
 // pdb: hkpSymmetricAgentLinearCast<class hkpConvexListAgent>::updateShapeCollectionFilter | hkpConvexListAgent.obj | tesv_win, vtable_prefix, medium
-void __thiscall FUN_00d34aa0_Obj::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_2(int param_1, int param_2, int param_3, int param_4)
+void __thiscall FUN_00d34aa0_Obj::hkpSymmetricAgentLinearCast_updateShapeCollectionFilter_3(int param_1, int param_2, int param_3, int param_4)
 {
     hkpConvexListAgent_updateShapeCollectionFilter(param_2, param_1, param_3, param_4);
 }
@@ -1733,8 +1733,8 @@ void FUN_00d3d8c0();
 void hkpIterativeLinearCastAgent_staticLinearCast();
 void CreateTargetAgent();
 void QueryD3DCollector();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints_3();
-void hkpSymmetricAgentLinearCast_staticLinearCast_5();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_8();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 struct FUN_00d390a0_Leaf {
     char unk00[0x20];
 };
@@ -1927,7 +1927,7 @@ extern "C" void __cdecl hkpConvexListAgent_staticGetClosestPoints(int first, int
 // @fnv 0x00d34970
 // pdb: hkpSymmetricAgentLinearCast<hkpConvexListAgent>::staticGetClosestPoints | hkpConvexListAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_2(int arg0, int arg1, int arg2, int aiOption) {
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_3(int arg0, int arg1, int arg2, int aiOption) {
     D34970Context context;
     context.pointer = &DAT_010ce7fc;
     context.maxDistance = DAT_0104da48;
@@ -1945,14 +1945,14 @@ struct D34ac0Struct {
 
 struct FUN_00d33c80_class {
     void hkpConvexListAgent_getPenetrations(void* a, void* b, void* c, void* d);
-    void hkpSymmetricAgentLinearCast_getPenetrations_3(void* a, void* b, void* c, void* d);
+    void hkpSymmetricAgentLinearCast_getPenetrations_4(void* a, void* b, void* c, void* d);
 };
 
 // Builds a local struct holding &DAT_010ce81c, 0 and d, then calls hkpConvexListAgent_getPenetrations with b, a, c and a pointer to the struct.
 // @fnv 0x00d34ac0
 // pdb: hkpSymmetricAgentLinearCast<hkpConvexListAgent>::getPenetrations | hkpConvexListAgent.obj | fnv360_0822_retail, vtable_prefix, high
 // pdb params: bodyA, bodyB, input, collector
-void FUN_00d33c80_class::hkpSymmetricAgentLinearCast_getPenetrations_3(void* a, void* b, void* c, void* d)
+void FUN_00d33c80_class::hkpSymmetricAgentLinearCast_getPenetrations_4(void* a, void* b, void* c, void* d)
 {
     D34ac0Struct s;
     s.g = d;
@@ -2480,7 +2480,7 @@ typedef void (__cdecl *Fn)(int, int, Src*, Q*, Q*);
 // @f3 0x009b59e0
 // pdb: hkpSymmetricAgentLinearCast<hkpMoppAgent>::staticLinearCast | hkpMoppBvTreeStreamAgent.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_2(int a, int b, Src* apSrc, int d, int e)
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast(int a, int b, Src* apSrc, int d, int e)
 {
     __declspec(align(16)) Src copy = *apSrc;
     *(float*)&copy.v.x = -*(float*)&apSrc->v.x;
@@ -2512,13 +2512,13 @@ struct CallbackState {
 };
 struct Holder {
     void hkpBvTreeAgent_getPenetrations(int a, int b, int c, CallbackState* s);
-    void hkpSymmetricAgentLinearCast_getPenetrations(int a, int b, int c, int d);
+    void hkpSymmetricAgentLinearCast_getPenetrations_2(int a, int b, int c, int d);
 };
 // Fills a CallbackState with d, a zero flag, and a pointer to DAT_010ce81c, then calls hkpBvTreeAgent_getPenetrations with b, a, c, and the state.
 // @fnv 0x00d2f3f0
 // pdb: hkpSymmetricAgentLinearCast<hkpMoppAgent>::getPenetrations | hkpMoppAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void Holder::hkpSymmetricAgentLinearCast_getPenetrations(int a, int b, int c, int aiValue)
+void Holder::hkpSymmetricAgentLinearCast_getPenetrations_2(int a, int b, int c, int aiValue)
 {
     CallbackState s;
     s.m_iValue = aiValue;
@@ -2673,14 +2673,14 @@ struct FUN_00d32970_Collector {
 
 struct FUN_00d32970_Agent {
     void hkpHeightFieldAgent_getPenetrations(void* a, void* b, void* c, FUN_00d32970_Collector* collector);
-    void hkpSymmetricAgentLinearCast_getPenetrations_2(void* a1, void* a2, void* a3, unsigned int a4);
+    void hkpSymmetricAgentLinearCast_getPenetrations_3(void* a1, void* a2, void* a3, unsigned int a4);
 };
 
 // Initialises a Collector with a4 and passes it to hkpHeightFieldAgent_getPenetrations with a2, a1 and a3.
 // @fnv 0x00d32970
 // pdb: hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::getPenetrations | hkpHeightFieldAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void FUN_00d32970_Agent::hkpSymmetricAgentLinearCast_getPenetrations_2(void* a1, void* a2, void* a3, unsigned int uiValue)
+void FUN_00d32970_Agent::hkpSymmetricAgentLinearCast_getPenetrations_3(void* a1, void* a2, void* a3, unsigned int uiValue)
 {
     FUN_00d32970_Collector collector;
     collector.value = uiValue;
@@ -3048,14 +3048,14 @@ public:
 };
 template<class Agent> class hkpSymmetricAgent : public Agent {
 public:
-    void hkpSymmetricAgentLinearCast_getPenetrations_4(const hkpCdBody&, const hkpCdBody&,
+    void hkpSymmetricAgentLinearCast_getPenetrations_5(const hkpCdBody&, const hkpCdBody&,
                      const CollisionAgentContext&, hkpCdBodyPairCollector&);
 };
 // Swaps the two hkpCdBody arguments and forwards them to hkpListAgent::hkpListAgent_getPenetrations via a hkpSymmetricAgentFlipBodyCollector.
 // @fnv 0x00d36d20
 // pdb: hkpSymmetricAgentLinearCast<hkpListAgent>::getPenetrations | hkpListAgent.obj | fnv360_0822_retail, objrun, high
 // pdb params: bodyA, bodyB, input, collector
-template<> void hkpSymmetricAgent<hkpListAgent>::hkpSymmetricAgentLinearCast_getPenetrations_4(
+template<> void hkpSymmetricAgent<hkpListAgent>::hkpSymmetricAgentLinearCast_getPenetrations_5(
     const hkpCdBody& a, const hkpCdBody& b,
     const CollisionAgentContext& input, hkpCdBodyPairCollector& output)
 {
@@ -3272,7 +3272,7 @@ __declspec(noinline) void __cdecl hkpListAgent_initAgentFunc(void* apObject);
 __declspec(noinline) void __cdecl FUN_00d36bb0(CollisionAgentFunctionTable* f)
 {
     f->a = (void*)(void (__cdecl*)())&hkpListAgent_createListBAgent;
-    f->b = (void*)&hkpSymmetricAgentLinearCast_staticGetPenetrations_2;
+    f->b = (void*)&hkpSymmetricAgentLinearCast_staticGetPenetrations_3;
     f->c = (void*)(void (__cdecl*)())&QueryClosestPoints;
     f->d = (void*)&hkpSymmetricAgentLinearCast_staticLinearCast_4;
     f->e = 0;

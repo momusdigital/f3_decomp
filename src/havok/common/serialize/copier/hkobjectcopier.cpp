@@ -529,7 +529,7 @@ struct DiagnosticWriter {
     int unk04;                                             // +4
     void* p;                                               // +8
     void FUN_00cb1600(void* buf, int size);                // (this,buf,size), ret 8
-    void hkOstream_OperatorShiftLeft_2(const char* msg);                    // (this,msg), ret 4
+    void hkOstream_OperatorShiftLeft_3(const char* msg);                    // (this,msg), ret 4
     void FUN_00cc00e0();                                   // (this), ret
 };
 
@@ -571,7 +571,7 @@ fail:
         unsigned int buf[128];
         DiagnosticWriter w;
         w.FUN_00cb1600(buf, 0x200);
-        w.hkOstream_OperatorShiftLeft_2(str_010ea3e4);
+        w.hkOstream_OperatorShiftLeft_3(str_010ea3e4);
         DAT_01268360->v3(3, 0x747e1e03u, (char*)buf, str_010ea3c8, 0xfb);
         w.FUN_00cc00e0();
         return;
@@ -663,7 +663,7 @@ struct DiagnosticWriterOrig {
     int unk04;
     void* p;
     void FUN_00cb1600(void* buf, int size);
-    DiagnosticWriterOrig* hkOstream_OperatorShiftLeft_2(const void* msg);
+    DiagnosticWriterOrig* hkOstream_OperatorShiftLeft_3(const void* msg);
     void FUN_00cc00e0();
 };
 static DiagnosticWriterOrig& wch(DiagnosticWriter& w) { return *(DiagnosticWriterOrig*)&w; }
@@ -699,7 +699,7 @@ static void writePodArray(Target* obj, unsigned int type, unsigned int size, uns
         unsigned int storage[128];
         DiagnosticWriter w;
         w.FUN_00cb1600(storage, sizeof(storage));
-        w.hkOstream_OperatorShiftLeft_2((const char*)str_010ea3e4);
+        w.hkOstream_OperatorShiftLeft_3((const char*)str_010ea3e4);
         if (DAT_01268360->v3(3, 0x747e1e03, (char*)storage, (const char*)&DAT_010ea3c8, 0xfb)) __debugbreak();
         w.FUN_00cc00e0();
         return;
@@ -834,11 +834,11 @@ int Host::hkObjectCopier_saveBody_2(StreamObj* apSourceStream, StreamObj* apLook
                     } else {
                         
                         scratch.missing.FUN_00cb1600(storage, 0x200);
-                        wch(scratch.missing).hkOstream_OperatorShiftLeft_2((const void*)&DAT_010ea47c)
-                          ->hkOstream_OperatorShiftLeft_2((const void*)apLookupStream->FUN_00d46d40())
-                          ->hkOstream_OperatorShiftLeft_2((const void*)&DAT_010ea4ac)
-                          ->hkOstream_OperatorShiftLeft_2((const void*)nb->getName())
-                          ->hkOstream_OperatorShiftLeft_2((const void*)&DAT_01044c28);
+                        wch(scratch.missing).hkOstream_OperatorShiftLeft_3((const void*)&DAT_010ea47c)
+                          ->hkOstream_OperatorShiftLeft_3((const void*)apLookupStream->FUN_00d46d40())
+                          ->hkOstream_OperatorShiftLeft_3((const void*)&DAT_010ea4ac)
+                          ->hkOstream_OperatorShiftLeft_3((const void*)nb->getName())
+                          ->hkOstream_OperatorShiftLeft_3((const void*)&DAT_01044c28);
                         DAT_01268360->v3(1, 0xabba5a55, (char*)storage, (const char*)&DAT_010ea3c8, 0x1b8);
                         scratch.missing.FUN_00cc00e0();
                         ebpInt = 0;
@@ -941,7 +941,7 @@ int Host::hkObjectCopier_saveBody_2(StreamObj* apSourceStream, StreamObj* apLook
             case 22: default: {
                 
                         scratch.bad.FUN_00cb1600(storage, 0x200);
-                scratch.bad.hkOstream_OperatorShiftLeft_2((const char*)&DAT_010ea448);
+                scratch.bad.hkOstream_OperatorShiftLeft_3((const char*)&DAT_010ea448);
                 int iResult = DAT_01268360->v3(3, 0x641e3e03, (char*)storage, (const char*)&DAT_010ea3c8, 0x225);
                 if (iResult) __debugbreak();
                 scratch.bad.FUN_00cc00e0();

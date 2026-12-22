@@ -325,7 +325,7 @@ struct Elem24AP
     int unk10;
     int unk14;
 };
-void __cdecl std_fill_9(Elem24AP* first, Elem24AP* last, const Elem24AP& value)
+void __cdecl std_fill_11(Elem24AP* first, Elem24AP* last, const Elem24AP& value)
 {
     for (; first != last; ++first)
         *first = value;
@@ -1300,7 +1300,7 @@ inline CopyEntryFO3* backward_loop(CopyEntryFO3* first, CopyEntryFO3* last, Copy
         (--dest)->FUN_00bbe9c0(*--last);
     return dest;
 }
-CopyEntryFO3* __cdecl std__Copy_backward_opt(CopyEntryFO3* first, CopyEntryFO3* last, CopyEntryFO3* dest, IterTag, NonScalarTag, RangeTag)
+CopyEntryFO3* __cdecl std__Copy_backward_opt_3(CopyEntryFO3* first, CopyEntryFO3* last, CopyEntryFO3* dest, IterTag, NonScalarTag, RangeTag)
 {
     int count = last - first;
     CopyEntryFO3* result = dest - count;
@@ -3535,10 +3535,10 @@ struct QWString {
     wchar_t* pString;
     unsigned short sLen;
     unsigned short sMaxLen;
-    bool BSStringT_Set_2(const wchar_t* text, unsigned int length);
+    bool BSStringT_Set_3(const wchar_t* text, unsigned int length);
 };
 
-bool QWString::BSStringT_Set_2(const wchar_t* text, unsigned int length)
+bool QWString::BSStringT_Set_3(const wchar_t* text, unsigned int length)
 {
     unsigned int len = text ? (unsigned int)wcslen(text) : 0;
     unsigned int maxLen = len > length ? len : length;
@@ -4702,7 +4702,7 @@ struct MsgStack_00ae5a50
     unsigned int hashSize;
     AudioMapNode_00ae5a50** buckets;
     unsigned int count;
-    inline void NiTMapBase_SetAt_4(int key, Msg_00ae5a50* value)
+    inline void NiTMapBase_SetAt_11(int key, Msg_00ae5a50* value)
     {
         unsigned int hash = Hash(key);
         AudioMapNode_00ae5a50* node = buckets[hash];
@@ -4835,7 +4835,7 @@ R_00ae5a50 Mgr_00ae5a50::BSAudioManager_GetSoundHandleByFilename(char* apName, i
     EnterCriticalSection(&this->m_cs);
     Msg_00ae5a50* local12 = 0;
     local12 = new Msg_00ae5a50(iID4);
-    this->stack.NiTMapBase_SetAt_4(iID4, local12);
+    this->stack.NiTMapBase_SetAt_11(iID4, local12);
     LeaveCriticalSection(&this->m_cs);
     int iResult3 = 0;
     int iOut5 = 0;
@@ -5314,13 +5314,13 @@ struct PointerMap
     unsigned int hashSize;
     PointerMapNode** buckets;
     unsigned int count;
-    void NiTMapBase_SetAt(unsigned int, NiPointer<MapRefObject>);
+    void NiTMapBase_SetAt_12(unsigned int, NiPointer<MapRefObject>);
 };
 // Looks up key in the hash bucket; if found, replaces its value, otherwise allocates a new node, assigns key/value, links it into the bucket and increments count.
 // @fnv 0x00b582b0
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,int,NiPointer<NiAVObject> >::SetAt | BSAudioManager.obj | fnv360_0721_beta, objrun_prop, low
 // pdb params: key, val
-void PointerMap::NiTMapBase_SetAt(unsigned int key, NiPointer<MapRefObject> value)
+void PointerMap::NiTMapBase_SetAt_12(unsigned int key, NiPointer<MapRefObject> value)
 {
     unsigned int hash = Hash(key);
     PointerMapNode* node = buckets[hash];
@@ -6087,9 +6087,9 @@ struct ResizeVectorC10 {
         if (first>p) FUN_00c01e8b();
         return ResizeIteratorC10(this,p);
     }
-    void std_vector__Insert_n_2(ResizeIteratorC10 p,unsigned n,const ResizeElementC10* value);
+    void std_vector__Insert_n_14(ResizeIteratorC10 p,unsigned n,const ResizeElementC10* value);
     ResizeIteratorC10 FUN_00bb5520(ResizeIteratorC10 first,ResizeIteratorC10 last);
-    void std_vector_resize_2(unsigned n,ResizeElementC10 value);
+    void std_vector_resize_6(unsigned n,ResizeElementC10 value);
 };
 __forceinline ResizeIteratorC10 ResizeIteratorC10::operator+(unsigned n) const {
     ResizeIteratorC10 result=*this;
@@ -6097,11 +6097,11 @@ __forceinline ResizeIteratorC10 ResizeIteratorC10::operator+(unsigned n) const {
     if(result.position>owner->last || result.position<owner->first) FUN_00c01e8b();
     return result;
 }
-void ResizeVectorC10::std_vector_resize_2(unsigned n,ResizeElementC10 value) {
+void ResizeVectorC10::std_vector_resize_6(unsigned n,ResizeElementC10 value) {
     if(size()<n) {
         unsigned old=size();
         ResizeIteratorC10 ending=end();
-        std_vector__Insert_n_2(ending,n-old,&value);
+        std_vector__Insert_n_14(ending,n-old,&value);
     } else if(first && n<size()) {
         ResizeIteratorC10 ending=end();
         ResizeIteratorC10 starting=begin()+n;
@@ -8996,16 +8996,16 @@ struct Elem {
 };
 
 struct Vec : std::vector<Elem> {
-    void std_vector__Insert_n(iterator where, size_type count, const Elem& val);
+    void std_vector__Insert_n_13(iterator where, size_type count, const Elem& val);
     iterator FUN_00bbffa0(iterator from, iterator to);
-    void std_vector_resize(size_type newSize, Elem val);
+    void std_vector_resize_5(size_type newSize, Elem val);
     void Erase(iterator a, iterator b) { FUN_00bbffa0(a, b); }
 };
 
-void Vec::std_vector_resize(size_type newSize, Elem val)
+void Vec::std_vector_resize_5(size_type newSize, Elem val)
 {
     if (size() < newSize)
-        std_vector__Insert_n(end(), newSize - size(), val);
+        std_vector__Insert_n_13(end(), newSize - size(), val);
     else if (newSize < size())
         Erase(begin() + newSize, end());
 }
@@ -9014,7 +9014,7 @@ void Vec::std_vector_resize(size_type newSize, Elem val)
 }   // namespace f3m_00bc1270
 
 // @f3 0x00bde000
-// Proposed name (inferred, low confidence): std::vector<char>::_Insert_n
+// name: inferred, medium confidence (two separate readings agree): std::vector<char>::_Insert_n
 #include <string.h>
 namespace nbde000 {
 class Heap
@@ -9047,9 +9047,9 @@ struct CharVector
             memmove_s(dest, n, from, n);
         return result;
     }
-    void FUN_00bde000(Iter where, unsigned int count, const char& val);
+    void std_vector__Insert_n_17(Iter where, unsigned int count, const char& val);
 };
-void CharVector::FUN_00bde000(Iter where, unsigned int count, const char& val)
+void CharVector::std_vector__Insert_n_17(Iter where, unsigned int count, const char& val)
 {
     char tmp = val;
     unsigned int cap = capacity();
@@ -9746,15 +9746,15 @@ struct Vec {
     unsigned capacity() const { return first == 0 ? 0 : end - first; }
     unsigned FUN_00ba1940() const;
     void FUN_00bc0040();
-    Elem* std_vector__Ucopy(Elem*, Elem*, Elem*);
+    Elem* std_vector__Ucopy_9(Elem*, Elem*, Elem*);
     bool FUN_00bbe940(unsigned);
     void std_vector__Destroy_5(Elem*, Elem*);
-    Vec& std_vector_OperatorAssign_2(const Vec& r);
+    Vec& std_vector_OperatorAssign_10(const Vec& r);
 };
 
 unsigned Vec::FUN_00ba1940() const { return first == 0 ? 0 : last - first; }
 
-Vec& Vec::std_vector_OperatorAssign_2(const Vec& r)
+Vec& Vec::std_vector_OperatorAssign_10(const Vec& r)
 {
     if (this != &r) {
         if (r.size() == 0)
@@ -9767,14 +9767,14 @@ Vec& Vec::std_vector_OperatorAssign_2(const Vec& r)
         } else if (r.size() <= capacity()) {
             Elem* p = r.first + FUN_00ba1940();
             FUN_00bbf9e0(r.first, p, first);
-            last = std_vector__Ucopy(p, r.last, last);
+            last = std_vector__Ucopy_9(p, r.last, last);
         } else {
             if (first != 0) {
                 std_vector__Destroy_5(first, last);
                 FUN_00401010(first);
             }
             if (FUN_00bbe940(r.FUN_00ba1940()))
-                last = std_vector__Ucopy(r.first, r.last, first);
+                last = std_vector__Ucopy_9(r.first, r.last, first);
         }
     }
     return *this;
@@ -9933,7 +9933,7 @@ struct Point24 {
 };
 
 struct ControlPoints {
-    const Point24& std_vector_OperatorIndex(int index);
+    const Point24& std_vector_OperatorIndex_2(int index);
 };
 
 struct Spline {
@@ -9962,8 +9962,8 @@ Point24 Spline::CIdvBezierSpline_EvaluateRawPoint(float t)
                 result = points[k];
                 done = true;
             } else if (k <= t && t < k + 1) {
-                result = FUN_00bc1e80(controls.std_vector_OperatorIndex(3 * k), controls.std_vector_OperatorIndex(3 * k + 1),
-                                      controls.std_vector_OperatorIndex(3 * k + 2), controls.std_vector_OperatorIndex(3 * k + 3), frac);
+                result = FUN_00bc1e80(controls.std_vector_OperatorIndex_2(3 * k), controls.std_vector_OperatorIndex_2(3 * k + 1),
+                                      controls.std_vector_OperatorIndex_2(3 * k + 2), controls.std_vector_OperatorIndex_2(3 * k + 3), frac);
                 done = true;
             }
         }
@@ -10044,7 +10044,7 @@ struct LeafRecord {
 };
 struct LeafArray : std::vector<LeafRecord> {
  iterator FUN_00bbffa0(iterator first,iterator last);
- void std_vector_resize(unsigned count,LeafRecord value);
+ void std_vector_resize_5(unsigned count,LeafRecord value);
 };
 struct LeafReader {
  unsigned position; std::vector<unsigned char> bytes;
@@ -10073,7 +10073,7 @@ void LeafInfo::SIdvLeafInfo_Parse(LeafReader* reader) {
     reader->CTreeFileAccess_ParseInt();
     int count=reader->CTreeFileAccess_ParseInt();
     leaves.FUN_00bbffa0(leaves.begin(),leaves.end());
-    leaves.std_vector_resize(count,LeafRecord());
+    leaves.std_vector_resize_5(count,LeafRecord());
     for(int i=0;i<count;++i) {
      LeafRecord record;
      reader->CTreeFileAccess_ParseInt();
@@ -10145,18 +10145,18 @@ struct Vec {
     }
     Iter begin() { return mk(first); }
     Iter end() { return mk(last); }
-    void std_vector__Insert_n_4(Iter where, unsigned int count, const Elem& val);
+    void std_vector__Insert_n_16(Iter where, unsigned int count, const Elem& val);
     Iter FUN_00bdd740(Iter a, Iter b);
-    void std_vector_resize_3(unsigned int n, Elem val);
+    void std_vector_resize_7(unsigned int n, Elem val);
 };
 inline Iter add(Iter it, int n) {
     if (it.ptr + n > it.cont->last || it.ptr + n < it.cont->first) FUN_00c01e8b();
     it.ptr += n; return it;
 }
-void Vec::std_vector_resize_3(unsigned int n, Elem val)
+void Vec::std_vector_resize_7(unsigned int n, Elem val)
 {
     if (size() < n)
-        std_vector__Insert_n_4(end(), n - size(), val);
+        std_vector__Insert_n_16(end(), n - size(), val);
     else if (n < size()) {
         Iter e = end();
         Iter b = add(begin(), n);
@@ -11466,7 +11466,7 @@ struct VecBC6410 {
 
     unsigned int size() const { return first == 0 ? 0 : last - first; }
     Iter8 begin() { return Iter8(first, this); }
-    void std_vector__Insert_n_3(Iter8 where, unsigned int count, const Elem8& value);
+    void std_vector__Insert_n_15(Iter8 where, unsigned int count, const Elem8& value);
     Iter8 FUN_00bc6410(Iter8 where, const Elem8& value);
 };
 
@@ -11491,7 +11491,7 @@ Iter8& Iter8::operator+=(int off)
 Iter8 VecBC6410::FUN_00bc6410(Iter8 where, const Elem8& value)
 {
     unsigned int off = size() == 0 ? 0 : where - begin();
-    std_vector__Insert_n_3(where, 1, value);
+    std_vector__Insert_n_15(where, 1, value);
     return begin() + off;
 }
 }   // namespace f3m_00bc6410
@@ -11654,11 +11654,11 @@ namespace f3m_00bdf110 {
 namespace f3m_00bdf110 {
 struct Elem6 { unsigned short a, b, c; };
 struct V : std::vector<Elem6> {
-    void std_vector_resize_6(size_type n, Elem6 v);
+    void std_vector_resize_10(size_type n, Elem6 v);
 };
 // pdb: std::vector<FR2Vect3TC<short>,std::allocator<FR2Vect3TC<short> > >::resize | EgmFileIO.obj | fnv360_1110_retail, call_gap, low
 // pdb params: _Newsize
-void V::std_vector_resize_6(size_type n, Elem6 v)
+void V::std_vector_resize_10(size_type n, Elem6 v)
 {
     if (size() < n)
         _Insert_n(end(), n - size(), v);
@@ -11835,7 +11835,7 @@ struct Alloc {
     void construct(Elem24* ptr, const Elem24& value) { Construct(ptr, value); }
 };
 
-void __cdecl std__Uninit_fill_n(Elem24* first, unsigned int count, const Elem24& value, Alloc& al)
+void __cdecl std__Uninit_fill_n_7(Elem24* first, unsigned int count, const Elem24& value, Alloc& al)
 {
     for (; 0 < count; --count, ++first)
         al.construct(first, value);
@@ -13101,7 +13101,7 @@ struct FUN_00bc7550_Owner
     float* m_08;
     float* m_0c;
     unsigned char m_10;
-    float Random_Next();
+    float Random_Next_2();
     void PosGen_Build(int flag);
     float PosGen_Next();
 };
@@ -13113,11 +13113,11 @@ float FUN_00bc7550_Owner::PosGen_Next()
         PosGen_Build(0);
     for (;;)
     {
-        float tmp = Random_Next();
+        float tmp = Random_Next_2();
         int idx = (int)(tmp * m_04);
         tmp = m_08[idx];
-        tmp = tmp + (m_08[idx + 1] - tmp) * Random_Next();
-        float v = Random_Next() * m_0c[idx];
+        tmp = tmp + (m_08[idx + 1] - tmp) * Random_Next_2();
+        float v = Random_Next_2() * m_0c[idx];
         if (!(v >= m_0c[idx + 1]))
             return tmp;
         double dv = v;
@@ -14305,7 +14305,7 @@ extern float DAT_011783c0[128];
 namespace f3m_00bc7180 {
 double __cdecl Random_Raw();
 // pdb: Random::Next | RobertDavies_Random.obj | fnv360_0822_retail, vtable, medium
-float __cdecl Random_Next() {
+float __cdecl Random_Next_2() {
     if (DAT_011785c0 == 0.0)
         throw std::logic_error("Random number generator not initialised");
     int i = (int)(Random_Raw() * 128.0);
@@ -14320,7 +14320,7 @@ float __cdecl Random_Next() {
 #include <new>
 namespace f3m_00bc5cd0 {
 namespace Task2453 {
-void* std_allocator_allocate(unsigned count, void* elementType) {
+void* std_allocator_allocate_14(unsigned count, void* elementType) {
     if(count<=0) count=0;
     else if((unsigned)-1/count<8) {const char* message=0; throw std::bad_alloc(message);}
     return ::operator new(count*8);
@@ -14439,7 +14439,7 @@ struct Allocator {};
 struct NonScalarTag {};
 struct CheckedTag {};
 inline NonScalarTag PtrCat(Element*&,Element*&) { NonScalarTag tag; return tag; }
-void __cdecl std__Uninit_fill_n(Element*,unsigned,const Element&,Allocator&,NonScalarTag,CheckedTag);
+void __cdecl std__Uninit_fill_n_7(Element*,unsigned,const Element&,Allocator&,NonScalarTag,CheckedTag);
 struct Vector {
     Allocator allocator;
     Element* FUN_00bc29d0(Element* first,unsigned count,const Element& value);
@@ -14447,7 +14447,7 @@ struct Vector {
 // pdb: std::_Dest_val<std::allocator<std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> >,std::pair<std::basic_string<char,std::char_traits<char>,std::allocator<char> > const ,CIdvBezierSpline *> > | IdvSpline.obj | fnv360_0721_beta, objrun_open, low
 // pdb params: _Alval, _Pdest
 Element* Vector::FUN_00bc29d0(Element* first,unsigned count,const Element& value) {
-    std__Uninit_fill_n(first,count,value,allocator,PtrCat(first,first),CheckedTag());
+    std__Uninit_fill_n_7(first,count,value,allocator,PtrCat(first,first),CheckedTag());
     return first+count;
 }
 }
@@ -14639,9 +14639,9 @@ inline void UncheckedFill(Element* p,unsigned n,const Element& val,Allocator& al
 struct Vector {
  Allocator alloc;
  Element* first; Element* last; Element* end;
- Element* std_vector__Ufill_5(Element* p,unsigned n,const Element& val);
+ Element* std_vector__Ufill_15(Element* p,unsigned n,const Element& val);
 };
-Element* Vector::std_vector__Ufill_5(Element* p,unsigned n,const Element& val) {
+Element* Vector::std_vector__Ufill_15(Element* p,unsigned n,const Element& val) {
  UncheckedFill(p,n,val,alloc);
  return p+n;
 }
@@ -14677,9 +14677,9 @@ inline NonscalarTag PointerCategory(Element*&,Element*&) {NonscalarTag tag;retur
 void FUN_00bde2b0(Element*,unsigned int,const Element&,Allocator&,NonscalarTag,RangeCheckedTag);
 struct Vector {
  Allocator allocator;
- Element* std_vector__Ufill_3(Element*,unsigned int,const Element&);
+ Element* std_vector__Ufill_13(Element*,unsigned int,const Element&);
 };
-Element* Vector::std_vector__Ufill_3(Element* first,unsigned int count,const Element& value) {
+Element* Vector::std_vector__Ufill_13(Element* first,unsigned int count,const Element& value) {
  FUN_00bde2b0(first,count,value,allocator,PointerCategory(first,first),RangeCheckedTag());
  return first+count;
 }
@@ -14698,9 +14698,9 @@ inline NonscalarTag PointerCategory(Element*&,Element*&) {NonscalarTag tag;retur
 void FUN_00bdedc0(Element*,unsigned int,const Element&,Allocator&,NonscalarTag,RangeCheckedTag);
 struct Vector {
  Allocator allocator;
- Element* std_vector__Ufill_4(Element*,unsigned int,const Element&);
+ Element* std_vector__Ufill_14(Element*,unsigned int,const Element&);
 };
-Element* Vector::std_vector__Ufill_4(Element* first,unsigned int count,const Element& value) {
+Element* Vector::std_vector__Ufill_14(Element* first,unsigned int count,const Element& value) {
  FUN_00bdedc0(first,count,value,allocator,PointerCategory(first,first),RangeCheckedTag());
  return first+count;
 }
@@ -14714,7 +14714,7 @@ namespace task2485 {
 struct Base {unsigned unk00,unk04,unk08,unk0c,unk10,unk14;Base& FR2MatrixVTC_OperatorAssign(const Base&);Base& operator=(const Base& v){return FR2MatrixVTC_OperatorAssign(v);}};
 struct String {unsigned unk00,unk04,unk08,unk0c,unk10,unk14,unk18;String& std_basic_string_assign(const String&,unsigned,unsigned);String& operator=(const String& v){return std_basic_string_assign(v,0,unsigned(-1));}};
 struct Entry {Base data;String text;};
-void __cdecl std_fill_3(Entry* first,Entry* last,const Entry& value){for(;first!=last;++first)*first=value;}
+void __cdecl std_fill_13(Entry* first,Entry* last,const Entry& value){for(;first!=last;++first)*first=value;}
 }
 }   // namespace f3m_00bdc920
 
@@ -14974,9 +14974,9 @@ struct Vec {
     Elem12* last;
     Elem12* end;
     unsigned int size() const { return first == 0 ? 0 : (unsigned int)(last - first); }
-    Elem12& std_vector_OperatorIndex_2(unsigned int n);
+    Elem12& std_vector_OperatorIndex_3(unsigned int n);
 };
-Elem12& Vec::std_vector_OperatorIndex_2(unsigned int n)
+Elem12& Vec::std_vector_OperatorIndex_3(unsigned int n)
 {
     if (!(n < size()))
         FUN_00c01e8b();
@@ -15154,12 +15154,12 @@ struct Iter {
         cont = o.cont;
     }
 };
-int __cdecl std_fill_2(Iter a, Iter b, int c);
+int __cdecl std_fill_12(Iter a, Iter b, int c);
 // pdb: std::_Vb_iter_base<std::allocator<bool> >::_Valid | LeafLod.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: _Inc
 int __cdecl FUN_00bc6510(Iter a, Iter b, int c)
 {
-    return std_fill_2(a, b, c);
+    return std_fill_12(a, b, c);
 }
 }
 }   // namespace f3m_00bc6510
@@ -15458,7 +15458,7 @@ struct Element {
 struct ForwardTag {};
 struct NonscalarTag {};
 struct RangeCheckedTag {};
-Element* __cdecl std__Copy_backward_opt_2(Element* first,Element* last,Element* dest,ForwardTag,NonscalarTag,RangeCheckedTag) {
+Element* __cdecl std__Copy_backward_opt_4(Element* first,Element* last,Element* dest,ForwardTag,NonscalarTag,RangeCheckedTag) {
  while(first!=last) *--dest=*--last;
  return dest;
 }
@@ -16701,9 +16701,9 @@ FileFinder::FILE_LOCATION FileFinder::FUN_00bc7d50(char* fileName,char* filePath
 #include <string.h>
 namespace f3m_00bcd8d0 {
 namespace Task2505 {
-struct WStr { wchar_t* pString; unsigned short sLen,sMaxLen; bool BSStringT_Set_2(const wchar_t*,unsigned); WStr& BSStringT_OperatorAddAssign_2(const wchar_t*); };
+struct WStr { wchar_t* pString; unsigned short sLen,sMaxLen; bool BSStringT_Set_3(const wchar_t*,unsigned); WStr& BSStringT_OperatorAddAssign_3(const wchar_t*); };
 // @fnv 0x00b00120
-WStr& WStr::BSStringT_OperatorAddAssign_2(const wchar_t* awcText)
+WStr& WStr::BSStringT_OperatorAddAssign_3(const wchar_t* awcText)
 {
     unsigned int addLen, newLen;
     if (awcText)
@@ -16717,7 +16717,7 @@ WStr& WStr::BSStringT_OperatorAddAssign_2(const wchar_t* awcText)
             if (newLen > sMaxLen)
             {
                 wchar_t* s2 = pString;
-                BSStringT_Set_2(s2, newLen);
+                BSStringT_Set_3(s2, newLen);
             }
             {
                 wchar_t* dst;
@@ -16729,7 +16729,7 @@ WStr& WStr::BSStringT_OperatorAddAssign_2(const wchar_t* awcText)
         }
         else
         {
-            BSStringT_Set_2(awcText, 0);
+            BSStringT_Set_3(awcText, 0);
         }
     }
     return *this;
@@ -17763,12 +17763,12 @@ struct FUN_00bbd270 {
     ~FUN_00bbd270() { FUN_00c24b70(); }
 };
 struct SplinePointVector {
-    void std_vector_resize_2(unsigned int,FUN_00bbd270);
+    void std_vector_resize_6(unsigned int,FUN_00bbd270);
     void FUN_00bc3920(unsigned int n);
 };
 // pdb: std::vector<CVec,std::allocator<CVec> >::resize | IdvSpline.obj | fnv360_0721_beta, objrun_prop, low
 // pdb params: _Newsize
-void SplinePointVector::FUN_00bc3920(unsigned int n) { std_vector_resize_2(n,FUN_00bbd270()); }
+void SplinePointVector::FUN_00bc3920(unsigned int n) { std_vector_resize_6(n,FUN_00bbd270()); }
 }
 }   // namespace f3m_00bc3920
 
@@ -19248,7 +19248,7 @@ extern MemoryManager_af5480 DAT_01090a78;
 
 struct NP_af5480
 {
-    NP_af5480* NiPointer_OperatorAssign(NP_af5480* pkOther);
+    NP_af5480* NiPointer_OperatorAssign_11(NP_af5480* pkOther);
 };
 
 struct LNode_af5480
@@ -19291,7 +19291,7 @@ void LNode_af5480::FUN_00bca3e0(NiPtr_af5480<Archive>& sp)
         {
             NP_af5480* pOther = (NP_af5480*)pNode;
             NP_af5480* pSp = (NP_af5480*)&sp;
-            pOther->NiPointer_OperatorAssign(pSp);
+            pOther->NiPointer_OperatorAssign_11(pSp);
         }
     }
 }
@@ -20373,10 +20373,10 @@ struct Element {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18;
  int unk1c,unk20,unk24,unk28,unk2c,unk30;
 };
-Element* __cdecl std__Copy_backward_opt_2(Element*,Element*,Element*,ForwardTag,NonscalarTag,RangeTag);
+Element* __cdecl std__Copy_backward_opt_4(Element*,Element*,Element*,ForwardTag,NonscalarTag,RangeTag);
 Element* __cdecl FUN_00bdc960(Element* first,Element* last,Element* dest,RandomTag,NonscalarTag,RangeTag) {
  Element* result=dest-(last-first);
- std__Copy_backward_opt_2(first,last,dest,ForwardTag(),NonscalarTag(),RangeTag());
+ std__Copy_backward_opt_4(first,last,dest,ForwardTag(),NonscalarTag(),RangeTag());
  return result;
 }
 }
@@ -21277,11 +21277,11 @@ int unk14c;
 int unk150;
 int unk154;
 RefObj ro; };
-struct NP_afc { Archive* p; NP_afc* NiPointer_OperatorAssign(NP_afc*); };
+struct NP_afc { Archive* p; NP_afc* NiPointer_OperatorAssign_11(NP_afc*); };
 // @fnv 0x00afc770
 // pdb: NiPointer<Archive>::operator= | Archive.obj | fnv360_0822_retail, call_seq, low, conflict (bridge: Archive::FindFile)
 // pdb params: ptr
-NP_afc* NP_afc::NiPointer_OperatorAssign(NP_afc* apOther)
+NP_afc* NP_afc::NiPointer_OperatorAssign_11(NP_afc* apOther)
 {
     if (p != apOther->p)
     {
@@ -21944,10 +21944,10 @@ struct FUN_00bc2800_Obj
     int unk14;
     unsigned int unk18;
 
-    void std_basic_string__Tidy();
+    void std_basic_string__Tidy_2();
 };
 
-void FUN_00bc2800_Obj::std_basic_string__Tidy()
+void FUN_00bc2800_Obj::std_basic_string__Tidy_2()
 {
     if (unk18 >= 0x10)
         FUN_00401010((void*)unk04);
@@ -22334,9 +22334,9 @@ struct Row { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,
 void FUN_00bdd7e0(Row*,unsigned int,const Row&,std::allocator<Row>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
 struct Vector {
 std::allocator<Row> allocator;
-Row* std_vector__Ufill_2(Row*,unsigned int,const Row&);
+Row* std_vector__Ufill_12(Row*,unsigned int,const Row&);
 };
-Row* Vector::std_vector__Ufill_2(Row* destination,unsigned int count,const Row& value) {
+Row* Vector::std_vector__Ufill_12(Row* destination,unsigned int count,const Row& value) {
 FUN_00bdd7e0(destination,count,value,allocator,std::_Ptr_cat(destination,destination),std::_Range_checked_iterator_tag());
 return destination+count;
 }
@@ -22354,8 +22354,8 @@ struct Leaf {char flag; Vec3 point; float value; std::string name; Vec3 a,b,c;};
 struct Allocator {};
 struct PointerTag {}; struct RangeTag {};
 void __cdecl FUN_00bc0d10(Leaf*,unsigned int,const Leaf&,Allocator&,PointerTag,RangeTag);
-struct Vector {Allocator allocator; Leaf* first; Leaf* last; Leaf* end; Leaf* std_vector__Ufill(Leaf*,unsigned int,const Leaf&);};
-Leaf* Vector::std_vector__Ufill(Leaf* ptr,unsigned int count,const Leaf& value) {
+struct Vector {Allocator allocator; Leaf* first; Leaf* last; Leaf* end; Leaf* std_vector__Ufill_11(Leaf*,unsigned int,const Leaf&);};
+Leaf* Vector::std_vector__Ufill_11(Leaf* ptr,unsigned int count,const Leaf& value) {
  PointerTag category;
  FUN_00bc0d10(ptr,count,value,allocator,category,RangeTag());
  return ptr+count;
@@ -22932,14 +22932,14 @@ void C00bd0a20::FUN_00bd0a20(unsigned short val)
 // @f3 0x00bc4b70
 namespace f3m_00bc4b70 {
 extern "C" __int64 __cdecl _time64(__int64*);
-struct RandomState { double Random_Next(); };
+struct RandomState { double Random_Next_2(); };
 extern RandomState DAT_01068f90;
 extern bool DAT_01178398;
 void __cdecl Random_Set(double);
 void __cdecl Random_SetLong(long);
 struct RandomNumberGenerator { void CIdvRandom_Reseed(long seed); };
 static __forceinline float GenerateRandomFloat(float low,float high) {
- return (float)((high-low)*DAT_01068f90.Random_Next()+low);
+ return (float)((high-low)*DAT_01068f90.Random_Next_2()+low);
 }
 // pdb: CIdvRandom::Reseed | IdvRandom.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: lSeed
@@ -24456,9 +24456,9 @@ return result/sizeof(wchar_t);
 namespace f3m_00bc64a0 {
 namespace Task2894 {
 void __cdecl std_vector__Xlen();
-unsigned* __cdecl FUN_00bbdbe0(unsigned,const void*);
+unsigned* __cdecl std_allocator_allocate_13(unsigned,const void*);
 struct Vector {unsigned allocator;unsigned* first;unsigned* last;unsigned* end;
- __forceinline bool buy(unsigned count){first=0;last=0;end=0;if(count==0)return false;if(count>0x3fffffff)std_vector__Xlen();first=FUN_00bbdbe0(count,0);last=first;end=first+count;return true;}
+ __forceinline bool buy(unsigned count){first=0;last=0;end=0;if(count==0)return false;if(count>0x3fffffff)std_vector__Xlen();first=std_allocator_allocate_13(count,0);last=first;end=first+count;return true;}
  static void fill_loop(unsigned* out,unsigned count,const unsigned& value){for(;0<count;--count,++out)*out=value;}
  unsigned* fill(unsigned* dest,unsigned count,const unsigned& value){fill_loop(dest,count,value);return dest+count;}
  void FUN_00bc64a0(unsigned,const unsigned&);
@@ -24492,9 +24492,9 @@ struct VectorBc1ff0 {
     ElementBc1ff0* last;
     ElementBc1ff0* end;
     unsigned size() const { return first ? unsigned(last-first) : 0; }
-    ElementBc1ff0& std_vector_OperatorIndex(unsigned index);
+    ElementBc1ff0& std_vector_OperatorIndex_2(unsigned index);
 };
-ElementBc1ff0& VectorBc1ff0::std_vector_OperatorIndex(unsigned index) {
+ElementBc1ff0& VectorBc1ff0::std_vector_OperatorIndex_2(unsigned index) {
     if (index >= size()) FUN_00c01e8b();
     return first[index];
 }
@@ -25591,7 +25591,7 @@ void State00bdc6e0::FUN_00bdc6e0(unsigned int target) {
 // @f3 0x00bc0ce0
 // name: inferred, medium confidence: std::fill
 namespace f3m_00bc0ce0 {
-void __cdecl std_fill(f3m_00bc0dc0::CopyEntryFO3* first,
+void __cdecl std_fill_10(f3m_00bc0dc0::CopyEntryFO3* first,
                           f3m_00bc0dc0::CopyEntryFO3* last,
                           const f3m_00bc0dc0::CopyEntryFO3& value) {
     for (; first != last; ++first)
@@ -26088,10 +26088,10 @@ Object_bd8220* Object_bd8220::BSAudioListener_ScalarDeletingDestructor(unsigned 
 // name: inferred, medium confidence: std::vector<SIdvLeafTexture>::_Ucopy
 #include <memory>
 namespace f3m_00bc0080 { namespace f3m_00bc0080 {
-Elem* __cdecl std__Uninit_copy_7(Elem*, Elem*, Elem*, Alloc&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
-Elem* Vec::std_vector__Ucopy(Elem* first, Elem* last, Elem* dest)
+Elem* __cdecl std__Uninit_copy_9(Elem*, Elem*, Elem*, Alloc&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Elem* Vec::std_vector__Ucopy_9(Elem* first, Elem* last, Elem* dest)
 {
-    return std__Uninit_copy_7(first, last, dest, al, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+    return std__Uninit_copy_9(first, last, dest, al, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 } }
 
@@ -26166,11 +26166,11 @@ struct Elem00bdd8c0 {
     unsigned int unk30;
 };
 struct Alloc00bdd8c0 {
-    Elem00bdd8c0* std_vector__Ucopy_2(Elem00bdd8c0* first, Elem00bdd8c0* last, Elem00bdd8c0* dest);
+    Elem00bdd8c0* std_vector__Ucopy_10(Elem00bdd8c0* first, Elem00bdd8c0* last, Elem00bdd8c0* dest);
 };
-Elem00bdd8c0* __cdecl std__Uninit_copy_2(Elem00bdd8c0*, Elem00bdd8c0*, Elem00bdd8c0*, Alloc00bdd8c0&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
-Elem00bdd8c0* Alloc00bdd8c0::std_vector__Ucopy_2(Elem00bdd8c0* first, Elem00bdd8c0* last, Elem00bdd8c0* dest) {
-    return std__Uninit_copy_2(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
+Elem00bdd8c0* __cdecl std__Uninit_copy_11(Elem00bdd8c0*, Elem00bdd8c0*, Elem00bdd8c0*, Alloc00bdd8c0&, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+Elem00bdd8c0* Alloc00bdd8c0::std_vector__Ucopy_10(Elem00bdd8c0* first, Elem00bdd8c0* last, Elem00bdd8c0* dest) {
+    return std__Uninit_copy_11(first, last, dest, *this, std::_Ptr_cat(first, dest), std::_Range_checked_iterator_tag());
 }
 
 }   // namespace f3m_00bdd8c0
@@ -26179,7 +26179,7 @@ Elem00bdd8c0* Alloc00bdd8c0::std_vector__Ucopy_2(Elem00bdd8c0* first, Elem00bdd8
 // name: inferred, medium confidence: std::_Uninit_copy
 namespace f3m_00bdffb0 {
 struct Pair_bdffb0 { float first; float second; };
-Pair_bdffb0* __cdecl std__Uninit_copy_3(Pair_bdffb0* first, Pair_bdffb0* last, Pair_bdffb0* dest) {
+Pair_bdffb0* __cdecl std__Uninit_copy_13(Pair_bdffb0* first, Pair_bdffb0* last, Pair_bdffb0* dest) {
     unsigned int address = reinterpret_cast<unsigned int>(dest);
     for (; first != last; ++first, address += sizeof(Pair_bdffb0)) {
         if (address) {
@@ -26463,7 +26463,7 @@ void Owner::BSAudioManager_StartAudioThread()
 namespace f3m_00bded90 {
 namespace f3m_00bded90 {
 struct Elem6 { short a0, a1; short b; };
-void __cdecl std_fill_4(Elem6* first, Elem6* last, const Elem6& v)
+void __cdecl std_fill_14(Elem6* first, Elem6* last, const Elem6& v)
 {
     for (; first != last; ++first)
         *first = v;
@@ -26500,7 +26500,7 @@ Obj* Obj::FUN_00bced40(unsigned int flags)
 namespace f3m_00bdff70 {
 namespace f3m_00bdff70 {
 struct Elem12 { int a, b, c; };
-Elem12* __cdecl std__Uninit_copy_8(const Elem12* first, const Elem12* last, Elem12* dest)
+Elem12* __cdecl std__Uninit_copy_12(const Elem12* first, const Elem12* last, Elem12* dest)
 {
     for (; first != last; ++first, ++dest)
         new (dest) Elem12(*first);
@@ -27125,17 +27125,17 @@ public:
  Element* first;Element* last;Element* endStorage;
  unsigned int size()const{return first==0?0:last-first;}
  Iterator begin(){Element* p=first;if(p>last)FUN_00c01e8b();return Iterator(p,this);}
- void std_vector__Insert_n_2(Iterator,unsigned int,const Element&);
- Iterator std_vector_insert(Iterator where,const Element& value);
+ void std_vector__Insert_n_14(Iterator,unsigned int,const Element&);
+ Iterator std_vector_insert_7(Iterator where,const Element& value);
 };
 Iterator& Iterator::operator+=(int n){
  Element* p=current+n;
  if(p>owner->last || p<owner->first)FUN_00c01e8b();
  current=p;return *this;
 }
-Iterator Vector::std_vector_insert(Iterator where,const Element& value){
+Iterator Vector::std_vector_insert_7(Iterator where,const Element& value){
  unsigned int offset=size()==0?0:where-begin();
- std_vector__Insert_n_2(where,1,value);
+ std_vector__Insert_n_14(where,1,value);
  return begin()+offset;
 }
 }
@@ -27205,8 +27205,8 @@ struct Array {
  virtual void Allocate();
  virtual void Free(void*);
  const char** data;unsigned count,capacity;
- void BSSimpleArray__MoveItems_7(const char** dst,const char** src,unsigned n){if(n<=0)return;if(dst<src){for(unsigned i=0;i<n;++i)FUN_00c01530(&dst[i],&src[i],4);}else if(dst>src){for(int i=n-1;i>=0;--i)FUN_00c01530(&dst[i],&src[i],4);}}
- void remove(unsigned index,unsigned amount){unsigned tail=count-index-amount;unsigned move=tail<amount?tail:amount;typedef const char* Element;for(unsigned j=0;j<amount;++j)(data+index+j)->~Element();BSSimpleArray__MoveItems_7(data+index,data+count-move,move);count-=amount;}
+ void FUN_005e30b0(const char** dst,const char** src,unsigned n){if(n<=0)return;if(dst<src){for(unsigned i=0;i<n;++i)FUN_00c01530(&dst[i],&src[i],4);}else if(dst>src){for(int i=n-1;i>=0;--i)FUN_00c01530(&dst[i],&src[i],4);}}
+ void remove(unsigned index,unsigned amount){unsigned tail=count-index-amount;unsigned move=tail<amount?tail:amount;typedef const char* Element;for(unsigned j=0;j<amount;++j)(data+index+j)->~Element();FUN_005e30b0(data+index,data+count-move,move);count-=amount;}
 };
 struct FUN_00bc7960 {Array array;~FUN_00bc7960();};
 extern FUN_00bc7960* DAT_011785d0;
@@ -27219,7 +27219,7 @@ FUN_00bc7960::~FUN_00bc7960(){unsigned i=array.count;while(i--){const char* item
 namespace f3m_00bc6320 {
 extern void __cdecl FUN_00c01e8b();
 
-void __cdecl std_fill_2(unsigned int* param1, unsigned int* param2,
+void __cdecl std_fill_12(unsigned int* param1, unsigned int* param2,
                           unsigned int param3, unsigned int param4,
                           unsigned int* param5, unsigned int param6,
                           char* param7)
@@ -27541,15 +27541,15 @@ struct Element {
     ~Element() { if (owned08) DAT_01090a78.MemoryManager_Deallocate(owned08); }
 };
 struct Vec : std::vector<Element> {
-    void std_vector__Insert_n_7(iterator, size_type, const Element&);
+    void std_vector__Insert_n_20(iterator, size_type, const Element&);
     __declspec(noinline) iterator FUN_00595900(iterator first, iterator last);
-    void std_vector_resize_7(unsigned int count, Element value);
+    void std_vector_resize_11(unsigned int count, Element value);
 };
 Vec::iterator Vec::FUN_00595900(iterator first, iterator last) { return std::vector<Element>::erase(first, last); }
 // pdb: std::vector<FffModeGS,std::allocator<FffModeGS> >::resize | EgmFileIO.obj | fnv360_1110_retail, call_gap, low
 // pdb params: _Newsize
-void Vec::std_vector_resize_7(unsigned int count, Element value) {
-    if (size() < count) std_vector__Insert_n_7(end(), count - size(), value);
+void Vec::std_vector_resize_11(unsigned int count, Element value) {
+    if (size() < count) std_vector__Insert_n_20(end(), count - size(), value);
     else if (count < size()) FUN_00595900(begin() + count, end());
 }
 
@@ -28340,7 +28340,7 @@ struct Alloc { char unk00; };
 struct CatTag {};
 struct CheckedTag {};
 inline CatTag PtrCat(Elem*, Elem*) { CatTag cat; return cat; }
-Elem* __cdecl std__Uninit_copy(Elem* first, Elem* last, Elem* dest, Alloc& al, CatTag cat, CheckedTag checked);
+Elem* __cdecl std__Uninit_copy_10(Elem* first, Elem* last, Elem* dest, Alloc& al, CatTag cat, CheckedTag checked);
 }
 struct f3m_00bc5ed0_Vector
 {
@@ -28351,7 +28351,7 @@ struct f3m_00bc5ed0_Vector
 // pdb params: _Right
 f3m_00bc5ed0::Elem* f3m_00bc5ed0_Vector::FUN_00bc5ed0(f3m_00bc5ed0::Elem* first, f3m_00bc5ed0::Elem* last, f3m_00bc5ed0::Elem* dest)
 {
-    return f3m_00bc5ed0::std__Uninit_copy(first, last, dest, m_kAlval, f3m_00bc5ed0::PtrCat(first, dest), f3m_00bc5ed0::CheckedTag());
+    return f3m_00bc5ed0::std__Uninit_copy_10(first, last, dest, m_kAlval, f3m_00bc5ed0::PtrCat(first, dest), f3m_00bc5ed0::CheckedTag());
 }
 }   // namespace f3m_00bc5ed0
 
@@ -28562,7 +28562,7 @@ struct Pair5d30 {
     int iSecond;
 };
 
-Pair5d30* __cdecl std__Uninit_copy(const Pair5d30* a_pFirst, const Pair5d30* a_pLast, Pair5d30* a_pDest) {
+Pair5d30* __cdecl std__Uninit_copy_10(const Pair5d30* a_pFirst, const Pair5d30* a_pLast, Pair5d30* a_pDest) {
     for (; a_pFirst != a_pLast; ++a_pFirst, ++a_pDest)
         new (a_pDest) Pair5d30(*a_pFirst);
     return a_pDest;
@@ -28687,7 +28687,7 @@ struct Map {
     unsigned int m_uiHashSize;
     MapItem** m_ppkHashTable;
     unsigned int m_uiCount;
-    void NiTMapBase_GetNext_2(void*& pos, unsigned int& key, void*& val) {
+    void NiTMapBase_GetNext_7(void*& pos, unsigned int& key, void*& val) {
         MapItem* node=(MapItem*)pos; key=node->key;val=node->val;
         if(node->next) pos=node->next;
         else {unsigned index=KeyToHashIndex(node->key);for(++index;index<m_uiHashSize;++index){node=m_ppkHashTable[index];if(node){pos=node;return;}}pos=0;}
@@ -28772,7 +28772,7 @@ void AudioMgr::BSAudioManager_Shutdown()
     void* pos = pMap->GetFirstPos();
     while (pos)
     {
-        pMap->NiTMapBase_GetNext_2(pos, key, (void*&)pMsg);
+        pMap->NiTMapBase_GetNext_7(pos, key, (void*&)pMsg);
         SoundMsgV* pDelete = pMsg;
         pMap->FUN_00899cf0(pDelete->GetID());
         BSAudioManager_SetVoiceState(pDelete->GetID(), 0);
@@ -28786,7 +28786,7 @@ void AudioMgr::BSAudioManager_Shutdown()
     key = 0;
     while (pos2)
     {
-        m_74.NiTMapBase_GetNext_2(pos2, key, (void*&)pDel);
+        m_74.NiTMapBase_GetNext_7(pos2, key, (void*&)pDel);
         unsigned int k = key;
         while (m_64.GetAt(k, pOut))
         {
@@ -29824,8 +29824,8 @@ struct SoundMap
         }
         return 0;
     }
-    void NiTMapBase_GetNext_2(MapItem*& pos, unsigned int& key, SoundEntry*& val);
-    void NiTMapBase_SetAt_4(unsigned int key, SoundEntry* val);
+    void NiTMapBase_GetNext_7(MapItem*& pos, unsigned int& key, SoundEntry*& val);
+    void NiTMapBase_SetAt_11(unsigned int key, SoundEntry* val);
     bool FUN_00899cf0(unsigned int key);
     void FUN_006bd950();
 };
@@ -29891,7 +29891,7 @@ void SoundSystem::BSAudioManager_SynchVoiceStates()
         {
             unsigned int key;
             SoundEntry* val;
-            pending.NiTMapBase_GetNext_2(pos, key, val);
+            pending.NiTMapBase_GetNext_7(pos, key, val);
             unsigned int k = key;
             SoundEntry* old;
             while (active.GetAt(k, old))
@@ -29908,7 +29908,7 @@ void SoundSystem::BSAudioManager_SynchVoiceStates()
             SoundEntry* v = val;
             if (v->unk000 != 0)
             {
-                active.NiTMapBase_SetAt_4(k, v);
+                active.NiTMapBase_SetAt_11(k, v);
             }
             else
             {
@@ -30527,14 +30527,14 @@ struct Elem {
     FUN_0042f0d0 parts[3];
 };
 struct List : std::vector<Elem> {
-    void std_vector_resize_5(size_type newSize, Elem value);
+    void std_vector_resize_9(size_type newSize, Elem value);
 };
 }
 
 // std::vector<Elem>::resize(n, value) (VC8 release body)
 // pdb: std::vector<FffModeTexS,std::allocator<FffModeTexS> >::resize | EgtFileIO_Sdk.obj | fnv360_0822_debug, call_gap, low
 // pdb params: _Newsize
-void f3m_00bde650::List::std_vector_resize_5(size_type newSize, Elem value)
+void f3m_00bde650::List::std_vector_resize_9(size_type newSize, Elem value)
 {
     if (size() < newSize)
         _Insert_n(end(), newSize - size(), value);
@@ -30804,14 +30804,14 @@ namespace f3m_00bde1d0 {
 namespace f3m_00bde1d0 {
 typedef char Elem;
 struct List : std::vector<Elem> {
-    void std_vector_resize_4(size_type newSize, Elem value);
+    void std_vector_resize_8(size_type newSize, Elem value);
 };
 }
 
 // std::vector::resize(n, value) (VC8 release body)
 // pdb: std::vector<signed char,std::allocator<signed char> >::resize | EgtFileIO_Sdk.obj | fnv360_0822_debug, call_gap, low
 // pdb params: _Newsize
-void f3m_00bde1d0::List::std_vector_resize_4(size_type newSize, Elem value)
+void f3m_00bde1d0::List::std_vector_resize_8(size_type newSize, Elem value)
 {
     if (size() < newSize)
         _Insert_n(end(), newSize - size(), value);
@@ -31236,12 +31236,12 @@ f3m_00bc3a50::Registry::_Pairib f3m_00bc3a50::Registry::std__Tree_insert(const v
 // @f3 0x00bc4b40
 namespace f3m_00bc4b40 {
 namespace f3m_00bc4b40 {
-struct F3M_RngStandin { float Random_Next(); };
+struct F3M_RngStandin { float Random_Next_2(); };
 // pdb: CIdvRandom::GetUniform | IdvRandom.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: fMin, fMax
 float __stdcall CIdvRandom_GetUniform(float lo, float hi)
 {
-    float fraction = ((F3M_RngStandin*)0x01068f90)->Random_Next();
+    float fraction = ((F3M_RngStandin*)0x01068f90)->Random_Next_2();
     hi = lo + (hi - lo) * fraction;
     return hi;
 }
@@ -32335,7 +32335,7 @@ struct List94 {
     int unk04;
     int unk08;
     int unk0c;
-    void std_vector_OperatorAssign_2(List94* other);
+    void std_vector_OperatorAssign_10(List94* other);
 };
 
 struct SpeedTreeInfo {
@@ -32434,7 +32434,7 @@ bool SpeedTreeInfo::CTreeEngine_Parse(ChunkReader* reader)
     }
 
     FUN_00bbea40(&unk24);
-    unk94.std_vector_OperatorAssign_2(&unk94);
+    unk94.std_vector_OperatorAssign_10(&unk94);
 
     if (unk18 > -1.0f) {
         unk4c = unk18;
@@ -32452,8 +32452,8 @@ namespace f3m_00bcdf50 {
 namespace f3m_00bcdf50 {
 
 struct BSStringW {
-    void BSStringT_Set_2(const wchar_t* s, int cap);
-    void BSStringT_OperatorAddAssign_2(const wchar_t* s);
+    void BSStringT_Set_3(const wchar_t* s, int cap);
+    void BSStringT_OperatorAddAssign_3(const wchar_t* s);
 };
 
 class BSFile {
@@ -32508,9 +32508,9 @@ unsigned int BSFile::FUN_00bcdf50(BSStringW* str, unsigned int maxBytes)
         buf[idx++] = (wchar_t)ch;
         if (idx == 0x104 || (wchar_t)ch == 0) {
             if (totalChars != 0)
-                str->BSStringT_OperatorAddAssign_2(buf);
+                str->BSStringT_OperatorAddAssign_3(buf);
             else
-                str->BSStringT_Set_2(buf, 0);
+                str->BSStringT_Set_3(buf, 0);
 
             totalChars += idx;
             if ((wchar_t)ch == 0)
@@ -33627,7 +33627,7 @@ struct FaceRegionPointArray
     FaceRegionPoint* end;
     FaceRegionPoint* capacity;
 
-    void std_vector_resize_6(unsigned int count, FaceRegionPoint value);
+    void std_vector_resize_10(unsigned int count, FaceRegionPoint value);
 
     unsigned int size() const
     {
@@ -33651,7 +33651,7 @@ struct FaceRegionPointArray
 
     __forceinline void resize(unsigned int count)
     {
-        std_vector_resize_6(count, FaceRegionPoint());
+        std_vector_resize_10(count, FaceRegionPoint());
     }
 };
 
@@ -33682,7 +33682,7 @@ struct FaceRegionEntryArray
     FaceRegionEntry* capacity;
 
     void FUN_00595ac0();
-    void std_vector_resize_7(unsigned int count, FaceRegionEntry value);
+    void std_vector_resize_11(unsigned int count, FaceRegionEntry value);
 
     unsigned int size() const
     {
@@ -33711,7 +33711,7 @@ struct FaceRegionEntryArray
 
     __forceinline void resize(unsigned int count)
     {
-        std_vector_resize_7(count, DefaultFaceRegionEntry());
+        std_vector_resize_11(count, DefaultFaceRegionEntry());
     }
 };
 
@@ -34520,8 +34520,8 @@ struct ElemVec {
         return *(first + index);
     }
 
-    void std_vector_resize_3(unsigned int n, Elem val);
-    void resize(unsigned int n) { std_vector_resize_3(n, Elem()); }
+    void std_vector_resize_7(unsigned int n, Elem val);
+    void resize(unsigned int n) { std_vector_resize_7(n, Elem()); }
 };
 
 struct Parser {
@@ -35235,7 +35235,7 @@ struct SoundList {
     CachedSound* FUN_00469b60();
     void FUN_00ade560(SoundListNode* node);
     CachedSound* FUN_00496910(ListPos& pos);
-    void NiTPointerListBase_AddHead_2(CachedSound* const& element);
+    void NiTPointerListBase_AddHead(CachedSound* const& element);
 };
 // Faithful body of the list template's remove-at-position (the template was visible to the original compiler).
 CachedSound* SoundList::FUN_00496910(ListPos& pos)
@@ -35262,7 +35262,7 @@ CachedSound* SoundList::FUN_00496910(ListPos& pos)
     return element;
 }
 // Faithful body of the list template's add-at-head.
-void SoundList::NiTPointerListBase_AddHead_2(CachedSound* const& element)
+void SoundList::NiTPointerListBase_AddHead(CachedSound* const& element)
 {
     SoundListNode* node = NewItem();
     node->element = element;
@@ -35354,7 +35354,7 @@ CachedSound* AudioCache::BSAudioManager_GetFromCache(unsigned int soundHash, uns
             result->flags = flagsToApply;
             cache.FUN_00496910(iter);
             if (!(sound->GetFlags() & 0x20000000))
-                cache.NiTPointerListBase_AddHead_2(sound);
+                cache.NiTPointerListBase_AddHead(sound);
             else
                 delete sound;
             LeaveCriticalSection(&cacheLock);
@@ -35375,7 +35375,7 @@ CachedSound* AudioCache::BSAudioManager_GetFromCache(unsigned int soundHash, uns
     }
     if (closeMatch) {
         cache.FUN_00496910(lastMatch);
-        cache.NiTPointerListBase_AddHead_2(closeMatch);
+        cache.NiTPointerListBase_AddHead(closeMatch);
         result = NewSound();
         result->flags = flagsToApply;
         result->CopyFrom(closeMatch, 1);
@@ -35565,7 +35565,7 @@ template<class T> struct Map {
     void FUN_00899cf0(unsigned key);
 };
 struct RefMap:Map<RefValue> {
-    void NiTMapBase_GetNext_3(MapNode<RefValue>** cursor,unsigned* key,RefValue** value) {
+    void NiTMapBase_GetNext_8(MapNode<RefValue>** cursor,unsigned* key,RefValue** value) {
         MapNode<RefValue>* item=*cursor;
         *key=item->key;
         RefValue* old=*value;
@@ -35632,7 +35632,7 @@ void Owner::BSAudioManager_UpdateMovingSounds() {
         MapNode<RefValue>* cursor=map.First();
         unsigned key=0;
         while(cursor) {
-            map.NiTMapBase_GetNext_3(&cursor,&key,&current.p);
+            map.NiTMapBase_GetNext_8(&cursor,&key,&current.p);
             sounds.FUN_00bea7b0(key,&sound);
             unsigned refs=current?static_cast<unsigned>(current->refCount):0;
             if(sound && (sound->Active() || (sound->Flag17()&1))) {
@@ -35831,7 +35831,7 @@ struct PathArchivePointer {
     ~PathArchivePointer() { if (this && pointer) pointer->Release(); }
     PathArchive* operator->() const { return pointer; }
     operator PathArchive*() const { return pointer; }
-    PathArchivePointer& NiPointer_OperatorAssign(const PathArchivePointer& other) {
+    PathArchivePointer& NiPointer_OperatorAssign_11(const PathArchivePointer& other) {
         if (pointer != other.pointer) {
             if (pointer) pointer->Release();
             pointer = other.pointer;
@@ -35867,15 +35867,15 @@ bool FUN_00bca900(const char* path, char* output, unsigned mask) {
     PathArchivePointer found(0);
     PathArchivePointer cached(DAT_01178700);
     if (cached && (unsigned short)(cached->Types() & mask) && cached->FUN_00bc95f0(&key, &directoryIndex, false)) {
-        found.NiPointer_OperatorAssign(cached);
+        found.NiPointer_OperatorAssign_11(cached);
         index = directoryIndex;
         directory = found->Directory(index);
     } else {
         for (PathArchiveNode* node = DAT_011786f0; node;) {
             PathArchivePointer entry(node->value);
             if (entry && entry != cached && (unsigned short)(entry->Types() & mask) && entry->FUN_00bc95f0(&key, &directoryIndex, false)) {
-                DAT_01178700.NiPointer_OperatorAssign(entry);
-                found.NiPointer_OperatorAssign(entry);
+                DAT_01178700.NiPointer_OperatorAssign_11(entry);
+                found.NiPointer_OperatorAssign_11(entry);
                 index = directoryIndex;
                 directory = found->Directory(index);
                 break;
@@ -36575,10 +36575,10 @@ struct SoundList {
     }
     CachedSound* FUN_005878f0();
     CachedSound* FUN_00469b60();
-    void NiTPointerListBase_AddHead_2(CachedSound* const& element);
+    void NiTPointerListBase_AddHead(CachedSound* const& element);
 };
 
-void SoundList::NiTPointerListBase_AddHead_2(CachedSound* const& element)
+void SoundList::NiTPointerListBase_AddHead(CachedSound* const& element)
 {
     SoundListNode* node = NewItem();
     node->element = element;
@@ -36684,7 +36684,7 @@ void AudioCache::BSAudioManager_AddToCache(CachedSound* sound)
         copy->flags = sound->flags;
         copy->CopyFrom(sound, 0);
         copy->flags = sound->flags | 0x8000;
-        cache.NiTPointerListBase_AddHead_2(copy);
+        cache.NiTPointerListBase_AddHead(copy);
         if (!(sound->flags & 0x20000000))
             totalSize += copy->size;
         for (int i = 0; OverBudget(); i++) {
@@ -36697,7 +36697,7 @@ void AudioCache::BSAudioManager_AddToCache(CachedSound* sound)
                     totalSize -= item->size;
                     delete item;
                 } else
-                    cache.NiTPointerListBase_AddHead_2(item);
+                    cache.NiTPointerListBase_AddHead(item);
             }
         }
         fnv_LeaveCriticalSection(&cacheLock);
@@ -37190,10 +37190,10 @@ struct Record {
 
 class RecordVector : public std::vector<Record, HeapAllocator<Record> > {
 public:
-    void std_vector__Insert_n_6(iterator where, size_type count, const Record& val);
+    void std_vector__Insert_n_19(iterator where, size_type count, const Record& val);
 };
 
-void RecordVector::std_vector__Insert_n_6(iterator where, size_type count, const Record& val)
+void RecordVector::std_vector__Insert_n_19(iterator where, size_type count, const Record& val)
 {
     Record tmp = val;
     size_type cap = capacity();
@@ -37300,10 +37300,10 @@ struct Record : Header {
 
 class RecordVector : public std::vector<Record, HeapAllocator<Record> > {
 public:
-    void std_vector__Insert_n_4(iterator where, size_type count, const Record& val);
+    void std_vector__Insert_n_16(iterator where, size_type count, const Record& val);
 };
 
-void RecordVector::std_vector__Insert_n_4(iterator where, size_type count, const Record& val)
+void RecordVector::std_vector__Insert_n_16(iterator where, size_type count, const Record& val)
 {
     Record tmp = val;
     size_type cap = capacity();
@@ -37375,7 +37375,7 @@ void RecordVector::std_vector__Insert_n_4(iterator where, size_type count, const
 
 // @f3 0x00bc0f70
 // name: inferred, medium confidence (two separate readings agree): std::vector<>::_Insert_n
-void f3m_00bc1270::wbc1270::Vec::std_vector__Insert_n(iterator _Where, size_type _Count, const Elem& _Val)
+void f3m_00bc1270::wbc1270::Vec::std_vector__Insert_n_13(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -37465,10 +37465,10 @@ struct Vector {
     Record* FUN_00bc5ed0(Record*,Record*,Record*);
     Record* FUN_00bc5d90(Record*,unsigned,const Record&);
     void destroy(Record* begin,Record* finish) { for(;begin!=finish;++begin) allocator.destroy(begin); }
-    void std_vector__Insert_n_3(Iterator where,unsigned count,const Record& value);
+    void std_vector__Insert_n_15(Iterator where,unsigned count,const Record& value);
 };
 __declspec(noreturn) void __cdecl std_vector__Xlen();
-void Vector::std_vector__Insert_n_3(Iterator where,unsigned count,const Record& value)
+void Vector::std_vector__Insert_n_15(Iterator where,unsigned count,const Record& value)
 {
     Record saved(value);
     unsigned capacity=this->capacity();
@@ -37528,9 +37528,9 @@ namespace spline_vector_insert {
 typedef ::f3m_00bc3920::Task2567::FUN_00bbd270 SplinePoint;
 class VectorRecords : public std::vector<SplinePoint> {
 public:
-    void std_vector__Insert_n_2(iterator where, size_type count, const SplinePoint& value);
+    void std_vector__Insert_n_14(iterator where, size_type count, const SplinePoint& value);
 };
-void VectorRecords::std_vector__Insert_n_2(iterator where, size_type count, const SplinePoint& value)
+void VectorRecords::std_vector__Insert_n_14(iterator where, size_type count, const SplinePoint& value)
 {
     SplinePoint copy = value;
     size_type reserved = capacity();
@@ -37612,9 +37612,9 @@ public:
 };
 class VectorRecords : public std::vector<Record,GameAllocator<Record> > {
 public:
-    void std_vector__Insert_n_7(iterator where,size_type count,const Record& value);
+    void std_vector__Insert_n_20(iterator where,size_type count,const Record& value);
 };
-void VectorRecords::std_vector__Insert_n_7(iterator where,size_type count,const Record& value)
+void VectorRecords::std_vector__Insert_n_20(iterator where,size_type count,const Record& value)
 {
     Record copy(value);
     size_type reserved=capacity();
@@ -37781,7 +37781,7 @@ void __cdecl FUN_00bde2b0(Elem* first, unsigned n, const Elem& value, Alloc& al)
 namespace task2313 {
 struct MemoryManager { void MemoryManager_Deallocate(void*); void Deallocate(void* p){MemoryManager_Deallocate(p);} };
 struct BaseObj_b5112 { virtual void vfn_0000(); unsigned int m_04,m_08,m_0c,m_10,m_14,m_18,m_1c,m_20,m_24,m_28,m_2c; };
-struct Setting_00ad9da0 { void* vtbl; float fValue; const char* pKey; float& CombatController_SetActualMoveMode(); };
+struct Setting_00ad9da0 { void* vtbl; float fValue; const char* pKey; float& Setting_GetFloat(); };
 struct BSAudio { unsigned int unk00; unsigned short unk04; bool bIsMultiThreaded; unsigned char unk07; };
 extern BSAudio* DAT_011790c8;
 struct CritSecA { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14; };
@@ -37859,7 +37859,7 @@ extern const AudioVector_adf080 DAT_0108ec68;
 extern Setting_00ad9da0 DAT_01179168;
 extern Setting_00ad9da0 DAT_01179174;
 extern Setting_00ad9da0 DAT_01179180;
-static __forceinline float& AudioSettingValue_adf080(Setting_00ad9da0* setting){return setting->CombatController_SetActualMoveMode();}
+static __forceinline float& AudioSettingValue_adf080(Setting_00ad9da0* setting){return setting->Setting_GetFloat();}
 
 extern __declspec(thread) unsigned int DAT_0117c298;
 static __forceinline UInt32 AudioGetContext_adf080(){return DAT_0117c298;}
@@ -39664,7 +39664,7 @@ struct Row
     void FUN_00bdc7b0(const Row& other);
 };
 
-Row* std__Uninit_copy_2(const Row* first, const Row* last, Row* destination,
+Row* std__Uninit_copy_11(const Row* first, const Row* last, Row* destination,
                  std::allocator<Row>& allocator, std::_Nonscalar_ptr_iterator_tag,
                  std::_Range_checked_iterator_tag)
 {
@@ -39719,10 +39719,10 @@ template<class T> struct Alloc380 : std::allocator<T> {
     void deallocate(T* p, unsigned int) { DAT_01090a78.MemoryManager_Deallocate(p); }
 };
 struct List : std::vector<Elem, Alloc380<Elem> > {
-    void std_vector__Insert_n_5(iterator _Where, size_type _Count, const Elem& _Val);
+    void std_vector__Insert_n_18(iterator _Where, size_type _Count, const Elem& _Val);
 };
 
-void List::std_vector__Insert_n_5(iterator _Where, size_type _Count, const Elem& _Val)
+void List::std_vector__Insert_n_18(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();
@@ -40375,7 +40375,7 @@ template <class Value> struct AudioMap
                 return entries[index];
         return 0;
     }
-    void NiTMapBase_GetNext_2(Entry*& pos, unsigned int& key, Value& value)
+    void NiTMapBase_GetNext_7(Entry*& pos, unsigned int& key, Value& value)
     {
         Entry* item = pos;
         key = item->key;
@@ -40535,7 +40535,7 @@ void AudioUpdate::BSAudioManager_ProcessSoundUpdates()
         entry = sounds.First();
         while (entry)
         {
-            sounds.NiTMapBase_GetNext_2(entry, key, sound);
+            sounds.NiTMapBase_GetNext_7(entry, key, sound);
             if (sound->Has(1) && !sound->Has(0x800) && sound->Has(0x100))
             {
                 sound->Prepare();

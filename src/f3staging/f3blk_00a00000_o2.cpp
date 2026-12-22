@@ -238,7 +238,7 @@ namespace f3m_00a09840 {
 struct AllocB0 { void* FUN_008f6d30(int size, int tag); };
 extern AllocB0* (__stdcall *DAT_00d9b080)(int);
 struct MatrixB0 { float cells[16]; void FUN_008fda60(const MatrixB0&); };
-struct NiDynamicEffect_GetRTTI {
+struct FUN_00a74790 {
     int vptr00;
     short unk04;
     short unk06;
@@ -253,22 +253,22 @@ struct NiDynamicEffect_GetRTTI {
     unsigned char pad21[15];
     MatrixB0 m1;
     MatrixB0 m2;
-    NiDynamicEffect_GetRTTI();
-    static void* operator new(unsigned int size) { AllocB0* alloc = DAT_00d9b080(DAT_010f3170); NiDynamicEffect_GetRTTI* mem = (NiDynamicEffect_GetRTTI*)alloc->FUN_008f6d30(0xb0, 0x2c); *(short*)((char*)mem + 4) = 0xb0; return mem; }
+    FUN_00a74790();
+    static void* operator new(unsigned int size) { AllocB0* alloc = DAT_00d9b080(DAT_010f3170); FUN_00a74790* mem = (FUN_00a74790*)alloc->FUN_008f6d30(0xb0, 0x2c); *(short*)((char*)mem + 4) = 0xb0; return mem; }
 };
 struct SettingsB0 { int pad[4]; float scale; };
 struct OwnerB0 {
     int unk00;
-    NiDynamicEffect_GetRTTI* field4;
-    void hkConstraintCinfo_CloneData(NiDynamicEffect_GetRTTI* dest, SettingsB0* settings);
-    void hkPointToPathConstraintCinfo_CloneData(NiDynamicEffect_GetRTTI* dest, SettingsB0* settings);
+    FUN_00a74790* field4;
+    void hkConstraintCinfo_CloneData(FUN_00a74790* dest, SettingsB0* settings);
+    void hkPointToPathConstraintCinfo_CloneData(FUN_00a74790* dest, SettingsB0* settings);
 };
 
-void OwnerB0::hkPointToPathConstraintCinfo_CloneData(NiDynamicEffect_GetRTTI* dest, SettingsB0* settings)
+void OwnerB0::hkPointToPathConstraintCinfo_CloneData(FUN_00a74790* dest, SettingsB0* settings)
 {
-    NiDynamicEffect_GetRTTI* src = field4;
+    FUN_00a74790* src = field4;
     if (!dest)
-        dest = new NiDynamicEffect_GetRTTI();
+        dest = new FUN_00a74790();
     dest->f1c = src->f1c;
     dest->b20 = src->b20;
     dest->m1.FUN_008fda60(src->m1);
@@ -4000,7 +4000,7 @@ struct Allocator2377
 extern Allocator2377* (__stdcall* DAT_00d9b080)(int);
 void __cdecl FUN_009e10c0(void* memory);
 
-struct NiDynamicEffect_GetRTTI
+struct FUN_00a74790
 {
     void* vtable;
     unsigned short allocationSize, references;
@@ -4046,12 +4046,12 @@ struct NiDynamicEffect_GetRTTI
     int unka4;
     int unka8;
     int unkac;
-    NiDynamicEffect_GetRTTI();
+    FUN_00a74790();
 
     static void* operator new(unsigned int size)
     {
         Allocator2377* allocator = DAT_00d9b080(DAT_010f3170);
-        NiDynamicEffect_GetRTTI* memory = static_cast<NiDynamicEffect_GetRTTI*>(allocator->FUN_008f6d30(size, 0x2c));
+        FUN_00a74790* memory = static_cast<FUN_00a74790*>(allocator->FUN_008f6d30(size, 0x2c));
         memory->allocationSize = static_cast<unsigned short>(size);
         return memory;
     }
@@ -4064,7 +4064,7 @@ struct NiDynamicEffect_GetRTTI
 struct Owner2377
 {
     int unk00;
-    NiDynamicEffect_GetRTTI* payload;
+    FUN_00a74790* payload;
     int hkPointToPathConstraintCinfo_CreateData();
 };
 
@@ -4072,8 +4072,8 @@ struct Owner2377
 int Owner2377::hkPointToPathConstraintCinfo_CreateData()
 {
     if (!payload)
-        payload = new NiDynamicEffect_GetRTTI();
-    return sizeof(NiDynamicEffect_GetRTTI);
+        payload = new FUN_00a74790();
+    return sizeof(FUN_00a74790);
 }
 }   // namespace f3m_00a09970
 
@@ -4878,7 +4878,7 @@ struct A099f0Owner {
     int unk00;
     Inner477* inner;
 
-    void hkConstraintCinfo_LoadBinary_2(CC63E0_Context* context);
+    void hkConstraintCinfo_LoadBinary(CC63E0_Context* context);
     void hkPointToPathConstraintCinfo_LoadBinary(CC63E0_Context* context);
 };
 
@@ -4889,7 +4889,7 @@ void A099f0Owner::hkPointToPathConstraintCinfo_LoadBinary(CC63E0_Context* contex
     A099f0Owner* owner = this;
     CC63E0_Context* ctx = context;
 
-    owner->hkConstraintCinfo_LoadBinary_2(ctx);
+    owner->hkConstraintCinfo_LoadBinary(ctx);
 
     Inner477* data = owner->inner;
 
@@ -5108,7 +5108,7 @@ struct f3m_00a09c50_Obj
 {
     int unk00;
     f3m_00a09c50::Target* m_pTarget;
-    void hkConstraintCinfo_LoadBinary(void* stream, f3m_00a09c50::Desc* desc);
+    void hkConstraintCinfo_LoadBinary_2(void* stream, f3m_00a09c50::Desc* desc);
     void hkPointToPathConstraintCinfo_LoadBinary_2(void* stream, f3m_00a09c50::Desc* desc);
 };
 
@@ -5121,7 +5121,7 @@ void f3m_00a09c50_Obj::hkPointToPathConstraintCinfo_LoadBinary_2(void* stream, f
         desc = &local;
         reader->m_iBytesRead += reader->m_pfnRead(reader, desc, sizeof(f3m_00a09c50::Desc), 0, 0);
     }
-    hkConstraintCinfo_LoadBinary(stream, desc);
+    hkConstraintCinfo_LoadBinary_2(stream, desc);
     f3m_00a09c50::Target* target = m_pTarget;
     target->m_fValue = desc->m_fValue;
     target->m_bFlag = desc->m_bFlag;
@@ -6004,7 +6004,7 @@ struct Parameters
 
 
 // pdb: updateSumVelocities | hkpSolver.obj | fnv360_0822_debug, objrun, medium
-static void updateSumVelocities(const Parameters* parameters, bool flag, const Vector* bias, const Vector* weights, State* state)
+static void updateSumVelocities_2(const Parameters* parameters, bool flag, const Vector* bias, const Vector* weights, State* state)
 {
     Vector first, second;
     first.Difference(state->first, state->baseFirst);
@@ -6035,7 +6035,7 @@ void caller_of_FUN_00a0b790()
 {
 
 
-    updateSumVelocities(parameterInput, flagInput, biasInput, weightInput, stateInput);
+    updateSumVelocities_2(parameterInput, flagInput, biasInput, weightInput, stateInput);
 }
 }
 

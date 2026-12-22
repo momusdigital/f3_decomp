@@ -1274,7 +1274,7 @@ struct WorldObject
 
 struct Setting
 {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 
 void* __cdecl FUN_0089eb90(unsigned int size);
@@ -1938,10 +1938,10 @@ void Actor::Projectile_InitHavok()
     if (((unsigned char)(actorFlags >> 2)) & 1)
     {
         bhkWorld_SetMotion_2(Get3D(), 1, 1, 0, 1);
-        if (*DAT_00f6077c.CombatController_SetActualMoveMode() != 0.0f)
-            bhkWorld_SetRestitution(node, *DAT_00f6077c.CombatController_SetActualMoveMode(), 1, 0);
-        if (*DAT_00f60788.CombatController_SetActualMoveMode() != 0.0f)
-            bhkWorld_SetFriction(node, *DAT_00f60788.CombatController_SetActualMoveMode(), 1, 0);
+        if (*DAT_00f6077c.Setting_GetFloat() != 0.0f)
+            bhkWorld_SetRestitution(node, *DAT_00f6077c.Setting_GetFloat(), 1, 0);
+        if (*DAT_00f60788.Setting_GetFloat() != 0.0f)
+            bhkWorld_SetFriction(node, *DAT_00f60788.Setting_GetFloat(), 1, 0);
         FUN_008d7d00(node, 6, 0, 1, 0);
 
         Target* target = targetf4;

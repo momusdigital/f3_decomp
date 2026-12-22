@@ -336,7 +336,7 @@ int __fastcall FUN_00b5ac60(FUN_00b5ac60_self* self, int unused)
 
 struct ArrOps
 {
-    void BSSimpleArray__MoveItems(unsigned* dst, unsigned* src, unsigned n);
+    void BSSimpleArray__MoveItems_6(unsigned* dst, unsigned* src, unsigned n);
 };
 struct FUN_00b5ade0_arr
 {
@@ -351,7 +351,7 @@ struct FUN_00b5ade0_arr
 // @fnv 0x00b5ade0
 // pdb: BSSimpleArray<ItemChange *,1024>::Remove | PlayerCharacter.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiIndex, abShrink
-void __fastcall BSSimpleArray_Remove(FUN_00b5ade0_arr* self, int, unsigned index, bool shrink)
+void __fastcall BSSimpleArray_Remove_3(FUN_00b5ade0_arr* self, int, unsigned index, bool shrink)
 {
     if (shrink)
     {
@@ -369,15 +369,15 @@ void __fastcall BSSimpleArray_Remove(FUN_00b5ade0_arr* self, int, unsigned index
     }
     {
         unsigned* p = self->data + index;
-        ((ArrOps*)self)->BSSimpleArray__MoveItems(p, p + 1, self->count - index - 1);
+        ((ArrOps*)self)->BSSimpleArray__MoveItems_6(p, p + 1, self->count - index - 1);
         self->count--;
         return;
     }
 resize:
     unsigned newCap = self->capacity > 0x800 ? self->capacity - 0x400 : self->capacity >> 1;
     unsigned* puiNewData = (unsigned*)self->Alloc(newCap);
-    ((ArrOps*)self)->BSSimpleArray__MoveItems(puiNewData, self->data, index);
-    ((ArrOps*)self)->BSSimpleArray__MoveItems(puiNewData + index, self->data + index + 1, self->count - 1);
+    ((ArrOps*)self)->BSSimpleArray__MoveItems_6(puiNewData, self->data, index);
+    ((ArrOps*)self)->BSSimpleArray__MoveItems_6(puiNewData + index, self->data + index + 1, self->count - 1);
     self->Free(self->data);
     self->count--;
     self->data = puiNewData;
@@ -389,7 +389,7 @@ struct FUN_00b5aea0_self
     int pad0;
     int* data;
     unsigned int count;
-    void BSSimpleArray__MoveItems(int* dst, int* src, unsigned int n);
+    void BSSimpleArray__MoveItems_6(int* dst, int* src, unsigned int n);
     void RemoveRange(unsigned int start, unsigned int n);
 };
 
@@ -402,7 +402,7 @@ void FUN_00b5aea0_self::RemoveRange(unsigned int start, unsigned int n)
     unsigned int m = count - start - n;
     if (m >= n)
         m = n;
-    BSSimpleArray__MoveItems(data + start, data + (count - m), m);
+    BSSimpleArray__MoveItems_6(data + start, data + (count - m), m);
     count -= n;
 }
 
@@ -618,7 +618,7 @@ void* __cdecl FUN_00ec7230(void*, const void*, unsigned int);
 // @fnv 0x00cb9930
 // pdb: BSSimpleArray<BGSBodyPart *,1024>::_MoveItems | HitData.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apDestAddr, apSrcAddr, aiCount
-void __fastcall BSSimpleArray__MoveItems(void* self, int, unsigned* dst, unsigned* src, unsigned count)
+void __fastcall BSSimpleArray__MoveItems_6(void* self, int, unsigned* dst, unsigned* src, unsigned count)
 {
     if (count > 0)
     {
@@ -1013,8 +1013,8 @@ struct FUN_00c51570_Class
     void* NiNode_GetViewerStrings(void*);
 };
 char* NiGetViewerString_2(const char*);
-char* __cdecl NiGetViewerString_5(const char*, unsigned short);
-char* __cdecl NiGetViewerString_6(const char*, int);
+char* __cdecl NiGetViewerString_7(const char*, unsigned short);
+char* __cdecl NiGetViewerString_8(const char*, int);
 extern const char* g_011f9e80;
 
 struct LightNode
@@ -1057,7 +1057,7 @@ void ShadowSceneNodeS::AppendLightStats(StrArr* pkStrings)
     FUN_00c51570_Class::NiNode_GetViewerStrings(pkStrings);
     char* s = NiGetViewerString_2(g_011f9e80);
     pkStrings->Add(s);
-    s = NiGetViewerString_5("light count", InitializeTESResources());
+    s = NiGetViewerString_7("light count", InitializeTESResources());
     pkStrings->Add(s);
     int iShadowLightCount = 0;
     unsigned int ItemUpdateArray = InitializeTESResources();
@@ -1066,7 +1066,7 @@ void ShadowSceneNodeS::AppendLightStats(StrArr* pkStrings)
         if (GetLightAt((unsigned short)i)[0xec])
             iShadowLightCount++;
     }
-    s = NiGetViewerString_6("shadow light count", iShadowLightCount);
+    s = NiGetViewerString_8("shadow light count", iShadowLightCount);
     pkStrings->Add(s);
 }
 }  // namespace fnv_00b5c7d0
@@ -5057,7 +5057,7 @@ bool __cdecl ShadowSceneNode_UpdateQueuedObjectLightingStart(Obj5* obj, S5_C* ap
 namespace fnv_00b5ddf0 {
 struct ArrOps
 {
-    void BSSimpleArray__MoveItems(unsigned*, unsigned*, unsigned);
+    void BSSimpleArray__MoveItems_6(unsigned*, unsigned*, unsigned);
 };
 struct FUN_00b5ddb0_self
 {
@@ -5081,7 +5081,7 @@ struct LocalArray
     virtual void Free(void**);
     void** data;
     unsigned count, capacity;
-    void BSSimpleArray_Remove(unsigned, bool);
+    void BSSimpleArray_Remove_3(unsigned, bool);
     void clear()
     {
         if (data)
@@ -5114,15 +5114,15 @@ struct LocalArray
             if (n <= capacity / 4)
                 goto slow;
         }
-        ((ArrOps*)this)->BSSimpleArray__MoveItems((unsigned*)(data + i), (unsigned*)(data + i + 1), n - i - 1);
+        ((ArrOps*)this)->BSSimpleArray__MoveItems_6((unsigned*)(data + i), (unsigned*)(data + i + 1), n - i - 1);
     done:
         --count;
         return;
     slow:
         unsigned cap = capacity > 2048 ? capacity - 1024 : capacity / 2;
         void** fresh = Allocate(cap);
-        ((ArrOps*)this)->BSSimpleArray__MoveItems((unsigned*)fresh, (unsigned*)data, i);
-        ((ArrOps*)this)->BSSimpleArray__MoveItems((unsigned*)(fresh + i), (unsigned*)(data + i + 1), count - 1);
+        ((ArrOps*)this)->BSSimpleArray__MoveItems_6((unsigned*)fresh, (unsigned*)data, i);
+        ((ArrOps*)this)->BSSimpleArray__MoveItems_6((unsigned*)(fresh + i), (unsigned*)(data + i + 1), count - 1);
         Free(data);
         data = fresh;
         capacity = cap;
@@ -6771,7 +6771,7 @@ struct MyShadowList
     MyShadowListItem* head;
     MyShadowListItem* tail;
     unsigned int count;
-    void NiTPointerListBase_AddHead(void* pRef);
+    void NiTPointerListBase_AddHead_2(void* pRef);
     void MoveNodeBefore(MyShadowListItem* a, MyShadowListItem* b);
     void MoveBefore(MyShadowListItem* a, MyShadowListItem* b);
 };
@@ -6845,7 +6845,7 @@ void SSN_cand::ShadowSceneNode_SortShadowLights(MyShadowSceneLight* apLight)
 
     if (!m_pD4)
     {
-        pShadowList->NiTPointerListBase_AddHead(&m_spDC);
+        pShadowList->NiTPointerListBase_AddHead_2(&m_spDC);
         m_pD4 = pShadowList->head;
     }
     else
@@ -6855,7 +6855,7 @@ void SSN_cand::ShadowSceneNode_SortShadowLights(MyShadowSceneLight* apLight)
 
     if (!m_pD0)
     {
-        pShadowList->NiTPointerListBase_AddHead(&m_spD8);
+        pShadowList->NiTPointerListBase_AddHead_2(&m_spD8);
         m_pD0 = pShadowList->head;
     }
     else
@@ -7329,9 +7329,9 @@ class List_b9fcc0
         return result;
     }
 
-    RefPtr_b9fcc0 NiTPointerListBase_Remove(const FirstOwner& r);
+    RefPtr_b9fcc0 NiTPointerListBase_Remove_2(const FirstOwner& r);
 
-    RefPtr_b9fcc0 NiTPointerListBase_RemovePos(void*& p);
+    RefPtr_b9fcc0 NiTPointerListBase_RemovePos_2(void*& p);
     RefPtr_b9fcc0 PopFront();
     RefPtr_b9fcc0 PopBack();
     void ReleaseRefCountedNode(Node* node);
@@ -7503,7 +7503,7 @@ struct LinkArray
     unsigned int* data;
     unsigned int count, capacity;
     unsigned int FindFirstMatch(const RefPtr_b9fcc0*, unsigned int, int(__cdecl*)(int*, int*));
-    void BSSimpleArray_Remove(unsigned int, bool);
+    void BSSimpleArray_Remove_3(unsigned int, bool);
 };
 struct GeometryLinks
 {
@@ -8230,7 +8230,7 @@ class Self
     unsigned int ShadowSceneNode_PreOnVisible(ParamObj* arg);
 };
 
-RefPtr_b9fcc0 List_b9fcc0::NiTPointerListBase_RemovePos(void*& p)
+RefPtr_b9fcc0 List_b9fcc0::NiTPointerListBase_RemovePos_2(void*& p)
 {
     Node* node = static_cast<Node*>(p);
     if (node == m_pFirstNode)
@@ -8269,7 +8269,7 @@ void Self::RemoveLightFromNode(RefPtr_b9fcc0& value, void*& position)
             {
                 unsigned int index = geometry->objects.FindFirstMatch(&value, 0, FUN_00b5a980);
                 if (index != ~0u)
-                    geometry->objects.BSSimpleArray_Remove(index, true);
+                    geometry->objects.BSSimpleArray_Remove_3(index, true);
             }
             item = value;
         }
@@ -8289,15 +8289,15 @@ void Self::RemoveLightFromNode(RefPtr_b9fcc0& value, void*& position)
                     }
                 }
                 if (index != ~0u)
-                    data->links.BSSimpleArray_Remove(index, true);
+                    data->links.BSSimpleArray_Remove_3(index, true);
             }
             item = value;
         }
     }
     if (item->m_flagEC)
-        m_listC0.NiTPointerListBase_RemovePos(position);
+        m_listC0.NiTPointerListBase_RemovePos_2(position);
     else
-        m_listB4.NiTPointerListBase_RemovePos(position);
+        m_listB4.NiTPointerListBase_RemovePos_2(position);
 }
 
 // Processes entries in m_listB4, updates globals from arg and m_134, and returns a value derived from m_134 or NiNode_OnVisible.
@@ -8336,11 +8336,11 @@ unsigned int Self::ShadowSceneNode_PreOnVisible(ParamObj* arg)
                         if (idx->m_flagEC)
                         {
                             FirstOwner q(idx);
-                            m_listC0.NiTPointerListBase_Remove(q);
+                            m_listC0.NiTPointerListBase_Remove_2(q);
                         }
                         else
                         {
-                            m_listB4.NiTPointerListBase_RemovePos(v);
+                            m_listB4.NiTPointerListBase_RemovePos_2(v);
                         }
                     }
                     else
@@ -8525,7 +8525,7 @@ struct S00b5eca0_Tex
 };
 struct S00b5eca0_Mgr
 {
-    S00b5eca0_Tex* BSTextureManager_BorrowRenderedTexture(void* pkRenderer, int iType, int a, int b, int c);
+    S00b5eca0_Tex* BSTextureManager_BorrowRenderedTexture_2(void* pkRenderer, int iType, int a, int b, int c);
     void* FUN_00b6d120();
     S00b5eca0_Tex* ActivatePending();
 };
@@ -8701,7 +8701,7 @@ ShadowSceneLight* S00b5eca0_Node::ShadowSceneNode_AddQueuedLight(ShadowSceneLigh
         S00b5eca0_Tex* pkTexture;
         if (((S00b5eca0_Settings*)0)->m_bUseRenderedShadows)
         {
-            pkTexture = ((S00b5eca0_Mgr*)DAT_0116ef98)->BSTextureManager_BorrowRenderedTexture(DAT_0116f2f8, 0x29, 0, 0, 0);
+            pkTexture = ((S00b5eca0_Mgr*)DAT_0116ef98)->BSTextureManager_BorrowRenderedTexture_2(DAT_0116f2f8, 0x29, 0, 0, 0);
             pkTexture->FUN_00b6b260()->SetBuffer(((S00b5eca0_Mgr*)DAT_0116ef98)->FUN_00b6d120());
         }
         else

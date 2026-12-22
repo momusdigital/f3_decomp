@@ -1783,7 +1783,7 @@ struct PrintStream
     int unk08;
     void __thiscall FUN_00cc0630(PrintArray* a1);
     void __thiscall InvokeSubObject(char a1);
-    void __thiscall hkOstream_OperatorShiftLeft_2(const char* a1);
+    void __thiscall hkOstream_OperatorShiftLeft_3(const char* a1);
     void __thiscall FUN_00cc00e0();
 };
 

@@ -1012,8 +1012,8 @@ struct StrArr
 };
 
 extern const char* DAT_011f4428;
-char* __cdecl NiGetViewerString_4(const char*);
-char* __cdecl NiGetViewerString(const char*, bool);
+char* __cdecl _FUN_00a7d330(const char*);
+char* __cdecl NiGetViewerString_3(const char*, bool);
 
 struct FUN_00a5ea70_t
 {
@@ -1030,9 +1030,9 @@ struct FUN_00a5ea70_t
 void FUN_00a5ea70_t::NiNode_GetViewerStrings(StrArr* pkStrings)
 {
     NiAVObject_GetViewerStrings(pkStrings);
-    pkStrings->Add(NiGetViewerString_4(DAT_011f4428));
+    pkStrings->Add(_FUN_00a7d330(DAT_011f4428));
     int bVisual = (m_kWorldBound && m_kWorldBound->m_fRadius != 0.0f) ? 1 : 0;
-    pkStrings->Add(NiGetViewerString("m_bVisual", bVisual != 0));
+    pkStrings->Add(NiGetViewerString_3("m_bVisual", bVisual != 0));
 }
 
 struct StandInPt3
@@ -1762,15 +1762,15 @@ struct S_00a5eb20_Arr
     unsigned short m_usESize;
     unsigned short m_usElementCount;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetSize_2(unsigned int n);
     void NiTArray_SetAt(unsigned int i, const S_00a5eb20_Ptr& e);
-    unsigned int NiTArray_AddFirstEmpty(const S_00a5eb20_Ptr& e);
+    unsigned int NiTArray_AddFirstEmpty_2(const S_00a5eb20_Ptr& e);
 };
 // Adds a ref-counted pointer to the array: reuses the first null slot or appends, growing the array if needed, and returns its index or -1 for a null pointer.
 // @fnv 0x00a5eb20
 // pdb: NiTArray<NiPointer<NiAVObject>,NiTNewInterface<NiPointer<NiAVObject> > >::AddFirstEmpty | BSPortalGraph.obj | fnv360_0822_retail, call_seq, high
 // pdb params: element
-unsigned int S_00a5eb20_Arr::NiTArray_AddFirstEmpty(const S_00a5eb20_Ptr& e)
+unsigned int S_00a5eb20_Arr::NiTArray_AddFirstEmpty_2(const S_00a5eb20_Ptr& e)
 {
     if (e == S_00a5eb20_Ptr(0))
         return (unsigned int)-1;
@@ -1785,7 +1785,7 @@ unsigned int S_00a5eb20_Arr::NiTArray_AddFirstEmpty(const S_00a5eb20_Ptr& e)
     }
     unsigned int index = m_usESize;
     if (index >= m_usMaxSize)
-        NiTArray_SetSize(m_usGrowBy + index);
+        NiTArray_SetSize_2(m_usGrowBy + index);
     NiTArray_SetAt(index, e);
     return index;
 }
@@ -2393,7 +2393,7 @@ struct Stream
 
 struct ObjectArray
 {
-    void NiTArray_SetSize(unsigned int uiSize);
+    void NiTArray_SetSize_2(unsigned int uiSize);
 };
 
 class Node
@@ -2517,7 +2517,7 @@ void Node::ReadChildListFromStream(Stream* pkStream)
     unsigned int ItemUpdateArray = pkStream->NiStream_GetNumberOfLinkIDs();
     if (ItemUpdateArray)
     {
-        m_kChildren.NiTArray_SetSize(ItemUpdateArray);
+        m_kChildren.NiTArray_SetSize_2(ItemUpdateArray);
         for (unsigned int i = 0; i < ItemUpdateArray; i++)
         {
             Object* pkChild = pkStream->FUN_00a63430();
@@ -2576,14 +2576,14 @@ struct ChildArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize(unsigned int uiSize) throw();
+    void NiTArray_SetSize_2(unsigned int uiSize) throw();
     void NiTArray_SetAt(unsigned int uiIndex, const HeldChild& element) throw();
-    void NiTArray_AddFirstEmpty(const HeldChild& element) throw();
+    void NiTArray_AddFirstEmpty_2(const HeldChild& element) throw();
     void Add(const HeldChild& element) throw()
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize(uiIndex + m_usGrowBy);
+            NiTArray_SetSize_2(uiIndex + m_usGrowBy);
         NiTArray_SetAt(uiIndex, element);
     }
 };
@@ -2682,7 +2682,7 @@ void ChildArray::NiTArray_SetAt(unsigned int uiIndex, const HeldChild& element) 
             element.object->IncRefCount();
     }
 }
-void ChildArray::NiTArray_AddFirstEmpty(const HeldChild& element) throw()
+void ChildArray::NiTArray_AddFirstEmpty_2(const HeldChild& element) throw()
 {
     if (!element.object)
         return;
@@ -2718,7 +2718,7 @@ void ChildNode::NiNode_AttachChild(ChildObj* pkChild, bool firstAvailable)
         pkChild->NiAVObject_AttachParent(this);
         if (firstAvailable)
         {
-            m_kChildren.NiTArray_AddFirstEmpty(pkChild);
+            m_kChildren.NiTArray_AddFirstEmpty_2(pkChild);
         }
         else
         {

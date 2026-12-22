@@ -500,8 +500,8 @@ struct GlobalObjectO2_00a7b610
 extern GlobalObjectO2_00a7b610 g_012026c8;
 
 char* NiGetViewerString_2(const char* pcText);
-char* FUN_00a7d5e0(const char* pcPrefix, const char* pcValue);
-char* NiGetViewerString_8(const char* pcPrefix, float fValue);
+char* NiGetViewerString_12(const char* pcPrefix, const char* pcValue);
+char* NiGetViewerString_10(const char* pcPrefix, float fValue);
 
 struct NiViewerStringsArray
 {
@@ -558,9 +558,9 @@ void NiPSysPlanarColliderView::NiPSysPlanarCollider_GetViewerStrings(NiViewerStr
     static_cast<NiPSysColliderView*>(static_cast<NiPSysCollider*>(this))->GetViewerStrings(pkStrings);
     pkStrings->Add(NiGetViewerString_2(g_012026c8.m_pcName));
     NiAVObjectView* pkObj = reinterpret_cast<NiAVObjectView*>(m_pkColliderObject);
-    pkStrings->Add(FUN_00a7d5e0("Collider Object", pkObj ? pkObj->m_kName : "None"));
-    pkStrings->Add(NiGetViewerString_8("Width", m_fOriginX));
-    pkStrings->Add(NiGetViewerString_8("Height", m_fOriginZ));
+    pkStrings->Add(NiGetViewerString_12("Collider Object", pkObj ? pkObj->m_kName : "None"));
+    pkStrings->Add(NiGetViewerString_10("Width", m_fOriginX));
+    pkStrings->Add(NiGetViewerString_10("Height", m_fOriginZ));
     pkStrings->Add(static_cast<NiPoint3View&>(m_kFirstVector).FormatToBuffer("X-Axis"));
     pkStrings->Add(static_cast<NiPoint3View&>(m_kSecondPlaneVector).FormatToBuffer("Y-Axis"));
 }

@@ -36,9 +36,9 @@ struct RenderPass {
     unsigned unk34, unk38, unk3c, unk40, unk44, unk48, unk4c;
     unsigned unk50, unk54, unk58, unk5c, unk60;
     unsigned references;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     __forceinline void addRef() { ++references; }
-    __forceinline void release() { if (--references == 0) NiPointer_OperatorAssign(); }
+    __forceinline void release() { if (--references == 0) NiD3DPass_ReturnPassToPool(); }
     void FUN_00888d30(unsigned, TextureStage*);
     void NiD3DPass_SetVertexShader(void*);
     void FUN_00886650(void*);
@@ -70,7 +70,7 @@ struct StageOwner {
     StageOwner():p(0) {}
     ~StageOwner() { if (p) p->release(); }
 };
-extern void __cdecl NiPointer_OperatorAssign_2(StageOwner&);
+extern void __cdecl NiD3DTextureStage_CreateNewStage(StageOwner&);
 extern void __cdecl FUN_00b62c70(TextureStage*,unsigned,unsigned,unsigned,bool);
 extern void* DAT_0116f324;
 extern unsigned DAT_0116efa0, DAT_0116f27c;
@@ -332,30 +332,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     RenderPass* current0 = pass.p;
     unsigned initialCount = current0->stageCount;
     if (initialCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current0->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current0->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current0->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current0->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current0->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current0->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current0->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current0->FUN_00888d30(7, stage.p);
     }
@@ -374,30 +374,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01173fd0);
     RenderPass* current1 = pass.p;
     if (current1->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current1->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current1->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current1->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current1->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current1->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current1->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current1->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current1->FUN_00888d30(7, stage.p);
     }
@@ -416,30 +416,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01173fd4);
     RenderPass* current2 = pass.p;
     if (current2->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current2->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current2->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current2->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current2->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current2->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current2->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current2->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current2->FUN_00888d30(7, stage.p);
     }
@@ -458,30 +458,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01173fe4);
     RenderPass* current3 = pass.p;
     if (current3->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current3->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current3->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current3->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current3->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current3->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current3->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current3->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current3->FUN_00888d30(7, stage.p);
     }
@@ -500,30 +500,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01173fe8);
     RenderPass* current4 = pass.p;
     if (current4->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current4->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current4->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current4->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current4->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current4->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current4->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current4->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current4->FUN_00888d30(7, stage.p);
     }
@@ -542,30 +542,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01173fec);
     RenderPass* current5 = pass.p;
     if (current5->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current5->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current5->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current5->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current5->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current5->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current5->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current5->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current5->FUN_00888d30(7, stage.p);
     }
@@ -584,30 +584,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01173ff8);
     RenderPass* current6 = pass.p;
     if (current6->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current6->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current6->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current6->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current6->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current6->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current6->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current6->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current6->FUN_00888d30(7, stage.p);
     }
@@ -626,30 +626,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01173ffc);
     RenderPass* current7 = pass.p;
     if (current7->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current7->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current7->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current7->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current7->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current7->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current7->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current7->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current7->FUN_00888d30(7, stage.p);
     }
@@ -668,30 +668,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01174000);
     RenderPass* current8 = pass.p;
     if (current8->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current8->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current8->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current8->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current8->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current8->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current8->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current8->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current8->FUN_00888d30(7, stage.p);
     }
@@ -710,30 +710,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01174010);
     RenderPass* current9 = pass.p;
     if (current9->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current9->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current9->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current9->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current9->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current9->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current9->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current9->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current9->FUN_00888d30(7, stage.p);
     }
@@ -752,30 +752,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01174014);
     RenderPass* current10 = pass.p;
     if (current10->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current10->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current10->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current10->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current10->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current10->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current10->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current10->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current10->FUN_00888d30(7, stage.p);
     }
@@ -794,30 +794,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01174018);
     RenderPass* current11 = pass.p;
     if (current11->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current11->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current11->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current11->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current11->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current11->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current11->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current11->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current11->FUN_00888d30(7, stage.p);
     }
@@ -836,30 +836,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01174024);
     RenderPass* current12 = pass.p;
     if (current12->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current12->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current12->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current12->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current12->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current12->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current12->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current12->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current12->FUN_00888d30(7, stage.p);
     }
@@ -878,30 +878,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01174028);
     RenderPass* current13 = pass.p;
     if (current13->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current13->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current13->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current13->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current13->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current13->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current13->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current13->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current13->FUN_00888d30(7, stage.p);
     }
@@ -920,30 +920,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_0117402c);
     RenderPass* current14 = pass.p;
     if (current14->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current14->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current14->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current14->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current14->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current14->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current14->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current14->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current14->FUN_00888d30(7, stage.p);
     }
@@ -962,30 +962,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_0117403c);
     RenderPass* current15 = pass.p;
     if (current15->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current15->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current15->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current15->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current15->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current15->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current15->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current15->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current15->FUN_00888d30(7, stage.p);
     }
@@ -1004,30 +1004,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01174040);
     RenderPass* current16 = pass.p;
     if (current16->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current16->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current16->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current16->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current16->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current16->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current16->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current16->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current16->FUN_00888d30(7, stage.p);
     }
@@ -1046,30 +1046,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01174044);
     RenderPass* current17 = pass.p;
     if (current17->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current17->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current17->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current17->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current17->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current17->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current17->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current17->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current17->FUN_00888d30(7, stage.p);
     }
@@ -1088,30 +1088,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.assign(DAT_01174050);
     RenderPass* current18 = pass.p;
     if (current18->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current18->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current18->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current18->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current18->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current18->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current18->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current18->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current18->FUN_00888d30(7, stage.p);
     }
@@ -1130,30 +1130,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_01174054);
     RenderPass* current19 = pass.p;
     if (current19->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current19->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current19->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current19->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current19->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current19->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current19->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current19->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current19->FUN_00888d30(7, stage.p);
     }
@@ -1172,30 +1172,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_01174058);
     RenderPass* current20 = pass.p;
     if (current20->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current20->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current20->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current20->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current20->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current20->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current20->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current20->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current20->FUN_00888d30(7, stage.p);
     }
@@ -1214,30 +1214,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_01174068);
     RenderPass* current21 = pass.p;
     if (current21->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current21->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current21->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current21->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current21->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current21->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current21->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current21->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current21->FUN_00888d30(7, stage.p);
     }
@@ -1256,30 +1256,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_0117406c);
     RenderPass* current22 = pass.p;
     if (current22->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current22->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current22->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current22->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current22->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current22->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current22->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current22->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current22->FUN_00888d30(7, stage.p);
     }
@@ -1298,30 +1298,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_01174070);
     RenderPass* current23 = pass.p;
     if (current23->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current23->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current23->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current23->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current23->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current23->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current23->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current23->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current23->FUN_00888d30(7, stage.p);
     }
@@ -1340,30 +1340,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_01174084);
     RenderPass* current24 = pass.p;
     if (current24->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current24->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current24->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current24->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current24->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current24->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current24->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current24->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current24->FUN_00888d30(7, stage.p);
     }
@@ -1382,30 +1382,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_01174088);
     RenderPass* current25 = pass.p;
     if (current25->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current25->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current25->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current25->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current25->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current25->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current25->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current25->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current25->FUN_00888d30(7, stage.p);
     }
@@ -1424,30 +1424,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_01174090);
     RenderPass* current26 = pass.p;
     if (current26->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current26->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current26->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current26->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current26->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current26->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current26->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current26->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current26->FUN_00888d30(7, stage.p);
     }
@@ -1466,30 +1466,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_01174094);
     RenderPass* current27 = pass.p;
     if (current27->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current27->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current27->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current27->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current27->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current27->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current27->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current27->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current27->FUN_00888d30(7, stage.p);
     }
@@ -1508,30 +1508,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_0117409c);
     RenderPass* current28 = pass.p;
     if (current28->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current28->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current28->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current28->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current28->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current28->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current28->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current28->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current28->FUN_00888d30(7, stage.p);
     }
@@ -1550,30 +1550,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_011740a0);
     RenderPass* current29 = pass.p;
     if (current29->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current29->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current29->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current29->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current29->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current29->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current29->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current29->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current29->FUN_00888d30(7, stage.p);
     }
@@ -1587,30 +1587,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_011740a4);
     RenderPass* current30 = pass.p;
     if (current30->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current30->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current30->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current30->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current30->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current30->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current30->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current30->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current30->FUN_00888d30(7, stage.p);
     }
@@ -1629,30 +1629,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_011740ac);
     RenderPass* current31 = pass.p;
     if (current31->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current31->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current31->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current31->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current31->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current31->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current31->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current31->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current31->FUN_00888d30(7, stage.p);
     }
@@ -1671,30 +1671,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_011740b0);
     RenderPass* current32 = pass.p;
     if (current32->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current32->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current32->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current32->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current32->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current32->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current32->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current32->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current32->FUN_00888d30(7, stage.p);
     }
@@ -1713,30 +1713,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_011740b8);
     RenderPass* current33 = pass.p;
     if (current33->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current33->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current33->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current33->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current33->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current33->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current33->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current33->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current33->FUN_00888d30(7, stage.p);
     }
@@ -1755,30 +1755,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_011740bc);
     RenderPass* current34 = pass.p;
     if (current34->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current34->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current34->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current34->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current34->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current34->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current34->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current34->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current34->FUN_00888d30(7, stage.p);
     }
@@ -1792,30 +1792,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_011740c0);
     RenderPass* current35 = pass.p;
     if (current35->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current35->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current35->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current35->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current35->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current35->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current35->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current35->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current35->FUN_00888d30(7, stage.p);
     }
@@ -1834,30 +1834,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_011740c8);
     RenderPass* current36 = pass.p;
     if (current36->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current36->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current36->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current36->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current36->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current36->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current36->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current36->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current36->FUN_00888d30(7, stage.p);
     }
@@ -1876,30 +1876,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_011740cc);
     RenderPass* current37 = pass.p;
     if (current37->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current37->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current37->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current37->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current37->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current37->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current37->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current37->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current37->FUN_00888d30(7, stage.p);
     }
@@ -1918,30 +1918,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_0117463c);
     RenderPass* current38 = pass.p;
     if (current38->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current38->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current38->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current38->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current38->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current38->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current38->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current38->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current38->FUN_00888d30(7, stage.p);
     }
@@ -1970,30 +1970,30 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_01174640);
     RenderPass* current39 = pass.p;
     if (current39->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current39->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current39->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current39->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current39->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current39->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current39->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         current39->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current39->FUN_00888d30(7, stage.p);
     }
@@ -2022,31 +2022,31 @@ void __cdecl ShadowLightShader_PresetADTSPasses_2x() {
     pass.FUN_00888ea0(DAT_01174644);
     RenderPass* current40 = pass.p;
     if (current40->stageCount < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 0, 1, 2, true);
         current40->FUN_00888d30(0, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 1, 1, 2, true);
         current40->FUN_00888d30(1, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 2, 1, 2, true);
         current40->FUN_00888d30(2, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 3, 1, 2, true);
         current40->FUN_00888d30(3, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 4, 1, 2, true);
         current40->FUN_00888d30(4, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 5, 3, 0, true);
         stage.p->texture = DAT_0116f324;
         stage.p->textureEnabled = 1;
         current40->FUN_00888d30(5, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 6, 1, 2, true);
         stage.p->FUN_0088f050(false);
         current40->FUN_00888d30(6, stage.p);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage.p, 7, 3, 0, true);
         current40->FUN_00888d30(7, stage.p);
     }
@@ -2834,7 +2834,7 @@ struct ShaderStagePointer
             object->Release();
     }
 };
-void NiPointer_OperatorAssign_2(ShaderStagePointer*);
+void NiD3DTextureStage_CreateNewStage(ShaderStagePointer*);
 void FUN_00b62c70(ShaderStage*, unsigned int, unsigned int, unsigned int, bool);
 struct ShaderPass
 {
@@ -2868,7 +2868,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* GetState()
     {
@@ -2885,14 +2885,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->NiPointer_OperatorAssign();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->NiPointer_OperatorAssign();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -2945,7 +2945,7 @@ void ShadowLightShader_PresetTexturePasses_1x()
     pass = DAT_011742a0;
     if (pass->Count() < 1)
     {
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
@@ -2958,13 +2958,13 @@ void ShadowLightShader_PresetTexturePasses_1x()
     pass = DAT_011742a4;
     if (pass->Count() < 3)
     {
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 1, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 2, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
@@ -2977,10 +2977,10 @@ void ShadowLightShader_PresetTexturePasses_1x()
     pass = DAT_011742a8;
     if (pass->Count() < 2)
     {
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 1, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
@@ -2993,7 +2993,7 @@ void ShadowLightShader_PresetTexturePasses_1x()
     pass = DAT_011742ac;
     if (pass->Count() < 1)
     {
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
@@ -3006,7 +3006,7 @@ void ShadowLightShader_PresetTexturePasses_1x()
     pass = DAT_011742b0;
     if (pass->Count() < 1)
     {
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
@@ -3019,7 +3019,7 @@ void ShadowLightShader_PresetTexturePasses_1x()
     pass = DAT_011742b4;
     if (pass->Count() < 1)
     {
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
@@ -3032,13 +3032,13 @@ void ShadowLightShader_PresetTexturePasses_1x()
     pass = DAT_011742b8;
     if (pass->Count() < 3)
     {
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 1, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 2, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
@@ -3051,10 +3051,10 @@ void ShadowLightShader_PresetTexturePasses_1x()
     pass = DAT_011742c0;
     if (pass->Count() < 2)
     {
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 0, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.object, 1, 1, 2, true);
         pass->FUN_00888d30(pass->unk14, stage.object);
     }
@@ -3115,7 +3115,7 @@ struct StageReturn
             FUN_0088fe30();
     }
 };
-void NiPointer_OperatorAssign_2(StageReturn*& rpkStage);
+void NiD3DTextureStage_CreateNewStage(StageReturn*& rpkStage);
 void FUN_00b62c70(StageReturn* pkStage, unsigned int uiIndex, unsigned int ui, unsigned int uiB,
                         unsigned int uiC);
 
@@ -3170,7 +3170,7 @@ struct Pass_bfbf60
     unsigned int m_uiUnk60;
     unsigned int m_uiRefCount;
 
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned int uiStage, StageReturn* pkStage);
     void IncRefCount()
     {
@@ -3179,7 +3179,7 @@ struct Pass_bfbf60
     void DecRefCount()
     {
         if (--m_uiRefCount == 0)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
     RenderStateGroup_bfbf60* GetRenderStateGroup()
     {
@@ -3221,16 +3221,16 @@ void ShadowLightShader_PresetEnvMapPasses_2x()
     unsigned int uiStageCount = spRenderPass->m_uiNumberOfStages;
     if (uiStageCount < 4)
     {
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 0, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 1, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 2, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 3, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
     }
@@ -3249,16 +3249,16 @@ void ShadowLightShader_PresetEnvMapPasses_2x()
     spRenderPass = DAT_0117469c;
     if (spRenderPass->m_uiNumberOfStages < 4)
     {
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 0, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 1, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 2, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 3, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
     }
@@ -3277,16 +3277,16 @@ void ShadowLightShader_PresetEnvMapPasses_2x()
     spRenderPass = DAT_011746a0;
     if (spRenderPass->m_uiNumberOfStages < 4)
     {
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 0, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 1, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 2, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 3, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
     }
@@ -3305,10 +3305,10 @@ void ShadowLightShader_PresetEnvMapPasses_2x()
     spRenderPass = DAT_011746a4;
     if (spRenderPass->m_uiNumberOfStages < 2)
     {
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 0, 1, 2, 1);
         spRenderPass->FUN_00888d30(spRenderPass->m_uiStageMask, spStage.m_pObject);
-        NiPointer_OperatorAssign_2(spStage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(spStage.m_pObject);
         FUN_00b62c70(spStage.m_pObject, 1, 1, 2, 1);
         spStage.m_pObject->m_uiUnk08 = DAT_0116f334;
         spStage.m_pObject->m_uiUnk0c = 1;
@@ -4956,18 +4956,18 @@ struct ShaderPass {
     NiPointer<ShaderObject> vertex;
     unsigned unk60;
     unsigned refCount;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned index, TextureStage* stage);
     void NiD3DPass_SetVertexShader(ShaderObject* shader);
     void FUN_00886650(ShaderObject* shader);
     void IncRefCount() { ++refCount; }
-    void DecRefCount() { if (--refCount == 0) NiPointer_OperatorAssign(); }
+    void DecRefCount() { if (--refCount == 0) NiD3DPass_ReturnPassToPool(); }
     void SetState(unsigned state, unsigned value, bool save) {
         if (!states) states = FUN_00890750();
         states->NiD3DRenderStateGroup_SetRenderState(state, value, save);
     }
 };
-extern void __cdecl NiPointer_OperatorAssign_2(NiPointer<TextureStage>& stage);
+extern void __cdecl NiD3DTextureStage_CreateNewStage(NiPointer<TextureStage>& stage);
 extern void __cdecl FUN_00b62c70(TextureStage* stage, unsigned index, unsigned op, unsigned arg, bool enabled);
 extern bool DAT_01067b4c;
 extern unsigned DAT_0116f324;
@@ -5392,10 +5392,10 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     // pass DAT_01173fc4
     pass = DAT_01173fc4;
     if (pass->GetCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5413,10 +5413,10 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     // pass DAT_01174540
     pass = DAT_01174540;
     if (pass->GetCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5438,15 +5438,15 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     // pass DAT_01174638
     pass = DAT_01174638;
     if (pass->GetCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         stage->FUN_0088f050(0);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         stage->FUN_0088f050(0);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         stage->SetTexture(*(DAT_01067b4c ? &DAT_0116f32c : &DAT_0116f330));
         stage->textureEnabled = 1;
@@ -5471,10 +5471,10 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     // pass DAT_0117453c
     pass = DAT_0117453c;
     if (pass->GetCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5493,10 +5493,10 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     // pass DAT_01174548
     pass = DAT_01174548;
     if (pass->GetCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5516,10 +5516,10 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     // pass DAT_01174534
     pass = DAT_01174534;
     if (pass->GetCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5539,10 +5539,10 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     // pass DAT_0117454c
     pass = DAT_0117454c;
     if (pass->GetCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5563,16 +5563,16 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     // pass DAT_01173fc8
     pass = DAT_01173fc8;
     if (pass->GetCount() < 4) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 3, 0, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -5591,7 +5591,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174554;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5606,7 +5606,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_0117455c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5621,7 +5621,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174558;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5636,7 +5636,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174560;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5651,7 +5651,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174564;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5666,7 +5666,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_0117456c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5681,7 +5681,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174568;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5696,7 +5696,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174570;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5711,7 +5711,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174574;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5726,7 +5726,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_0117457c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5741,7 +5741,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174578;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5756,7 +5756,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174580;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5771,7 +5771,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174584;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5786,7 +5786,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_0117458c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5801,7 +5801,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174588;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5816,7 +5816,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174590;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5831,7 +5831,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174594;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5846,7 +5846,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_0117459c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5861,7 +5861,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174598;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5876,7 +5876,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745a0;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5891,7 +5891,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745a4;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5906,7 +5906,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745ac;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5921,7 +5921,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745a8;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5936,7 +5936,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745b0;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5951,7 +5951,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745b4;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5966,7 +5966,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745bc;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5981,7 +5981,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745b8;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -5996,7 +5996,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745c0;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6011,7 +6011,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745c4;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6026,7 +6026,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745cc;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6041,7 +6041,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745c8;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6056,7 +6056,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745d0;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6071,7 +6071,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745d4;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6086,7 +6086,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745dc;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6101,7 +6101,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745d8;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6116,7 +6116,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745e0;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6131,7 +6131,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745e4;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6146,7 +6146,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745ec;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6161,7 +6161,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745e8;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6176,7 +6176,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745f0;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6191,7 +6191,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745f4;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6206,7 +6206,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745fc;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6221,7 +6221,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_011745f8;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6236,7 +6236,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174600;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6251,7 +6251,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174604;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6266,7 +6266,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_0117460c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6281,7 +6281,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174608;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6296,7 +6296,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174608;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6311,7 +6311,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174614;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6326,7 +6326,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_0117461c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6341,7 +6341,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174618;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6356,7 +6356,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174620;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6371,7 +6371,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174624;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6386,7 +6386,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_0117462c;
     if (pass->GetCount() < 0xe) {
         for (int i = 0; i < 0xe; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6401,7 +6401,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174628;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6416,7 +6416,7 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     pass = DAT_01174630;
     if (pass->GetCount() < 0x10) {
         for (int i = 0; i < 0x10; ++i) {
-            NiPointer_OperatorAssign_2(stage);
+            NiD3DTextureStage_CreateNewStage(stage);
             FUN_00b62c70(stage, i, 1, 2, 1);
             pass->FUN_00888d30(pass->nextIndex, stage);
         }
@@ -6443,16 +6443,16 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     // pass DAT_01174544
     pass = DAT_01174544;
     if (pass->GetCount() < 4) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 3, 0, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
     }
@@ -6474,13 +6474,13 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     // pass DAT_01174538
     pass = DAT_01174538;
     if (pass->GetCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureEnabled = 1;
@@ -6500,13 +6500,13 @@ void __cdecl ShadowLightShader_PresetLandscape_2x() {
     // pass DAT_01174550
     pass = DAT_01174550;
     if (pass->GetCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(pass->nextIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureEnabled = 1;
@@ -6587,7 +6587,7 @@ struct StagePtr {
     StagePtr() : p(0) {}
     ~StagePtr() { if (p) p->DecRefCount(); }
 };
-void __cdecl NiPointer_OperatorAssign_2(StagePtr*);
+void __cdecl NiD3DTextureStage_CreateNewStage(StagePtr*);
 void __cdecl FUN_00b62c70(Stage*, int, int, int, int);
 struct Pass {
     unsigned int unk00;
@@ -6617,10 +6617,10 @@ struct Pass {
     unsigned int unk60;
     unsigned int refs;
     unsigned int GetStageCount() const { return stageCount; }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned int, Stage*);
     void IncRefCount() { ++refs; }
-    void DecRefCount() { if (--refs == 0) NiPointer_OperatorAssign(); }
+    void DecRefCount() { if (--refs == 0) NiD3DPass_ReturnPassToPool(); }
     void SetState(int id, int value, int enable) {
         if (!state) state = FUN_00890750();
         state->NiD3DRenderStateGroup_SetRenderState(id,value,enable);
@@ -6656,7 +6656,7 @@ void __cdecl FUN_00b6a8f0() {
     StagePtr stage;
     pass = DAT_011742c8;
     if (pass->GetStageCount() < 1) {
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage.p);
     }
@@ -6668,18 +6668,18 @@ void __cdecl FUN_00b6a8f0() {
     DAT_01172370 = 8;
     pass = DAT_011742cc;
     if (pass->GetStageCount() < 4) {
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage.p);
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 1, 3, 2, 1);
         stage.p->texture = DAT_0116f324;
         pass->FUN_00888d30(pass->stageIndex, stage.p);
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 2, 3, 2, 1);
         stage.p->texture = DAT_0116f328;
         pass->FUN_00888d30(pass->stageIndex, stage.p);
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 3, 1, 2, 1);
         stage.p->texture = DAT_0116f2fc;
         pass->FUN_00888d30(pass->stageIndex, stage.p);
@@ -6692,7 +6692,7 @@ void __cdecl FUN_00b6a8f0() {
     DAT_01172374 = 8;
     pass = DAT_011742d0;
     if (pass->GetStageCount() < 1) {
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage.p);
     }
@@ -6704,18 +6704,18 @@ void __cdecl FUN_00b6a8f0() {
     DAT_01172378 = 8;
     pass = DAT_011742d4;
     if (pass->GetStageCount() < 4) {
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage.p);
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 1, 3, 2, 1);
         stage.p->texture = DAT_0116f324;
         pass->FUN_00888d30(pass->stageIndex, stage.p);
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 2, 3, 2, 1);
         stage.p->texture = DAT_0116f328;
         pass->FUN_00888d30(pass->stageIndex, stage.p);
-        NiPointer_OperatorAssign_2(&stage);
+        NiD3DTextureStage_CreateNewStage(&stage);
         FUN_00b62c70(stage.p, 3, 1, 2, 1);
         stage.p->texture = DAT_0116f2fc;
         pass->FUN_00888d30(pass->stageIndex, stage.p);
@@ -6797,19 +6797,19 @@ struct PassRef {
     NiPointer<ShaderRef> vertexShader;
     unsigned unk60;
     unsigned refs;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned, StageRef*);
     void NiD3DPass_SetVertexShader(ShaderRef*);
     void FUN_00886650(ShaderRef*);
     unsigned GetStageCount() const { return stageCount; }
     void IncRefCount() { ++refs; }
-    void DecRefCount() { if (--refs == 0) NiPointer_OperatorAssign(); }
+    void DecRefCount() { if (--refs == 0) NiD3DPass_ReturnPassToPool(); }
     void SetState(unsigned state, unsigned value, bool save) {
         if (!states) states = FUN_00890750();
         states->NiD3DRenderStateGroup_SetRenderState(state, value, save);
     }
 };
-extern void NiPointer_OperatorAssign_2(NiPointer<StageRef>&);
+extern void NiD3DTextureStage_CreateNewStage(NiPointer<StageRef>&);
 extern void FUN_00b62c70(StageRef*, unsigned, unsigned, unsigned, bool);
 extern unsigned DAT_0116f324;
 extern NiPointer<PassRef> DAT_011742e0;
@@ -6902,24 +6902,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_011742e0;
     if (pass->GetStageCount() < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -6932,24 +6932,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_011742e4;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -6962,24 +6962,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_011742ec;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -6992,24 +6992,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_011742f0;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7022,24 +7022,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_011742f8;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7053,24 +7053,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_011742fc;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7084,24 +7084,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_01174304;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7115,24 +7115,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_01174308;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7146,24 +7146,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_01174310;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7176,24 +7176,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_01174314;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7206,24 +7206,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_0117431c;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7236,24 +7236,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_01174320;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7266,24 +7266,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_01174328;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7296,24 +7296,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_0117432c;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7326,24 +7326,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_01174334;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7356,24 +7356,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_01174338;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7386,24 +7386,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_01174340;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7416,24 +7416,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_01174344;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7446,24 +7446,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_0117434c;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7476,24 +7476,24 @@ void ShadowLightShader_PresetSpecularPasses_2x() {
 
     pass = DAT_01174350;
     if (pass->stageCount < 6) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageIndex, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         stage->texture = DAT_0116f324;
         stage->enabled = 1;
         FUN_00b62c70(stage, 3, 3, 0, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, true);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
     }
@@ -7612,9 +7612,9 @@ struct SetupPass {
     PoolPtr<ShaderRef> vertex;
     unsigned int unk60;
     unsigned int references;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void IncRefCount() { ++references; }
-    void DecRefCount() { if (--references == 0) NiPointer_OperatorAssign(); }
+    void DecRefCount() { if (--references == 0) NiD3DPass_ReturnPassToPool(); }
     int FUN_00888d30(unsigned int, SetupStage*);
     int AppendStage(SetupStage* s) { return FUN_00888d30(currentStage, s); }
     void NiD3DPass_SetVertexShader(ShaderRef* p);
@@ -7626,7 +7626,7 @@ struct SetupPass {
         states->NiD3DRenderStateGroup_SetRenderState(state, value, save);
     }
 };
-extern void NiPointer_OperatorAssign_2(PoolPtr<SetupStage>&);
+extern void NiD3DTextureStage_CreateNewStage(PoolPtr<SetupStage>&);
 extern void FUN_00b62c70(SetupStage*, unsigned int, unsigned int, unsigned int, bool);
 
 extern ShaderRef* DAT_01173b30;
@@ -7799,10 +7799,10 @@ void FUN_00b65960()
     PoolPtr<SetupStage> stage;
     pass = DAT_01173f08[0];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7818,10 +7818,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[1];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7837,10 +7837,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[27];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7857,10 +7857,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[28];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7877,13 +7877,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[2];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7900,13 +7900,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[3];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7923,13 +7923,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[29];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7946,13 +7946,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[30];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7969,16 +7969,16 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[4];
     if (pass->GetStageCount() < 4) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -7994,10 +7994,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[5];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8015,10 +8015,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[6];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8036,10 +8036,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[31];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8058,10 +8058,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[32];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8080,13 +8080,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[7];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8105,13 +8105,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[8];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8130,16 +8130,16 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[33];
     if (pass->GetStageCount() < 4) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8156,16 +8156,16 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[9];
     if (pass->GetStageCount() < 4) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8185,10 +8185,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[11];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8204,10 +8204,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[12];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8223,10 +8223,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[37];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8243,10 +8243,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[38];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8263,13 +8263,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[13];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8286,13 +8286,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[39];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8310,13 +8310,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[40];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8334,16 +8334,16 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[15];
     if (pass->GetStageCount() < 4) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8359,16 +8359,16 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[43];
     if (pass->GetStageCount() < 4) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8385,10 +8385,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[16];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8406,10 +8406,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[17];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8427,10 +8427,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[41];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8449,10 +8449,10 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[42];
     if (pass->GetStageCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8471,13 +8471,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[18];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8496,13 +8496,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[19];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8521,16 +8521,16 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[20];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8549,13 +8549,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[44];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8575,13 +8575,13 @@ void FUN_00b65960()
 
     pass = DAT_01173f08[45];
     if (pass->GetStageCount() < 3) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->AppendStage(stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->AppendStage(stage);
     }
@@ -8683,16 +8683,16 @@ struct ShaderPass {
     void FUN_00888d30(unsigned int index, TextureStage* stage);
     void NiD3DPass_SetVertexShader(ShaderProgram* program);
     void FUN_00886650(ShaderProgram* program);
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void IncRefCount() { ++refs; }
-    void DecRefCount() { if (!--refs) NiPointer_OperatorAssign(); }
+    void DecRefCount() { if (!--refs) NiD3DPass_ReturnPassToPool(); }
     unsigned int Count() const { return stageCount; }
     void SetState(unsigned int key, unsigned int value, bool save) {
         if (!states) states = FUN_00890750();
         states->NiD3DRenderStateGroup_SetRenderState(key, value, save);
     }
 };
-extern "C" void __cdecl NiPointer_OperatorAssign_2(NiPointer<TextureStage>& stage);
+extern "C" void __cdecl NiD3DTextureStage_CreateNewStage(NiPointer<TextureStage>& stage);
 extern "C" void __cdecl FUN_00b62c70(TextureStage* stage, unsigned int index, unsigned int color, unsigned int alpha, bool enabled);
 struct PassPointer {
     ShaderPass* m_pObject;
@@ -8913,30 +8913,30 @@ extern PassPointer DAT_0117464c;
 __forceinline void BuildFirst(ShaderPass* pass, NiPointer<TextureStage>& stage) {
     unsigned int count = pass->stageCount;
     if (count < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -8961,30 +8961,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     BuildFirst(pass, stage);
     pass = DAT_01174168;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -8996,30 +8996,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170a50 = 36;
     pass = DAT_0117416c;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9031,30 +9031,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170a54 = 36;
     pass = DAT_0117464c;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 3, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 3, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9070,32 +9070,32 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170f34 = 4194344;
     pass = DAT_01174170;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         stage->FUN_0088f050(0);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         stage->FUN_0088f050(0);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 1, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9112,30 +9112,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170a58 = 44;
     pass = DAT_01174174;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9152,30 +9152,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170a5c = 12;
     pass = DAT_01174188;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9192,30 +9192,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170a70 = 12;
     pass = DAT_0117418c;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9231,30 +9231,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01171654 = 776;
     pass = DAT_01174190;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9271,30 +9271,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170a78 = 12;
     pass = DAT_0117419c;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9311,30 +9311,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170a84 = 12;
     pass = DAT_011741a0;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9351,30 +9351,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170a88 = 8;
     pass = DAT_011741a4;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9391,30 +9391,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170a8c = 8;
     pass = DAT_011741a8;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9431,30 +9431,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170a90 = 12;
     pass = DAT_011741b8;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9471,30 +9471,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170aa0 = 12;
     pass = DAT_011741bc;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9511,30 +9511,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170aa4 = 8;
     pass = DAT_011741c0;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9551,30 +9551,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170aa8 = 12;
     pass = DAT_011741cc;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9591,30 +9591,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170ab4 = 12;
     pass = DAT_011741d0;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9631,30 +9631,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170ab8 = 0;
     pass = DAT_011741d4;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9671,30 +9671,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170abc = 4;
     pass = DAT_011741e4;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9711,30 +9711,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170acc = 4;
     pass = DAT_011741e8;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9751,30 +9751,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170ad0 = 0;
     pass = DAT_011741ec;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9791,30 +9791,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170ad4 = 4;
     pass = DAT_011741f8;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9831,30 +9831,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170ae0 = 4;
     pass = DAT_011741fc;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9871,30 +9871,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170ae4 = 0;
     pass = DAT_01174200;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9911,30 +9911,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170ae8 = 4;
     pass = DAT_01174210;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9951,30 +9951,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170af8 = 4;
     pass = DAT_01174214;
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -9991,30 +9991,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170afc = 0;
     pass.FUN_00888ea0(DAT_01174218);
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -10031,30 +10031,30 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170b00 = 4;
     pass.FUN_00888ea0(DAT_01174218);
     if (pass->Count() < 8) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, 1);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, 1);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, 1);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 1, 2, 1);
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 3, 0, 1);
         stage->texture = DAT_0116f324;
         stage->textureFlags = 1;
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 1, 2, 1);
         pass->FUN_00888d30(6, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 7, 3, 0, 1);
         pass->FUN_00888d30(7, stage);
     }
@@ -10071,7 +10071,7 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01170b00 = 4;
     pass.FUN_00888ea0(DAT_01173db8);
     if (pass->stageCount < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage);
     }
@@ -10086,7 +10086,7 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01171e60 = 0;
     pass.FUN_00888ea0(DAT_01173dbc);
     if (pass->stageCount < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage);
     }
@@ -10101,7 +10101,7 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01171e64 = 0;
     pass.FUN_00888ea0(DAT_01173dc0);
     if (pass->stageCount < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage);
     }
@@ -10116,7 +10116,7 @@ void __cdecl ShadowLightShader_PresetADTPasses_2x() {
     DAT_01171e68 = 0;
     pass.FUN_00888ea0(DAT_01173dc4);
     if (pass->stageCount < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, 1);
         pass->FUN_00888d30(pass->stageIndex, stage);
     }
@@ -10199,16 +10199,16 @@ struct Pass {
     NiPointer<Resource> shader;
     int unk60;
     int refs;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned int, Stage*);
     void IncRefCount() { ++refs; }
-    void DecRefCount() { if (!--refs) NiPointer_OperatorAssign(); }
+    void DecRefCount() { if (!--refs) NiD3DPass_ReturnPassToPool(); }
     void SetState(unsigned int id, int value, int flag) {
         if (!states) states = FUN_00890750();
         states->NiD3DRenderStateGroup_SetRenderState(id, value, flag);
     }
 };
-extern void NiPointer_OperatorAssign_2(NiPointer<Stage>&);
+extern void NiD3DTextureStage_CreateNewStage(NiPointer<Stage>&);
 extern void FUN_00b62c70(Stage*, unsigned int, unsigned int, unsigned int, bool);
 extern int DAT_0116f324;
 extern NiPointer<Pass> DAT_011740d4;
@@ -10305,27 +10305,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     pass = DAT_011740d4;
     unsigned int initialCount = pass->count;
     if (initialCount < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10342,27 +10342,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 1
     pass = DAT_011740d8;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10379,27 +10379,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 2
     pass = DAT_011740e8;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10416,27 +10416,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 3
     pass = DAT_011740ec;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10453,27 +10453,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 4
     pass = DAT_011740f8;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10491,27 +10491,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 5
     pass = DAT_011740fc;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10529,27 +10529,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 6
     pass = DAT_0117410c;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10567,27 +10567,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 7
     pass = DAT_01174110;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10605,27 +10605,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 8
     pass = DAT_0117411c;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10642,27 +10642,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 9
     pass = DAT_01174120;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10679,27 +10679,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 10
     pass = DAT_01174130;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10716,27 +10716,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 11
     pass = DAT_01174134;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10753,27 +10753,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 12
     pass = DAT_01174140;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10791,27 +10791,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 13
     pass = DAT_01174144;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10829,27 +10829,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 14
     pass = DAT_01174154;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10867,27 +10867,27 @@ void ShadowLightShader_PresetADPasses_2x() {
     // Pass 15
     pass = DAT_01174158;
     if (pass->count < 7) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(0, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(1, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 2, 1, 2, true);
         pass->FUN_00888d30(2, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 3, 1, 2, true);
         pass->FUN_00888d30(3, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 4, 3, 0, true);
         stage->texture = DAT_0116f324;
         stage->mode = 1;
         pass->FUN_00888d30(4, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 5, 1, 2, true);
         pass->FUN_00888d30(5, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 6, 3, 0, true);
         pass->FUN_00888d30(6, stage);
     }
@@ -10988,10 +10988,10 @@ struct ShaderPass {
     unsigned unk60;
     unsigned refs;
     unsigned GetCount() const { return stageCount; }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(void* list, TextureStage* stage);
     void IncRef() { ++refs; }
-    void DecRef() { if (!--refs) NiPointer_OperatorAssign(); }
+    void DecRef() { if (!--refs) NiD3DPass_ReturnPassToPool(); }
     void SetState(unsigned state, unsigned value, bool save) {
         if (!states) states = FUN_00890750();
         states->NiD3DRenderStateGroup_SetRenderState(state, value, save);
@@ -11012,7 +11012,7 @@ template<class T> struct OwnerPtr {
     T* operator->() { return p; }
     operator T*() { return p; }
 };
-extern void __cdecl NiPointer_OperatorAssign_2(OwnerPtr<TextureStage>& stage);
+extern void __cdecl NiD3DTextureStage_CreateNewStage(OwnerPtr<TextureStage>& stage);
 extern void __cdecl FUN_00b62c70(TextureStage*, unsigned, unsigned, unsigned, bool);
 extern unsigned DAT_011706b0;
 extern unsigned DAT_011706b4;
@@ -11092,7 +11092,7 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     // Pass 1
     pass = DAT_01173d9c;
     if (pass->GetCount() < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11108,7 +11108,7 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_01171e44 = 4;
     pass = DAT_01173ed8;
     if (pass->GetCount() < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11124,7 +11124,7 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_01171f80 = 4;
     pass = DAT_01173efc;
     if (pass->GetCount() < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11141,7 +11141,7 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_011713c4 = 0x20304;
     pass = DAT_01173f00;
     if (pass->GetCount() < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11157,7 +11157,7 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_01171fa8 = 4;
     pass = DAT_01173f04;
     if (pass->GetCount() < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11173,10 +11173,10 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_01171fac = 4;
     pass = DAT_01173edc;
     if (pass->GetCount() < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11193,7 +11193,7 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_011707c4 = 4;
     pass = DAT_01173ee0;
     if (pass->GetCount() < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11209,10 +11209,10 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_01171f88 = 4;
     pass = DAT_01173ee4;
     if (pass->GetCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11229,7 +11229,7 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_011707cc = 4;
     pass = DAT_01173ee8;
     if (pass->GetCount() < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11245,10 +11245,10 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_01171f90 = 4;
     pass = DAT_01173eec;
     if (pass->GetCount() < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11265,7 +11265,7 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_011707d4 = 4;
     pass = DAT_01173ef0;
     if (pass->GetCount() < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11281,10 +11281,10 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_01171f98 = 4;
     pass = DAT_01173ef4;
     if (pass->GetCount() < 2) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 1, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11301,7 +11301,7 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_011707dc = 4;
     pass = DAT_011748d0;
     if (pass->GetCount() < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11318,7 +11318,7 @@ void __cdecl ShadowLightShader_PresetAmbientPasses_1x() {
     DAT_011711b8 = 4;
     pass = DAT_011748d4;
     if (pass->GetCount() < 1) {
-        NiPointer_OperatorAssign_2(stage);
+        NiD3DTextureStage_CreateNewStage(stage);
         FUN_00b62c70(stage, 0, 1, 2, true);
         pass->FUN_00888d30(pass->stageList, stage);
     }
@@ -11416,7 +11416,7 @@ struct GraphicsSystem
     unsigned int unk60;
     unsigned int strongCount64;
     void FUN_00888d30(unsigned int device, unsigned int value);
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct TemporaryResource
 {
@@ -11444,14 +11444,14 @@ struct ScopedSystem
     ~ScopedSystem()
     {
         if (ptr && --ptr->strongCount64 == 0)
-            ptr->NiPointer_OperatorAssign();
+            ptr->NiD3DPass_ReturnPassToPool();
     }
     void reset(GraphicsSystem* p)
     {
         if (p != ptr)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->NiPointer_OperatorAssign();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -11462,7 +11462,7 @@ struct ScopedSystem
         if (ptr != p)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->NiPointer_OperatorAssign();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -11504,7 +11504,7 @@ extern unsigned int DAT_01172318;
 extern GraphicsResource* DAT_01173c78;
 extern unsigned int DAT_01172f04;
 extern unsigned int DAT_01172324;
-extern "C" void __cdecl NiPointer_OperatorAssign_2(ScopedTemporary*);
+extern "C" void __cdecl NiD3DTextureStage_CreateNewStage(ScopedTemporary*);
 extern "C" void __cdecl FUN_00b62c70(TemporaryResource*, unsigned int, unsigned int, unsigned int, unsigned int);
 extern "C" GraphicsManager* __cdecl FUN_00890750();
 struct GraphicsSetup { void ShadowLightShader_PresetDiffusePtPasses_2x(); };
@@ -11517,16 +11517,16 @@ void GraphicsSetup::ShadowLightShader_PresetDiffusePtPasses_2x()
     system.resetFromGlobal(DAT_01174240);
     if (system->GetVersion() < 4)
     {
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(0, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(1, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(2, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         temporary.ptr->unk08 = DAT_0116f324;
         temporary.ptr->unk0c = 1;
         FUN_00b62c70(temporary.ptr, 3, 3, 0, 1);
@@ -11545,16 +11545,16 @@ void GraphicsSetup::ShadowLightShader_PresetDiffusePtPasses_2x()
     system.resetFromGlobal(DAT_0117424c);
     if (system->GetVersion() < 4)
     {
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(0, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(1, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(2, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         temporary.ptr->unk08 = DAT_0116f324;
         temporary.ptr->unk0c = 1;
         FUN_00b62c70(temporary.ptr, 3, 3, 0, 1);
@@ -11573,16 +11573,16 @@ void GraphicsSetup::ShadowLightShader_PresetDiffusePtPasses_2x()
     system.resetFromGlobal(DAT_01174270);
     if (system->GetVersion() < 4)
     {
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(0, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(1, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(2, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         temporary.ptr->unk08 = DAT_0116f324;
         temporary.ptr->unk0c = 1;
         FUN_00b62c70(temporary.ptr, 3, 3, 0, 1);
@@ -11601,16 +11601,16 @@ void GraphicsSetup::ShadowLightShader_PresetDiffusePtPasses_2x()
     system.resetFromGlobal(DAT_0117427c);
     if (system->GetVersion() < 4)
     {
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(0, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(1, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(2, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         temporary.ptr->unk08 = DAT_0116f324;
         FUN_00b62c70(temporary.ptr, 3, 3, 0, 1);
         system->FUN_00888d30(3, reinterpret_cast<unsigned int>(temporary.ptr));
@@ -11683,7 +11683,7 @@ struct GraphicsSystem
     unsigned int unk60;
     unsigned int strongCount64;
     void FUN_00888d30(unsigned int device, unsigned int value);
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct TemporaryResource
 {
@@ -11711,14 +11711,14 @@ struct ScopedSystem
     ~ScopedSystem()
     {
         if (ptr && --ptr->strongCount64 == 0)
-            ptr->NiPointer_OperatorAssign();
+            ptr->NiD3DPass_ReturnPassToPool();
     }
     void reset(GraphicsSystem* p)
     {
         if (p != ptr)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->NiPointer_OperatorAssign();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -11729,7 +11729,7 @@ struct ScopedSystem
         if (ptr != p)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->NiPointer_OperatorAssign();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -11751,7 +11751,7 @@ struct ScopedTemporary
             ptr->DecRefCount();
     }
 };
-extern "C" void __cdecl NiPointer_OperatorAssign_2(ScopedTemporary* out);
+extern "C" void __cdecl NiD3DTextureStage_CreateNewStage(ScopedTemporary* out);
 extern "C" void __cdecl FUN_00b62c70(TemporaryResource*, unsigned int, unsigned int, unsigned int, unsigned int);
 extern "C" GraphicsManager* __cdecl FUN_00890750();
 extern GraphicsSystem* DAT_01174228;
@@ -11788,7 +11788,7 @@ void __cdecl FUN_00b69860()
     system.resetFromGlobal(DAT_01174228);
     if (system->GetVersion() < 1)
     {
-        NiPointer_OperatorAssign_2(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
     }
@@ -11806,7 +11806,7 @@ void __cdecl FUN_00b69860()
     system.resetFromGlobal(DAT_01174230);
     if (system->GetVersion() < 1)
     {
-        NiPointer_OperatorAssign_2(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
     }
@@ -11824,18 +11824,18 @@ void __cdecl FUN_00b69860()
     system.resetFromGlobal(DAT_0117422c);
     if (system->GetVersion() < 4)
     {
-        NiPointer_OperatorAssign_2(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
-        NiPointer_OperatorAssign_2(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 1, 3, 2, 1);
         temp.ptr->unk08 = DAT_0116f324;
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
-        NiPointer_OperatorAssign_2(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 2, 3, 2, 1);
         temp.ptr->unk08 = DAT_0116f328;
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
-        NiPointer_OperatorAssign_2(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 3, 1, 2, 1);
         temp.ptr->unk08 = DAT_0116f2fc;
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
@@ -11854,18 +11854,18 @@ void __cdecl FUN_00b69860()
     system.resetFromGlobal(DAT_01174234);
     if (system->GetVersion() < 4)
     {
-        NiPointer_OperatorAssign_2(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
-        NiPointer_OperatorAssign_2(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 1, 3, 2, 1);
         temp.ptr->unk08 = DAT_0116f324;
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
-        NiPointer_OperatorAssign_2(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 2, 3, 2, 1);
         temp.ptr->unk08 = DAT_0116f328;
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);
-        NiPointer_OperatorAssign_2(&temp);
+        NiD3DTextureStage_CreateNewStage(&temp);
         FUN_00b62c70(temp.ptr, 3, 1, 2, 1);
         temp.ptr->unk08 = DAT_0116f2fc;
         system->FUN_00888d30(system->device14, (unsigned int)temp.ptr);

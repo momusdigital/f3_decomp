@@ -145,7 +145,7 @@ struct FUN_00a62a40_this
     void NiObjectNET_GetViewerStrings(CGArray*);
 };
 ActorCombatGroup* __cdecl NiGetViewerString_2(const char*);
-ActorCombatGroup* __cdecl NiGetViewerString_6(const char*, unsigned int);
+ActorCombatGroup* __cdecl NiGetViewerString_8(const char*, unsigned int);
 // @fnv 0x00a62a40
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTexture::GetViewerStrings | NiTexture.obj | fnv360_0822_retail, caller_sim, low
@@ -159,7 +159,7 @@ void __fastcall NiTexture_GetViewerStrings(FUN_00a62a40_this* self, int, CGArray
         apArray->SetSize(n + apArray->m_usGrowBy);
     apArray->SetAt(n, pEntry);
     unsigned char* st = *reinterpret_cast<unsigned char**>(reinterpret_cast<unsigned char*>(self) + 0x24);
-    pEntry = NiGetViewerString_6("State", st ? st[0x5b] : 0);
+    pEntry = NiGetViewerString_8("State", st ? st[0x5b] : 0);
     n = apArray->m_usESize;
     if (n >= apArray->m_usMaxSize)
         apArray->SetSize(n + apArray->m_usGrowBy);
@@ -335,15 +335,15 @@ namespace sa912d0 {
 template <class T> class ViewerArray
 {
   public:
-    void NiTArray_SetSize_3(unsigned int uiMaxSize);
-    void NiTArray_SetAt(unsigned int uiIndex, const T& element);
+    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, const T& element);
 
     unsigned int Add(const T& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_3(uiIndex + m_usGrowBy);
-        NiTArray_SetAt(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
         return uiIndex;
     }
 
@@ -358,8 +358,8 @@ typedef ViewerArray<char*> ViewerStrings;
 
 extern const char* DAT_011f5e54;
 char* NiGetViewerString_2(const char* pcClassName);
-char* NiGetViewerString(const char* pcPrefix, bool bValue);
-char* NiGetViewerString_7(const char* pcPrefix, unsigned int uiValue);
+char* NiGetViewerString_3(const char* pcPrefix, bool bValue);
+char* NiGetViewerString_9(const char* pcPrefix, unsigned int uiValue);
 
 class ElementsBase
 {
@@ -413,9 +413,9 @@ void Elements::NiScreenGeometryData_GetViewerStrings(ViewerStrings* pkStrings)
 {
     ElementsBase::RegisterFields(pkStrings);
     pkStrings->Add(NiGetViewerString_2(DAT_011f5e54));
-    pkStrings->Add(NiGetViewerString("m_bPixelAccurate", m_bPixelAccurate));
+    pkStrings->Add(NiGetViewerString_3("m_bPixelAccurate", m_bPixelAccurate));
     unsigned int n = m_usNumElements;
-    pkStrings->Add(NiGetViewerString_7("Num Elements", n));
+    pkStrings->Add(NiGetViewerString_9("Num Elements", n));
 }
 
 }

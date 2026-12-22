@@ -178,8 +178,8 @@ void FUN_00c2a610_cls::NiPSysGrowFadeModifier_SaveBinary(NiStream& stream)
 struct GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610 g_012026f8;
 char* __cdecl NiGetViewerString_2(char* pcText);
-char* __cdecl NiGetViewerString_8(const char* pcName, float fValue);
-char* __cdecl NiGetViewerString_5(const char* pcName, unsigned short usValue);
+char* __cdecl NiGetViewerString_10(const char* pcName, float fValue);
+char* __cdecl NiGetViewerString_7(const char* pcName, unsigned short usValue);
 struct StrArr
 {
     void* vtable;
@@ -214,15 +214,15 @@ void FUN_00c2a6e0_shell::AppendGrowFadeModifierStrings(StrArr* pkStrings)
     ((Base00c319e0*)this)->NiPSysModifier_GetViewerStrings(pkStrings);
     char* pcString = NiGetViewerString_2(*(char**)&g_012026f8);
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_8("Grow Time", m_fGrowthTime);
+    pcString = NiGetViewerString_10("Grow Time", m_fGrowthTime);
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_5("Grow Generation", m_usGrowGenerationLimit);
+    pcString = NiGetViewerString_7("Grow Generation", m_usGrowGenerationLimit);
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_8("Fade Time", m_fFadeDuration);
+    pcString = NiGetViewerString_10("Fade Time", m_fFadeDuration);
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_5("Fade Generation", m_usFadeGenerationLimit);
+    pcString = NiGetViewerString_7("Fade Generation", m_usFadeGenerationLimit);
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_8("Base Scale", m_fInitialScale);
+    pcString = NiGetViewerString_10("Base Scale", m_fInitialScale);
     pkStrings->Add(pcString);
 }
 

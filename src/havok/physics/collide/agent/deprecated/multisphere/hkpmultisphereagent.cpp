@@ -221,7 +221,7 @@ void hkpMultiSphereAgent_staticGetClosestPoints(void* b, void* a, void* c, S_00d
 // @fnv 0x00d44e20
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::staticGetClosestPoints | hkpMultiSphereAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints(void* apFirst, void* apSecond, void* apThird, int filter)
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_11(void* apFirst, void* apSecond, void* apThird, int filter)
 {
     S_00d44e20_Collector collector(filter);
     hkpMultiSphereAgent_staticGetClosestPoints(apSecond, apFirst, apThird, &collector);
@@ -271,14 +271,14 @@ struct FUN_00d44f90_Data
 struct FUN_00d44f90_Class
 {
     void GetPenetrations(void* first, void* second, void* third, FUN_00d44f90_Data* data);
-    void hkpSymmetricAgentLinearCast_getClosestPoints(void* first, void* second, void* third, unsigned int value);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_11(void* first, void* second, void* third, unsigned int value);
 };
 
 // Builds a data record from value, DAT_0104da48 and DAT_010ce7fc, then calls GetPenetrations with second, first and third.
 // @fnv 0x00d44f90
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::getClosestPoints | hkpMultiSphereAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void FUN_00d44f90_Class::hkpSymmetricAgentLinearCast_getClosestPoints(void* first, void* second, void* third, unsigned int value)
+void FUN_00d44f90_Class::hkpSymmetricAgentLinearCast_getClosestPoints_11(void* first, void* second, void* third, unsigned int value)
 {
     FUN_00d44f90_Data data;
     data.value = value;
@@ -327,7 +327,7 @@ struct SpawnedObject
 AllocHolder* FUN_00c85750();
 
 // @fnv 0x00d44d00
-void* InitHkClass_hkMotion(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
+void* InitHkClass_hkMotion_7(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
 {
     AllocHolder* pAllocHolder = FUN_00c85750();
     Allocator* pAllocator = pAllocHolder->m_pAllocator;
@@ -338,10 +338,10 @@ void* InitHkClass_hkMotion(int aiArg1, int aiArg2, int aiArg3, int aiArg4)
     return obj;
 }
 
-void InitHkClass_hkMotion();
-void hkpSymmetricAgentLinearCast_staticGetPenetrations();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints();
-void InitHkClass_hkSpatialRigidBodyDeactivator();
+void InitHkClass_hkMotion_7();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_11();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_11();
+void InitHkClass_hkSpatialRigidBodyDeactivator_7();
 void hkpTransformAgent_staticGetPenetrations();
 void hkpMultiSphereAgent_staticGetClosestPoints();
 void ProcessMultiSphereCollision();
@@ -361,7 +361,7 @@ void __cdecl hkpTransformAgent_staticGetPenetrations(void* a, void* b, void* c, 
 // @fnv 0x00d44de0
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::staticGetPenetrations | hkpTransformAgent.obj | fnv360_0822_retail, objrun, high
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations(void* apArg1, void* apArg2, void* apArg3, unsigned int a4)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_11(void* apArg1, void* apArg2, void* apArg3, unsigned int a4)
 {
     FUN_00d44de0_tmp t;
     t.a4 = a4;
@@ -838,7 +838,7 @@ void SphereDispatch::ProcessSpheres(const hkpCdBody& aBody, const hkpCdBody& aOt
 
 
 // @fnv 0x00d44cc0
-void InitHkClass_hkSpatialRigidBodyDeactivator(int a1, int a2, int a3, int a4)
+void InitHkClass_hkSpatialRigidBodyDeactivator_7(int a1, int a2, int a3, int a4)
 {
     AllocHolder* pAllocHolder = FUN_00c85750();
     SpawnedObject* obj = (SpawnedObject*)pAllocHolder->m_pAllocator->Alloc(0x38);

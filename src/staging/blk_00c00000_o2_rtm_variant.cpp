@@ -179,7 +179,7 @@ class FUN_00c036f0_sub5c;
 class FUN_00c036f0_sub28
 {
   public:
-    void NiTArray_SetAt(int aiMode, FUN_00c036f0_sub5c** appRef);
+    void NiTArray_SetAt_4(int aiMode, FUN_00c036f0_sub5c** appRef);
 };
 class FUN_00c036f0_sub5c
 {
@@ -781,7 +781,7 @@ struct ClusterObj
     unsigned int unk60;
     int m_64;
     void __thiscall FUN_00e802b0(int idx, StageReturn* s);
-    void __thiscall NiPointer_OperatorAssign();
+    void __thiscall NiD3DPass_ReturnPassToPool();
 };
 struct ClusterPtr
 {
@@ -799,7 +799,7 @@ struct ClusterPtr
             if (m_pObject)
             {
                 if (--m_pObject->m_64 == 0)
-                    m_pObject->NiPointer_OperatorAssign();
+                    m_pObject->NiD3DPass_ReturnPassToPool();
             }
             m_pObject = p;
             if (m_pObject)
@@ -811,7 +811,7 @@ struct ClusterPtr
         if (m_pObject)
         {
             if (--m_pObject->m_64 == 0)
-                m_pObject->NiPointer_OperatorAssign();
+                m_pObject->NiD3DPass_ReturnPassToPool();
         }
     }
 };
@@ -1168,7 +1168,7 @@ struct FNVCubeSurface
     {
         return m_faceCount;
     }
-    void __thiscall NiPointer_OperatorAssign();
+    void __thiscall NiD3DPass_ReturnPassToPool();
 
     void __thiscall FUN_00e802b0(void* currentFace, FNVFace* replacement);
 };
@@ -1203,7 +1203,7 @@ struct FNVCubeRef
     ~FNVCubeRef()
     {
         if (surface && --surface->m_iObjectReferenceCount == 0)
-            surface->NiPointer_OperatorAssign();
+            surface->NiD3DPass_ReturnPassToPool();
     }
 
     void operator=(FNVCubeSurface* const& next)
@@ -1213,7 +1213,7 @@ struct FNVCubeRef
             return;
 
         if (surface && --surface->m_iObjectReferenceCount == 0)
-            surface->NiPointer_OperatorAssign();
+            surface->NiD3DPass_ReturnPassToPool();
 
         surface = next;
 
@@ -2151,7 +2151,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* const& GetState()
     {
@@ -2168,14 +2168,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->NiPointer_OperatorAssign();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->NiPointer_OperatorAssign();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;

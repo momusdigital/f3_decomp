@@ -299,8 +299,8 @@ struct Caller74690
     void __thiscall NiTriShape_GetViewerStrings(StrArr* strings);
 };
 
-char* __cdecl NiGetViewerString_4(char* value);
-char* __cdecl NiGetViewerString_7(char const* text, char const* value);
+char* __cdecl _FUN_00a7d330(char* value);
+char* __cdecl NiGetViewerString_9(char const* text, char const* value);
 
 extern char str_0109e800[];
 
@@ -321,7 +321,7 @@ void FUN_00a86f50_shell::FUN_00a86f50(StrArr* strings)
 
     NiTriShape_GetViewerStrings(strings);
 
-    value = NiGetViewerString_4(*reinterpret_cast<char**>(&g_011f5b34));
+    value = _FUN_00a7d330(*reinterpret_cast<char**>(&g_011f5b34));
     index = strings->_0a;
     count = strings->_08;
 
@@ -330,7 +330,7 @@ void FUN_00a86f50_shell::FUN_00a86f50(StrArr* strings)
 
     strings->SetAt(index, value);
 
-    value = NiGetViewerString_7(str_0109e800, _c4);
+    value = NiGetViewerString_9(str_0109e800, _c4);
     index = strings->_0a;
     count = strings->_08;
 

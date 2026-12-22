@@ -928,8 +928,8 @@ struct List
     int head;
     int tail;
     int count;
-    void NiTPointerListBase_AddHead(const Ref&);
-    Ref NiTPointerListBase_Remove(const Ref&);
+    void NiTPointerListBase_AddHead_2(const Ref&);
+    Ref NiTPointerListBase_Remove_2(const Ref&);
 };
 struct Node
 {
@@ -939,7 +939,7 @@ struct Node
 };
 struct S00b6da10_Other
 {
-    __declspec(noalias) void* NiTPointerListBase_AddTail_2(Item** const&);
+    __declspec(noalias) void* NiTPointerListBase_AddTail(Item** const&);
 };
 struct Pending
 {
@@ -981,11 +981,11 @@ struct Manager
     {
         {
             Ref tmp(p);
-            l.NiTPointerListBase_AddHead(tmp);
+            l.NiTPointerListBase_AddHead_2(tmp);
         }
         {
             Ref tmp(p);
-            d.NiTPointerListBase_Remove(tmp);
+            d.NiTPointerListBase_Remove_2(tmp);
         }
     }
     __forceinline void Purge(Item* item, Node* pos, Item** found)
@@ -993,7 +993,7 @@ struct Manager
         pending.Find(item, pos, found);
         if (found)
         {
-            other.NiTPointerListBase_AddTail_2(found);
+            other.NiTPointerListBase_AddTail(found);
             pending.FUN_00e7d7f0(pos);
         }
     }
@@ -1001,11 +1001,11 @@ struct Manager
     {
         {
             Ref tmp(p);
-            l.NiTPointerListBase_AddHead(tmp);
+            l.NiTPointerListBase_AddHead_2(tmp);
         }
         {
             Ref tmp(p);
-            d.NiTPointerListBase_Remove(tmp);
+            d.NiTPointerListBase_Remove_2(tmp);
         }
     }
 };

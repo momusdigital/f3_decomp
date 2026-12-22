@@ -975,13 +975,13 @@ struct FUN_00c1a480_class
     int m_vtbl;
     int m_iWordAt04;
     int __thiscall NiTriBasedGeom_Constructor(int);
-    int __thiscall NiTriShape_Constructor(int a);
+    int __thiscall NiTriShape_Constructor_2(int a);
 };
 // @fnv 0x00c1a480
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTriShape::NiTriShape | NiTriShape.obj | fnv360_0822_retail, call_dedup, low, conflict (skyrim: NiNode::GetAtChecked)
 // pdb params: pkModelData
-int FUN_00c1a480_class::NiTriShape_Constructor(int aiArg)
+int FUN_00c1a480_class::NiTriShape_Constructor_2(int aiArg)
 {
     NiTriBasedGeom_Constructor(aiArg);
     m_vtbl = (int)&DAT_010bcc90;
@@ -1016,7 +1016,7 @@ struct Holder
     void __thiscall AppendBoundInfo(StrArr* strings);
 };
 
-char* __cdecl NiGetViewerString_5(char const* name, unsigned short value);
+char* __cdecl NiGetViewerString_7(char const* name, unsigned short value);
 
 // Appends the pLocalBound string and the instance count string to the given string array, growing it as needed.
 // @f3 0x00b8e780
@@ -1034,7 +1034,7 @@ void Holder::AppendBoundInfo(StrArr* strings)
 
     strings->SetAt(index, value);
 
-    value = NiGetViewerString_5("instance count", m_instanceCount);
+    value = NiGetViewerString_7("instance count", m_instanceCount);
     index = strings->m_0A;
 
     if (index >= strings->m_08)
@@ -1082,7 +1082,7 @@ struct Caller74690
     void __thiscall NiTriShape_GetViewerStrings(StrArr* value);
 };
 
-char* __cdecl NiGetViewerString_5(char const* text, unsigned short value);
+char* __cdecl NiGetViewerString_7(char const* text, unsigned short value);
 
 struct FUN_00a7fb20_class
 {
@@ -1115,7 +1115,7 @@ void __thiscall FUN_00c1a740_class::SetLocalBoundAndInstanceCount(StrArr* pStrAr
 
     pStrArr->SetAt(index, text);
 
-    text = NiGetViewerString_5("instance count", m_c4);
+    text = NiGetViewerString_7("instance count", m_c4);
 
     index = pStrArr->m_kPointA;
     if (index >= pStrArr->m_8)
@@ -1484,7 +1484,7 @@ struct ElementMap
     void* m_entries;
     int m_uiItemCount;
     int m_pRayCursor;
-    void NiTArray_SetAt(unsigned int index, int* newValue);
+    void NiTArray_SetAt_4(unsigned int index, int* newValue);
 };
 
 struct Entry
@@ -1538,7 +1538,7 @@ FUN_00c03580::~FUN_00c03580()
             DAT_011f6238.MemoryManager_Deallocate(handle);
         }
         int cleared = 0;
-        m_handles.NiTArray_SetAt(2, &cleared);
+        m_handles.NiTArray_SetAt_4(2, &cleared);
     }
 
     if (static_cast<HandleMapEntries*>(m_handles.m_entries)->m_third)
@@ -1550,7 +1550,7 @@ FUN_00c03580::~FUN_00c03580()
             DAT_011f6238.MemoryManager_Deallocate(handle);
         }
         int cleared = 0;
-        m_handles.NiTArray_SetAt(3, &cleared);
+        m_handles.NiTArray_SetAt_4(3, &cleared);
     }
 
     if (static_cast<RefMapEntries*>(m_refs.m_entries)->m_pHeadNode)
@@ -1561,7 +1561,7 @@ FUN_00c03580::~FUN_00c03580()
             delete ref;
         }
         int cleared = 0;
-        m_refs.NiTArray_SetAt(1, &cleared);
+        m_refs.NiTArray_SetAt_4(1, &cleared);
     }
 
     if (static_cast<RefMapEntries*>(m_refs.m_entries)->m_third)
@@ -1572,7 +1572,7 @@ FUN_00c03580::~FUN_00c03580()
             delete ref;
         }
         int cleared = 0;
-        m_refs.NiTArray_SetAt(3, &cleared);
+        m_refs.NiTArray_SetAt_4(3, &cleared);
     }
 }
 
@@ -1592,7 +1592,7 @@ class FUN_00c036f0_sub5c;
 class FUN_00c036f0_sub28
 {
   public:
-    void NiTArray_SetAt(int aiMode, FUN_00c036f0_sub5c** appRef);
+    void NiTArray_SetAt_4(int aiMode, FUN_00c036f0_sub5c** appRef);
 };
 
 class FUN_00c036f0_sub5c
@@ -2337,7 +2337,7 @@ struct FUN_00a90180_class
 {
     unsigned int unk28, unk2c, unk30, unk34, unk38, unk3c;
     unsigned int unk40, unk44, unk48, unk4c, unk50, unk54;
-    void NiTArray_SetSize_2(unsigned int);
+    void NiTArray_SetSize(unsigned int);
 };
 struct FourFloats
 {
@@ -2369,7 +2369,7 @@ struct FUN_00c049c0 : FUN_00ba4080_class
 // pdb: ImageSpaceEffectMotionBlur::ImageSpaceEffectMotionBlur | ImageSpaceEffectMotionBlur.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 FUN_00c049c0::FUN_00c049c0() : vtable(&DAT_010bcaac), color(), m68(0), m69(0), m6a(0), m6c(0), m70(0), m74()
 {
-    region.NiTArray_SetSize_2(3);
+    region.NiTArray_SetSize(3);
     color = FourFloats(0.0f, DAT_01016248, 0.0f, 0.0f);
 }
 
@@ -2552,7 +2552,7 @@ struct PropertyCollection
     int field28;
     int field2c;
     int field30;
-    void NiTArray_SetAt(int index, Property** entry);
+    void NiTArray_SetAt_4(int index, Property** entry);
 };
 
 struct EffectProperties
@@ -2579,10 +2579,10 @@ void EffectProperties::InitProperties(int)
 {
     Property* entry = &first;
     entry->ImageSpaceTexture_BorrowRenderedTexture(26);
-    collection.NiTArray_SetAt(2, &entry);
+    collection.NiTArray_SetAt_4(2, &entry);
     entry = &second;
     entry->ImageSpaceTexture_BorrowRenderedTexture(26);
-    collection.NiTArray_SetAt(3, &entry);
+    collection.NiTArray_SetAt_4(3, &entry);
 }
 
 // Constructor-like method: base call, vtable store, field init, flag bit.
@@ -4735,12 +4735,12 @@ struct FUN_00c1d9b0_cls
     int m_vptr;
     int m_04;
 
-    FUN_00c1d9b0_cls* NiTArray_ScalarDeletingDestructor(unsigned char acFlags);
+    FUN_00c1d9b0_cls* NiTArray_ScalarDeletingDestructor_17(unsigned char acFlags);
 };
 
 // @fnv 0x00c1d9b0
 // pdb: NiTArray<TESRegion *,NiTMallocInterface<TESRegion *> >::`scalar deleting destructor' | PlayerCharacter.obj | fnv360_0822_retail, vtable, medium
-FUN_00c1d9b0_cls* FUN_00c1d9b0_cls::NiTArray_ScalarDeletingDestructor(unsigned char acFlags)
+FUN_00c1d9b0_cls* FUN_00c1d9b0_cls::NiTArray_ScalarDeletingDestructor_17(unsigned char acFlags)
 {
     int value = m_04;
     m_vptr = (int)&DAT_010bd6a0;
@@ -5945,7 +5945,7 @@ struct ClusterObj
     unsigned int unk60;
     int m_64;
     void __thiscall FUN_00e802b0(int idx, StageReturn* s);
-    void __thiscall NiPointer_OperatorAssign();
+    void __thiscall NiD3DPass_ReturnPassToPool();
 };
 struct ClusterPtr
 {
@@ -5963,7 +5963,7 @@ struct ClusterPtr
             if (m_pObject)
             {
                 if (--m_pObject->m_64 == 0)
-                    m_pObject->NiPointer_OperatorAssign();
+                    m_pObject->NiD3DPass_ReturnPassToPool();
             }
             m_pObject = p;
             if (m_pObject)
@@ -5975,7 +5975,7 @@ struct ClusterPtr
         if (m_pObject)
         {
             if (--m_pObject->m_64 == 0)
-                m_pObject->NiPointer_OperatorAssign();
+                m_pObject->NiD3DPass_ReturnPassToPool();
         }
     }
 };
@@ -6599,7 +6599,7 @@ struct InitRenderState
 InitRenderState* __cdecl FUN_00e7f5d0();
 struct RenderStateShaderPass : ShaderPass
 {
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int, TexStage*);
     InitRenderState* const& GetRSG()
     {
@@ -6616,14 +6616,14 @@ struct InitShaderPassPtr
     ~InitShaderPassPtr()
     {
         if (m_p && --m_p->m_iObjectReferenceCount == 0)
-            m_p->NiPointer_OperatorAssign();
+            m_p->NiD3DPass_ReturnPassToPool();
     }
     void operator=(const InitShaderPassPtr& other)
     {
         if (m_p != other.m_p)
         {
             if (m_p && --m_p->m_iObjectReferenceCount == 0)
-                m_p->NiPointer_OperatorAssign();
+                m_p->NiD3DPass_ReturnPassToPool();
             m_p = other.m_p;
             if (m_p)
                 ++m_p->m_iObjectReferenceCount;
@@ -8247,13 +8247,13 @@ struct FUN_00c1d8b0_class
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetAt_2(unsigned int index, RefObject** value);
+    void NiTArray_SetAt_8(unsigned int index, RefObject** value);
 };
 
 // @fnv 0x00c1d8b0
 // pdb: NiTArray<NiPointer<NiShaderConstantMapEntry>,NiTNewInterface<NiPointer<NiShaderConstantMapEntry> > >::SetAt | NiD3DShaderConstantMap.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: uiIndex, element
-void FUN_00c1d8b0_class::NiTArray_SetAt_2(unsigned int index, RefObject** value)
+void FUN_00c1d8b0_class::NiTArray_SetAt_8(unsigned int index, RefObject** value)
 {
     int one = 1;
     if ((*(unsigned char*)&_DAT_012024fc & one) == 0)
@@ -8387,14 +8387,14 @@ class NiObjectF42 : public NiRefObjectF42
 class FUN_00c1f420_Array : public NiTArrayF42<NiPointerF42<NiObjectF42> >
 {
   public:
-    unsigned int NiTArray_AddFirstEmpty(const NiPointerF42<NiObjectF42>& element);
+    unsigned int NiTArray_AddFirstEmpty_3(const NiPointerF42<NiObjectF42>& element);
 };
 
 // Finds the first empty slot in the array and stores element there, incrementing m_usESize; returns the index, or appends via SetAtGrow if none is free.
 // @fnv 0x00c1f420
 // pdb: NiTArray<NiPointer<NiGeometry>,NiTNewInterface<NiPointer<NiGeometry> > >::AddFirstEmpty | NiPSysMeshEmitter.obj | fnv360_0822_retail, call_gap, high
 // pdb params: element
-unsigned int FUN_00c1f420_Array::NiTArray_AddFirstEmpty(const NiPointerF42<NiObjectF42>& element)
+unsigned int FUN_00c1f420_Array::NiTArray_AddFirstEmpty_3(const NiPointerF42<NiObjectF42>& element)
 {
     if (element == NiPointerF42<NiObjectF42>(0))
         return (unsigned int)~0;
@@ -8537,7 +8537,7 @@ struct FNVCubeSurface
     {
         return m_faceCount;
     }
-    void __thiscall NiPointer_OperatorAssign();
+    void __thiscall NiD3DPass_ReturnPassToPool();
 
     void __thiscall FUN_00e802b0(void* currentFace, FNVFace* replacement);
 };
@@ -8762,7 +8762,7 @@ struct FNVCubeRef
     ~FNVCubeRef()
     {
         if (surface && --surface->m_iObjectReferenceCount == 0)
-            surface->NiPointer_OperatorAssign();
+            surface->NiD3DPass_ReturnPassToPool();
     }
 
     void operator=(FNVCubeSurface* const& next)
@@ -8772,7 +8772,7 @@ struct FNVCubeRef
             return;
 
         if (surface && --surface->m_iObjectReferenceCount == 0)
-            surface->NiPointer_OperatorAssign();
+            surface->NiD3DPass_ReturnPassToPool();
 
         surface = next;
 
@@ -11781,7 +11781,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* const& GetState()
     {
@@ -11798,14 +11798,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->NiPointer_OperatorAssign();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->NiPointer_OperatorAssign();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -12472,7 +12472,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* GetState()
     {
@@ -12489,14 +12489,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->NiPointer_OperatorAssign();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->NiPointer_OperatorAssign();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;

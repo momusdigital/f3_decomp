@@ -1742,7 +1742,7 @@ struct F3Buffer_61a210
 
 // pdb: Interface::SaveGame | Interface.obj | fnv360_0822_debug, call_seq, medium
 // pdb params: apSaveGameBuffer
-void Interface_SaveGame(Buffer* buffer_)
+void Interface_SaveGame_2(Buffer* buffer_)
 {
     F3Buffer_61a210* buffer = (F3Buffer_61a210*)buffer_;
     char text[100];

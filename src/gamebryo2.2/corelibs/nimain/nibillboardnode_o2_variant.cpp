@@ -737,7 +737,7 @@ struct BoardMatrix : ThreeByThreeMatrix
         e12 = 0.0f;
         e22 = 1.0f;
     }
-    BoardMatrix* NiMatrix3_OperatorMultiply_2(BoardMatrix*, const BoardMatrix&) const;
+    BoardMatrix* NiMatrix3_OperatorMultiply(BoardMatrix*, const BoardMatrix&) const;
 };
 __declspec(noalias) BoardVector* FUN_004b3ae0(BoardVector*, const BoardVector&, const BoardMatrix&);
 struct BoardTransform
@@ -1006,7 +1006,7 @@ void BoardObject::NiBillboardNode_RotateToCamera(const BoardObject* camera)
     default:
         break;
     }
-    world.rotate = *world.rotate.NiMatrix3_OperatorMultiply_2(&composition.product, kRot);
+    world.rotate = *world.rotate.NiMatrix3_OperatorMultiply(&composition.product, kRot);
     BoardUpdate& kUpdate = results.update;
     kUpdate.time = time;
     kUpdate.updateControllers = (flags & 8) != 0;

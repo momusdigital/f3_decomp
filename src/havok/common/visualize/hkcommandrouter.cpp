@@ -11,7 +11,7 @@ struct FUN_00cb18f0_t
 {
     int unk00;
     int unk04;
-    int hkMapBase_remove(int value);
+    int hkMapBase_remove_3(int value);
 };
 struct FUN_00dd95b0_Outer
 {
@@ -20,7 +20,7 @@ struct FUN_00dd95b0_Outer
     FUN_00cb18f0_t output;
     void hkCommandRouter_unregisterProcess(FUN_00dd95b0_Source* source);
 };
-// Gets a byte buffer and count from source and feeds each byte to output.hkMapBase_remove.
+// Gets a byte buffer and count from source and feeds each byte to output.hkMapBase_remove_3.
 // @fnv 0x00dd95b0
 // pdb: hkCommandRouter::unregisterProcess | hkCommandRouter.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: handler
@@ -32,7 +32,7 @@ void FUN_00dd95b0_Outer::hkCommandRouter_unregisterProcess(FUN_00dd95b0_Source* 
     count = 0;
     source->GetBytes(&bytes, &count);
     for (int i = 0; i < count; ++i)
-        output.hkMapBase_remove((unsigned char)bytes[i]);
+        output.hkMapBase_remove_3((unsigned char)bytes[i]);
 }
 
 struct InputProvider

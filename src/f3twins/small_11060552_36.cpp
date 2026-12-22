@@ -73,7 +73,7 @@ int hkpBallSocketChainData_getType()
 
 // ---- family f319
 
-void __cdecl hkAabbUtil_calcAabb(int, void*, void*, float, int);
+void __cdecl hkAabbUtil_calcAabb_3(int, void*, void*, float, int);
 
 struct S_009e2f60
 {
@@ -85,7 +85,7 @@ struct S_009e2f60
 // pdb: hkpPlaneShape::getAabbImpl | hkpPlaneShape.obj | fnv360_0822_retail, objrun + bridge(hash|vtable) + skyrim(objrun), high
 void S_009e2f60::hkpPlaneShape_getAabbImpl(int a1, float f, int c)
 {
-    hkAabbUtil_calcAabb(a1, b, a, f, c);
+    hkAabbUtil_calcAabb_3(a1, b, a, f, c);
 }
 
 // ---- family f320
@@ -486,7 +486,7 @@ extern P_0086bae0 DAT_01090a78;
 
 // pdb: BSSimpleArray<DetailedActorPathHandler::ActorAvoidanceData,1024>::_Reallocate | DetailedActorPathHandler.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* __stdcall BSSimpleArray__Reallocate(int a, unsigned int n)
+void* __stdcall BSSimpleArray__Reallocate_20(int a, unsigned int n)
 {
     return DAT_01090a78.MemoryManager_Reallocate(a, n * 8);
 }

@@ -892,22 +892,22 @@ bool S_00a80470_Owner::NiGeometry_IsEqual(S_00a80470_Data* apData)
 
 extern const char* DAT_011f4acc;
 char* NiGetViewerString_2(const char*);
-char* NiGetViewerString(const char*, const void*);
-char* FUN_00a7d5e0(const char*, const char*);
-char* NiGetViewerString_7(const char*, unsigned int);
+char* NiGetViewerString_11(const char*, const void*);
+char* NiGetViewerString_12(const char*, const char*);
+char* NiGetViewerString_9(const char*, unsigned int);
 struct ViewerStrings
 {
     void* vtable;
     char** entries;
     unsigned short capacity, count, effectiveSize, growBy;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
     void Add(char* text)
     {
         unsigned int index = count;
         if (index >= capacity)
-            NiTArray_SetSize_3(index + growBy);
-        NiTArray_SetAt(index, text);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, text);
     }
 };
 struct NamedRTTI
@@ -945,13 +945,13 @@ void ViewerGeometry::NiGeometry_GetViewerStrings(ViewerStrings* strings)
 {
     NiAVObject_GetViewerStrings(strings);
     strings->Add(NiGetViewerString_2(DAT_011f4acc));
-    strings->Add(NiGetViewerString("GeomData", static_cast<NiGeometryData*>(m_spModelData)));
+    strings->Add(NiGetViewerString_11("GeomData", static_cast<NiGeometryData*>(m_spModelData)));
     NiD3DShaderInterface* shader = m_spShader;
     if (shader)
-        strings->Add(FUN_00a7d5e0("shader", reinterpret_cast<NamedRTTI*>(shader->GetRTTI())->GetName()));
+        strings->Add(NiGetViewerString_12("shader", reinterpret_cast<NamedRTTI*>(shader->GetRTTI())->GetName()));
     SkinInstanceInfo* skin = static_cast<SkinInstanceInfo*>(m_spSkinInstance.m_pObject);
     if (skin && skin->partition)
-        strings->Add(NiGetViewerString_7("skin partitions", skin->partition->GetCount()));
+        strings->Add(NiGetViewerString_9("skin partitions", skin->partition->GetCount()));
 }
 
 extern char* g_pcEmptyFixedString;
@@ -1593,7 +1593,7 @@ struct S00a7ff70_P3
 struct ThreeByThreeMatrix
 {
     float m_afEntries[3][3];
-    ThreeByThreeMatrix NiMatrix3_OperatorMultiply_2(const ThreeByThreeMatrix& o) const;
+    ThreeByThreeMatrix NiMatrix3_OperatorMultiply(const ThreeByThreeMatrix& o) const;
     ThreeByThreeMatrix NiMatrix3_TransposeTimes(const ThreeByThreeMatrix& o) const;
     bool FUN_004b46a0(ThreeByThreeMatrix& inv) const;
     S00a7ff70_P3 operator*(const S00a7ff70_P3& p) const
@@ -1615,7 +1615,7 @@ inline S00a7ff70_P3 operator*(const S00a7ff70_P3& p, const ThreeByThreeMatrix& m
                         m.m_afEntries[0][1] * p.x + m.m_afEntries[1][1] * p.y + m.m_afEntries[2][1] * p.z,
                         m.m_afEntries[0][2] * p.x + m.m_afEntries[1][2] * p.y + m.m_afEntries[2][2] * p.z);
 }
-ThreeByThreeMatrix ThreeByThreeMatrix::NiMatrix3_OperatorMultiply_2(const ThreeByThreeMatrix& o) const
+ThreeByThreeMatrix ThreeByThreeMatrix::NiMatrix3_OperatorMultiply(const ThreeByThreeMatrix& o) const
 {
     ThreeByThreeMatrix result;
     result.m_afEntries[0][0] = m_afEntries[0][0] * o.m_afEntries[0][0] + m_afEntries[0][1] * o.m_afEntries[1][0] +
@@ -1732,7 +1732,7 @@ void S00a7ff70_Geom::NiGeometry_ApplyTransform(const ThreeByThreeMatrix& kMat, c
     unsigned short i;
     if (bOnLeft)
     {
-        const ThreeByThreeMatrix& kRot = Local().m_kOrientation.NiMatrix3_TransposeTimes(kMat.NiMatrix3_OperatorMultiply_2(Local().m_kOrientation));
+        const ThreeByThreeMatrix& kRot = Local().m_kOrientation.NiMatrix3_TransposeTimes(kMat.NiMatrix3_OperatorMultiply(Local().m_kOrientation));
         S00a7ff70_P3 kTrans =
             ((kTrn + kMat * Local().m_kTranslation - Local().m_kTranslation) * Local().m_kOrientation) /
             Local().m_fScale;

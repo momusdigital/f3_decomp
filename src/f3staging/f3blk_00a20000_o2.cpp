@@ -100,7 +100,7 @@ void FUN_00a3b660_caller(int key, MaskArg mask, int flag)
 // @f3 0x00a3ba00
 namespace f3m_00a3ba00 {
 // pdb: getAxisMapFromFeatureBitSet | hkpBoxBoxCollisionDetection.obj | fnv360_0822_retail, objrun, medium
-static unsigned int getAxisMapFromFeatureBitSet(const float* apValues, int* piIndex)
+static unsigned int getAxisMapFromFeatureBitSet_2(const float* apValues, int* piIndex)
 {
     int idx;
     unsigned int uiFlag;
@@ -123,7 +123,7 @@ static unsigned int getAxisMapFromFeatureBitSet(const float* apValues, int* piIn
     return uiFlag;
 }
 int g_in; int g_out; float* volatile g_p; int* volatile g_i;
-void caller_of_FUN_00a3ba00() { g_out = getAxisMapFromFeatureBitSet(g_p, g_i); }
+void caller_of_FUN_00a3ba00() { g_out = getAxisMapFromFeatureBitSet_2(g_p, g_i); }
 }   // namespace f3m_00a3ba00
 
 // @f3 0x00a3b6f0
@@ -2087,7 +2087,7 @@ struct __declspec(align(16)) Vec4 {
 struct Owner { Vec4 points[16]; Vec4 normal; float unk110,unk114,unk118,limit; };
 struct Edge { unsigned int unk00; unsigned char first, second; };
 struct Result { Vec4 start, delta, normal; };
-static int hkGskManifold_convertPointPoint(Owner* owner, const Edge* edge, Result* result) {
+static int hkGskManifold_convertPointPoint_2(Owner* owner, const Edge* edge, Result* result) {
     const Vec4& first = *(const Vec4*)((const char*)owner + edge->first);
     const Vec4& second = *(const Vec4*)((const char*)owner + edge->second);
     Vec4 delta = first - second;
@@ -2101,7 +2101,7 @@ Owner* volatile callerOwner;
 const Edge* volatile callerEdge;
 Result* volatile callerResult;
 int callerReturn;
-void caller_of_FUN_00a36870() { callerReturn = hkGskManifold_convertPointPoint(callerOwner, callerEdge, callerResult); }
+void caller_of_FUN_00a36870() { callerReturn = hkGskManifold_convertPointPoint_2(callerOwner, callerEdge, callerResult); }
 }
 }   // namespace f3m_00a36870
 
@@ -2578,7 +2578,7 @@ extern void* DAT_00e85ac4[];
 namespace f3m_00a2a060 {
 namespace f3m_00a2a060 {
 struct A2a06ArrA { int unk00[3]; void hkCachedHashMap_Destructor(); };
-struct A2a06ArrB { int unk00[3]; void _SharedShapeData_Destructor(); };
+struct A2a06ArrB { int unk00[3]; void _SharedShapeData_Destructor_2(); };
 struct A2a06Obj {
     void** vtable;
     int unk04[7];
@@ -2595,7 +2595,7 @@ void A2a06Obj::FUN_00a2a060()
     vtable = DAT_00e85ac4;
     unk3c.hkCachedHashMap_Destructor();
     unk2c.hkCachedHashMap_Destructor();
-    unk20._SharedShapeData_Destructor();
+    unk20._SharedShapeData_Destructor_2();
     hkChainedClassNameRegistry_Destructor();
 }
 }
@@ -2843,11 +2843,11 @@ struct FUN_00a25e90_obj {
     int unk14;
     int unk18;
 
-    FUN_00a25e90_obj* hkpMultiRayShape_ScalarDeletingDestructor(unsigned int flags);
+    FUN_00a25e90_obj* hkpMultiRayShape_ScalarDeletingDestructor_2(unsigned int flags);
 };
 
 // pdb: hkpMultiRayShape::`scalar deleting destructor' | hkpMultiRayShapeClass.obj | fnv360_0822_retail, vtable, high
-FUN_00a25e90_obj* FUN_00a25e90_obj::hkpMultiRayShape_ScalarDeletingDestructor(unsigned int flags) {
+FUN_00a25e90_obj* FUN_00a25e90_obj::hkpMultiRayShape_ScalarDeletingDestructor_2(unsigned int flags) {
     AllocFn25e90 allocator = FUN_00d9b080;
 
     if (!(unk18 & 0x80000000)) {
@@ -5737,7 +5737,7 @@ extern float clm_f39c9da5b9f74e4f8b95_bits;
 extern int clm_f39c9da5b9f74e4f8b95_output;
 namespace f3m_00a3bb90 {
 // pdb: getMaxPlaneMask3 | hkpBoxBoxCollisionDetection.obj | fnv360_0822_retail, objrun, medium
-static unsigned short getMaxPlaneMask3(const float* p, float bits) {
+static unsigned short getMaxPlaneMask3_2(const float* p, float bits) {
     unsigned int a = p[0] < 0.0f ? 8 : 0;
     unsigned int b = p[1] < 0.0f ? 4 : 0;
     unsigned int c = p[2] < 0.0f ? 2 : 0;
@@ -5745,7 +5745,7 @@ static unsigned short getMaxPlaneMask3(const float* p, float bits) {
     unsigned short mask = a | b | c | d; mask &= 14; mask <<= 4; return mask | ((*(unsigned int*)&bits >> 28) & 8);
 }
 void clm_f39c9da5b9f74e4f8b95_call() {
-    clm_f39c9da5b9f74e4f8b95_output = getMaxPlaneMask3(clm_f39c9da5b9f74e4f8b95_input, clm_f39c9da5b9f74e4f8b95_bits);
+    clm_f39c9da5b9f74e4f8b95_output = getMaxPlaneMask3_2(clm_f39c9da5b9f74e4f8b95_input, clm_f39c9da5b9f74e4f8b95_bits);
 }
 }   // namespace f3m_00a3bb90
 
@@ -5978,7 +5978,7 @@ static __forceinline int NegMask(const float* v)
 }
 
 // pdb: setEdgeFeatureBitSetFromAxisMap | hkpBoxBoxCollisionDetection.obj | fnv360_0822_debug, objrun, medium
-static void setEdgeFeatureBitSetFromAxisMap(const V4* a, const V4* b,
+static void setEdgeFeatureBitSetFromAxisMap_2(const V4* a, const V4* b,
                                               int i, int j, unsigned char* out)
 {
     V4 A = *a;
@@ -6000,7 +6000,7 @@ static void setEdgeFeatureBitSetFromAxisMap(const V4* a, const V4* b,
 
 void caller_of_FUN_00a3ba50()
 {
-    setEdgeFeatureBitSetFromAxisMap((const V4*)g_srcA, (const V4*)g_srcB, g_ix, g_iy, g_dst);
+    setEdgeFeatureBitSetFromAxisMap_2((const V4*)g_srcA, (const V4*)g_srcB, g_ix, g_iy, g_dst);
 }
 }   // namespace f3m_00a3ba50
 
@@ -8659,7 +8659,7 @@ struct GskOut
 };
 
 
-static int hkGskManifold_convertEdgeEdge(const GskCache* cache, GskOut* out, const GskVerts* v)
+static int hkGskManifold_convertEdgeEdge_2(const GskCache* cache, GskOut* out, const GskVerts* v)
 {
     const hkVector4& A = *(const hkVector4*)((const char*)v + cache->m_vertices[0]);
     const hkVector4& B = *(const hkVector4*)((const char*)v + cache->m_vertices[1]);
@@ -8697,7 +8697,7 @@ static int hkGskManifold_convertEdgeEdge(const GskCache* cache, GskOut* out, con
 int g_in0; int g_in1; int g_in2; int g_out;
 void caller_of_FUN_00a36310()
 {
-    g_out = hkGskManifold_convertEdgeEdge((const GskCache*)g_in0, (GskOut*)g_in1, (const GskVerts*)g_in2);
+    g_out = hkGskManifold_convertEdgeEdge_2((const GskCache*)g_in0, (GskOut*)g_in1, (const GskVerts*)g_in2);
 }
 }   // namespace f3m_00a36310
 
@@ -9549,7 +9549,7 @@ struct hkGskManifoldConvertOut
 	hkVector4 m_AminusB;
 	hkVector4 m_normal;
 };
-static int hkGskManifold_convertFacePoint( const hkpGskManifoldWork& work, const hkpGskManifold::ContactPoint& feature, hkGskManifoldConvertOut& out )
+static int hkGskManifold_convertFacePoint_2( const hkpGskManifoldWork& work, const hkpGskManifold::ContactPoint& feature, hkGskManifoldConvertOut& out )
 {
 	const hkVector4& vertA0 = *hkAddByteOffsetConst( &work.m_vertices[0], feature.m_vert[0] );
 	const hkVector4& vertA1 = *hkAddByteOffsetConst( &work.m_vertices[0], feature.m_vert[1] );
@@ -9581,7 +9581,7 @@ static int hkGskManifold_convertFacePoint( const hkpGskManifoldWork& work, const
 }
 int standInCaller_00a35eb0( const hkpGskManifoldWork& work, const hkpGskManifold::ContactPoint& feature, hkGskManifoldConvertOut& out )
 {
-	return hkGskManifold_convertFacePoint( work, feature, out );
+	return hkGskManifold_convertFacePoint_2( work, feature, out );
 }
 
 }
@@ -10186,7 +10186,7 @@ struct hkGskManifoldConvertOut
 	hkVector4 m_AminusB;
 	hkVector4 m_normal;
 };
-static int hkGskManifold_convertPointFace( const hkpGskManifoldWork& work, const hkpGskManifold::ContactPoint& feature, hkGskManifoldConvertOut& out )
+static int hkGskManifold_convertPointFace_2( const hkpGskManifoldWork& work, const hkpGskManifold::ContactPoint& feature, hkGskManifoldConvertOut& out )
 {
 	const hkVector4& vertA  = *hkAddByteOffsetConst( &work.m_vertices[0], feature.m_vert[0] );
 	const hkVector4& vertB0 = *hkAddByteOffsetConst( &work.m_vertices[0], feature.m_vert[1] );
@@ -10216,7 +10216,7 @@ static int hkGskManifold_convertPointFace( const hkpGskManifoldWork& work, const
 }
 int standInCaller_00a35aa0( const hkpGskManifoldWork& work, const hkpGskManifold::ContactPoint& feature, hkGskManifoldConvertOut& out )
 {
-	return hkGskManifold_convertPointFace( work, feature, out );
+	return hkGskManifold_convertPointFace_2( work, feature, out );
 }
 
 }

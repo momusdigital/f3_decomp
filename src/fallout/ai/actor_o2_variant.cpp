@@ -360,7 +360,7 @@ struct RArr
     void ConstructElementArray(RElem*, int);
 };
 struct RCtx;
-RObj* __cdecl BSUtilities_GetObjectByName(RCtx*, RKey*, int);
+RObj* __cdecl BSUtilities_GetObjectByName_2(RCtx*, RKey*, int);
 
 // @fnv 0x00c7bcb0
 // pdb: bhkRagdollController::CopyPoseTo3DRec | bhkRagdollController.obj | fnv360_0822_retail, ustr_rel + bridge(ustr_rel|caller_sim), high
@@ -370,7 +370,7 @@ void __cdecl bhkRagdollController_CopyPoseTo3DRec(RCtx* ctx, RObj* obj, RArr* ar
     key.obj = obj;
     if (key.name.Equals("Bip01 NonAccum"))
         key.obj = obj->parent;
-    RObj* bone = BSUtilities_GetObjectByName(ctx, &key, 1);
+    RObj* bone = BSUtilities_GetObjectByName_2(ctx, &key, 1);
     if (bone)
     {
         RElem e;
@@ -488,7 +488,7 @@ struct NiTransform
     float m_fScale;
     NiTransform operator*(const NiTransform&) const;
 };
-void NI2HK(void*, NiTransform*);
+void NI2HK_4(void*, NiTransform*);
 
 struct RagScrapMarker
 {
@@ -751,7 +751,7 @@ struct Xform
     float x, y, z, s;
 };
 
-void __cdecl NI2HK(void*, void*);
+void __cdecl NI2HK_4(void*, void*);
 
 struct XObj
 {
@@ -772,7 +772,7 @@ void FUN_00c7d810_Cls::FUN_00c7d810()
     Xform nitrans = *(Xform*)((char*)(*(void**)((char*)this + 0x58)) + 0x68);
     nitrans.rot = *(ThreeByThreeMatrix*)((char*)this + 0x60) * nitrans.rot;
     nitrans.s = 1.0f;
-    NI2HK((char*)this + 0x10, &nitrans);
+    NI2HK_4((char*)this + 0x10, &nitrans);
     bhkRagdollController_GetSGPoseLocalSpace_2();
     int etype = *(int*)((char*)this + 0xc);
     *(int*)((char*)this + 0xc) = 1;
@@ -789,7 +789,7 @@ void* __cdecl FUN_00ec7230(char*, char const*, unsigned int);
 // @fnv 0x00c7f900
 // pdb: BSSimpleArray<DetailedActorPathHandler::ActorAvoidanceData,1024>::_MoveItems | DetailedActorPathHandler.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apDestAddr, apSrcAddr, aiCount
-void __stdcall BSSimpleArray__MoveItems_2(char* dst, char* src, unsigned int count)
+void __stdcall BSSimpleArray__MoveItems_3(char* dst, char* src, unsigned int count)
 {
     if (count <= 0)
         return;
@@ -1406,7 +1406,7 @@ void __cdecl bhkBlendController_DoGetUp(Obj_c9b* pkObj, float f)
 }
 
 
-void __stdcall BSSimpleArray__MoveItems_2(char* dst, char* src, unsigned int count);
+void __stdcall BSSimpleArray__MoveItems_3(char* dst, char* src, unsigned int count);
 class FUN_00c7f970_cls
 {
   public:
@@ -2238,7 +2238,7 @@ struct RagEntry
 };
 struct RagSystem
 {
-    void bhkWorld_Add(RagEntry* entry);
+    void bhkWorld_Add_2(RagEntry* entry);
 };
 struct RagWorld
 {
@@ -2493,7 +2493,7 @@ struct RagCtrl48
         {
             RagEntry* e = entries[i];
             if (!e->owner)
-                sys->bhkWorld_Add(e);
+                sys->bhkWorld_Add_2(e);
         }
     }
 };
@@ -2709,7 +2709,7 @@ struct RBone8e { char pad[0x1c]; RRigid8e* rigid; };
 struct RSkelInfo8e { char pad[0x10]; int boneCount; };
 struct RSkel8e { char pad[0xc]; RSkelInfo8e* info; };
 struct REntry8e { char pad[8]; void* owner; };
-struct RSystem8e { void bhkWorld_Add(REntry8e* e); };
+struct RSystem8e { void bhkWorld_Add_2(REntry8e* e); };
 struct RWorld8e { char pad[0x310]; RSystem8e* system; };
 struct RWorldRef8e { int unk00, unk04; RWorld8e* world; };
 struct RCtrl8e {
@@ -2733,7 +2733,7 @@ struct RCtrl8e {
         {
             REntry8e* e = entries[i];
             if (!e->owner)
-                sys->bhkWorld_Add(e);
+                sys->bhkWorld_Add_2(e);
         }
     }
 };

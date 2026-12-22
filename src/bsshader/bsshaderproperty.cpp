@@ -459,7 +459,7 @@ FUN_00ba8b80::FUN_00ba8b80(unsigned int maxSize, unsigned short growBy)
 // @fnv 0x00ba8d30
 // pdb: NiTArray<TESObjectREFR *,NiTNewInterface<TESObjectREFR *> >::SetSize | GarbageCollector.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: uiMaxSize
-void NiTArray<BSShaderProperty::ShaderPassEntry*, NiTNewInterface<BSShaderProperty::ShaderPassEntry*> >::NiTArray_SetSize(
+void NiTArray<BSShaderProperty::ShaderPassEntry*, NiTNewInterface<BSShaderProperty::ShaderPassEntry*> >::NiTArray_SetSize_3(
     unsigned int newSize)
 {
     if (newSize != m_usMaxSize)
@@ -543,20 +543,20 @@ struct SettingArray
     unsigned short count;
     unsigned short activeCount;
     unsigned short growBy;
-    void __thiscall NiTArray_SetSize_3(unsigned int newSize);
-    void __thiscall NiTArray_SetAt(unsigned int index, int* value);
+    void __thiscall NiTArray_SetSize(unsigned int newSize);
+    void __thiscall NiTArray_SetAt_4(unsigned int index, int* value);
     void AddTextValue(int* value)
     {
         unsigned int index = count;
         if (index >= capacity)
-            NiTArray_SetSize_3(index + growBy);
-        NiTArray_SetAt(index, value);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, value);
     }
     __forceinline void AddNumericValue(int value)
     {
         unsigned int index = count;
         if (index >= capacity)
-            NiTArray_SetSize_3(index + growBy);
+            NiTArray_SetSize(index + growBy);
         if (index >= count)
         {
             count = (unsigned short)(index + 1);
@@ -578,7 +578,7 @@ struct SettingArray
     {
         unsigned int index = count;
         if (index >= capacity)
-            NiTArray_SetSize_3(index + growBy);
+            NiTArray_SetSize(index + growBy);
         if (index >= count)
         {
             count = (unsigned short)(index + 1);
@@ -701,12 +701,12 @@ extern const char UNK_00e9f05c[];
 extern const char UNK_00e9f054[];
 extern const char UNK_00e9f04c[];
 extern const char* DAT_011761e4;
-extern int __cdecl NiGetViewerString_3(const char*);
-extern int __cdecl NiGetViewerString(const char*, int);
+extern int __cdecl FUN_00847b50(const char*);
+extern int __cdecl NiGetViewerString_3(const char*, int);
 extern int __cdecl FUN_00847dd0(const char*, float);
-extern int __cdecl NiGetViewerString_5(const char*, int);
-extern unsigned int __cdecl NiGetViewerString_9(const char*, unsigned int);
-extern int __cdecl NiGetViewerString_7(const char*, const char*);
+extern int __cdecl NiGetViewerString_8(const char*, int);
+extern unsigned int __cdecl FUN_00847d80(const char*, unsigned int);
+extern int __cdecl FUN_00847e70(const char*, const char*);
 extern const char* __cdecl BSShaderManager_GetPassName(unsigned int);
 // pdb: BSShaderProperty::GetViewerStrings | BSShaderProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
@@ -718,7 +718,7 @@ void ShaderPropertyRecord::WriteToSettingArray(SettingArray* output)
         int token;
         float scalar;
     } formatted;
-    formatted.token = NiGetViewerString_3(DAT_011761e4);
+    formatted.token = FUN_00847b50(DAT_011761e4);
     output->AddTextValue(&formatted.token);
     const char* flagNames[55] = {
         UNK_00e9f440, UNK_00e9f438, UNK_00e9f42c, UNK_00e9f41c, UNK_00e9f410, UNK_00e9f404, UNK_00e9f3fc, UNK_00e9f3e8,
@@ -733,7 +733,7 @@ void ShaderPropertyRecord::WriteToSettingArray(SettingArray* output)
     {
         if ((flags[i >> 5] & (1u << (i & 31))) > 0 && flagNames[i] != 0)
         {
-            formatted.token = NiGetViewerString(flagNames[i], 1);
+            formatted.token = NiGetViewerString_3(flagNames[i], 1);
             output->AddTextValue(&formatted.token);
         }
     }
@@ -758,18 +758,18 @@ void ShaderPropertyRecord::WriteToSettingArray(SettingArray* output)
         formatted.token = FUN_00847dd0(UNK_00e9f0b4, formatted.scalar);
         output->AddTextValue(&formatted.token);
     }
-    int numericToken = NiGetViewerString_5(UNK_00e9f0a4, shaderType);
+    int numericToken = NiGetViewerString_8(UNK_00e9f0a4, shaderType);
     output->AddNumericValue(numericToken);
-    numericToken = NiGetViewerString_5(UNK_00e9f08c, material);
+    numericToken = NiGetViewerString_8(UNK_00e9f08c, material);
     output->AddNumericValue(numericToken);
     if (!flagsList)
     {
-        formatted.token = NiGetViewerString_3(UNK_00e9f070);
+        formatted.token = FUN_00847b50(UNK_00e9f070);
         output->AddTextValue(&formatted.token);
         return;
     }
     unsigned int count = flagsList->count;
-    formatted.token = NiGetViewerString_9(UNK_00e9f05c, count);
+    formatted.token = FUN_00847d80(UNK_00e9f05c, count);
     output->AddTextValue(&formatted.token);
     for (unsigned int index = 0; index < count; ++index)
     {
@@ -780,11 +780,11 @@ void ShaderPropertyRecord::WriteToSettingArray(SettingArray* output)
             const unsigned int code = type;
             if (entry->secondary)
             {
-                output->AddFinal(NiGetViewerString_7(UNK_00e9f054, BSShaderManager_GetPassName((unsigned int)entry->type)));
+                output->AddFinal(FUN_00847e70(UNK_00e9f054, BSShaderManager_GetPassName((unsigned int)entry->type)));
             }
             else
             {
-                output->AddFinal(NiGetViewerString_7(UNK_00e9f04c, BSShaderManager_GetPassName((unsigned int)entry->type)));
+                output->AddFinal(FUN_00847e70(UNK_00e9f04c, BSShaderManager_GetPassName((unsigned int)entry->type)));
             }
         }
     }

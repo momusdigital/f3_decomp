@@ -122,14 +122,14 @@ struct B_0092c6a0 { void* vt; int f4; int f8; int fc; int f10; B_0092c6a0(); ~B_
 struct M1_0092c6a0 : B_0092c6a0 { M1_0092c6a0() { vt = &DAT_00dcdbac; fc = 0; f10 = 0; ++DAT_010f3174; } };
 struct M2_0092c6a0 : M1_0092c6a0 { M2_0092c6a0() { vt = &DAT_00dcdf0c; ++DAT_010f3258; } };
 struct M3_0092c6a0 : M2_0092c6a0 { M3_0092c6a0() { vt = &DAT_00dcdfec; ++DAT_010f3264; } };
-struct C_0092c6a0 : M3_0092c6a0 { C_0092c6a0(void*, void*, float); void bhkCapsuleShape_Init_2(void*, void*, float); };
+struct C_0092c6a0 : M3_0092c6a0 { C_0092c6a0(void*, void*, float); void bhkCapsuleShape_Init(void*, void*, float); };
 // pdb: bhkCapsuleShape::bhkCapsuleShape | bhkRagdollTemplate.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: arTop, arBottom, afRad
 C_0092c6a0::C_0092c6a0(void* a, void* b, float f)
 {
     vt = &DAT_00dfd0b4;
     ++DAT_010f334c;
-    bhkCapsuleShape_Init_2(a, b, f);
+    bhkCapsuleShape_Init(a, b, f);
 }
 
 // ---- family f313
@@ -192,18 +192,18 @@ void C_009e29b0::hkpPlaneShape_castRayWithCollectorImpl(int a1, A2_009e29b0* a2,
 // ---- family f333
 
 struct V_00a73da0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual int v4(int); };
-struct U_00a73ad0 { void hkpGroupCollisionFilter_isCollisionEnabled_3(void*, int, int); };
+struct U_00a73ad0 { void hkpGroupCollisionFilter_isCollisionEnabled(void*, int, int); };
 
-struct C_00a73da0 { void* hkpGroupCollisionFilter_isCollisionEnabled(void* a1, void* a2, char* a3, void* a4, V_00a73da0* a5, int a6); };
+struct C_00a73da0 { void* hkpGroupCollisionFilter_isCollisionEnabled_3(void* a1, void* a2, char* a3, void* a4, V_00a73da0* a5, int a6); };
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: input, a, b, bContainer, bKey
-void* C_00a73da0::hkpGroupCollisionFilter_isCollisionEnabled(void* a1, void* a2, char* a3, void* a4, V_00a73da0* a5, int a6)
+void* C_00a73da0::hkpGroupCollisionFilter_isCollisionEnabled_3(void* a1, void* a2, char* a3, void* a4, V_00a73da0* a5, int a6)
 {
     int r = a5->v4(a6);
     char* p = a3;
     while (*(char**)(p + 0xc))
         p = *(char**)(p + 0xc);
-    ((U_00a73ad0*)((char*)this - 0xc))->hkpGroupCollisionFilter_isCollisionEnabled_3(a1, *(int*)(p + 0x1c), r);
+    ((U_00a73ad0*)((char*)this - 0xc))->hkpGroupCollisionFilter_isCollisionEnabled(a1, *(int*)(p + 0x1c), r);
     return a1;
 }
 
@@ -215,13 +215,13 @@ namespace n_00a76870 {
 struct hkBool { hkBool(); char b; };
 struct Cont { virtual unsigned v0(); virtual unsigned v1(); virtual unsigned v2(); virtual unsigned v3(); virtual unsigned Key(unsigned) const; };
 struct In; struct Bd;
-struct C { hkBool hkpGroupFilter_isCollisionEnabled_3(unsigned, unsigned) const; hkBool hkpGroupFilter_isCollisionEnabled(const In&, const Bd&, const Bd&, const Cont&, const Cont&, unsigned, unsigned) const; };
+struct C { hkBool hkpGroupFilter_isCollisionEnabled(unsigned, unsigned) const; hkBool hkpGroupFilter_isCollisionEnabled_2(const In&, const Bd&, const Bd&, const Cont&, const Cont&, unsigned, unsigned) const; };
 }
 // pdb: hkpGroupFilter::isCollisionEnabled | hkpGroupFilter.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
 // pdb params: input, collectionBodyA, collectionBodyB, containerShapeA, containerShapeB, keyA, keyB
-n_00a76870::hkBool n_00a76870::C::hkpGroupFilter_isCollisionEnabled(const n_00a76870::In& i, const n_00a76870::Bd& a, const n_00a76870::Bd& b, const n_00a76870::Cont& ca, const n_00a76870::Cont& cb, unsigned ka, unsigned kb) const
+n_00a76870::hkBool n_00a76870::C::hkpGroupFilter_isCollisionEnabled_2(const n_00a76870::In& i, const n_00a76870::Bd& a, const n_00a76870::Bd& b, const n_00a76870::Cont& ca, const n_00a76870::Cont& cb, unsigned ka, unsigned kb) const
 {
     unsigned ia = ca.Key(ka);
     unsigned ib = cb.Key(kb);
-    return ((const C*)((const char*)this - 0xc))->hkpGroupFilter_isCollisionEnabled_3(ia, ib);
+    return ((const C*)((const char*)this - 0xc))->hkpGroupFilter_isCollisionEnabled(ia, ib);
 }

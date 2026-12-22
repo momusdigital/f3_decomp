@@ -1235,7 +1235,7 @@ struct S_00c89a30_Obj
     virtual void v53(S_00c89a30_Obj* o, int f);
     int unk04;
     S_00c89a30_Owner* unk08;
-    void bhkWorld_Add(S_00c89a30_Owner* owner);
+    void bhkWorld_Add_2(S_00c89a30_Owner* owner);
     bool bhkConstraint_Add(S_00c89a30_Obj* other);
 };
 extern __declspec(thread) int DAT_tls_field;

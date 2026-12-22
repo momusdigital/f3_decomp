@@ -486,12 +486,12 @@ struct PassRef
     unsigned int unk5c;
     unsigned int unk60;
     unsigned int refs;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void Release()
     {
         --refs;
         if (!refs)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
 };
 struct RefView

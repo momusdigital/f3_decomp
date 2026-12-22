@@ -1219,7 +1219,7 @@ __forceinline VfxSource* FindSource(FxObject** ppkProperties)
 
 struct Setting
 {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 extern Setting DAT_010f2dec;
 extern Setting DAT_010f2e34;
@@ -1320,14 +1320,14 @@ bool R8e3570::Controller::bhkRagdollController_ExtractBipedSetupData(EffectOutpu
     Vec4 kDisplacement;
     kDisplacement = DifferenceOf(pkEndObj);
     fAngleDifference = kFinal.x;
-    fAngleDifference += *DAT_010f2dec.CombatController_SetActualMoveMode();
+    fAngleDifference += *DAT_010f2dec.Setting_GetFloat();
 
     pkOutput->m_kLightVector = kDirection;
     pkOutput->m_kLightVector.normalize3();
     if (kDisplacement.length3() < 0.5f)
         kDisplacement.setZero4();
     pkOutput->m_kDisplacement = kDisplacement;
-    pkOutput->m_fAngleZ = -*DAT_010f2e34.CombatController_SetActualMoveMode();
+    pkOutput->m_fAngleZ = -*DAT_010f2e34.Setting_GetFloat();
     pkOutput->m_fOriginZ =
         (pkMidObj->origin.x - pkMidObj->end.x) + 2.0 * pkEndObj->origin.x + fAngleDifference;
     pkOutput->m_fOriginX = pkEndObj->origin.x;

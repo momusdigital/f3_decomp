@@ -445,7 +445,7 @@ class NiStreamLinkIDSet
 struct NiGeomMorpherUpdateTask;
 struct NiColorKey_K;
 struct FUN_00a5e3a0_Helper;
-NiColorKey_K* __cdecl NiTNewInterface_Allocate(unsigned int) throw();
+NiColorKey_K* __cdecl NiTNewInterface_Allocate_2(unsigned int) throw();
 
 struct FUN_00a56e60_Block
 {
@@ -456,7 +456,7 @@ struct FUN_00a56e60_Block
     FUN_00a56e60_Block(unsigned int ItemUpdateArray) : m_uiCount(ItemUpdateArray), m_pkNext(0)
     {
         if (ItemUpdateArray > 0)
-            m_pkTasks = (NiGeomMorpherUpdateTask*)NiTNewInterface_Allocate(ItemUpdateArray);
+            m_pkTasks = (NiGeomMorpherUpdateTask*)NiTNewInterface_Allocate_2(ItemUpdateArray);
         else
             m_pkTasks = 0;
     }

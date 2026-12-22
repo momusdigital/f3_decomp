@@ -617,7 +617,7 @@ struct StringBuf {
     int unk84;
     int unk88;
 
-    void InitHkClass_hkListShape(const char* s);
+    void InitHkClass_hkListShape_14(const char* s);
     void FUN_00d61fc0(int from, int len);
     int FUN_00d616e0(const char* other);
     void FUN_00cbbd40();
@@ -644,7 +644,7 @@ int __cdecl GetTypeCode(const char* typeName) {
         return 0x14;
 
     StringBuf buf;
-    buf.InitHkClass_hkListShape(typeName);
+    buf.InitHkClass_hkListShape_14(typeName);
 
     const char* bracket = BSBlendTreadTransfInterpolator_IsEqual(typeName, '[');
     if (bracket != 0) {
@@ -2308,7 +2308,7 @@ struct StructB {
 };
 
 struct LocalFlag { unsigned char value; };
-void __cdecl hkSimpleContactConstraintDataBuildJacobian(short* a1, StructB* a2, LocalFlag a3, int** a4);
+void __cdecl FUN_00d72190(short* a1, StructB* a2, LocalFlag a3, int** a4);
 void __cdecl FUN_00d6f460(short* a1, unsigned short a2, StructB* a3, int** a4);
 
 struct d94eb0_cls { unsigned char b; };
@@ -3249,7 +3249,7 @@ struct S00d94a80_Bool {
     bool m_cBooleanValue;
     S00d94a80_Bool(bool v) { m_cBooleanValue = v; }
 };
-void __cdecl hkSimpleContactConstraintDataBuildJacobian(char* atom, S00d94a80_Local* ctx, S00d94a80_Bool bCopy, int** cursor);
+void __cdecl FUN_00d72190(char* atom, S00d94a80_Local* ctx, S00d94a80_Bool bCopy, int** cursor);
 inline S00d94a80_Bool S00d94a80_True() { S00d94a80_Bool r(true); return r; }
 
 struct ArgHandle {

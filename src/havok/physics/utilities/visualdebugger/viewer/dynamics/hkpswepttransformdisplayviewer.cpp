@@ -426,7 +426,7 @@ struct __declspec(align(16)) D64020Transform
     D64020Vector4 m_vTranslation;
 };
 
-// sub ecx,8; jmp InitHkClass_hkbStateMachine_2 == MSVC adjustor thunk for the secondary base's override.
+// sub ecx,8; jmp InitHkClass_hkbStateMachine_20 == MSVC adjustor thunk for the secondary base's override.
 struct PrimaryBase
 {
     virtual void FUN_00d64980();
@@ -468,20 +468,20 @@ struct S_00d649c0_Router
     }
 };
 
-struct InitHkClass_hkbStateMachine_2
+struct InitHkClass_hkbStateMachine_20
 {
-    virtual ~InitHkClass_hkbStateMachine_2() throw();
+    virtual ~InitHkClass_hkbStateMachine_20() throw();
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    InitHkClass_hkbStateMachine_2();
+    InitHkClass_hkbStateMachine_20();
     static void operator delete(void* p, unsigned int)
     {
-        InitHkClass_hkbStateMachine_2* b = static_cast<InitHkClass_hkbStateMachine_2*>(p);
+        InitHkClass_hkbStateMachine_20* b = static_cast<InitHkClass_hkbStateMachine_20*>(p);
         FUN_00c85750().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // @fnv 0x00d649c0
-InitHkClass_hkbStateMachine_2::InitHkClass_hkbStateMachine_2()
+InitHkClass_hkbStateMachine_20::InitHkClass_hkbStateMachine_20()
 {}

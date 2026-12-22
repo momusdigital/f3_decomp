@@ -144,7 +144,7 @@ extern unsigned int NiDX9Renderer_CreateDirect3D9();
 extern char DAT_0108ef48[256];
 extern const char DAT_00e29210[];
 extern const char DAT_00e291d0[];
-NiObject* NiPersistentSrcTextureRendererData_CreateObject();
+NiObject* NiPersistentSrcTextureRendererData_CreateObject_2();
 
 // pdb: NiDX9Renderer::Create | NiDX9Renderer.obj | tesv_win, ustr, medium
 GraphicsRenderer* GraphicsRenderer::Create(unsigned int auiArg1, unsigned int auiArg2, unsigned int auiArg3,
@@ -169,7 +169,7 @@ GraphicsRenderer* GraphicsRenderer::Create(unsigned int auiArg1, unsigned int au
     else
     {
         NiStream::UnregisterObjectLoader(DAT_0109f0a0);
-        NiStream::RegisterObjectLoader(DAT_0109f0a0, NiPersistentSrcTextureRendererData_CreateObject);
+        NiStream::RegisterObjectLoader(DAT_0109f0a0, NiPersistentSrcTextureRendererData_CreateObject_2);
     }
     return pRenderer;
 }
@@ -1068,12 +1068,12 @@ struct S_00e6e8f0 {
     void* f00;
     int f04;
     void* f08;
-    S_00e6e8f0* __thiscall NiTMapBase_ScalarDeletingDestructor(unsigned int);
+    S_00e6e8f0* __thiscall NiTMapBase_ScalarDeletingDestructor_10(unsigned int);
 };
 // Initializes f00 to DAT_010eda24, clears the map, frees f08, and deallocates this when flag bit 0 is set.
 // @fnv 0x00e6e8f0
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,NiObject *,NiObject *>::`scalar deleting destructor' | BipedAnim.obj | fnv360_0822_retail, vtable, medium
-S_00e6e8f0* __thiscall S_00e6e8f0::NiTMapBase_ScalarDeletingDestructor(unsigned int uiFlags)
+S_00e6e8f0* __thiscall S_00e6e8f0::NiTMapBase_ScalarDeletingDestructor_10(unsigned int uiFlags)
 {
     f00 = (void*)&DAT_010eda24;
     ((NiTMapBaseStub*)this)->RemoveAll();
@@ -1130,11 +1130,11 @@ struct FUN_00e6e9b0_shell {
     void* p;
     unsigned int m_uiHashSize;
     void* m_ppkHashTable;
-    void* NiTPointerMap_ScalarDeletingDestructor(unsigned int);
+    void* NiTPointerMap_ScalarDeletingDestructor_30(unsigned int);
 };
 // @fnv 0x00e6e9b0
 // name: inferred, medium confidence: NiTPointerMap::ScalarDeletingDestructor
-void* FUN_00e6e9b0_shell::NiTPointerMap_ScalarDeletingDestructor(unsigned int auiFlags)
+void* FUN_00e6e9b0_shell::NiTPointerMap_ScalarDeletingDestructor_30(unsigned int auiFlags)
 {
     p = &DAT_010edb1c;
     ((NiTMapBaseStub*)this)->RemoveAll();
@@ -1149,11 +1149,11 @@ void* FUN_00e6e9b0_shell::NiTPointerMap_ScalarDeletingDestructor(unsigned int au
 
 namespace fnv_00e6e9f0 {
 extern int DAT_010eda64;
-struct NiTMapBaseStub { void* unk00; unsigned int m_uiHashSize; void* m_ppkHashTable; void RemoveAll(); void* NiTMapBase_ScalarDeletingDestructor_2(unsigned int); };
+struct NiTMapBaseStub { void* unk00; unsigned int m_uiHashSize; void* m_ppkHashTable; void RemoveAll(); void* NiTMapBase_ScalarDeletingDestructor_11(unsigned int); };
 extern MemoryManager g_memoryManager;
 // @fnv 0x00e6e9f0
 // pdb: NiTMapBase<DFALL<NiTMapItem<unsigned int,VertexDist> >,unsigned int,VertexDist>::`scalar deleting destructor' | GlobalFunc.obj | fnv360_0822_retail, vtable, medium
-void* NiTMapBaseStub::NiTMapBase_ScalarDeletingDestructor_2(unsigned int auiFlags)
+void* NiTMapBaseStub::NiTMapBase_ScalarDeletingDestructor_11(unsigned int auiFlags)
 {
 	*(void**)this = (void*)&DAT_010eda64;
 	RemoveAll();
@@ -1173,11 +1173,11 @@ struct FUN_00e6ea30_shell {
     int* a;
     int* b;
     void* c;
-    void* NiTMap_ScalarDeletingDestructor(unsigned int);
+    void* NiTMap_ScalarDeletingDestructor_60(unsigned int);
 };
 // @fnv 0x00e6ea30
 // name: inferred, medium confidence: NiTMap::ScalarDeletingDestructor
-void* FUN_00e6ea30_shell::NiTMap_ScalarDeletingDestructor(unsigned int auiFlags)
+void* FUN_00e6ea30_shell::NiTMap_ScalarDeletingDestructor_60(unsigned int auiFlags)
 {
     a = &DAT_010edb3c;
     ((NiTMapBaseStub*)this)->RemoveAll();
@@ -1195,10 +1195,10 @@ struct NiTMapBaseStub { void __thiscall RemoveAll(); };
 extern MemoryManager g_memoryManager;
 extern int DAT_010edaa4;
 extern int DAT_010edb7c;
-struct FUN_00e6eb30_shell { void* unk00; unsigned int m_uiHashSize; void* m_ppkHashTable; void* __thiscall NiTPointerMap_ScalarDeletingDestructor_2(unsigned int); };
+struct FUN_00e6eb30_shell { void* unk00; unsigned int m_uiHashSize; void* m_ppkHashTable; void* __thiscall NiTPointerMap_ScalarDeletingDestructor_31(unsigned int); };
 // @fnv 0x00e6eb30
 // name: inferred, medium confidence: NiTPointerMap<NiLight *,NiDX9LightManager::LightEntry *>::ScalarDeletingDestructor
-void* __thiscall FUN_00e6eb30_shell::NiTPointerMap_ScalarDeletingDestructor_2(unsigned int auiFlags)
+void* __thiscall FUN_00e6eb30_shell::NiTPointerMap_ScalarDeletingDestructor_31(unsigned int auiFlags)
 {
     *(void**)this = (void*)&DAT_010edb7c;
     ((NiTMapBaseStub*)this)->RemoveAll();
@@ -1219,11 +1219,11 @@ struct FUN_00e6eba0_holder {
  int v0;
  int v4;
  void* vp8;
- void* NiTMapBase_ScalarDeletingDestructor_3(unsigned int);
+ void* NiTMapBase_ScalarDeletingDestructor_13(unsigned int);
 };
 // @fnv 0x00e6eba0
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,TESObjectREFR *,TESObjectREFR *>::`scalar deleting destructor' | TESWater.obj | fnv360_0822_retail, vtable, medium
-void* FUN_00e6eba0_holder::NiTMapBase_ScalarDeletingDestructor_3(unsigned int auiFlags)
+void* FUN_00e6eba0_holder::NiTMapBase_ScalarDeletingDestructor_13(unsigned int auiFlags)
 {
  v0 = (int)&DAT_010edac4;
  ((NiTMapBaseStub*)this)->RemoveAll();
@@ -1239,10 +1239,10 @@ struct NiTMapBaseStub { void RemoveAll(); };
 extern int DAT_010edac4;
 extern int DAT_010edb9c;
 extern MemoryManager g_memoryManager;
-struct Unknown00e6ebe0 { void* vfptr; unsigned int unk4; void* ptr8; void* NiTPointerMap_ScalarDeletingDestructor_3(unsigned int); };
+struct Unknown00e6ebe0 { void* vfptr; unsigned int unk4; void* ptr8; void* NiTPointerMap_ScalarDeletingDestructor_32(unsigned int); };
 // @fnv 0x00e6ebe0
 // name: inferred, medium confidence: NiTPointerMap<unsigned int,NiDX9VertexBufferManager::NiDX9VBInfo *>::ScalarDeletingDestructor
-void* Unknown00e6ebe0::NiTPointerMap_ScalarDeletingDestructor_3(unsigned int auiFlags)
+void* Unknown00e6ebe0::NiTPointerMap_ScalarDeletingDestructor_32(unsigned int auiFlags)
 {
     vfptr = (void*)&DAT_010edb9c;
     ((NiTMapBaseStub*)this)->RemoveAll();
@@ -1280,11 +1280,11 @@ void __thiscall FUN_00e71cc0_shell::FUN_00e71cc0(void* pObject)
 
 extern int DAT_010edaf4;
 extern MemoryManager g_memoryManager;
-struct S00e72e20 { void *vf; void *ptr; void *__thiscall NiTArray_ScalarDeletingDestructor(unsigned int); };
+struct S00e72e20 { void *vf; void *ptr; void *__thiscall NiTArray_ScalarDeletingDestructor_21(unsigned int); };
 // Frees the stored pointer, sets the vtable to DAT_010edaf4, and deallocates this when f has bit 0 set.
 // @fnv 0x00e72e20
 // name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
-void *__thiscall S00e72e20::NiTArray_ScalarDeletingDestructor(unsigned int auiFlags)
+void *__thiscall S00e72e20::NiTArray_ScalarDeletingDestructor_21(unsigned int auiFlags)
 {
     void *tmp = ptr;
     vf = (void *)&DAT_010edaf4;
@@ -5684,7 +5684,7 @@ struct RenderResource : RefObject {
     unsigned int dataOffset;
     unsigned int unk54, unk58;
     unsigned char** dataBase;
-    RenderResource* NiPixelData_Constructor(int a, int b, ResourceDescriptor* d, int c, int e);
+    RenderResource* NiPixelData_Constructor_2(int a, int b, ResourceDescriptor* d, int c, int e);
 };
 struct ResourceParameters {
     unsigned int count;
@@ -5695,7 +5695,7 @@ extern const char DAT_010edbb8[];
 extern const char* DAT_0109b220;
 void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 const char* __cdecl FUN_00a5b690(const char* name);
-RefObject* __cdecl NiSourceTexture_Create_2(RenderResource* resource, const char* name, ResourceParameters* parameters);
+RefObject* __cdecl NiSourceTexture_Create_3(RenderResource* resource, const char* name, ResourceParameters* parameters);
 struct RendererBridge {
     RendererStateSlot* State(unsigned int idx) {
         return reinterpret_cast<RendererStateSlot*>(reinterpret_cast<char*>(this) + 0x700 + 0x58 * idx);
@@ -5724,7 +5724,7 @@ bool RendererBridge::InitializeRendererResources() {
     ResourceDescriptor* source = Source();
     void* storage = NiMemObject_OperatorNew(0x74);
     RenderResource* resource;
-    if (storage != 0) resource = static_cast<RenderResource*>(storage)->NiPixelData_Constructor(2, 1, source, 1, 1);
+    if (storage != 0) resource = static_cast<RenderResource*>(storage)->NiPixelData_Constructor_2(2, 1, source, 1, 1);
     else resource = 0;
     if (resource) resource->IncRefCount();
 
@@ -5750,7 +5750,7 @@ bool RendererBridge::InitializeRendererResources() {
     resourceParams.unk08 = 0;
     resourceParams.unk04 = 0;
     const char* name = FUN_00a5b690(DAT_010edbb8);
-    RefObject* selected = NiSourceTexture_Create_2(resource, name, &resourceParams);
+    RefObject* selected = NiSourceTexture_Create_3(resource, name, &resourceParams);
     if (Target() != selected) {
         if (Target()) Target()->DecRefCount();
         Target() = selected;
@@ -18185,7 +18185,7 @@ struct FUN_00e7ce10_cls {
     unsigned char FUN_00e7ce10();
 };
 
-FUN_00e7cdf0_shell* __cdecl NiDynamicCast(const NiRTTI* pkList, E6F310Info* pkInfo);
+FUN_00e7cdf0_shell* __cdecl NiDynamicCast_2(const NiRTTI* pkList, E6F310Info* pkInfo);
 
 void E6F310Renderer::NiDX9Renderer_Do_ClearBuffer(NiRectF* pkRect, unsigned int uiFlags)
 {
@@ -18209,7 +18209,7 @@ void E6F310Renderer::NiDX9Renderer_Do_ClearBuffer(NiRectF* pkRect, unsigned int 
     }
     unsigned long ulClearFlags = uiFlags & 1;
     E6F310Info* pkInfo = m_pkTarget->GetInfo();
-    FUN_00e7cdf0_shell* pkCaps = NiDynamicCast(&g_0126f5ac, pkInfo);
+    FUN_00e7cdf0_shell* pkCaps = NiDynamicCast_2(&g_0126f5ac, pkInfo);
     if (pkCaps) {
         ulClearFlags |= ((uiFlags & 4) && pkCaps->FUN_00e7cdf0()) ? 2 : 0;
         ulClearFlags |= ((uiFlags & 2) && ((FUN_00e7ce10_cls*)pkCaps)->FUN_00e7ce10()) ? 4 : 0;
@@ -21270,13 +21270,13 @@ public:
     unsigned int unknown4_field;
     MapEntry** entries;
     unsigned int count;
-    void NiTMapBase_SetAt(unsigned int key, ReferencePtr value);
+    void NiTMapBase_SetAt_10(unsigned int key, ReferencePtr value);
 };
 // Inserts or updates a key/value pair in the hash map, managing reference counts on the stored object.
 // @fnv 0x00e72cf0
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTMapBase<class NiTPointerAllocator<unsigned int>,struct HWND__ *,class NiPointer<class NiRenderTargetGroup> >::SetAt | NiDX9Renderer.obj | tesv_win, call_gap, low
-void RendererPacketMap::NiTMapBase_SetAt(unsigned int key, ReferencePtr value) {
+void RendererPacketMap::NiTMapBase_SetAt_10(unsigned int key, ReferencePtr value) {
     unsigned int bucket = Bucket(key);
     MapEntry* entry = entries[bucket];
     for (; entry; entry=entry->next) {
@@ -28356,7 +28356,7 @@ struct InitState {
  virtual void SetDepth(void*);
 };
 struct InitSmartState { InitState* pointer; __forceinline InitSmartState(InitState* p) { FUN_00b6aed0(p); } InitSmartState(const InitSmartState&); void FUN_00b6aed0(InitState*); };
-struct InitStateMap { void NiTMapBase_SetAt(unsigned, InitSmartState); };
+struct InitStateMap { void NiTMapBase_SetAt_10(unsigned, InitSmartState); };
 struct InitDevice { void* table; };
 struct InitBuffer { unsigned field0, valid; static InitBuffer* Valid(InitBuffer* b) { return b->valid ? b : 0; } static InitBuffer* Valid2(InitBuffer* b) { if(b->valid) return b; return 0; } };
 struct InitAdapter {
@@ -29603,7 +29603,7 @@ bool InitRenderer::FUN_00e72e60(unsigned width,unsigned height,unsigned options,
  state=NiRenderTargetGroup_Create(1,this);
  state->SetColor(color,0);
  state->SetDepth(depth);
- stateMap.NiTMapBase_SetAt(deviceWindow,InitSmartState(state));
+ stateMap.NiTMapBase_SetAt_10(deviceWindow,InitSmartState(state));
  field5d0=GetValueForIndex(MapCodeToIndex(state->GetFormat(0)->format));
  if(!InitializeRendererResources()) { TESFullName_ClearDataComponent(DAT_010edf10); return false; }
  vertices=CreateRenderer(this,&field28c,1);
@@ -33726,7 +33726,7 @@ __forceinline void* operator new(unsigned int size, ScrAllocationTag) { return N
 // Locks a render target surface, copies the pixel rows into a new NiPixelData buffer, and returns it.
 // @f3 0x00874640
 // name: inferred, medium confidence (two separate readings agree): NiDX9Renderer::TakeScreenShot
-extern "C" ScrDX92DBufferData* __cdecl NiDynamicCast(const NiRTTIStub*, ScrRendererData*);
+extern "C" ScrDX92DBufferData* __cdecl NiDynamicCast_2(const NiRTTIStub*, ScrRendererData*);
 extern const char g_011f5afc_arg1[];
 
 NiPixelData* ScrDX9Renderer::NiDX9Renderer_TakeScreenShot(const ScrRect* pkScreenRect, ScrTargetGroup* pkTarget)
@@ -33771,7 +33771,7 @@ NiPixelData* ScrDX9Renderer::NiDX9Renderer_TakeScreenShot(const ScrRect* pkScree
 
     ScrRendererData* pkData = pkTarget->GetRenderTargetBuffer(0);
     ScrDX92DBufferData* pkBuffData =
-        NiDynamicCast(reinterpret_cast<const NiRTTIStub*>(g_011f5afc_arg1), pkData);
+        NiDynamicCast_2(reinterpret_cast<const NiRTTIStub*>(g_011f5afc_arg1), pkData);
     ScrSurface* pkSurface = pkBuffData->m_pkSurface;
 
     ScrSurfaceDesc kDesc;

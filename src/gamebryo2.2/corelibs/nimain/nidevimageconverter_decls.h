@@ -144,7 +144,7 @@ class NiPixelData : public NiMemObject
     unsigned m_uiMipmapLevels, m_uiPixelStride, m_uiRevID, m_uiFaces;
     bool m_bOwnsPixelData;
     NiPixelData(unsigned, unsigned, const NiPixelFormat&, unsigned, unsigned) throw();
-    void NiPointer_OperatorAssign(NiPalette*);
+    void NiPointer_OperatorAssign_7(NiPalette*);
     NiPalette* GetPalette() const throw()
     {
         return m_spPalette;

@@ -85,7 +85,7 @@ struct LogText
     {
         FUN_00cc00e0();
     }
-    LogText* hkOstream_OperatorShiftLeft_2(const char* value) throw();
+    LogText* hkOstream_OperatorShiftLeft_3(const char* value) throw();
     LogText* WriteInt(int value) throw();
     void FUN_00cc00e0() throw();
 };
@@ -298,7 +298,7 @@ struct __declspec(align(16)) PivotXform
 };
 
 // @f3 0x0095e590
-static __declspec(noinline) bool _isConstraintSupported_3(Obj* obj, bool reportError) throw()
+static __declspec(noinline) bool _isConstraintSupported_2(Obj* obj, bool reportError) throw()
 {
     return obj->inner != 0 && reportError;
 }
@@ -326,7 +326,7 @@ int __cdecl moveRigidBodyPivot_2(A1W constraints, void* warnOnAlignment)
     for (int c = 0; c < numConstraints; c++)
     {
         Body* constraint = constraints.p->items[c];
-        if (!_isConstraintSupported_3(constraint, true))
+        if (!_isConstraintSupported_2(constraint, true))
         {
             result = 1;
             continue;

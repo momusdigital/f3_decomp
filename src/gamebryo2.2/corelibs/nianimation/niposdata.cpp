@@ -409,7 +409,7 @@ void A49300Data::SaveToStream(A49300Stream& kStream)
 extern char str_01097164[];
 extern int DAT_011f3f68;
 extern int __cdecl NiGetViewerString_2(int);
-extern int __cdecl NiGetViewerString_7(char*, int);
+extern int __cdecl NiGetViewerString_9(char*, int);
 
 struct FUN_0096ad30_param
 {
@@ -419,8 +419,8 @@ struct FUN_0096ad30_param
     unsigned short unk0A;
     unsigned short unk0C;
     unsigned short unk0E;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, unsigned int*);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, unsigned int*);
 };
 
 struct Owner_00a49380
@@ -446,16 +446,16 @@ void Owner_00a49380::NiPosData_GetViewerStrings(FUN_0096ad30_param* param)
     index = param->unk0A;
     if (index >= (unsigned int)param->unk08)
     {
-        param->NiTArray_SetSize_3((unsigned int)param->unk0E + index);
+        param->NiTArray_SetSize((unsigned int)param->unk0E + index);
     }
-    param->NiTArray_SetAt(index, &value);
-    value = NiGetViewerString_7(str_01097164, unk08);
+    param->NiTArray_SetAt_4(index, &value);
+    value = NiGetViewerString_9(str_01097164, unk08);
     index = param->unk0A;
     if (index >= (unsigned int)param->unk08)
     {
-        param->NiTArray_SetSize_3((unsigned int)param->unk0E + index);
+        param->NiTArray_SetSize((unsigned int)param->unk0E + index);
     }
-    param->NiTArray_SetAt(index, &value);
+    param->NiTArray_SetAt_4(index, &value);
 }
 
 #include <windows.h>

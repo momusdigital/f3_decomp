@@ -29,7 +29,7 @@ void bhkRigidBody::bhkRigidBody_LinkObject(NiStream* stream)
     }
 }
 
-char* __cdecl FUN_00a7d5e0(const char*, const char*);
+char* __cdecl NiGetViewerString_12(const char*, const char*);
 struct NiTPrimitiveArray_unsigned_int_
 {
     unsigned int AddFirstEmpty(unsigned int const&);
@@ -63,33 +63,33 @@ void __cdecl AddMotionTypeName(StrArr* arr, int type)
     switch (type)
     {
     case 1:
-        s = FUN_00a7d5e0("MOTION", "DYNAMIC");
+        s = NiGetViewerString_12("MOTION", "DYNAMIC");
         ((NiTPrimitiveArray_unsigned_int_*)arr)->AddFirstEmpty((unsigned int&)s);
         break;
     case 2:
     case 3:
-        s = FUN_00a7d5e0("MOTION", "SPHERE");
+        s = NiGetViewerString_12("MOTION", "SPHERE");
         ((NiTPrimitiveArray_unsigned_int_*)arr)->AddFirstEmpty((unsigned int&)s);
         break;
     case 4:
     case 5:
-        s = FUN_00a7d5e0("MOTION", "BOX");
+        s = NiGetViewerString_12("MOTION", "BOX");
         ((NiTPrimitiveArray_unsigned_int_*)arr)->AddFirstEmpty((unsigned int&)s);
         break;
     case 6:
-        s = FUN_00a7d5e0("MOTION", "KEYFRAMED");
+        s = NiGetViewerString_12("MOTION", "KEYFRAMED");
         ((NiTPrimitiveArray_unsigned_int_*)arr)->AddFirstEmpty((unsigned int&)s);
         break;
     case 7:
-        s = FUN_00a7d5e0("MOTION", "FIXED");
+        s = NiGetViewerString_12("MOTION", "FIXED");
         ((NiTPrimitiveArray_unsigned_int_*)arr)->AddFirstEmpty((unsigned int&)s);
         break;
     case 8:
-        s = FUN_00a7d5e0("MOTION", "THIN BOX");
+        s = NiGetViewerString_12("MOTION", "THIN BOX");
         ((NiTPrimitiveArray_unsigned_int_*)arr)->AddFirstEmpty((unsigned int&)s);
         break;
     default:
-        s = FUN_00a7d5e0("MOTION", "INVALID");
+        s = NiGetViewerString_12("MOTION", "INVALID");
         arr->Add(s);
         break;
     }
@@ -1508,13 +1508,13 @@ struct Small470 { unsigned int unk00,unk04; void FUN_006c8220(); ~Small470(){FUN
 struct First470 { unsigned int unk00,unk04,unk08,unk0c; void FUN_006c8220(); ~First470(){FUN_006c8220();} };
 struct Fourth470 { unsigned int unk00,unk04,unk08,unk0c,unk10,unk14; void FUN_006c8220(); ~Fourth470(){FUN_006c8220();} };
 struct Last470 { unsigned int unk00; void FUN_0076b220(); ~Last470(){FUN_0076b220();} };
-struct Body470 { void ActorPackage_Clear(); };
+struct Body470 { void ActorPackage_Clear_2(); };
 struct View470:Base470 {
     First470 first; Small470 second,third; Fourth470 fourth; Last470 last;
     void LowProcess_ClearData();
     __forceinline virtual ~View470() {
 
-        reinterpret_cast<Body470*>(&unk4)->ActorPackage_Clear();
+        reinterpret_cast<Body470*>(&unk4)->ActorPackage_Clear_2();
         LowProcess_ClearData();
     }
 };
@@ -2608,7 +2608,7 @@ struct Matrix
 };
 struct Receiver
 {
-    void hkVector4_setTransformedPos_3(Matrix*, const __m128*);
+    void hkVector4_setTransformedPos_2(Matrix*, const __m128*);
 };
 struct BodySlot
 {

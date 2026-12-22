@@ -326,7 +326,7 @@ struct CloneHandle
             pointer = 0;
         }
     }
-    CloneHandle& __thiscall NiPointer_OperatorAssign(const CloneHandle& other) throw();
+    CloneHandle& __thiscall NiPointer_OperatorAssign_9(const CloneHandle& other) throw();
 };
 struct MeshLookup
 {
@@ -387,7 +387,7 @@ void MeshLookup::NiMeshPSysData_RemoveFromPool(unsigned int index, CloneHandle* 
         result->Clear();
         return;
     }
-    result->NiPointer_OperatorAssign(meshes[index]->PopBack());
+    result->NiPointer_OperatorAssign_9(meshes[index]->PopBack());
 }
 
 class C217F0Object
@@ -765,7 +765,7 @@ struct ReferenceSource
 };
 struct ReferenceArray
 {
-    void NiTArray_SetSize(unsigned int count);
+    void NiTArray_SetSize_2(unsigned int count);
     void NiTArray_SetAt(unsigned int index, NiRefObject** pointer);
 };
 struct ReferenceContainer
@@ -790,7 +790,7 @@ void ReferenceContainer::NiPSysMeshUpdateModifier_LinkObject(ReferenceSource* so
     NiPSysModifier_LinkObject(source);
     unsigned int count = source->NiStream_GetNumberOfLinkIDs();
     ReferenceArray* array = &this->array;
-    array->NiTArray_SetSize(count);
+    array->NiTArray_SetSize_2(count);
     for (unsigned int index = 0; index < count; ++index)
     {
         NiRefObject* object = source->FUN_00a63430();

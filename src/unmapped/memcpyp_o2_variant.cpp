@@ -12,7 +12,7 @@ struct Owner
 {
     unsigned char unk00[0x4c];
     Item* item;
-    void NiPointer_OperatorAssign(Item* replacement);
+    void NiPointer_OperatorAssign_7(Item* replacement);
 };
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
@@ -22,7 +22,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile lo
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPointer<NiPalette>::operator= | NiXenonSourceTextureData.obj | fnv360_0721_beta, call_gap, low, conflict (skyrim: NiPixelData::SetPalette)
 // pdb params: pObject
-void Owner::NiPointer_OperatorAssign(Item* replacement)
+void Owner::NiPointer_OperatorAssign_7(Item* replacement)
 {
     Item* previous = item;
     if (previous != replacement)

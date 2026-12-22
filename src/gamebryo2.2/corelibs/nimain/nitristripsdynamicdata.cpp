@@ -393,7 +393,7 @@ struct A92590StringArray
 };
 
 extern "C" char* __cdecl NiGetViewerString_2(const char* pcText);
-char* __cdecl NiGetViewerString_5(const char* pcPrefix, unsigned short usValue);
+char* __cdecl NiGetViewerString_7(const char* pcPrefix, unsigned short usValue);
 
 struct A92590Base
 {
@@ -440,9 +440,9 @@ void A92590TriShapeData::NiTriStripsDynamicData_GetViewerStrings(A92590StringArr
     A92590Base::GetViewerStrings(pkStrings);
     char* pcString = NiGetViewerString_2(ms_kRTTI.GetName());
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_5("m_usActiveVertices", m_usActiveVertices);
+    pcString = NiGetViewerString_7("m_usActiveVertices", m_usActiveVertices);
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_5("m_usActiveTriangles", m_usActiveTriangles);
+    pcString = NiGetViewerString_7("m_usActiveTriangles", m_usActiveTriangles);
     pkStrings->Add(pcString);
 }
 

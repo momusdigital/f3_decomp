@@ -4,7 +4,7 @@
 extern "C"
 {
     int __cdecl hkaRagdollUtils_reorderForRagdoll(void*, void*);
-    int __cdecl moveRigidBodyPivot(void*, void*);
+    int __cdecl moveRigidBodyPivot_2(void*, void*);
     int __cdecl alignConstraintSpacesToChildren(void*);
 }
 
@@ -15,7 +15,7 @@ int __cdecl FUN_00cea7c0(void* apFirst, void* apSecond, void* apThird)
 {
     if (hkaRagdollUtils_reorderForRagdoll(apFirst, apSecond))
         return 1;
-    if (moveRigidBodyPivot(apSecond, apThird))
+    if (moveRigidBodyPivot_2(apSecond, apThird))
         return 1;
     if (alignConstraintSpacesToChildren(apSecond))
         return 1;
@@ -206,7 +206,7 @@ struct LogText
     {
         FUN_00cc00e0();
     }
-    LogText* hkOstream_OperatorShiftLeft_2(const char* value) throw();
+    LogText* hkOstream_OperatorShiftLeft_3(const char* value) throw();
     LogText* WriteInt(int value) throw();
     void FUN_00cc00e0() throw();
 };
@@ -364,11 +364,11 @@ extern "C" int __cdecl hkaRagdollUtils_reorderForRagdoll(void* apNodes, void* ap
         int messageStorage[128];
         hkErrStream message(messageStorage, 512);
         reinterpret_cast<LogText*>(&message)
-            ->hkOstream_OperatorShiftLeft_2(DAT_010cbde0)
+            ->hkOstream_OperatorShiftLeft_3(DAT_010cbde0)
             ->WriteInt(nodeCount - 1)
-            ->hkOstream_OperatorShiftLeft_2(DAT_010cbdec)
+            ->hkOstream_OperatorShiftLeft_3(DAT_010cbdec)
             ->WriteInt(linkCount)
-            ->hkOstream_OperatorShiftLeft_2(DAT_010cbe00);
+            ->hkOstream_OperatorShiftLeft_3(DAT_010cbe00);
         DAT_01268360->message(1, 0xabba54bb, reinterpret_cast<const char*>(messageStorage), DAT_010cbd34, 0x144);
         return 1;
     }

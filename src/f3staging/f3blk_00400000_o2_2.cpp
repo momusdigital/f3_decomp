@@ -21,11 +21,10 @@ struct FUN_004060b0_Holder
 {
     RefCountedP8* object;
 
-    void BSSimpleList_IsEmpty();
+    void FUN_004060b0();
 };
 
-// pdb: BSSimpleList<char const *>::IsEmpty | MagicItem.obj | fnv360_0721_beta, objrun, medium
-void FUN_004060b0_Holder::BSSimpleList_IsEmpty()
+void FUN_004060b0_Holder::FUN_004060b0()
 {
     if (object)
         InterlockedDecrement(&object->refCount);

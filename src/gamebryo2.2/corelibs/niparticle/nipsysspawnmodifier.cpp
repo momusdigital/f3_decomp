@@ -122,9 +122,9 @@ struct FUN_00c24a50_shell : Base00c319e0
     void __thiscall AppendSpawnSettingsStrings(StrArr* strings);
 };
 
-char* __cdecl NiGetViewerString_4(void* value);
-char* __cdecl NiGetViewerString_5(char const* name, unsigned short value);
-char* __cdecl NiGetViewerString_8(char const* name, float value);
+char* __cdecl _FUN_00a7d330(void* value);
+char* __cdecl NiGetViewerString_7(char const* name, unsigned short value);
+char* __cdecl NiGetViewerString_10(char const* name, float value);
 
 // Appends formatted spawn-setting name/value strings to the StrArr, growing it when full.
 // @f3 0x00ac44a0
@@ -135,7 +135,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     Base00c319e0::NiPSysModifier_GetViewerStrings(strings);
 
     {
-        char* value = NiGetViewerString_4(*reinterpret_cast<void* const*>(&g_01202550));
+        char* value = _FUN_00a7d330(*reinterpret_cast<void* const*>(&g_01202550));
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -143,7 +143,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = NiGetViewerString_5("Num Spawn Generations", m_usSpawnGenerationCount);
+        char* value = NiGetViewerString_7("Num Spawn Generations", m_usSpawnGenerationCount);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -151,7 +151,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = NiGetViewerString_8("Percentage Spawned", m_fSpawnPercentage);
+        char* value = NiGetViewerString_10("Percentage Spawned", m_fSpawnPercentage);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -159,7 +159,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = NiGetViewerString_5("Min Num to Spawn", m_usMinimumParticlesToSpawn);
+        char* value = NiGetViewerString_7("Min Num to Spawn", m_usMinimumParticlesToSpawn);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -167,7 +167,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = NiGetViewerString_5("Max Num to Spawn", m_usMaximumParticlesToSpawn);
+        char* value = NiGetViewerString_7("Max Num to Spawn", m_usMaximumParticlesToSpawn);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -175,7 +175,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = NiGetViewerString_8("Spawn Speed Chaos", m_fSpawnedSpeedChaos);
+        char* value = NiGetViewerString_10("Spawn Speed Chaos", m_fSpawnedSpeedChaos);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -183,7 +183,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = NiGetViewerString_8("Spawn Dir Chaos", m_fSpawnDirectionChaos);
+        char* value = NiGetViewerString_10("Spawn Dir Chaos", m_fSpawnDirectionChaos);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -191,7 +191,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = NiGetViewerString_8("Life Span", m_fYValue);
+        char* value = NiGetViewerString_10("Life Span", m_fYValue);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);
@@ -199,7 +199,7 @@ void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
     }
 
     {
-        char* value = NiGetViewerString_8("Life Span Variation", m_fLifeSpanVariation);
+        char* value = NiGetViewerString_10("Life Span Variation", m_fLifeSpanVariation);
         unsigned int index = strings->m_usSize;
         if (index >= strings->m_usCapacity)
             strings->SetSize(index + strings->m_usGrowth);

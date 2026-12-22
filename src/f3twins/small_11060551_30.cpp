@@ -44,7 +44,7 @@ void* FUN_00824560(void* a, void* b, unsigned int n)
 struct S_0082a710 { int x; int a; short b; };
 // pdb: NiTMapBase<DFALL<NiTMapItem<bhkRigidBody *,unsigned short> >,bhkRigidBody *,unsigned short>::SetValue | LoadedAreaBound.obj | fnv360_0822_retail, vtable, high
 // pdb params: pkItem, key, val
-void __stdcall NiTMapBase_SetValue(S_0082a710* p, int a, short b)
+void __stdcall NiTMapBase_SetValue_13(S_0082a710* p, int a, short b)
 {
     p->a = a;
     p->b = b;

@@ -968,7 +968,7 @@ void __cdecl ProcessCollisionEntry();
 // @fnv 0x00da4900
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkAgentNmMachine_UpdateShapeCollectionFilter | hkpAgent1nMachine.obj | tesv_win, caller_sim, low
-void __cdecl hkAgentNmMachine_UpdateShapeCollectionFilter(int a, int b)
+void __cdecl hkAgentNmMachine_UpdateShapeCollectionFilter_2(int a, int b)
 {
     hkAgent1nMachine_VisitAllAgents(a, b, reinterpret_cast<void*>(&ProcessCollisionEntry));
 }

@@ -209,52 +209,52 @@ int S_00ae8580::FUN_00ae8580()
 
 // ---- family f118
 
-struct O_00a73ad0 { void* hkpGroupCollisionFilter_isCollisionEnabled_3(void*, int, int); };
+struct O_00a73ad0 { void* hkpGroupCollisionFilter_isCollisionEnabled(void*, int, int); };
 struct X_00a73d70 { char pad[0x1c]; int f1c; };
-struct O_00a76800 { void* hkpGroupFilter_isCollisionEnabled_3(void*, int, int); };
+struct O_00a76800 { void* hkpGroupFilter_isCollisionEnabled(void*, int, int); };
 struct X_00a76ad0 { char pad[0x1c]; int f1c; };
 
-struct C_00a73d70 { void* hkpGroupCollisionFilter_isCollisionEnabled(void* a, X_00a73d70* b, X_00a73d70* c); };
+struct C_00a73d70 { void* hkpGroupCollisionFilter_isCollisionEnabled_2(void* a, X_00a73d70* b, X_00a73d70* c); };
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: a, b
-void* C_00a73d70::hkpGroupCollisionFilter_isCollisionEnabled(void* a, X_00a73d70* b, X_00a73d70* c)
+void* C_00a73d70::hkpGroupCollisionFilter_isCollisionEnabled_2(void* a, X_00a73d70* b, X_00a73d70* c)
 {
-    ((O_00a73ad0*)((char*)this - 8))->hkpGroupCollisionFilter_isCollisionEnabled_3(a, b->f1c, c->f1c);
+    ((O_00a73ad0*)((char*)this - 8))->hkpGroupCollisionFilter_isCollisionEnabled(a, b->f1c, c->f1c);
     return a;
 }
 
-struct C_00a76ad0 { void* hkpGroupFilter_isCollisionEnabled(void* a, X_00a76ad0* b, X_00a76ad0* c); };
+struct C_00a76ad0 { void* hkpGroupFilter_isCollisionEnabled_4(void* a, X_00a76ad0* b, X_00a76ad0* c); };
 // pdb: hkpGroupFilter::isCollisionEnabled | hkpGroupFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: a, b
-void* C_00a76ad0::hkpGroupFilter_isCollisionEnabled(void* a, X_00a76ad0* b, X_00a76ad0* c)
+void* C_00a76ad0::hkpGroupFilter_isCollisionEnabled_4(void* a, X_00a76ad0* b, X_00a76ad0* c)
 {
-    ((O_00a76800*)((char*)this - 8))->hkpGroupFilter_isCollisionEnabled_3(a, b->f1c, c->f1c);
+    ((O_00a76800*)((char*)this - 8))->hkpGroupFilter_isCollisionEnabled(a, b->f1c, c->f1c);
     return a;
 }
 
 // ---- family f119
 
-struct S_00a73ad0 { void hkpGroupCollisionFilter_isCollisionEnabled_3(void*, int, int); };
-struct S_00a76800 { void hkpGroupFilter_isCollisionEnabled_3(void*, int, int); };
+struct S_00a73ad0 { void hkpGroupCollisionFilter_isCollisionEnabled(void*, int, int); };
+struct S_00a76800 { void hkpGroupFilter_isCollisionEnabled(void*, int, int); };
 
 struct P2_00a73e70 { char p[0x24]; int f; };
 struct P3_00a73e70 { char p[0x1c]; int f; };
-struct C_00a73e70 { void* hkpGroupCollisionFilter_isCollisionEnabled_2(void* a, P2_00a73e70* b, P3_00a73e70* c); };
+struct C_00a73e70 { void* hkpGroupCollisionFilter_isCollisionEnabled_6(void* a, P2_00a73e70* b, P3_00a73e70* c); };
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: aInput, collidableB
-void* C_00a73e70::hkpGroupCollisionFilter_isCollisionEnabled_2(void* a, P2_00a73e70* b, P3_00a73e70* c)
+void* C_00a73e70::hkpGroupCollisionFilter_isCollisionEnabled_6(void* a, P2_00a73e70* b, P3_00a73e70* c)
 {
-    ((S_00a73ad0*)((char*)this - 0x14))->hkpGroupCollisionFilter_isCollisionEnabled_3(a, b->f, c->f);
+    ((S_00a73ad0*)((char*)this - 0x14))->hkpGroupCollisionFilter_isCollisionEnabled(a, b->f, c->f);
     return a;
 }
 
 struct P2_00a76b00 { char p[0x24]; int f; };
 struct P3_00a76b00 { char p[0x1c]; int f; };
-struct C_00a76b00 { void* hkpGroupFilter_isCollisionEnabled_2(void* a, P2_00a76b00* b, P3_00a76b00* c); };
+struct C_00a76b00 { void* hkpGroupFilter_isCollisionEnabled_5(void* a, P2_00a76b00* b, P3_00a76b00* c); };
 // pdb: hkpGroupFilter::isCollisionEnabled | hkpGroupFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: aInput, collidableB
-void* C_00a76b00::hkpGroupFilter_isCollisionEnabled_2(void* a, P2_00a76b00* b, P3_00a76b00* c)
+void* C_00a76b00::hkpGroupFilter_isCollisionEnabled_5(void* a, P2_00a76b00* b, P3_00a76b00* c)
 {
-    ((S_00a76800*)((char*)this - 0x14))->hkpGroupFilter_isCollisionEnabled_3(a, b->f, c->f);
+    ((S_00a76800*)((char*)this - 0x14))->hkpGroupFilter_isCollisionEnabled(a, b->f, c->f);
     return a;
 }

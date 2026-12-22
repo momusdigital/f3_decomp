@@ -64,7 +64,7 @@ struct A89C70Base
     void GetViewerStrings(A89C70StringArray* apViewerStrings);
 };
 
-char* __cdecl NiGetViewerString_4(char* pString);
+char* __cdecl _FUN_00a7d330(char* pString);
 void* __cdecl _NiMalloc(unsigned int uiSize);
 int __cdecl _NiSprintf(char* pBuffer, unsigned int uiSize, const char* pFormat, double EntryPointTwoValueFunctionData,
                        double fSecondFunctionValue, double fValue3, double fValue4);
@@ -81,7 +81,7 @@ void FUN_00a92290_shell::NiVectorExtraData_GetViewerStrings(StrArr* pStringArray
 {
     reinterpret_cast<A89C70Base*>(this)->GetViewerStrings(pStringArray);
 
-    char* pcVectorString = NiGetViewerString_4(reinterpret_cast<char*>(g_011f5e84));
+    char* pcVectorString = _FUN_00a7d330(reinterpret_cast<char*>(g_011f5e84));
 
     unsigned int uiIndex = pStringArray->m_uiPosition;
     unsigned int ItemUpdateArray = pStringArray->m_uiCount;

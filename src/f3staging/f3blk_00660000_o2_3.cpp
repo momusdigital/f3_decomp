@@ -29,14 +29,14 @@ struct Menu {
     unsigned short unk1e;                   // +0x1e
     float unk20;                            // +0x20
 
-    void ListBox_Synchronize_6();
+    void ListBox_Synchronize_14();
     void ListBox_InitTilePosition(Tile* tile);
-    void ListBox_SetTotalListHeight_6();
-    void ListBox_UpdateHighlightBoxPos();
+    void ListBox_SetTotalListHeight_15();
+    void ListBox_UpdateHighlightBoxPos_14();
 };
 
 // pdb: ListBox<StartMenu::Option *>::Synchronize | StartMenu.obj | fnv360_0822_retail, call_seq, medium
-void Menu::ListBox_Synchronize_6()
+void Menu::ListBox_Synchronize_14()
 {
     unk20 = 0.0f;
     count1c = 0;
@@ -50,8 +50,8 @@ void Menu::ListBox_Synchronize_6()
         p = p->m_pkNext;
     }
 
-    ListBox_SetTotalListHeight_6();
-    ListBox_UpdateHighlightBoxPos();
+    ListBox_SetTotalListHeight_15();
+    ListBox_UpdateHighlightBoxPos_14();
 }
 
 }

@@ -171,7 +171,7 @@ struct DiagBuffer
     unsigned int m_08;
     unsigned int m_buf[128];
     void FUN_00cb1600(unsigned int* buf, unsigned int size) throw();
-    void hkOstream_OperatorShiftLeft_2(const char* s) throw();
+    void hkOstream_OperatorShiftLeft_3(const char* s) throw();
     void FUN_00cc00e0() throw();
 };
 
@@ -191,7 +191,7 @@ void hkErrorMessage(const char* apMsg)
 {
     DiagBuffer buf;
     buf.FUN_00cb1600(buf.m_buf, 0x200);
-    buf.hkOstream_OperatorShiftLeft_2(apMsg);
+    buf.hkOstream_OperatorShiftLeft_3(apMsg);
     ((DiagLogger*)DAT_01268360)->Report(3, 0x2636fe25, (const char*)buf.m_buf, str_010c85ac, 0x25);
     buf.FUN_00cc00e0();
 }

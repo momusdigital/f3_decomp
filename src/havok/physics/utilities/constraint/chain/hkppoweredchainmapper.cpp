@@ -308,7 +308,7 @@ struct FnDiagnostic
     int cursor;
     int capacity;
     void __thiscall FUN_00cb1600(char*, int) throw();
-    void __thiscall hkOstream_OperatorShiftLeft_2(const char*) throw();
+    void __thiscall hkOstream_OperatorShiftLeft_3(const char*) throw();
     void __thiscall FUN_00cc00e0() throw();
 };
 struct FnLogger
@@ -324,7 +324,7 @@ inline void reportError(const char* message, unsigned int id, int line)
     unsigned int buffer[128];
     FnDiagnostic diagnostic;
     diagnostic.FUN_00cb1600((char*)buffer, 512);
-    diagnostic.hkOstream_OperatorShiftLeft_2(message);
+    diagnostic.hkOstream_OperatorShiftLeft_3(message);
     DAT_01268360->report(1, id, (char*)buffer, ".\\Constraint\\Chain\\hkpPoweredChainMapper.cpp", line);
     diagnostic.FUN_00cc00e0();
 }

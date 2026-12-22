@@ -159,12 +159,12 @@ struct MemoryManager
 
 struct FUN_00a63b30_Class
 {
-    void* __thiscall NiTArray_ScalarDeletingDestructor(bool);
+    void* __thiscall NiTArray_ScalarDeletingDestructor_3(bool);
 };
 
 // @fnv 0x00a63b30
 // pdb: NiTArray<enum BSTextureManager::eTextureType,NiTMallocInterface<enum BSTextureManager::eTextureType> >::`scalar deleting destructor' | TESWater.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall FUN_00a63b30_Class::NiTArray_ScalarDeletingDestructor(bool abFree)
+void* __thiscall FUN_00a63b30_Class::NiTArray_ScalarDeletingDestructor_3(bool abFree)
 {
     void* p = *(void**)((char*)this + 4);
     *(int**)((char*)this) = &DAT_0109bc3c;
@@ -187,12 +187,12 @@ struct FUN_00a652d0_class
 {
     int m0;
     void* m4;
-    void* __thiscall NiTArray_ScalarDeletingDestructor_2(bool);
+    void* __thiscall NiTArray_ScalarDeletingDestructor_4(bool);
 };
 // Sets m0 to &DAT_0109bd98, calls ReleaseObjectArray on m4, and if b is set deallocates this via _g_memoryManager, returning this.
 // @fnv 0x00a652d0
 // pdb: NiTArray<TESObjectREFR *,NiTMallocInterface<TESObjectREFR *> >::`scalar deleting destructor' | TESObjectCELL.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall FUN_00a652d0_class::NiTArray_ScalarDeletingDestructor_2(bool abFree)
+void* __thiscall FUN_00a652d0_class::NiTArray_ScalarDeletingDestructor_4(bool abFree)
 {
     m0 = (int)&DAT_0109bd98;
     ReleaseObjectArray(m4);
@@ -396,12 +396,12 @@ struct FUN_00a63a20_Class : NiTMapBaseStub
 {
     void* ptr;
 
-    void* __thiscall NiTFixedStringMap_ScalarDeletingDestructor(int flags);
+    void* __thiscall NiTFixedStringMap_ScalarDeletingDestructor_2(int flags);
 };
 
 // @fnv 0x00a63a20
 // name: inferred, medium confidence: NiTFixedStringMap::ScalarDeletingDestructor
-void* __thiscall FUN_00a63a20_Class::NiTFixedStringMap_ScalarDeletingDestructor(int flags)
+void* __thiscall FUN_00a63a20_Class::NiTFixedStringMap_ScalarDeletingDestructor_2(int flags)
 {
     vtable = &DAT_0109bca4;
     RemoveAll();
@@ -422,7 +422,7 @@ namespace fnv_00a63a60 {
 struct NiTMapBaseStub
 {
     void __thiscall RemoveAll();
-    void* __thiscall NiTMapBase_ScalarDeletingDestructor(unsigned char);
+    void* __thiscall NiTMapBase_ScalarDeletingDestructor_5(unsigned char);
 };
 
 extern int DAT_0109bcec;
@@ -431,7 +431,7 @@ void __cdecl _NiFree(void*);
 
 // @fnv 0x00a63a60
 // pdb: NiTMapBase<DFALL<NiTMapItem<TESObjectREFR *,unsigned int> >,TESObjectREFR *,unsigned int>::`scalar deleting destructor' | BGSDestructibleObjectForm.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall NiTMapBaseStub::NiTMapBase_ScalarDeletingDestructor(unsigned char flag)
+void* __thiscall NiTMapBaseStub::NiTMapBase_ScalarDeletingDestructor_5(unsigned char flag)
 {
     *reinterpret_cast<void**>(this) = reinterpret_cast<void*>(&DAT_0109bcec);
     RemoveAll();
@@ -457,12 +457,12 @@ void _NiFree(void*);
 
 struct FUN_00a63aa0_Class : NiTMapBaseStub
 {
-    void* __thiscall NiTPointerMap_ScalarDeletingDestructor(int flags);
+    void* __thiscall NiTPointerMap_ScalarDeletingDestructor_26(int flags);
 };
 
 // @fnv 0x00a63aa0
 // pdb: NiTPointerMap<unsigned int,float>::`scalar deleting destructor' | NiSkinPartition.obj | fnv360_0822_retail, objrun, high
-void* __thiscall FUN_00a63aa0_Class::NiTPointerMap_ScalarDeletingDestructor(int flags)
+void* __thiscall FUN_00a63aa0_Class::NiTPointerMap_ScalarDeletingDestructor_26(int flags)
 {
     this->vptr = &DAT_0109bd0c;
     this->RemoveAll();
@@ -492,7 +492,7 @@ struct FUN_00a63b60_Class : NiTMapBaseStub
 {
     void* pData;
 
-    void* __thiscall NiTMapBase_ScalarDeletingDestructor_2(unsigned char flags);
+    void* __thiscall NiTMapBase_ScalarDeletingDestructor_6(unsigned char flags);
 };
 
 void __cdecl NiFree(void* p);
@@ -501,7 +501,7 @@ extern int DAT_0109bc64;
 // Resets the vftable, removes all entries, frees pData, and deallocates this when flags has bit 0 set.
 // @fnv 0x00a63b60
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,unsigned int,TESForm *>::`scalar deleting destructor' | TESForm.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall FUN_00a63b60_Class::NiTMapBase_ScalarDeletingDestructor_2(unsigned char flags)
+void* __thiscall FUN_00a63b60_Class::NiTMapBase_ScalarDeletingDestructor_6(unsigned char flags)
 {
     vftable = &DAT_0109bc64;
     NiTMapBaseStub::RemoveAll();
@@ -527,7 +527,7 @@ struct FUN_00a63ba0_Class : public NiTMapBaseStub
     unsigned int padding;
     void* buffer;
 
-    void* __thiscall NiTFixedStringMap_ScalarDeletingDestructor_2(unsigned char flags);
+    void* __thiscall NiTFixedStringMap_ScalarDeletingDestructor_3(unsigned char flags);
 };
 
 extern char DAT_0109bd54;
@@ -536,7 +536,7 @@ void __cdecl _NiFree(void*);
 
 // @fnv 0x00a63ba0
 // name: inferred, medium confidence: NiTFixedStringMap::ScalarDeletingDestructor
-void* __thiscall FUN_00a63ba0_Class::NiTFixedStringMap_ScalarDeletingDestructor_2(unsigned char flags)
+void* __thiscall FUN_00a63ba0_Class::NiTFixedStringMap_ScalarDeletingDestructor_3(unsigned char flags)
 {
     vtable = &DAT_0109bd54;
     RemoveAll();
@@ -604,7 +604,7 @@ struct NiTFixedStringMap_NiAVObject___
 struct FUN_00a6ea00_Class : NiTFixedStringMap_NiAVObject___
 {
     void* m_pData;
-    void* __thiscall NiTMapBase_ScalarDeletingDestructor_3(unsigned char flag);
+    void* __thiscall NiTMapBase_ScalarDeletingDestructor_7(unsigned char flag);
 };
 
 extern int DAT_0109ca08;
@@ -614,7 +614,7 @@ void _NiFree(void* p);
 // Sets the vtable, clears the map, frees m_pData, and optionally deallocates this object.
 // @fnv 0x00a6ea00
 // pdb: NiTMapBase<DFALL<NiTMapItem<char const *,TESForm *> >,char const *,TESForm *>::`scalar deleting destructor' | TESForm.obj | fnv360_0822_retail, vtable, medium
-void* FUN_00a6ea00_Class::NiTMapBase_ScalarDeletingDestructor_3(unsigned char flag)
+void* FUN_00a6ea00_Class::NiTMapBase_ScalarDeletingDestructor_7(unsigned char flag)
 {
     *reinterpret_cast<int**>(this) = &DAT_0109ca08;
     RemoveAll();
@@ -2029,7 +2029,7 @@ struct IndexedObjects
     unsigned short count;
     unsigned short elementSize;
     unsigned short growth;
-    void __thiscall NiTArray_SetAt(unsigned int index, unsigned int* removed);
+    void __thiscall NiTArray_SetAt_4(unsigned int index, unsigned int* removed);
 };
 
 struct LinkedRecord
@@ -2068,7 +2068,7 @@ bool __thiscall ObjectRegistry::RemoveObject(unsigned int index, bool clearRefer
     object->Detach(1);
 
     unsigned int removed = 0;
-    indexedObjects.NiTArray_SetAt(index, &removed);
+    indexedObjects.NiTArray_SetAt_4(index, &removed);
 
     if (clearReferences)
     {
@@ -4555,7 +4555,7 @@ void NiSourceTexture::LoadBinary(TextureLoadStream& stream)
 class GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610 g_011f444c;
 char* __cdecl NiGetViewerString_2(char* pcText);
-char* __cdecl FUN_00a7d5e0(const char* pcPrefix, const char* pcText);
+char* __cdecl NiGetViewerString_12(const char* pcPrefix, const char* pcText);
 struct StrArr
 {
     void* vtable;
@@ -4607,7 +4607,7 @@ void FUN_00a60770_shell::GetFileStrings(StrArr* pkStrings)
     char* pcString = NiGetViewerString_2(*(char**)&g_011f444c);
     pkStrings->Add(pcString);
     const char* pcFile = m_pcFileName;
-    pcString = FUN_00a7d5e0("File:", pcFile);
+    pcString = NiGetViewerString_12("File:", pcFile);
     pkStrings->Add(pcString);
 }
 

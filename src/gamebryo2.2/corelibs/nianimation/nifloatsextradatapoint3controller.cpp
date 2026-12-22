@@ -99,8 +99,8 @@ struct Vec12 {
 
 extern void* g_011f3fc4;
 
-char* __cdecl NiGetViewerString_4(void* value);
-char* __cdecl NiGetViewerString_6(char const* name, int value);
+char* __cdecl _FUN_00a7d330(void* value);
+char* __cdecl NiGetViewerString_8(char const* name, int value);
 
 int* __fastcall InitTimeController(int*);
 extern int DAT_0109917c;
@@ -119,8 +119,8 @@ extern GlobalObjectO2_00a7b610 g_011f3f70;
 
 
 extern void* g_011f3fc4;
-char* __cdecl NiGetViewerString_4(void* value);
-char* __cdecl NiGetViewerString_6(char const* name, int value);
+char* __cdecl _FUN_00a7d330(void* value);
+char* __cdecl NiGetViewerString_8(char const* name, int value);
 
 
 void* __cdecl NiMemObject_OperatorNew(unsigned int);

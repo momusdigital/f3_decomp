@@ -771,7 +771,7 @@ struct FUN_00a38cb0_shell
 {
     void NiQuatTransform_GetViewerStrings(StrArr*);
 };
-extern char* NiGetViewerString_4(char*);
+extern char* _FUN_00a7d330(char*);
 extern char* g_011f3ee0_arg1;
 // @fnv 0x00a404b0
 // name: medium confidence, the symbol link and a separate reading agree
@@ -780,7 +780,7 @@ extern char* g_011f3ee0_arg1;
 void FUN_00a404b0_shell::NiTransformInterpolator_GetViewerStrings(void* pkStrings)
 {
     ((FUN_00a3cbf0_shell*)this)->NiKeyBasedInterpolator_GetViewerStrings((StrArr*)pkStrings);
-    char* pString = NiGetViewerString_4(g_011f3ee0_arg1);
+    char* pString = _FUN_00a7d330(g_011f3ee0_arg1);
     StrArr* pkArray = (StrArr*)pkStrings;
     unsigned int count = pkArray->m_usSize;
     unsigned int size = pkArray->m_usMaxSize;

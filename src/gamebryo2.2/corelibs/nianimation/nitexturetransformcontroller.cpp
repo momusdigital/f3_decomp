@@ -339,13 +339,13 @@ struct StrArr
     void SetAt(unsigned int, char*&);
 };
 void __stdcall NiTriShape_GetViewerStrings(StrArr*);
-char* __cdecl NiGetViewerString_4(const char*);
-// Ensures pkStrings has room, then stores the string returned by NiGetViewerString_4 at index m_0A.
+char* __cdecl _FUN_00a7d330(const char*);
+// Ensures pkStrings has room, then stores the string returned by _FUN_00a7d330 at index m_0A.
 // @fnv 0x00a46ac0
 void __stdcall FUN_00a46ac0(StrArr* pkStrings)
 {
     NiTriShape_GetViewerStrings(pkStrings);
-    char* pszString = NiGetViewerString_4(*(const char**)&g_011f3f20);
+    char* pszString = _FUN_00a7d330(*(const char**)&g_011f3f20);
     unsigned int uiIndex = pkStrings->m_0A;
     if (uiIndex >= pkStrings->m_08)
         pkStrings->SetSize(uiIndex + pkStrings->m_0E);

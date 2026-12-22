@@ -1766,7 +1766,7 @@ struct CacheOwner {
     int unkA4, unkA8;
     SweepArray<SweepEndpoint> axis[3];
     void hkp3AxisSweep_calcAabbCacheInternal(Blk* array, unsigned int a2);
-    void hkp3AxisSweep_calcAabbCache(ItemList* a1, unsigned int a2);
+    void hkp3AxisSweep_calcAabbCache_2(ItemList* a1, unsigned int a2);
 };
 
 // Fills a pool array with (item->m_14 << 4) + m_a0 per item, calls hkp3AxisSweep_calcAabbCacheInternal with it and a2, then restores the pool pointer and frees the array.
@@ -1889,7 +1889,7 @@ namespace f3m_009982c0
     };
 }
 
-void CacheOwner::hkp3AxisSweep_calcAabbCache(ItemList* a1, unsigned int a2)
+void CacheOwner::hkp3AxisSweep_calcAabbCache_2(ItemList* a1, unsigned int a2)
 {
     using namespace f3m_009982c0;
     const Array<const Collidable*>& overlappingCollidables = *reinterpret_cast<const Array<const Collidable*>*>(a1);

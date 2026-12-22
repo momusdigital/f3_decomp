@@ -107,16 +107,16 @@ struct Caller
     void NiSingleInterpController_GetViewerStrings(StrArr2*);
     void AppendString(StrArr2*);
 };
-char* __cdecl NiGetViewerString_4(const char*);
+char* __cdecl _FUN_00a7d330(const char*);
 extern const char* const g_011f5f14_arg1;
-// Appends the string returned by NiGetViewerString_4(g_011f5f14_arg1) to pkStrings, growing the array if it is full.
+// Appends the string returned by _FUN_00a7d330(g_011f5f14_arg1) to pkStrings, growing the array if it is full.
 // @fnv 0x00a990c0
 // pdb: NiBoolInterpController::GetViewerStrings | NiBoolInterpController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
 void Caller::AppendString(StrArr2* pkStrings)
 {
     NiSingleInterpController_GetViewerStrings(pkStrings);
-    char* psz = NiGetViewerString_4(g_011f5f14_arg1);
+    char* psz = _FUN_00a7d330(g_011f5f14_arg1);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiMax = pkStrings->m_usMax;
     if (uiSize >= uiMax)

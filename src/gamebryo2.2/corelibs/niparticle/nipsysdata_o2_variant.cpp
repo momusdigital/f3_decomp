@@ -411,8 +411,8 @@ struct StrArr
     }
 };
 char* __cdecl NiGetViewerString_2(const char*);
-char* __cdecl NiGetViewerString(const char*, void*);
-char* __cdecl NiGetViewerString_5(const char*, unsigned short);
+char* __cdecl NiGetViewerString_11(const char*, void*);
+char* __cdecl NiGetViewerString_7(const char*, unsigned short);
 extern const char* const g_01202680_arg1;
 extern const char DAT_010be340[];
 extern const char DAT_010be32c[];
@@ -463,10 +463,10 @@ void Source08::NiPSysData_GetViewerStrings(StrArr* strings)
 {
     NiParticlesData_GetViewerStrings(strings);
     strings->Add(NiGetViewerString_2(g_012685ec_arg1));
-    strings->Add(NiGetViewerString(DAT_010be340, ptr70));
-    strings->Add(NiGetViewerString(DAT_010be32c, ptr74));
-    strings->Add(NiGetViewerString_5(DAT_010be318, value78));
-    strings->Add(NiGetViewerString_5(DAT_010be304, value7a));
+    strings->Add(NiGetViewerString_11(DAT_010be340, ptr70));
+    strings->Add(NiGetViewerString_11(DAT_010be32c, ptr74));
+    strings->Add(NiGetViewerString_7(DAT_010be318, value78));
+    strings->Add(NiGetViewerString_7(DAT_010be304, value7a));
 }
 
 

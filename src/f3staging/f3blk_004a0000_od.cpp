@@ -308,7 +308,7 @@ struct Obj {
     unsigned int unka0;
     Sub unka4;
     int unkA8; int unkAc; int unkB0; int unkB4; int unkB8; unsigned int unkbc;
-    void TESForm_LoadForm(Rd* r);
+    void TESForm_LoadForm_2(Rd* r);
     void TESForm_SetInitialized(int a);
     void TESForm_LoadData_2(Rd* r, void* p, int n);
     bool BGSProjectile_Load(Rd* r);
@@ -321,7 +321,7 @@ bool Obj::BGSProjectile_Load(Rd* r)
     if (r->GetType() != 0x33)
         return false;
     this->Init();
-    TESForm_LoadForm(r);
+    TESForm_LoadForm_2(r);
     TESForm_SetInitialized(0);
     int type;
     while ((type = r->NextChunk()) != 0) {
@@ -474,7 +474,7 @@ struct Obj {
     unsigned char flags;
     unsigned char unk5b;
     unsigned int unique;
-    void TESForm_LoadForm(Rd* r);
+    void TESForm_LoadForm_2(Rd* r);
     bool BGSAddonNode_Load(Rd* r);
 };
 
@@ -484,7 +484,7 @@ bool Obj::BGSAddonNode_Load(Rd* r)
 {
     if (r->GetType() != 0x58)
         return false;
-    this->TESForm_LoadForm(r);
+    this->TESForm_LoadForm_2(r);
     int type;
     while ((type = r->NextChunk()) != 0) {
         switch (type) {

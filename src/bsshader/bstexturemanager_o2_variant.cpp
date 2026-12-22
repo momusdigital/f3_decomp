@@ -1133,7 +1133,7 @@ class RenderTargetManager
 
     RenderTexture* CreateRenderTarget(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight, int eFormat,
                                       int iUsage, unsigned int uiFlags, int a7, int a8, int a9, int a10);
-    RenderTexture* BSTextureManager_BorrowRenderedTexture_2(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight,
+    RenderTexture* BSTextureManager_BorrowRenderedTexture(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight,
                                 unsigned int uiFlags, int eFormat, int iUsage, int a7, int a8, int a9, int a10);
 };
 
@@ -1224,7 +1224,7 @@ class NativeManager1875
 
     RenderTexture* BSTextureManager_CreateRenderedTexture(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight, int eFormat,
                                       int iUsage, unsigned int uiFlags, int a7, int a8, int a9, int a10);
-    RenderTexture* BSTextureManager_BorrowRenderedTexture_2(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight,
+    RenderTexture* BSTextureManager_BorrowRenderedTexture(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight,
                                 unsigned int uiFlags, int eFormat, int iUsage, int a7, int a8, int a9, int a10);
 };
 RTEntry1875* RTList1875::FUN_00496910(RTNode1875*& position)
@@ -1272,7 +1272,7 @@ extern bool DAT_0116ef92;
 }
 // pdb: BSTextureManager::BorrowRenderedTexture | BSTextureManager.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: apRenderer, auiWidth, auiHeight, auFlags, aiD3DFormat, aiEDRAMFormat, aeType, aeMSAAType, apAliasTex, uiAliasOffset
-RenderTexture* RenderTargetManager::BSTextureManager_BorrowRenderedTexture_2(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight,
+RenderTexture* RenderTargetManager::BSTextureManager_BorrowRenderedTexture(NiRenderer* pkRenderer, unsigned int uiWidth, unsigned int uiHeight,
                                                  unsigned int uiFlags, int eFormat, int iUsage, int a7, int a8, int a9,
                                                  int a10)
 {

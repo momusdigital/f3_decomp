@@ -64,7 +64,7 @@ struct FUN_00a3cbf0_shell
 {
     void __thiscall FUN_00a3cbf0(StrArr*);
 };
-char* __cdecl NiGetViewerString_4(const char*);
+char* __cdecl _FUN_00a7d330(const char*);
 extern const char* _g_011f3e48;
 struct TargetHolder : FUN_00a3cbf0_shell
 {

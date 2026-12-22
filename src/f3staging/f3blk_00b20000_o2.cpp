@@ -188,25 +188,25 @@ class SettingArray
     unsigned short m_usESize;   // 0x0c
     unsigned short m_usGrowBy;  // 0x0e
 
-    void NiTArray_SetSize_4(unsigned int uiSize);
-    void NiTArray_SetAt_5(unsigned int uiIndex, const char* const& pItem);
+    void NiTArray_SetSize(unsigned int uiSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, const char* const& pItem);
 
     void Append(const char* const& pItem)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_4(uiIndex + m_usGrowBy);
-        NiTArray_SetAt_5(uiIndex, pItem);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, pItem);
     }
 };
 
 
-const char* __cdecl NiGetViewerString_3(unsigned int uiValue);
-const char* __cdecl NiGetViewerString_5(const char* pcName, int iValue);
+const char* __cdecl FUN_00847b50(unsigned int uiValue);
+const char* __cdecl NiGetViewerString_8(const char* pcName, int iValue);
 void* __cdecl FUN_00aabd00(unsigned int uiForm);
-const char* __cdecl NiGetViewerString_7(const char* pcName, void* pValue);
-const char* __cdecl NiGetViewerString_6(const char* pcName, void* pValue);
-const char* __cdecl NiGetViewerString(const char* pcName, int iValue);
+const char* __cdecl FUN_00847e70(const char* pcName, void* pValue);
+const char* __cdecl NiGetViewerString_11(const char* pcName, void* pValue);
+const char* __cdecl NiGetViewerString_3(const char* pcName, int iValue);
 const char* __cdecl NiBillboardNode_GetViewerString(const char* pcName, int iValue);
 
 class FUN_00b33320_shell
@@ -232,26 +232,26 @@ class FUN_00b33320_shell
 void FUN_00b33320_shell::PrecipitationShaderProperty_GetViewerStrings(SettingArray* pArray)
 {
     BSShaderProperty_GetViewerStrings(pArray);
-    pArray->Append(NiGetViewerString_3(DAT_0117637c));
-    pArray->Append(NiGetViewerString_5("iParticleCount", m_iParticleCount));
+    pArray->Append(FUN_00847b50(DAT_0117637c));
+    pArray->Append(NiGetViewerString_8("iParticleCount", m_iParticleCount));
     if (m_uiTextureForm)
     {
         void* pName = FUN_00aabd00(m_uiTextureForm);
         char* pValue;
         if (pName)
         {
-            pValue = (char*)NiGetViewerString_7("base texture", pName);
+            pValue = (char*)FUN_00847e70("base texture", pName);
             pArray->Append(pValue);
         }
         else
         {
             pName = (void*)m_uiTextureForm;
-            pValue = (char*)NiGetViewerString_6("base texture", pName);
+            pValue = (char*)NiGetViewerString_11("base texture", pName);
             pArray->Append(pValue);
         }
     }
     if (!((TVtblFn)m_ppVtbl[0xcc / 4])(this))
-        pArray->Append(NiGetViewerString("clamp", 1));
+        pArray->Append(NiGetViewerString_3("clamp", 1));
     pArray->Append(NiBillboardNode_GetViewerString("billboard mode", m_iBillboardMode));
 }
 }   // namespace f3m_00b33320
@@ -808,7 +808,7 @@ struct ISParamArr
     ISParam** m_pBase;
     int unk08;
     int unk0c;
-    void NiTArray_SetAt_5(unsigned int index, ISParam* const& item);
+    void NiTArray_SetAt_4(unsigned int index, ISParam* const& item);
 };
 struct ISTexArr
 {
@@ -816,7 +816,7 @@ struct ISTexArr
     FUN_00b22590** m_pBase;
     int unk08;
     int unk0c;
-    void NiTArray_SetAt_5(unsigned int index, FUN_00b22590* const& item);
+    void NiTArray_SetAt_4(unsigned int index, FUN_00b22590* const& item);
 };
 
 struct FUN_00b22630
@@ -846,22 +846,22 @@ FUN_00b3b600::~FUN_00b3b600()
     if (m_params.m_pBase[0])
     {
         delete m_params.m_pBase[0];
-        m_params.NiTArray_SetAt_5(0, 0);
+        m_params.NiTArray_SetAt_4(0, 0);
     }
     if (m_textures.m_pBase[3])
     {
         delete m_textures.m_pBase[3];
-        m_textures.NiTArray_SetAt_5(3, 0);
+        m_textures.NiTArray_SetAt_4(3, 0);
     }
     if (m_textures.m_pBase[4])
     {
         delete m_textures.m_pBase[4];
-        m_textures.NiTArray_SetAt_5(4, 0);
+        m_textures.NiTArray_SetAt_4(4, 0);
     }
     if (m_textures.m_pBase[2])
     {
         delete m_textures.m_pBase[2];
-        m_textures.NiTArray_SetAt_5(2, 0);
+        m_textures.NiTArray_SetAt_4(2, 0);
     }
 }
 
@@ -876,12 +876,12 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
 struct RTTI { const char* name; const RTTI* base; };
@@ -944,9 +944,9 @@ __forceinline SourceTexture* CastSourceTexture(Texture* texture) {
 }
 extern const char* DAT_01176558;
 extern const char DAT_00ea08f4[],DAT_00ea08e4[],DAT_00ea08d4[],DAT_00ea08cc[],DAT_00ea08c4[];
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 void* FUN_00847dd0(const char*,float);
-void* NiGetViewerString_7(const char*,const char*);
+void* FUN_00847e70(const char*,const char*);
 struct TintEffect {
     unsigned int unk00;
     unsigned int unk04;
@@ -982,7 +982,7 @@ struct TintEffect {
 // pdb params: apStrings
 void TintEffect::TileShaderProperty_GetViewerStrings(NameArray* names) {
     BSShaderProperty_GetViewerStrings(names);
-    void* handle=NiGetViewerString_3(DAT_01176558);
+    void* handle=FUN_00847b50(DAT_01176558);
     names->Append(handle);
     handle=FUN_00847dd0(DAT_00ea08f4,tintRed); names->Append(handle);
     handle=FUN_00847dd0(DAT_00ea08e4,tintGreen); names->Append(handle);
@@ -990,7 +990,7 @@ void TintEffect::TileShaderProperty_GetViewerStrings(NameArray* names) {
     handle=FUN_00847dd0(DAT_00ea08cc,alpha); names->Append(handle);
     SourceTexture* source=CastSourceTexture(texture);
     if(source) {
-        handle=NiGetViewerString_7(DAT_00ea08c4,source->GetFileName());
+        handle=FUN_00847e70(DAT_00ea08c4,source->GetFileName());
         names->Append(handle);
     }
 }
@@ -1639,20 +1639,20 @@ FUN_00b2ab40::FUN_00b2ab40() {
 // @f3 0x00b2a1a0
 extern const char* DAT_011761b8;
 namespace f3m_00b2a1a0 {
-char* __cdecl NiGetViewerString_3(const char* label);
+char* __cdecl FUN_00847b50(const char* label);
 
 class ViewerStrings
 {
 public:
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, char* const& value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            NiTArray_SetSize_4(growBy + index);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(growBy + index);
+        NiTArray_SetAt_4(index, value);
     }
 
     void** table;
@@ -1672,27 +1672,27 @@ public:
 void Owner::ParticleShaderProperty_GetViewerStrings(ViewerStrings* strings)
 {
     BSShaderProperty_GetViewerStrings(strings);
-    strings->Add(NiGetViewerString_3(DAT_011761b8));
+    strings->Add(FUN_00847b50(DAT_011761b8));
 }
 }   // namespace f3m_00b2a1a0
 
 // @f3 0x00b2ac80
 extern const char* DAT_011761d0;
 namespace f3m_00b2ac80 {
-char* __cdecl NiGetViewerString_3(const char* label);
+char* __cdecl FUN_00847b50(const char* label);
 
 class ViewerStrings
 {
 public:
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, char* const& value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            NiTArray_SetSize_4(growBy + index);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(growBy + index);
+        NiTArray_SetAt_4(index, value);
     }
 
     void** table;
@@ -1712,27 +1712,27 @@ public:
 void Owner::FUN_00b2ac80(ViewerStrings* strings)
 {
     BSShaderPPLightingProperty_GetViewerStrings(strings);
-    strings->Add(NiGetViewerString_3(DAT_011761d0));
+    strings->Add(FUN_00847b50(DAT_011761d0));
 }
 }   // namespace f3m_00b2ac80
 
 // @f3 0x00b36640
 extern const char* DAT_01176338;
 namespace f3m_00b36640 {
-char* __cdecl NiGetViewerString_3(const char* label);
+char* __cdecl FUN_00847b50(const char* label);
 
 class ViewerStrings
 {
 public:
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, char* const& value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            NiTArray_SetSize_4(growBy + index);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(growBy + index);
+        NiTArray_SetAt_4(index, value);
     }
 
     void** table;
@@ -1752,27 +1752,27 @@ public:
 void Owner::GeometryDecalShaderProperty_GetViewerStrings(ViewerStrings* strings)
 {
     BSShaderLightingProperty_GetViewerStrings(strings);
-    strings->Add(NiGetViewerString_3(DAT_01176338));
+    strings->Add(FUN_00847b50(DAT_01176338));
 }
 }   // namespace f3m_00b36640
 
 // @f3 0x00b37f90
 extern const char* DAT_01176530;
 namespace f3m_00b37f90 {
-char* __cdecl NiGetViewerString_3(const char* label);
+char* __cdecl FUN_00847b50(const char* label);
 
 class ViewerStrings
 {
 public:
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, char* const& value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            NiTArray_SetSize_4(growBy + index);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(growBy + index);
+        NiTArray_SetAt_4(index, value);
     }
 
     void** table;
@@ -1792,27 +1792,27 @@ public:
 void Owner::FUN_00b37f90(ViewerStrings* strings)
 {
     BSShaderPPLightingProperty_GetViewerStrings(strings);
-    strings->Add(NiGetViewerString_3(DAT_01176530));
+    strings->Add(FUN_00847b50(DAT_01176530));
 }
 }   // namespace f3m_00b37f90
 
 // @f3 0x00b39500
 extern const char* DAT_0116fde4;
 namespace f3m_00b39500 {
-char* __cdecl NiGetViewerString_3(const char* label);
+char* __cdecl FUN_00847b50(const char* label);
 
 class ViewerStrings
 {
 public:
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, char* const& value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            NiTArray_SetSize_4(growBy + index);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(growBy + index);
+        NiTArray_SetAt_4(index, value);
     }
 
     void** table;
@@ -1832,7 +1832,7 @@ public:
 void Owner::FUN_00b39500(ViewerStrings* strings)
 {
     BSShaderProperty_GetViewerStrings(strings);
-    strings->Add(NiGetViewerString_3(DAT_0116fde4));
+    strings->Add(FUN_00847b50(DAT_0116fde4));
 }
 }   // namespace f3m_00b39500
 

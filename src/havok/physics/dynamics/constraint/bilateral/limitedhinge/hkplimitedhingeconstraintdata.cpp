@@ -201,10 +201,10 @@ struct hkTransformD4FE
     }
 };
 
-class __declspec(align(16)) InitHkClass_hkBitField_4
+class __declspec(align(16)) InitHkClass_hkBitField_15
 {
   public:
-    InitHkClass_hkBitField_4() throw();
+    InitHkClass_hkBitField_15() throw();
 
     unsigned short m_transformsType;
     unsigned short unk02;

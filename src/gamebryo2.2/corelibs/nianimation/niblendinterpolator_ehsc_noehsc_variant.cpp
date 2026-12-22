@@ -33,7 +33,7 @@ struct S_00a370b0_Class
     float m_fTrailingValue;
 
     void NiInterpolator_Constructor();
-    S_00a370b0_Class* NiBlendInterpolator_Constructor(bool bFlags, float fWeightThreshold, unsigned char volatile ucArraySize);
+    S_00a370b0_Class* NiBlendInterpolator_Constructor_2(bool bFlags, float fWeightThreshold, unsigned char volatile ucArraySize);
 };
 
 struct S_00a370b0_Allocator
@@ -64,7 +64,7 @@ struct BlendItem
 // @fnv 0x00a370b0
 // pdb: NiBlendInterpolator::NiBlendInterpolator | NiBlendInterpolator.obj | fnv360_0822_retail, call_seq, high
 // pdb params: bManagerControlled, fWeightThreshold, ucArraySize
-S_00a370b0_Class* __thiscall S_00a370b0_Class::NiBlendInterpolator_Constructor(bool bFlags, float fWeightThreshold,
+S_00a370b0_Class* __thiscall S_00a370b0_Class::NiBlendInterpolator_Constructor_2(bool bFlags, float fWeightThreshold,
                                                             unsigned char volatile ucArraySize)
 {
     unsigned int nCount;

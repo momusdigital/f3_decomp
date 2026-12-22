@@ -730,7 +730,7 @@ class FUN_00d4ce10 : public hkpWorldObjectD4D0
 
     FUN_00d4ce10(const hkpShapeD4D0* pkShape, const hkTransformD4D0& kTransform,
                  hkUint32 uiCollisionFilterInfo) throw();
-    hkpWorldObjectD4D0* InitHkClass_hkBridgeAtoms_3() const throw();
+    hkpWorldObjectD4D0* InitHkClass_hkBridgeAtoms_9() const throw();
 };
 
 typedef char fnv_check_d4d0d0[(sizeof(FUN_00d4ce10) == 0x170) ? 1 : -1];

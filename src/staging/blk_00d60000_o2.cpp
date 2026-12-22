@@ -1627,7 +1627,7 @@ class hkOstreamD734
 
     void FUN_00cb1600(void* pvBuffer, int iSize) throw();
     void FUN_00cc00e0() throw();
-    hkOstreamD734& hkOstream_OperatorShiftLeft_2(const char* pcString) throw();
+    hkOstreamD734& hkOstream_OperatorShiftLeft_3(const char* pcString) throw();
     hkOstreamD734& WriteInt(int i) throw();
 
     hkOstreamD734(void* pvBuffer, int iSize)
@@ -1669,28 +1669,28 @@ void hkpTransformCollapseUtilResultsD734::hkpTransformCollapseUtil_Results_repor
     {
         unsigned int auiBuf[128];
         hkOstreamD734 kStream(auiBuf, sizeof(auiBuf));
-        kStream.hkOstream_OperatorShiftLeft_2("Number of collapsed shapes :").WriteInt(m_iFirstResult);
+        kStream.hkOstream_OperatorShiftLeft_3("Number of collapsed shapes :").WriteInt(m_iFirstResult);
         DAT_01268360->message(0, -1, (const char*)auiBuf,
                               ".\\Collide\\ShapeUtils\\CollapseTransform\\hkpTransformCollapseUtil.cpp", 57);
     }
     {
         unsigned int auiBuf[128];
         hkOstreamD734 kStream(auiBuf, sizeof(auiBuf));
-        kStream.hkOstream_OperatorShiftLeft_2("Number of identity transforms removed : ").WriteInt(m_iSecondResult);
+        kStream.hkOstream_OperatorShiftLeft_3("Number of identity transforms removed : ").WriteInt(m_iSecondResult);
         DAT_01268360->message(0, -1, (const char*)auiBuf,
                               ".\\Collide\\ShapeUtils\\CollapseTransform\\hkpTransformCollapseUtil.cpp", 58);
     }
     {
         unsigned int auiBuf[128];
         hkOstreamD734 kStream(auiBuf, sizeof(auiBuf));
-        kStream.hkOstream_OperatorShiftLeft_2("Number of specialized transform shapes : ").WriteInt(m_iThirdResult);
+        kStream.hkOstream_OperatorShiftLeft_3("Number of specialized transform shapes : ").WriteInt(m_iThirdResult);
         DAT_01268360->message(0, -1, (const char*)auiBuf,
                               ".\\Collide\\ShapeUtils\\CollapseTransform\\hkpTransformCollapseUtil.cpp", 59);
     }
     {
         unsigned int auiBuf[128];
         hkOstreamD734 kStream(auiBuf, sizeof(auiBuf));
-        kStream.hkOstream_OperatorShiftLeft_2("Number of propagated transforms to lists : ").WriteInt(m_iFourthResult);
+        kStream.hkOstream_OperatorShiftLeft_3("Number of propagated transforms to lists : ").WriteInt(m_iFourthResult);
         DAT_01268360->message(0, -1, (const char*)auiBuf,
                               ".\\Collide\\ShapeUtils\\CollapseTransform\\hkpTransformCollapseUtil.cpp", 60);
     }
@@ -1844,7 +1844,7 @@ struct FUN_00d61a50_cls
     int m_iElementCount;
     int m_iCapacityState;
 
-    int* InitHkClass_hkListShape(int value);
+    int* InitHkClass_hkListShape_14(int value);
 };
 
 namespace fnvc_adapt {
@@ -2544,7 +2544,7 @@ class UpperCaseBufferD618 : public hkStringBufD618
     {
         return m_iElementCount - 1;
     }
-    void InitHkClass_hkConvexTransformShape();
+    void InitHkClass_hkConvexTransformShape_14();
 };
 
 extern "C" __m128 _mm_load_ps(const float*);

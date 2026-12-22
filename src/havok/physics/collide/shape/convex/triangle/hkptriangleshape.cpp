@@ -54,7 +54,7 @@ extern "C" __m128 _mm_load_ps(const float*);
 
 struct SimdVector {
     union { __m128 value; float component[4]; };
-    void hkVector4_setTransformedPos_3(const void* transform, const SimdVector& vertex);
+    void hkVector4_setTransformedPos_2(const void* transform, const SimdVector& vertex);
     __forceinline void lower(const SimdVector& a, const SimdVector& b) { value = _mm_min_ps(a.value, b.value); }
     __forceinline void upper(const SimdVector& a, const SimdVector& b) { value = _mm_max_ps(a.value, b.value); }
     __forceinline void sum(const SimdVector& a, const SimdVector& b) { value = _mm_add_ps(a.value, b.value); }

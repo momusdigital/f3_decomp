@@ -728,7 +728,7 @@ struct ChildX {
     InfoBlock* m_28;
 };
 int __cdecl FUN_00a27c00(int a, int b, int c, int d, void* e);
-int __cdecl hkLs_areVelocitiesOk_3(float f, Entry* entry, void* out, int a, int b);
+int __cdecl FUN_0098ce40(float f, Entry* entry, void* out, int a, int b);
 void __cdecl hkArrayUtil__reserveMore(Vec* vec, unsigned int elemSize);
 
 // pdb: hkLs_toiCheckFinalValidityOfCriticalConstraints | hkpContinuousSimulation.obj | tesv_win, call_gap, low
@@ -743,7 +743,7 @@ unsigned char* __cdecl CollectMatchingEntries(unsigned char* pResult, SrcA* pSrc
             Entry* e = (Entry*)((char*)pVec->m_00 + iOffset);
             if (e->m_00->m_1c == 4) {
                 int r = FUN_00a27c00(pSrc->m_04, e->m_04, pSrc->m_0c, 0x100, auiBuffer);
-                int ret = hkLs_areVelocitiesOk_3(pSrc->m_00->m_08, e, auiBuffer, r, a4);
+                int ret = FUN_0098ce40(pSrc->m_00->m_08, e, auiBuffer, r, a4);
                 if (ret >= 0) {
                     if (dst == 0) {
                         *pResult = 0;

@@ -1143,11 +1143,11 @@ template <class T> struct LinkGroupArray
     void* vtable;
     LinkGroup<T>** data;
     unsigned short capacity, size, used, growBy;
-    void NiTArray_SetSize_2(unsigned int);
+    void NiTArray_SetSize(unsigned int);
     __forceinline void SetAt(unsigned int index, LinkGroup<T>* const& group)
     {
         if (index >= capacity)
-            NiTArray_SetSize_2(index + growBy);
+            NiTArray_SetSize(index + growBy);
         if (index >= size)
         {
             size = (unsigned short)(index + 1);
@@ -1739,18 +1739,18 @@ struct A54440Array
     unsigned short count;
     unsigned short elementSize;
     unsigned short growBy;
-    void NiTArray_SetSize_2(unsigned int);
-    void NiTArray_SetAt(unsigned int, void* const*);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, void* const*);
     void SetCloneGroup(unsigned int index, void* const& ptr)
     {
         if (index >= capacity)
-            NiTArray_SetSize_2(index + growBy);
-        NiTArray_SetAt(index, &ptr);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, &ptr);
     }
     __forceinline void SetAtGrow(unsigned int index, void* value)
     {
         if (index >= capacity)
-            NiTArray_SetSize_2(index + growBy);
+            NiTArray_SetSize(index + growBy);
         if (index >= count)
         {
             count = (unsigned short)(index + 1);
@@ -1852,7 +1852,7 @@ static __forceinline bool A54440Lookup(A54440Hash* hash, void* key, void*& repla
     return false;
 }
 
-__declspec(noinline) void A54440Array::NiTArray_SetAt(unsigned int index, void* const* pvalue)
+__declspec(noinline) void A54440Array::NiTArray_SetAt_4(unsigned int index, void* const* pvalue)
 {
     void* value = *pvalue;
     if (index >= count)

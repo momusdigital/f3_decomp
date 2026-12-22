@@ -88,7 +88,7 @@ struct hkOstreamCD0D
     char* m_pString;
     int m_uiLogicalSize;
     void FUN_00cc00e0() throw();
-    hkOstreamCD0D& hkOstream_OperatorShiftLeft_2(const char* pcString) throw();
+    hkOstreamCD0D& hkOstream_OperatorShiftLeft_3(const char* pcString) throw();
     hkOstreamCD0D& WriteInt(int iValue) throw();
 };
 struct hkVisualDebuggerCD0D : hkVisualDebugger
@@ -255,7 +255,7 @@ struct FUN_00cc00e0
 struct FUN_00cb1600 : FUN_00cc00e0
 {
     FUN_00cb1600(void*, int);
-    void hkOstream_OperatorShiftLeft_2(const char*);
+    void hkOstream_OperatorShiftLeft_3(const char*);
 };
 struct ClientProcess
 {

@@ -129,7 +129,7 @@ struct Sub18_cls
     int unk04;
     int unk08;
     int unk0c;
-    void NiTArray_SetAt(int a1, Node_cls** out);
+    void NiTArray_SetAt_4(int a1, Node_cls** out);
 };
 
 struct FUN_00c04aa0_cls
@@ -175,7 +175,7 @@ void FUN_00c04aa0_cls::InitNode(Ctx_cls* apCtx, int aiArg)
     node->ImageSpaceShaderParam_SetPixelConstant(0, m_58, 0.0f, 0.0f, 0.0f);
     {
         Node_cls* pNodeRef = node;
-        m_18.NiTArray_SetAt(0, &pNodeRef);
+        m_18.NiTArray_SetAt_4(0, &pNodeRef);
     }
     SetArrayEntry(0, 1, 2, 0, 1);
     int iValue = apCtx->m_08->m_d4;

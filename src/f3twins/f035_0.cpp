@@ -91,9 +91,9 @@ void* C_008e8b10::bhkCachingShapePhantom_ScalarDeletingDestructor(unsigned char 
     return this;
 }
 
-struct C_00945050 { void* bhkPoseArray_ScalarDeletingDestructor(unsigned char f); };
+struct C_00945050 { void* bhkPoseArray_ScalarDeletingDestructor_2(unsigned char f); };
 // name: inferred, medium confidence: bhkPoseArray::ScalarDeletingDestructor
-void* C_00945050::bhkPoseArray_ScalarDeletingDestructor(unsigned char f)
+void* C_00945050::bhkPoseArray_ScalarDeletingDestructor_2(unsigned char f)
 {
     FUN_00944de0(this);
     if (f & 1) FUN_0089ec10(this, 24);

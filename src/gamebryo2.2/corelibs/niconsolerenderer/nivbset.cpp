@@ -19,7 +19,7 @@ struct NiVBSetBlockArray
 {
     unsigned int _00;
     NiVBBlock** m_pData;
-    void NiTArray_RemoveAt(unsigned int);
+    void NiTArray_RemoveAt_2(unsigned int);
 };
 
 struct NiVBSet
@@ -51,7 +51,7 @@ void NiVBSet::NiVBSet_FreeChip(unsigned int uiArrayIndex, unsigned int uiChipInd
     RemoveNode(pkVBBlock);
     if (pkVBBlock->m_uiValue28 == pkVBBlock->m_uiSize)
     {
-        m_kBlockArray.NiTArray_RemoveAt(uiArrayIndex);
+        m_kBlockArray.NiTArray_RemoveAt_2(uiArrayIndex);
         NiVBSet_FreeBlock(pkVBBlock);
     }
     else
@@ -241,7 +241,7 @@ struct VBArray
 {
     unsigned int m_uiCount;
     VBLayout** m_pData;
-    void NiTArray_SetAt(unsigned int, VBLayout**);
+    void NiTArray_SetAt_4(unsigned int, VBLayout**);
 };
 struct VBLayout
 {
@@ -294,7 +294,7 @@ unsigned int __fastcall NiVBBlock_FreeChip(NiVBBlock* object, void*, unsigned in
         pLayout->m_uiValue24 = pLayout->m_uiSize - pLayout->m_uiValue20;
         pLayout->m_uiValue28 += result;
         VBLayout* removed = 0;
-        pLayout->m_kBlockArray.NiTArray_SetAt(index, &removed);
+        pLayout->m_kBlockArray.NiTArray_SetAt_4(index, &removed);
         block->m_pkPrev = 0;
         block->m_pkNext = g_pkFreeList;
         if (g_pkFreeList)

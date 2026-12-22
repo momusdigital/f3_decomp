@@ -1630,7 +1630,7 @@ struct M_004b4500 : FUN_004b4600_Class
             inverse.FUN_004b4600();
         return inverse;
     }
-    NiPoint3 NiMatrix3_OperatorMultiply_3(const NiPoint3* p)
+    NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3* p)
     {
         NiPoint3 result;
         result.x = m00 * p->x + m01 * p->y + m02 * p->z;
@@ -1660,7 +1660,7 @@ unsigned char BoxInput::BSOcclusionPlane_TestIntersection(const SphereInput* sph
 {
     float halfA;
     M_004b4500 rotationB = rotation.Inverse();
-    NiPoint3 point7 = rotationB.NiMatrix3_OperatorMultiply_3(&(*sphere - center));
+    NiPoint3 point7 = rotationB.NiMatrix3_OperatorMultiply_2(&(*sphere - center));
     NiPoint3 bound;
     float radius6;
     {
@@ -6043,10 +6043,10 @@ struct Array {
         }
     }
 
-    void hkArray_insertAt(int index, const Record* records, int count);
+    void hkArray_insertAt_3(int index, const Record* records, int count);
 };
 
-void Array::hkArray_insertAt(int index, const Record* records, int count) {
+void Array::hkArray_insertAt_3(int index, const Record* records, int count) {
     int newSize = size + count;
     int tailCount = size - index;
     Reserve(newSize);
@@ -6295,12 +6295,12 @@ extern const char DAT_00e0f6e0[];
 namespace f3m_00a9db40 {
 namespace da9db40 {
 int __cdecl Setting_GetType(const char* name);
-char* __cdecl NiGetViewerString(const char* label, bool value);
-char* __cdecl NiGetViewerString_2(const char* label, unsigned char value);
-char* __cdecl NiGetViewerString_5(const char* label, int value);
-char* __cdecl NiGetViewerString_9(const char* label, unsigned int value);
+char* __cdecl NiGetViewerString_3(const char* label, bool value);
+char* __cdecl NiGetViewerString_4(const char* label, unsigned char value);
+char* __cdecl NiGetViewerString_8(const char* label, int value);
+char* __cdecl FUN_00847d80(const char* label, unsigned int value);
 char* __cdecl FUN_00847dd0(const char* label, float value);
-char* __cdecl NiGetViewerString_7(const char* label, const char* value);
+char* __cdecl FUN_00847e70(const char* label, const char* value);
 
 struct StringArray {
     void* vtable;
@@ -6309,13 +6309,13 @@ struct StringArray {
     unsigned short size;
     unsigned short used;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int newSize);
-    void NiTArray_SetAt_5(unsigned int index, char* const& item);
+    void NiTArray_SetSize(unsigned int newSize);
+    void NiTArray_SetAt_4(unsigned int index, char* const& item);
     unsigned int NiTArray_Add(char* const& item);
     __forceinline void Append(char* const& item) {
         unsigned int index = size;
-        if (index >= capacity) NiTArray_SetSize_4(index + growBy);
-        NiTArray_SetAt_5(index, item);
+        if (index >= capacity) NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, item);
     }
 };
 
@@ -6343,13 +6343,13 @@ void Setting::Setting_GetViewerStrings(StringArray* out)
     char* text;
     switch (Setting_GetType(name)) {
     case 0:
-        out->NiTArray_Add(text = NiGetViewerString(buffer, value.b));
+        out->NiTArray_Add(text = NiGetViewerString_3(buffer, value.b));
         return;
     case 1:
     case 2:
-        out->NiTArray_Add(text = NiGetViewerString_2(buffer, value.c));
+        out->NiTArray_Add(text = NiGetViewerString_4(buffer, value.c));
     case 3:
-        text = NiGetViewerString_5(buffer, value.i);
+        text = NiGetViewerString_8(buffer, value.i);
         out->Append(text);
         return;
     case 5:
@@ -6357,11 +6357,11 @@ void Setting::Setting_GetViewerStrings(StringArray* out)
         return;
     case 6: {
         const char* str = value.s;
-        out->NiTArray_Add(text = NiGetViewerString_7(buffer, str));
+        out->NiTArray_Add(text = FUN_00847e70(buffer, str));
         }
         return;
     default:
-        text = NiGetViewerString_9(buffer, value.u);
+        text = FUN_00847d80(buffer, value.u);
         break;
     }
     out->Append(text);

@@ -36,8 +36,8 @@ struct A78 : Arr { ~A78() { vptr=&DAT_00dffe50; if(data) { DAT_00dffe50.release(
 struct A98 : Arr { ~A98() { vptr=&DAT_00dffe50; if(data) { DAT_00dffe50.release(this,data); data=0; capacity=0; count=0; } } };
 struct Ae4 : Arr { ~Ae4() { vptr=&DAT_00dffe50; if(data) { DAT_00dffe50.release(this,data); data=0; capacity=0; count=0; } } };
 struct Af4 : Arr { ~Af4() { vptr=&DAT_00dffec0; if(data) { DAT_00dffec0.release(this,data); data=0; capacity=0; count=0; } } };
-struct A88 { int unk00,unk04,unk08,unk0c; void FUN_005b8f90(); ~A88(){ FUN_005b8f90(); } };
-struct Ad0 : Arr { void BSSimpleArray__DestructItems_2(void*,unsigned int); ~Ad0() { vptr=&DAT_00e008c4; if(data) { BSSimpleArray__DestructItems_2(data,count); vptr->release(this,data); data=0; capacity=0; count=0; } } };
+struct A88 { int unk00,unk04,unk08,unk0c; void NiTMap_Destructor_24(); ~A88(){ NiTMap_Destructor_24(); } };
+struct Ad0 : Arr { void BSSimpleArray__DestructItems(void*,unsigned int); ~Ad0() { vptr=&DAT_00e008c4; if(data) { BSSimpleArray__DestructItems(data,count); vptr->release(this,data); data=0; capacity=0; count=0; } } };
 struct Aux { int unka8,unkac,unkb0,unkb4,unkb8,unkbc,unkc0,unkc4,unkc8,unkcc; void FUN_005c3620(); };
 struct Obj { virtual void destroy(bool); void FUN_005d89b0(void*); };
 struct Owner : Base, Side, Ref {

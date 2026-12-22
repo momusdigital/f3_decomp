@@ -3,7 +3,7 @@
 // ---- family f453
 
 struct Item_00b5b380 { virtual ~Item_00b5b380(); };
-struct Lst_00b5b380 { int q; void NiTArray_SetAt_5(int, void*); };
+struct Lst_00b5b380 { int q; void NiTArray_SetAt_4(int, void*); };
 struct Mem_00b5b380 { int a; int ImageSpaceTexture_GetTexture(); void* ImageSpaceTexture_GetRenderedTexture(); void ImageSpaceTexture_ClearTexture(); ~Mem_00b5b380(); };
 struct Gl_00b5b380 { void BSTextureManager_ReturnRenderedTexture(void*); };
 extern Gl_00b5b380* DAT_0116ef98;
@@ -16,7 +16,7 @@ Der_00b5b380::~Der_00b5b380()
     if (*pp) {
         delete *pp;
         Item_00b5b380* tmp = 0;
-        l.NiTArray_SetAt_5(0, &tmp);
+        l.NiTArray_SetAt_4(0, &tmp);
     }
     if (m.ImageSpaceTexture_GetTexture()) {
         Gl_00b5b380* g = DAT_0116ef98;

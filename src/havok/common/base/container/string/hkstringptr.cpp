@@ -74,13 +74,13 @@ struct SinkOwner
     virtual void v0();
     void* unk04;
     WriterCC0* writer;
-    SinkOwner* hkOstream_OperatorShiftLeft_2(const char* text);
+    SinkOwner* hkOstream_OperatorShiftLeft_3(const char* text);
 };
 
 // @fnv 0x00cc01c0
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkOstream::operator<< | hkOStream.obj | tesv_win, hash, low
-SinkOwner* SinkOwner::hkOstream_OperatorShiftLeft_2(const char* text)
+SinkOwner* SinkOwner::hkOstream_OperatorShiftLeft_3(const char* text)
 {
     FUN_00cc0080(writer, text);
     return this;
@@ -98,14 +98,14 @@ extern "C"
 // Copies up to n2 characters from p1 into a new null-terminated buffer allocated from p3 and returns it.
 // @f3 0x00923680
 // name: medium confidence, the symbol link and a separate reading agree
-// 0x00923680, 76 bytes, demanded symbol fnv_00cb11b0::strNdup(void*, int, void*).
+// 0x00923680, 76 bytes, demanded symbol fnv_00cb11b0::strNdup_2(void*, int, void*).
 // Copy of the source into a thread-local heap buffer, truncated to the second argument.
 void __cdecl FUN_009233d0(void* destination, const void* source, int length);
 
-void* __cdecl strNdup(void* apSource, int anMaxLen, void* apAllocator);
-namespace fnv_00cb11b0 { void* __cdecl strNdup(void* apSource, int anMaxLen, void* apAllocator); }
+void* __cdecl strNdup_2(void* apSource, int anMaxLen, void* apAllocator);
+namespace fnv_00cb11b0 { void* __cdecl strNdup_2(void* apSource, int anMaxLen, void* apAllocator); }
 // pdb: strNdup | hkStringPtr.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
-void* __cdecl ::fnv_00cb11b0::strNdup(void* apSource, int anMaxLen, void* apAllocator)
+void* __cdecl ::fnv_00cb11b0::strNdup_2(void* apSource, int anMaxLen, void* apAllocator)
 {
     int length = (int)hkString_strLen_2(static_cast<const char*>(apSource));
     if (length > anMaxLen)

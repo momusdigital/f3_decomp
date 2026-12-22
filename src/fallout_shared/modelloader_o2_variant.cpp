@@ -12,11 +12,11 @@ struct PlaceHolder
 {
     char _pad[0x24];
     char* m_h;
-    void NiFixedString_OperatorAssign(char*&);
+    void NiFixedString_OperatorAssign_2(char*&);
 };
 // @fnv 0x00e81c60
 // name: inferred, medium confidence: NiFixedString::operator=
-void PlaceHolder::NiFixedString_OperatorAssign(char*& kHandle)
+void PlaceHolder::NiFixedString_OperatorAssign_2(char*& kHandle)
 {
     char* pkSrc = kHandle;
     if (m_h != pkSrc)

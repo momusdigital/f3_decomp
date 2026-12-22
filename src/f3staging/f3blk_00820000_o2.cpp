@@ -136,15 +136,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void NiGeometry_GetViewerStrings(NameArray*);
     void FUN_0083f8e0(NameArray*);
@@ -153,7 +153,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_0083f8e0(NameArray* names) {
     NiGeometry_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_0108f448);
+    void* value=FUN_00847b50(DAT_0108f448);
     names->Append(value);
 }
 }
@@ -171,15 +171,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void FUN_00855450(NameArray*);
     void NiTriShape_GetViewerStrings(NameArray*);
@@ -188,7 +188,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::NiTriShape_GetViewerStrings(NameArray* names) {
     FUN_00855450(names);
-    void* value=NiGetViewerString_3(DAT_0108f440);
+    void* value=FUN_00847b50(DAT_0108f440);
     names->Append(value);
 }
 }
@@ -206,15 +206,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void FUN_00855450(NameArray*);
     void FUN_0083c250(NameArray*);
@@ -223,7 +223,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_0083c250(NameArray* names) {
     FUN_00855450(names);
-    void* value=NiGetViewerString_3(DAT_0108f414);
+    void* value=FUN_00847b50(DAT_0108f414);
     names->Append(value);
 }
 }
@@ -742,9 +742,9 @@ struct Ref {
     ~Ref() throw() { if(value && !InterlockedDecrement(&value->references)) value->Dispose(); }
 };
 struct ObjectArray { int unk00; Object** data; unsigned int size; unsigned int used, count;
- void NiTLargeArray_SetAt(unsigned int i,const Ref& value) throw();
+ void NiTLargeArray_SetAt_3(unsigned int i,const Ref& value) throw();
 };
-void ObjectArray::NiTLargeArray_SetAt(unsigned int i,const Ref& value) throw(){
+void ObjectArray::NiTLargeArray_SetAt_3(unsigned int i,const Ref& value) throw(){
  if(i>=used){used=i+1;if(value.value)++count;}
  else if(value.value){if(!data[i])++count;}else if(data[i])--count;
  Object* old=data[i];
@@ -1024,10 +1024,10 @@ bool Reader::NiStream_LoadRTTI() {
         if(create) create=true;
         if(!create) {
             if(!allowNull) { FUN_0089e890(factories); return false; }
-            objects.NiTLargeArray_SetAt(i,static_cast<Object*>(0));
+            objects.NiTLargeArray_SetAt_3(i,static_cast<Object*>(0));
         } else {
             Ref retained(factories[index]());
-            objects.NiTLargeArray_SetAt(i,retained);
+            objects.NiTLargeArray_SetAt_3(i,retained);
         }
     }
     FUN_0089e890(factories);
@@ -1235,7 +1235,7 @@ extern SpinLock82a730 DAT_0106e5a0;
 extern Node82a730* DAT_0106e588;
 
 // pdb: NiTPointerMap<char const *,unsigned short>::DeleteItem | NiStream.obj | tesv_win, vtable, medium
-void __stdcall NiTPointerMap_DeleteItem(Node82a730* node) {
+void __stdcall NiTPointerMap_DeleteItem_2(Node82a730* node) {
     node->unk08 = 0;
     DAT_0106e5a0.FUN_00409a80(0);
     node->unk04 = 0;

@@ -183,7 +183,7 @@ struct BSAudio
 void* __cdecl FUN_00c85750();
 struct FUN_00d657d0_class
 {
-    FUN_00d657d0_class* InitHkClass_hkNullCollisionFilter_2(int);
+    FUN_00d657d0_class* InitHkClass_hkNullCollisionFilter_15(int);
 };
 // Allocates a 0x74-byte object from the audio allocator, initializes it with context, and returns a pointer 8 bytes into it, or null on failure.
 // @fnv 0x00d65910
@@ -192,7 +192,7 @@ void* __cdecl hkpMousePickingViewer_create(void* context)
     BSAudio* audio = (BSAudio*)FUN_00c85750();
     FUN_00d657d0_class* result = (FUN_00d657d0_class*)audio->allocator->allocate(0x74);
     *(unsigned short*)((char*)result + 4) = 0x74;
-    result = result->InitHkClass_hkNullCollisionFilter_2((int)context);
+    result = result->InitHkClass_hkNullCollisionFilter_15((int)context);
     if (result)
         return (char*)result + 8;
     return 0;
@@ -650,12 +650,12 @@ struct FUN_00d657d0_cls
     int m_70;
 
     void FUN_00ddccb0(ShapeList* a1);
-    FUN_00d657d0_cls* InitHkClass_hkNullCollisionFilter_2(ShapeList* a1);
+    FUN_00d657d0_cls* InitHkClass_hkNullCollisionFilter_15(ShapeList* a1);
 };
 
 // Initializes vtables, ShapeSub members, and flags, then searches a1 for a ShapeDisplayViewerOptions item to set m_60.
 // @fnv 0x00d657d0
-FUN_00d657d0_cls* FUN_00d657d0_cls::InitHkClass_hkNullCollisionFilter_2(ShapeList* apShapes)
+FUN_00d657d0_cls* FUN_00d657d0_cls::InitHkClass_hkNullCollisionFilter_15(ShapeList* apShapes)
 {
     int i;
     FUN_00ddccb0(apShapes);
@@ -925,23 +925,23 @@ void TtShapeDisplayInner::hkpShapeDisplayViewer_postSimulationCallback(int arg)
     TtPushEvent("Et");
 }
 
-// sub ecx,8; jmp InitHkClass_hkConstraintInstance_2: adjustor thunk from multiple inheritance.
+// sub ecx,8; jmp InitHkClass_hkConstraintInstance_15: adjustor thunk from multiple inheritance.
 struct PrimaryBase
 {
-    virtual void InitHkClass_hkConstraintInstance_2();
+    virtual void InitHkClass_hkConstraintInstance_15();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void InitHkClass_hkConstraintInstance_2();
+    virtual void InitHkClass_hkConstraintInstance_15();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d661f0
-    virtual void InitHkClass_hkConstraintInstance_2();
+    virtual void InitHkClass_hkConstraintInstance_15();
 };
 
 Derived::Derived()
@@ -1409,14 +1409,14 @@ struct AudioVoiceHost
 // The channel that owns a playback buffer.
 struct AudioChannel
 {
-    void hkMapBase_remove(int iResult);
+    void hkMapBase_remove_3(int iResult);
 };
 // The playback buffer itself.
 struct AudioBuffer
 {
     int LookupHashEntry(int iResult, int iUnused);
     void FUN_00cb1870(AudioAllocator* pAlloc, int iResult, int iCount);
-    void hkMapBase_remove(int iResult);
+    void hkMapBase_remove_3(int iResult);
 };
 // One list of played items.
 struct AudioItemList
@@ -1536,7 +1536,7 @@ struct Finder {
 struct Map {
     int hkMapBase_getWithDefault(int key, int defaultValue);
     void hkMapBase_insert(int key, int count);
-    void FUN_00922d30(int key);
+    void hkMapBase_remove_3(int key);
 };
 int __cdecl hkpShapeDisplayViewer_getId(AudioParam* param);
 extern int DAT_011697fc;
@@ -1561,8 +1561,8 @@ void AudioNodeSub::hkpShapeDisplayViewer_entityRemovedCallback(AudioParam* pPara
         Map* counts = reinterpret_cast<Map*>(&m_buffer);
         int count = counts->hkMapBase_getWithDefault(value, 0) - 1;
         if (count == 0) {
-            reinterpret_cast<Map*>(&m_channel)->FUN_00922d30(value);
-            counts->FUN_00922d30(value);
+            reinterpret_cast<Map*>(&m_channel)->hkMapBase_remove_3(value);
+            counts->hkMapBase_remove_3(value);
         } else {
             counts->hkMapBase_insert(value, count);
         }

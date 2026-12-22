@@ -622,7 +622,7 @@ struct __declspec(align(16)) S00d54720_VmF3
     void* unk64;
     void* unk68;
     void* unk6c;
-    void hkpMoppLongRayVirtualMachine_queryLongRay(const void* container, const void* code, const void* input, const S00d54720_Body* body, void* collector);
+    void hkpMoppLongRayVirtualMachine_queryLongRay_2(const void* container, const void* code, const void* input, const S00d54720_Body* body, void* collector);
 };
 // pdb: hkpMoppBvTreeShape::castRayWithCollectorImpl | hkpMoppBvTreeShape.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: input, cdBody, collector
@@ -640,7 +640,7 @@ void S00d54720_MoppShape::hkpMoppBvTreeShape_castRayWithCollectorImpl(const void
         vm.unk44 = 0;
         body.unk00 = child;
         body.unk04 = 0;
-        vm.hkpMoppLongRayVirtualMachine_queryLongRay(child ? &child->container : 0, (const void*)unk10, apInput, &body, collector);
+        vm.hkpMoppLongRayVirtualMachine_queryLongRay_2(child ? &child->container : 0, (const void*)unk10, apInput, &body, collector);
     }
     timerD546("Et");
 }

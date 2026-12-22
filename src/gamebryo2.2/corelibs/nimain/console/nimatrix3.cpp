@@ -378,7 +378,7 @@ Matrix3A588 Matrix3A588::NiMatrix3_TransposeTimes(const Matrix3A588& kMat) const
 
 struct Mat3 {
     float m[9];
-    Mat3* NiMatrix3_OperatorMultiply_2(Mat3* pResult, Mat3* pInput);
+    Mat3* NiMatrix3_OperatorMultiply(Mat3* pResult, Mat3* pInput);
 };
 
 struct FUN_00a59660_cls {
@@ -428,8 +428,8 @@ void FUN_00a59660_cls::NiMatrix3_FromEulerAnglesZXY(float fAngle1, float fAngle2
     kMat[2].m[7] = 0.0f;
     kMat[2].m[8] = 1.0f;
 
-    Mat3* pFirst = kMat[0].NiMatrix3_OperatorMultiply_2(&kMat[3], &kMat[1]);
-    Mat3* pSecond = kMat[2].NiMatrix3_OperatorMultiply_2(&kMat[0], pFirst);
+    Mat3* pFirst = kMat[0].NiMatrix3_OperatorMultiply(&kMat[3], &kMat[1]);
+    Mat3* pSecond = kMat[2].NiMatrix3_OperatorMultiply(&kMat[0], pFirst);
     value = *pSecond;
 }
 
@@ -634,7 +634,7 @@ bool S_00a592c0_Matrix3::DecomposeToEulerAngles(float& rfXAngle, float& rfYAngle
 struct Matrix161 {
     float entry[3][3];
 
-    Matrix161* NiMatrix3_OperatorMultiply_2(Matrix161* result, const Matrix161* other) const;
+    Matrix161* NiMatrix3_OperatorMultiply(Matrix161* result, const Matrix161* other) const;
     void NiMatrix3_FromEulerAnglesXYZ(float xAngle, float yAngle, float zAngle);
 };
 
@@ -685,8 +685,8 @@ void Matrix161::NiMatrix3_FromEulerAnglesXYZ(float xAngle, float yAngle, float z
     z.entry[2][2] = 1.0f;
 
     Matrix161 temporary;
-    Matrix161* yz = y.NiMatrix3_OperatorMultiply_2(&temporary, &z);
-    *this = *x.NiMatrix3_OperatorMultiply_2(&y, yz);
+    Matrix161* yz = y.NiMatrix3_OperatorMultiply(&temporary, &z);
+    *this = *x.NiMatrix3_OperatorMultiply(&y, yz);
 }
 
 struct ThreeByThreeMatrix {
@@ -698,7 +698,7 @@ struct ThreeByThreeMatrix {
         m[3] = d; m[4] = e; m[5] = f;
         m[6] = g; m[7] = h; m[8] = i;
     }
-    ThreeByThreeMatrix NiMatrix3_OperatorMultiply_2(const ThreeByThreeMatrix& r) const;
+    ThreeByThreeMatrix NiMatrix3_OperatorMultiply(const ThreeByThreeMatrix& r) const;
     void NiMatrix3_FromEulerAnglesZYX(float fZ, float fY, float fX);
 };
 
@@ -714,11 +714,11 @@ void ThreeByThreeMatrix::NiMatrix3_FromEulerAnglesZYX(float fZ, float fY, float 
     ThreeByThreeMatrix kY(c, 0.0f, -s, 0.0f, 1.0f, 0.0f, s, 0.0f, c);
     fnv_SinCos(fZ,s,c);
     ThreeByThreeMatrix kZ(c, s, 0.0f, -s, c, 0.0f, 0.0f, 0.0f, 1.0f);
-    *this = kZ.NiMatrix3_OperatorMultiply_2(kY.NiMatrix3_OperatorMultiply_2(kX));
+    *this = kZ.NiMatrix3_OperatorMultiply(kY.NiMatrix3_OperatorMultiply(kX));
 }
 
 
-ThreeByThreeMatrix ThreeByThreeMatrix::NiMatrix3_OperatorMultiply_2(const ThreeByThreeMatrix& r) const
+ThreeByThreeMatrix ThreeByThreeMatrix::NiMatrix3_OperatorMultiply(const ThreeByThreeMatrix& r) const
 {
     ThreeByThreeMatrix product;
     for(int c=0;c<3;++c)

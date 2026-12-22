@@ -455,7 +455,7 @@ class hkOstreamD734
 
     void FUN_00cb1600(void* pvBuffer, int iSize) throw();
     void FUN_00cc00e0() throw();
-    hkOstreamD734& hkOstream_OperatorShiftLeft_2(const char* pcString) throw();
+    hkOstreamD734& hkOstream_OperatorShiftLeft_3(const char* pcString) throw();
     hkOstreamD734& WriteInt(int i) throw();
 
     hkOstreamD734(void* pvBuffer, int iSize)
@@ -551,7 +551,7 @@ struct FUN_00d61a50_cls
     int m_iElementCount;
     int m_iCapacityState;
 
-    int* InitHkClass_hkListShape(int value);
+    int* InitHkClass_hkListShape_14(int value);
 };
 namespace fnvc_adapt {
 char* __cdecl hkString_strLen(int value);

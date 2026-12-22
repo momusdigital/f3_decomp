@@ -143,7 +143,7 @@ void FUN_00a818b0_cls::NiTriShapeDynamicData_SaveBinary(void* pOther)
 
 extern void* g_011f5af4;
 void* __cdecl NiGetViewerString_2(void* p);
-void* __cdecl NiGetViewerString_5(const char* name, unsigned int value);
+void* __cdecl NiGetViewerString_7(const char* name, unsigned int value);
 
 struct NiArr
 {
@@ -153,21 +153,21 @@ struct NiArr
     unsigned short m_0a;
     unsigned short m_0c;
     unsigned short m_0e;
-    void NiTArray_SetSize_3(unsigned int n);
-    void NiTArray_SetAt(unsigned int idx, void** out);
+    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetAt_4(unsigned int idx, void** out);
     void Add(void* x)
     {
         unsigned int i = m_0a;
         if (i >= m_08)
-            NiTArray_SetSize_3(i + m_0e);
-        NiTArray_SetAt(i, &x);
+            NiTArray_SetSize(i + m_0e);
+        NiTArray_SetAt_4(i, &x);
     }
     void AddR(void*& x)
     {
         unsigned int i = m_0a;
         if (i >= m_08)
-            NiTArray_SetSize_3(i + m_0e);
-        NiTArray_SetAt(i, &x);
+            NiTArray_SetSize(i + m_0e);
+        NiTArray_SetAt_4(i, &x);
     }
 };
 
@@ -209,8 +209,8 @@ void FUN_00a81910_cls::AddActiveCounts(NiArr* a)
 {
     AppendTriListInfo(a);
     a->Add(NiGetViewerString_2(g_011f5af4));
-    a->Add(NiGetViewerString_5("m_usActiveVertices", m_58));
-    a->Add(NiGetViewerString_5("m_usActiveTriangles", m_5a));
+    a->Add(NiGetViewerString_7("m_usActiveVertices", m_58));
+    a->Add(NiGetViewerString_7("m_usActiveTriangles", m_5a));
 }
 
 

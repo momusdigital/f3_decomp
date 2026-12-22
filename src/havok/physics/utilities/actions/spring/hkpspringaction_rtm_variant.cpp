@@ -196,7 +196,7 @@ struct __declspec(align(16)) SpringVector
     {
         q = v;
     }
-    void __thiscall hkVector4_setTransformedPos_3(const void* transform, const hkVector4* local);
+    void __thiscall hkVector4_setTransformedPos_2(const void* transform, const hkVector4* local);
 };
 struct SpringMotion
 {

@@ -1779,8 +1779,8 @@ struct FnvStringArray
     unsigned short count;
     unsigned short unk0c;
     unsigned short growth;
-    void NiTArray_SetSize_3(unsigned int newCapacity);
-    void NiTArray_SetAt(unsigned int index, const char** value);
+    void NiTArray_SetSize(unsigned int newCapacity);
+    void NiTArray_SetAt_4(unsigned int index, const char** value);
 };
 struct FnvTextProcessor
 {
@@ -1798,8 +1798,8 @@ void FnvTextProcessor::AddString(const char* text, FnvStringArray* array)
     FUN_00a305b0((char*)text, length, &DAT_010f1844, q);
     unsigned int index = array->count;
     if (index >= array->capacity)
-        array->NiTArray_SetSize_3(index + array->growth);
-    array->NiTArray_SetAt(index, &text);
+        array->NiTArray_SetSize(index + array->growth);
+    array->NiTArray_SetAt_4(index, &text);
 }
 
 struct SolPoint

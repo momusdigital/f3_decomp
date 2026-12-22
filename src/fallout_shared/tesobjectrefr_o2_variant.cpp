@@ -2597,7 +2597,7 @@ void S_00c85c10::bhkWorldObject_SetAVObject(int* result, int* value)
 
 struct ActionC68bf0
 {
-    bool bhkWorld_Remove_2(void* owner);
+    bool bhkWorld_Remove(void* owner);
 };
 struct LinkedObjectC9d590
 {
@@ -2623,7 +2623,7 @@ struct ActionOwnerC9d590
 // @f3 0x008f8280
 namespace Task1423 {
 
-struct Collider { bool bhkWorld_Remove(void*); };
+struct Collider { bool bhkWorld_Remove_2(void*); };
 
 struct Body {
 
@@ -3120,7 +3120,7 @@ bool Query::FUN_008f8280() {
 
     Collider* collider=body ? body->GetAction() : 0;
 
-    if(collider) result=collider->bhkWorld_Remove(token08);
+    if(collider) result=collider->bhkWorld_Remove_2(token08);
 
     return result;
 
@@ -5945,9 +5945,9 @@ struct Object
 extern char DAT_00e220d8, DAT_00e3480c, DAT_00e33af0, DAT_00e35980;
 extern int DAT_010f3244;
 extern "C" void __stdcall FUN_008f9fc0(StringArray*);
-extern "C" char* __cdecl NiGetViewerString_3(int);
-extern "C" char* __cdecl NiGetViewerString(const char*,unsigned char);
-extern "C" char* __cdecl NiGetViewerString_7(const char*,const char*);
+extern "C" char* __cdecl FUN_00847b50(int);
+extern "C" char* __cdecl NiGetViewerString_3(const char*,unsigned char);
+extern "C" char* __cdecl FUN_00847e70(const char*,const char*);
 extern "C" int __cdecl FUN_00403230(char*,unsigned int,const char*,...);
 struct BodyIsActiveProxy { bool* FUN_0090b0e0(bool*); };
 // pdb: bhkEntity::GetViewerStrings | bhkEntity.obj | fnv360_0822_retail, ustr, medium
@@ -5955,19 +5955,19 @@ struct BodyIsActiveProxy { bool* FUN_0090b0e0(bool*); };
 void Object::bhkEntity_GetViewerStrings(StringArray* strings)
 {
   FUN_008f9fc0(strings);
-  char* str = NiGetViewerString_3(DAT_010f3244);
+  char* str = FUN_00847b50(DAT_010f3244);
   strings->Add(str);
   unsigned char flag;
-  str = NiGetViewerString(&DAT_00e220d8,
+  str = NiGetViewerString_3(&DAT_00e220d8,
       ((this && body) ? (unsigned char)(*((BodyIsActiveProxy*)body)->FUN_0090b0e0((bool*)&flag) != 0) : (unsigned char)0));
   strings->Add(str);
-  str = NiGetViewerString(&DAT_00e3480c,
+  str = NiGetViewerString_3(&DAT_00e3480c,
       ((this && body) ? (unsigned char)(*((unsigned char*)body + 0xd8) == 7) : (unsigned char)0));
   strings->Add(str);
   void* island = (this && body) ? *(void**)((char*)body+0xb8) : 0;
   char buffer[64];
   FUN_00403230(buffer,64,&DAT_00e33af0,island);
-  str = NiGetViewerString_7(&DAT_00e35980,buffer);
+  str = FUN_00847e70(&DAT_00e35980,buffer);
   strings->Add(str);
 }
 
@@ -6272,14 +6272,14 @@ struct OutputList
     void* field_00;
     void* field_04;
     unsigned short capacity_08, count_0a, field_0c, growth_0e;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, void**);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, void**);
     void append(void* value)
     {
         unsigned int index = count_0a;
         if (index >= capacity_08)
-            NiTArray_SetSize_3(index + growth_0e);
-        NiTArray_SetAt(index, &value);
+            NiTArray_SetSize(index + growth_0e);
+        NiTArray_SetAt_4(index, &value);
     }
 };
 struct ModeScope

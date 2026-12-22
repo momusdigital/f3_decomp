@@ -100,8 +100,8 @@ struct StrArr
 extern void* g_01202508;
 
 void __stdcall NiPSysVolumeEmitter_GetViewerStrings(StrArr*);
-char* __cdecl NiGetViewerString_4(void*);
-char* __cdecl NiGetViewerString_8(char const*, float);
+char* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_10(char const*, float);
 
 struct FUN_00c1fd00_shell
 {
@@ -119,19 +119,19 @@ void FUN_00c1fd00_shell::AppendShapeParams(StrArr* pkStrings)
 {
     NiPSysVolumeEmitter_GetViewerStrings(pkStrings);
 
-    char* string = NiGetViewerString_4(g_01202508);
+    char* string = _FUN_00a7d330(g_01202508);
     unsigned int index = pkStrings->_size;
     if (!(index < pkStrings->_capacity))
         pkStrings->SetSize(index + pkStrings->_growth);
     pkStrings->SetAt(index, string);
 
-    string = NiGetViewerString_8("Radius", m_fCylinderRadius);
+    string = NiGetViewerString_10("Radius", m_fCylinderRadius);
     index = pkStrings->_size;
     if (!(index < pkStrings->_capacity))
         pkStrings->SetSize(index + pkStrings->_growth);
     pkStrings->SetAt(index, string);
 
-    string = NiGetViewerString_8("Height", m_fCylinderHeight);
+    string = NiGetViewerString_10("Height", m_fCylinderHeight);
     index = pkStrings->_size;
     if (!(index < pkStrings->_capacity))
         pkStrings->SetSize(index + pkStrings->_growth);

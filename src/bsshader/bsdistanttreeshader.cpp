@@ -203,7 +203,7 @@ struct TreePass
     unsigned int unk5C;
     unsigned int unk60;
     unsigned int refCount;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void IncRefCount()
     {
         ++refCount;
@@ -211,7 +211,7 @@ struct TreePass
     void DecRefCount()
     {
         if (--refCount == 0)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
 };
 struct TreeShaderBase : BSShader

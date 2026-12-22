@@ -595,17 +595,17 @@ struct Listener_d65f
 struct Phantom_d65f : Base_d65f, Listener_d65f, Watch2_d65f
 {
     hkArray_d65f<Node_d65f*> m_kNodeCollection;
-    void InitHkClass_hkCdBody_3(int index);
+    void InitHkClass_hkCdBody_16(int index);
     void hkpConvexRadiusViewer_removeWorld(int index);
 };
 
-// Calls hkpWorld_removeEntityListener and ClearValue on the node's collision agent, calls InitHkClass_hkCdBody_3, then deletes the node at index and removes it from m_kNodeCollection.
+// Calls hkpWorld_removeEntityListener and ClearValue on the node's collision agent, calls InitHkClass_hkCdBody_16, then deletes the node at index and removes it from m_kNodeCollection.
 // @fnv 0x00d69010
 void Phantom_d65f::hkpConvexRadiusViewer_removeWorld(int index)
 {
     m_kNodeCollection[index]->m_pCollisionAgent->hkpWorld_removeEntityListener(this);
     m_kNodeCollection[index]->m_pCollisionAgent->ClearValue(this);
-    InitHkClass_hkCdBody_3(index);
+    InitHkClass_hkCdBody_16(index);
     delete m_kNodeCollection[index];
     m_kNodeCollection.removeAt(index);
 }
@@ -942,12 +942,12 @@ struct FUN_00d68b20_cls
     int unk2c;
     SpawnItem** m_30;
 
-    void InitHkClass_hkCdBody_3(int idx);
+    void InitHkClass_hkCdBody_16(int idx);
 };
 
 // Calls v05 on each element of the item at idx, then conditionally calls InitSetting_iMaxArrowsInQuiver on its array and sets the array size to 0.
 // @fnv 0x00d68b20
-void FUN_00d68b20_cls::InitHkClass_hkCdBody_3(int idx)
+void FUN_00d68b20_cls::InitHkClass_hkCdBody_16(int idx)
 {
     SpawnItem* item = m_30[idx];
     for (int i = 0; i < item->arr.size; ++i)

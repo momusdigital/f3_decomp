@@ -41,14 +41,14 @@ struct ObjArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    __declspec(nothrow) void NiTArray_SetSize_3(unsigned int uiMaxSize);
-    __declspec(nothrow) void NiTArray_SetAt(unsigned int uiIndex, NiObject* const& element);
+    __declspec(nothrow) void NiTArray_SetSize(unsigned int uiMaxSize);
+    __declspec(nothrow) void NiTArray_SetAt_4(unsigned int uiIndex, NiObject* const& element);
     void Add(NiObject* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_3(uiIndex + m_usGrowBy);
-        NiTArray_SetAt(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
     }
 };
 

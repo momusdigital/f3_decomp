@@ -258,7 +258,7 @@ struct M76Glob
 };
 extern M76Glob* g_011f3e58;
 char* __cdecl NiGetViewerString_2(M76Glob*);
-char* __cdecl NiGetViewerString_8(const char*, float);
+char* __cdecl NiGetViewerString_10(const char*, float);
 // Calls NiBlendInterpolator_GetViewerStrings on self, then appends the result of NiGetViewerString_2(g_011f3e58) and a formatted "m_fFloatValue" string to pkStrings.
 // @fnv 0x00a408f0
 // pdb: NiBlendFloatInterpolator::GetViewerStrings | NiBlendFloatInterpolator.obj | fnv360_0822_retail, ustr_rel, medium
@@ -267,7 +267,7 @@ void __fastcall AppendFloatValueStrings(M76Obj* self, int, M76Arr* pkStrings)
 {
     self->NiBlendInterpolator_GetViewerStrings(pkStrings);
     pkStrings->Add(NiGetViewerString_2(g_011f3e58));
-    pkStrings->Add(NiGetViewerString_8("m_fFloatValue", self->m_fFloatValue));
+    pkStrings->Add(NiGetViewerString_10("m_fFloatValue", self->m_fFloatValue));
 }
 }  // namespace fnv_00a408f0
 

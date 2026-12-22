@@ -1300,7 +1300,7 @@ struct PathMatrix
     PathMatrix()
     {}
     PathMatrix(float, float, float, float);
-    PathMatrix NiMatrix3_OperatorMultiply_2(const PathMatrix&) const;
+    PathMatrix NiMatrix3_OperatorMultiply(const PathMatrix&) const;
     void Set0(const NiPoint3& v)
     {
         m00 = v.x;
@@ -1522,7 +1522,7 @@ void PathController::NiPathController_CalcRefFrame(unsigned aiFirstKey, unsigned
                 angle = ratio * factor * angle;
             }
             PathMatrix bank(angle, vAxis.x, vAxis.y, vAxis.z);
-            result = bank.NiMatrix3_OperatorMultiply_2(result);
+            result = bank.NiMatrix3_OperatorMultiply(result);
         }
     }
     output = result;

@@ -29,9 +29,9 @@ struct StrArr
     void SetAt(unsigned int, char*&);
 };
 void __stdcall AppendEffectProperties(StrArr*);
-char* __cdecl NiGetViewerString_4(void const*);
+char* __cdecl _FUN_00a7d330(void const*);
 extern void const* const g_011f5f6c;
-// Appends the string returned by NiGetViewerString_4(g_011f5f6c) to the StrArr, growing it via SetSize when the size reaches the max.
+// Appends the string returned by _FUN_00a7d330(g_011f5f6c) to the StrArr, growing it via SetSize when the size reaches the max.
 // @fnv 0x00a9b430
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPoint3InterpController::GetViewerStrings | NiPoint3InterpController.obj | fnv360_0822_retail, objrun_prop, low
@@ -39,7 +39,7 @@ extern void const* const g_011f5f6c;
 void __stdcall NiPoint3InterpController_GetViewerStrings(StrArr* pStrArr)
 {
     AppendEffectProperties(pStrArr);
-    char* pkString = NiGetViewerString_4(g_011f5f6c);
+    char* pkString = _FUN_00a7d330(g_011f5f6c);
     unsigned int uiIndex = pStrArr->m_usSize;
     if (uiIndex >= pStrArr->m_usMax)
     {
@@ -48,14 +48,14 @@ void __stdcall NiPoint3InterpController_GetViewerStrings(StrArr* pStrArr)
     pStrArr->SetAt(uiIndex, pkString);
 }
 
-void __cdecl MagicHitEffect_InitLoadGame();
+void __cdecl MagicHitEffect_InitLoadGame_2();
 
 // @fnv 0x00a75c00
 // pdb: MagicShaderHitEffect::InitLoadGame | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void __cdecl MagicShaderHitEffect_InitLoadGame()
+void __cdecl MagicShaderHitEffect_InitLoadGame_2()
 {
-    MagicHitEffect_InitLoadGame();
+    MagicHitEffect_InitLoadGame_2();
 }
 
 class CloningProcessA9B3;

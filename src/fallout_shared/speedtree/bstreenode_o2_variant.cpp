@@ -486,14 +486,14 @@ struct StrArr
     void* unk00;
     char** data;
     unsigned short capacity, size, live, growBy;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, char* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char* const&);
     void append(char* const& text)
     {
         unsigned int index = size;
         if (index >= capacity)
-            NiTArray_SetSize_3(index + growBy);
-        NiTArray_SetAt(index, text);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, text);
     }
 };
 struct NativeTransform

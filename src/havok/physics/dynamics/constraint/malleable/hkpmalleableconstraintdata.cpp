@@ -255,8 +255,8 @@ struct Cdf7c0Flag
     bool v;
 };
 
-void hkSimpleContactConstraintDataBuildJacobian(hkpConstraintAtom* atom, Cdf7c0Buf* buf, Cdf7c0Flag flag, int param2);
-void hkSolverBuildJacobianFromAtoms(hkpConstraintAtom* atom, int unk14, Cdf7c0Buf* buf, int param2);
+void FUN_00d72190(hkpConstraintAtom* atom, Cdf7c0Buf* buf, Cdf7c0Flag flag, int param2);
+void hkSolverBuildJacobianFromAtoms_2(hkpConstraintAtom* atom, int unk14, Cdf7c0Buf* buf, int param2);
 
 struct Cdf7c0Self
 {
@@ -271,7 +271,7 @@ struct Cdf7c0Self
     void hkpMalleableConstraintData_buildJacobian(const Cdf7c0Buf& src, int param2);
 };
 
-// Copies src, scales the copy's unk24 by m_fSpringStrength, then calls hkSimpleContactConstraintDataBuildJacobian for a contact atom or hkSolverBuildJacobianFromAtoms otherwise.
+// Copies src, scales the copy's unk24 by m_fSpringStrength, then calls FUN_00d72190 for a contact atom or hkSolverBuildJacobianFromAtoms_2 otherwise.
 // @f3 0x0095b220
 // name: inferred, medium confidence: hkpMalleableConstraintData::buildJacobian
 struct __declspec(align(16)) Cdf7c0Buf96
@@ -327,10 +327,10 @@ void Cdf7c0Self::hkpMalleableConstraintData_buildJacobian(const Cdf7c0Buf& src, 
     {
         Cdf7c0Flag flag;
         flag.v = true;
-        hkSimpleContactConstraintDataBuildJacobian(info.unk10, (Cdf7c0Buf*)&buf, flag, param2);
+        FUN_00d72190(info.unk10, (Cdf7c0Buf*)&buf, flag, param2);
     }
     else
     {
-        hkSolverBuildJacobianFromAtoms(info.unk10, info.unk14, (Cdf7c0Buf*)&buf, param2);
+        hkSolverBuildJacobianFromAtoms_2(info.unk10, info.unk14, (Cdf7c0Buf*)&buf, param2);
     }
 }

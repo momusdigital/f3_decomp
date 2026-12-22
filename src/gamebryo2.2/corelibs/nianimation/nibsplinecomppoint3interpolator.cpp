@@ -56,7 +56,7 @@ struct StrArr
     void SetAt(unsigned int, char*&);
 };
 void __stdcall NiInterpolator_GetViewerStrings(StrArr*);
-char* __cdecl NiGetViewerString_4(const char*);
+char* __cdecl _FUN_00a7d330(const char*);
 
 struct Vec3
 {
@@ -225,7 +225,7 @@ ObjA513* ObjA513::NiBSplineCompPoint3Interpolator_CreateClone(CloningProcessA513
 extern "C" void* g_011f4014;
 
 void __stdcall NiInterpolator_GetViewerStrings(StrArr*);
-char* __cdecl NiGetViewerString_4(const char*);
+char* __cdecl _FUN_00a7d330(const char*);
 
 extern void* NiMemObject_OperatorNew(unsigned int bytes) throw();
 

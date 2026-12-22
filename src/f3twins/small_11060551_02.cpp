@@ -40,7 +40,7 @@ void __cdecl FUN_00d98f70()
 // ---- family f061
 
 struct T_005abd50 { int pad; int PackageEventAction_Destructor(); };
-struct T_00723670 { int pad; int ActorPackage_Clear(); };
+struct T_00723670 { int pad; int ActorPackage_Clear_2(); };
 struct T_00723ca0 { int pad; int ActorPackage_FinishLoadGame(int); };
 struct T_0078ba80 { int pad; int ProcessArray_RemoveActor_2(int, int); };
 
@@ -55,7 +55,7 @@ struct S_00727100 { int pad; int FUN_00727100(); };
 // pdb: BaseProcess::ClearCurrentPackage | BaseProcess.obj | fnv360_0822_retail, caller_sim, low
 int S_00727100::FUN_00727100()
 {
-    return ((T_00723670*)((char*)this + 4))->ActorPackage_Clear();
+    return ((T_00723670*)((char*)this + 4))->ActorPackage_Clear_2();
 }
 
 struct S_00727950 { int pad; int FUN_00727950(int); };

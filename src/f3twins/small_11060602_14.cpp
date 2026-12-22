@@ -4,7 +4,7 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct RC_00b50c60 { virtual void V0(); virtual void Release(); long refs; };
-struct R_00b50c60 { char pad[0x64]; int refs; void NiPointer_OperatorAssign(); };
+struct R_00b50c60 { char pad[0x64]; int refs; void NiD3DPass_ReturnPassToPool(); };
 struct C_00b50c60 { char pad[0x8c]; RC_00b50c60* a1[20]; RC_00b50c60* a2[33]; void BSShader_Initialize(); bool ParallaxShader_Initialize(); };
 extern R_00b50c60* DAT_01177fd0[33];
 
@@ -32,7 +32,7 @@ bool C_00b50c60::ParallaxShader_Initialize()
         R_00b50c60* r = DAT_01177fd0[j];
         if (r) {
             if (--r->refs == 0)
-                r->NiPointer_OperatorAssign();
+                r->NiD3DPass_ReturnPassToPool();
             DAT_01177fd0[j] = 0;
         }
     }
@@ -92,7 +92,7 @@ void C_00b51e90::FUN_00b51e90(int v)
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
 struct RC_00b52fb0 { virtual void v0(); virtual void v1(); long rc; };
-struct R_00b52fb0 { char pad[0x64]; int refs; void NiPointer_OperatorAssign(); };
+struct R_00b52fb0 { char pad[0x64]; int refs; void NiD3DPass_ReturnPassToPool(); };
 struct SP_00b52fb0 { RC_00b52fb0* p; ~SP_00b52fb0(); };
 struct Base_00b52fb0 { virtual ~Base_00b52fb0(); char pad[0x88]; };
 struct D_00b52fb0 : Base_00b52fb0 { SP_00b52fb0 a1[26]; SP_00b52fb0 a2[13]; virtual ~D_00b52fb0(); };
@@ -120,7 +120,7 @@ D_00b52fb0::~D_00b52fb0()
         R_00b52fb0* r = DAT_01178060[j];
         if (r) {
             if (--r->refs == 0)
-                r->NiPointer_OperatorAssign();
+                r->NiD3DPass_ReturnPassToPool();
             DAT_01178060[j] = 0;
         }
     }

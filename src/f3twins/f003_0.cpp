@@ -42,14 +42,14 @@ void __fastcall FUN_00431a00(void*);
 void __fastcall FUN_00431d70(void*);
 void __fastcall FUN_00432050(void*);
 void __fastcall FUN_00431f10(void*);
-void __fastcall LockFreeStringMap_ScalarDeletingDestructor_3(void*);
-void __fastcall SettingT_Destructor(void*);
+void __fastcall LockFreeStringMap_ScalarDeletingDestructor_2(void*);
+void __fastcall SettingT_Destructor_3(void*);
 void __fastcall FUN_00447b20(void*);
-void __fastcall NiTMap_Destructor(void*);
-void __fastcall NiTMap_Destructor_2(void*);
+void __fastcall NiTMap_Destructor_4(void*);
+void __fastcall NiTMap_Destructor_5(void*);
 void __fastcall FUN_00458160(void*);
-void __fastcall NiTMap_Destructor_3(void*);
-void __fastcall NiTStringTemplateMap_Destructor_3(void*);
+void __fastcall NiTMap_Destructor_6(void*);
+void __fastcall NiTStringTemplateMap_Destructor_2(void*);
 void __fastcall NiTPointerMap_Destructor(void*);
 void __fastcall FUN_00455a70(void*);
 void __fastcall FUN_00458dd0(void*);
@@ -61,18 +61,18 @@ void __fastcall FUN_004654e0(void*);
 void __fastcall BSCullingProcess_Destructor(void*);
 void __fastcall hkpAllRayHitCollector_Destructor(void*);
 void __fastcall BGSPrimitive_Destructor(void*);
-void __fastcall NiTMap_Destructor_4(void*);
-void __fastcall NiTMap_Destructor_5(void*);
-void __fastcall NiTMap_Destructor_6(void*);
 void __fastcall NiTMap_Destructor_7(void*);
 void __fastcall NiTMap_Destructor_8(void*);
 void __fastcall NiTMap_Destructor_9(void*);
+void __fastcall NiTMap_Destructor_10(void*);
+void __fastcall NiTMap_Destructor_11(void*);
+void __fastcall NiTMap_Destructor_12(void*);
 void __fastcall NiTPointerMap_Destructor_2(void*);
 void __fastcall NiTPointerMap_Destructor_3(void*);
 void __fastcall BSAnimNoteReceiver_Destructor(void*);
-void __fastcall FUN_00479a90(void*);
+void __fastcall NiTMap_Destructor_13(void*);
 void __fastcall FUN_0047bbc0(void*);
-void __fastcall FUN_0047fc80(void*);
+void __fastcall NiTMap_Destructor_14(void*);
 void __fastcall FUN_00491490(void*);
 void __fastcall FUN_00494d50(void*);
 void __fastcall FUN_00494de0(void*);
@@ -114,13 +114,13 @@ void __fastcall FUN_004b5730(void*);
 void __fastcall FUN_004b6100(void*);
 void __fastcall FUN_004b6c80(void*);
 void __fastcall TESObjectCONT_Destructor(void*);
-void __fastcall NiTPointerMap_Destructor_4(void*);
+void __fastcall NiTPointerMap_Destructor_7(void*);
 void __fastcall FUN_004b8ba0(void*);
 void __fastcall FUN_004b9e50(void*);
 void __fastcall FUN_004ba170(void*);
 void __fastcall TESObjectTREE_Destructor(void*);
 void __fastcall TESObjectWEAP_Destructor(void*);
-void __fastcall FUN_004c08a0(void*);
+void __fastcall NiTMap_Destructor_16(void*);
 void __fastcall LoadedReferenceMap_Destructor(void*);
 void __fastcall FUN_004c1bf0(void*);
 void __fastcall TESClimate_Destructor(void*);
@@ -129,20 +129,20 @@ void __fastcall FUN_004c8c50(void*);
 void __fastcall FUN_004d0330(void*);
 void __fastcall FUN_004d2d20(void*);
 void __fastcall FUN_004d8fb0(void*);
-void __fastcall FUN_004d8c00(void*);
-void __fastcall FUN_004d8c90(void*);
-void __fastcall FUN_004d8d40(void*);
-void __fastcall FUN_004d8dd0(void*);
+void __fastcall NiTMap_Destructor_17(void*);
+void __fastcall NiTMap_Destructor_18(void*);
+void __fastcall NiTMap_Destructor_19(void*);
+void __fastcall NiTMap_Destructor_20(void*);
 void __fastcall FUN_004d8e60(void*);
 void __fastcall FUN_004e2fc0(void*);
 void __fastcall FUN_004e5ec0(void*);
-void __fastcall NiTPointerMap_Destructor_5(void*);
+void __fastcall NiTPointerMap_Destructor_8(void*);
 void __fastcall TESObjectREFR_Destructor(void*);
 void __fastcall TESWaterForm_Destructor(void*);
 void __fastcall FUN_00500730(void*);
-void __fastcall NiTPointerMap_Destructor_6(void*);
+void __fastcall NiTPointerMap_Destructor_9(void*);
 void __fastcall FUN_00502bf0(void*);
-void __fastcall NiTPointerMap_Constructor_2(void*);
+void __fastcall NiTPointerMap_Constructor_3(void*);
 void __fastcall FUN_00504d60(void*);
 void __fastcall BGSCameraPath_Destructor(void*);
 void __fastcall BGSCameraShot_Destructor(void*);
@@ -185,7 +185,7 @@ void __fastcall FUN_00561300(void*);
 void __fastcall FUN_005635c0(void*);
 void __fastcall FUN_00565570(void*);
 void __fastcall FUN_00567810(void*);
-void __fastcall FUN_00567b20(void*);
+void __fastcall NiTMap_Destructor_22(void*);
 void __fastcall BGSAcousticSpaceListener_Destructor(void*);
 void __fastcall FUN_0056abd0(void*);
 void __fastcall FUN_00571010(void*);
@@ -216,32 +216,32 @@ void __fastcall TESFollowPackageData_Destructor(void*);
 void __fastcall TESUseWeaponPackageData_Destructor(void*);
 void __fastcall FUN_005af240(void*);
 void __fastcall BSPointerListBase_Destructor(void*);
-void __fastcall FUN_005b9390(void*);
-void __fastcall FUN_005b8f90(void*);
-void __fastcall BSSimpleArray_Destructor_2(void*);
-void __fastcall BSSimpleArray_Destructor_4(void*);
-void __fastcall BSScrapArray_Destructor(void*);
+void __fastcall NiTMap_Destructor_25(void*);
+void __fastcall NiTMap_Destructor_24(void*);
+void __fastcall BSSimpleArray_Destructor_28(void*);
+void __fastcall BSSimpleArray_Destructor_30(void*);
+void __fastcall BSScrapArray_Destructor_2(void*);
 void __fastcall NavMeshPOVSearch_Destructor(void*);
 void __fastcall FUN_005c8a70(void*);
-void __fastcall BSScrapArray_Destructor_2(void*);
+void __fastcall BSScrapArray_Destructor_3(void*);
 void __fastcall NavMeshSearch_Destructor(void*);
 void __fastcall NavMeshSearchLOS_Destructor(void*);
 void __fastcall FUN_005d0260(void*);
-void __fastcall BSScrapArray_Destructor_3(void*);
+void __fastcall BSScrapArray_Destructor_5(void*);
 void __fastcall FUN_005d0d90(void*);
 void __fastcall FUN_005d3de0(void*);
 void __fastcall PathSmootherPOVSearch_Destructor(void*);
 void __fastcall FUN_005d9cb0(void*);
 void __fastcall FUN_005d9d40(void*);
-void __fastcall FUN_005da100(void*);
+void __fastcall NiTMap_Destructor_29(void*);
 void __fastcall FUN_005d9e90(void*);
-void __fastcall BSScrapArray_Destructor_4(void*);
+void __fastcall BSScrapArray_Destructor_7(void*);
 void __fastcall FUN_005dbbb0(void*);
 void __fastcall FUN_005dff70(void*);
 void __fastcall FUN_005e0120(void*);
-void __fastcall FUN_005e4db0(void*);
-void __fastcall FUN_005e4eb0(void*);
-void __fastcall FUN_005e4f40(void*);
+void __fastcall NiTMap_Destructor_30(void*);
+void __fastcall NiTMap_Destructor_31(void*);
+void __fastcall NiTMap_Destructor_32(void*);
 void __fastcall FUN_005e61a0(void*);
 void __fastcall FUN_005e7680(void*);
 void __fastcall FUN_005e9570(void*);
@@ -249,18 +249,18 @@ void __fastcall FUN_00bce490(void*);
 void __fastcall FUN_005ea860(void*);
 void __fastcall FUN_005ea970(void*);
 void __fastcall FUN_005eb550(void*);
-void __fastcall BSScrapArray_Destructor_5(void*);
-void __fastcall BSScrapArray_Destructor_6(void*);
-void __fastcall BSScrapArray_Destructor_7(void*);
-void __fastcall BSScrapArray_Destructor_8(void*);
-void __fastcall BSScrapArray_Destructor_9(void*);
-void __fastcall FUN_005f3690(void*);
+void __fastcall BSScrapArray_Destructor_10(void*);
+void __fastcall BSScrapArray_Destructor_11(void*);
+void __fastcall BSScrapArray_Destructor_12(void*);
+void __fastcall BSScrapArray_Destructor_13(void*);
+void __fastcall BSScrapArray_Destructor_14(void*);
+void __fastcall BSScrapArray_Destructor_15(void*);
 void __fastcall FUN_005f37b0(void*);
 void __fastcall FUN_005f38c0(void*);
 void __fastcall FUN_005f4240(void*);
 void __fastcall FUN_005fffa0(void*);
-void __fastcall BSSimpleArray_Destructor(void*);
-void __fastcall BSSimpleArray_Destructor_3(void*);
+void __fastcall BSSimpleArray_Destructor_59(void*);
+void __fastcall BSSimpleArray_Destructor_60(void*);
 void __fastcall FUN_00607570(void*);
 void __fastcall FUN_006075e0(void*);
 void __fastcall FUN_00608ff0(void*);
@@ -269,7 +269,7 @@ void __fastcall FUN_0060ad00(void*);
 void __fastcall FUN_0060ae60(void*);
 void __fastcall FUN_0060b120(void*);
 void __fastcall FUN_0060b940(void*);
-void __fastcall FUN_0060f0c0(void*);
+void __fastcall BSScrapArray_Destructor_16(void*);
 void __fastcall TeleportDoorSearch_Destructor(void*);
 void __fastcall FUN_00610730(void*);
 void __fastcall FUN_00611f70(void*);
@@ -317,7 +317,7 @@ void __fastcall FUN_0067e7d0(void*);
 void __fastcall FUN_0067f3f0(void*);
 void __fastcall FUN_006976b0(void*);
 void __fastcall FUN_0069af10(void*);
-void __fastcall FUN_006a0300(void*);
+void __fastcall NiTMap_Destructor_34(void*);
 void __fastcall AbsorbEffect_Destructor(void*);
 void __fastcall FUN_006a4010(void*);
 void __fastcall FUN_006a2740(void*);
@@ -332,38 +332,38 @@ void __fastcall FUN_006b8ca0(void*);
 void __fastcall FUN_006ba260(void*);
 void __fastcall FUN_006ba760(void*);
 void __fastcall FUN_006bb880(void*);
-void __fastcall NiTPointerMap_Destructor_7(void*);
+void __fastcall NiTPointerMap_Destructor_11(void*);
 void __fastcall FUN_006c09c0(void*);
-void __fastcall NiTPointerMap_Destructor_8(void*);
-void __fastcall FUN_006ca500(void*);
+void __fastcall NiTPointerMap_Destructor_12(void*);
+void __fastcall NiTMap_Destructor_35(void*);
 void __fastcall FUN_006ca590(void*);
-void __fastcall FUN_006ca620(void*);
+void __fastcall NiTMap_Destructor_37(void*);
 void __fastcall FUN_006ca6b0(void*);
-void __fastcall FUN_006ca740(void*);
+void __fastcall NiTMap_Destructor_39(void*);
 void __fastcall FUN_006ca9c0(void*);
 void __fastcall BGSReconstructCellsMap_Destructor(void*);
 void __fastcall FUN_006caae0(void*);
 void __fastcall FUN_006caba0(void*);
 void __fastcall FUN_006cac60(void*);
 void __fastcall BGSReconstructFormsInFileMap_Destructor(void*);
-void __fastcall BSScrapArray__Reallocate(void*);
-void __fastcall NiTPointerMap_Destructor_9(void*);
+void __fastcall BSScrapArray__Reallocate_8(void*);
+void __fastcall NiTPointerMap_Destructor_13(void*);
 void __fastcall BGSSaveLoadChangesMap_Destructor(void*);
 void __fastcall FUN_006cf100(void*);
 void __fastcall FUN_006d1ba0(void*);
-void __fastcall FUN_006d6510(void*);
+void __fastcall NiTMap_Destructor_43(void*);
 void __fastcall FUN_006d65a0(void*);
 void __fastcall FUN_006d6630(void*);
 void __fastcall FUN_006d6760(void*);
 void __fastcall FUN_006d6f60(void*);
 void __fastcall BGSSaveLoadStatsMap_Destructor(void*);
 void __fastcall FUN_00bcd9b0(void*);
-void __fastcall FUN_006dc060(void*);
+void __fastcall NiTPointerMap_Destructor_16(void*);
 void __fastcall FUN_006dc0f0(void*);
 void __fastcall FUN_006dc180(void*);
-void __fastcall FUN_006dc210(void*);
-void __fastcall FUN_006dd6f0(void*);
-void __fastcall FUN_006dc2c0(void*);
+void __fastcall NiTPointerMap_Destructor_19(void*);
+void __fastcall NiTPointerMap_Destructor_20(void*);
+void __fastcall NiTMap_Destructor_45(void*);
 void __fastcall ChangesMap_Destructor(void*);
 void __fastcall FUN_006dc5d0(void*);
 void __fastcall FUN_006dc6b0(void*);
@@ -383,7 +383,7 @@ void __fastcall FUN_0073a4d0(void*);
 void __fastcall FUN_00743580(void*);
 void __fastcall FUN_00aa53c0(void*);
 void __fastcall FUN_00749ae0(void*);
-void __fastcall FUN_0074e360(void*);
+void __fastcall NiTMap_Destructor_47(void*);
 void __fastcall MiddleHighProcess_Destructor(void*);
 void __fastcall FUN_007637f0(void*);
 void __fastcall FUN_00764da0(void*);
@@ -395,13 +395,13 @@ void __fastcall FUN_00794c80(void*);
 void __fastcall FUN_00799bd0(void*);
 void __fastcall FUN_0079a6b0(void*);
 void __fastcall FUN_0079c890(void*);
-void __fastcall NiTMap_Constructor(void*);
+void __fastcall NiTMap_Constructor_3(void*);
 void __fastcall FUN_007a9ed0(void*);
 void __fastcall FUN_007a9f90(void*);
 void __fastcall FUN_007aa270(void*);
 void __fastcall FUN_007b5b80(void*);
 void __fastcall CombatTargetMap_Destructor(void*);
-void __fastcall FUN_007b69f0(void*);
+void __fastcall NiTMap_Destructor_51(void*);
 void __fastcall FUN_007b6dc0(void*);
 void __fastcall FUN_007bd5f0(void*);
 void __fastcall FUN_007cbe80(void*);
@@ -428,7 +428,7 @@ void __fastcall NiPick_Results_Destructor(void*);
 void __fastcall NiIntersector_Destructor(void*);
 void __fastcall NiOBBNode_Destructor(void*);
 void __fastcall FUN_0082a6a0(void*);
-void __fastcall NiTStringTemplateMap_Destructor_4(void*);
+void __fastcall NiTStringTemplateMap_Destructor_5(void*);
 void __fastcall NiStream_Destructor(void*);
 void __fastcall FUN_00846030(void*);
 void __fastcall FUN_0086bbe0(void*);
@@ -439,22 +439,22 @@ void __fastcall FUN_0088ebb0(void*);
 void __fastcall FUN_0088fdc0(void*);
 void __fastcall NiTPoolContainer_Destructor(void*);
 void __fastcall FUN_00898080(void*);
-void __fastcall NiTStringTemplateMap_Destructor_5(void*);
-void __fastcall NiTStringTemplateMap_Destructor_6(void*);
 void __fastcall NiTStringTemplateMap_Destructor_7(void*);
-void __fastcall NiTStringTemplateMap_Destructor(void*);
-void __fastcall NiTStringTemplateMap_Destructor_2(void*);
-void __fastcall FUN_008dbaa0(void*);
-void __fastcall FUN_008dbb30(void*);
-void __fastcall FUN_008dcf00(void*);
+void __fastcall NiTStringTemplateMap_Destructor_8(void*);
+void __fastcall NiTStringTemplateMap_Destructor_9(void*);
+void __fastcall NiTStringTemplateMap_Destructor_10(void*);
+void __fastcall NiTStringTemplateMap_Destructor_11(void*);
+void __fastcall NiTMap_Destructor_53(void*);
+void __fastcall NiTMap_Destructor_54(void*);
+void __fastcall NiTMap_Destructor_55(void*);
 void __fastcall FUN_004ddfc0(void*);
-void __fastcall FUN_0092f540(void*);
+void __fastcall NiTMap_Destructor_56(void*);
 void __fastcall FUN_0094cbf0(void*);
 void __fastcall FUN_00aa6560(void*);
 void __fastcall FUN_00aa2d10(void*);
 void __fastcall FUN_00aa4780(void*);
 void __fastcall FUN_00aa4800(void*);
-void __fastcall LockFreeQueue_Destructor(void*);
+void __fastcall LockFreeQueue_Destructor_3(void*);
 void __fastcall FUN_00aa4920(void*);
 void __fastcall FUN_00aa51a0(void*);
 void __fastcall FUN_00aa5c70(void*);
@@ -493,16 +493,16 @@ void __fastcall FUN_00bc9ce0(void*);
 void __fastcall NiSearchPath_Destructor(void*);
 void __fastcall BSWin32TaskletGroupData_Destructor(void*);
 void __fastcall FUN_00bd0ae0(void*);
-void __fastcall FUN_00bd0b70(void*);
+void __fastcall NiTPointerMap_Destructor_21(void*);
 void __fastcall FUN_00bd0cb0(void*);
 void __fastcall FUN_00bd1ff0(void*);
 void __fastcall FUN_00bd8270(void*);
 void __fastcall FUN_00bdc3f0(void*);
 void __fastcall FUN_00bdc4b0(void*);
-void __fastcall FUN_00beb530(void*);
-void __fastcall NiTStringTemplateMap_Destructor_8(void*);
+void __fastcall NiTPointerMap_Destructor_22(void*);
+void __fastcall NiTStringTemplateMap_Destructor_13(void*);
 void __fastcall FUN_00beb4a0(void*);
-void __fastcall FUN_00beb650(void*);
+void __fastcall NiTPointerMap_Destructor_23(void*);
 void __fastcall FUN_00bf1a20(void*);
 
 struct C_00408d90 { void* SpellItem_ScalarDeletingDestructor(unsigned char f); };
@@ -842,20 +842,20 @@ void* C_004320d0::LockFreeMap_ScalarDeletingDestructor_8(unsigned char f)
     return this;
 }
 
-struct C_00432420 { void* LockFreeStringMap_ScalarDeletingDestructor(unsigned char f); };
+struct C_00432420 { void* LockFreeStringMap_ScalarDeletingDestructor_3(unsigned char f); };
 // name: inferred, medium confidence: LockFreeStringMap::ScalarDeletingDestructor
-void* C_00432420::LockFreeStringMap_ScalarDeletingDestructor(unsigned char f)
+void* C_00432420::LockFreeStringMap_ScalarDeletingDestructor_3(unsigned char f)
 {
     FUN_00431f10(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00432440 { void* LockFreeStringMap_ScalarDeletingDestructor_2(unsigned char f); };
+struct C_00432440 { void* LockFreeStringMap_ScalarDeletingDestructor_4(unsigned char f); };
 // name: inferred, medium confidence: LockFreeStringMap::ScalarDeletingDestructor
-void* C_00432440::LockFreeStringMap_ScalarDeletingDestructor_2(unsigned char f)
+void* C_00432440::LockFreeStringMap_ScalarDeletingDestructor_4(unsigned char f)
 {
-    LockFreeStringMap_ScalarDeletingDestructor_3(this);
+    LockFreeStringMap_ScalarDeletingDestructor_2(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -864,7 +864,7 @@ struct C_0043bac0 { void* SettingT_ScalarDeletingDestructor_2(unsigned char f); 
 // name: inferred, medium confidence: SettingT::ScalarDeletingDestructor
 void* C_0043bac0::SettingT_ScalarDeletingDestructor_2(unsigned char f)
 {
-    SettingT_Destructor(this);
+    SettingT_Destructor_3(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -878,20 +878,20 @@ void* C_00447c50::NiTPointerMap_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00447c70 { void* NiTMap_ScalarDeletingDestructor(unsigned char f); };
+struct C_00447c70 { void* NiTMap_ScalarDeletingDestructor_3(unsigned char f); };
 // pdb: NiTMap<unsigned int,TESFile *>::`scalar deleting destructor' | TESFile.obj | fnv360_0822_debug, vtable, high
-void* C_00447c70::NiTMap_ScalarDeletingDestructor(unsigned char f)
+void* C_00447c70::NiTMap_ScalarDeletingDestructor_3(unsigned char f)
 {
-    NiTMap_Destructor(this);
+    NiTMap_Destructor_4(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0044bdf0 { void* NiTMap_ScalarDeletingDestructor_2(unsigned char f); };
+struct C_0044bdf0 { void* NiTMap_ScalarDeletingDestructor_4(unsigned char f); };
 // pdb: NiTMap<TESObjectREFR *,unsigned int>::`scalar deleting destructor' | BGSDestructibleObjectForm.obj | fnv360_0822_debug, vtable, medium
-void* C_0044bdf0::NiTMap_ScalarDeletingDestructor_2(unsigned char f)
+void* C_0044bdf0::NiTMap_ScalarDeletingDestructor_4(unsigned char f)
 {
-    NiTMap_Destructor_2(this);
+    NiTMap_Destructor_5(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -905,20 +905,20 @@ void* C_00451850::BGSTextureModel_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00455a30 { void* NiTMap_ScalarDeletingDestructor_3(unsigned char f); };
+struct C_00455a30 { void* NiTMap_ScalarDeletingDestructor_5(unsigned char f); };
 // pdb: NiTMap<char const *,TESForm *>::`scalar deleting destructor' | TESForm.obj | fnv360_0822_debug, vtable, medium
-void* C_00455a30::NiTMap_ScalarDeletingDestructor_3(unsigned char f)
+void* C_00455a30::NiTMap_ScalarDeletingDestructor_5(unsigned char f)
 {
-    NiTMap_Destructor_3(this);
+    NiTMap_Destructor_6(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00455a50 { void* NiTStringTemplateMap_ScalarDeletingDestructor(unsigned char f); };
+struct C_00455a50 { void* NiTStringTemplateMap_ScalarDeletingDestructor_2(unsigned char f); };
 // pdb: NiTStringTemplateMap<NiTMap<char const *,TESForm *>,TESForm *>::`scalar deleting destructor' | TESForm.obj | fnv360_0822_retail, vtable, medium
-void* C_00455a50::NiTStringTemplateMap_ScalarDeletingDestructor(unsigned char f)
+void* C_00455a50::NiTStringTemplateMap_ScalarDeletingDestructor_2(unsigned char f)
 {
-    NiTStringTemplateMap_Destructor_3(this);
+    NiTStringTemplateMap_Destructor_2(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -941,9 +941,9 @@ void* C_00455c30::TESForm_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00459310 { void* BSMap_ScalarDeletingDestructor(unsigned char f); };
+struct C_00459310 { void* BSMap_ScalarDeletingDestructor_2(unsigned char f); };
 // pdb: BSMap<int,TEX_SWAP *>::`scalar deleting destructor' | TESModelTextureSwap.obj | fnv360_0822_debug, vtable, medium
-void* C_00459310::BSMap_ScalarDeletingDestructor(unsigned char f)
+void* C_00459310::BSMap_ScalarDeletingDestructor_2(unsigned char f)
 {
     FUN_00458dd0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -986,9 +986,9 @@ void* C_00464cd0::AnimSequenceMultiple_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00465590 { void* BSSimpleArray_ScalarDeletingDestructor(unsigned char f); };
+struct C_00465590 { void* BSSimpleArray_ScalarDeletingDestructor_5(unsigned char f); };
 // pdb: BSSimpleArray<BSSimpleArray<NiPoint3,1024>,1024>::`scalar deleting destructor' | BGSAutoWater.obj | fnv360_0822_retail, vtable, medium
-void* C_00465590::BSSimpleArray_ScalarDeletingDestructor(unsigned char f)
+void* C_00465590::BSSimpleArray_ScalarDeletingDestructor_5(unsigned char f)
 {
     FUN_004654e0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -1022,57 +1022,57 @@ void* C_0046df40::BGSPrimitive_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_0046f360 { void* NiTMap_ScalarDeletingDestructor_4(unsigned char f); };
+struct C_0046f360 { void* NiTMap_ScalarDeletingDestructor_6(unsigned char f); };
 // pdb: NiTMap<int,int>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_debug, vtable, high
-void* C_0046f360::NiTMap_ScalarDeletingDestructor_4(unsigned char f)
-{
-    NiTMap_Destructor_4(this);
-    if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
-    return this;
-}
-
-struct C_0046f380 { void* NiTMap_ScalarDeletingDestructor_5(unsigned char f); };
-// pdb: NiTMap<NiTexture *,bool>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_debug, vtable, high
-void* C_0046f380::NiTMap_ScalarDeletingDestructor_5(unsigned char f)
-{
-    NiTMap_Destructor_5(this);
-    if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
-    return this;
-}
-
-struct C_0046f3a0 { void* NiTMap_ScalarDeletingDestructor_6(unsigned char f); };
-// pdb: NiTMap<TESActorBase *,bool>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_debug, vtable, low, conflict (skyrim: NiParticleSystem::GetMaxNumParticles)
-// name: medium confidence, the symbol link and a separate reading agree
-void* C_0046f3a0::NiTMap_ScalarDeletingDestructor_6(unsigned char f)
-{
-    NiTMap_Destructor_6(this);
-    if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
-    return this;
-}
-
-struct C_0046f3c0 { void* NiTMap_ScalarDeletingDestructor_7(unsigned char f); };
-// pdb: NiTMap<ShadowSceneLight *,int>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_debug, vtable, medium
-void* C_0046f3c0::NiTMap_ScalarDeletingDestructor_7(unsigned char f)
+void* C_0046f360::NiTMap_ScalarDeletingDestructor_6(unsigned char f)
 {
     NiTMap_Destructor_7(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0046f3e0 { void* NiTMap_ScalarDeletingDestructor_8(unsigned char f); };
-// pdb: NiTMap<NiTexture *,TEX_USER_DATA *>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_debug, vtable, high
-void* C_0046f3e0::NiTMap_ScalarDeletingDestructor_8(unsigned char f)
+struct C_0046f380 { void* NiTMap_ScalarDeletingDestructor_7(unsigned char f); };
+// pdb: NiTMap<NiTexture *,bool>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_debug, vtable, high
+void* C_0046f380::NiTMap_ScalarDeletingDestructor_7(unsigned char f)
 {
     NiTMap_Destructor_8(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0046f400 { void* NiTMap_ScalarDeletingDestructor_9(unsigned char f); };
-// pdb: NiTMap<TESObjectCELL *,bool>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_debug, vtable, medium
-void* C_0046f400::NiTMap_ScalarDeletingDestructor_9(unsigned char f)
+struct C_0046f3a0 { void* NiTMap_ScalarDeletingDestructor_8(unsigned char f); };
+// pdb: NiTMap<TESActorBase *,bool>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_debug, vtable, low, conflict (skyrim: NiParticleSystem::GetMaxNumParticles)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_0046f3a0::NiTMap_ScalarDeletingDestructor_8(unsigned char f)
 {
     NiTMap_Destructor_9(this);
+    if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
+    return this;
+}
+
+struct C_0046f3c0 { void* NiTMap_ScalarDeletingDestructor_9(unsigned char f); };
+// pdb: NiTMap<ShadowSceneLight *,int>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_debug, vtable, medium
+void* C_0046f3c0::NiTMap_ScalarDeletingDestructor_9(unsigned char f)
+{
+    NiTMap_Destructor_10(this);
+    if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
+    return this;
+}
+
+struct C_0046f3e0 { void* NiTMap_ScalarDeletingDestructor_10(unsigned char f); };
+// pdb: NiTMap<NiTexture *,TEX_USER_DATA *>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_debug, vtable, high
+void* C_0046f3e0::NiTMap_ScalarDeletingDestructor_10(unsigned char f)
+{
+    NiTMap_Destructor_11(this);
+    if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
+    return this;
+}
+
+struct C_0046f400 { void* NiTMap_ScalarDeletingDestructor_11(unsigned char f); };
+// pdb: NiTMap<TESObjectCELL *,bool>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_debug, vtable, medium
+void* C_0046f400::NiTMap_ScalarDeletingDestructor_11(unsigned char f)
+{
+    NiTMap_Destructor_12(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -1104,11 +1104,11 @@ void* C_00474a50::BSAnimNoteReceiver_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00479be0 { void* FUN_00479be0(unsigned char f); };
+struct C_00479be0 { void* NiTMap_ScalarDeletingDestructor_12(unsigned char f); };
 // pdb: NiTMap<unsigned int,VertexDist>::`scalar deleting destructor' | GlobalFunc.obj | fnv360_0822_debug, vtable, medium
-void* C_00479be0::FUN_00479be0(unsigned char f)
+void* C_00479be0::NiTMap_ScalarDeletingDestructor_12(unsigned char f)
 {
-    FUN_00479a90(this);
+    NiTMap_Destructor_13(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -1122,11 +1122,11 @@ void* C_0047bc70::GridCellArray_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00486f30 { void* FUN_00486f30(unsigned char f); };
+struct C_00486f30 { void* NiTMap_ScalarDeletingDestructor_13(unsigned char f); };
 // pdb: NiTMap<TESObject *,bool>::`scalar deleting destructor' | InventoryChanges.obj | fnv360_0822_debug, vtable, medium
-void* C_00486f30::FUN_00486f30(unsigned char f)
+void* C_00486f30::NiTMap_ScalarDeletingDestructor_13(unsigned char f)
 {
-    FUN_0047fc80(this);
+    NiTMap_Destructor_14(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -1515,7 +1515,7 @@ struct C_004b8b80 { void* NiTPointerMap_ScalarDeletingDestructor_9(unsigned char
 // pdb: NiTPointerMap<int,bool>::`scalar deleting destructor' | TESObjectDOOR.obj | fnv360_0822_debug, vtable, medium
 void* C_004b8b80::NiTPointerMap_ScalarDeletingDestructor_9(unsigned char f)
 {
-    NiTPointerMap_Destructor_4(this);
+    NiTPointerMap_Destructor_7(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -1566,11 +1566,11 @@ void* C_004bf790::TESObjectWEAP_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_004c0ae0 { void* FUN_004c0ae0(unsigned char f); };
+struct C_004c0ae0 { void* NiTMap_ScalarDeletingDestructor_15(unsigned char f); };
 // pdb: NiTMap<unsigned int,TESObjectREFR *>::`scalar deleting destructor' | BGSLoadedReferenceCollection.obj | fnv360_0822_debug, vtable, medium
-void* C_004c0ae0::FUN_004c0ae0(unsigned char f)
+void* C_004c0ae0::NiTMap_ScalarDeletingDestructor_15(unsigned char f)
 {
-    FUN_004c08a0(this);
+    NiTMap_Destructor_16(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -1650,45 +1650,45 @@ void* C_004d9210::BSScrapMap_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_004ddcf0 { void* FUN_004ddcf0(unsigned char f); };
+struct C_004ddcf0 { void* NiTMap_ScalarDeletingDestructor_16(unsigned char f); };
 // pdb: NiTMap<TESObjectREFR *,NiNode *>::`scalar deleting destructor' | TESObjectCELL.obj | fnv360_0822_debug, vtable, medium
-void* C_004ddcf0::FUN_004ddcf0(unsigned char f)
+void* C_004ddcf0::NiTMap_ScalarDeletingDestructor_16(unsigned char f)
 {
-    FUN_004d8c00(this);
+    NiTMap_Destructor_17(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_004ddd10 { void* FUN_004ddd10(unsigned char f); };
+struct C_004ddd10 { void* NiTMap_ScalarDeletingDestructor_17(unsigned char f); };
 // pdb: NiTMap<TESForm *,TESObjectREFR *>::`scalar deleting destructor' | TESObjectCELL.obj | fnv360_0822_debug, vtable, medium
-void* C_004ddd10::FUN_004ddd10(unsigned char f)
+void* C_004ddd10::NiTMap_ScalarDeletingDestructor_17(unsigned char f)
 {
-    FUN_004d8c90(this);
+    NiTMap_Destructor_18(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_004ddd30 { void* FUN_004ddd30(unsigned char f); };
+struct C_004ddd30 { void* NiTMap_ScalarDeletingDestructor_18(unsigned char f); };
 // pdb: NiTMap<TESObjectREFR *,NiPointer<BSMultiBoundNode> >::`scalar deleting destructor' | TESObjectCELL.obj | fnv360_0822_debug, vtable, medium
-void* C_004ddd30::FUN_004ddd30(unsigned char f)
+void* C_004ddd30::NiTMap_ScalarDeletingDestructor_18(unsigned char f)
 {
-    FUN_004d8d40(this);
+    NiTMap_Destructor_19(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_004ddd50 { void* FUN_004ddd50(unsigned char f); };
+struct C_004ddd50 { void* NiTMap_ScalarDeletingDestructor_19(unsigned char f); };
 // pdb: NiTMap<TESObjectREFR *,TESObjectREFR *>::`scalar deleting destructor' | TESObjectCELL.obj | fnv360_0822_debug, vtable, medium
-void* C_004ddd50::FUN_004ddd50(unsigned char f)
+void* C_004ddd50::NiTMap_ScalarDeletingDestructor_19(unsigned char f)
 {
-    FUN_004d8dd0(this);
+    NiTMap_Destructor_20(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_004ddd70 { void* FUN_004ddd70(unsigned char f); };
+struct C_004ddd70 { void* NiTMap_ScalarDeletingDestructor_20(unsigned char f); };
 // pdb: NiTMap<NiAVObject *,TESObjectCELL::QUEUED_ATTACH>::`scalar deleting destructor' | TESObjectCELL.obj | fnv360_0822_debug, vtable, medium
-void* C_004ddd70::FUN_004ddd70(unsigned char f)
+void* C_004ddd70::NiTMap_ScalarDeletingDestructor_20(unsigned char f)
 {
     FUN_004d8e60(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -1713,11 +1713,11 @@ void* C_004e5f20::ExtraAnimNoteReceiver_ScalarDeletingDestructor(unsigned char f
     return this;
 }
 
-struct C_004f40d0 { void* FUN_004f40d0(unsigned char f); };
+struct C_004f40d0 { void* NiTPointerMap_ScalarDeletingDestructor_11(unsigned char f); };
 // pdb: NiTPointerMap<TESObjectREFR *,bool>::`scalar deleting destructor' | TESObjectREFR.obj | fnv360_0822_debug, vtable, medium
-void* C_004f40d0::FUN_004f40d0(unsigned char f)
+void* C_004f40d0::NiTPointerMap_ScalarDeletingDestructor_11(unsigned char f)
 {
-    NiTPointerMap_Destructor_5(this);
+    NiTPointerMap_Destructor_8(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -1749,29 +1749,29 @@ void* C_005007d0::TESWeather_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00504d00 { void* FUN_00504d00(unsigned char f); };
+struct C_00504d00 { void* NiTPointerMap_ScalarDeletingDestructor_12(unsigned char f); };
 // pdb: NiTPointerMap<unsigned int,BSSimpleList<TESObjectREFR *> *>::`scalar deleting destructor' | TESWorldSpace.obj | fnv360_0822_debug, vtable, high
-void* C_00504d00::FUN_00504d00(unsigned char f)
+void* C_00504d00::NiTPointerMap_ScalarDeletingDestructor_12(unsigned char f)
 {
-    NiTPointerMap_Destructor_6(this);
+    NiTPointerMap_Destructor_9(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00504d20 { void* FUN_00504d20(unsigned char f); };
+struct C_00504d20 { void* NiTMap_ScalarDeletingDestructor_21(unsigned char f); };
 // pdb: NiTMap<TESFile *,TESWorldSpace::OFFSET_DATA *>::`scalar deleting destructor' | TESWorldSpace.obj | fnv360_0822_debug, vtable, high
-void* C_00504d20::FUN_00504d20(unsigned char f)
+void* C_00504d20::NiTMap_ScalarDeletingDestructor_21(unsigned char f)
 {
     FUN_00502bf0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00504d40 { void* FUN_00504d40(unsigned char f); };
+struct C_00504d40 { void* NiTPointerMap_ScalarDeletingDestructor_13(unsigned char f); };
 // pdb: NiTPointerMap<int,TESObjectCELL *>::`scalar deleting destructor' | TESWorldSpace.obj | fnv360_0822_debug, vtable, high
-void* C_00504d40::FUN_00504d40(unsigned char f)
+void* C_00504d40::NiTPointerMap_ScalarDeletingDestructor_13(unsigned char f)
 {
-    NiTPointerMap_Constructor_2(this);
+    NiTPointerMap_Constructor_3(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -1813,9 +1813,9 @@ void* C_005095b0::BGSImpactData_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_0050a090 { void* BSMap_ScalarDeletingDestructor_2(unsigned char f); };
+struct C_0050a090 { void* BSMap_ScalarDeletingDestructor_4(unsigned char f); };
 // pdb: BSMap<BGSImpactData *,BGSImpactData *>::`scalar deleting destructor' | BGSImpactDataSet.obj | fnv360_0822_debug, vtable, medium
-void* C_0050a090::BSMap_ScalarDeletingDestructor_2(unsigned char f)
+void* C_0050a090::BSMap_ScalarDeletingDestructor_4(unsigned char f)
 {
     FUN_0050a020(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -2080,18 +2080,18 @@ void* C_005538a0::TESIdleForm_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_005540e0 { void* FUN_005540e0(unsigned char f); };
+struct C_005540e0 { void* NiTMap_ScalarDeletingDestructor_22(unsigned char f); };
 // pdb: NiTMap<char const *,IDLE_ANIM_ROOT *>::`scalar deleting destructor' | TESIdleManager.obj | fnv360_0822_debug, vtable, high
-void* C_005540e0::FUN_005540e0(unsigned char f)
+void* C_005540e0::NiTMap_ScalarDeletingDestructor_22(unsigned char f)
 {
     FUN_00553ea0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00554100 { void* NiTStringTemplateMap_ScalarDeletingDestructor_2(unsigned char f); };
+struct C_00554100 { void* NiTStringTemplateMap_ScalarDeletingDestructor_3(unsigned char f); };
 // pdb: NiTStringTemplateMap<NiTMap<char const *,IDLE_ANIM_ROOT *>,IDLE_ANIM_ROOT *>::`scalar deleting destructor' | TESIdleManager.obj | fnv360_0822_retail, vtable, high
-void* C_00554100::NiTStringTemplateMap_ScalarDeletingDestructor_2(unsigned char f)
+void* C_00554100::NiTStringTemplateMap_ScalarDeletingDestructor_3(unsigned char f)
 {
     FUN_00553f10(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -2162,11 +2162,11 @@ void* C_005678b0::FUN_005678b0(unsigned char f)
     return this;
 }
 
-struct C_00567cf0 { void* FUN_00567cf0(unsigned char f); };
+struct C_00567cf0 { void* NiTMap_ScalarDeletingDestructor_23(unsigned char f); };
 // pdb: NiTMap<TESObjectREFR *,int>::`scalar deleting destructor' | BGSAcousticSpaceListener.obj | fnv360_0822_debug, vtable, medium
-void* C_00567cf0::FUN_00567cf0(unsigned char f)
+void* C_00567cf0::NiTMap_ScalarDeletingDestructor_23(unsigned char f)
 {
-    FUN_00567b20(this);
+    NiTMap_Destructor_22(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -2310,18 +2310,19 @@ void* C_0058a710::BSFaceGenKeyframeMultiple_ScalarDeletingDestructor(unsigned ch
     return this;
 }
 
-struct C_0058b960 { void* FUN_0058b960(unsigned char f); };
+struct C_0058b960 { void* NiTMap_ScalarDeletingDestructor_26(unsigned char f); };
 // pdb: NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >::`scalar deleting destructor' | BSFaceGenManager.obj | fnv360_0822_debug, vtable, low, conflict (skyrim: BSFaceGenManager::~BSFaceGenManager)
-void* C_0058b960::FUN_0058b960(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_0058b960::NiTMap_ScalarDeletingDestructor_26(unsigned char f)
 {
     FUN_0058b800(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0058b980 { void* NiTStringTemplateMap_ScalarDeletingDestructor_3(unsigned char f); };
+struct C_0058b980 { void* NiTStringTemplateMap_ScalarDeletingDestructor_4(unsigned char f); };
 // pdb: NiTStringTemplateMap<NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >,NiPointer<BSFaceGenModelMap::Entry> >::`scalar deleting destructor' | BSFaceGenManager.obj | fnv360_0822_retail, vtable, medium
-void* C_0058b980::NiTStringTemplateMap_ScalarDeletingDestructor_3(unsigned char f)
+void* C_0058b980::NiTStringTemplateMap_ScalarDeletingDestructor_4(unsigned char f)
 {
     FUN_0058b870(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -2337,18 +2338,18 @@ void* C_0058d0b0::BSFaceGenModelMap_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_0059b200 { void* FUN_0059b200(unsigned char f); };
+struct C_0059b200 { void* NiTPointerMap_ScalarDeletingDestructor_14(unsigned char f); };
 // pdb: NiTPointerMap<TESObjectTREE *,NiPointer<BSTreeModel> *>::`scalar deleting destructor' | BSTreeManager.obj | fnv360_0822_debug, vtable, medium
-void* C_0059b200::FUN_0059b200(unsigned char f)
+void* C_0059b200::NiTPointerMap_ScalarDeletingDestructor_14(unsigned char f)
 {
     FUN_0059b190(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0059c3b0 { void* FUN_0059c3b0(unsigned char f); };
+struct C_0059c3b0 { void* LockFreeMap_ScalarDeletingDestructor_10(unsigned char f); };
 // pdb: LockFreeMap<TESObjectREFR *,BSTreeNode *>::`scalar deleting destructor' | BSTreeManager.obj | fnv360_0822_retail, vtable, medium
-void* C_0059c3b0::FUN_0059c3b0(unsigned char f)
+void* C_0059c3b0::LockFreeMap_ScalarDeletingDestructor_10(unsigned char f)
 {
     FUN_0059c330(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -2445,38 +2446,38 @@ void* C_005af850::BSPointerListBase_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_005b9400 { void* FUN_005b9400(unsigned char f); };
+struct C_005b9400 { void* NiTMap_ScalarDeletingDestructor_27(unsigned char f); };
 // pdb: NiTMap<unsigned short,NiPointer<ObstacleData> >::`scalar deleting destructor' | NavMesh.obj | fnv360_0822_debug, vtable, medium
-void* C_005b9400::FUN_005b9400(unsigned char f)
+void* C_005b9400::NiTMap_ScalarDeletingDestructor_27(unsigned char f)
 {
-    FUN_005b9390(this);
+    NiTMap_Destructor_25(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005b9420 { void* FUN_005b9420(unsigned char f); };
+struct C_005b9420 { void* NiTMap_ScalarDeletingDestructor_28(unsigned char f); };
 // pdb: NiTMap<unsigned short,NavMeshPOVData>::`scalar deleting destructor' | NavMesh.obj | fnv360_0822_debug, vtable, medium
-void* C_005b9420::FUN_005b9420(unsigned char f)
+void* C_005b9420::NiTMap_ScalarDeletingDestructor_28(unsigned char f)
 {
-    FUN_005b8f90(this);
+    NiTMap_Destructor_24(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005c5990 { void* BSSimpleArray_ScalarDeletingDestructor_2(unsigned char f); };
+struct C_005c5990 { void* BSSimpleArray_ScalarDeletingDestructor_29(unsigned char f); };
 // pdb: BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-void* C_005c5990::BSSimpleArray_ScalarDeletingDestructor_2(unsigned char f)
+void* C_005c5990::BSSimpleArray_ScalarDeletingDestructor_29(unsigned char f)
 {
-    BSSimpleArray_Destructor_2(this);
+    BSSimpleArray_Destructor_28(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005c5a50 { void* BSSimpleArray_ScalarDeletingDestructor_3(unsigned char f); };
+struct C_005c5a50 { void* BSSimpleArray_ScalarDeletingDestructor_32(unsigned char f); };
 // pdb: BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-void* C_005c5a50::BSSimpleArray_ScalarDeletingDestructor_3(unsigned char f)
+void* C_005c5a50::BSSimpleArray_ScalarDeletingDestructor_32(unsigned char f)
 {
-    BSSimpleArray_Destructor_4(this);
+    BSSimpleArray_Destructor_30(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -2485,7 +2486,7 @@ struct C_005c5cd0 { void* BSScrapArray_ScalarDeletingDestructor_2(unsigned char 
 // pdb: BSScrapArray<AStarNode<NavMeshPOVSearchNode,NavMeshPOVSearchLink> *,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_debug, vtable, medium
 void* C_005c5cd0::BSScrapArray_ScalarDeletingDestructor_2(unsigned char f)
 {
-    BSScrapArray_Destructor(this);
+    BSScrapArray_Destructor_2(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -2499,9 +2500,9 @@ void* C_005c6300::NavMeshPOVSearch_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_005c9000 { void* FUN_005c9000(unsigned char f); };
+struct C_005c9000 { void* NiTMap_ScalarDeletingDestructor_30(unsigned char f); };
 // pdb: NiTMap<NavMesh *,NiPointer<NiNode> >::`scalar deleting destructor' | NavMeshRender.obj | fnv360_0822_debug, vtable, medium
-void* C_005c9000::FUN_005c9000(unsigned char f)
+void* C_005c9000::NiTMap_ScalarDeletingDestructor_30(unsigned char f)
 {
     FUN_005c8a70(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -2512,7 +2513,7 @@ struct C_005cc910 { void* BSScrapArray_ScalarDeletingDestructor_3(unsigned char 
 // pdb: BSScrapArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024>::`scalar deleting destructor' | NavMeshSearch.obj | fnv360_0822_debug, vtable, medium
 void* C_005cc910::BSScrapArray_ScalarDeletingDestructor_3(unsigned char f)
 {
-    BSScrapArray_Destructor_2(this);
+    BSScrapArray_Destructor_3(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -2548,14 +2549,14 @@ struct C_005d04b0 { void* BSScrapArray_ScalarDeletingDestructor_5(unsigned char 
 // pdb: BSScrapArray<NavMeshSearchLink,1024>::`scalar deleting destructor' | NavMeshSearchMaxCost.obj | fnv360_0822_debug, vtable, medium
 void* C_005d04b0::BSScrapArray_ScalarDeletingDestructor_5(unsigned char f)
 {
-    BSScrapArray_Destructor_3(this);
+    BSScrapArray_Destructor_5(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005d0df0 { void* BSSimpleArray_ScalarDeletingDestructor_4(unsigned char f); };
+struct C_005d0df0 { void* BSSimpleArray_ScalarDeletingDestructor_40(unsigned char f); };
 // pdb: BSSimpleArray<PathingLocation,1024>::`scalar deleting destructor' | NavMeshSearchMultipleGoals.obj | fnv360_0822_debug, vtable, medium
-void* C_005d0df0::BSSimpleArray_ScalarDeletingDestructor_4(unsigned char f)
+void* C_005d0df0::BSSimpleArray_ScalarDeletingDestructor_40(unsigned char f)
 {
     FUN_005d0d90(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -2580,29 +2581,29 @@ void* C_005d4b90::PathSmootherPOVSearch_ScalarDeletingDestructor(unsigned char f
     return this;
 }
 
-struct C_005da170 { void* FUN_005da170(unsigned char f); };
+struct C_005da170 { void* NiTPointerMap_ScalarDeletingDestructor_15(unsigned char f); };
 // pdb: NiTPointerMap<unsigned int,NavMeshInfo *>::`scalar deleting destructor' | NavMeshInfoMap.obj | fnv360_0822_debug, vtable, medium
-void* C_005da170::FUN_005da170(unsigned char f)
+void* C_005da170::NiTPointerMap_ScalarDeletingDestructor_15(unsigned char f)
 {
     FUN_005d9cb0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005da190 { void* FUN_005da190(unsigned char f); };
+struct C_005da190 { void* NiTMap_ScalarDeletingDestructor_32(unsigned char f); };
 // pdb: NiTMap<unsigned int,NiTMap<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *> *>::`scalar deleting destructor' | NavMeshInfoMap.obj | fnv360_0822_debug, vtable, medium
-void* C_005da190::FUN_005da190(unsigned char f)
+void* C_005da190::NiTMap_ScalarDeletingDestructor_32(unsigned char f)
 {
     FUN_005d9d40(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005da1b0 { void* FUN_005da1b0(unsigned char f); };
+struct C_005da1b0 { void* NiTMap_ScalarDeletingDestructor_33(unsigned char f); };
 // pdb: NiTMap<unsigned int,BSSimpleArray<NavMeshInfo *,1024> *>::`scalar deleting destructor' | NavMeshInfoMap.obj | fnv360_0822_debug, vtable, medium
-void* C_005da1b0::FUN_005da1b0(unsigned char f)
+void* C_005da1b0::NiTMap_ScalarDeletingDestructor_33(unsigned char f)
 {
-    FUN_005da100(this);
+    NiTMap_Destructor_29(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -2620,7 +2621,7 @@ struct C_005dbeb0 { void* BSScrapArray_ScalarDeletingDestructor_7(unsigned char 
 // pdb: BSScrapArray<AStarNode<NavMeshInfo const *,TESObjectREFR *> *,1024>::`scalar deleting destructor' | NavMeshInfoSearch.obj | fnv360_0822_debug, vtable, medium
 void* C_005dbeb0::BSScrapArray_ScalarDeletingDestructor_7(unsigned char f)
 {
-    BSScrapArray_Destructor_4(this);
+    BSScrapArray_Destructor_7(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -2652,45 +2653,45 @@ void* C_005e0310::BSScrapArray_ScalarDeletingDestructor_9(unsigned char f)
     return this;
 }
 
-struct C_005e5fd0 { void* FUN_005e5fd0(unsigned char f); };
+struct C_005e5fd0 { void* NiTMap_ScalarDeletingDestructor_34(unsigned char f); };
 // pdb: NiTMap<unsigned int,NiPointer<ReferenceObstacleArray> >::`scalar deleting destructor' | NavMeshObstacleManager.obj | fnv360_0822_debug, vtable, medium
-void* C_005e5fd0::FUN_005e5fd0(unsigned char f)
+void* C_005e5fd0::NiTMap_ScalarDeletingDestructor_34(unsigned char f)
 {
-    FUN_005e4db0(this);
+    NiTMap_Destructor_30(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005e5ff0 { void* FUN_005e5ff0(unsigned char f); };
+struct C_005e5ff0 { void* NiTMap_ScalarDeletingDestructor_35(unsigned char f); };
 // pdb: NiTMap<bhkRigidBody *,NiPointer<ObstacleData> >::`scalar deleting destructor' | NavMeshObstacleManager.obj | fnv360_0822_debug, vtable, medium
-void* C_005e5ff0::FUN_005e5ff0(unsigned char f)
+void* C_005e5ff0::NiTMap_ScalarDeletingDestructor_35(unsigned char f)
 {
-    FUN_005e4eb0(this);
+    NiTMap_Destructor_31(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005e6010 { void* FUN_005e6010(unsigned char f); };
+struct C_005e6010 { void* NiTMap_ScalarDeletingDestructor_36(unsigned char f); };
 // pdb: NiTMap<unsigned int,ObstacleTaskData *>::`scalar deleting destructor' | NavMeshObstacleManager.obj | fnv360_0822_debug, vtable, medium
-void* C_005e6010::FUN_005e6010(unsigned char f)
+void* C_005e6010::NiTMap_ScalarDeletingDestructor_36(unsigned char f)
 {
-    FUN_005e4f40(this);
+    NiTMap_Destructor_32(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005e62d0 { void* FUN_005e62d0(unsigned char f); };
+struct C_005e62d0 { void* BSScrapArray_ScalarDeletingDestructor_10(unsigned char f); };
 // pdb: BSScrapArray<TESObjectCELL *,1024>::`scalar deleting destructor' | NavMeshObstacleManager.obj | fnv360_0822_debug, vtable, medium
-void* C_005e62d0::FUN_005e62d0(unsigned char f)
+void* C_005e62d0::BSScrapArray_ScalarDeletingDestructor_10(unsigned char f)
 {
     FUN_005e61a0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005e7730 { void* FUN_005e7730(unsigned char f); };
+struct C_005e7730 { void* BSScrapArray_ScalarDeletingDestructor_11(unsigned char f); };
 // pdb: BSScrapArray<NavMeshPtr,1024>::`scalar deleting destructor' | NavMeshObstacleManager.obj | fnv360_0822_retail, vtable, medium
-void* C_005e7730::FUN_005e7730(unsigned char f)
+void* C_005e7730::BSScrapArray_ScalarDeletingDestructor_11(unsigned char f)
 {
     FUN_005e7680(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -2715,9 +2716,9 @@ void* C_005e9c60::FUN_005e9c60(unsigned char f)
     return this;
 }
 
-struct C_005ea8c0 { void* BSSimpleArray_ScalarDeletingDestructor_5(unsigned char f); };
+struct C_005ea8c0 { void* BSSimpleArray_ScalarDeletingDestructor_55(unsigned char f); };
 // pdb: BSSimpleArray<ObstacleTaskNavMeshOperation,1024>::`scalar deleting destructor' | NavMeshObstacleTask.obj | fnv360_0822_retail, vtable, medium
-void* C_005ea8c0::BSSimpleArray_ScalarDeletingDestructor_5(unsigned char f)
+void* C_005ea8c0::BSSimpleArray_ScalarDeletingDestructor_55(unsigned char f)
 {
     FUN_005ea860(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -2733,119 +2734,119 @@ void* C_005eaa30::ObstacleTaskData_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_005ebc90 { void* FUN_005ebc90(unsigned char f); };
+struct C_005ebc90 { void* BSScrapArray_ScalarDeletingDestructor_12(unsigned char f); };
 // pdb: BSScrapArray<NavMeshInfo const *,1024>::`scalar deleting destructor' | PathBuilder.obj | fnv360_0822_debug, vtable, medium
-void* C_005ebc90::FUN_005ebc90(unsigned char f)
+void* C_005ebc90::BSScrapArray_ScalarDeletingDestructor_12(unsigned char f)
 {
     FUN_005eb550(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005ebcb0 { void* FUN_005ebcb0(unsigned char f); };
+struct C_005ebcb0 { void* BSScrapArray_ScalarDeletingDestructor_13(unsigned char f); };
 // pdb: BSScrapArray<TESObjectREFR *,1024>::`scalar deleting destructor' | PathBuilder.obj | fnv360_0822_debug, vtable, medium
-void* C_005ebcb0::FUN_005ebcb0(unsigned char f)
+void* C_005ebcb0::BSScrapArray_ScalarDeletingDestructor_13(unsigned char f)
 {
-    BSScrapArray_Destructor_5(this);
+    BSScrapArray_Destructor_10(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005ebd20 { void* FUN_005ebd20(unsigned char f); };
+struct C_005ebd20 { void* BSScrapArray_ScalarDeletingDestructor_14(unsigned char f); };
 // pdb: BSScrapArray<bool,1024>::`scalar deleting destructor' | PathBuilder.obj | fnv360_0822_debug, vtable, medium
-void* C_005ebd20::FUN_005ebd20(unsigned char f)
+void* C_005ebd20::BSScrapArray_ScalarDeletingDestructor_14(unsigned char f)
 {
-    BSScrapArray_Destructor_6(this);
+    BSScrapArray_Destructor_11(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005ebd40 { void* FUN_005ebd40(unsigned char f); };
+struct C_005ebd40 { void* BSScrapArray_ScalarDeletingDestructor_15(unsigned char f); };
 // pdb: BSScrapArray<PathBuilder::VirtualNodeSegment,1024>::`scalar deleting destructor' | PathBuilder.obj | fnv360_0822_debug, vtable, medium
-void* C_005ebd40::FUN_005ebd40(unsigned char f)
+void* C_005ebd40::BSScrapArray_ScalarDeletingDestructor_15(unsigned char f)
 {
-    BSScrapArray_Destructor_7(this);
+    BSScrapArray_Destructor_12(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005ebdb0 { void* FUN_005ebdb0(unsigned char f); };
+struct C_005ebdb0 { void* BSScrapArray_ScalarDeletingDestructor_16(unsigned char f); };
 // pdb: BSScrapArray<FastNavMeshTriHandle,1024>::`scalar deleting destructor' | PathBuilder.obj | fnv360_0822_debug, vtable, medium
-void* C_005ebdb0::FUN_005ebdb0(unsigned char f)
+void* C_005ebdb0::BSScrapArray_ScalarDeletingDestructor_16(unsigned char f)
 {
-    BSScrapArray_Destructor_8(this);
+    BSScrapArray_Destructor_13(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005ebdd0 { void* FUN_005ebdd0(unsigned char f); };
+struct C_005ebdd0 { void* BSScrapArray_ScalarDeletingDestructor_17(unsigned char f); };
 // pdb: BSScrapArray<int,1024>::`scalar deleting destructor' | PathBuilder.obj | fnv360_0822_debug, vtable, medium
-void* C_005ebdd0::FUN_005ebdd0(unsigned char f)
+void* C_005ebdd0::BSScrapArray_ScalarDeletingDestructor_17(unsigned char f)
 {
-    BSScrapArray_Destructor_9(this);
+    BSScrapArray_Destructor_14(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005f39d0 { void* FUN_005f39d0(unsigned char f); };
+struct C_005f39d0 { void* BSScrapArray_ScalarDeletingDestructor_18(unsigned char f); };
 // pdb: BSScrapArray<PathingNode *,1024>::`scalar deleting destructor' | Pathfind.obj | fnv360_0822_debug, vtable, medium
-void* C_005f39d0::FUN_005f39d0(unsigned char f)
+void* C_005f39d0::BSScrapArray_ScalarDeletingDestructor_18(unsigned char f)
 {
-    FUN_005f3690(this);
+    BSScrapArray_Destructor_15(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005f3ae0 { void* FUN_005f3ae0(unsigned char f); };
+struct C_005f3ae0 { void* BSScrapArray_ScalarDeletingDestructor_19(unsigned char f); };
 // pdb: BSScrapArray<float,1024>::`scalar deleting destructor' | Pathfind.obj | fnv360_0822_debug, vtable, medium
-void* C_005f3ae0::FUN_005f3ae0(unsigned char f)
+void* C_005f3ae0::BSScrapArray_ScalarDeletingDestructor_19(unsigned char f)
 {
     FUN_005f37b0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005f3b50 { void* FUN_005f3b50(unsigned char f); };
+struct C_005f3b50 { void* BSScrapArray_ScalarDeletingDestructor_20(unsigned char f); };
 // pdb: BSScrapArray<CrossedTriangle,1024>::`scalar deleting destructor' | Pathfind.obj | fnv360_0822_debug, vtable, medium
-void* C_005f3b50::FUN_005f3b50(unsigned char f)
+void* C_005f3b50::BSScrapArray_ScalarDeletingDestructor_20(unsigned char f)
 {
     FUN_005f38c0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_005f4530 { void* BSSimpleArray_ScalarDeletingDestructor_6(unsigned char f); };
+struct C_005f4530 { void* BSSimpleArray_ScalarDeletingDestructor_63(unsigned char f); };
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::`scalar deleting destructor' | Pathfind.obj | fnv360_0822_debug, vtable, medium
-void* C_005f4530::BSSimpleArray_ScalarDeletingDestructor_6(unsigned char f)
+void* C_005f4530::BSSimpleArray_ScalarDeletingDestructor_63(unsigned char f)
 {
     FUN_005f4240(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00600050 { void* FUN_00600050(unsigned char f); };
+struct C_00600050 { void* NiTMap_ScalarDeletingDestructor_38(unsigned char f); };
 // pdb: NiTMap<unsigned int,unsigned int>::`scalar deleting destructor' | PathingLOSMap.obj | fnv360_0822_debug, vtable, medium
-void* C_00600050::FUN_00600050(unsigned char f)
+void* C_00600050::NiTMap_ScalarDeletingDestructor_38(unsigned char f)
 {
     FUN_005fffa0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006062b0 { void* BSSimpleArray_ScalarDeletingDestructor_7(unsigned char f); };
+struct C_006062b0 { void* BSSimpleArray_ScalarDeletingDestructor_65(unsigned char f); };
 // pdb: BSSimpleArray<VirtualPathingNode,1024>::`scalar deleting destructor' | PathingSolution.obj | fnv360_0822_retail, vtable, medium
-void* C_006062b0::BSSimpleArray_ScalarDeletingDestructor_7(unsigned char f)
+void* C_006062b0::BSSimpleArray_ScalarDeletingDestructor_65(unsigned char f)
 {
-    BSSimpleArray_Destructor(this);
+    BSSimpleArray_Destructor_59(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006062d0 { void* BSSimpleArray_ScalarDeletingDestructor_8(unsigned char f); };
+struct C_006062d0 { void* BSSimpleArray_ScalarDeletingDestructor_66(unsigned char f); };
 // pdb: BSSimpleArray<PathingNode,1024>::`scalar deleting destructor' | PathingSolution.obj | fnv360_0822_retail, vtable, medium
-void* C_006062d0::BSSimpleArray_ScalarDeletingDestructor_8(unsigned char f)
+void* C_006062d0::BSSimpleArray_ScalarDeletingDestructor_66(unsigned char f)
 {
-    BSSimpleArray_Destructor_3(this);
+    BSSimpleArray_Destructor_60(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -2868,65 +2869,65 @@ void* C_00607680::BSTStaticFreeList_ScalarDeletingDestructor_2(unsigned char f)
     return this;
 }
 
-struct C_00609070 { void* FUN_00609070(unsigned char f); };
+struct C_00609070 { void* LockFreeMap_ScalarDeletingDestructor_11(unsigned char f); };
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::`scalar deleting destructor' | PathManager.obj | fnv360_0822_retail, vtable, medium
-void* C_00609070::FUN_00609070(unsigned char f)
+void* C_00609070::LockFreeMap_ScalarDeletingDestructor_11(unsigned char f)
 {
     FUN_00608ff0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0060b200 { void* FUN_0060b200(unsigned char f); };
+struct C_0060b200 { void* BSScrapArray_ScalarDeletingDestructor_21(unsigned char f); };
 // pdb: BSScrapArray<PathSmoother::PathEdge *,1024>::`scalar deleting destructor' | PathSmoother.obj | fnv360_0822_debug, vtable, medium
-void* C_0060b200::FUN_0060b200(unsigned char f)
+void* C_0060b200::BSScrapArray_ScalarDeletingDestructor_21(unsigned char f)
 {
     FUN_0060aba0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0060b270 { void* FUN_0060b270(unsigned char f); };
+struct C_0060b270 { void* BSScrapArray_ScalarDeletingDestructor_22(unsigned char f); };
 // pdb: BSScrapArray<PathSmoother::UniqueVert *,1024>::`scalar deleting destructor' | PathSmoother.obj | fnv360_0822_debug, vtable, medium
-void* C_0060b270::FUN_0060b270(unsigned char f)
+void* C_0060b270::BSScrapArray_ScalarDeletingDestructor_22(unsigned char f)
 {
     FUN_0060ad00(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0060b2e0 { void* FUN_0060b2e0(unsigned char f); };
+struct C_0060b2e0 { void* BSScrapArray_ScalarDeletingDestructor_23(unsigned char f); };
 // pdb: BSScrapArray<PathSmoother::BoundsEdge *,1024>::`scalar deleting destructor' | PathSmoother.obj | fnv360_0822_debug, vtable, medium
-void* C_0060b2e0::FUN_0060b2e0(unsigned char f)
+void* C_0060b2e0::BSScrapArray_ScalarDeletingDestructor_23(unsigned char f)
 {
     FUN_0060ae60(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0060b350 { void* FUN_0060b350(unsigned char f); };
+struct C_0060b350 { void* BSScrapArray_ScalarDeletingDestructor_24(unsigned char f); };
 // pdb: BSScrapArray<PathSmoother::AvoidNode,1024>::`scalar deleting destructor' | PathSmoother.obj | fnv360_0822_debug, vtable, medium
-void* C_0060b350::FUN_0060b350(unsigned char f)
+void* C_0060b350::BSScrapArray_ScalarDeletingDestructor_24(unsigned char f)
 {
     FUN_0060b120(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0060ba60 { void* FUN_0060ba60(unsigned char f); };
+struct C_0060ba60 { void* BSScrapArray_ScalarDeletingDestructor_25(unsigned char f); };
 // pdb: BSScrapArray<PathingLocation,1024>::`scalar deleting destructor' | PathSmoother.obj | fnv360_0822_debug, vtable, medium
-void* C_0060ba60::FUN_0060ba60(unsigned char f)
+void* C_0060ba60::BSScrapArray_ScalarDeletingDestructor_25(unsigned char f)
 {
     FUN_0060b940(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0060f150 { void* FUN_0060f150(unsigned char f); };
+struct C_0060f150 { void* BSScrapArray_ScalarDeletingDestructor_26(unsigned char f); };
 // pdb: BSScrapArray<AStarNode<ParentSpaceNode,TeleportLink> *,1024>::`scalar deleting destructor' | TeleportDoorSearch.obj | fnv360_0822_debug, vtable, medium
-void* C_0060f150::FUN_0060f150(unsigned char f)
+void* C_0060f150::BSScrapArray_ScalarDeletingDestructor_26(unsigned char f)
 {
-    FUN_0060f0c0(this);
+    BSScrapArray_Destructor_16(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -2949,9 +2950,9 @@ void* C_006110f0::BGSDistantObjectBlockLoadTask_ScalarDeletingDestructor(unsigne
     return this;
 }
 
-struct C_006120b0 { void* BSMap_ScalarDeletingDestructor_3(unsigned char f); };
+struct C_006120b0 { void* BSMap_ScalarDeletingDestructor_5(unsigned char f); };
 // pdb: BSMap<unsigned int,BGSDistantTreeBlock::InstanceData *>::`scalar deleting destructor' | BGSDistantTreeBlock.obj | fnv360_0822_debug, vtable, medium
-void* C_006120b0::BSMap_ScalarDeletingDestructor_3(unsigned char f)
+void* C_006120b0::BSMap_ScalarDeletingDestructor_5(unsigned char f)
 {
     FUN_00611f70(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -3230,36 +3231,36 @@ void* C_0065a900::LockPickMenu_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_006639d0 { void* FUN_006639d0(unsigned char f); };
+struct C_006639d0 { void* ListBox_ScalarDeletingDestructor_10(unsigned char f); };
 // pdb: ListBox<BGSNote *>::`scalar deleting destructor' | MapMenu.obj | fnv360_0822_debug, vtable, medium
-void* C_006639d0::FUN_006639d0(unsigned char f)
+void* C_006639d0::ListBox_ScalarDeletingDestructor_10(unsigned char f)
 {
     FUN_00662d40(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006639f0 { void* FUN_006639f0(unsigned char f); };
+struct C_006639f0 { void* ListBox_ScalarDeletingDestructor_11(unsigned char f); };
 // pdb: ListBox<TESObjectREFR *>::`scalar deleting destructor' | MapMenu.obj | fnv360_0822_debug, vtable, medium
-void* C_006639f0::FUN_006639f0(unsigned char f)
+void* C_006639f0::ListBox_ScalarDeletingDestructor_11(unsigned char f)
 {
     FUN_00663170(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00663a10 { void* FUN_00663a10(unsigned char f); };
+struct C_00663a10 { void* ListBox_ScalarDeletingDestructor_12(unsigned char f); };
 // pdb: ListBox<BGSQuestObjective *>::`scalar deleting destructor' | MapMenu.obj | fnv360_0822_debug, vtable, medium
-void* C_00663a10::FUN_00663a10(unsigned char f)
+void* C_00663a10::ListBox_ScalarDeletingDestructor_12(unsigned char f)
 {
     FUN_006635a0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006649c0 { void* FUN_006649c0(unsigned char f); };
+struct C_006649c0 { void* ListBox_ScalarDeletingDestructor_13(unsigned char f); };
 // pdb: ListBox<TESQuest *>::`scalar deleting destructor' | MapMenu.obj | fnv360_0822_debug, vtable, medium
-void* C_006649c0::FUN_006649c0(unsigned char f)
+void* C_006649c0::ListBox_ScalarDeletingDestructor_13(unsigned char f)
 {
     FUN_00664750(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -3320,9 +3321,9 @@ void* C_00674440::RepairServicesMenu_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_0067eaa0 { void* FUN_0067eaa0(unsigned char f); };
+struct C_0067eaa0 { void* ListBox_ScalarDeletingDestructor_14(unsigned char f); };
 // pdb: ListBox<BGSSaveLoadFileEntry *>::`scalar deleting destructor' | StartMenu.obj | fnv360_0822_debug, vtable, medium
-void* C_0067eaa0::FUN_0067eaa0(unsigned char f)
+void* C_0067eaa0::ListBox_ScalarDeletingDestructor_14(unsigned char f)
 {
     FUN_0067e7d0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -3356,11 +3357,11 @@ void* C_0069b1e0::FORenderedMenu_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_006a03b0 { void* FUN_006a03b0(unsigned char f); };
+struct C_006a03b0 { void* NiTMap_ScalarDeletingDestructor_39(unsigned char f); };
 // pdb: NiTMap<unsigned int,IDebugTextPage *>::`scalar deleting destructor' | DebugTextManager.obj | fnv360_0822_debug, vtable, medium
-void* C_006a03b0::FUN_006a03b0(unsigned char f)
+void* C_006a03b0::NiTMap_ScalarDeletingDestructor_39(unsigned char f)
 {
-    FUN_006a0300(this);
+    NiTMap_Destructor_34(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -3495,11 +3496,11 @@ void* C_006bbe60::TelekinesisEffect_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_006be760 { void* FUN_006be760(unsigned char f); };
+struct C_006be760 { void* NiTPointerMap_ScalarDeletingDestructor_16(unsigned char f); };
 // pdb: NiTPointerMap<unsigned int,BSSoundHandle *>::`scalar deleting destructor' | FalloutAudio.obj | fnv360_0822_debug, vtable, medium
-void* C_006be760::FUN_006be760(unsigned char f)
+void* C_006be760::NiTPointerMap_ScalarDeletingDestructor_16(unsigned char f)
 {
-    NiTPointerMap_Destructor_7(this);
+    NiTPointerMap_Destructor_11(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -3514,56 +3515,57 @@ void* C_006c0be0::StreamingVoiceContext_ScalarDeletingDestructor(unsigned char f
     return this;
 }
 
-struct C_006c6530 { void* FUN_006c6530(unsigned char f); };
+struct C_006c6530 { void* NiTPointerMap_ScalarDeletingDestructor_17(unsigned char f); };
 // pdb: NiTPointerMap<int,unsigned int>::`scalar deleting destructor' | ImpactMixer.obj | fnv360_0822_debug, vtable, medium
-void* C_006c6530::FUN_006c6530(unsigned char f)
+void* C_006c6530::NiTPointerMap_ScalarDeletingDestructor_17(unsigned char f)
 {
-    NiTPointerMap_Destructor_8(this);
+    NiTPointerMap_Destructor_12(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006cae20 { void* FUN_006cae20(unsigned char f); };
+struct C_006cae20 { void* NiTMap_ScalarDeletingDestructor_40(unsigned char f); };
 // pdb: NiTMap<unsigned int,ReconstructFormData>::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | fnv360_0822_debug, vtable, medium
-void* C_006cae20::FUN_006cae20(unsigned char f)
+void* C_006cae20::NiTMap_ScalarDeletingDestructor_40(unsigned char f)
 {
-    FUN_006ca500(this);
+    NiTMap_Destructor_35(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006cae40 { void* FUN_006cae40(unsigned char f); };
+struct C_006cae40 { void* NiTMap_ScalarDeletingDestructor_41(unsigned char f); };
 // pdb: NiTMap<unsigned int,BGSReconstructFormsMap *>::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | fnv360_0822_debug, vtable, medium
-void* C_006cae40::FUN_006cae40(unsigned char f)
+void* C_006cae40::NiTMap_ScalarDeletingDestructor_41(unsigned char f)
 {
     FUN_006ca590(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006cae60 { void* FUN_006cae60(unsigned char f); };
+struct C_006cae60 { void* NiTMap_ScalarDeletingDestructor_42(unsigned char f); };
 // pdb: NiTMap<unsigned int,BGSReconstructCellsMap *>::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | fnv360_0822_debug, vtable, medium
-void* C_006cae60::FUN_006cae60(unsigned char f)
+void* C_006cae60::NiTMap_ScalarDeletingDestructor_42(unsigned char f)
 {
-    FUN_006ca620(this);
+    NiTMap_Destructor_37(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006cae80 { void* FUN_006cae80(unsigned char f); };
+struct C_006cae80 { void* NiTMap_ScalarDeletingDestructor_43(unsigned char f); };
 // pdb: NiTMap<unsigned int,BGSReconstructCellSubBlocksMap *>::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | fnv360_0822_debug, vtable, medium
-void* C_006cae80::FUN_006cae80(unsigned char f)
+void* C_006cae80::NiTMap_ScalarDeletingDestructor_43(unsigned char f)
 {
     FUN_006ca6b0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006caea0 { void* FUN_006caea0(unsigned char f); };
+struct C_006caea0 { void* NiTMap_ScalarDeletingDestructor_44(unsigned char f); };
 // pdb: NiTMap<unsigned int,BGSReconstructCellBlocksMap *>::`scalar deleting destructor' | BGSReconstructFormsInAllFilesMap.obj | fnv360_0822_debug, vtable, low, conflict (skyrim: BGSConstructFormsMap::~BGSConstructFormsMap)
-void* C_006caea0::FUN_006caea0(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_006caea0::NiTMap_ScalarDeletingDestructor_44(unsigned char f)
 {
-    FUN_006ca740(this);
+    NiTMap_Destructor_39(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -3630,16 +3632,16 @@ struct C_006cc340 { void* BGSOffsetDataArray_ScalarDeletingDestructor(unsigned c
 // name: medium confidence, the symbol link and a separate reading agree
 void* C_006cc340::BGSOffsetDataArray_ScalarDeletingDestructor(unsigned char f)
 {
-    BSScrapArray__Reallocate(this);
+    BSScrapArray__Reallocate_8(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006cd4e0 { void* FUN_006cd4e0(unsigned char f); };
+struct C_006cd4e0 { void* NiTPointerMap_ScalarDeletingDestructor_18(unsigned char f); };
 // pdb: NiTPointerMap<unsigned int,BGSFormChanges *>::`scalar deleting destructor' | BGSSaveLoadChangesMap.obj | fnv360_0822_debug, vtable, medium
-void* C_006cd4e0::FUN_006cd4e0(unsigned char f)
+void* C_006cd4e0::NiTPointerMap_ScalarDeletingDestructor_18(unsigned char f)
 {
-    NiTPointerMap_Destructor_9(this);
+    NiTPointerMap_Destructor_13(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -3653,45 +3655,45 @@ void* C_006cd550::BGSSaveLoadChangesMap_ScalarDeletingDestructor(unsigned char f
     return this;
 }
 
-struct C_006cfa30 { void* FUN_006cfa30(unsigned char f); };
+struct C_006cfa30 { void* NiTMap_ScalarDeletingDestructor_46(unsigned char f); };
 // pdb: NiTMap<unsigned int,Actor *>::`scalar deleting destructor' | BGSSaveLoadGame.obj | fnv360_0822_debug, vtable, medium
-void* C_006cfa30::FUN_006cfa30(unsigned char f)
+void* C_006cfa30::NiTMap_ScalarDeletingDestructor_46(unsigned char f)
 {
     FUN_006cf100(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006d1da0 { void* FUN_006d1da0(unsigned char f); };
+struct C_006d1da0 { void* NiTMap_ScalarDeletingDestructor_48(unsigned char f); };
 // pdb: NiTMap<TESGlobal *,bool>::`scalar deleting destructor' | BGSSaveLoadGlobalData.obj | fnv360_0822_debug, vtable, medium
-void* C_006d1da0::FUN_006d1da0(unsigned char f)
+void* C_006d1da0::NiTMap_ScalarDeletingDestructor_48(unsigned char f)
 {
     FUN_006d1ba0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006d69b0 { void* FUN_006d69b0(unsigned char f); };
+struct C_006d69b0 { void* NiTMap_ScalarDeletingDestructor_49(unsigned char f); };
 // pdb: NiTMap<unsigned int,BSSimpleArray<unsigned int,1024> *>::`scalar deleting destructor' | BGSSaveLoadReferencesMap.obj | fnv360_0822_debug, vtable, medium
-void* C_006d69b0::FUN_006d69b0(unsigned char f)
+void* C_006d69b0::NiTMap_ScalarDeletingDestructor_49(unsigned char f)
 {
-    FUN_006d6510(this);
+    NiTMap_Destructor_43(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006d69d0 { void* FUN_006d69d0(unsigned char f); };
+struct C_006d69d0 { void* NiTPointerMap_ScalarDeletingDestructor_19(unsigned char f); };
 // pdb: NiTPointerMap<unsigned int,unsigned int>::`scalar deleting destructor' | BGSSaveLoadReferencesMap.obj | fnv360_0822_debug, vtable, medium
-void* C_006d69d0::FUN_006d69d0(unsigned char f)
+void* C_006d69d0::NiTPointerMap_ScalarDeletingDestructor_19(unsigned char f)
 {
     FUN_006d65a0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006d69f0 { void* FUN_006d69f0(unsigned char f); };
+struct C_006d69f0 { void* NiTPointerMap_ScalarDeletingDestructor_20(unsigned char f); };
 // pdb: NiTPointerMap<unsigned int,BGSCellNumericIDArrayMap *>::`scalar deleting destructor' | BGSSaveLoadReferencesMap.obj | fnv360_0822_debug, vtable, medium
-void* C_006d69f0::FUN_006d69f0(unsigned char f)
+void* C_006d69f0::NiTPointerMap_ScalarDeletingDestructor_20(unsigned char f)
 {
     FUN_006d6630(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -3707,9 +3709,9 @@ void* C_006d6a60::BGSCellNumericIDArrayMap_ScalarDeletingDestructor(unsigned cha
     return this;
 }
 
-struct C_006d7dc0 { void* FUN_006d7dc0(unsigned char f); };
+struct C_006d7dc0 { void* NiTMap_ScalarDeletingDestructor_50(unsigned char f); };
 // pdb: NiTMap<enum ENUM_FORM_ID,BSSimpleList<SavedFormData *> *>::`scalar deleting destructor' | BGSSaveLoadStructs.obj | fnv360_0822_debug, vtable, high
-void* C_006d7dc0::FUN_006d7dc0(unsigned char f)
+void* C_006d7dc0::NiTMap_ScalarDeletingDestructor_50(unsigned char f)
 {
     FUN_006d6f60(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -3734,56 +3736,56 @@ void* C_006dacb0::SaveGameFile_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_006dd760 { void* FUN_006dd760(unsigned char f); };
+struct C_006dd760 { void* NiTPointerMap_ScalarDeletingDestructor_21(unsigned char f); };
 // pdb: NiTPointerMap<unsigned int,ChangeData *>::`scalar deleting destructor' | TESSaveLoadGame.obj | fnv360_0822_debug, vtable, medium
-void* C_006dd760::FUN_006dd760(unsigned char f)
+void* C_006dd760::NiTPointerMap_ScalarDeletingDestructor_21(unsigned char f)
 {
-    FUN_006dc060(this);
+    NiTPointerMap_Destructor_16(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006dd780 { void* FUN_006dd780(unsigned char f); };
+struct C_006dd780 { void* NiTPointerMap_ScalarDeletingDestructor_22(unsigned char f); };
 // pdb: NiTPointerMap<unsigned int,BSSimpleList<unsigned int> *>::`scalar deleting destructor' | TESSaveLoadGame.obj | fnv360_0822_debug, vtable, medium
-void* C_006dd780::FUN_006dd780(unsigned char f)
+void* C_006dd780::NiTPointerMap_ScalarDeletingDestructor_22(unsigned char f)
 {
     FUN_006dc0f0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006dd7a0 { void* FUN_006dd7a0(unsigned char f); };
+struct C_006dd7a0 { void* NiTPointerMap_ScalarDeletingDestructor_23(unsigned char f); };
 // pdb: NiTPointerMap<unsigned int,BSSimpleList<ExteriorCellReferenceData *> *>::`scalar deleting destructor' | TESSaveLoadGame.obj | fnv360_0822_debug, vtable, medium
-void* C_006dd7a0::FUN_006dd7a0(unsigned char f)
+void* C_006dd7a0::NiTPointerMap_ScalarDeletingDestructor_23(unsigned char f)
 {
     FUN_006dc180(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006dd7c0 { void* FUN_006dd7c0(unsigned char f); };
+struct C_006dd7c0 { void* NiTPointerMap_ScalarDeletingDestructor_24(unsigned char f); };
 // pdb: NiTPointerMap<unsigned int,void *>::`scalar deleting destructor' | TESSaveLoadGame.obj | fnv360_0822_debug, vtable, medium
-void* C_006dd7c0::FUN_006dd7c0(unsigned char f)
+void* C_006dd7c0::NiTPointerMap_ScalarDeletingDestructor_24(unsigned char f)
 {
-    FUN_006dc210(this);
+    NiTPointerMap_Destructor_19(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006dd7e0 { void* FUN_006dd7e0(unsigned char f); };
+struct C_006dd7e0 { void* NiTPointerMap_ScalarDeletingDestructor_25(unsigned char f); };
 // pdb: NiTPointerMap<unsigned char,BSSimpleList<LoadFormHeader *> *>::`scalar deleting destructor' | TESSaveLoadGame.obj | fnv360_0822_debug, vtable, medium
-void* C_006dd7e0::FUN_006dd7e0(unsigned char f)
+void* C_006dd7e0::NiTPointerMap_ScalarDeletingDestructor_25(unsigned char f)
 {
-    FUN_006dd6f0(this);
+    NiTPointerMap_Destructor_20(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_006dd800 { void* FUN_006dd800(unsigned char f); };
+struct C_006dd800 { void* NiTMap_ScalarDeletingDestructor_51(unsigned char f); };
 // pdb: NiTMap<unsigned int,BSSimpleList<ExpiredCellData *> *>::`scalar deleting destructor' | TESSaveLoadGame.obj | fnv360_0822_debug, vtable, medium
-void* C_006dd800::FUN_006dd800(unsigned char f)
+void* C_006dd800::NiTMap_ScalarDeletingDestructor_51(unsigned char f)
 {
-    FUN_006dc2c0(this);
+    NiTMap_Destructor_45(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -3824,9 +3826,9 @@ void* C_006dd8b0::NumericIDBufferMap_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_006e1290 { void* FUN_006e1290(unsigned char f); };
+struct C_006e1290 { void* NiTMap_ScalarDeletingDestructor_52(unsigned char f); };
 // pdb: NiTMap<TESForm *,BGSLoadGameSubBuffer>::`scalar deleting destructor' | BGSLoadGameSubBuffer.obj | fnv360_0822_debug, vtable, medium
-void* C_006e1290::FUN_006e1290(unsigned char f)
+void* C_006e1290::NiTMap_ScalarDeletingDestructor_52(unsigned char f)
 {
     FUN_006e0ea0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -3879,9 +3881,9 @@ void* C_006f0b50::IntSeenData_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_006f1060 { void* FUN_006f1060(unsigned char f); };
+struct C_006f1060 { void* BSScrapArray_ScalarDeletingDestructor_27(unsigned char f); };
 // pdb: BSScrapArray<NiPointer<NiAVObject>,1024>::`scalar deleting destructor' | TaskQueueInterface.obj | fnv360_0822_retail, vtable, medium
-void* C_006f1060::FUN_006f1060(unsigned char f)
+void* C_006f1060::BSScrapArray_ScalarDeletingDestructor_27(unsigned char f)
 {
     FUN_006f0f50(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -3906,9 +3908,9 @@ void* C_00725ca0::BSTStaticFreeList_ScalarDeletingDestructor_3(unsigned char f)
     return this;
 }
 
-struct C_00725e90 { void* BSTCommonLLMessageQueue_ScalarDeletingDestructor(unsigned char f); };
+struct C_00725e90 { void* BSTCommonLLMessageQueue_ScalarDeletingDestructor_2(unsigned char f); };
 // pdb: BSTCommonLLMessageQueue<MobileObjectMessage>::`scalar deleting destructor' | AITaskManager.obj | fnv360_0822_retail, vtable, medium
-void* C_00725e90::BSTCommonLLMessageQueue_ScalarDeletingDestructor(unsigned char f)
+void* C_00725e90::BSTCommonLLMessageQueue_ScalarDeletingDestructor_2(unsigned char f)
 {
     FUN_00725cc0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -3924,9 +3926,9 @@ void* C_00728cf0::Character_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_0073a6c0 { void* BSTCommonLLMessageQueue_ScalarDeletingDestructor_2(unsigned char f); };
+struct C_0073a6c0 { void* BSTCommonLLMessageQueue_ScalarDeletingDestructor_3(unsigned char f); };
 // pdb: BSTCommonLLMessageQueue<ActorPathingMessage>::`scalar deleting destructor' | HighProcess.obj | fnv360_0822_retail, vtable, medium
-void* C_0073a6c0::BSTCommonLLMessageQueue_ScalarDeletingDestructor_2(unsigned char f)
+void* C_0073a6c0::BSTCommonLLMessageQueue_ScalarDeletingDestructor_3(unsigned char f)
 {
     FUN_0073a4d0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -3951,20 +3953,20 @@ void* C_00748e70::LipTask_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00749b60 { void* FUN_00749b60(unsigned char f); };
+struct C_00749b60 { void* LockFreeMap_ScalarDeletingDestructor_12(unsigned char f); };
 // pdb: LockFreeMap<MobileObject *,NiPointer<LipTask> >::`scalar deleting destructor' | LipSyncBackgroundManager.obj | fnv360_0822_retail, vtable, medium
-void* C_00749b60::FUN_00749b60(unsigned char f)
+void* C_00749b60::LockFreeMap_ScalarDeletingDestructor_12(unsigned char f)
 {
     FUN_00749ae0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0074fff0 { void* FUN_0074fff0(unsigned char f); };
+struct C_0074fff0 { void* NiTMap_ScalarDeletingDestructor_53(unsigned char f); };
 // pdb: NiTMap<LowProcess *,LP_LOCK_DATA>::`scalar deleting destructor' | LowProcess.obj | fnv360_0822_debug, vtable, medium
-void* C_0074fff0::FUN_0074fff0(unsigned char f)
+void* C_0074fff0::NiTMap_ScalarDeletingDestructor_53(unsigned char f)
 {
-    FUN_0074e360(this);
+    NiTMap_Destructor_47(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -4006,27 +4008,27 @@ void* C_00786540::PlayerCharacter_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00792bd0 { void* FUN_00792bd0(unsigned char f); };
+struct C_00792bd0 { void* BSScrapArray_ScalarDeletingDestructor_28(unsigned char f); };
 // pdb: BSScrapArray<Animation *,1024>::`scalar deleting destructor' | ProcessLists.obj | fnv360_0822_debug, vtable, medium
-void* C_00792bd0::FUN_00792bd0(unsigned char f)
+void* C_00792bd0::BSScrapArray_ScalarDeletingDestructor_28(unsigned char f)
 {
     FUN_00792910(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00792bf0 { void* FUN_00792bf0(unsigned char f); };
+struct C_00792bf0 { void* BSScrapArray_ScalarDeletingDestructor_29(unsigned char f); };
 // pdb: BSScrapArray<Actor *,1024>::`scalar deleting destructor' | ProcessLists.obj | fnv360_0822_debug, vtable, medium
-void* C_00792bf0::FUN_00792bf0(unsigned char f)
+void* C_00792bf0::BSScrapArray_ScalarDeletingDestructor_29(unsigned char f)
 {
     FUN_00792a10(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00792c60 { void* FUN_00792c60(unsigned char f); };
+struct C_00792c60 { void* BSScrapArray_ScalarDeletingDestructor_30(unsigned char f); };
 // pdb: BSScrapArray<EffectTaskData,1024>::`scalar deleting destructor' | ProcessLists.obj | fnv360_0822_debug, vtable, medium
-void* C_00792c60::FUN_00792c60(unsigned char f)
+void* C_00792c60::BSScrapArray_ScalarDeletingDestructor_30(unsigned char f)
 {
     FUN_00792ad0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -4069,45 +4071,45 @@ void* C_0079cb60::CombatCoverMap_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_007a8b00 { void* FUN_007a8b00(unsigned char f); };
+struct C_007a8b00 { void* NiTMap_ScalarDeletingDestructor_56(unsigned char f); };
 // pdb: NiTMap<Actor *,__int64>::`scalar deleting destructor' | CombatManager.obj | fnv360_0822_debug, vtable, medium
-void* C_007a8b00::FUN_007a8b00(unsigned char f)
+void* C_007a8b00::NiTMap_ScalarDeletingDestructor_56(unsigned char f)
 {
-    NiTMap_Constructor(this);
+    NiTMap_Constructor_3(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_007aa0b0 { void* FUN_007aa0b0(unsigned char f); };
+struct C_007aa0b0 { void* BSScrapArray_ScalarDeletingDestructor_31(unsigned char f); };
 // pdb: BSScrapArray<CombatPlanNode *,1024>::`scalar deleting destructor' | CombatPlanner.obj | fnv360_0822_debug, vtable, medium
-void* C_007aa0b0::FUN_007aa0b0(unsigned char f)
+void* C_007aa0b0::BSScrapArray_ScalarDeletingDestructor_31(unsigned char f)
 {
     FUN_007a9ed0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_007aa120 { void* FUN_007aa120(unsigned char f); };
+struct C_007aa120 { void* BSScrapArray_ScalarDeletingDestructor_32(unsigned char f); };
 // pdb: BSScrapArray<CombatPlanLink *,1024>::`scalar deleting destructor' | CombatPlanner.obj | fnv360_0822_debug, vtable, medium
-void* C_007aa120::FUN_007aa120(unsigned char f)
+void* C_007aa120::BSScrapArray_ScalarDeletingDestructor_32(unsigned char f)
 {
     FUN_007a9f90(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_007aa300 { void* FUN_007aa300(unsigned char f); };
+struct C_007aa300 { void* BSScrapArray_ScalarDeletingDestructor_33(unsigned char f); };
 // pdb: BSScrapArray<AStarNode<CombatPlanNode *,CombatPlanLink *> *,1024>::`scalar deleting destructor' | CombatPlanner.obj | fnv360_0822_debug, vtable, medium
-void* C_007aa300::FUN_007aa300(unsigned char f)
+void* C_007aa300::BSScrapArray_ScalarDeletingDestructor_33(unsigned char f)
 {
     FUN_007aa270(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_007b5c30 { void* FUN_007b5c30(unsigned char f); };
+struct C_007b5c30 { void* NiTMap_ScalarDeletingDestructor_57(unsigned char f); };
 // pdb: NiTMap<Actor *,CombatTargetData *>::`scalar deleting destructor' | CombatTargetMap.obj | fnv360_0822_debug, vtable, medium
-void* C_007b5c30::FUN_007b5c30(unsigned char f)
+void* C_007b5c30::NiTMap_ScalarDeletingDestructor_57(unsigned char f)
 {
     FUN_007b5b80(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -4123,11 +4125,11 @@ void* C_007b6040::CombatTargetMap_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_007b7230 { void* FUN_007b7230(unsigned char f); };
+struct C_007b7230 { void* NiTMap_ScalarDeletingDestructor_58(unsigned char f); };
 // pdb: NiTMap<unsigned int,CombatThreat *>::`scalar deleting destructor' | CombatThreatMap.obj | fnv360_0822_debug, vtable, medium
-void* C_007b7230::FUN_007b7230(unsigned char f)
+void* C_007b7230::NiTMap_ScalarDeletingDestructor_58(unsigned char f)
 {
-    FUN_007b69f0(this);
+    NiTMap_Destructor_51(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -4280,9 +4282,9 @@ void* C_007f1020::SearchPackage_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_007f2a00 { void* BSSimpleArray_ScalarDeletingDestructor_9(unsigned char f); };
+struct C_007f2a00 { void* BSSimpleArray_ScalarDeletingDestructor_108(unsigned char f); };
 // pdb: BSSimpleArray<SpectatorThreatInfo,1024>::`scalar deleting destructor' | SpectatorPackage.obj | fnv360_0822_retail, vtable, medium
-void* C_007f2a00::BSSimpleArray_ScalarDeletingDestructor_9(unsigned char f)
+void* C_007f2a00::BSSimpleArray_ScalarDeletingDestructor_108(unsigned char f)
 {
     FUN_007f2900(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -4307,18 +4309,18 @@ void* C_007f35c0::TrespassPackage_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_007f9fa0 { void* FUN_007f9fa0(unsigned char f); };
+struct C_007f9fa0 { void* NiTMap_ScalarDeletingDestructor_59(unsigned char f); };
 // pdb: NiTMap<char const *,char *>::`scalar deleting destructor' | MoviePlayer_Xenon.obj | fnv360_0822_debug, vtable, medium
-void* C_007f9fa0::FUN_007f9fa0(unsigned char f)
+void* C_007f9fa0::NiTMap_ScalarDeletingDestructor_59(unsigned char f)
 {
     FUN_007f9e60(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_007f9fc0 { void* NiTStringTemplateMap_ScalarDeletingDestructor_4(unsigned char f); };
+struct C_007f9fc0 { void* NiTStringTemplateMap_ScalarDeletingDestructor_5(unsigned char f); };
 // pdb: NiTStringTemplateMap<NiTMap<char const *,char *>,char *>::`scalar deleting destructor' | MoviePlayer_Xenon.obj | fnv360_0822_retail, vtable, medium
-void* C_007f9fc0::NiTStringTemplateMap_ScalarDeletingDestructor_4(unsigned char f)
+void* C_007f9fc0::NiTStringTemplateMap_ScalarDeletingDestructor_5(unsigned char f)
 {
     FUN_007f9ed0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -4363,20 +4365,20 @@ void* C_0081a040::NiOBBNode_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_0082ce40 { void* NiTStringTemplateMap_ScalarDeletingDestructor_5(unsigned char f); };
+struct C_0082ce40 { void* NiTStringTemplateMap_ScalarDeletingDestructor_6(unsigned char f); };
 // pdb: NiTStringTemplateMap<class NiTPointerMap<char const *,class NiObject * (__cdecl*)(void)>,class NiObject * (__cdecl*)(void)>::`scalar deleting destructor' | NiStream.obj | tesv_win, vtable, medium
-void* C_0082ce40::NiTStringTemplateMap_ScalarDeletingDestructor_5(unsigned char f)
+void* C_0082ce40::NiTStringTemplateMap_ScalarDeletingDestructor_6(unsigned char f)
 {
     FUN_0082a6a0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_0082ce60 { void* NiTStringPointerMap_ScalarDeletingDestructor(unsigned char f); };
+struct C_0082ce60 { void* NiTStringPointerMap_ScalarDeletingDestructor_2(unsigned char f); };
 // pdb: NiTStringPointerMap<unsigned short>::`scalar deleting destructor' | NiStream.obj | tesv_win, vtable, medium
-void* C_0082ce60::NiTStringPointerMap_ScalarDeletingDestructor(unsigned char f)
+void* C_0082ce60::NiTStringPointerMap_ScalarDeletingDestructor_2(unsigned char f)
 {
-    NiTStringTemplateMap_Destructor_4(this);
+    NiTStringTemplateMap_Destructor_5(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -4398,9 +4400,9 @@ void* C_00845fc0::FUN_00845fc0(unsigned char f)
     return this;
 }
 
-struct C_0086bc90 { void* BSMap_ScalarDeletingDestructor_4(unsigned char f); };
+struct C_0086bc90 { void* BSMap_ScalarDeletingDestructor_7(unsigned char f); };
 // name: inferred, medium confidence: BSMap::ScalarDeletingDestructor
-void* C_0086bc90::BSMap_ScalarDeletingDestructor_4(unsigned char f)
+void* C_0086bc90::BSMap_ScalarDeletingDestructor_7(unsigned char f)
 {
     FUN_0086bbe0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -4463,29 +4465,29 @@ void* C_008901b0::NiTPoolContainer_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00898250 { void* NiTStringTemplateMap_ScalarDeletingDestructor_6(unsigned char f); };
+struct C_00898250 { void* NiTStringTemplateMap_ScalarDeletingDestructor_7(unsigned char f); };
 // name: inferred, medium confidence: NiTStringTemplateMap::ScalarDeletingDestructor
-void* C_00898250::NiTStringTemplateMap_ScalarDeletingDestructor_6(unsigned char f)
+void* C_00898250::NiTStringTemplateMap_ScalarDeletingDestructor_7(unsigned char f)
 {
     FUN_00898080(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_008982f0 { void* NiTStringTemplateMap_ScalarDeletingDestructor_7(unsigned char f); };
+struct C_008982f0 { void* NiTStringTemplateMap_ScalarDeletingDestructor_9(unsigned char f); };
 // name: inferred, medium confidence: NiTStringTemplateMap::ScalarDeletingDestructor
-void* C_008982f0::NiTStringTemplateMap_ScalarDeletingDestructor_7(unsigned char f)
+void* C_008982f0::NiTStringTemplateMap_ScalarDeletingDestructor_9(unsigned char f)
 {
-    NiTStringTemplateMap_Destructor_5(this);
+    NiTStringTemplateMap_Destructor_7(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00898390 { void* NiTStringTemplateMap_ScalarDeletingDestructor_8(unsigned char f); };
+struct C_00898390 { void* NiTStringTemplateMap_ScalarDeletingDestructor_11(unsigned char f); };
 // name: inferred, medium confidence: NiTStringTemplateMap::ScalarDeletingDestructor
-void* C_00898390::NiTStringTemplateMap_ScalarDeletingDestructor_8(unsigned char f)
+void* C_00898390::NiTStringTemplateMap_ScalarDeletingDestructor_11(unsigned char f)
 {
-    NiTStringTemplateMap_Destructor_6(this);
+    NiTStringTemplateMap_Destructor_8(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -4495,7 +4497,7 @@ struct C_0089b9c0 { void* FUN_0089b9c0(unsigned char f); };
 // pdb params: pacDirectory
 void* C_0089b9c0::FUN_0089b9c0(unsigned char f)
 {
-    NiTStringTemplateMap_Destructor_7(this);
+    NiTStringTemplateMap_Destructor_9(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -4505,17 +4507,17 @@ struct C_0089be60 { void* FUN_0089be60(unsigned char f); };
 // pdb params: pacDirectory
 void* C_0089be60::FUN_0089be60(unsigned char f)
 {
-    NiTStringTemplateMap_Destructor(this);
+    NiTStringTemplateMap_Destructor_10(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_008a8750 { void* NiInterpController_ScalarDeletingDestructor(unsigned char f); };
+struct C_008a8750 { void* NiInterpController_ScalarDeletingDestructor_2(unsigned char f); };
 // pdb: NiInterpController::`scalar deleting destructor' | NiInterpController.obj | fnv360_0822_debug, objrun_open, low
 // name: medium confidence, the symbol link and a separate reading agree
-void* C_008a8750::NiInterpController_ScalarDeletingDestructor(unsigned char f)
+void* C_008a8750::NiInterpController_ScalarDeletingDestructor_2(unsigned char f)
 {
-    NiTStringTemplateMap_Destructor_2(this);
+    NiTStringTemplateMap_Destructor_11(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -4524,7 +4526,7 @@ struct C_008dbbe0 { void* FUN_008dbbe0(unsigned char f); };
 // pdb: BSTSingletonSDMBase<struct BSTSDMTraits<class bhkCollisionFilter,struct BSTSingletonSDMOpStaticBuffer<class bhkCollisionFilter> > >::InitSDM | bhkWorld.obj | tesv_win, objrun_open, low
 void* C_008dbbe0::FUN_008dbbe0(unsigned char f)
 {
-    FUN_008dbaa0(this);
+    NiTMap_Destructor_53(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -4533,7 +4535,7 @@ struct C_008dbc40 { void* FUN_008dbc40(unsigned char f); };
 // pdb: BSTSingletonSDMBase<struct BSTSDMTraits<class bhkBipedOrientationController,struct BSTSingletonSDMOpStaticBuffer<class bhkBipedOrientationController> > >::InitSDM | bhkWorld.obj | tesv_win, objrun_open, low
 void* C_008dbc40::FUN_008dbc40(unsigned char f)
 {
-    FUN_008dbb30(this);
+    NiTMap_Destructor_54(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -4543,7 +4545,7 @@ struct C_008e3030 { void* FUN_008e3030(unsigned char f); };
 // pdb params: aiSizeInItem
 void* C_008e3030::FUN_008e3030(unsigned char f)
 {
-    FUN_008dcf00(this);
+    NiTMap_Destructor_55(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -4561,7 +4563,7 @@ struct C_0092f5f0 { void* FUN_0092f5f0(unsigned char f); };
 // pdb: hkpCharacterRigidBody::removeListener | hkpCharacterRigidBody.obj | tesv_win, objrun_open, low
 void* C_0092f5f0::FUN_0092f5f0(unsigned char f)
 {
-    FUN_0092f540(this);
+    NiTMap_Destructor_56(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -4593,9 +4595,10 @@ void* C_00aa2d50::LockFreePriorityQueue_ScalarDeletingDestructor(unsigned char f
     return this;
 }
 
-struct C_00aa48e0 { void* FUN_00aa48e0(unsigned char f); };
+struct C_00aa48e0 { void* LockFreeMap_ScalarDeletingDestructor_13(unsigned char f); };
 // pdb: LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::`scalar deleting destructor' | IOManager.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: IOManager::OnRequestQueuedCB)
-void* C_00aa48e0::FUN_00aa48e0(unsigned char f)
+// name: medium confidence, the symbol link and a separate reading agree
+void* C_00aa48e0::LockFreeMap_ScalarDeletingDestructor_13(unsigned char f)
 {
     FUN_00aa4780(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -4615,7 +4618,7 @@ struct C_00aa4fe0 { void* LockFreeQueue_ScalarDeletingDestructor_4(unsigned char
 // pdb: LockFreeQueue<NiPointer<IOTask> >::`scalar deleting destructor' | IOManager.obj | fnv360_0822_debug, vtable, high
 void* C_00aa4fe0::LockFreeQueue_ScalarDeletingDestructor_4(unsigned char f)
 {
-    LockFreeQueue_Destructor(this);
+    LockFreeQueue_Destructor_3(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -4671,10 +4674,10 @@ void* C_00ade830::FUN_00ade830(unsigned char f)
     return this;
 }
 
-struct C_00adf2a0 { void* NiTStringPointerMap_ScalarDeletingDestructor_2(unsigned char f); };
+struct C_00adf2a0 { void* NiTStringPointerMap_ScalarDeletingDestructor_4(unsigned char f); };
 // pdb: NiTStringPointerMap<NiPointer<TallGrassShaderProperty::CachedGeometry> >::`scalar deleting destructor' | TallGrassShaderProperty.obj | fnv360_0721_beta, objrun, low
 // name: medium confidence, the symbol link and a separate reading agree
-void* C_00adf2a0::NiTStringPointerMap_ScalarDeletingDestructor_2(unsigned char f)
+void* C_00adf2a0::NiTStringPointerMap_ScalarDeletingDestructor_4(unsigned char f)
 {
     FUN_00ade9e0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -4970,7 +4973,7 @@ struct C_00bd0dc0 { void* BSAudioManagerThread_ScalarDeletingDestructor(unsigned
 // name: medium confidence, the symbol link and a separate reading agree
 void* C_00bd0dc0::BSAudioManagerThread_ScalarDeletingDestructor(unsigned char f)
 {
-    FUN_00bd0b70(this);
+    NiTPointerMap_Destructor_21(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
@@ -5020,38 +5023,38 @@ void* C_00bdc510::BSFaceGenBinaryFile_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00beb740 { void* FUN_00beb740(unsigned char f); };
+struct C_00beb740 { void* NiTPointerMap_ScalarDeletingDestructor_33(unsigned char f); };
 // pdb: NiTPointerMap<char const *,int>::`scalar deleting destructor' | Tile.obj | fnv360_0822_debug, vtable, medium
-void* C_00beb740::FUN_00beb740(unsigned char f)
+void* C_00beb740::NiTPointerMap_ScalarDeletingDestructor_33(unsigned char f)
 {
-    FUN_00beb530(this);
+    NiTPointerMap_Destructor_22(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00beb760 { void* NiTStringTemplateMap_ScalarDeletingDestructor_9(unsigned char f); };
+struct C_00beb760 { void* NiTStringTemplateMap_ScalarDeletingDestructor_13(unsigned char f); };
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,int>,int>::`scalar deleting destructor' | Tile.obj | fnv360_0822_retail, vtable, medium
-void* C_00beb760::NiTStringTemplateMap_ScalarDeletingDestructor_9(unsigned char f)
+void* C_00beb760::NiTStringTemplateMap_ScalarDeletingDestructor_13(unsigned char f)
 {
-    NiTStringTemplateMap_Destructor_8(this);
+    NiTStringTemplateMap_Destructor_13(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00bebb70 { void* FUN_00bebb70(unsigned char f); };
+struct C_00bebb70 { void* NiTPointerMap_ScalarDeletingDestructor_34(unsigned char f); };
 // pdb: NiTPointerMap<Tile::Value *,Tile::Reaction *>::`scalar deleting destructor' | Tile.obj | fnv360_0822_debug, vtable, medium
-void* C_00bebb70::FUN_00bebb70(unsigned char f)
+void* C_00bebb70::NiTPointerMap_ScalarDeletingDestructor_34(unsigned char f)
 {
     FUN_00beb4a0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00bebb90 { void* FUN_00bebb90(unsigned char f); };
+struct C_00bebb90 { void* NiTPointerMap_ScalarDeletingDestructor_35(unsigned char f); };
 // pdb: NiTPointerMap<int,int>::`scalar deleting destructor' | Tile.obj | fnv360_0822_debug, vtable, medium
-void* C_00bebb90::FUN_00bebb90(unsigned char f)
+void* C_00bebb90::NiTPointerMap_ScalarDeletingDestructor_35(unsigned char f)
 {
-    FUN_00beb650(this);
+    NiTPointerMap_Destructor_23(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }

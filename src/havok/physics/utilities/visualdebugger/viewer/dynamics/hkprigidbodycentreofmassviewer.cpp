@@ -664,20 +664,20 @@ void COMViewerPart::hkpRigidBodyCentreOfMassViewer_postSimulationCallback(void*)
 // the derived class defines only its constructor, so the compiler emits the this-adjusting thunk.
 struct PrimaryBase
 {
-    virtual void InitHkClass_hkThinBoxMotion_3();
+    virtual void InitHkClass_hkThinBoxMotion_16();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void InitHkClass_hkThinBoxMotion_3();
+    virtual void InitHkClass_hkThinBoxMotion_16();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d6a1b0
-    virtual void InitHkClass_hkThinBoxMotion_3();
+    virtual void InitHkClass_hkThinBoxMotion_16();
 };
 
 Derived::Derived()
@@ -720,18 +720,18 @@ AdjDerived::AdjDerived()
 struct Parent;
 struct FirstBase
 {
-    virtual Parent* InitHkClass_hkAabbPhantom_3(unsigned int flags) = 0;
+    virtual Parent* InitHkClass_hkAabbPhantom_16(unsigned int flags) = 0;
     unsigned int unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
 };
 struct Receiver
 {
-    virtual Parent* InitHkClass_hkAabbPhantom_3(unsigned int flags) = 0;
+    virtual Parent* InitHkClass_hkAabbPhantom_16(unsigned int flags) = 0;
 };
 struct Parent : FirstBase, Receiver
 {
     Parent();
 // @fnv 0x00d6a1e0
-    virtual Parent* InitHkClass_hkAabbPhantom_3(unsigned int flags);
+    virtual Parent* InitHkClass_hkAabbPhantom_16(unsigned int flags);
 };
 Parent::Parent()
 {}

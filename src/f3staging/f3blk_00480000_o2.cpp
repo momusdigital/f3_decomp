@@ -364,7 +364,7 @@ struct QueueReference
         if (object)
             object->Release();
     }
-    QueueReference& NiPointer_OperatorAssign_4(const QueueReference& other);
+    QueueReference& NiPointer_OperatorAssign_9(const QueueReference& other);
 };
 struct QueueNode
 {
@@ -406,7 +406,7 @@ void ObjectQueue::BSSimpleList_Remove_2(const QueueReference& object)
         if (following)
         {
             next = following->next;
-            reference.NiPointer_OperatorAssign_4(following->reference);
+            reference.NiPointer_OperatorAssign_9(following->reference);
             following->next = 0;
             following->FUN_005e4e20();
             DAT_01090a78.MemoryManager_Deallocate(following);
@@ -1917,7 +1917,7 @@ void Cls_0049cb60::FUN_0049cb60() {
 
 // @f3 0x00491eb0
 // name: medium confidence, the symbol link and a separate reading agree
-struct Component322 { void NiTArray_RemoveAll(); };
+struct Component322 { void NiTArray_RemoveAll_2(); };
 struct GlobalOwner322 {
     unsigned int unk00;
     unsigned int unk04;
@@ -1968,7 +1968,7 @@ extern unsigned int DAT_0106fce8;
 // pdb: ScreenSplatter::Clear | ScreenSplatter.obj | fnv360_0822_retail, callee_sim, low
 void __cdecl ScreenSplatter_Clear() {
     if (State322::DAT_0106fcf4) {
-        State322::DAT_0106fd24->component.NiTArray_RemoveAll();
+        State322::DAT_0106fd24->component.NiTArray_RemoveAll_2();
         State322::DAT_0106fce8 = 0;
     }
 }
@@ -4904,7 +4904,7 @@ int __cdecl FUN_00491770(float threshold) {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 
 struct Sub494150 {
-    void NiTArray_RemoveAll();
+    void NiTArray_RemoveAll_2();
 };
 
 struct Obj494150 {
@@ -4926,7 +4926,7 @@ extern Obj494150* DAT_0106ff08;
 void FUN_00494150()
 {
     if (DAT_0106ff08) {
-        DAT_0106ff08->unk9C.NiTArray_RemoveAll();
+        DAT_0106ff08->unk9C.NiTArray_RemoveAll_2();
     }
     if (DAT_0106ff08) {
         DAT_0106ff08->Release();
@@ -8024,7 +8024,7 @@ struct Ref {
  virtual void slot00(); virtual void slot04(); long refs; void Release(){if(!InterlockedDecrement(&refs)) slot04();}
 };
 struct RefHolder { Ref* ptr; void FUN_008e9650(Ref*); };
-struct Factory {Ref* BSTextureManager_BorrowRenderedTexture(Render*,int,int,int,int);};
+struct Factory {Ref* BSTextureManager_BorrowRenderedTexture_2(Render*,int,int,int,int);};
 extern Factory* DAT_0116ef98;
 extern RefHolder DAT_0106ff0c;
 extern Ref* DAT_0106ff98;
@@ -8331,7 +8331,7 @@ void Owner::TESWaterSystem_MTRenderSkyReflectionTexture() {
   DAT_0116f2f8->slotB4(&saved);
   Vec changed=saved; changed.w=0;
   DAT_0116f2f8->slotAC(&changed);
-  if(!DAT_0106ff0c.ptr) DAT_0106ff0c.FUN_008e9650(DAT_0116ef98->BSTextureManager_BorrowRenderedTexture(DAT_0116f2f8,9,0,0,0));
+  if(!DAT_0106ff0c.ptr) DAT_0106ff0c.FUN_008e9650(DAT_0116ef98->BSTextureManager_BorrowRenderedTexture_2(DAT_0116f2f8,9,0,0,0));
   bool active=FUN_00615490();
   if(!DAT_0107a0d8->unk034 && active) FUN_006154f0();
   FUN_00aeec60(7,((RefObject*)DAT_0106ff0c.ptr)->FUN_00aee520());
@@ -8750,7 +8750,7 @@ struct Holder {
     int unk00;
     int unk04;
     RefObj* unk08;
-    int NiDX9Renderer_Recreate(int w, int h);
+    int NiDX9Renderer_Recreate_2(int w, int h);
 };
 struct WinInfo {
     int unk00;
@@ -8812,7 +8812,7 @@ void FUN_0048fba0()
             ((void (__thiscall*)(RefObj*))r->vtbl[1])(r);
         *slot = 0;
     }
-    if (DAT_0106f8d8->NiDX9Renderer_Recreate(DAT_0106f618, DAT_0106f61c)) {
+    if (DAT_0106f8d8->NiDX9Renderer_Recreate_2(DAT_0106f618, DAT_0106f61c)) {
         HWND hwnd = DAT_0107a0d4->unk08;
         RECT rect;
         rect.left = 0;
@@ -9169,8 +9169,8 @@ void QTreeWindow::FUN_0048ce10(int x, int y, int width, int height)
 namespace f3m_0048cda0 {
 namespace Q48Cleanup { struct Heap { void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; extern int DAT_01091f50; extern int DAT_01091f4c;
 __declspec(dllimport) int __stdcall FUN_00d9b280(void*,unsigned,unsigned,int); __declspec(dllimport) int __stdcall FUN_00d9b020(void*); __declspec(dllimport) int __stdcall FUN_00d9b27c(void*);
-struct Sub { int unk00; void NiTMap_Destructor(); }; struct Owner { int unk00; int unk04; void* window08; void* window0c; int unk10; void* imageList; Sub sub; int unk1c; int unk20; int unk24; int unk28; void* data; void FUN_0048cda0(); };
-void Owner::FUN_0048cda0() { DAT_01090a78.MemoryManager_Deallocate(data); FUN_00d9b280(window0c,0x1101,0,0xffff0000); FUN_00d9b020(imageList); FUN_00d9b27c(window0c); FUN_00d9b27c(window08); DAT_01091f50=0; DAT_01091f4c=0; sub.NiTMap_Destructor(); } }
+struct Sub { int unk00; void NiTMap_Destructor_15(); }; struct Owner { int unk00; int unk04; void* window08; void* window0c; int unk10; void* imageList; Sub sub; int unk1c; int unk20; int unk24; int unk28; void* data; void FUN_0048cda0(); };
+void Owner::FUN_0048cda0() { DAT_01090a78.MemoryManager_Deallocate(data); FUN_00d9b280(window0c,0x1101,0,0xffff0000); FUN_00d9b020(imageList); FUN_00d9b27c(window0c); FUN_00d9b27c(window08); DAT_01091f50=0; DAT_01091f4c=0; sub.NiTMap_Destructor_15(); } }
 }   // namespace f3m_0048cda0
 
 // @f3 0x0048bd00
@@ -9646,7 +9646,7 @@ public:
     NiPointerExt(T* obj) : NiPointer<T>(obj) {}
     NiPointerExt(const NiPointer<T>& o) : NiPointer<T>(o) {}
     using NiPointer<T>::operator=;
-    NiPointerExt& NiPointer_OperatorAssign_4(const NiPointer<T>& other);
+    NiPointerExt& NiPointer_OperatorAssign_9(const NiPointer<T>& other);
 };
 
 namespace f3m_0049b7b0 {
@@ -9881,9 +9881,9 @@ QCreatedObj* QOwner::TESWaterSystem_CreateWadingWaterGeometry(QData* data, int u
         state->unk13C = data->unk54;
     } else {
         if (data->unk5C)
-            state->unk13C.NiPointer_OperatorAssign_4(DAT_0106fdc0);
+            state->unk13C.NiPointer_OperatorAssign_9(DAT_0106fdc0);
         else
-            state->unk13C.NiPointer_OperatorAssign_4(DAT_0106ff0c);
+            state->unk13C.NiPointer_OperatorAssign_9(DAT_0106ff0c);
     }
 
     state->unk144 = DAT_0106fe50;
@@ -10993,7 +10993,7 @@ public:
     float value;
     FUN_00430ff0_49b240(const char*,float);
     ~FUN_00430ff0_49b240();
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
     float FUN_00432b20();
 };
 class NiTriShapeData_49b240 {
@@ -11051,8 +11051,8 @@ NiTriShapeData_49b240* __stdcall TESWaterSystem_CreateQuadData(float width,float
         if(colors) {
             static const char settingName[]="fAlpha:Water";
             static FUN_00430ff0_49b240 alpha(settingName,1.0f);
-            if(*alpha.CombatController_SetActualMoveMode()>1.0f) alpha.value=1.0f;
-            else if(*alpha.CombatController_SetActualMoveMode()<0.0f) alpha.value=0.0f;
+            if(*alpha.Setting_GetFloat()>1.0f) alpha.value=1.0f;
+            else if(*alpha.Setting_GetFloat()<0.0f) alpha.value=0.0f;
             colors[0]=RgbaColor_49b240(1.0f,1.0f,1.0f,alpha.FUN_00432b20());
             colors[1]=RgbaColor_49b240(1.0f,1.0f,1.0f,alpha.FUN_00432b20());
             colors[2]=RgbaColor_49b240(1.0f,1.0f,1.0f,alpha.FUN_00432b20());
@@ -11518,7 +11518,7 @@ struct FUN_00ad2a40
     static void* operator new(unsigned int n){return FUN_0089eb90(n);}
     static void operator delete(void* p,unsigned int){FUN_0089ecb0(p);}
     FUN_00ad2a40();
-    void NiAVObject_RemoveProperty(int);
+    void NiAVObject_RemoveProperty_2(int);
     void NiAVObject_AttachProperty(void*);
     void FUN_008268a0();
     void FUN_008264c0(const Update61&);
@@ -11758,7 +11758,7 @@ struct Form61
 struct ListNode {ListNode* next;ListNode* prev;FUN_004f9970* item;};
 struct Pool {unsigned count;ListNode* FUN_00423640();};
 struct ReferenceList61 {ListNode* head;ListNode* tail;Pool pool;
-void NiTPointerListBase_AddHead_2(FUN_004f9970* const& item){ListNode* n=pool.FUN_00423640();n->item=item;n->prev=0;n->next=head;if(head)head->prev=n;else tail=n;++pool.count;head=n;}
+void NiTPointerListBase_AddHead(FUN_004f9970* const& item){ListNode* n=pool.FUN_00423640();n->item=item;n->prev=0;n->next=head;if(head)head->prev=n;else tail=n;++pool.count;head=n;}
 };
 struct FUN_0049a420
 {
@@ -11890,13 +11890,13 @@ FUN_004f9970* Main61::TESWaterSystem_AddLODWater(FUN_00ad2a40* geometry, World61
         shader82->enabled = 1;
         if (extra)
             shader82->extra = 1;
-        geometry->NiAVObject_RemoveProperty(3);
+        geometry->NiAVObject_RemoveProperty_2(3);
         geometry->NiAVObject_AttachProperty(shader82);
         geometry->FUN_008268a0();
         BSShaderManager_PrepareObject(geometry, 0, 0);
         Material61* material11 = new Material61;
         material11->FUN_0049ee30(3);
-        geometry->NiAVObject_RemoveProperty(4);
+        geometry->NiAVObject_RemoveProperty_2(4);
         geometry->NiAVObject_AttachProperty(material11);
         reference2->TESObjectREFR_SetObjectReference(world->TESWorldSpace_GetLODWaterType()->TESWaterForm_GetPlaceableLODWater());
         FUN_00ad2a40* node15 = new FUN_00ad2a40;
@@ -11918,7 +11918,7 @@ FUN_004f9970* Main61::TESWaterSystem_AddLODWater(FUN_00ad2a40* geometry, World61
         Matrix61 rotation14 = DAT_00f72574;
         if (water)
         {
-            ((ReferenceList61*)&water->unk24)->NiTPointerListBase_AddHead_2(reference2);
+            ((ReferenceList61*)&water->unk24)->NiTPointerListBase_AddHead(reference2);
             DAT_0106fd3c++;
         }
         else
@@ -11931,7 +11931,7 @@ FUN_004f9970* Main61::TESWaterSystem_AddLODWater(FUN_00ad2a40* geometry, World61
             created43->plane = plane2;
             Form61* form15 = reference2->FUN_007af430();
             created43->kind = form15->Kind();
-            ((ReferenceList61*)&created43->unk24)->NiTPointerListBase_AddHead_2(reference2);
+            ((ReferenceList61*)&created43->unk24)->NiTPointerListBase_AddHead(reference2);
             if (!DAT_0106fee4)
                 created43->enabled = 1;
             water = created43;
@@ -12245,7 +12245,7 @@ struct Scene {
     virtual void GetColor(Vector*);
 };
 struct Token {void* FUN_00aee520();};
-struct Factory {Token* BSTextureManager_BorrowRenderedTexture(Scene*,int,int,int,int);};
+struct Factory {Token* BSTextureManager_BorrowRenderedTexture_2(Scene*,int,int,int,int);};
 extern Scene* DAT_0116f2f8;
 extern Factory* DAT_0116ef98;
 extern const float DAT_00dbe1e0;
@@ -12256,7 +12256,7 @@ Token* __cdecl TESWaterSystem_InitializeGreyTexture() {
     ContextGuard guard(0x1d);
     Vector prior;
     prior.Set(0.0f);
-    Token* result=DAT_0116ef98->BSTextureManager_BorrowRenderedTexture(DAT_0116f2f8,8,0,0,0);
+    Token* result=DAT_0116ef98->BSTextureManager_BorrowRenderedTexture_2(DAT_0116f2f8,8,0,0,0);
     DAT_0116f2f8->GetColor(&prior);
     Vector adjusted;
     adjusted.Set(DAT_00dbe1e0);
@@ -12378,7 +12378,7 @@ struct Owner1046 {
 };
 
 struct Node {
-    void NiObjectNET_AddExtraData(Owner1046* child);
+    void NiObjectNET_AddExtraData_2(Owner1046* child);
     void NiObjectNET_SetName(const NiFixedString& name);
 };
 
@@ -12429,7 +12429,7 @@ void __cdecl ScreenSplatter_Activate(unsigned int count, float scale)
             four.second04 = scale > 0.0f ? scale : 5.0f;
             four.fourth0C = count;
             Owner1046* owner = new Owner1046(&four);
-            node->NiObjectNET_AddExtraData(owner);
+            node->NiObjectNET_AddExtraData_2(owner);
             node->NiObjectNET_SetName(NiFixedString("ScreenSplatterRoot"));
             DAT_0106fd24->AttachChild(node, true);
             BSShaderBloodSplatterProperty_SetFadeSourceRecurse(node, &owner->third14);
@@ -13368,7 +13368,7 @@ struct List {
     int unk10;
     int unk14;
     void FUN_00bd12d0();
-    void NiTPointerListBase_AddHead_2(const int& item);
+    void NiTPointerListBase_AddHead(const int& item);
 };
 
 struct Inner68 {
@@ -13485,7 +13485,7 @@ void __stdcall TESWaterSystem_MTSetupSkyReflectionTexture(void* target)
         DAT_0106fec8.object->unk084 = 1;
         DAT_0106feb0.FUN_00bd12d0();
         DAT_0106ff10.FUN_00bd12d0();
-        DAT_0106feb0.NiTPointerListBase_AddHead_2(DAT_0107a0d8->unk68->unk04);
+        DAT_0106feb0.NiTPointerListBase_AddHead(DAT_0107a0d8->unk68->unk04);
         DAT_01175720.FUN_00b0d4a0(DAT_0106ff98.object, 0, 0, &DAT_0106feb0, &DAT_0106ff10, DAT_0106fec8.object, 4, DAT_0106fd60 + 1, 0);
         DAT_01175720.FUN_00b0d1f0(0, DAT_0106fd60 + 1);
     }
@@ -14230,7 +14230,7 @@ struct Ref {
  virtual void slot00(); virtual void slot04(); long refs; void Release(){if(!InterlockedDecrement(&refs)) slot04();}
 };
 struct RefHolder { Ref* ptr; void FUN_008e9650(Ref*); };
-struct Factory {Ref* BSTextureManager_BorrowRenderedTexture(Render*,int,int,int,int);};
+struct Factory {Ref* BSTextureManager_BorrowRenderedTexture_2(Render*,int,int,int,int);};
 extern Factory* DAT_0116ef98;
 extern RefHolder DAT_0106ff0c;
 extern Ref* DAT_0106ff98;
@@ -14539,7 +14539,7 @@ void Owner::TESWaterSystem_MTRenderSelectiveReflectionTexture(Arg* a) {
  DAT_0116f2f8->slotB4(&saved);
  Vec changed=saved; changed.w=0;
  DAT_0116f2f8->slotAC(&changed);
- if(!a->m54.ptr) a->m54.FUN_008e9650(DAT_0116ef98->BSTextureManager_BorrowRenderedTexture(DAT_0116f2f8,9,0,0,0));
+ if(!a->m54.ptr) a->m54.FUN_008e9650(DAT_0116ef98->BSTextureManager_BorrowRenderedTexture_2(DAT_0116f2f8,9,0,0,0));
  bool active=FUN_00615490();
  if(!DAT_0107a0d8->unk034 && active) FUN_006154f0();
  FUN_00aeec60(7,((RefObject*)a->m54.ptr)->FUN_00aee520());
@@ -14690,7 +14690,7 @@ struct Map {
                 return table[i];
         return 0;
     }
-    void NiTMapBase_GetNext_2(MapItem*& iter, unsigned int& key, MapEntry*& val) const
+    void NiTMapBase_GetNext_7(MapItem*& iter, unsigned int& key, MapEntry*& val) const
     {
         key = iter->key;
         val = iter->val;
@@ -15075,7 +15075,7 @@ void Owner::TESWaterSystem_UpdateWaterDisplacementSimulation()
             while (it) {
                 MapEntry* val = 0;
                 unsigned int key;
-                map7C.NiTMapBase_GetNext_2(it, key, val);
+                map7C.NiTMapBase_GetNext_7(it, key, val);
                 DAT_01067bb8.Add(val->first);
                 DAT_01067bc8.Add(val->second);
             }
@@ -16266,7 +16266,7 @@ unsigned char flag5a8; unsigned char unk5a9,unk5aa,unk5ab;
 virtual ResultFlags* GetFlags();
 };
 class Light {}; class DerivedLight : public Light {};
-struct LightList { unsigned unk00; unsigned unk04; unsigned unk08; void FUN_00bd12d0(); void NiTPointerListBase_AddHead_2(Light* const&); };
+struct LightList { unsigned unk00; unsigned unk04; unsigned unk08; void FUN_00bd12d0(); void NiTPointerListBase_AddHead(Light* const&); };
 namespace ThreadStageSignalDetail { class RenderingStageController { public: void FUN_00b0d4a0(A91D80Camera*,int,int,LightList*,LightList*,FUN_00ae9090*,unsigned,unsigned,unsigned); void FUN_00b0d1f0(int,int); }; }
 typedef ThreadStageSignalDetail::RenderingStageController TaskSystem;
 extern unsigned char DAT_0106fe0c, DAT_0106fd80, DAT_0106fd98, DAT_0106fee4;
@@ -16361,24 +16361,24 @@ void RenderOwner::TESWaterSystem_MTSetupWorldReflectionTexture(void* input)
     DAT_0107a104->GetFlags()->SetFlags(1);
    }
    if (DAT_0107a0d8->TES_GetWorldSpace()) {
-    DAT_0106ffc0.NiTPointerListBase_AddHead_2((Light*)DAT_0107a224);
+    DAT_0106ffc0.NiTPointerListBase_AddHead((Light*)DAT_0107a224);
    }
   } else {
-   DAT_0106ffc0.NiTPointerListBase_AddHead_2((Light*)DAT_0107a0d8->coords68->unk004);
+   DAT_0106ffc0.NiTPointerListBase_AddHead((Light*)DAT_0107a0d8->coords68->unk004);
    if (DAT_0107a0d8->TES_GetWorldSpace() && DAT_0107a0d8->TES_GetWorldSpace()->FUN_00501cc0()) {
     bool active=FUN_00615490();
     if (!DAT_0107a0d8->state34 && active) {
      FUN_006154d0();
      if (!DAT_0107a0d8->state34 && DAT_0107a0d8->TES_GetWorldSpace() && DAT_01075870) {
-      DAT_0106ffc0.NiTPointerListBase_AddHead_2(DAT_01075870);
+      DAT_0106ffc0.NiTPointerListBase_AddHead(DAT_01075870);
      }
      FUN_006154e0();
      if (!DAT_0107a0d8->state34) {
       if (DAT_0107a0d8->TES_GetWorldSpace() && DAT_0107585c) {
-       DAT_0106ffc0.NiTPointerListBase_AddHead_2(DAT_0107585c);
+       DAT_0106ffc0.NiTPointerListBase_AddHead(DAT_0107585c);
       }
       if (!DAT_0107a0d8->state34 && DAT_0107a0d8->TES_GetWorldSpace() && DAT_01075880) {
-       DAT_0106ffc0.NiTPointerListBase_AddHead_2(DAT_01075880);
+       DAT_0106ffc0.NiTPointerListBase_AddHead(DAT_01075880);
       }
      }
     }
@@ -17176,7 +17176,7 @@ struct RenderNode {
 
 struct VecHolder {
     void* object;
-    void NiPointer_OperatorAssign_4(const VecHolder& other);
+    void NiPointer_OperatorAssign_9(const VecHolder& other);
 };
 
 struct SubTarget {
@@ -17901,7 +17901,7 @@ void Owner::TESWaterSystem_MTSetupSelectiveReflectionTexture(void* input, State*
             }
             if (root)
             {
-                root->vector.NiPointer_OperatorAssign_4(state->vector);
+                root->vector.NiPointer_OperatorAssign_9(state->vector);
                 if (form && form->IsFlag6() && !a)
                 {
                     a = true;
@@ -18027,7 +18027,7 @@ struct QRef {
 };
 struct QPtr {
     QRef* p;
-    QPtr& NiPointer_OperatorAssign_4(const QPtr& other);
+    QPtr& NiPointer_OperatorAssign_9(const QPtr& other);
     __forceinline void Clear() {
         QRef* r = p;
         if (r) {
@@ -18273,10 +18273,10 @@ void QOwner::TESWaterSystem_UpdateLODWater(int param, bool force)
                     if (!DAT_0106fd49) {
                         if (water->unk62) {
                             DAT_0106fd56 = 1;
-                            water->unk13C.NiPointer_OperatorAssign_4(DAT_0106fdc0);
+                            water->unk13C.NiPointer_OperatorAssign_9(DAT_0106fdc0);
                         } else {
                             DAT_0106fd57 = 1;
-                            water->unk13C.NiPointer_OperatorAssign_4(DAT_0106ff0c);
+                            water->unk13C.NiPointer_OperatorAssign_9(DAT_0106ff0c);
                         }
                     } else {
                         TESWaterSystem_ClearReflectionTexturePointers(unk48, 0, 0);
@@ -24257,7 +24257,7 @@ extern Ref* DAT_0107a104;
 extern const char* DAT_00f64df4;
 struct Setting
 {
-	float* CombatController_SetActualMoveMode();
+	float* Setting_GetFloat();
 };
 extern Setting DAT_00f5eeb0;
 
@@ -25447,7 +25447,7 @@ Ref* InventoryChanges::InventoryChanges_RemoveItem(Ref* apSource, Form* p1, bool
 					}
 					if (flag_11d)
 					{
-						DAT_0107a104->PlayerCharacter_RewardKarma((int)*DAT_00f5eeb0.CombatController_SetActualMoveMode());
+						DAT_0107a104->PlayerCharacter_RewardKarma((int)*DAT_00f5eeb0.Setting_GetFloat());
 					}
 					Form* weapon = p1;
 					DAT_0107a104->PlayerCharacter_AddNote(weapon, 1);
@@ -25549,7 +25549,7 @@ struct TypeInfo { int a00,a04,a08,a0c,a10,a14,a18,a1c,a20; short a24x; unsigned 
 struct Flags { int a00,a04,a08,a0c,a10,a14,a18,a1c,a20,a24,a28,a2c,a30,a34,a38,a3c,a40,a44; unsigned int bits; unsigned char Shifted() const { return static_cast<unsigned char>(bits>>27); } };
 struct Entry4959 { int a00,a04,a08,a0c,a10,a14,a18; Flags* flags; int a20,a24,a28,a2c,a30,a34,a38; TypeInfo* type; };
 struct Node4959 { Node4959* next; int a04; Entry4959* entry; };
-struct Ref4959 { void* object; Ref4959& NiPointer_OperatorAssign_4(const Ref4959&); };
+struct Ref4959 { void* object; Ref4959& NiPointer_OperatorAssign_9(const Ref4959&); };
 struct Resolved { virtual void f0(); virtual void f4(); virtual void* f8(); unsigned char IsExact(const void* type) { unsigned char equal=f8()==type; _ReadWriteBarrier(); return equal; } int a04,a08,a0c,a10,a14,a18,a1c,a20,a24,a28,a2c,a30,a34,a38,a3c,a40,a44,a48,a4c,a50,a54,a58,a5c,a60,a64,a68,a6c,a70,a74,a78,a7c,a80,a84,a88,a8c,a90,a94,a98,a9c,aa0,aa4,aa8,aac,ab0,ab4,ab8,abc,ac0,ac4,ac8,acc,ad0,ad4,ad8,adc,ae0,ae4,ae8,aec,af0,af4,af8,afc,b00,b04,b08,b0c,b10,b14,b18,b1c,b20,b24,b28,b2c,b30,b34,b38; Ref4959 reference; };
 struct Object { Resolved* FUN_00826590(int); };
 struct Arg { int a00,a04,a08,a0c,a10,a14,a18,a1c,a20; Node4959* list; int a28,a2c,a30,a34,a38,a3c,a40,a44,a48,a4c,a50; Ref4959 reference; Object* extra; char active; };
@@ -25570,18 +25570,18 @@ void Owner4959::FUN_00495960(Arg* arg) {
             if (object) {
                 Resolved* result = object->FUN_00826590(3);
                 if (result && result->IsExact(&DAT_0116fda0)) {
-                    if(DAT_0107a0d8->state34) result->reference.NiPointer_OperatorAssign_4(arg->reference);
-                    else if(arg->active) result->reference.NiPointer_OperatorAssign_4(DAT_0106fdc0);
-                    else result->reference.NiPointer_OperatorAssign_4(DAT_0106ff0c);
+                    if(DAT_0107a0d8->state34) result->reference.NiPointer_OperatorAssign_9(arg->reference);
+                    else if(arg->active) result->reference.NiPointer_OperatorAssign_9(DAT_0106fdc0);
+                    else result->reference.NiPointer_OperatorAssign_9(DAT_0106ff0c);
                 }
             }
         }
     }
     if (arg->extra) {
         Resolved* result = arg->extra->FUN_00826590(3);
-        if(DAT_0107a0d8->state34) result->reference.NiPointer_OperatorAssign_4(arg->reference);
-                    else if(arg->active) result->reference.NiPointer_OperatorAssign_4(DAT_0106fdc0);
-                    else result->reference.NiPointer_OperatorAssign_4(DAT_0106ff0c);
+        if(DAT_0107a0d8->state34) result->reference.NiPointer_OperatorAssign_9(arg->reference);
+                    else if(arg->active) result->reference.NiPointer_OperatorAssign_9(DAT_0106fdc0);
+                    else result->reference.NiPointer_OperatorAssign_9(DAT_0106ff0c);
     }
 }
 
@@ -25922,7 +25922,7 @@ struct Point { float x, y, z; bool operator!=(const Point& o) const { return x !
 extern bool DAT_0106dd0e;
 extern Point DAT_0108ec68;
 void __cdecl TESForm___AddChunkData(unsigned int tag, const void* data, unsigned int size);
-void __cdecl TESForm_AddChunkArray(unsigned int tag, const void* data, unsigned int count);
+void __cdecl TESForm_AddChunkArray_2(unsigned int tag, const void* data, unsigned int count);
 struct Entry {
     unsigned int unk00;
     unsigned int v04, v08, v0c, v10, v14, v18;
@@ -25958,7 +25958,7 @@ void Owner::RagDollData_Save()
         }
     }
     if (point != DAT_0108ec68)
-        TESForm_AddChunkArray(0x42475258, &point, 3);
+        TESForm_AddChunkArray_2(0x42475258, &point, 3);
 }
 }
 
@@ -26611,7 +26611,7 @@ public:
 };
 extern CA4D780Object* DAT_01091f4c;
 extern CA4D780Object* DAT_01091f50;
-struct Map48 { void NiTMapBase_SetAt_4(CA4D780Object* key, HTREEITEM value); };
+struct Map48 { void NiTMapBase_SetAt_11(CA4D780Object* key, HTREEITEM value); };
 struct Owner48 {
  int unk00,unk04,unk08;
  HWND window;
@@ -26655,7 +26655,7 @@ void Owner48::FUN_0048e020(HTREEITEM parent, NiAVObject48* obj) {
  insert.item.iSelectedImage = image;
  insert.hParent = (HTREEITEM)SendMessageA(window, 0x1100, 0, (LPARAM)&insert);
  insert.item.lParam = 0;
- map18.NiTMapBase_SetAt_4(obj, insert.hParent);
+ map18.NiTMapBase_SetAt_11(obj, insert.hParent);
  insert.item.iImage = 5;
  insert.item.iSelectedImage = 5;
  insert.item.pszText = "Attributes";
@@ -28102,7 +28102,7 @@ struct RefObject1e00 {
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (!InterlockedDecrement(&m_uiRefCount)) DeleteThis(); }
 };
-struct Component1e00 { void NiTArray_RemoveAll(); };
+struct Component1e00 { void NiTArray_RemoveAll_2(); };
 struct Owner1e00 : RefObject1e00 {
     int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98;
     Component1e00 component;
@@ -28118,7 +28118,7 @@ extern NiPointer<RefObject1e00> DAT_0106fd18[3];
 void __cdecl ScreenCustomSplatter_Shutdown()
 {
     if (DAT_0106fcf4) {
-        DAT_0106fd24->component.NiTArray_RemoveAll();
+        DAT_0106fd24->component.NiTArray_RemoveAll_2();
         DAT_0106fd24 = 0;
         DAT_0106fcfc = 0;
     }
@@ -29042,10 +29042,10 @@ struct RefListW {
     RefNodeW* m_pkHead;
     RefNodeW* m_pkTail;
     ListAllocW m_kAllocator;
-    void NiTPointerListBase_AddHead_2(WaterRefW* const& element);
+    void NiTPointerListBase_AddHead(WaterRefW* const& element);
 };
 
-void RefListW::NiTPointerListBase_AddHead_2(WaterRefW* const& element)
+void RefListW::NiTPointerListBase_AddHead(WaterRefW* const& element)
 {
     RefNodeW* node = (RefNodeW*)m_kAllocator.FUN_00423640();
     node->m_element = element;
@@ -29208,7 +29208,7 @@ bool WaterMgrW::TESWaterSystem_AddPlaceableWater(WaterRefW* object, const NiPoin
                     }
                     found = true;
                     TESWaterSystem_UpdateWaterShaderProperties(record, object);
-                    record->refs.NiTPointerListBase_AddHead_2(object);
+                    record->refs.NiTPointerListBase_AddHead(object);
                 }
             } else if (plane.GetConstant() > record->plane.GetConstant()) {
                 before = pos;
@@ -29224,7 +29224,7 @@ bool WaterMgrW::TESWaterSystem_AddPlaceableWater(WaterRefW* object, const NiPoin
         added->plane2 = reverse;
         added->water = base->GetWaterW();
         TESWaterSystem_UpdateWaterShaderProperties(added, object);
-        added->refs.NiTPointerListBase_AddHead_2(object);
+        added->refs.NiTPointerListBase_AddHead(object);
         if (before)
             groups.NiTPointerListBase_InsertBefore(before, added);
         else
@@ -29310,7 +29310,7 @@ struct TargetTextureRef {
     void* pointer;
     void* Get() const { return pointer; }
     void FUN_008e9650(void*);
-    void NiPointer_OperatorAssign_4(const TargetTextureRef*);
+    void NiPointer_OperatorAssign_9(const TargetTextureRef*);
 };
 struct Vec4 { float x, y, z, w; };
 struct ShaderData {
@@ -29860,7 +29860,7 @@ struct Settings {
     void FUN_00b0cb40();
 };
 struct TextureRegistry { void TES_CreateTextureImage(void*); };
-struct SurfaceFactory { void* BSTextureManager_BorrowRenderedTexture(void*, int, int, int, int); };
+struct SurfaceFactory { void* BSTextureManager_BorrowRenderedTexture_2(void*, int, int, int, int); };
 struct ShaderPass { void FUN_00b1d900(int, void*, TargetTexture*, void*, int, int); };
 struct ProcessedMap {
     bool FUN_0040e820(ShaderData*, bool*);
@@ -29960,10 +29960,10 @@ void ShaderManager::TESWaterSystem_UpdateWaterNoise(Params* parameters)
                                 if (shader->surface.Get() == 0) {
                                     DAT_01067b5c = property->texture.Get()->Width();
                                     DAT_01067b60 = property->texture.Get()->Height();
-                                    shader->surface.FUN_008e9650(GetSurfaceFactory()->BSTextureManager_BorrowRenderedTexture(GetRenderer(), 0x13, 0, 0, 0));
+                                    shader->surface.FUN_008e9650(GetSurfaceFactory()->BSTextureManager_BorrowRenderedTexture_2(GetRenderer(), 0x13, 0, 0, 0));
                                 }
                             }
-                            property->surface.NiPointer_OperatorAssign_4(&shader->surface);
+                            property->surface.NiPointer_OperatorAssign_9(&shader->surface);
                             bool alreadyProcessed;
                             if (!processed.FUN_0040e820(shader, &alreadyProcessed)) {
                                 if (property->texture.Get() != 0) {
@@ -30769,7 +30769,7 @@ struct Entry { Entry* next;int unk04;RenderNode* node; };
 struct PointArray {
     int unk00;
     Point2* data;
-    unsigned BSSimpleArray_AddUninitialized();
+    unsigned BSSimpleArray_AddUninitialized_3();
 };
 extern PointArray DAT_01067bb8,DAT_01067bc8;
 struct Host {
@@ -30823,14 +30823,14 @@ void Host::TESWaterSystem_AddRipple(Point2 origin,float height,float radius) {
         normalized.x+=extent.x;
         normalized.y+=extent.y;
     }
-    unsigned first=DAT_01067bb8.BSSimpleArray_AddUninitialized();
+    unsigned first=DAT_01067bb8.BSSimpleArray_AddUninitialized_3();
     DAT_01067bb8.data[first]=normalized;
     {
         volatile Point2 reduction(radius,radius);
         normalized.x-=reduction.x;
         normalized.y-=reduction.y;
     }
-    unsigned second=DAT_01067bc8.BSSimpleArray_AddUninitialized();
+    unsigned second=DAT_01067bc8.BSSimpleArray_AddUninitialized_3();
     DAT_01067bc8.data[second]=normalized;
 }
 }
@@ -35153,7 +35153,7 @@ struct Map49bd {
         }
         return false;
     }
-    void NiTMapBase_SetAt_4(Ref49bd* key, Marker49bd* value);
+    void NiTMapBase_SetAt_11(Ref49bd* key, Marker49bd* value);
     void FUN_00899cf0(Ref49bd* key);
 };
 struct RefNode49bd { RefNode49bd* next; int unk04; Ref49bd* item; };
@@ -35221,7 +35221,7 @@ void Owner49bd::FUN_0049bd30()
                     {
                         marker = new Marker49bd;
                         marker->unk10 = pos;
-                        unk7C.NiTMapBase_SetAt_4(ref, marker);
+                        unk7C.NiTMapBase_SetAt_11(ref, marker);
                     }
                     Point2_49bd currentDelta(pos.x - origin.x, pos.y - origin.y);
                     Point2_49bd previousDelta(marker->unk10.x - origin.x, marker->unk10.y - origin.y);
@@ -35323,7 +35323,7 @@ int unkEC;
 int unkF0;
 int unkF4; };
 struct Ref { Resource* p; void FUN_008e9650(Resource*); };
-struct Factory { Resource* BSTextureManager_BorrowRenderedTexture(void*,int,int,int,int); void BSTextureManager_ReturnRenderedTexture(Resource*); };
+struct Factory { Resource* BSTextureManager_BorrowRenderedTexture_2(void*,int,int,int,int); void BSTextureManager_ReturnRenderedTexture(Resource*); };
 struct Renderer { virtual void slot0();
 virtual void slot4();
 virtual void slot8();
@@ -36216,7 +36216,7 @@ void Owner::TESWaterSystem_MTRenderWorldReflectionTexture() {
  if (!DAT_0106fe0c || !DAT_0106fe2c) return;
   Vec4 viewport(0,0,0,0); DAT_0116f2f8->getViewport(&viewport);
   Vec4 adjusted=viewport; adjusted.w=0; DAT_0116f2f8->setViewport(&adjusted);
-  if (!DAT_0106fdc0.p) DAT_0106fdc0.FUN_008e9650(DAT_0116ef98->BSTextureManager_BorrowRenderedTexture(DAT_0116f2f8,9,0,0,0));
+  if (!DAT_0106fdc0.p) DAT_0106fdc0.FUN_008e9650(DAT_0116ef98->BSTextureManager_BorrowRenderedTexture_2(DAT_0116f2f8,9,0,0,0));
   bool capture=FUN_00615490() && !DAT_0106fee4;
   if (!DAT_0107a0d8->paused && capture) FUN_006154f0();
   FUN_00aeec60(7,((ResourceHelper*)DAT_0106fdc0.p)->FUN_00aee520());
@@ -36237,7 +36237,7 @@ void Owner::TESWaterSystem_MTRenderWorldReflectionTexture() {
   DAT_0116f2f8->setViewport(&viewport);
   if (DAT_0106fe2c) { DAT_0106fe2c->Release(); DAT_0106fe2c=0; }
   if (DAT_0106ff2c) {
-   Resource* resource=DAT_0116ef98->BSTextureManager_BorrowRenderedTexture(DAT_0116f2f8,9,0,0,0);
+   Resource* resource=DAT_0116ef98->BSTextureManager_BorrowRenderedTexture_2(DAT_0116f2f8,9,0,0,0);
    RenderOptions options; options.ImageSpaceTexture_SetTexture(resource);
    RenderState state;
    DAT_011760b0=float(DAT_0106ff00)+1.0;
@@ -39874,7 +39874,7 @@ struct NodeList {
     ListNode* head;
     ListNode* tail;
     Pool pool;
-    void NiTPointerListBase_AddHead_2(RenderNode* const& item)
+    void NiTPointerListBase_AddHead(RenderNode* const& item)
     {
         ListNode* n = pool.FUN_00423640();
         n->item = item;
@@ -39920,7 +39920,7 @@ struct RenderNode {
 
 struct VecHolder {
     void* object;
-    void NiPointer_OperatorAssign_4(const VecHolder& other);
+    void NiPointer_OperatorAssign_9(const VecHolder& other);
     VecHolder& FUN_008e9650(void* p);
 };
 
@@ -40163,7 +40163,7 @@ struct Map {
         }
         return false;
     }
-    void NiTMapBase_SetAt_4(Ref* key, Ref* value)
+    void NiTMapBase_SetAt_11(Ref* key, Ref* value)
     {
         unsigned int index = KeyToHashIndex(key);
         MapItem* item = hashTable[index];
@@ -40245,7 +40245,7 @@ struct PlayerCharacter {
 struct Renderer;
 
 struct TextureManager {
-    void* BSTextureManager_BorrowRenderedTexture(Renderer* renderer, int format, int a, int b, int c);
+    void* BSTextureManager_BorrowRenderedTexture_2(Renderer* renderer, int format, int a, int b, int c);
 };
 
 extern void* DAT_0106fe50;
@@ -40307,7 +40307,7 @@ void Owner::FUN_00498350(FUN_0083b6d0* input, WaterState* state)
     acc.Get()->SetRoot(cam.Get());
     acc.Get()->SetAccumulate(true);
     if (!GetWaterTex().object)
-        GetWaterTex().FUN_008e9650(GetTextureManager()->BSTextureManager_BorrowRenderedTexture(GetRenderer(), 0x11, 0, 0, 0));
+        GetWaterTex().FUN_008e9650(GetTextureManager()->BSTextureManager_BorrowRenderedTexture_2(GetRenderer(), 0x11, 0, 0, 0));
     bool didGrid = false;
     bool didActors = didGrid;
     RefNode* iter = state->refs.GetHead();
@@ -40322,7 +40322,7 @@ void Owner::FUN_00498350(FUN_0083b6d0* input, WaterState* state)
                 property = object->FUN_00826590(3);
             if (property && TESWaterSystem_IsWaterNodeVisible(ref, input))
             {
-                property->vector.NiPointer_OperatorAssign_4(GetWaterTex());
+                property->vector.NiPointer_OperatorAssign_9(GetWaterTex());
                 Form* form = ref->GetForm();
                 if (form->IsFlag28())
                 {
@@ -40339,7 +40339,7 @@ void Owner::FUN_00498350(FUN_0083b6d0* input, WaterState* state)
                                     for (int i = 0; i < 4; ++i)
                                     {
                                         RenderNode* child = owner->cell->GetCellNodeAt(i);
-                                        state->nodes.NiTPointerListBase_AddHead_2(child);
+                                        state->nodes.NiTPointerListBase_AddHead(child);
                                     }
                             }
                     }
@@ -40355,8 +40355,8 @@ void Owner::FUN_00498350(FUN_0083b6d0* input, WaterState* state)
                                  (actor == (Ref*)GetPlayer() && GetPlayer()->IsThirdPerson())) &&
                                 actor->Get3D() && !seen.FUN_00bea7b0(actor, actor))
                             {
-                                state->actorNodes.NiTPointerListBase_AddHead_2(actor->Get3D());
-                                seen.NiTMapBase_SetAt_4(actor, actor);
+                                state->actorNodes.NiTPointerListBase_AddHead(actor->Get3D());
+                                seen.NiTMapBase_SetAt_11(actor, actor);
                             }
                             nextActor = actorPos;
                         }
@@ -40369,8 +40369,8 @@ void Owner::FUN_00498350(FUN_0083b6d0* input, WaterState* state)
                             Ref* linked = link->Item()->ref;
                             if (linked->Get3D() && !seen.FUN_00bea7b0(linked, linked))
                             {
-                                state->nodes.NiTPointerListBase_AddHead_2(linked->Get3D());
-                                seen.NiTMapBase_SetAt_4(linked, linked);
+                                state->nodes.NiTPointerListBase_AddHead(linked->Get3D());
+                                seen.NiTMapBase_SetAt_11(linked, linked);
                             }
                         }
                         link = link->Next();
@@ -40384,8 +40384,8 @@ void Owner::FUN_00498350(FUN_0083b6d0* input, WaterState* state)
                             Ref* other = otherNext->item;
                             if (other->Get3D() && !seen.FUN_00bea7b0(other, other))
                             {
-                                state->actorNodes.NiTPointerListBase_AddHead_2(other->Get3D());
-                                seen.NiTMapBase_SetAt_4(other, other);
+                                state->actorNodes.NiTPointerListBase_AddHead(other->Get3D());
+                                seen.NiTMapBase_SetAt_11(other, other);
                             }
                         }
                         otherNext = otherPos;
@@ -40398,8 +40398,8 @@ void Owner::FUN_00498350(FUN_0083b6d0* input, WaterState* state)
                             Ref* item = list->Item();
                             if (item && item->Get3D() && !seen.FUN_00bea7b0(item, item))
                             {
-                                state->nodes.NiTPointerListBase_AddHead_2(item->Get3D());
-                                seen.NiTMapBase_SetAt_4(item, item);
+                                state->nodes.NiTPointerListBase_AddHead(item->Get3D());
+                                seen.NiTMapBase_SetAt_11(item, item);
                             }
                             list = list->Next();
                         }
@@ -41868,8 +41868,8 @@ struct AudioSetting {
     int unk00;
     union { float f; const char* s; bool b; unsigned int u; } value;
     const char* name;
-    double FUN_00432b20() { return *CombatController_SetActualMoveMode(); }
-    float* CombatController_SetActualMoveMode() {
+    double FUN_00432b20() { return *Setting_GetFloat(); }
+    float* Setting_GetFloat() {
         if (this)
             return &value.f;
         DAT_0116d104 = 0.0f;
@@ -41997,9 +41997,9 @@ struct MemoryHeap {
 };
 struct Target {
     ~Target();
-    void* NiTMap_ScalarDeletingDestructor(unsigned int flags);
+    void* NiTMap_ScalarDeletingDestructor_14(unsigned int flags);
 };
-void* Target::NiTMap_ScalarDeletingDestructor(unsigned int flags) {
+void* Target::NiTMap_ScalarDeletingDestructor_14(unsigned int flags) {
     this->~Target();
     if (flags & 1) {
         reinterpret_cast<MemoryHeap&>(g_heap_0048d050).Free(this);

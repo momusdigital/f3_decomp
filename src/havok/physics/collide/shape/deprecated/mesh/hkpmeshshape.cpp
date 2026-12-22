@@ -557,7 +557,7 @@ struct MeshVec
     {
         m_vComponents = _mm_setr_ps(a, b, c, d);
     }
-    void hkVector4_setTransformedPos_3(const hkTransform& t, const MeshVec& v);
+    void hkVector4_setTransformedPos_2(const hkTransform& t, const MeshVec& v);
 };
 struct MeshAabb
 {
@@ -574,7 +574,7 @@ static void ExpandAabbWithVertex(const MeshVec& vertex, const hkTransform& local
                vertex.m_vComponents.m128_f32[1] * scaling.m_vComponents.m128_f32[1],
                vertex.m_vComponents.m128_f32[2] * scaling.m_vComponents.m128_f32[2]);
     MeshVec v;
-    v.hkVector4_setTransformedPos_3(localToWorld, scaled);
+    v.hkVector4_setTransformedPos_2(localToWorld, scaled);
     aabb.m_kMinimumCorner.m_vComponents = _mm_min_ps(aabb.m_kMinimumCorner.m_vComponents, v.m_vComponents);
     aabb.m_kMaximumCorner.m_vComponents = _mm_max_ps(aabb.m_kMaximumCorner.m_vComponents, v.m_vComponents);
 }
@@ -732,7 +732,7 @@ static __declspec(noinline) void ExpandAabbWithVertex(MeshAabb& b, const hkTrans
     MeshVec local;
     local.set(p[0] * s.x, p[1] * s.y, p[2] * s.z);
     MeshVec world;
-    world.hkVector4_setTransformedPos_3(t, local);
+    world.hkVector4_setTransformedPos_2(t, local);
     b.m_kMinimumCorner.m_vComponents = _mm_min_ps(b.m_kMinimumCorner.m_vComponents, world.m_vComponents);
     b.m_kMaximumCorner.m_vComponents = _mm_max_ps(b.m_kMaximumCorner.m_vComponents, world.m_vComponents);
 }

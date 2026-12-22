@@ -2594,7 +2594,7 @@ struct OwnerAV_5827f0 {
     float GetScaledAV(int av);          // FUN_005a28e0
 };
 
-// A global object whose Float() returns a float* (CombatController_SetActualMoveMode).
+// A global object whose Float() returns a float* (Setting_GetFloat).
 struct FloatSetting_5827f0 {
     float* Float();
 };
@@ -3577,7 +3577,7 @@ bool FloatSet::BSFaceGenKeyframeMultiple_Compare(FloatSet* other)
 class ModifierSetting_584aa0
 {
 public:
-    const float* CombatController_SetActualMoveMode();
+    const float* Setting_GetFloat();
 };
 
 extern float DAT_00f6195c, DAT_00f62b74, DAT_00f62484;
@@ -3587,7 +3587,7 @@ extern ModifierSetting_584aa0 DAT_00f61994, DAT_00f619a0;
 
 inline double ReadModifier_584aa0(ModifierSetting_584aa0& setting)
 {
-    return *setting.CombatController_SetActualMoveMode();
+    return *setting.Setting_GetFloat();
 }
 
 // pdb: GamePlayFormulas::CalculatePotionDurationMagnitude | GamePlayFormulas.obj | fnv360_0822_retail, call_gap, low, conflict (bridge: GamePlayFormulas::CalculatePotionMagnitude)
@@ -3609,8 +3609,8 @@ void __cdecl FUN_00584aa0(float* first, float* second, float divisor, float nume
             goto alternateAdjustment;
         if (!skip)
         {
-            *first += *DAT_00f61964.CombatController_SetActualMoveMode() * primary * *first;
-            const volatile float& coefficient = *DAT_00f61970.CombatController_SetActualMoveMode();
+            *first += *DAT_00f61964.Setting_GetFloat() * primary * *first;
+            const volatile float& coefficient = *DAT_00f61970.Setting_GetFloat();
             *second += coefficient * primary * *second;
         }
         return;
@@ -3629,11 +3629,11 @@ void __cdecl FUN_00584aa0(float* first, float* second, float divisor, float nume
     case 5:
         if (alternate && !skip)
         {
-            double extra = *DAT_00f6197c.CombatController_SetActualMoveMode() * static_cast<double>(tertiary) * *first;
-            *first = static_cast<float>(*DAT_00f61994.CombatController_SetActualMoveMode() * static_cast<double>(secondary) * *first + extra + *first);
-            const volatile float& coefficient = *DAT_00f6197c.CombatController_SetActualMoveMode();
+            double extra = *DAT_00f6197c.Setting_GetFloat() * static_cast<double>(tertiary) * *first;
+            *first = static_cast<float>(*DAT_00f61994.Setting_GetFloat() * static_cast<double>(secondary) * *first + extra + *first);
+            const volatile float& coefficient = *DAT_00f6197c.Setting_GetFloat();
             extra = coefficient * static_cast<double>(tertiary) * *second;
-            *second = static_cast<float>(*DAT_00f619a0.CombatController_SetActualMoveMode() * static_cast<double>(secondary) * *second + extra + *second);
+            *second = static_cast<float>(*DAT_00f619a0.Setting_GetFloat() * static_cast<double>(secondary) * *second + extra + *second);
         }
         else
         {
@@ -3650,9 +3650,9 @@ void __cdecl FUN_00584aa0(float* first, float* second, float divisor, float nume
         if (!alternate && !skip)
         {
             double extra = ReadModifier_584aa0(DAT_00f61964) * (static_cast<double>(*first) * primary);
-            *first = static_cast<float>(*second * static_cast<double>(tertiary) * *DAT_00f6197c.CombatController_SetActualMoveMode() + extra + *first);
+            *first = static_cast<float>(*second * static_cast<double>(tertiary) * *DAT_00f6197c.Setting_GetFloat() + extra + *first);
             extra = ReadModifier_584aa0(DAT_00f61970) * (static_cast<double>(*second) * primary);
-            *second = static_cast<float>(*second * static_cast<double>(tertiary) * *DAT_00f6197c.CombatController_SetActualMoveMode() + extra + *second);
+            *second = static_cast<float>(*second * static_cast<double>(tertiary) * *DAT_00f6197c.Setting_GetFloat() + extra + *second);
         }
         else
         {
@@ -4044,7 +4044,7 @@ namespace f3m_00593e00 {
 struct Record593 { short unk00; short unk02; short unk04; };
 // pdb: std::allocator<FffModeTexS>::allocate | BSFaceGenModel.obj | fnv360_0721_retail, objrun, medium
 // pdb params: _Count
-Record593* __cdecl std_allocator_allocate_2(Record593* first, Record593* last, Record593* dest) {
+Record593* __cdecl std_allocator_allocate_3(Record593* first, Record593* last, Record593* dest) {
  for (; first != last; ++first, ++dest) { if (dest) *dest = *first; }
  return dest;
 }
@@ -4391,10 +4391,10 @@ namespace f3m_0058aa00 {
 struct InputAA00;
 struct ContextAA00 { void TESRace_GetBodyModTextureName(InputAA00*,char*); void TESRace_GetBodyModTextureFileName(InputAA00*,char*,char*); };
 struct InputAA00 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; ContextAA00* context; };
-extern void __cdecl BSTexturePalette_RemoveTexture(char*);
+extern void __cdecl BSTexturePalette_RemoveTexture_2(char*);
 // pdb: BSFaceGenManager::ClearBodyTexturesFromPalette | BSFaceGenManager.obj | fnv360_0822_retail, caller, low, conflict (bridge: AutoPauseFileCaching::AutoPauseFileCaching)
 // pdb params: apNPC
-void BSFaceGenManager_ClearBodyTexturesFromPalette(InputAA00* input) { char first[260]; char second[260]; input->context->TESRace_GetBodyModTextureName(input,first); input->context->TESRace_GetBodyModTextureFileName(input,first,second); BSTexturePalette_RemoveTexture(second); }
+void BSFaceGenManager_ClearBodyTexturesFromPalette(InputAA00* input) { char first[260]; char second[260]; input->context->TESRace_GetBodyModTextureName(input,first); input->context->TESRace_GetBodyModTextureFileName(input,first,second); BSTexturePalette_RemoveTexture_2(second); }
 }   // namespace f3m_0058aa00
 
 // @f3 0x00587f90
@@ -4800,9 +4800,9 @@ int GamePlayFormulas_GetRequiredExperiencePoints(int count)
 
 // @f3 0x0058c7c0
 namespace f3m_0058c7c0 {
-extern int DAT_00dfbe90;struct Owner58c7 {int* unk00;void FUN_0058b870();Owner58c7* BSTCaseInsensitiveStringMap_ScalarDeletingDestructor(unsigned);};
+extern int DAT_00dfbe90;struct Owner58c7 {int* unk00;void FUN_0058b870();Owner58c7* BSTCaseInsensitiveStringMap_ScalarDeletingDestructor_4(unsigned);};
 // pdb: BSTCaseInsensitiveStringMap<NiPointer<BSFaceGenModelMap::Entry> >::`scalar deleting destructor' | BSFaceGenManager.obj | fnv360_0822_retail, vtable, medium
-Owner58c7* Owner58c7::BSTCaseInsensitiveStringMap_ScalarDeletingDestructor(unsigned flags){unk00=&DAT_00dfbe90;FUN_0058b870();if(flags&1)Helpers452::DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Owner58c7* Owner58c7::BSTCaseInsensitiveStringMap_ScalarDeletingDestructor_4(unsigned flags){unk00=&DAT_00dfbe90;FUN_0058b870();if(flags&1)Helpers452::DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }   // namespace f3m_0058c7c0
 
 // @f3 0x00587580
@@ -5271,7 +5271,7 @@ struct Element594530 {
 };
 
 void __cdecl FUN_005943a0();
-void* __cdecl FUN_00593710(unsigned int count, const void* hint);
+void* __cdecl std__Allocate_11(unsigned int count, const void* hint);
 
 struct Vector594530 {
     void* unk00;
@@ -5290,7 +5290,7 @@ bool Vector594530::std_vector__Buy_2(unsigned int count) {
         return false;
     if (count > 0x2AAAAAAA)
         FUN_005943a0();
-    Element594530* ptr = (Element594530*)FUN_00593710(count, 0);
+    Element594530* ptr = (Element594530*)std__Allocate_11(count, 0);
     first = ptr;
     last = ptr;
     capacity = ptr + count;
@@ -5434,13 +5434,13 @@ void CodexValues7F1::BSFaceGenAnimationData_SetModifierValue(int index,float val
 #include <memory>
 namespace f3m_00594240 {
 struct CodexSixCopyElement { short first,second,third; CodexSixCopyElement(const CodexSixCopyElement&); };
-CodexSixCopyElement* __cdecl std_allocator_allocate_2(CodexSixCopyElement*,CodexSixCopyElement*,CodexSixCopyElement*,std::allocator<CodexSixCopyElement>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+CodexSixCopyElement* __cdecl std_allocator_allocate_3(CodexSixCopyElement*,CodexSixCopyElement*,CodexSixCopyElement*,std::allocator<CodexSixCopyElement>&,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
 struct CodexSixCopyOwner {
     std::allocator<CodexSixCopyElement> allocator;
     CodexSixCopyElement* FUN_00594240(CodexSixCopyElement*,CodexSixCopyElement*,CodexSixCopyElement*);
 };
 CodexSixCopyElement* CodexSixCopyOwner::FUN_00594240(CodexSixCopyElement* first,CodexSixCopyElement* last,CodexSixCopyElement* destination) {
-    return std_allocator_allocate_2(first,last,destination,allocator,std::_Ptr_cat(first,destination),std::_Range_checked_iterator_tag());
+    return std_allocator_allocate_3(first,last,destination,allocator,std::_Ptr_cat(first,destination),std::_Range_checked_iterator_tag());
 }
 }   // namespace f3m_00594240
 
@@ -5993,10 +5993,10 @@ unsigned int Owner593400::FUN_00593400() {return values.size();}
 
 // @f3 0x0059b360
 namespace f3m_0059b360 {
-struct Owner59b3;typedef bool (__thiscall *Test59b3)(Owner59b3*,unsigned,int);struct Table59b3 {int unk00,unk04,unk08,unk0C,unk10,unk14;Test59b3 unk18;};struct Owner59b3 {Table59b3* unk00;int unk04;unsigned unk08;bool LockFreeMap_Remove(int);};
+struct Owner59b3;typedef bool (__thiscall *Test59b3)(Owner59b3*,unsigned,int);struct Table59b3 {int unk00,unk04,unk08,unk0C,unk10,unk14;Test59b3 unk18;};struct Owner59b3 {Table59b3* unk00;int unk04;unsigned unk08;bool LockFreeMap_Remove_3(int);};
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::Remove | PathManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aData
-bool Owner59b3::LockFreeMap_Remove(int value){bool result=false;for(unsigned i=0;i<unk08&&!result;++i)result=unk00->unk18(this,i,value);return result;}
+bool Owner59b3::LockFreeMap_Remove_3(int value){bool result=false;for(unsigned i=0;i<unk08&&!result;++i)result=unk00->unk18(this,i,value);return result;}
 }   // namespace f3m_0059b360
 
 // @f3 0x0058d890
@@ -7709,10 +7709,10 @@ struct Pool194{void MemoryManager_Deallocate(void*);};
 namespace Heap194{extern Pool194 DAT_01090a78;}
 struct Owner194{
  void* vtable;void* data;unsigned int capacity,length;
- void* BSSimpleArray_ScalarDeletingDestructor(unsigned int flags);
+ void* BSSimpleArray_ScalarDeletingDestructor_16(unsigned int flags);
 };
 // pdb: BSSimpleArray<FollowerDist,1024>::`scalar deleting destructor' | AiFormulas.obj | fnv360_0822_retail, vtable, medium
-void* Owner194::BSSimpleArray_ScalarDeletingDestructor(unsigned int flags){
+void* Owner194::BSSimpleArray_ScalarDeletingDestructor_16(unsigned int flags){
  vtable=&DAT_00de8124;
  if(data){DAT_00de812c(data);data=0;length=0;capacity=0;}
  if(flags&1)Heap194::DAT_01090a78.MemoryManager_Deallocate(this);
@@ -8646,13 +8646,13 @@ struct SmallArg593e50 {
     char zero;
 };
 
-void __cdecl std_allocator_allocate(void* first, void* last, void* dest, void* extra0, void* extra1, SmallArg593e50 tag);
+void __cdecl std_allocator_allocate_2(void* first, void* last, void* dest, void* extra0, void* extra1, SmallArg593e50 tag);
 
 void __cdecl FUN_00593e50(void* first, void* volatile position, void* dest)
 {
     SmallArg593e50 tag;
     tag.zero = 0;
-    std_allocator_allocate(first, position, dest, position, position, tag);
+    std_allocator_allocate_2(first, position, dest, position, position, tag);
 }
 }   // namespace f3m_00593e50
 
@@ -12357,7 +12357,7 @@ Big58d8f0::~Big58d8f0()
 }   // namespace f3m_0058d8f0
 
 // @f3 0x005936b0
-// Proposed name (inferred, medium confidence): std::_Allocate
+// name: inferred, medium confidence: std::_Allocate
 namespace f3m_005936b0 {
 
 
@@ -12371,7 +12371,7 @@ struct Element64 {
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
 };
 
-void* FUN_005936b0(unsigned int count, Element64* unused)
+void* std__Allocate_10(unsigned int count, Element64* unused)
 {
     if (count <= 0)
         count = 0;
@@ -12572,7 +12572,7 @@ Owner596ef0::Owner596ef0(unsigned size) {vtable=&DAT_00dfc304;count=size;if(size
 }   // namespace f3m_00596ef0
 
 // @f3 0x00593710
-// Proposed name (inferred, medium confidence): std::_Allocate
+// name: inferred, medium confidence: std::_Allocate
 namespace f3m_00593710 {
 
 
@@ -12581,7 +12581,7 @@ struct Pool {
 };
 extern Pool DAT_01090a78;
 
-void* __cdecl FUN_00593710(unsigned int count)
+void* __cdecl std__Allocate_11(unsigned int count)
 {
     if (count <= 0) {
         count = 0;
@@ -15542,7 +15542,7 @@ struct Values896 { int x; int y; int z; int w; };
 void __cdecl FUN_00c01e8b();
 struct Vec896 { int unk00; char* begin; char* end; char* capacity;
 Iter896* FUN_00589500(Iter896*,void*,char*,void*,char*);
-void std_vector__Insert_n_2(void*,char*,int,Values896*);
+void std_vector__Insert_n_22(void*,char*,int,Values896*);
 char* End() {char* p=end; if(begin>p) FUN_00c01e8b(); return p;}
 char* Begin() {char* p=begin; if(p>end) FUN_00c01e8b(); return p;}
 void FUN_00589680(int count,Values896* source);
@@ -15554,7 +15554,7 @@ Values896 value=*source;
 char* last=End(); char* first=Begin();
 Iter896 result; FUN_00589500(&result,this,first,this,last);
 char* dest=Begin();
-std_vector__Insert_n_2(this,dest,count,&value);
+std_vector__Insert_n_22(this,dest,count,&value);
 }
 }   // namespace f3m_00589680
 
@@ -15620,14 +15620,14 @@ public:
 };
 class bhkCapsuleShape: public bhkConvexShape {
 public:
- void bhkCapsuleShape_Init(int);
+ void bhkCapsuleShape_Init_2(int);
  bhkCapsuleShape(int arg);
  virtual void slot_bhkCapsuleShape();
 };
 
 // pdb: bhkCapsuleShape::bhkCapsuleShape | BSTreeNode.obj | fnv360_0721_beta, objrun, high
 // pdb params: arInfo
-bhkCapsuleShape::bhkCapsuleShape(int arg) { bhkCapsuleShape_Init(arg); ++DAT_010f334c; }
+bhkCapsuleShape::bhkCapsuleShape(int arg) { bhkCapsuleShape_Init_2(arg); ++DAT_010f334c; }
 }   // namespace f3m_0059fa80
 
 // @f3 0x00585fb0
@@ -17220,7 +17220,7 @@ struct Record {unsigned short x,y,z;};
 inline Record* CopyLoop(Record* first,Record* last,Record* out){for(;first!=last;++out,++first)*out=*first;return out;}
 // pdb: std::allocator<signed char>::allocate | BSFaceGenModel.obj | fnv360_0721_retail, objrun, medium
 // pdb params: _Count
-Record* __cdecl std_allocator_allocate(Record* first,Record* last,Record* out){Record* result=out+(last-first);CopyLoop(first,last,out);return result;}
+Record* __cdecl std_allocator_allocate_2(Record* first,Record* last,Record* out){Record* result=out+(last-first);CopyLoop(first,last,out);return result;}
 }
 }   // namespace f3m_00593db0
 
@@ -17500,7 +17500,7 @@ class BSFaceGenModelMap::Entry:public RefObject2009 {public:
  static void* operator new(size_t size){return FUN_0089eb90(size);}
 };
 typedef BSFaceGenModelMap::Entry FaceEntry2009;
-struct FaceMap2009 {void FUN_00899cf0(const char*);void NiTStringTemplateMap_SetAt(const char*,RefPointer2009<FaceEntry2009>);};
+struct FaceMap2009 {void FUN_00899cf0(const char*);void NiTStringTemplateMap_SetAt_2(const char*,RefPointer2009<FaceEntry2009>);};
 struct FaceCache2009 {unsigned int unk00;FaceMap2009 map;void BSFaceGenModelMap_VerifyData(FaceEntry2009*);void BSFaceGenModelMap_SetAt(const char*,RefObject2009*);};
 // pdb: BSFaceGenModelMap::SetAt | BSFaceGenManager.obj | fnv360_0822_retail, uvref, medium
 // pdb params: apcKey, apModel
@@ -17511,7 +17511,7 @@ void FaceCache2009::BSFaceGenModelMap_SetAt(const char* name,RefObject2009* mode
  entry=new FaceEntry2009;
  entry->model=model;
  entry->tick=FUN_00d9b090();
- map.NiTStringTemplateMap_SetAt(name,entry);
+ map.NiTStringTemplateMap_SetAt_2(name,entry);
  BSFaceGenModelMap_VerifyData(entry.value);
  LeaveCriticalSection(&DAT_01073ab4);--DAT_010739fc;
 }
@@ -17903,8 +17903,8 @@ int __cdecl AiFormulas_GetDetectedEvent(int unused0,int kind,float distance,int 
 namespace f3m_005946e0 {
 namespace sol5946 {
 struct Item { unsigned short x,y,z; };
-Item* __cdecl std_allocator_allocate(Item*,Item*,Item*,std::random_access_iterator_tag,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
-inline Item* Copy(Item* from,Item* to,Item* dest) { return std_allocator_allocate(from,to,dest,std::_Iter_random(from,dest),std::_Ptr_cat(from,dest),std::_Range_checked_iterator_tag()); }
+Item* __cdecl std_allocator_allocate_2(Item*,Item*,Item*,std::random_access_iterator_tag,std::_Nonscalar_ptr_iterator_tag,std::_Range_checked_iterator_tag);
+inline Item* Copy(Item* from,Item* to,Item* dest) { return std_allocator_allocate_2(from,to,dest,std::_Iter_random(from,dest),std::_Ptr_cat(from,dest),std::_Range_checked_iterator_tag()); }
 Item* __cdecl FUN_00593e50(Item*,Item*,Item*);
 struct Heap {void MemoryManager_Deallocate(void*);}; extern Heap DAT_01090a78;
 struct Owner {
@@ -19390,7 +19390,7 @@ void __cdecl FUN_00584d20(float* out, float a, float b, int type, bool alternate
         if (alternate)
             goto alternateAdjustment;
         if (!skip)
-            *out += *out * primary * *DAT_00f619ac.CombatController_SetActualMoveMode();
+            *out += *out * primary * *DAT_00f619ac.Setting_GetFloat();
         return;
 
     case 2:
@@ -19409,7 +19409,7 @@ void __cdecl FUN_00584d20(float* out, float a, float b, int type, bool alternate
         if (alternate && !skip)
         {
             double extra = ReadModifier_584aa0(DAT_00f619c4) * (static_cast<double>(*out) * secondary);
-            *out = static_cast<float>(*out * static_cast<double>(tertiary) * *DAT_00f619b8.CombatController_SetActualMoveMode() + extra + *out);
+            *out = static_cast<float>(*out * static_cast<double>(tertiary) * *DAT_00f619b8.Setting_GetFloat() + extra + *out);
         }
         else
             *out = t * tertiary * DAT_00f619bc + t;
@@ -19419,7 +19419,7 @@ void __cdecl FUN_00584d20(float* out, float a, float b, int type, bool alternate
         if (!alternate && !skip)
         {
             double extra = ReadModifier_584aa0(DAT_00f619ac) * (static_cast<double>(*out) * primary);
-            *out = static_cast<float>(*out * static_cast<double>(tertiary) * *DAT_00f619b8.CombatController_SetActualMoveMode() + extra + *out);
+            *out = static_cast<float>(*out * static_cast<double>(tertiary) * *DAT_00f619b8.Setting_GetFloat() + extra + *out);
         }
         else
             *out = t * tertiary * DAT_00f619bc + t;
@@ -19620,11 +19620,11 @@ struct Map {
     Item** table;
     unsigned int count;
     bool keepKey;
-    void NiTStringTemplateMap_SetAt(unsigned int key, Ptr val);
+    void NiTStringTemplateMap_SetAt_2(unsigned int key, Ptr val);
 };
 // pdb: NiTStringTemplateMap<NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >,NiPointer<BSFaceGenModelMap::Entry> >::SetAt | BSFaceGenManager.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: pcKey, val
-void Map::NiTStringTemplateMap_SetAt(unsigned int key, Ptr val)
+void Map::NiTStringTemplateMap_SetAt_2(unsigned int key, Ptr val)
 {
     unsigned int idx = KeyToHashIndex(key);
     Item* item = table[idx];
@@ -19653,7 +19653,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
 namespace T2110 {
 template<class T>struct Pointer;
-struct Object {virtual void vf0();virtual void DeleteThis();long refs;void Release(){if(!InterlockedDecrement(&refs))DeleteThis();}Object* NiObject_Clone_2();void NiObject_CreateDeepCopy(Pointer<Object>&);};
+struct Object {virtual void vf0();virtual void DeleteThis();long refs;void Release(){if(!InterlockedDecrement(&refs))DeleteThis();}Object* NiObject_Clone();void NiObject_CreateDeepCopy(Pointer<Object>&);};
 struct GeometryData:Object {};struct SkinPartition:Object {};
 template<class T> struct Pointer {T* p;Pointer():p(0){}~Pointer(){if(p)p->Release();}void Clear(){if(p){p->Release();p=0;}}Pointer& FUN_008e9650(T* value){if(p!=value){if(p)p->Release();p=value;if(p)InterlockedIncrement(&p->refs);}return *this;}operator T*()const{return p;}T* operator->()const{return p;}};
 struct FUN_00424aa0 {Object* p;FUN_00424aa0():p(0){}~FUN_00424aa0();};
@@ -19759,7 +19759,7 @@ int field0a8;
 int field0ac;
 int field0b0;
 int field0b4;
-Object* model;Object* GetModel(){return model;}Skin* skin;bool NiObjectNET_AddExtraData(void*);
+Object* model;Object* GetModel(){return model;}Skin* skin;bool NiObjectNET_AddExtraData_2(void*);
 };
 struct Holder {int a,b,c,d;Pointer<Node> geom;int field14,field18;};
 struct Owner;
@@ -19773,7 +19773,7 @@ bool Owner::BSFaceGenModel_CreateNewMesh(Pointer<Node>& out){
  Pointer<GeometryData> modelData;Pointer<SkinPartition> skinPartition;
  out.Clear();
  if(!data||!data->geom||!data->geom->GetModel())return false;
- out.FUN_008e9650((Node*)data->geom->NiObject_Clone_2());
+ out.FUN_008e9650((Node*)data->geom->NiObject_Clone());
  Pointer<Object> dataCopy;
  data->geom->GetModel()->NiObject_CreateDeepCopy(dataCopy);
  modelData.FUN_008e9650((GeometryData*)dataCopy.p);
@@ -19786,8 +19786,8 @@ bool Owner::BSFaceGenModel_CreateNewMesh(Pointer<Node>& out){
   skin->NiObjectNET_SetControllers(skinPartition.p);
  }
  FUN_00597960* extra=new FUN_00597960(out,data->field14,data->field18);
- if(extra)out->NiObjectNET_AddExtraData(extra);
- out->NiObjectNET_AddExtraData(new FUN_00593850(this));
+ if(extra)out->NiObjectNET_AddExtraData_2(extra);
+ out->NiObjectNET_AddExtraData_2(new FUN_00593850(this));
  return true;
 }
 }
@@ -19926,7 +19926,7 @@ public:
 
 class Setting5817e0 {
 public:
-    const float* CombatController_SetActualMoveMode();
+    const float* Setting_GetFloat();
 };
 }
 
@@ -19966,7 +19966,7 @@ float __cdecl AiFormulas_AVDeriveSkill(f3m_005817e0::Actor5817e0* obj, unsigned 
         && ((f3m_005817e0::Get5817e0*)ctx)->Actor_GetClass()
         && ((f3m_005817e0::Check5817e0*)((f3m_005817e0::Get2_5817e0*)ctx)->Actor_GetClass(index))->FUN_0051dfb0())
     {
-        result += *DAT_00f5f154.CombatController_SetActualMoveMode();
+        result += *DAT_00f5f154.Setting_GetFloat();
     }
     return result;
     }
@@ -19976,7 +19976,7 @@ float __cdecl AiFormulas_AVDeriveSkill(f3m_005817e0::Actor5817e0* obj, unsigned 
 // @f3 0x00584e70
 #include <math.h>
 namespace n584e70 {
-struct Setting { const float* CombatController_SetActualMoveMode(); };
+struct Setting { const float* Setting_GetFloat(); };
 extern Setting DAT_00f619d0;
 extern Setting DAT_00f619dc;
 extern Setting DAT_00f619e8;
@@ -19998,7 +19998,7 @@ void __cdecl FUN_00584e70(float* out, float a2, float a3, int type, bool b5, flo
         if (!b5)
         {
             if (!b9)
-                *out += *out * f6 * *DAT_00f619d0.CombatController_SetActualMoveMode();
+                *out += *out * f6 * *DAT_00f619d0.Setting_GetFloat();
             break;
         }
     case 2:
@@ -20011,7 +20011,7 @@ void __cdecl FUN_00584e70(float* out, float a2, float a3, int type, bool b5, flo
     case 5:
         if (b5 && !b9)
         {
-            *out += *out * f7 * *DAT_00f619e8.CombatController_SetActualMoveMode() * f8 * *DAT_00f619dc.CombatController_SetActualMoveMode();
+            *out += *out * f7 * *DAT_00f619e8.Setting_GetFloat() * f8 * *DAT_00f619dc.Setting_GetFloat();
             break;
         }
         *out += *out * f8 * flt_00f619e0;
@@ -20019,7 +20019,7 @@ void __cdecl FUN_00584e70(float* out, float a2, float a3, int type, bool b5, flo
     case 4:
         if (!b5 && !b9)
         {
-            *out += *out * f6 * *DAT_00f619d0.CombatController_SetActualMoveMode() * f8 * *DAT_00f619dc.CombatController_SetActualMoveMode();
+            *out += *out * f6 * *DAT_00f619d0.Setting_GetFloat() * f8 * *DAT_00f619dc.Setting_GetFloat();
             break;
         }
         *out += *out * f8 * flt_00f619e0;
@@ -20353,7 +20353,7 @@ struct ModelMap {
         }
         return 0;
     }
-    __declspec(noinline) void NiTMapBase_GetNext_3(void*& pos, const char*& key, NiPointer<ModelEntry>& val) const
+    __declspec(noinline) void NiTMapBase_GetNext_8(void*& pos, const char*& key, NiPointer<ModelEntry>& val) const
     {
         ModelMapItem* item = (ModelMapItem*)pos;
         key = item->key;
@@ -20380,7 +20380,7 @@ void FaceModelCache::BSFaceGenModelMap_FreeLRUData(unsigned type, ModelEntry* ex
     ++DAT_010739fc;
     void* pos = map.GetFirstPos();
     while (pos) {
-        map.NiTMapBase_GetNext_3(pos, key, entry);
+        map.NiTMapBase_GetNext_8(pos, key, entry);
         if (entry.m_pObject != exclude) {
             unsigned amount;
             switch (type) {
@@ -20724,7 +20724,7 @@ struct Map58bef0 {
                 return m_ppkHashTable[i];
         return 0;
     }
-    __declspec(noalias) void NiTMapBase_GetNext_3(void*& pos, unsigned int& key, NiPointer<Ref58bef0>& val);
+    __declspec(noalias) void NiTMapBase_GetNext_8(void*& pos, unsigned int& key, NiPointer<Ref58bef0>& val);
     void FUN_00899cf0(unsigned int key);
 };
 
@@ -20749,7 +20749,7 @@ void Owner58bef0::BSFaceGenModelMap_UnloadAllEGMAndEGTData()
     void* pos = map.GetFirstPos();
     while (pos)
     {
-        map.NiTMapBase_GetNext_3(pos, key, val);
+        map.NiTMapBase_GetNext_8(pos, key, val);
         if (val->entry->refs == 1)
             map.FUN_00899cf0(key);
         else if (val->entry)
@@ -21736,7 +21736,7 @@ virtual void v00c();
 virtual void v010();
 virtual void Print(int,int,const char*,...);
 };
-struct Setting {float* CombatController_SetActualMoveMode();}; extern Setting DAT_00f60f5c;
+struct Setting {float* Setting_GetFloat();}; extern Setting DAT_00f60f5c;
 float FUN_00401e20(float,float); float FUN_0090d870(float,float); float FUN_00582b90(ActorValueOwner*,int);
 inline bool IsGun(Weapon* w){unsigned char k=w->kind;return k>=3 && k<=9;}
 inline bool IsRanged(Weapon* w){unsigned char k=w->kind;return (unsigned char)(k-3)<=9;}
@@ -21789,7 +21789,7 @@ float CombatFormulas_GetVATSChanceToHit(ActorValueOwner* attacker,Ref* target,We
             if(thrown)targetArea=DAT_00f60f48;
             else{
                 if(radius*2.0f<bound)targetArea=(radius*2.0f)/bound*targetArea;
-                if(destructible)targetArea=targetArea * *DAT_00f60f5c.CombatController_SetActualMoveMode();
+                if(destructible)targetArea=targetArea * *DAT_00f60f5c.Setting_GetFloat();
             }
             float ratio=FUN_0090d870(targetArea/area,DAT_00f60ed0);
             odds=DAT_00f60edc*condition*ratio*ammoChance;
@@ -21887,7 +21887,7 @@ struct Map {
         }
         return 0;
     }
-    void NiTMapBase_GetNext_3(MapItem*& cur, const char*& key, Entry*& out);
+    void NiTMapBase_GetNext_8(MapItem*& cur, const char*& key, Entry*& out);
 };
 struct Param {
     virtual void v00(); virtual void v01(); virtual void v02(); virtual void v03();
@@ -21901,7 +21901,7 @@ struct Outer {
     Map map;
     void BSFaceGenModelMap_OutputModelMapContents(Param* param);
 };
-void Map::NiTMapBase_GetNext_3(MapItem*& position, const char*& key, Entry*& entry)
+void Map::NiTMapBase_GetNext_8(MapItem*& position, const char*& key, Entry*& entry)
 {
     MapItem* current = position;
     key = current->key;
@@ -21937,7 +21937,7 @@ void Outer::BSFaceGenModelMap_OutputModelMapContents(Param* param)
     NiPtr out(0);
     const char* key;
     while (cur) {
-        mapPtr->NiTMapBase_GetNext_3(cur, key, out.p);
+        mapPtr->NiTMapBase_GetNext_8(cur, key, out.p);
         if (out.p) {
             Str str;
             FaceObj* obj = out.p->pObj;
@@ -22304,7 +22304,7 @@ struct Map58bde0 {
                 return m_ppkHashTable[i];
         return 0;
     }
-    __declspec(noalias) void NiTMapBase_GetNext_3(void*& pos, unsigned int& key, NiPointer<Ref58bde0>& val);
+    __declspec(noalias) void NiTMapBase_GetNext_8(void*& pos, unsigned int& key, NiPointer<Ref58bde0>& val);
 };
 
 struct Owner58bde0 {
@@ -22327,7 +22327,7 @@ unsigned int Owner58bde0::BSFaceGenModelMap_GetTotalDataSize(unsigned int type)
     while (pos)
     {
         unsigned int key;
-        map.NiTMapBase_GetNext_3(pos, key, val);
+        map.NiTMapBase_GetNext_8(pos, key, val);
         unsigned int n = 0;
         switch (type)
         {
@@ -22799,7 +22799,7 @@ struct Property {
     int unkC8;
     int unkCC;
     void* m_pExtraData;
-    Property* NiObject_Clone(CloningProcess& kCloning);
+    Property* NiObject_Clone_2(CloningProcess& kCloning);
     void FUN_004ca500(void* pData);
     float GetShineness() const { return m_fShine; }
     void SetShineness(float f) { m_fShine = f; m_uiRevID++; }
@@ -22919,7 +22919,7 @@ void __cdecl BSFaceGenManager_ReplaceFaceMeshLOD(Node* apFaceNode, int aiLOD)
                 Property* pkNewProp = pkNewShape->FUN_00826590(3);
                 Property* pkOldProp = pkChild->FUN_00826590(3);
                 CloningProcess kCloning(0x101);
-                Property* pkClonedProp = pkOldProp->NiObject_Clone(kCloning);
+                Property* pkClonedProp = pkOldProp->NiObject_Clone_2(kCloning);
                 pkClonedProp->FUN_004ca500(pkNewProp->GetExtraDataPointers());
                 pkNewShape->NiAVObject_DetachProperty(pkNewProp);
                 pkNewShape->NiAVObject_AttachProperty(pkClonedProp);
@@ -22960,7 +22960,7 @@ struct DumpArray {
     void* vtable;
     char** m_pBase;
     unsigned short m_usMaxSize, m_usSize, m_usESize, m_usGrowBy;
-    void NiTArray_SetSize_4(unsigned int uiNewSize);
+    void NiTArray_SetSize(unsigned int uiNewSize);
     inline void SetAt(unsigned int uiIndex, char* const& element) {
         if (uiIndex >= m_usSize) {
             m_usSize = (unsigned short)(uiIndex + 1);
@@ -22971,7 +22971,7 @@ struct DumpArray {
         m_pBase[uiIndex] = element;
     }
     inline unsigned int SetAtGrow(unsigned int uiIndex, char* const& element) {
-        if (uiIndex >= m_usMaxSize) NiTArray_SetSize_4(uiIndex + m_usGrowBy);
+        if (uiIndex >= m_usMaxSize) NiTArray_SetSize(uiIndex + m_usGrowBy);
         SetAt(uiIndex, element);
         return uiIndex;
     }
@@ -23091,7 +23091,7 @@ extern const char* const DAT_00f65aa0[];
 inline const char* GetExpressionName(int index) { return DAT_00f65a1c[index]; }
 inline const char* GetModifierName(int index) { return DAT_00f65a58[index]; }
 inline const char* GetPhonemeName(int index) { return DAT_00f65aa0[index]; }
-char* NiGetViewerString_3(const char*);
+char* FUN_00847b50(const char*);
 char* FUN_00847dd0(const char*, float);
 struct DumpNode {
 
@@ -23163,7 +23163,7 @@ void DumpNode::BSFaceGenNiNode_GetViewerStrings(DumpArray* out)
 {
     NiNode_GetViewerStrings(out);
     int i, k, buffer;
-    char* j = NiGetViewerString_3(DAT_01073bd4.Get());
+    char* j = FUN_00847b50(DAT_01073bd4.Get());
     out->Add(j);
     char* title;
     title = new char[32];
@@ -25185,7 +25185,7 @@ struct FUN_0059b140 : Managed {
     int unk0C;
     FUN_0059b140(int tag);
     bool FUN_00bea7b0(int key, QPtr** out);
-    void NiTMapBase_SetAt_4(int key, QPtr* node);
+    void NiTMapBase_SetAt_11(int key, QPtr* node);
 };
 
 
@@ -25215,7 +25215,7 @@ QPtr* QCache::FUN_0059b620(int key)
     if (unk00->FUN_00bea7b0(key, &result))
         return result;
     QPtr* node = new QPtr[1];
-    unk00->NiTMapBase_SetAt_4(key, node);
+    unk00->NiTMapBase_SetAt_11(key, node);
     return node;
 }
 
@@ -25695,7 +25695,7 @@ public:
 class WeaponSetting_583a40
 {
 public:
-    const float* CombatController_SetActualMoveMode();
+    const float* Setting_GetFloat();
 };
 
 extern Weapon_583a40* DAT_01071694;
@@ -25746,8 +25746,8 @@ float __cdecl CombatFormulas_CalcWeaponDamage(WeaponValueOwner_583a40* owner, We
                 bonus = static_cast<float>(owner->GetActorValue(0x38) + DAT_00db38b0);
             if (weapon != DAT_01071694)
             {
-                double slope = *DAT_00f5fbf4.CombatController_SetActualMoveMode() * static_cast<double>(condition);
-                conditionFactor = static_cast<float>(*DAT_00f5fbe8.CombatController_SetActualMoveMode() + slope);
+                double slope = *DAT_00f5fbf4.Setting_GetFloat() * static_cast<double>(condition);
+                conditionFactor = static_cast<float>(*DAT_00f5fbe8.Setting_GetFloat() + slope);
                 break;
             }
             goto unitCondition;
@@ -27859,7 +27859,7 @@ struct Map {
   for(unsigned i=0;i<bucketCount;++i)if(buckets[i])return buckets[i];
   return 0;
  }
- void NiTMapBase_GetNext_2(Node*& position,unsigned& key,Element*& values) {
+ void NiTMapBase_GetNext_7(Node*& position,unsigned& key,Element*& values) {
   Node* entry=position;
   key=entry->key;
   values=entry->values;
@@ -27886,7 +27886,7 @@ void __cdecl BSTreeManager_ClearModelCache(int selective) {
   while(position) {
    unsigned key;
    Element* values;
-   GetController()->map->NiTMapBase_GetNext_2(position,key,values);
+   GetController()->map->NiTMapBase_GetNext_7(position,key,values);
    if(values) {
     Ref* first=values->object;
     if(!first || first->references<=1) {
@@ -27904,7 +27904,7 @@ void __cdecl BSTreeManager_ClearModelCache(int selective) {
   while(position) {
    unsigned key;
    Element* values;
-   GetController()->map->NiTMapBase_GetNext_2(position,key,values);
+   GetController()->map->NiTMapBase_GetNext_7(position,key,values);
    delete[] values;
   }
   GetController()->map->FUN_006bd950();
@@ -28383,7 +28383,7 @@ struct Name59bfa0 {
     Name59bfa0(const char* s) : data(NiGlobalStringTable_AddString(s)) {}
     ~Name59bfa0() { if (data != DAT_00e207a8) InterlockedDecrement(reinterpret_cast<volatile long*>(data) - 2); }
 };
-Texture59bfa0* __cdecl NiSourceTexture_Create(PixelData59bfa0*, char*, const Format59bfa0&);
+Texture59bfa0* __cdecl FUN_0082f6d0(PixelData59bfa0*, char*, const Format59bfa0&);
 
 // pdb: BSTreeManager::GetCanopyShadow | BSTreeManager.obj | fnv360_0822_retail, ustr, medium
 Texture59bfa0* BSTreeManager_GetCanopyShadow()
@@ -28410,7 +28410,7 @@ Texture59bfa0* BSTreeManager_GetCanopyShadow()
         pixels->m_uiRevID++;
         {
             Name59bfa0 name(DAT_00dfc9d8);
-            Get59bfa0()->texture = NiSourceTexture_Create(pixels, name.data, DAT_00f72be0);
+            Get59bfa0()->texture = FUN_0082f6d0(pixels, name.data, DAT_00f72be0);
         }
         DAT_0116f3d4 = (Texture59bfa0*)Get59bfa0()->texture;
     }
@@ -28648,7 +28648,7 @@ void Owner58c200::BSFaceGenModelMap_ClearEGTData()
     {
         unsigned int key;
         NiPointer<n58bef0::Ref58bef0> val;
-        map.NiTMapBase_GetNext_3(pos, key, val);
+        map.NiTMapBase_GetNext_8(pos, key, val);
         if (val.m_pObject && val->entry)
             val->entry->BSFaceGenModel_UnloadEGTData();
     }
@@ -28788,7 +28788,7 @@ char* __cdecl BSFaceGenManager_GetHairName(char* name, unsigned int variant)
 // name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00582640 {
 
-struct Setting_582640 { float* CombatController_SetActualMoveMode(); };
+struct Setting_582640 { float* Setting_GetFloat(); };
 extern Setting_582640 DAT_00f60db8;
 extern Setting_582640 DAT_00f60dac;
 extern float DAT_00f60dc8;
@@ -28833,11 +28833,11 @@ float __cdecl CombatFormulas_CalcDamageToWeapon(Weapon_582640* weapon)
         switch (weapon->type0f4) {
         case 8:
         case 9:
-            mult = *DAT_00f60db8.CombatController_SetActualMoveMode();
+            mult = *DAT_00f60db8.Setting_GetFloat();
             break;
         case 4:
         case 7:
-            mult = *DAT_00f60dac.CombatController_SetActualMoveMode();
+            mult = *DAT_00f60dac.Setting_GetFloat();
             break;
         default:
             mult = DAT_00f60da4;
@@ -29495,7 +29495,7 @@ __forceinline NiSourceTexture* Get()const{return object;}
 
     TextureRef& FUN_008e9650(NiSourceTexture*);
 
-    TextureRef& NiPointer_OperatorAssign_4(const TextureRef&);
+    TextureRef& NiPointer_OperatorAssign_9(const TextureRef&);
 
 };
 
@@ -29506,7 +29506,7 @@ TextureRef& TextureRef::FUN_008e9650(NiSourceTexture* value){
   object=value;if(object)InterlockedIncrement(&object->references);
  }return *this;
 }
-TextureRef& TextureRef::NiPointer_OperatorAssign_4(const TextureRef& value){
+TextureRef& TextureRef::NiPointer_OperatorAssign_9(const TextureRef& value){
  if(object!=value.object){NiSourceTexture* old=object;
   if(old&&InterlockedDecrement(&old->references)==0)old->DeleteThis();
   object=value.object;if(object)InterlockedIncrement(&object->references);
@@ -30015,7 +30015,7 @@ extern const char DAT_00f72be0[];
 
 void __cdecl FUN_00aeecd0(NiPixelData*);
 
-NiSourceTexture* __cdecl NiSourceTexture_Create(NiPixelData*,unsigned int,const char*);
+NiSourceTexture* __cdecl FUN_0082f6d0(NiPixelData*,unsigned int,const char*);
 
 NiSourceTexture* __cdecl FUN_00aeef70(NiSourceTexture*,TextureRequest*);
 
@@ -30061,14 +30061,14 @@ NiSourceTexture* GradientTextureBuilder::BSFaceGenImage_GetCompressedImage(float
   }
   if(DAT_010739e4){converted=converter.NiDevImageConverter_GenerateMipmapLevels(image,0);delete image;
    if(DAT_0116f2a0)FUN_00aeecd0(converted);
-   texture.FUN_008e9650(NiSourceTexture_Create(converted,0,DAT_00f72be0));
+   texture.FUN_008e9650(FUN_0082f6d0(converted,0,DAT_00f72be0));
   }else{
    if(DAT_0116f2a0)FUN_00aeecd0(image);
-   texture.FUN_008e9650(NiSourceTexture_Create(image,0,DAT_00f72be0));
+   texture.FUN_008e9650(FUN_0082f6d0(image,0,DAT_00f72be0));
   }
-  if(output->mode==1||output->mode==0)cached.NiPointer_OperatorAssign_4(texture);
+  if(output->mode==1||output->mode==0)cached.NiPointer_OperatorAssign_9(texture);
   else cached.FUN_008e9650(FUN_00aeef70(texture.Get(),output));
-  if(!cached.Get())cached.NiPointer_OperatorAssign_4(texture);
+  if(!cached.Get())cached.NiPointer_OperatorAssign_9(texture);
  }
  return cached.Get();
 }
@@ -30486,7 +30486,7 @@ struct Map {
         for(unsigned i=0;i<tableSize;++i) if(table[i]) return table[i];
         return 0;
     }
-    void NiTMapBase_GetNext_3(void*& pos,const char*& key,NiPointer<Entry>& value) {
+    void NiTMapBase_GetNext_8(void*& pos,const char*& key,NiPointer<Entry>& value) {
         Item* item=(Item*)pos;
         key=item->key;
         value=item->value;
@@ -30513,7 +30513,7 @@ void Cache::BSFaceGenModelMap_RemoveAllUnusedModels() {
     NiPointer<Entry> entry;
     const char* key;
     while(pos) {
-        map.NiTMapBase_GetNext_3(pos,key,entry);
+        map.NiTMapBase_GetNext_8(pos,key,entry);
         Model* model = entry->model;
         if(model->GetRefs()==1) map.FUN_00899cf0(key);
         entry=0;
@@ -30706,7 +30706,7 @@ template<class T> struct NiPtr5969 { T* m; operator T*() const { return m; } T* 
 struct Node5969 {
     virtual void v0(); virtual void v4(); virtual void v8(); virtual void vC(); virtual void v10(); virtual void v14(); virtual void v18(); virtual Node5969* v1C();
     int unk04; FixedStr5969 unk08;
-    void NiAVObject_RemoveProperty(int); void NiObjectNET_RemoveAllControllers(); void NiObjectNET_RemoveAllExtraData(); void FUN_008268a0(); void FUN_008264c0(void*);
+    void NiAVObject_RemoveProperty_2(int); void NiObjectNET_RemoveAllControllers(); void NiObjectNET_RemoveAllExtraData(); void FUN_008268a0(); void FUN_008264c0(void*);
 };
 struct Geom5969 : Node5969 {
     int unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C; unsigned unk30;
@@ -30735,7 +30735,7 @@ struct FUN_00430f30 { int unk00,unk04,unk08,unk0C,unk10,unk14,unk18; FUN_00430f3
 struct FileStream5969 : FUN_00430f30 { FileStream5969(const char* p) : FUN_00430f30(p) {} ~FileStream5969() { FUN_0042dba0(); } };
 struct FUN_00595bb0 {
     int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24,unk28,unk2C,unk30,unk34,unk38,unk3C,unk40,unk44,unk48,unk4C,unk50,unk54,unk58,unk5C,unk60,unk64,unk68,unk6C,unk70,unk74,unk78,unk7C,unk80,unk84,unk88,unk8C,unk90,unk94,unk98,unk9C;
-    FUN_00595bb0(); void FUN_00595ed0(); unsigned FUN_00593770(); unsigned FUN_00baa2c0(); bool Matches(unsigned short n) { return n==FUN_00593770(); } Vec5969* std_vector_OperatorIndex_2(unsigned);
+    FUN_00595bb0(); void FUN_00595ed0(); unsigned FUN_00593770(); unsigned FUN_00baa2c0(); bool Matches(unsigned short n) { return n==FUN_00593770(); } Vec5969* std_vector_OperatorIndex_3(unsigned);
     static void* operator new(unsigned n) {return DAT_01090a78.MemoryManager_Allocate(n);}
     static void operator delete(void* p) {DAT_01090a78.MemoryManager_Deallocate(p);}
 };
@@ -30779,7 +30779,7 @@ bool Owner5969::BSFaceGenModel_LoadModelMesh(void* input,const char* path,const 
                 if(unk08->unk10) break;
             }
             if(unk08->unk10) {
-                if(!skip) unk08->unk10->NiAVObject_RemoveProperty(5);
+                if(!skip) unk08->unk10->NiAVObject_RemoveProperty_2(5);
                 unk08->unk10->NiObjectNET_RemoveAllControllers();
                 unk08->unk10->NiObjectNET_RemoveAllExtraData();
                 if(unk08->unk10->unkBC) unk08->unk10->unkBC->unk10=unk08->unk10;
@@ -30806,9 +30806,9 @@ bool Owner5969::BSFaceGenModel_LoadModelMesh(void* input,const char* path,const 
                     unk08->unk14=new Vec5969[unk08->unk18];
                     for(unsigned i=0;i<unk08->unk18;++i) {
                         Vec5969 v;
-                        v.x=geometry->std_vector_OperatorIndex_2(geometry->FUN_00593770()+i)->x;
-                        v.y=geometry->std_vector_OperatorIndex_2(geometry->FUN_00593770()+i)->y;
-                        v.z=geometry->std_vector_OperatorIndex_2(geometry->FUN_00593770()+i)->z;
+                        v.x=geometry->std_vector_OperatorIndex_3(geometry->FUN_00593770()+i)->x;
+                        v.y=geometry->std_vector_OperatorIndex_3(geometry->FUN_00593770()+i)->y;
+                        v.z=geometry->std_vector_OperatorIndex_3(geometry->FUN_00593770()+i)->z;
                         unk08->unk14[i]=v;
                     }
                 }
@@ -31635,7 +31635,7 @@ struct Weapon {
  bool Bit9() const { return (unsigned char)(flags2>>9)&1; }
 };
 
-struct DamageSetting { float* CombatController_SetActualMoveMode(); };
+struct DamageSetting { float* Setting_GetFloat(); };
 extern DamageSetting DAT_00f5fbf4, DAT_00f5fbe8, DAT_00f5fbac, DAT_00f5f5b8, DAT_00f5f5ac;
 extern float DAT_00f5fbb0, DAT_00f5fbe0, DAT_00f5fbd4, DAT_00f5fbc8, DAT_00f5fbbc;
 extern float DAT_00f60d80, DAT_00f60d8c, DAT_00f60d74;
@@ -31668,12 +31668,12 @@ float __cdecl CombatFormulas_CalcWeaponDamagePerSecond(SkillOwner* owner, Weapon
   switch(weapon->kind) {
    case -1: case 0: break;
    case 1: case 2:
-    damage=(*DAT_00f5fbf4.CombatController_SetActualMoveMode()*input+*DAT_00f5fbe8.CombatController_SetActualMoveMode())*damage;
+    damage=(*DAT_00f5fbf4.Setting_GetFloat()*input+*DAT_00f5fbe8.Setting_GetFloat())*damage;
     break;
    case 10: case 11:
     if(weapon->data && weapon->data->extra) {
      input=weapon->data->extra->damage;
-     damage=*DAT_00f5fbac.CombatController_SetActualMoveMode()*input;
+     damage=*DAT_00f5fbac.Setting_GetFloat()*input;
     }
     multiplier=1.0f;
     index=10;
@@ -31706,8 +31706,8 @@ float __cdecl CombatFormulas_CalcWeaponDamagePerSecond(SkillOwner* owner, Weapon
     }
    }
    if(weapon->IsAutomatic() || weapon->Bit9()) {
-    double base=*DAT_00f5f5b8.CombatController_SetActualMoveMode();
-    input=((base+*DAT_00f5f5ac.CombatController_SetActualMoveMode())/ *DAT_00f5f5b8.CombatController_SetActualMoveMode())*input;
+    double base=*DAT_00f5f5b8.Setting_GetFloat();
+    input=((base+*DAT_00f5f5ac.Setting_GetFloat())/ *DAT_00f5f5b8.Setting_GetFloat())*input;
    }
   } break; }
   float chance=owner ? owner->GetActorValue(14) : 0.0f;
@@ -32117,7 +32117,7 @@ unsigned int formatUnknown44;
 
 struct TextureFormatPreferences { int ePixelLayout; int eAlphaFmt; int eMipMapped; };
 extern TextureFormatPreferences DAT_00f72be0;
-NiTexture* __cdecl NiSourceTexture_Create(NiPixelData* pkPixelData, const char* pcName, const TextureFormatPreferences& kPrefs);
+NiTexture* __cdecl FUN_0082f6d0(NiPixelData* pkPixelData, const char* pcName, const TextureFormatPreferences& kPrefs);
 
 struct FloatVector {
     unsigned int allocator;
@@ -33071,7 +33071,7 @@ FUN_0058ea10::FUN_0058ea10()
     memset(pbasepixels, 128, 4096);
     pbasepixeldata->AddString();
     pbasepixeldata->SetOwnsPixelData(true);
-    m_spBaseTexture = f3m_0058ea10::NiSourceTexture_Create(pbasepixeldata, f3m_0058ea10::NiFixedString("DefaultBaseModFaceGenTexture"), f3m_0058ea10::DAT_00f72be0);
+    m_spBaseTexture = f3m_0058ea10::FUN_0082f6d0(pbasepixeldata, f3m_0058ea10::NiFixedString("DefaultBaseModFaceGenTexture"), f3m_0058ea10::DAT_00f72be0);
 
     pdetailpixeldata = new f3m_0058ea10::NiPixelData(32, 32, f3m_0058ea10::DAT_00f734c0, 1, 1);
     pdecalpixels = pdetailpixeldata->GetPixels(0, 0);
@@ -33084,7 +33084,7 @@ FUN_0058ea10::FUN_0058ea10()
     }
     pdetailpixeldata->AddString();
     pdetailpixeldata->SetOwnsPixelData(true);
-    m_spDetailTexture = f3m_0058ea10::NiSourceTexture_Create(pdetailpixeldata, f3m_0058ea10::NiFixedString("DefaultDetailModFaceGenTexture"), f3m_0058ea10::DAT_00f72be0);
+    m_spDetailTexture = f3m_0058ea10::FUN_0082f6d0(pdetailpixeldata, f3m_0058ea10::NiFixedString("DefaultDetailModFaceGenTexture"), f3m_0058ea10::DAT_00f72be0);
 
     f3m_0058ea10::DAT_01073a00 = true;
 }
@@ -33238,13 +33238,13 @@ struct Setting {
     int unk00;
     float value;
     int unk08;
-    const float* CombatController_SetActualMoveMode();
+    const float* Setting_GetFloat();
 };
 
-// CombatController_SetActualMoveMode: pointer to the setting's float value (a zeroed static when there is no setting). With its body
+// Setting_GetFloat: pointer to the setting's float value (a zeroed static when there is no setting). With its body
 // visible the compiler knows the call in the third offset branch leaves the setting's value alone: it keeps that
 // value on the x87 stack from the first compare to the translate stores and reloads it only after that call.
-const float* Setting::CombatController_SetActualMoveMode()
+const float* Setting::Setting_GetFloat()
 {
     if (this) return &value;
     static float zero;
@@ -33367,7 +33367,7 @@ void Sun::Sun_Update(Sky* sky, float dt)
             offset = (float)((2.0 * r - 1.0) * DAT_00f5e0fc.value);
         } else if (dayTime <= riseStart) {
             r = (float)((24.0 - setEnd + dayTime) / (24.0 - (setEnd - riseStart)));
-            offset = (float)((r * 2.0 - 1.0) * *DAT_00f5e0fc.CombatController_SetActualMoveMode());
+            offset = (float)((r * 2.0 - 1.0) * *DAT_00f5e0fc.Setting_GetFloat());
         }
         pt.x = offset;
         pt.y = DAT_00f5e108.value;
@@ -33388,7 +33388,7 @@ void Sun::Sun_Update(Sky* sky, float dt)
             bool occluded = FUN_0057ff70() >= 1.0f || DAT_0106fd49;
             float glare = pow(1.0f - FUN_0057ff70(), 2.0f);
             unk24 = false;
-            if (!occluded && !(glare < *DAT_00f5e0d8.CombatController_SetActualMoveMode())) {
+            if (!occluded && !(glare < *DAT_00f5e0d8.Setting_GetFloat())) {
                 if (unk20 + step >= glare || unk20 >= glare) {
                     unk20 = glare;
                 } else {
@@ -33396,7 +33396,7 @@ void Sun::Sun_Update(Sky* sky, float dt)
                 }
                 unk0C->SetAppCulled(false);
                 unk0C->scale = Abs(unk20);
-            } else if (unk20 - step < *DAT_00f5e0d8.CombatController_SetActualMoveMode()) {
+            } else if (unk20 - step < *DAT_00f5e0d8.Setting_GetFloat()) {
                 unk0C->SetAppCulled(true);
                 unk20 = 0.0f;
             } else {
@@ -35396,7 +35396,7 @@ struct S591_Ptr {
         }
         return *this;
     }
-    S591_Ptr& NiPointer_OperatorAssign_4(const S591_Ptr& other);
+    S591_Ptr& NiPointer_OperatorAssign_9(const S591_Ptr& other);
 };
 
 struct S591_LoosePtr {
@@ -35683,7 +35683,7 @@ S591_LoosePtr::~S591_LoosePtr()
         m_pObject->DecRefCount();
 }
 
-S591_Ptr& S591_Ptr::NiPointer_OperatorAssign_4(const S591_Ptr& other)
+S591_Ptr& S591_Ptr::NiPointer_OperatorAssign_9(const S591_Ptr& other)
 {
     if (m_pObject != other.m_pObject) {
         S591_Ref* old = m_pObject;
@@ -35809,7 +35809,7 @@ void __cdecl BSFaceGenManager_PrepareHeadForShaders(S591::S591_Root* ref, S591::
         if (!material)
             continue;
         if (data->unka4.size && data->unkb4)
-            baseTexture.NiPointer_OperatorAssign_4(*data->unka4.GetAtPointer(i));
+            baseTexture.NiPointer_OperatorAssign_9(*data->unka4.GetAtPointer(i));
         if (i == 0 && percent >= 0 && S591::BSFaceGenManager_GetAsNearestDetailDDSFile(&path, data->unk70, percent, (*data->unk84.GetAtPointer(i))->GetFullName())) {
             if (!data->unka4.size || !*data->unka4.GetAtPointer(i))
                 model->BSFaceGenModel_ApplyCoordinateTexturingToMesh(data, &baseTexture, S591::DAT_01073a6c);
@@ -35858,7 +35858,7 @@ void __cdecl BSFaceGenManager_PrepareHeadForShaders(S591::S591_Root* ref, S591::
             }
         }
         loaded = 0;
-        baseTexture.NiPointer_OperatorAssign_4(loaded);
+        baseTexture.NiPointer_OperatorAssign_9(loaded);
         texture = 0;
         S591::FUN_0058b640(node, kind, 1);
         material->Update();
@@ -36665,7 +36665,7 @@ struct Geometry : RefObject {
     int unkBC;
     void NiObjectNET_SetName(const FixedString& name);
     Property* FUN_00826590(int type);
-    void NiAVObject_RemoveProperty(int type);
+    void NiAVObject_RemoveProperty_2(int type);
     void NiAVObject_AttachProperty(Property* prop);
     void FUN_00470b70(void* skin);
     void SetTranslate(const Point3& p) { translate = p; }
@@ -37056,7 +37056,7 @@ bool __cdecl BSFaceGenManager_CreateFaceGenHead(Node** mainParent, Node** otherP
         }
         if (i == 4 || i == 3) {
             if (geom->FUN_00826590(0))
-                geom->NiAVObject_RemoveProperty(0);
+                geom->NiAVObject_RemoveProperty_2(0);
             geom->NiAVObject_AttachProperty(BSFaceGenManager_GetHairTeethAlphaProperty());
         }
         if (i == 0 || i == 1) {
@@ -37526,10 +37526,10 @@ struct Record593 {
     Record593(const Record593&);
 };
 
-void* __cdecl FUN_00593710(unsigned int count, const void* hint);
+void* __cdecl std__Allocate_11(unsigned int count, const void* hint);
 __declspec(noreturn) void __cdecl FUN_005943a0();
 void __cdecl FUN_00c01e8b();
-Record593* __cdecl std_allocator_allocate_2(Record593* first, Record593* last, Record593* dest,
+Record593* __cdecl std_allocator_allocate_3(Record593* first, Record593* last, Record593* dest,
     std::allocator<Record593>& al, std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
 
 struct Vec593 {
@@ -37548,7 +37548,7 @@ struct Vec593 {
             return false;
         if (cap > 0x2aaaaaaa)
             FUN_005943a0();
-        myfirst = (Record593*)FUN_00593710(cap, 0);
+        myfirst = (Record593*)std__Allocate_11(cap, 0);
         mylast = myfirst;
         myend = myfirst + cap;
         return true;
@@ -37566,7 +37566,7 @@ Vec593* Vec593::FUN_005945d0(const std::vector<Record593>& right) {
             Record593* last = (Record593*)std::_Checked_base(right.end(), BaseTag());
             Record593* first = (Record593*)std::_Checked_base(right.begin(), BaseTag());
             Record593* dest = myfirst;
-            mylast = std_allocator_allocate_2(first, last, dest, al,
+            mylast = std_allocator_allocate_3(first, last, dest, al,
                 std::_Ptr_cat(dest, first), std::_Range_checked_iterator_tag());
         } catch (...) {
             FUN_0042f0d0();

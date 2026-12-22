@@ -41,7 +41,7 @@ int __cdecl hkpPointToPathConstraintData_getType()
 
 struct FUN_00c7f640_Class
 {
-    void __thiscall hkVector4_setTransformedPos_3(unsigned int arg, void* position);
+    void __thiscall hkVector4_setTransformedPos_2(unsigned int arg, void* position);
 };
 class FUN_00dee820_Class
 {
@@ -77,7 +77,7 @@ class FUN_00dee820_Class
 // pdb: hkpPointToPathConstraintData::calcPivot | hkpPointToPathConstraintData.obj | fnv360_0822_retail, call_gap + bridge(call_seq|call_gap) + skyrim(caller_sim), high
 void FUN_00dee820_Class::hkpPointToPathConstraintData_calcPivot(unsigned int uiValue, FUN_00c7f640_Class* owner)
 {
-    owner->hkVector4_setTransformedPos_3(uiValue, &m_60);
+    owner->hkVector4_setTransformedPos_2(uiValue, &m_60);
 }
 
 struct hkBoolDEE8
@@ -429,7 +429,7 @@ struct VectorQ
     }
 
     void hkVector4_setTransformedInversePos(const TransformQ& t, const VectorQ& v);
-    void hkVector4_setTransformedPos_3(const TransformQ& t, const VectorQ& v);
+    void hkVector4_setTransformedPos_2(const TransformQ& t, const VectorQ& v);
     void hkVector4_setRotatedDir_2(const TransformQ& t, const VectorQ& v);
 };
 

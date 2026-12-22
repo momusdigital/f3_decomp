@@ -247,7 +247,7 @@ struct NameHolder_b9457
 
 extern void* DAT_012027d8;
 void* __cdecl NiGetViewerString_2(void* p);
-void* __cdecl FUN_00a7d5e0(const char* fmt, void* arg);
+void* __cdecl NiGetViewerString_12(const char* fmt, void* arg);
 
 struct FUN_00c31db0_cls
 {
@@ -274,7 +274,7 @@ void FUN_00c31db0_cls::NiPSysVolumeEmitter_GetViewerStrings(NameArray_b9457* arr
     if (m_pHolder != 0)
     {
         void* holderVal = m_pHolder->m_pIntegerData;
-        name = FUN_00a7d5e0("Emitter Object", holderVal);
+        name = NiGetViewerString_12("Emitter Object", holderVal);
         uiIndex = arr->m_usNum;
         if (uiIndex >= arr->m_usMax)
         {

@@ -37,7 +37,7 @@ struct Vec {
     unsigned int size() const { return first == 0 ? 0 : (unsigned int)(last - first); }
     Iter begin() { return (Iter(first, this)); }
     Iter end() { return (Iter(last, this)); }
-    void std_vector__Insert_n(Iter where, unsigned int count, const Elem& val);
+    void std_vector__Insert_n_21(Iter where, unsigned int count, const Elem& val);
 };
 }}
 #include <vector>
@@ -57,7 +57,7 @@ struct Storage : std::vector<Elem>
 };
 }
 
-void f3m_00be1400::f3m_00be1400_ns::Vec::std_vector__Insert_n(
+void f3m_00be1400::f3m_00be1400_ns::Vec::std_vector__Insert_n_21(
     Iter where, unsigned count, const Elem& value)
 {
     AudioVectorInsert695::Storage* v = reinterpret_cast<AudioVectorInsert695::Storage*>(this);

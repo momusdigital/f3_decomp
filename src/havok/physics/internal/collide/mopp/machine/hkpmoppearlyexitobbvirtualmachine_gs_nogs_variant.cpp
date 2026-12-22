@@ -48,7 +48,7 @@ public:
     void* m_ppVirtualMethodTable;
     int m_usMemSizeAndFlags;
     void* m_pStreamWriter;
-    hkOstream& hkOstream_OperatorShiftLeft_2(const char* s);
+    hkOstream& hkOstream_OperatorShiftLeft_3(const char* s);
 };
 
 class hkErrStream : public hkOstream
@@ -427,7 +427,7 @@ void S00e63f10::hkpMoppEarlyExitObbVirtualMachine::queryOBBOnTree(const Collisio
                 char buf[512];
                 hkErrStream ostr;
                 ostr.FUN_00cb1600(buf, sizeof(buf));
-                ostr.hkOstream_OperatorShiftLeft_2(DAT_010d5100);
+                ostr.hkOstream_OperatorShiftLeft_3(DAT_010d5100);
                 DAT_01268360->message(3, 0x1298fedd, buf, DAT_010ecfbc, 0x156);
                 ostr.FUN_00cc00e0();
             }

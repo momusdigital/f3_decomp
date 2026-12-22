@@ -309,22 +309,22 @@ struct S_00a8a890_Arr
     unsigned short m_iElementCount;
     unsigned short unk0c;
     unsigned short m_growBy;
-    void NiTArray_SetSize_3(unsigned int n);
-    void NiTArray_SetAt(unsigned int i, const char** p);
+    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetAt_4(unsigned int i, const char** p);
     void Add(const char* s)
     {
         unsigned int i = m_iElementCount;
         const char* t = s;
         if (i >= m_maxSize)
-            NiTArray_SetSize_3(i + m_growBy);
-        NiTArray_SetAt(i, &t);
+            NiTArray_SetSize(i + m_growBy);
+        NiTArray_SetAt_4(i, &t);
     }
 };
 
 extern int DAT_011f5b88;
 void RegisterFields(S_00a8a890_Arr* arr);
 const char* NiGetViewerString_2(int g);
-const char* NiGetViewerString(const char* fmt, int v);
+const char* NiGetViewerString_8(const char* fmt, int v);
 
 struct S_00a8a890_Obj
 {
@@ -342,7 +342,7 @@ void S_00a8a890_Obj::NiFloatsExtraDataController_GetViewerStrings(S_00a8a890_Arr
 {
     RegisterFields(arr);
     arr->Add(NiGetViewerString_2(DAT_011f5b88));
-    arr->Add(NiGetViewerString("m_pkFlags", unk40));
+    arr->Add(NiGetViewerString_8("m_pkFlags", unk40));
 }
 
 class NiBinaryStreamA8A8

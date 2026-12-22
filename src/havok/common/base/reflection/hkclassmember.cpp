@@ -155,7 +155,7 @@ class hkClassD86A
 {
   public:
     int hkClass_getNumMembers() const;
-    const hkClassMemberD86A& hkClass_getMember(int i) const;
+    const hkClassMemberD86A& hkClass_getMember_2(int i) const;
 };
 
 // Returns the memory alignment of this class member, derived from its type, struct member alignments, or explicit ALIGN_8/ALIGN_16 flags.
@@ -173,8 +173,8 @@ int hkClassMemberD86A::GetAlignment() const
         int structAlign = 1;
         for (int i = 0; i < m_class->hkClass_getNumMembers(); i++)
         {
-            if (m_class->hkClass_getMember(i).GetAlignment() > structAlign)
-                structAlign = m_class->hkClass_getMember(i).GetAlignment();
+            if (m_class->hkClass_getMember_2(i).GetAlignment() > structAlign)
+                structAlign = m_class->hkClass_getMember_2(i).GetAlignment();
         }
         align = structAlign;
     }

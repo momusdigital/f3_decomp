@@ -863,8 +863,8 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize_3(unsigned int uiSize);
-    void NiTArray_SetAt(unsigned int uiIndex, char* const& element);
+    void NiTArray_SetSize(unsigned int uiSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, char* const& element);
     void SetAt(unsigned int uiIndex, char* const& element)
     {
         if (uiIndex >= m_usSize)
@@ -891,7 +891,7 @@ struct StrArray
     unsigned int SetAtGrow(unsigned int uiIndex, char* element)
     {
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_3(uiIndex + m_usGrowBy);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
         SetAt(uiIndex, element);
         return uiIndex;
     }
@@ -903,8 +903,8 @@ struct StrArray
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_3(uiIndex + m_usGrowBy);
-        NiTArray_SetAt(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
         return uiIndex;
     }
 };

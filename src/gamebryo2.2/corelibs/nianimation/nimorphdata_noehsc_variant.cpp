@@ -385,8 +385,8 @@ struct MorphTarget
 };
 extern "C" void* g_011f3e74;
 char* NiGetViewerString_2(const char* pcName);
-char* NiGetViewerString_7(const char* pcPrefix, unsigned int uiValue);
-char* FUN_00a7d5e0(const char* pcPrefix, const char* pcValue);
+char* NiGetViewerString_9(const char* pcPrefix, unsigned int uiValue);
+char* NiGetViewerString_12(const char* pcPrefix, const char* pcValue);
 struct NiObjectBase
 {
     void AppendCameraPathEntries(ViewerStrings* pkStrings);

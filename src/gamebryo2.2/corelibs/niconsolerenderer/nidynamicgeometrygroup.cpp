@@ -89,12 +89,12 @@ struct FUN_00e95780_shell
 {
     void* _0;
     void* _4;
-    void* __thiscall NiTArray_ScalarDeletingDestructor(unsigned int);
+    void* __thiscall NiTArray_ScalarDeletingDestructor_26(unsigned int);
 };
 // Frees the stored pointer via _NiFreeAlias, sets the first field to &DAT_010f1034, and deallocates this when f has bit 0 set.
 // @fnv 0x00e95780
 // name: inferred, medium confidence: NiTArray::ScalarDeletingDestructor
-void* __thiscall FUN_00e95780_shell::NiTArray_ScalarDeletingDestructor(unsigned int auiFlags)
+void* __thiscall FUN_00e95780_shell::NiTArray_ScalarDeletingDestructor_26(unsigned int auiFlags)
 {
     void* tmp = _4;
     _0 = (void*)&DAT_010f1034;
@@ -170,14 +170,14 @@ struct SomeClass
     unsigned short firstFree;
     unsigned short grow;
 
-    void* NiTArray_RemoveAt(unsigned int uiIndex);
+    void* NiTArray_RemoveAt_2(unsigned int uiIndex);
 };
 
 // Clears the element at uiIndex, decrements firstFree if it was non-null, shrinks size when removing the last slot, and returns the removed pointer.
 // @fnv 0x00a93c50
 // pdb: NiTArray<BGSAddonNode *,NiTMallocInterface<BGSAddonNode *> >::RemoveAt | TESDataHandler.obj | fnv360_0822_retail, call_seq, high
 // pdb params: uiIndex
-void* SomeClass::NiTArray_RemoveAt(unsigned int uiIndex)
+void* SomeClass::NiTArray_RemoveAt_2(unsigned int uiIndex)
 {
     if (uiIndex >= size)
         return 0;
@@ -214,13 +214,13 @@ struct S_00e95300
     void* m_unk04;
     void* m_unk08;
 
-    S_00e95300* __thiscall NiTMapBase_ScalarDeletingDestructor(int param);
+    S_00e95300* __thiscall NiTMapBase_ScalarDeletingDestructor_96(int param);
 };
 
 // @fnv 0x00e95300
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,char const *,NiPointer<NiShaderLibrary> >::`scalar deleting destructor' | NiD3DShaderFactory.obj | fnv360_0721_retail, objrun_open, low, conflict (skyrim: NiTPointerMap<char const *,class NiPointer<class NiSequence> >::`scalar deleting destructor')
-S_00e95300* __thiscall S_00e95300::NiTMapBase_ScalarDeletingDestructor(int aiFlags)
+S_00e95300* __thiscall S_00e95300::NiTMapBase_ScalarDeletingDestructor_96(int aiFlags)
 {
     m_vftable = &DAT_010f107c;
     ((Base_00b601a0*)this)->NiTMapBase_RemoveAll();
@@ -425,8 +425,8 @@ template <class T> struct Array
     unsigned int vtable;
     T** data;
     unsigned short capacity, size, firstFree, grow;
-    void NiTArray_SetSize_2(unsigned int);
-    void NiTArray_SetAt(unsigned int, T* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, T* const&);
 };
 struct Data
 {
@@ -465,8 +465,8 @@ Chip* Group::GetOrCreateChip(Data* data, unsigned int stream)
     {
         if (streamSets.capacity < count)
         {
-            streamSets.NiTArray_SetSize_2(count);
-            streamChips.NiTArray_SetSize_2(count);
+            streamSets.NiTArray_SetSize(count);
+            streamChips.NiTArray_SetSize(count);
         }
         if (nextIndex >= streamSets.capacity)
             nextIndex = 0;
@@ -474,7 +474,7 @@ Chip* Group::GetOrCreateChip(Data* data, unsigned int stream)
         if (!set)
         {
             set = NiVBDynamicSet_Create(2048, device, 0, 0);
-            streamSets.NiTArray_SetAt(nextIndex, set);
+            streamSets.NiTArray_SetAt_4(nextIndex, set);
         }
         ByteFlag flag(data->flag);
         void* buffer = set->NiVBDynamicSet_AllocateBufferSpace(stride, &size, &offset, true, flag);
@@ -483,7 +483,7 @@ Chip* Group::GetOrCreateChip(Data* data, unsigned int stream)
         {
             branchChip = NiVBChip_Create(0, buffer, size, stride, 0);
             chip = branchChip;
-            streamChips.NiTArray_SetAt(nextIndex, chip);
+            streamChips.NiTArray_SetAt_4(nextIndex, chip);
         }
         else
         {

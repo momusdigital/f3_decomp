@@ -105,7 +105,7 @@ struct ConstraintAtom
     int unk04;
     int unk08;
     int unk0c;
-    void hkVector4_setTransformedPos_3(hkTransform* pTransform, hkVector4* pPivot);
+    void hkVector4_setTransformedPos_2(hkTransform* pTransform, hkVector4* pPivot);
 };
 
 struct StiffSpringInfo
@@ -213,8 +213,8 @@ void ChainOwner::hkpHingeLimitsDrawer_drawConstraint(ChainInstance* apChain, Lis
             break;
         }
 
-        m50.hkVector4_setTransformedPos_3(&transformB, &pivotB);
-        m40.hkVector4_setTransformedPos_3(&transformA, &pivotA);
+        m50.hkVector4_setTransformedPos_2(&transformB, &pivotB);
+        m40.hkVector4_setTransformedPos_2(&transformA, &pivotA);
         hkpConstraintDrawer_drawPivots(aiArg);
         hkpConstraintDrawer_drawBodyFrames(aiArg);
         apListener->Fire(&m40, &m50, 0xffff0000, aiArg);
@@ -1305,12 +1305,12 @@ struct Owner19 {
     unsigned int unk000;
     Renderer19* m_renderer;
     Other19* m_other;
-    bool hkServerDebugDisplayHandler_displayGeometry(int value1, int value2, int value3);
+    bool hkServerDebugDisplayHandler_displayGeometry_2(int value1, int value2, int value3);
 };
 
 // pdb: hkServerDebugDisplayHandler::displayGeometry | hkServerDebugDisplayHandler.obj | fnv360_0721_beta, objopen_prop, medium
 // pdb params: geometries, color, id, tag
-bool Owner19::hkServerDebugDisplayHandler_displayGeometry(int value1, int value2, int value3)
+bool Owner19::hkServerDebugDisplayHandler_displayGeometry_2(int value1, int value2, int value3)
 {
     m_other->FUN_00908a00();
     if (m_renderer != 0) {
@@ -5090,7 +5090,7 @@ struct Heap { void hkThreadMemory_deallocateChunk(void*, unsigned, unsigned); };
 extern unsigned DAT_010f3170;
 extern Heap* (__stdcall *DAT_00d9b080)(unsigned);
 extern const Vector DAT_010f3370;
-extern void __cdecl hkBeginConstraints(const Input&, Output&, void*, unsigned);
+extern void __cdecl hkBeginConstraints_2(const Input&, Output&, void*, unsigned);
 extern Schema* __cdecl hkJacobianStiffSpringChainSchema_getJacobians(void*);
 extern void __cdecl hkArrayUtil__reserveMore(OffsetArray*, unsigned);
 extern void __cdecl hkLoadVelocityAccumulators(Input*);
@@ -5106,7 +5106,7 @@ struct Solver {
 // pdb: hkpStiffSpringChainData::buildJacobian | hkpStiffSpringChainData.obj | fnv360_1110_retail, objrun + bridge(caller_sim|vtable) + skyrim(caller_sim), high
 void Solver::hkpStiffSpringChainData_buildJacobian(const Input& input, Output& output)
 {
-    hkBeginConstraints(input, output, input.eventBuffer, 8);
+    hkBeginConstraints_2(input, output, input.eventBuffer, 8);
     Input in = input;
     in.chain = 0;
     in.eventBuffer = 0;

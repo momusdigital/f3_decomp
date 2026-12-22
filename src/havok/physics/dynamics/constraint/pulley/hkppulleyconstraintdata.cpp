@@ -5,13 +5,13 @@ void __cdecl hkpConstraintData_getConstraintInfoUtil(void* a, int b, int c);
 
 struct hkpPulleyConstraintData
 {
-    void hkpRotationalConstraintData_getConstraintInfo(int a);
+    void hkpRotationalConstraintData_getConstraintInfo_2(int a);
 };
 
 // @fnv 0x00deef40
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: hkpRotationalConstraintData::getConstraintInfo | hkpRotationalConstraintData.obj | tesv_win, objrun_open, low
-void hkpPulleyConstraintData::hkpRotationalConstraintData_getConstraintInfo(int a)
+void hkpPulleyConstraintData::hkpRotationalConstraintData_getConstraintInfo_2(int a)
 {
     hkpConstraintData_getConstraintInfoUtil((char*)this + 0x10, 0x70, a);
 }

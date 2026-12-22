@@ -707,7 +707,7 @@ struct Clone_a4c : public FUN_00a6d220
     {
         return (m_34 & usMask) >> usPos;
     }
-    Clone_a4c* NiLookAtController_CreateClone(void* pkCloning);
+    Clone_a4c* NiLookAtController_CreateClone_2(void* pkCloning);
     union
     {
         unsigned short m_34;
@@ -724,7 +724,7 @@ struct Clone_a4c : public FUN_00a6d220
 // @fnv 0x00a4cd60
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiLookAtController::CreateClone | NiLookAtController.obj | tesv_win, caller_sim, low
-Clone_a4c* Clone_a4c::NiLookAtController_CreateClone(void* pkCloning)
+Clone_a4c* Clone_a4c::NiLookAtController_CreateClone_2(void* pkCloning)
 {
     Clone_a4c* pkClone = new Clone_a4c;
     NiTimeController_CopyMembers(pkClone, pkCloning);
@@ -866,7 +866,7 @@ struct S00a4c8e0_Pt
 struct S00a4c8e0_Mat
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    S00a4c8e0_Pt NiMatrix3_OperatorMultiply_3(const S00a4c8e0_Pt&) const;
+    S00a4c8e0_Pt NiMatrix3_OperatorMultiply_2(const S00a4c8e0_Pt&) const;
     S00a4c8e0_Mat NiMatrix3_TransposeTimes(const S00a4c8e0_Mat&) const;
     void Identity()
     {
@@ -975,7 +975,7 @@ void S00a4c8e0_Ctl::Update(float time)
     {
         parentRot = pParent->worldRotation;
         float parentScale = pParent->worldScale;
-        worldPos = pParent->worldTranslation + parentRot.NiMatrix3_OperatorMultiply_3(node->translation) * parentScale;
+        worldPos = pParent->worldTranslation + parentRot.NiMatrix3_OperatorMultiply_2(node->translation) * parentScale;
     }
     else
     {

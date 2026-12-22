@@ -17,8 +17,8 @@ void __thiscall FUN_00d37690_Class::hkpMultiRayConvexAgent_getPenetrations(int a
     hkpMultiRayConvexAgent_staticGetPenetrations(aiArg1, aiArg2, aiArg3, aiArg4);
 }
 
-void hkpSymmetricAgentLinearCast_staticGetPenetrations(int a, int b, int c, int d);
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints(int a, int b, int c, int d);
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_5(int a, int b, int c, int d);
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_4(int a, int b, int c, int d);
 void hkpMultiRayConvexAgent_staticGetClosestPoints(int a, int b, int c, int d);
 
 struct Handler
@@ -80,7 +80,7 @@ void hkpMultiRayConvexAgent_staticGetPenetrations(void* b, void* a, void* c, S_0
 // @fnv 0x00d37860
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>::staticGetPenetrations | hkpMultiRayConvexAgent.obj | fnv360_0822_retail, objrun, high
 // pdb params: bodyA, bodyB, input, collector
-void hkpSymmetricAgentLinearCast_staticGetPenetrations(void* a, void* b, void* c, int filter)
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_5(void* a, void* b, void* c, int filter)
 {
     S_00d37860_Collector collector(filter);
     hkpMultiRayConvexAgent_staticGetPenetrations(b, a, c, &collector);
@@ -99,7 +99,7 @@ void hkpMultiRayConvexAgent_staticGetClosestPoints(int, int, int, Payload*);
 // @fnv 0x00d378a0
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>::staticGetClosestPoints | hkpMultiRayConvexAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints(int aiArg1, int aiArg2, int aiArg3, int aiId)
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_4(int aiArg1, int aiArg2, int aiArg3, int aiId)
 {
     Payload p;
     p.name = DAT_010ce7fc;

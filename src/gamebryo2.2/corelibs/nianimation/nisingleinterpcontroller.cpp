@@ -275,7 +275,7 @@ struct StrArr
     void SetSize(unsigned int);
     void SetAt(unsigned int, char*&);
 };
-char* NiGetViewerString_4(char const*);
+char* _FUN_00a7d330(char const*);
 extern char const* const g_011f36ec_arg1;
 struct BaseWrap
 {

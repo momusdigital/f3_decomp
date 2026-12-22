@@ -20,7 +20,7 @@ void __cdecl hkRegisterAlternateShapeTypes(WorldCBFD* pkWorld);
 void __cdecl ConfigureVtblHandlers(WorldCBFD* pkWorld);
 void __cdecl RegisterTwoTables(WorldCBFD* pkWorld);
 void __cdecl RegisterAll(WorldCBFD* pkWorld);
-void __cdecl InitHkClass_hkConstraintInstance(WorldCBFD* pkWorld);
+void __cdecl InitHkClass_hkConstraintInstance_7(WorldCBFD* pkWorld);
 void __cdecl FUN_00cbfc60(WorldCBFD* pkWorld);
 void __cdecl RegisterCallbacks(WorldCBFD* pkWorld);
 void __cdecl hkpPhantomAgent_registerAgent(WorldCBFD* pkWorld);

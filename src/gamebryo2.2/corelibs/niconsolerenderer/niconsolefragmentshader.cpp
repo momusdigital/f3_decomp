@@ -246,7 +246,7 @@ struct S_00e8d590_Obj
     int unk5C;
     int unk60;
     int m64;
-    void NiPointer_OperatorAssign(void);
+    void NiD3DPass_ReturnPassToPool(void);
 };
 void __cdecl NiD3DPass_CreateNewPass(S_00e8d590_Obj** out);
 // @fnv 0x00e8d590
@@ -264,7 +264,7 @@ bool __stdcall FUN_00e8d590(int* out)
             S_00e8d590_Obj* p = obj;
             p->m64--;
             if (p->m64 == 0)
-                p->NiPointer_OperatorAssign();
+                p->NiD3DPass_ReturnPassToPool();
         }
         return true;
     }

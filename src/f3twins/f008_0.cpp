@@ -241,7 +241,7 @@ void __cdecl FUN_00d95600();
 extern S_0043b8a0 DAT_01075914;
 extern char DAT_00e032b4;
 void __cdecl Destroy_bKeepLowDetailTerrain();
-struct S_0061d5f0 { void INIPrefSetting_Constructor(char*, int); };
+struct S_0061d5f0 { void INIPrefSetting_Constructor_2(char*, int); };
 extern S_0061d5f0 DAT_01075a30;
 extern char DAT_00e03694;
 void __cdecl FUN_00d95740();
@@ -1081,7 +1081,7 @@ void InitSetting_bKeepLowDetailTerrain_TerrainManager()
 // name: invented
 void InitSetting_bDialogueSubtitles_GamePlay()
 {
-    DAT_01075a30.INIPrefSetting_Constructor(&DAT_00e03694, 1);
+    DAT_01075a30.INIPrefSetting_Constructor_2(&DAT_00e03694, 1);
     FUN_00c00d1f(FUN_00d95740);
 }
 
@@ -1089,7 +1089,7 @@ void InitSetting_bDialogueSubtitles_GamePlay()
 // name: invented
 void InitSetting_bCrossHair_GamePlay()
 {
-    DAT_01075ae8.INIPrefSetting_Constructor(&DAT_00e036cc, 1);
+    DAT_01075ae8.INIPrefSetting_Constructor_2(&DAT_00e036cc, 1);
     FUN_00c00d1f(FUN_00d95760);
 }
 
@@ -1097,7 +1097,7 @@ void InitSetting_bCrossHair_GamePlay()
 // name: invented
 void InitSetting_bSaveOnRest_GamePlay()
 {
-    DAT_01075aa4.INIPrefSetting_Constructor(&DAT_00e036e0, 1);
+    DAT_01075aa4.INIPrefSetting_Constructor_2(&DAT_00e036e0, 1);
     FUN_00c00d1f(FUN_00d95770);
 }
 
@@ -1105,7 +1105,7 @@ void InitSetting_bSaveOnRest_GamePlay()
 // name: invented
 void InitSetting_bSaveOnWait_GamePlay()
 {
-    DAT_01075a54.INIPrefSetting_Constructor(&DAT_00e036f8, 1);
+    DAT_01075a54.INIPrefSetting_Constructor_2(&DAT_00e036f8, 1);
     FUN_00c00d1f(FUN_00d95780);
 }
 
@@ -1113,7 +1113,7 @@ void InitSetting_bSaveOnWait_GamePlay()
 // name: invented
 void InitSetting_bSaveOnTravel_GamePlay()
 {
-    DAT_01075a60.INIPrefSetting_Constructor(&DAT_00e03710, 1);
+    DAT_01075a60.INIPrefSetting_Constructor_2(&DAT_00e03710, 1);
     FUN_00c00d1f(FUN_00d95790);
 }
 
@@ -1121,7 +1121,7 @@ void InitSetting_bSaveOnTravel_GamePlay()
 // name: invented
 void InitSetting_bSaveOnInteriorExteriorSwitch_GamePlay()
 {
-    DAT_01075ad0.INIPrefSetting_Constructor(&DAT_00e03728, 1);
+    DAT_01075ad0.INIPrefSetting_Constructor_2(&DAT_00e03728, 1);
     FUN_00c00d1f(FUN_00d957a0);
 }
 
@@ -1153,7 +1153,7 @@ void InitSetting_iNumLocationSpecificScreens_Loading()
 // name: invented
 void InitSetting_bHelpEnabled_Interface()
 {
-    DAT_01077424.INIPrefSetting_Constructor(&DAT_00e08a88, 1);
+    DAT_01077424.INIPrefSetting_Constructor_2(&DAT_00e08a88, 1);
     FUN_00c00d1f(FUN_00d961f0);
 }
 
@@ -1385,7 +1385,7 @@ void InitSetting_bEssentialTakeNoDamage_GamePlay()
 // name: invented
 void InitSetting_bShowQuestMarkers_GamePlay()
 {
-    DAT_0107ba94.INIPrefSetting_Constructor(&DAT_00e18a20, 1);
+    DAT_0107ba94.INIPrefSetting_Constructor_2(&DAT_00e18a20, 1);
     FUN_00c00d1f(FUN_00d979f0);
 }
 
@@ -1417,7 +1417,7 @@ void InitSetting_bBorderRegionsEnabled_General()
 // name: invented
 void InitSetting_bGamePadRumble_Controls()
 {
-    DAT_0107baf0.INIPrefSetting_Constructor(&DAT_00e18e94, 1);
+    DAT_0107baf0.INIPrefSetting_Constructor_2(&DAT_00e18e94, 1);
     FUN_00c00d1f(FUN_00d97c40);
 }
 

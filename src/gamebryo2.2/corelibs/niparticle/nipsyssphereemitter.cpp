@@ -164,13 +164,13 @@ struct FUN_00c200c0_Arr
     unsigned short m_usSize;
     unsigned short unk0c;
     unsigned short m_usGrow;
-    void __thiscall NiTArray_SetSize_3(unsigned int n);
-    void __thiscall NiTArray_SetAt(unsigned int n, unsigned int* p);
+    void __thiscall NiTArray_SetSize(unsigned int n);
+    void __thiscall NiTArray_SetAt_4(unsigned int n, unsigned int* p);
 };
 
 extern "C" void __stdcall NiPSysVolumeEmitter_GetViewerStrings(FUN_00c200c0_Arr* p);
 extern "C" unsigned int __cdecl NiGetViewerString_2(unsigned int v);
-extern "C" unsigned int __cdecl NiGetViewerString_8(const void* p, float f);
+extern "C" unsigned int __cdecl NiGetViewerString_10(const void* p, float f);
 extern "C" unsigned int DAT_01202510;
 extern "C" int UNK_01015a9c;
 
@@ -192,16 +192,16 @@ void __thiscall Emitter00c200c0::AppendTwoValues(FUN_00c200c0_Arr* p)
     unsigned int n = p->m_usSize;
     if (n >= p->m_usMax)
     {
-        p->NiTArray_SetSize_3(p->m_usGrow + n);
+        p->NiTArray_SetSize(p->m_usGrow + n);
     }
-    p->NiTArray_SetAt(n, &uiValue);
-    uiValue = NiGetViewerString_8(&UNK_01015a9c, m_f58);
+    p->NiTArray_SetAt_4(n, &uiValue);
+    uiValue = NiGetViewerString_10(&UNK_01015a9c, m_f58);
     n = p->m_usSize;
     if (n >= p->m_usMax)
     {
-        p->NiTArray_SetSize_3(p->m_usGrow + n);
+        p->NiTArray_SetSize(p->m_usGrow + n);
     }
-    p->NiTArray_SetAt(n, &uiValue);
+    p->NiTArray_SetAt_4(n, &uiValue);
 }
 
 struct S_00c31af0_Base

@@ -26,13 +26,13 @@ struct Sink
 };
 struct Link
 {
-    void hkMapBase_remove(Sink*);
+    void hkMapBase_remove_3(Sink*);
 };
 struct Item
 {
     int value;
     Link link;
-    void InitHkClass_hkVehicleWheelCollide_2(Sink*);
+    void InitHkClass_hkVehicleWheelCollide_15(Sink*);
 };
 struct Prefix
 {
@@ -44,10 +44,10 @@ struct Derived : Prefix, Item
 {
 };
 // @fnv 0x00d67bc0
-void Item::InitHkClass_hkVehicleWheelCollide_2(Sink* sink)
+void Item::InitHkClass_hkVehicleWheelCollide_15(Sink* sink)
 {
     sink->hkpEntity_removeEntityListener(static_cast<Item*>(reinterpret_cast<Derived*>(reinterpret_cast<char*>(this) - sizeof(Prefix))));
-    link.hkMapBase_remove(sink);
+    link.hkMapBase_remove_3(sink);
 }
 
 class PrimaryBase
@@ -370,7 +370,7 @@ struct Map
         return it <= m_hashModMask;
     }
 
-    void hkMapBase_remove(SpawnedObject* o) throw();
+    void hkMapBase_remove_3(SpawnedObject* o) throw();
 };
 
 struct Array
@@ -433,7 +433,7 @@ void FUN_00d67e30_cls::RemoveEntriesForObject(SpawnedObject* a1)
     {
         SpawnedObject** it = &out.m_data[iMatch];
         (*it)->hkpEntity_removeEntityListener((char*)this - 0x20 != 0 ? (void*)((char*)this + 0x10) : 0);
-        m_14.hkMapBase_remove(*it);
+        m_14.hkMapBase_remove_3(*it);
     }
 
     out.clear();

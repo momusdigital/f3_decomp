@@ -13,7 +13,7 @@ void __cdecl ValidateHavokKeyCode(unsigned char*);
 struct FmtObj {
     int unk00, unk04, unk08;
     void FUN_00cb1600(char* buf, int size);
-    void hkOstream_OperatorShiftLeft_2(void* s);
+    void hkOstream_OperatorShiftLeft_3(void* s);
     void FUN_00cc00e0();
 };
 struct Reporter {
@@ -28,7 +28,7 @@ __forceinline void reportCorruption() {
     unsigned int buffer[128];
     FmtObj stream;
     stream.FUN_00cb1600(reinterpret_cast<char*>(buffer), sizeof(buffer));
-    stream.hkOstream_OperatorShiftLeft_2("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
+    stream.hkOstream_OperatorShiftLeft_3("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
     if (DAT_01268360->Report(3, 0x1298feddu, reinterpret_cast<char*>(buffer), ".\\Collide\\Mopp\\Machine\\hkpMoppSphereVirtualMachine.cpp", 292))
         __debugbreak();
     stream.FUN_00cc00e0();
@@ -42,7 +42,7 @@ __forceinline void reportBadCommand() {
     unsigned int buffer[128];
     FmtObj stream;
     stream.FUN_00cb1600(reinterpret_cast<char*>(buffer), sizeof(buffer));
-    stream.hkOstream_OperatorShiftLeft_2("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
+    stream.hkOstream_OperatorShiftLeft_3("Unknown command - This mopp data has been corrupted (check for memory trashing), or an hkpMoppBvTreeShape has been pointed at invalid mopp data.\n");
     DAT_01268360->Report(3, 0x1298feddu, reinterpret_cast<char*>(buffer), ".\\Collide\\Mopp\\Machine\\hkpMoppSphereVirtualMachine.cpp", 292);
     stream.FUN_00cc00e0();
 }

@@ -627,7 +627,7 @@ extern "C" void __cdecl hkpShapeCollectionAgent_staticGetPenetrations(void* a, v
 // @fnv 0x00d34790
 // pdb: hkpSymmetricAgentLinearCast<hkpShapeCollectionAgent>::staticGetPenetrations | hkpConvexListAgent.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations(void* b, void* a, void* c, int filter)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_3(void* b, void* a, void* c, int filter)
 {
     hkCollectorD347 collector(filter);
     hkpShapeCollectionAgent_staticGetPenetrations(a, b, c, collector);
@@ -847,9 +847,9 @@ struct HitCollector
 };
 
 void __cdecl hkpGskBaseAgent_staticGetPenetrations(void* a, void* b, void* c, HitCollector* col);
-void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations(void* a, void* b, void* c, void* d);
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_3(void* a, void* b, void* c, void* d);
 
-// Writes timer entries (LtCvxList/StcheckHull, Stchildren, lt), calls hkpGskBaseAgent_staticGetPenetrations with a collector, and calls hkpSymmetricAgentLinearCast_staticGetPenetrations if the collector registered a hit.
+// Writes timer entries (LtCvxList/StcheckHull, Stchildren, lt), calls hkpGskBaseAgent_staticGetPenetrations with a collector, and calls hkpSymmetricAgentLinearCast_staticGetPenetrations_3 if the collector registered a hit.
 // @fnv 0x00d33b90
 // pdb: hkpConvexListAgent::staticGetPenetrations | hkpConvexListAgent.obj | fnv360_0822_retail, call_seq, high
 // pdb params: bodyA, bodyB, input, collector
@@ -864,7 +864,7 @@ extern "C" void __cdecl hkpConvexListAgent_staticGetPenetrations(void* a, void* 
     if (col.m_bHit)
     {
         HK_TIMER_SPLIT_LIST("children");
-        hkpSymmetricAgentLinearCast_staticGetPenetrations(a, b, c, d);
+        hkpSymmetricAgentLinearCast_staticGetPenetrations_3(a, b, c, d);
     }
 
     HK_TIMER_END_LIST();

@@ -1075,7 +1075,7 @@ struct Vector3
 
 
 void __cdecl FUN_00cf0930(void* pvData, int iShape, Vector3* pkVector);
-void __cdecl bhkStream_LoadBinary_2(NiStream* pkStream, Vector3* pkVector);
+void __cdecl bhkStream_LoadBinary(NiStream* pkStream, Vector3* pkVector);
 
 struct NiStreamBlock
 {
@@ -1196,8 +1196,8 @@ void CCDDE0Object::bhkConvexVerticesShape_LoadBinary(NiStream* pkStream)
             FUN_00cf0930(pkData, (int)pkShape, &pkData->m_kMin);
             FUN_00cf0930(pkData, (int)pkShape, &pkData->m_kMax);
         }
-        bhkStream_LoadBinary_2(pkStream, &pkData->m_kMin);
-        bhkStream_LoadBinary_2(pkStream, &pkData->m_kMax);
+        bhkStream_LoadBinary(pkStream, &pkData->m_kMin);
+        bhkStream_LoadBinary(pkStream, &pkData->m_kMax);
     }
 }
 }   // namespace f3m_00950ba0
@@ -1775,8 +1775,8 @@ struct Args {
     unsigned short unk0a;
     unsigned short unk0c;
     unsigned short unk0e;
-    void NiTArray_SetSize_4(unsigned int n);
-    void NiTArray_SetAt_5(unsigned int idx, Sub** out);
+    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetAt_4(unsigned int idx, Sub** out);
 };
 
 struct Owner {
@@ -1788,7 +1788,7 @@ struct Owner {
 };
 
 extern "C" void FUN_00e2e78c();
-extern "C" Sub* __cdecl NiGetViewerString_3(void* p);
+extern "C" Sub* __cdecl FUN_00847b50(void* p);
 extern "C" Sub* __cdecl FUN_00847dd0(void* name, float v);
 
 // pdb: bhkMotorAction::GetViewerStrings | bhkMotorAction.obj | fnv360_0822_retail, ustr, medium
@@ -1796,12 +1796,12 @@ extern "C" Sub* __cdecl FUN_00847dd0(void* name, float v);
 void Owner::bhkMotorAction_GetViewerStrings(Args* a) {
     bhkUnaryAction_GetViewerStrings(a);
     union { Sub* p; float f; } u;
-    u.p = NiGetViewerString_3(DAT_0116916c);
+    u.p = FUN_00847b50(DAT_0116916c);
     unsigned int idx = a->unk0a;
     if (idx >= a->unk08) {
-        a->NiTArray_SetSize_4(idx + a->unk0e);
+        a->NiTArray_SetSize(idx + a->unk0e);
     }
-    a->NiTArray_SetAt_5(idx, &u.p);
+    a->NiTArray_SetAt_4(idx, &u.p);
     if (this != 0 && this->unk08 != 0) {
         u.f = this->unk08->unk30;
     } else {
@@ -1811,9 +1811,9 @@ void Owner::bhkMotorAction_GetViewerStrings(Args* a) {
 
     idx = a->unk0a;
     if (idx >= a->unk08) {
-        a->NiTArray_SetSize_4(idx + a->unk0e);
+        a->NiTArray_SetSize(idx + a->unk0e);
     }
-    a->NiTArray_SetAt_5(idx, &u.p);
+    a->NiTArray_SetAt_4(idx, &u.p);
     if (this != 0 && this->unk08 != 0) {
         u.f = this->unk08->unk34;
     } else {
@@ -1823,9 +1823,9 @@ void Owner::bhkMotorAction_GetViewerStrings(Args* a) {
 
     idx = a->unk0a;
     if (idx >= a->unk08) {
-        a->NiTArray_SetSize_4(idx + a->unk0e);
+        a->NiTArray_SetSize(idx + a->unk0e);
     }
-    a->NiTArray_SetAt_5(idx, &u.p);
+    a->NiTArray_SetAt_4(idx, &u.p);
 }
 }   // namespace f3m_00946a90
 
@@ -2421,7 +2421,7 @@ struct ReadContext {
 
 
 
-void __cdecl bhkStream_LoadBinary_2(void* owner, void* data);
+void __cdecl bhkStream_LoadBinary(void* owner, void* data);
 
 struct ReadVec { float x,y,z,w; };
 
@@ -2447,7 +2447,7 @@ struct FUN_009e0c30_class {
     void __thiscall hkBallSocketChainCinfo_LoadBinary(ReadContext* owner);
 };
 
-// Calls vf10 and bhkStream_LoadBinary_2, passes m_20 entries in pairs to hkpBallSocketChainData_addConstraintInfoInBodySpace, reads four fields via io, then calls FUN_009e0c30.
+// Calls vf10 and bhkStream_LoadBinary, passes m_20 entries in pairs to hkpBallSocketChainData_addConstraintInfoInBodySpace, reads four fields via io, then calls FUN_009e0c30.
 // @fnv 0x00cc8e60
 // pdb: hkBallSocketChainCinfo::LoadBinary | bhkBallSocketConstraintChain.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arStream
@@ -2455,7 +2455,7 @@ void FUN_009e0c30_class::hkBallSocketChainCinfo_LoadBinary(ReadContext* owner)
 {
     vf10();
 
-    bhkStream_LoadBinary_2(owner, &m_20);
+    bhkStream_LoadBinary(owner, &m_20);
 
     ReadData* pReadData = m_04;
     int index = 0;
@@ -5003,10 +5003,8 @@ namespace f3m_00950fb0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace Free332{
 extern unsigned long DAT_010f3170;struct Heap332{void hkThreadMemory_deallocateChunk(void*,unsigned int,int);};
-struct Array332{void*data;unsigned int size,capacityFlags;void bhkConvexVerticesShape_GetViewerStrings();};
-// pdb: bhkConvexVerticesShape::GetViewerStrings | bhkConvexVerticesShape.obj | fnv360_0721_beta, objrun, medium
-// pdb params: apStrings
-void Array332::bhkConvexVerticesShape_GetViewerStrings(){if(!(capacityFlags&0x80000000)){unsigned int capacity=capacityFlags&0x3fffffff;Heap332*heap=(Heap332*)TlsGetValue(DAT_010f3170);heap->hkThreadMemory_deallocateChunk(data,capacity*16,23);}}
+struct Array332{void*data;unsigned int size,capacityFlags;void FUN_00950fb0();};
+void Array332::FUN_00950fb0(){if(!(capacityFlags&0x80000000)){unsigned int capacity=capacityFlags&0x3fffffff;Heap332*heap=(Heap332*)TlsGetValue(DAT_010f3170);heap->hkThreadMemory_deallocateChunk(data,capacity*16,23);}}
 }
 }   // namespace f3m_00950fb0
 
@@ -5014,11 +5012,11 @@ void Array332::bhkConvexVerticesShape_GetViewerStrings(){if(!(capacityFlags&0x80
 namespace f3m_009456e0 {
 namespace Copy345{
 struct Object345{virtual void v0();virtual void v4();virtual void v8();virtual void vc();virtual void v10();virtual void v14();virtual void v18();virtual void v1c();virtual void v20();virtual void v24();virtual void v28();virtual void v2c();virtual void v30();virtual void v34();virtual void v38();virtual void v3c();virtual void v40();virtual void v44();virtual Object345* Clone(void*);};
-struct List345{void NiTLargeArray_SetSize(unsigned int);};struct Destination345{unsigned int unk00,unk04,unk08;List345 list;void bhkExtraData_PrependController(Object345*);};
+struct List345{void NiTLargeArray_SetSize_6(unsigned int);};struct Destination345{unsigned int unk00,unk04,unk08;List345 list;void bhkExtraData_PrependController(Object345*);};
 struct Owner345{unsigned int unk00,unk04,unk08,unk0c;Object345**data;unsigned int unk14,unk18,count;void NiExtraData_CopyMembers(Destination345*,void*);void bhkExtraData_CopyMembers(Destination345*,void*);};
 // pdb: bhkExtraData::CopyMembers | bhkExtraData.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pDest, arCloneData
-void Owner345::bhkExtraData_CopyMembers(Destination345*destination,void*context){NiExtraData_CopyMembers(destination,context);unsigned int size=count;destination->list.NiTLargeArray_SetSize(size);for(unsigned int i=0;i<size;++i){Object345*value=data[i];if(value)value=value->Clone(context);destination->bhkExtraData_PrependController(value);}}
+void Owner345::bhkExtraData_CopyMembers(Destination345*destination,void*context){NiExtraData_CopyMembers(destination,context);unsigned int size=count;destination->list.NiTLargeArray_SetSize_6(size);for(unsigned int i=0;i<size;++i){Object345*value=data[i];if(value)value=value->Clone(context);destination->bhkExtraData_PrependController(value);}}
 }
 }   // namespace f3m_009456e0
 
@@ -5508,11 +5506,11 @@ struct StrArr
     unsigned short mA;
     unsigned short fieldC;
     unsigned short mE;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 void __stdcall bhkConvexShape_GetViewerStrings(StrArr*);
-char* NiGetViewerString_3(const char*);
+char* FUN_00847b50(const char*);
 struct GlobalObjectO2_00a7b610
 {
     const char* f0;
@@ -5521,17 +5519,17 @@ extern GlobalObjectO2_00a7b610 DAT_0116924c;
 // @fnv 0x00bc28f0
 // pdb: bhkConvexVerticesShape::GetViewerStrings | bhkConvexVerticesShape.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: apStrings
-void __stdcall bhkConvexVerticesShape_GetViewerStrings_2(StrArr* pStrArr)
+void __stdcall bhkConvexVerticesShape_GetViewerStrings(StrArr* pStrArr)
 {
     bhkConvexShape_GetViewerStrings(pStrArr);
-    char* pStr = NiGetViewerString_3(DAT_0116924c.f0);
+    char* pStr = FUN_00847b50(DAT_0116924c.f0);
     unsigned int uiIndex = pStrArr->mA;
     unsigned int cnt = pStrArr->m8;
     if (uiIndex >= cnt)
     {
-        pStrArr->NiTArray_SetSize_4(pStrArr->mE + uiIndex);
+        pStrArr->NiTArray_SetSize(pStrArr->mE + uiIndex);
     }
-    pStrArr->NiTArray_SetAt_5(uiIndex, pStr);
+    pStrArr->NiTArray_SetAt_4(uiIndex, pStr);
 }
 
 // @f3 0x00945d50
@@ -5540,19 +5538,19 @@ namespace f3m_00945d50 {
 namespace Task0919 {
 struct StrArr {
  void* vtable;char** data;unsigned short capacity,size,effective,grow;
- void NiTArray_SetSize_4(unsigned int);void NiTArray_SetAt_5(unsigned int,char*&);
+ void NiTArray_SetSize(unsigned int);void NiTArray_SetAt_4(unsigned int,char*&);
 };
 void __stdcall bhkShapePhantom_GetViewerStrings(StrArr*);
-char* NiGetViewerString_3(const char*);
+char* FUN_00847b50(const char*);
 // pdb: bhkCachingShapePhantom::GetViewerStrings | bhkCachingShapePhantom.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apStrings
 void __stdcall bhkCachingShapePhantom_GetViewerStrings(StrArr* array) {
  bhkShapePhantom_GetViewerStrings(array);
- char* str=NiGetViewerString_3(DAT_01169154);
+ char* str=FUN_00847b50(DAT_01169154);
  unsigned int index=array->size;
  unsigned int count=array->capacity;
- if(index>=count) array->NiTArray_SetSize_4(array->grow+index);
- array->NiTArray_SetAt_5(index,str);
+ if(index>=count) array->NiTArray_SetSize(array->grow+index);
+ array->NiTArray_SetAt_4(index,str);
 }
 }
 }   // namespace f3m_00945d50
@@ -5563,21 +5561,21 @@ namespace f3m_0094e550 {
 struct StringArray918 {
     unsigned int unk00, unk04;
     unsigned short capacity, size, unk0c, growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 void __stdcall bhkConvexShape_GetViewerStrings(StringArray918*);
-char* __cdecl NiGetViewerString_3(const char*);
+char* __cdecl FUN_00847b50(const char*);
 // pdb: bhkTriangleShape::GetViewerStrings | bhkTriangleShape.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: apStrings
 void __stdcall FUN_0094e550(StringArray918* array)
 {
     bhkConvexShape_GetViewerStrings(array);
-    char* str = NiGetViewerString_3(DAT_01169214);
+    char* str = FUN_00847b50(DAT_01169214);
     unsigned int index = array->size;
     unsigned int count = array->capacity;
-    if (index >= count) array->NiTArray_SetSize_4(array->growBy + index);
-    array->NiTArray_SetAt_5(index, str);
+    if (index >= count) array->NiTArray_SetSize(array->growBy + index);
+    array->NiTArray_SetAt_4(index, str);
 }
 }   // namespace f3m_0094e550
 
@@ -6007,12 +6005,12 @@ inline void Swap4(unsigned int* p)
 struct Block94ce00 {
     void* vtable;
     n94ce00::Data* data;
-    void hkConstraintCinfo_LoadBinary_2(n94ce00::Loader* l);
+    void hkConstraintCinfo_LoadBinary(n94ce00::Loader* l);
     void hkBallAndSocketConstraintCinfo_LoadBinary(n94ce00::Loader* l);
 };
 void Block94ce00::hkBallAndSocketConstraintCinfo_LoadBinary(n94ce00::Loader* l)
 {
-    hkConstraintCinfo_LoadBinary_2(l);
+    hkConstraintCinfo_LoadBinary(l);
     n94ce00::Data* d = data;
     n94ce00::Stream* s = l->stream;
     s->pos += s->read(s, d->v20, 0x10, 0, 0);
@@ -9254,10 +9252,10 @@ namespace Task94b6{struct Heap{void*MemoryManager_Allocate(unsigned);};extern He
 // @f3 0x00952e20
 // name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00952e20 {
-namespace Q952 {extern void* DAT_0116926c;extern char DAT_00e32750;extern char DAT_00e347d0;int __cdecl NiGetViewerString_3(void*);int __cdecl NiGetViewerString_5(const char*,int);int __cdecl FUN_00403230(char*,unsigned,const char*,...);struct Output {void* data;int unk04;unsigned short capacity;unsigned short count;unsigned short unk0c;unsigned short grow;void NiTArray_SetSize_4(int);void NiTArray_SetAt_5(int,int*);__forceinline void Append(int value){unsigned i=count;if(i>=capacity)NiTArray_SetSize_4(i+grow);NiTArray_SetAt_5(i,&value);}};struct CountMember;struct CountOps{void* unk00;int (__thiscall *count)(CountMember*);};struct CountMember{CountOps* ops;int Get(){return ops->count(this);}};struct Link {int unk00;int unk04;int unk08;int unk0c;int unk10;CountMember sub;};struct Owner{int unk00;int unk04;Link* link;void bhkConvexShape_GetViewerStrings(Output*);void bhkConvexListShape_GetViewerStrings(Output*);__forceinline int Number(){if(this && link)return link->sub.Get();return 0;}};
+namespace Q952 {extern void* DAT_0116926c;extern char DAT_00e32750;extern char DAT_00e347d0;int __cdecl FUN_00847b50(void*);int __cdecl NiGetViewerString_8(const char*,int);int __cdecl FUN_00403230(char*,unsigned,const char*,...);struct Output {void* data;int unk04;unsigned short capacity;unsigned short count;unsigned short unk0c;unsigned short grow;void NiTArray_SetSize(int);void NiTArray_SetAt_4(int,int*);__forceinline void Append(int value){unsigned i=count;if(i>=capacity)NiTArray_SetSize(i+grow);NiTArray_SetAt_4(i,&value);}};struct CountMember;struct CountOps{void* unk00;int (__thiscall *count)(CountMember*);};struct CountMember{CountOps* ops;int Get(){return ops->count(this);}};struct Link {int unk00;int unk04;int unk08;int unk0c;int unk10;CountMember sub;};struct Owner{int unk00;int unk04;Link* link;void bhkConvexShape_GetViewerStrings(Output*);void bhkConvexListShape_GetViewerStrings(Output*);__forceinline int Number(){if(this && link)return link->sub.Get();return 0;}};
 // pdb: bhkConvexListShape::GetViewerStrings | bhkConvexListShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apStrings
-void Owner::bhkConvexListShape_GetViewerStrings(Output* out){bhkConvexShape_GetViewerStrings(out);out->Append(NiGetViewerString_3(DAT_0116926c));int count=Number();out->Append(NiGetViewerString_5(&DAT_00e32750,count));char buffer[32];for(int i=0;i<count;++i)FUN_00403230(buffer,32,&DAT_00e347d0,i);} }
+void Owner::bhkConvexListShape_GetViewerStrings(Output* out){bhkConvexShape_GetViewerStrings(out);out->Append(FUN_00847b50(DAT_0116926c));int count=Number();out->Append(NiGetViewerString_8(&DAT_00e32750,count));char buffer[32];for(int i=0;i<count;++i)FUN_00403230(buffer,32,&DAT_00e347d0,i);} }
 }   // namespace f3m_00952e20
 
 // @f3 0x00947af0
@@ -10377,13 +10375,13 @@ struct Stream948 {
 struct Owner948 {
     int unk00;
     unsigned char* m04;
-    void hkConstraintCinfo_LoadBinary_2(void* stream);
+    void hkConstraintCinfo_LoadBinary(void* stream);
     void hkStiffSpringConstraintCinfo_LoadBinary(void* stream);
 };
 static inline void Sw948(unsigned int* p) { *p = _byteswap_ulong(*p); }
 void Owner948::hkStiffSpringConstraintCinfo_LoadBinary(void* stream_) {
     unsigned char* stream = (unsigned char*)stream_;
-    hkConstraintCinfo_LoadBinary_2(stream);
+    hkConstraintCinfo_LoadBinary(stream);
     unsigned char* base = m04;
     Stream948* s = *(Stream948**)(stream + 0x24c);
     s->unk04 += s->fn08(s, base + 0x20, 0x10, 0, 0);
@@ -11570,8 +11568,8 @@ struct Vector4{unsigned long x,y,z,w;__forceinline void Swap(){SwapWord(x);SwapW
 struct Matrix30{unsigned int m00,m01,m02,m03,m10,m11,m12,m13,m20,m21,m22,m23;};void __cdecl bhkStream_Endian_2(Matrix30*);
 struct Transform40{Matrix30 rotation;Vector4 translation;__forceinline void Swap(){translation.Swap();bhkStream_Endian_2(&rotation);}};
 struct WheelData{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C; Transform40 first,second;unsigned int unkA0;float scalarA4,scalarA8;unsigned int unkAC;float scalarB0,scalarB4;unsigned int unkB8;unsigned int unkBC;unsigned int unkC0;unsigned int unkC4;unsigned int unkC8;unsigned int unkCC; Matrix30 firstRotation,secondRotation;unsigned int unk130,unk134,unk138,unk13C;Vector4 firstVector,secondVector;};
-struct Loader{void* vtable;WheelData* data;void hkConstraintCinfo_LoadBinary_2(Stream*);void hkWheelConstraintCinfo_LoadBinary(Stream*);};
-void Loader::hkWheelConstraintCinfo_LoadBinary(Stream* stream){hkConstraintCinfo_LoadBinary_2(stream);WheelData* value=data;Transform40& first=value->first;stream->Read(&first,64);
+struct Loader{void* vtable;WheelData* data;void hkConstraintCinfo_LoadBinary(Stream*);void hkWheelConstraintCinfo_LoadBinary(Stream*);};
+void Loader::hkWheelConstraintCinfo_LoadBinary(Stream* stream){hkConstraintCinfo_LoadBinary(stream);WheelData* value=data;Transform40& first=value->first;stream->Read(&first,64);
  Transform40& second=value->second;stream->Read(&second,64);
  Matrix30& rotationA=value->firstRotation;stream->Read(&rotationA,48);
  Matrix30& rotationB=value->secondRotation;stream->Read(&rotationB,48);
@@ -12319,7 +12317,7 @@ struct Stream94 {
 struct Owner94 {
     int unk00;
     Data94* data;
-    void hkConstraintCinfo_LoadBinary_2(Stream94* arg);
+    void hkConstraintCinfo_LoadBinary(Stream94* arg);
     void hkHingeLimitsConstraintCinfo_LoadBinary(Stream94* arg);
 };
 
@@ -12327,7 +12325,7 @@ void __cdecl bhkStream_Endian_2(void* block);
 
 void Owner94::hkHingeLimitsConstraintCinfo_LoadBinary(Stream94* arg)
 {
-    hkConstraintCinfo_LoadBinary_2(arg);
+    hkConstraintCinfo_LoadBinary(arg);
     Data94* d = data;
     QStrm94* s = arg->strm;
     s->unk04 += s->read(s, &d->at20, 0x30, 0, 0);
@@ -13560,8 +13558,8 @@ struct StrArr {
     unsigned char m_pad000C;
     unsigned short m_usIncrement;
 
-    void NiTArray_SetSize_4(unsigned int size);
-    void NiTArray_SetAt_5(unsigned int index, char*& value);
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index, char*& value);
 };
 
 char* __cdecl FUN_00847dd0(char const* name, float value);
@@ -13617,8 +13615,8 @@ void FUN_00cc7090_class::hkRagdollConstraintCinfo_GetViewerStrings(StrArr* strAr
         value = point.FUN_00823dc0("PivotInA");
         index = strArr->m_usElementCount;
         if (index >= strArr->m_usSize)
-            strArr->NiTArray_SetSize_4(strArr->m_usIncrement + index);
-        strArr->NiTArray_SetAt_5(index, value);
+            strArr->NiTArray_SetSize(strArr->m_usIncrement + index);
+        strArr->NiTArray_SetAt_4(index, value);
     }
 
     {
@@ -13630,8 +13628,8 @@ void FUN_00cc7090_class::hkRagdollConstraintCinfo_GetViewerStrings(StrArr* strAr
         value = point.FUN_00823dc0("planeAxisA");
         index = strArr->m_usElementCount;
         if (index >= strArr->m_usSize)
-            strArr->NiTArray_SetSize_4(strArr->m_usIncrement + index);
-        strArr->NiTArray_SetAt_5(index, value);
+            strArr->NiTArray_SetSize(strArr->m_usIncrement + index);
+        strArr->NiTArray_SetAt_4(index, value);
     }
 
     {
@@ -13643,8 +13641,8 @@ void FUN_00cc7090_class::hkRagdollConstraintCinfo_GetViewerStrings(StrArr* strAr
         value = point.FUN_00823dc0("twistAxisA");
         index = strArr->m_usElementCount;
         if (index >= strArr->m_usSize)
-            strArr->NiTArray_SetSize_4(strArr->m_usIncrement + index);
-        strArr->NiTArray_SetAt_5(index, value);
+            strArr->NiTArray_SetSize(strArr->m_usIncrement + index);
+        strArr->NiTArray_SetAt_4(index, value);
     }
 
     {
@@ -13656,8 +13654,8 @@ void FUN_00cc7090_class::hkRagdollConstraintCinfo_GetViewerStrings(StrArr* strAr
         value = point.FUN_00823dc0("PivotInB");
         index = strArr->m_usElementCount;
         if (index >= strArr->m_usSize)
-            strArr->NiTArray_SetSize_4(strArr->m_usIncrement + index);
-        strArr->NiTArray_SetAt_5(index, value);
+            strArr->NiTArray_SetSize(strArr->m_usIncrement + index);
+        strArr->NiTArray_SetAt_4(index, value);
     }
 
     {
@@ -13669,8 +13667,8 @@ void FUN_00cc7090_class::hkRagdollConstraintCinfo_GetViewerStrings(StrArr* strAr
         value = point.FUN_00823dc0("planeAxisB");
         index = strArr->m_usElementCount;
         if (index >= strArr->m_usSize)
-            strArr->NiTArray_SetSize_4(strArr->m_usIncrement + index);
-        strArr->NiTArray_SetAt_5(index, value);
+            strArr->NiTArray_SetSize(strArr->m_usIncrement + index);
+        strArr->NiTArray_SetAt_4(index, value);
     }
 
     {
@@ -13682,8 +13680,8 @@ void FUN_00cc7090_class::hkRagdollConstraintCinfo_GetViewerStrings(StrArr* strAr
         value = point.FUN_00823dc0("twistAxisB");
         index = strArr->m_usElementCount;
         if (index >= strArr->m_usSize)
-            strArr->NiTArray_SetSize_4(strArr->m_usIncrement + index);
-        strArr->NiTArray_SetAt_5(index, value);
+            strArr->NiTArray_SetSize(strArr->m_usIncrement + index);
+        strArr->NiTArray_SetAt_4(index, value);
     }
 
     {
@@ -13693,8 +13691,8 @@ void FUN_00cc7090_class::hkRagdollConstraintCinfo_GetViewerStrings(StrArr* strAr
         value = FUN_00847dd0("ConeMinAngle", constraint->m_fConeMinAngle * DAT_00dcd110);
         index = strArr->m_usElementCount;
         if (index >= strArr->m_usSize)
-            strArr->NiTArray_SetSize_4(strArr->m_usIncrement + index);
-        strArr->NiTArray_SetAt_5(index, value);
+            strArr->NiTArray_SetSize(strArr->m_usIncrement + index);
+        strArr->NiTArray_SetAt_4(index, value);
     }
 
     {
@@ -13704,8 +13702,8 @@ void FUN_00cc7090_class::hkRagdollConstraintCinfo_GetViewerStrings(StrArr* strAr
         value = FUN_00847dd0("PlaneMinAngle", constraint->m_fPlaneMinAngle * DAT_00dcd110);
         index = strArr->m_usElementCount;
         if (index >= strArr->m_usSize)
-            strArr->NiTArray_SetSize_4(strArr->m_usIncrement + index);
-        strArr->NiTArray_SetAt_5(index, value);
+            strArr->NiTArray_SetSize(strArr->m_usIncrement + index);
+        strArr->NiTArray_SetAt_4(index, value);
     }
 
     {
@@ -13715,8 +13713,8 @@ void FUN_00cc7090_class::hkRagdollConstraintCinfo_GetViewerStrings(StrArr* strAr
         value = FUN_00847dd0("PlaneMaxAngle", constraint->m_fPlaneMaxAngle * DAT_00dcd110);
         index = strArr->m_usElementCount;
         if (index >= strArr->m_usSize)
-            strArr->NiTArray_SetSize_4(strArr->m_usIncrement + index);
-        strArr->NiTArray_SetAt_5(index, value);
+            strArr->NiTArray_SetSize(strArr->m_usIncrement + index);
+        strArr->NiTArray_SetAt_4(index, value);
     }
 
     {
@@ -13726,8 +13724,8 @@ void FUN_00cc7090_class::hkRagdollConstraintCinfo_GetViewerStrings(StrArr* strAr
         value = FUN_00847dd0("TwistMinAngle", constraint->m_fTwistMinAngle * DAT_00dcd110);
         index = strArr->m_usElementCount;
         if (index >= strArr->m_usSize)
-            strArr->NiTArray_SetSize_4(strArr->m_usIncrement + index);
-        strArr->NiTArray_SetAt_5(index, value);
+            strArr->NiTArray_SetSize(strArr->m_usIncrement + index);
+        strArr->NiTArray_SetAt_4(index, value);
     }
 
     {
@@ -13737,8 +13735,8 @@ void FUN_00cc7090_class::hkRagdollConstraintCinfo_GetViewerStrings(StrArr* strAr
         value = FUN_00847dd0("TwistMaxAngle", constraint->m_fTwistMaxAngle * DAT_00dcd110);
         index = strArr->m_usElementCount;
         if (index >= strArr->m_usSize)
-            strArr->NiTArray_SetSize_4(strArr->m_usIncrement + index);
-        strArr->NiTArray_SetAt_5(index, value);
+            strArr->NiTArray_SetSize(strArr->m_usIncrement + index);
+        strArr->NiTArray_SetAt_4(index, value);
     }
 
     {
@@ -13748,8 +13746,8 @@ void FUN_00cc7090_class::hkRagdollConstraintCinfo_GetViewerStrings(StrArr* strAr
         value = FUN_00847dd0("MaxFrictionTrq", constraint->m_fMaxFrictionTrq);
         index = strArr->m_usElementCount;
         if (index >= strArr->m_usSize)
-            strArr->NiTArray_SetSize_4(strArr->m_usIncrement + index);
-        strArr->NiTArray_SetAt_5(index, value);
+            strArr->NiTArray_SetSize(strArr->m_usIncrement + index);
+        strArr->NiTArray_SetAt_4(index, value);
     }
 }
 
@@ -13898,7 +13896,7 @@ struct FUN_0094d910_cls : C94::CcaThis {
     void bhkBvTreeShape_LoadBinary(C94::CcaArg* arg);
     void bhkMoppBvTreeShape_LoadBinary(C94::CcaArg* arg);
 };
-void __cdecl bhkStream_LoadBinary(C94::CcaArg* arg, int* state);
+void __cdecl bhkStream_LoadBinary_2(C94::CcaArg* arg, int* state);
 // pdb: bhkMoppBvTreeShape::LoadBinary | bhkMoppBvTreeShape.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arStream
 void FUN_0094d910_cls::bhkMoppBvTreeShape_LoadBinary(C94::CcaArg* arg)
@@ -13908,7 +13906,7 @@ void FUN_0094d910_cls::bhkMoppBvTreeShape_LoadBinary(C94::CcaArg* arg)
     C94::CcaRes* result = vf45((int*)&arg);
     if (result) {
         int state = 0;
-        bhkStream_LoadBinary(a, &state);
+        bhkStream_LoadBinary_2(a, &state);
         if (((CcaArgView94*)a)->version < 2) {
             f3m_0094b3d0::hkReferencedObjectB3D* object = (f3m_0094b3d0::hkReferencedObjectB3D*)state;
             result->m_08 = 0;
@@ -14109,14 +14107,14 @@ struct Heap { void hkThreadMemory_deallocateChunk(void*, unsigned int, int); };
 
 struct Array16 {
     void* data; unsigned int size, capacityFlags;
-    void bhkConvexVerticesShape_GetViewerStrings() {
+    void FUN_00950fb0() {
         if (!(capacityFlags & 0x80000000)) {
             unsigned int capacity = capacityFlags & 0x3fffffff;
             Heap* heap = (Heap*)TlsGetValue(DAT_010f3170);
             heap->hkThreadMemory_deallocateChunk(data, capacity * 16, 23);
         }
     }
-    ~Array16() { bhkConvexVerticesShape_GetViewerStrings(); }
+    ~Array16() { FUN_00950fb0(); }
 };
 
 struct Array12 {
@@ -14587,7 +14585,7 @@ void Owner::FUN_00950c20(Input* input)
 // name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00951ed0 {
 struct Value {};
-struct Args { int unk00,unk04; unsigned short capacity,count,unk0c,growth; void NiTArray_SetSize_4(unsigned); void NiTArray_SetAt_5(unsigned,Value**); };
+struct Args { int unk00,unk04; unsigned short capacity,count,unk0c,growth; void NiTArray_SetSize(unsigned); void NiTArray_SetAt_4(unsigned,Value**); };
 struct Vec { float x,y,z; Value* FUN_00823dc0(const char*); };
 struct Matrix { float a,b,c,d,e,f,g,h,i; Value* NiMatrix3_GetViewerString(const char*); };
 struct Transform { int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c; float x,y,z; };
@@ -14600,27 +14598,27 @@ extern Transform DAT_010f3370;
 extern char DAT_00e347dc, DAT_00e347d8;
 extern double DAT_00db88e8;
 struct Local { Matrix m; Vec p; int unk30; };
-Value* __cdecl NiGetViewerString_3(void*);
+Value* __cdecl FUN_00847b50(void*);
 void __cdecl HK2NI_2(Matrix*,Transform*);
 // pdb: bhkConvexTransformShape::GetViewerStrings | bhkConvexTransformShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apStrings
 void Owner::bhkConvexTransformShape_GetViewerStrings(Args* a) {
     bhkConvexShape_GetViewerStrings(a);
-    Value* v=NiGetViewerString_3(DAT_01169258);
+    Value* v=FUN_00847b50(DAT_01169258);
     unsigned int index=a->count;
-    if (index>=a->capacity) a->NiTArray_SetSize_4(index+a->growth);
-    a->NiTArray_SetAt_5(index,&v);
+    if (index>=a->capacity) a->NiTArray_SetSize(index+a->growth);
+    a->NiTArray_SetAt_4(index,&v);
     Transform* t;
     if (this && node) t=&node->transform; else t=&DAT_010f3370;
     Local local; HK2NI_2(&local.m,t); local.p.x=t->x*DAT_00db88e8; local.p.y=t->y*DAT_00db88e8; local.p.z=t->z*DAT_00db88e8;
     v=local.p.FUN_00823dc0(&DAT_00e347dc);
     index=a->count;
-    if(index>=a->capacity) a->NiTArray_SetSize_4(index+a->growth);
-    a->NiTArray_SetAt_5(index,&v);
+    if(index>=a->capacity) a->NiTArray_SetSize(index+a->growth);
+    a->NiTArray_SetAt_4(index,&v);
     v=local.m.NiMatrix3_GetViewerString(&DAT_00e347d8);
     index=a->count;
-    if(index>=a->capacity) a->NiTArray_SetSize_4(index+a->growth);
-    a->NiTArray_SetAt_5(index,&v);
+    if(index>=a->capacity) a->NiTArray_SetSize(index+a->growth);
+    a->NiTArray_SetAt_4(index,&v);
     if(this && node && node->chain && node->chain->callback) {
         Callback* c=node->chain->callback;
         typedef void (__thiscall *Fn)(Callback*,Args*);
@@ -15745,12 +15743,12 @@ void Owner::hkBallAndSocketConstraintCinfo_LoadBinary_2(FileContext *file, Recor
 namespace f3m_009464c0 {
 namespace Append306{
 struct __declspec(align(16)) FUN_009462c0{unsigned int unk00,unk04,unk08,unk0c;float first10,first14,first18,first1c,second20,second24,second28,second2c,value30,value34,value38;unsigned char first3c,second3d,unk3e,unk3f;FUN_009462c0();};
-struct Array306{void*vtable;void**data;unsigned short capacity,size,unk0c,grow;void NiTArray_SetSize_4(unsigned int);void NiTArray_SetAt_5(unsigned int,void*const&);};
-extern void* DAT_01169160;void* __cdecl NiGetViewerString_3(void*);
+struct Array306{void*vtable;void**data;unsigned short capacity,size,unk0c,grow;void NiTArray_SetSize(unsigned int);void NiTArray_SetAt_4(unsigned int,void*const&);};
+extern void* DAT_01169160;void* __cdecl FUN_00847b50(void*);
 struct Owner306{void bhkBinaryAction_GetViewerStrings(Array306*);void FUN_00945ea0(const FUN_009462c0&);void bhkSpringAction_GetViewerStrings(Array306*);};
 // pdb: bhkSpringAction::GetViewerStrings | bhkSpringAction.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: apStrings
-void Owner306::bhkSpringAction_GetViewerStrings(Array306*array){bhkBinaryAction_GetViewerStrings(array);void*value=NiGetViewerString_3(DAT_01169160);unsigned int size=array->size;if(size>=array->capacity)array->NiTArray_SetSize_4(size+array->grow);array->NiTArray_SetAt_5(size,value);FUN_009462c0 defaults;FUN_00945ea0(defaults);}
+void Owner306::bhkSpringAction_GetViewerStrings(Array306*array){bhkBinaryAction_GetViewerStrings(array);void*value=FUN_00847b50(DAT_01169160);unsigned int size=array->size;if(size>=array->capacity)array->NiTArray_SetSize(size+array->grow);array->NiTArray_SetAt_4(size,value);FUN_009462c0 defaults;FUN_00945ea0(defaults);}
 }
 }   // namespace f3m_009464c0
 
@@ -15873,7 +15871,7 @@ void Owner0700::bhkCylinderShape_Init_2(Source0700* source){if(source){Vec0700 f
 namespace f3m_00947880 {
 // pdb: bhkAngularDashpotAction::GetViewerStrings | bhkAngularDashpotAction.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: apStrings
-namespace params880 {struct Color {float r;float g;float b;float a;Color& operator=(const Color& v){r=v.r;g=v.g;b=v.b;a=v.a;return *this;}};extern Color DAT_00f7b120;extern float DAT_00dbe8fc;extern float DAT_00db75c8;extern int DAT_01169184;int __cdecl NiGetViewerString_3(int);struct Array {int unk00;int unk04;unsigned short capacity;unsigned short size;unsigned short unk0c;unsigned short grow;void NiTArray_SetSize_4(unsigned);void NiTArray_SetAt_5(unsigned,int*);};struct Params {__declspec(align(16)) int first;int second;int third;int unk0c;Color color;float f20;float f24;};struct Owner {void bhkBinaryAction_GetViewerStrings(Array*);void FUN_00947390(Params*);void bhkAngularDashpotAction_GetViewerStrings(Array*);};void Owner::bhkAngularDashpotAction_GetViewerStrings(Array* arr){bhkBinaryAction_GetViewerStrings(arr);int value=NiGetViewerString_3(DAT_01169184);unsigned index=arr->size;if(index>=arr->capacity)arr->NiTArray_SetSize_4(index+arr->grow);arr->NiTArray_SetAt_5(index,&value);Params p;p.first=0;p.second=0;p.third=0;p.color=DAT_00f7b120;p.f20=DAT_00dbe8fc;p.f24=DAT_00db75c8;FUN_00947390(&p);}}
+namespace params880 {struct Color {float r;float g;float b;float a;Color& operator=(const Color& v){r=v.r;g=v.g;b=v.b;a=v.a;return *this;}};extern Color DAT_00f7b120;extern float DAT_00dbe8fc;extern float DAT_00db75c8;extern int DAT_01169184;int __cdecl FUN_00847b50(int);struct Array {int unk00;int unk04;unsigned short capacity;unsigned short size;unsigned short unk0c;unsigned short grow;void NiTArray_SetSize(unsigned);void NiTArray_SetAt_4(unsigned,int*);};struct Params {__declspec(align(16)) int first;int second;int third;int unk0c;Color color;float f20;float f24;};struct Owner {void bhkBinaryAction_GetViewerStrings(Array*);void FUN_00947390(Params*);void bhkAngularDashpotAction_GetViewerStrings(Array*);};void Owner::bhkAngularDashpotAction_GetViewerStrings(Array* arr){bhkBinaryAction_GetViewerStrings(arr);int value=FUN_00847b50(DAT_01169184);unsigned index=arr->size;if(index>=arr->capacity)arr->NiTArray_SetSize(index+arr->grow);arr->NiTArray_SetAt_4(index,&value);Params p;p.first=0;p.second=0;p.third=0;p.color=DAT_00f7b120;p.f20=DAT_00dbe8fc;p.f24=DAT_00db75c8;FUN_00947390(&p);}}
 }   // namespace f3m_00947880
 
 // @f3 0x00947240
@@ -15887,8 +15885,8 @@ struct F47240Array
     unsigned short unk0A;
     unsigned short unk0C;
     unsigned short unk0E;
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, int* value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, int* value);
 };
 
 struct __declspec(align(16)) F47240Vec
@@ -15910,7 +15908,7 @@ struct F47240Desc
 extern int DAT_01169178;
 extern const float DAT_00dbe8fc;
 extern const float DAT_00db75c8;
-int __cdecl NiGetViewerString_3(int key);
+int __cdecl FUN_00847b50(int key);
 
 struct FUN_00947240_Owner
 {
@@ -15924,11 +15922,11 @@ struct FUN_00947240_Owner
 void FUN_00947240_Owner::bhkDashpotAction_GetViewerStrings(F47240Array* array)
 {
     bhkBinaryAction_GetViewerStrings(array);
-    int value = NiGetViewerString_3(DAT_01169178);
+    int value = FUN_00847b50(DAT_01169178);
     unsigned int count = array->unk0A;
     if (count >= array->unk08)
-        array->NiTArray_SetSize_4(array->unk0E + count);
-    array->NiTArray_SetAt_5(count, &value);
+        array->NiTArray_SetSize(array->unk0E + count);
+    array->NiTArray_SetAt_4(count, &value);
     F47240Desc desc;
     desc.unk00 = 0;
     desc.unk04 = 0;
@@ -18631,15 +18629,15 @@ extern void* DAT_01169148;
 namespace f3m_009455c0 {
 typedef void (__thiscall* Vfn9455c0)(void*, void*);
 
-unsigned int NiGetViewerString_3(void* table);
+unsigned int FUN_00847b50(void* table);
 struct Info9455c0 {
     unsigned unk00,unk04;
     unsigned short m_f08;
     unsigned short m_f0a;
     unsigned short m_f0c;
     unsigned short m_f0e;
-    void NiTArray_SetSize_4(unsigned int x);
-    void NiTArray_SetAt_5(unsigned int index, unsigned int* out);
+    void NiTArray_SetSize(unsigned int x);
+    void NiTArray_SetAt_4(unsigned int index, unsigned int* out);
 };
 struct Class9455c0 {
     unsigned unk00,unk04,unk08,unk0c;
@@ -18654,11 +18652,11 @@ struct Class9455c0 {
 void Class9455c0::bhkExtraData_GetViewerStrings(Info9455c0* info)
 {
     NiExtraData_GetViewerStrings(info);
-    unsigned int value = NiGetViewerString_3(DAT_01169148);
+    unsigned int value = FUN_00847b50(DAT_01169148);
     unsigned int index = info->m_f0a;
     if (index >= info->m_f08)
-        info->NiTArray_SetSize_4(info->m_f0e + index);
-    info->NiTArray_SetAt_5(index, &value);
+        info->NiTArray_SetSize(info->m_f0e + index);
+    info->NiTArray_SetAt_4(index, &value);
     unsigned int count = m_iCount1c;
     for (unsigned int i = 0; i < count; ++i)
     {
@@ -20763,7 +20761,7 @@ public:
         : S94faa0_UShortArrayData(uiMaxSize, uiGrowBy) {}
     virtual unsigned int GetAllocatedSize() const;
     unsigned int GetSize() const { return m_usSize; }
-    void NiTArray_SetSize(unsigned int uiSize);
+    void NiTArray_SetSize_4(unsigned int uiSize);
     void SetAt(unsigned int uiIndex, const unsigned short& element)
     {
         if (uiIndex >= m_usSize)
@@ -20790,7 +20788,7 @@ public:
     unsigned int SetAtGrow(unsigned int uiIndex, const unsigned short& element)
     {
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize(uiIndex + m_usGrowBy);
+            NiTArray_SetSize_4(uiIndex + m_usGrowBy);
         SetAt(uiIndex, element);
         return uiIndex;
     }
@@ -20808,7 +20806,7 @@ public:
 };
 
 void* __cdecl FUN_0089e810(unsigned int size);
-void S94faa0_UShortArray::NiTArray_SetSize(unsigned int uiSize)
+void S94faa0_UShortArray::NiTArray_SetSize_4(unsigned int uiSize)
 {
     if (uiSize == m_usMaxSize) return;
     if (uiSize < m_usSize) {
@@ -23347,12 +23345,12 @@ struct HkOstream {
     int unk00;
     int unk04;
     HkWriterC0280* m_writer;
-    HkOstream* hkOstream_OperatorShiftLeft_2(unsigned __int64 value);
+    HkOstream* hkOstream_OperatorShiftLeft_7(unsigned __int64 value);
 };
 
 // pdb: hkOstream::operator<< | hkOStream.obj | fnv360_0822_retail, objrun, high
 // pdb params: i
-HkOstream* HkOstream::hkOstream_OperatorShiftLeft_2(unsigned __int64 value)
+HkOstream* HkOstream::hkOstream_OperatorShiftLeft_7(unsigned __int64 value)
 {
     FmtBuf buffer;
     hkString_snprintf((char*)buffer.w, 0x2728, f3c_fmt943910, value);
@@ -24132,11 +24130,11 @@ struct Format943 {
     int unk00;
     int unk04;
     n9438c0::Writer* writer;
-    Format943* hkOstream_OperatorShiftLeft(int a, int b);
+    Format943* hkOstream_OperatorShiftLeft_6(int a, int b);
 };
 // pdb: hkOstream::operator<< | hkOStream.obj | fnv360_0822_retail, objrun, high
 // pdb params: i
-Format943* Format943::hkOstream_OperatorShiftLeft(int a, int b)
+Format943* Format943::hkOstream_OperatorShiftLeft_6(int a, int b)
 {
     int text[2506];
     n9438c0::hkString_snprintf_2((char*)text, sizeof(text), (const char*)&DAT_00e7a098, a, b);
@@ -24604,7 +24602,7 @@ struct S0094a330_Constraint
     void* vtbl;
     S0094a330_Data* m_pData;
 
-    void hkConstraintCinfo_LoadBinary(S0094a330_NiStream* pStream, S0094a330_CInfo* pInfo);
+    void hkConstraintCinfo_LoadBinary_2(S0094a330_NiStream* pStream, S0094a330_CInfo* pInfo);
     void hkRagdollConstraintCinfo_LoadBinary_2(S0094a330_NiStream* pStream, S0094a330_CInfo* pInfo);
 };
 
@@ -24617,7 +24615,7 @@ void f3m_0094a330::S0094a330_Constraint::hkRagdollConstraintCinfo_LoadBinary_2(f
     if (!pInfo)
     {
         pInfo = &kInfo;
-        hkConstraintCinfo_LoadBinary(pStream, pInfo);
+        hkConstraintCinfo_LoadBinary_2(pStream, pInfo);
     }
     S0094a330_Data* pData = m_pData;
 

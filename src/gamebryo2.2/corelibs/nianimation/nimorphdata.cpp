@@ -602,8 +602,8 @@ struct MorphTarget
 extern "C" void* g_011f3e74;
 
 char* NiGetViewerString_2(const char* pcName);
-char* NiGetViewerString_7(const char* pcPrefix, unsigned int uiValue);
-char* FUN_00a7d5e0(const char* pcPrefix, const char* pcValue);
+char* NiGetViewerString_9(const char* pcPrefix, unsigned int uiValue);
+char* NiGetViewerString_12(const char* pcPrefix, const char* pcValue);
 
 struct NiObjectBase
 {
@@ -632,11 +632,11 @@ void NiMorphDataV::AppendToStrings(ViewerStrings* pkStrings)
 {
     NiObjectBase::AppendCameraPathEntries(pkStrings);
     pkStrings->Add(NiGetViewerString_2((const char*)g_011f3e74));
-    pkStrings->Add(NiGetViewerString_7("m_uiNumTargets", m_uiNumTargets));
-    pkStrings->Add(NiGetViewerString_7("m_uiNumVertsPerTarget", m_uiNumVertsPerTarget));
+    pkStrings->Add(NiGetViewerString_9("m_uiNumTargets", m_uiNumTargets));
+    pkStrings->Add(NiGetViewerString_9("m_uiNumVertsPerTarget", m_uiNumVertsPerTarget));
     pkStrings->Add(NiGetViewerString_2("MorphTargets"));
     for (unsigned int i = 0; i < m_uiNumTargets; i++)
-        pkStrings->AddInl(FUN_00a7d5e0("m_pcName", GetTarget(i)->GetName()));
+        pkStrings->AddInl(NiGetViewerString_12("m_pcName", GetTarget(i)->GetName()));
 }
 
 struct FNVBinaryInput

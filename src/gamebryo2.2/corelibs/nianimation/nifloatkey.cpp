@@ -41,7 +41,7 @@ struct MyStream
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiStreamLoadBinary<unsigned int> | NiXenonPersistentSrcTextureRendererData.obj | fnv360_0822_retail, call_gap, low
 // pdb params: kStream, value
-void NiStreamLoadBinary(MyStream* pkStream, void* pValue)
+void NiStreamLoadBinary_2(MyStream* pkStream, void* pValue)
 {
     MyIn* __restrict pkInput = pkStream->input;
     unsigned int uiSize = 4;

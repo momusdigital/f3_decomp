@@ -2112,7 +2112,7 @@ struct S3b010Links
     int unk04;
     int unk08;
 
-    void hkpBridgeConstraintAtom_init(void* arg);
+    void hkpBridgeConstraintAtom_init_2(void* arg);
 };
 
 struct S3b010Obj
@@ -2132,14 +2132,14 @@ struct S3b010Obj
     void* hkpStiffSpringChainData_Constructor();
 };
 
-// Initializes S3b010Obj fields to default values and calls m_0c.hkpBridgeConstraintAtom_init(this) before returning this.
+// Initializes S3b010Obj fields to default values and calls m_0c.hkpBridgeConstraintAtom_init_2(this) before returning this.
 // @f3 0x00a70be0
 struct FUN_00d21ce0_cls
 {
     unsigned short unk00;
     int unk04;
     int unk08;
-    void hkpBridgeConstraintAtom_init(void* arg);
+    void hkpBridgeConstraintAtom_init_2(void* arg);
 };
 extern void* DAT_00e87b30;
 // pdb: hkpStiffSpringChainData::hkpStiffSpringChainData | hkpStiffSpringChainData.obj | fnv360_0822_retail, caller_sim, high
@@ -2156,7 +2156,7 @@ void* S3b010Obj::hkpStiffSpringChainData_Constructor()
     unk24 = 0.6f;
     unk28 = 1.0f;
     unk2c = 1.1920929e-8f;
-    links->hkpBridgeConstraintAtom_init(this);
+    links->hkpBridgeConstraintAtom_init_2(this);
     return this;
 }
 

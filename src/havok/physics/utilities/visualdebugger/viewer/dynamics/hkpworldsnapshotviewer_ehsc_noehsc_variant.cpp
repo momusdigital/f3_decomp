@@ -238,7 +238,7 @@ extern int DAT_01268fc4;
 
 struct hkpWorld;
 
-hkBool __cdecl hkpHavokSnapshot_save_2(hkpWorld* world, hkArrayStreamWriter* writer, hkBool binary,
+hkBool __cdecl hkpHavokSnapshot_save_3(hkpWorld* world, hkArrayStreamWriter* writer, hkBool binary,
                             const StructureLayoutRules* rules, int aiFlags);
 
 struct hkDisplaySerializeOStream
@@ -383,7 +383,7 @@ public:
     }
 };
 namespace q2 {
-hkBool __cdecl hkpHavokSnapshot_save_2(hkpWorld* world, FUN_00943bb0* writer, hkBool binary,
+hkBool __cdecl hkpHavokSnapshot_save_3(hkpWorld* world, FUN_00943bb0* writer, hkBool binary,
                             const StructureLayoutRules* rules, int aiFlags);
 }
 
@@ -402,7 +402,7 @@ void FUN_00d63040_cls::hkpWorldSnapshotViewer_step(float frameTimeInMs)
         for (; wi < m_iValueAtOffset0C->getNumWorlds(); ++wi)
         {
             storage.setSize(0);
-            q2::hkpHavokSnapshot_save_2(m_iValueAtOffset0C->getWorld(wi), &sw, true, &rules, 0);
+            q2::hkpHavokSnapshot_save_3(m_iValueAtOffset0C->getWorld(wi), &sw, true, &rules, 0);
             int length = storage.m_size;
             if (length >= 1)
             {

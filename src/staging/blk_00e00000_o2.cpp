@@ -4380,7 +4380,7 @@ struct PtrMap
     void EnsureCapacity(Allocator& allocator, int count);
     void FUN_00cb1870(Allocator& allocator, unsigned int key, unsigned int value);
     unsigned int LookupHashEntry(unsigned int key, unsigned int defaultValue);
-    void hkMapBase_remove(unsigned int key);
+    void hkMapBase_remove_3(unsigned int key);
     void ProcessArgument(Allocator& allocator);
     void FUN_00a29680();
     __forceinline void insert(unsigned int key, unsigned int value)
@@ -4393,7 +4393,7 @@ struct PtrMap
     }
     __forceinline void remove(unsigned int key)
     {
-        hkMapBase_remove(key);
+        hkMapBase_remove_3(key);
     }
 };
 

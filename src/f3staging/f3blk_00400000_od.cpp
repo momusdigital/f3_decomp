@@ -28,7 +28,7 @@ struct SoundSeed {unsigned char value;};
 void __cdecl FUN_004556a0(unsigned int,unsigned int);
 void __cdecl FUN_004556a0(unsigned int,SoundSeed);
 void __cdecl TESForm_AddChunk_2(unsigned int);
-void __cdecl TESForm_AddChunkArray(unsigned int,const unsigned int*,unsigned int);
+void __cdecl TESForm_AddChunkArray_2(unsigned int,const unsigned int*,unsigned int);
 struct Object {
  void DoorTeleportData_Save(); void FUN_00422890(); void RagDollData_Save(); void FUN_004236a0();
 };
@@ -122,7 +122,7 @@ void Owner::ExtraDataList_Save() {
  {Extra* seed=BaseExtraList_GetExtraData(49);if(!seed)soundSeed.value=255;else soundSeed.value=seed->byte;FUN_004556a0(0x44455358,soundSeed);}
  break;
  case 4:
- { Node* node=current->pointer? (Node*)((char*)current->pointer+4):0;unsigned int count=node->FUN_0049fa20();if(count>0){unsigned int* ids=new unsigned int[count];unsigned int* output=ids;while(node){*output++=node->item->id;node=node->next;}TESForm_AddChunkArray(0x524c4358,ids,count);delete[] ids;} }
+ { Node* node=current->pointer? (Node*)((char*)current->pointer+4):0;unsigned int count=node->FUN_0049fa20();if(count>0){unsigned int* ids=new unsigned int[count];unsigned int* output=ids;while(node){*output++=node->item->id;node=node->next;}TESForm_AddChunkArray_2(0x524c4358,ids,count);delete[] ids;} }
  break;
  case 8:
  TESForm_AddChunk(0x4d434358,current->form->id);
@@ -146,7 +146,7 @@ void Owner::ExtraDataList_Save() {
  current->object->RagDollData_Save();
  break;
  case 19:
- lod[0]=current->integer;lod[1]=*(unsigned int*)((char*)current+16);lod[2]=*(unsigned int*)((char*)current+20);TESForm_AddChunkArray(0x444f4c58,lod,3);
+ lod[0]=current->integer;lod[1]=*(unsigned int*)((char*)current+16);lod[2]=*(unsigned int*)((char*)current+20);TESForm_AddChunkArray_2(0x444f4c58,lod,3);
  break;
  case 55:
  if(current->form){enableParent.id=current->form->id;enableParent.flags=*(unsigned char*)((char*)current+16);if(DAT_0106dd0e)enableParent.id=Swap(enableParent.id);TESForm___AddChunkData(0x50534558,&enableParent,8);if(DAT_0106dd0e)enableParent.id=Swap(enableParent.id);}

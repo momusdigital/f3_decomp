@@ -245,7 +245,7 @@ struct hkVector4D4D41
     {
         m_vComponents = v.m_vComponents;
     }
-    void hkVector4_setTransformedPos_3(const hkTransformD4D41& kT, const hkVector4D4D41& kV);
+    void hkVector4_setTransformedPos_2(const hkTransformD4D41& kT, const hkVector4D4D41& kV);
     void setSub4(const hkVector4D4D41& a, const hkVector4D4D41& b)
     {
         m_vComponents = _mm_sub_ps(a.m_vComponents, b.m_vComponents);

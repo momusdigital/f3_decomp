@@ -445,7 +445,7 @@ struct Matrix4f;
 struct CVector
 {
     __m128 m;
-    void hkVector4_setTransformedPos_3(Matrix4f*, CVector*);
+    void hkVector4_setTransformedPos_2(Matrix4f*, CVector*);
     void hkVector4_setRotatedDir_2(Matrix4f*, CVector*);
 };
 struct __declspec(align(16)) Matrix4f
@@ -478,7 +478,7 @@ struct ConstraintReference : ConstraintReferencedBase
     void FUN_00cbe400(CVector*, CVector*, CVector*, CVector*);
     void FUN_00cb8da0(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
     void SetBasis(CVector*, CVector*, CVector*);
-    void InitHkClass_hkbModifierSequence_4(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
+    void InitHkClass_hkbModifierSequence_15(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
     void InitSetting_fEyeHeadingMaxOffsetEmotionAngry(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
     void FUN_00d4e960(CVector*, CVector*, CVector*, CVector*, CVector*, CVector*);
 };

@@ -237,7 +237,7 @@ unsigned int unk20;
 unsigned int unk24;
 int level; int GetProcessLevel(){return level;} };
 struct Value {union {int i;float f;};};
-struct Setting {Value* FUN_004241e0();Value* CombatController_SetActualMoveMode();Value* Int(){return FUN_004241e0();}Value* Float(){return CombatController_SetActualMoveMode();}};
+struct Setting {Value* FUN_004241e0();Value* Setting_GetFloat();Value* Int(){return FUN_004241e0();}Value* Float(){return Setting_GetFloat();}};
 extern Setting DAT_00f5e838,DAT_00f5e868,DAT_00f5e85c;
 struct Calendar {float Calendar_GetHour();unsigned char Calendar_GetDay();float GetGameTime(){return Calendar_GetHour();}unsigned char GetGameHour(){return Calendar_GetDay();}};
 extern Calendar DAT_01079f68;
@@ -1197,14 +1197,14 @@ unsigned int unka4;
 unsigned int unka8;
 unsigned int unkac;
 bool m_bHasBoundObject;unsigned char unkb1,unkb2,unkb3;
-void FUN_0074acb0();float LowProcess_GetTimeDelta(Actor*);bool FUN_0074a030(Actor*);void UpdateTargetFromPackage(){FUN_0074acb0();}float GetActorTimeDelta(Actor*a){return LowProcess_GetTimeDelta(a);}bool SelectNextPackage(Actor*a){return FUN_0074a030(a);}void LowProcess_Update(Actor*);
+void FUN_0074acb0();float LowProcess_GetTimeDelta(Actor*);bool FUN_0074a030(Actor*);void UpdateTargetFromPackage(){FUN_0074acb0();}float GetActorTimeDelta(Actor*a){return LowProcess_GetTimeDelta(a);}bool SelectNextPackage(Actor*a){return FUN_0074a030(a);}void LowProcess_Update_2(Actor*);
 };
 void Script_SetActionFlag(TESPackage*,void*,int);
 struct Script {static void GetLocalData(TESPackage*p,void*d,int f){Script_SetActionFlag(p,d,f);}};
 inline const char* PackageName(TESPackage*p){return DAT_00f66798[p->GetPackType()];}
 // pdb: LowProcess::Update | LowProcess.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apRef
-void LowProcess::LowProcess_Update(Actor* mobile)
+void LowProcess::LowProcess_Update_2(Actor* mobile)
 {
     if (!mobile)
         return;

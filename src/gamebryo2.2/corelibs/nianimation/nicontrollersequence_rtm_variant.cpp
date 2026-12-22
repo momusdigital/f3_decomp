@@ -668,14 +668,14 @@ struct OutputArray
     unsigned short length;
     unsigned short populated;
     unsigned short growth;
-    void NiTArray_SetSize_3(unsigned int capacity);
-    void NiTArray_SetAt(unsigned int index, void** value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, void** value);
     void Append(void* value)
     {
         unsigned int index = length;
         if (index >= capacity)
-            NiTArray_SetSize_3(index + growth);
-        NiTArray_SetAt(index, &value);
+            NiTArray_SetSize(index + growth);
+        NiTArray_SetAt_4(index, &value);
     }
 };
 struct ControlItem
@@ -697,11 +697,11 @@ struct TagItem
 };
 void* __cdecl NiGetViewerString_2(void*);
 void* __cdecl FormatStringWithType(const char*, void*);
-void* __cdecl NiGetViewerString_7(const char*, unsigned int);
-void* __cdecl NiGetViewerString_8(const char*, float);
+void* __cdecl NiGetViewerString_9(const char*, unsigned int);
+void* __cdecl NiGetViewerString_10(const char*, float);
 void* __cdecl NiTimeController_GetViewerString(const char*, void*);
 int __cdecl FUN_00a305b0(char*, unsigned int, const char*, ...);
-void* __cdecl FUN_00a7d5e0(const char*, const char*);
+void* __cdecl NiGetViewerString_12(const char*, const char*);
 struct Position
 {
     unsigned int i;
@@ -1907,7 +1907,7 @@ struct CloneItem
     void* blend;
     unsigned char index, priority, unk0e, unk0f;
     void FUN_00a5f860(void*);
-    void NiPointer_OperatorAssign_2(const CloneItem&);
+    void NiPointer_OperatorAssign_9(const CloneItem&);
 };
 struct CloneSequence
 {
@@ -2933,7 +2933,7 @@ class S00a31880_FUN_00a31880_cls
     unsigned char m_0c;
     unsigned char m_0d;
 
-    S00a31880_FUN_00a31880_cls* NiPointer_OperatorAssign(S00a31880_FUN_00a31880_cls* src);
+    S00a31880_FUN_00a31880_cls* NiPointer_OperatorAssign_8(S00a31880_FUN_00a31880_cls* src);
 };
 
 void __cdecl ReleaseObjectArray(void*);

@@ -1910,7 +1910,7 @@ unsigned unk198;
 unsigned unk19c;
 Four velocity;
     int __thiscall hkpEntity_getNumConstraints();
-    Constraint* __thiscall hkpEntity_getConstraint(int);
+    Constraint* __thiscall hkpEntity_getConstraint_2(int);
     void __thiscall FUN_0090b500();
     void SetVelocity(const Four& v) {FUN_0090b500(); world.SetVelocity(v);}
 };
@@ -2026,7 +2026,7 @@ int i = target != 0;
             {
                 for (i = 0; reinterpret_cast<PointCheck&>(position).FUN_00914730(DAT_0108ec68) && i < object->hkpEntity_getNumConstraints(); ++i)
                 {
-                    Constraint* c = object->hkpEntity_getConstraint(i);
+                    Constraint* c = object->hkpEntity_getConstraint_2(i);
                     ConstraintData* d = c->data;
                     if (d->GetType() == 11)
                     {

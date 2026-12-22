@@ -627,7 +627,7 @@ struct ActivationRef
 extern ActivationRef* DAT_011dea3c;
 void FUN_00600900(ActivationRef*);
 void FUN_00600940(int);
-void PathingNode_Constructor(int);
+void PathingNode_Constructor_2(int);
 
 struct PackageLike
 {
@@ -1491,7 +1491,7 @@ void DispatchMessageToSink(const char*, int, const char*, int, float, int);
 void FUN_005e58f0(int, ActivateActor*, float*);
 void FUN_00600900(ActivateKey*);
 void FUN_00600940(int);
-void PathingNode_Constructor(int);
+void PathingNode_Constructor_2(int);
 int GridCellArray_Set(ActivateReference*);
 void FUN_0047a560(ActivateReference*, ActivateActor*, int);
 

@@ -107,7 +107,7 @@ struct FUN_00d21ce0_cls
     {
         m_type = 1;
     }
-    void hkpBridgeConstraintAtom_init(void* owner) throw();
+    void hkpBridgeConstraintAtom_init_2(void* owner) throw();
 };
 
 template <typename T> struct hkArrayE3B8
@@ -136,7 +136,7 @@ class FUN_00e3b8f0 : public hkBaseE3B8
     virtual ~FUN_00e3b8f0() throw();
 };
 
-// Initializes the float members to default values and calls m_link.hkpBridgeConstraintAtom_init with this as owner.
+// Initializes the float members to default values and calls m_link.hkpBridgeConstraintAtom_init_2 with this as owner.
 // @fnv 0x00e3b8f0
 // pdb: hkpPoweredChainData::hkpPoweredChainData | hkpPoweredChainData.obj | fnv360_0822_retail, call_gap, high
 FUN_00e3b8f0::FUN_00e3b8f0() throw()
@@ -148,7 +148,7 @@ FUN_00e3b8f0::FUN_00e3b8f0() throw()
     m_34 = 1.1920929e-08f;
     m_38 = 1.0f;
     m_3c = 0.1f;
-    m_link.hkpBridgeConstraintAtom_init(this);
+    m_link.hkpBridgeConstraintAtom_init_2(this);
 }
 
 namespace fnv_00e3b960 {
@@ -162,7 +162,7 @@ struct FUN_00d21ce0_cls
     int unk00;
     int unk04;
     void* m_08;
-    void hkpBridgeConstraintAtom_init(void* p) throw();
+    void hkpBridgeConstraintAtom_init_2(void* p) throw();
 };
 
 struct hkMemberE3B9 : public FUN_00d21ce0_cls
@@ -170,7 +170,7 @@ struct hkMemberE3B9 : public FUN_00d21ce0_cls
     hkMemberE3B9(hkFinishFlagE3B9 flag)
     {
         if (flag.m_bFinishing)
-            hkpBridgeConstraintAtom_init(m_08);
+            hkpBridgeConstraintAtom_init_2(m_08);
     }
 };
 

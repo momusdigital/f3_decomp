@@ -99,9 +99,9 @@ struct C_0049e900 { void FUN_0049e900(); };
 // pdb: TESRegionData::~TESRegionData | TESRegionData.obj | fnv360_0822_retail, call_dedup, low
 void C_0049e900::FUN_0049e900() { *(void**)this = (void*)&DAT_00dc36f4; }
 
-struct C_004c10e0 { void LockFreeMap_LockFreeMapIterator_Destructor(); };
+struct C_004c10e0 { void LockFreeMap_LockFreeMapIterator_Destructor_3(); };
 // name: inferred, medium confidence: LockFreeMap<unsigned int,NiPointer<ExteriorCellLoaderTask> >::LockFreeMapIterator::~LockFreeMapIterator
-void C_004c10e0::LockFreeMap_LockFreeMapIterator_Destructor() { *(void**)this = (void*)&DAT_00dcb9fc; }
+void C_004c10e0::LockFreeMap_LockFreeMapIterator_Destructor_3() { *(void**)this = (void*)&DAT_00dcb9fc; }
 
 struct C_004d31b0 { void hkpEntityListener_Destructor(); };
 // name: inferred, medium confidence: hkpEntityListener::~hkpEntityListener
@@ -164,9 +164,9 @@ struct C_00606e70 { void FUN_00606e70(); };
 // Proposed name (inferred, low confidence): BSTFreeList::~BSTFreeList
 void C_00606e70::FUN_00606e70() { *(void**)this = (void*)&DAT_00e0276c; }
 
-struct C_00606e80 { void LockFreeMap_LockFreeMapIterator_Destructor_2(); };
+struct C_00606e80 { void LockFreeMap_LockFreeMapIterator_Destructor_4(); };
 // name: inferred, medium confidence: LockFreeMap<PathingRequest *,PathingTaskData *>::LockFreeMapIterator::~LockFreeMapIterator
-void C_00606e80::LockFreeMap_LockFreeMapIterator_Destructor_2() { *(void**)this = (void*)&DAT_00e027a4; }
+void C_00606e80::LockFreeMap_LockFreeMapIterator_Destructor_4() { *(void**)this = (void*)&DAT_00e027a4; }
 
 struct C_00607650 { void FUN_00607650(); };
 // Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
@@ -204,9 +204,9 @@ struct C_0073a4c0 { void FUN_0073a4c0(); };
 // Proposed name (inferred, low confidence): BSTMessageQueue::~BSTMessageQueue
 void C_0073a4c0::FUN_0073a4c0() { *(void**)this = (void*)&DAT_00e150f0; }
 
-struct C_00748e20 { void LockFreeMap_LockFreeMapIterator_Destructor_3(); };
+struct C_00748e20 { void LockFreeMap_LockFreeMapIterator_Destructor_5(); };
 // name: inferred, medium confidence: LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapIterator::~LockFreeMapIterator
-void C_00748e20::LockFreeMap_LockFreeMapIterator_Destructor_3() { *(void**)this = (void*)&DAT_00e15ca8; }
+void C_00748e20::LockFreeMap_LockFreeMapIterator_Destructor_5() { *(void**)this = (void*)&DAT_00e15ca8; }
 
 struct C_007d17f0 { void CombatProcedure_Destructor(); };
 // name: inferred, medium confidence: CombatProcedure::~CombatProcedure
@@ -314,9 +314,9 @@ struct C_00a89190 { void hkpMoppDefaultSplitter_Destructor(); };
 // pdb: hkpMoppDefaultSplitter::~hkpMoppDefaultSplitter | hkpMoppDefaultSplitter.obj | fnv360_0822_retail, objrun, high
 void C_00a89190::hkpMoppDefaultSplitter_Destructor() { *(void**)this = (void*)&DAT_00dcc494; }
 
-struct C_00aa2570 { void LockFreeMap_LockFreeMapIterator_Destructor_4(); };
+struct C_00aa2570 { void LockFreeMap_LockFreeMapIterator_Destructor_6(); };
 // name: inferred, medium confidence: LockFreeMap<__int64,NiPointer<BSTask<__int64> > >::LockFreeMapIterator::~LockFreeMapIterator
-void C_00aa2570::LockFreeMap_LockFreeMapIterator_Destructor_4() { *(void**)this = (void*)&DAT_00e895e0; }
+void C_00aa2570::LockFreeMap_LockFreeMapIterator_Destructor_6() { *(void**)this = (void*)&DAT_00e895e0; }
 
 struct C_00ba9550 { void FUN_00ba9550(); };
 // pdb: CIdvCamera::~CIdvCamera | Camera.obj | fnv360_0822_retail, call_seq, medium

@@ -322,9 +322,9 @@ struct F3Stream
     void* vtable;
     int flags;
     void* writer;
-    F3Stream(F3Buffer* buffer) { hkOstream_Constructor(buffer); }
+    F3Stream(F3Buffer* buffer) { hkOstream_Constructor_3(buffer); }
     ~F3Stream() { FUN_00943a60(); }
-    void hkOstream_Constructor(F3Buffer* buffer);
+    void hkOstream_Constructor_3(F3Buffer* buffer);
     void FUN_00943a60();
 };
 

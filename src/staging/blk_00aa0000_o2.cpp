@@ -118,12 +118,12 @@ struct FUN_00aa2ff0_s
     unsigned int m_uiSize;      // +0x1c
     unsigned char m_bFlag20;    // +0x20
     unsigned char m_bFlag21;    // +0x21
-    FUN_00aa2ff0_s* NiMemStream_Constructor();
+    FUN_00aa2ff0_s* NiMemStream_Constructor_2();
 };
 
 // @fnv 0x00aa2ff0
 // pdb: NiMemStream::NiMemStream | NiMemStream.obj | fnv360_0822_retail, call_seq, medium
-FUN_00aa2ff0_s* FUN_00aa2ff0_s::NiMemStream_Constructor()
+FUN_00aa2ff0_s* FUN_00aa2ff0_s::NiMemStream_Constructor_2()
 {
     NiBinaryStream_Constructor();
     m_pVtable = &DAT_010a256c;
@@ -174,7 +174,7 @@ struct NiTFixedStringMap_NiAVObject___
 struct FUN_00aa02f0_s : public NiTFixedStringMap_NiAVObject___
 {
     void* m_pData;
-    void* NiTPointerMap_ScalarDeletingDestructor(unsigned char bDelete);
+    void* NiTPointerMap_ScalarDeletingDestructor_29(unsigned char bDelete);
 };
 
 extern void* DAT_010a2138;
@@ -183,7 +183,7 @@ extern MemoryManager _g_memoryManager;
 
 // @fnv 0x00aa02f0
 // name: inferred, medium confidence: NiTPointerMap::ScalarDeletingDestructor
-void* FUN_00aa02f0_s::NiTPointerMap_ScalarDeletingDestructor(unsigned char bDelete)
+void* FUN_00aa02f0_s::NiTPointerMap_ScalarDeletingDestructor_29(unsigned char bDelete)
 {
     m_pVtable = &DAT_010a2154;
     RemoveAll();
@@ -1184,7 +1184,7 @@ extern "C" void __cdecl TESForm_AddChunkArray16();
 // @fnv 0x00aa0ad0
 // pdb: TESForm::AddChunkArray | TESForm.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeChunkID, apData, aiCount
-void __cdecl TESForm_AddChunkArray()
+void __cdecl TESForm_AddChunkArray_3()
 {
     TESForm_AddChunkArray16();
 }

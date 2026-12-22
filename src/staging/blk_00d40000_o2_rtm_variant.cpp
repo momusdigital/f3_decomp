@@ -103,7 +103,7 @@ static inline unsigned S_00d483a0_Swap(unsigned value)
 // InitAndCall: cdecl, 5 stack args. Builds a 12-byte temp from (a1, a2),
 // reads a field of the temp's returned pointer, calls a 4-arg cdecl helper,
 // then disposes the temp and returns the helper result.
-void* __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_2(void* p, void* b, void* c, void* d);
+void* __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_8(void* p, void* b, void* c, void* d);
 extern int DAT_010cfb34;
 // @fnv 0x00d4b160
 // Forwarding helper: if the object pointer is valid, pass the second
@@ -815,7 +815,7 @@ class hkpSingleShapeContainerD5E0 : public hkpShapeContainerD5E0
             m_pContainedShape->removeReference();
     }
 };
-// InitHkClass_hkViscousSurfaceModifierConstraintAtom_2 - loads a Havok packfile/tagfile from a stream and dispatches
+// InitHkClass_hkViscousSurfaceModifierConstraintAtom_8 - loads a Havok packfile/tagfile from a stream and dispatches
 // on the format that was detected in it.
 extern void* DAT_01269b70;
 struct Hk48fc0_Bool
@@ -863,7 +863,7 @@ struct Hk48fc0_Data
     void* __thiscall ForwardToReceiver(Hk48fc0_Contents* pOut);
 };
 void* __cdecl hkDataObjectUtil_toObjectWithRegistry(void* pData, void* pAllocator, void* pLoader);
-int __cdecl InitHkClass_hkStorageMeshShape_2(void* pObj, void* pArg1, void* pArg2, void* pArg3);
+int __cdecl InitHkClass_hkStorageMeshShape_8(void* pObj, void* pArg1, void* pArg2, void* pArg3);
 void __cdecl FUN_00dc5d50(void* pArg1, void* pArg2, void* pArg3);
 static int Hk48fc0_ReadTagfile(Hk48fc0_Data* pObj, void* pError, void* pStream, void* pAllocator)
 {
@@ -871,7 +871,7 @@ static int Hk48fc0_ReadTagfile(Hk48fc0_Data* pObj, void* pError, void* pStream, 
     FUN_00dc5d50(&kBuf, &pStream, pObj);
     if (pError)
     {
-        if (InitHkClass_hkStorageMeshShape_2(pObj, pError, DAT_01269b70, pAllocator) == 0)
+        if (InitHkClass_hkStorageMeshShape_8(pObj, pError, DAT_01269b70, pAllocator) == 0)
         {
             return 1;
         }
@@ -889,7 +889,7 @@ static void* Hk48fc0_LoadPackfile(void* pAllocator, void* pStream, Hk48fc0_Forma
     FUN_00dc5d50(pAllocator, &pStream, &pFormat);
     return hkDataObjectUtil_toObjectWithRegistry(&pError, &pLoader, 0);
 }
-void* __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_2(void* pStream, void* pError, void* pAllocator, void* pLoader);
+void* __cdecl InitHkClass_hkViscousSurfaceModifierConstraintAtom_8(void* pStream, void* pError, void* pAllocator, void* pLoader);
 struct d20base
 {
     int f0;
@@ -2480,7 +2480,7 @@ public:
     virtual hkB isEnabled(int id);
 };
 extern ErrIface* DAT_010f3364;
-struct SearchIface { int hkArray_insertAt(int flags, int* data, int size); };
+struct SearchIface { int hkArray_insertAt_2(int flags, int* data, int size); };
 }
 static __forceinline f3m_009e24a0::ErrIface& NativeError() { return *f3m_009e24a0::DAT_010f3364; }
 static __forceinline bool BoolValue(f3m_009e24a0::hkB value) { return value; }
@@ -2566,7 +2566,7 @@ void* __cdecl hkpMoppUtility_buildCodeInternal(void* arg0, void* arg1, Arg2Struc
     f3m_009e24a0::SearchIface* s3 = reinterpret_cast<f3m_009e24a0::SearchIface*>(arg3);
     if (s3 != 0)
     {
-        s3->hkArray_insertAt(0, struct4c.m_arr1_data, struct4c.m_arr1_size);
+        s3->hkArray_insertAt_2(0, struct4c.m_arr1_data, struct4c.m_arr1_size);
     }
 
     NativeStackArena* releaseArena = CurrentStackArena();

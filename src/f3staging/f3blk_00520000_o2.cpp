@@ -3143,11 +3143,11 @@ class Sub58_b9960 {
 public:
     void** m_vtbl;
     PixelDataRef* m_refs;
-    void* NiTArray_ScalarDeletingDestructor(int flags);
+    void* NiTArray_ScalarDeletingDestructor_9(int flags);
 };
 
 // pdb: NiTArray<NiPointer<NiTexture>,NiTNewInterface<NiPointer<NiTexture> > >::`scalar deleting destructor' | TESScriptFunctions.obj | fnv360_0822_retail, vtable, medium
-void* Sub58_b9960::NiTArray_ScalarDeletingDestructor(int flags)
+void* Sub58_b9960::NiTArray_ScalarDeletingDestructor_9(int flags)
 {
     m_vtbl = DAT_00dd8fb0;
     delete[] m_refs;
@@ -6983,9 +6983,9 @@ struct CodexBufferClearC {
     void* data;
     unsigned size;
     unsigned capacity;
-    void BSSimpleArray_Destructor();
+    void BSSimpleArray_Destructor_8();
 };
-void CodexBufferClearC::BSSimpleArray_Destructor() {
+void CodexBufferClearC::BSSimpleArray_Destructor_8() {
     vtable = DAT_00dd900c;
     if (data) {
         DAT_00dd9014(data);
@@ -7024,9 +7024,9 @@ extern int DAT_00dd8fd0;
 namespace f3m_0053a200 {
 extern void (__stdcall *DAT_00dd8fd8)(void*);
 struct Heap53a200 { void MemoryManager_Deallocate(void*); };
-struct Owner53a200 { void* unk00; void* unk04; int unk08; int unk0C; Owner53a200* BSSimpleArray_ScalarDeletingDestructor(unsigned); };
+struct Owner53a200 { void* unk00; void* unk04; int unk08; int unk0C; Owner53a200* BSSimpleArray_ScalarDeletingDestructor_7(unsigned); };
 // pdb: BSSimpleArray<TESObjectREFR *,1024>::`scalar deleting destructor' | TESScriptFunctions.obj | fnv360_0822_retail, vtable, medium
-Owner53a200* Owner53a200::BSSimpleArray_ScalarDeletingDestructor(unsigned flags) {
+Owner53a200* Owner53a200::BSSimpleArray_ScalarDeletingDestructor_7(unsigned flags) {
  unk00=&DAT_00dd8fd0;
  if(unk04) { DAT_00dd8fd8(unk04); unk04=0; unk0C=0; unk08=0; }
  if(flags&1) ((Heap53a200*)&DAT_01090a78)->MemoryManager_Deallocate(this);
@@ -11771,9 +11771,9 @@ namespace f3m_0053a2f0 {
 namespace Match53a2 {
 extern const char DAT_00dd900c[];extern void (__stdcall *DAT_00dd9014)(void*);
 struct Pool53a2 {void MemoryManager_Deallocate(void*);};extern Pool53a2 DAT_01090a78;
-struct Owner53a2 {const void* unk00;void* unk04;int unk08,unk0C;Owner53a2* BSSimpleArray_ScalarDeletingDestructor_4(unsigned);};
+struct Owner53a2 {const void* unk00;void* unk04;int unk08,unk0C;Owner53a2* BSSimpleArray_ScalarDeletingDestructor_10(unsigned);};
 // pdb: BSSimpleArray<TESNPC *,1024>::`scalar deleting destructor' | TESScriptFunctions.obj | fnv360_0822_retail, vtable, medium
-Owner53a2* Owner53a2::BSSimpleArray_ScalarDeletingDestructor_4(unsigned flags){unk00=DAT_00dd900c;if(unk04){DAT_00dd9014(unk04);unk04=0;unk0C=0;unk08=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Owner53a2* Owner53a2::BSSimpleArray_ScalarDeletingDestructor_10(unsigned flags){unk00=DAT_00dd900c;if(unk04){DAT_00dd9014(unk04);unk04=0;unk0C=0;unk08=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 
 }
 }   // namespace f3m_0053a2f0
@@ -13333,9 +13333,9 @@ extern void* DAT_00dd8ff8[];
 namespace f3m_0053a2a0 {
 extern void (__stdcall* DAT_00dd9000)(void*);
 struct ArrayFreeHeap {void MemoryManager_Deallocate(void*);};
-struct DeletingArray {void** table;void* data;unsigned size,capacity;DeletingArray* BSSimpleArray_ScalarDeletingDestructor_3(unsigned);};
+struct DeletingArray {void** table;void* data;unsigned size,capacity;DeletingArray* BSSimpleArray_ScalarDeletingDestructor_9(unsigned);};
 // pdb: BSSimpleArray<Tile::Value *,8>::`scalar deleting destructor' | Interface.obj | fnv360_0822_retail, vtable, medium
-DeletingArray* DeletingArray::BSSimpleArray_ScalarDeletingDestructor_3(unsigned flags) {
+DeletingArray* DeletingArray::BSSimpleArray_ScalarDeletingDestructor_9(unsigned flags) {
  void* storage=data;table=DAT_00dd8ff8;
  if(storage) {DAT_00dd9000(storage);data=0;capacity=0;size=0;}
  if(flags&1)reinterpret_cast<ArrayFreeHeap*>(&DAT_01090a78)->MemoryManager_Deallocate(this);
@@ -22994,7 +22994,7 @@ struct FloatOption {
     unsigned int type00;
     float value04;
     const char* name08;
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 extern FloatOption DAT_0108cc08;
 extern __declspec(thread) bool DAT_0117c250;
@@ -23123,11 +23123,11 @@ bool __cdecl Script_ToggleCombatDebugFunction(void* paramInfo,void* scriptData,v
         if (DAT_0117c250)
             FUN_006195d0("Combat Debug Text color changed to %s",*DAT_0108cbd0.FUN_00405070()?"Dark":"Light");
     } else if (!_stricmp(option,"size")) {
-        DAT_0108cc08.value04=static_cast<float>(*DAT_0108cc08.CombatController_SetActualMoveMode()-static_cast<double>(0.1f));
-        if (*DAT_0108cc08.CombatController_SetActualMoveMode()<=static_cast<double>(0.05f))
+        DAT_0108cc08.value04=static_cast<float>(*DAT_0108cc08.Setting_GetFloat()-static_cast<double>(0.1f));
+        if (*DAT_0108cc08.Setting_GetFloat()<=static_cast<double>(0.05f))
             DAT_0108cc08.value04=1.0f;
         if (DAT_0117c250)
-            FUN_006195d0("Combat Debug Text size changed to %.2f",*DAT_0108cc08.CombatController_SetActualMoveMode());
+            FUN_006195d0("Combat Debug Text size changed to %.2f",*DAT_0108cc08.Setting_GetFloat());
     } else if (!_stricmp(option,"unreach") || !_stricmp(option,"unreachable")) {
         DAT_0108c6a8.value04=!*DAT_0108c6a8.FUN_00405070();
         if (DAT_0117c250)
@@ -23479,7 +23479,7 @@ struct SsArr1428 {
  unsigned int capacity;
 };
 // pdb: BSSimpleArray<NavMeshInfo const *,1024>::`scalar deleting destructor' | TESScriptFunctions.obj | fnv360_0822_retail, vtable, medium
-SsArr1428* __fastcall BSSimpleArray_ScalarDeletingDestructor_2(SsArr1428* object, int, unsigned int flags) {
+SsArr1428* __fastcall BSSimpleArray_ScalarDeletingDestructor_8(SsArr1428* object, int, unsigned int flags) {
  object->SsArr1428::~SsArr1428();
  if (flags & 1) task1428::DAT_01090a78.MemoryManager_Deallocate(object);
  return object;
@@ -34852,7 +34852,7 @@ virtual void unknown040();
 virtual void unknown044();
 virtual void MarkModified(unsigned);unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;Race* race;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;Matrix* morph;
 int FUN_0054a930();Matrix* FUN_00554cb0();Race* GetRaceData(){return race;}Matrix* GetMorphData(){return morph;}void SetMorphData(Matrix* p){morph=p;}};
-struct FaceArray {virtual ~FaceArray(){Clear();} __forceinline void Clear(){if(data){BSSimpleArray__Deallocate(data);data=0;capacity=0;size=0;}}virtual void* BSSimpleArray__Allocate(unsigned);virtual void BSSimpleArray__Deallocate(void*);NPC** data;unsigned size,capacity;FaceArray():data(0),size(0),capacity(0){}NPC*& GetAt(unsigned i){return data[i];}};
+struct FaceArray {virtual ~FaceArray(){Clear();} __forceinline void Clear(){if(data){BSSimpleArray__Deallocate(data);data=0;capacity=0;size=0;}}virtual void* BSSimpleArray__Allocate_8(unsigned);virtual void BSSimpleArray__Deallocate(void*);NPC** data;unsigned size,capacity;FaceArray():data(0),size(0),capacity(0){}NPC*& GetAt(unsigned i){return data[i];}};
 struct Reference {virtual void unknown000();
 virtual void unknown004();
 virtual void unknown008();
@@ -36079,7 +36079,7 @@ struct Setting53e6e0 {
     int unk04;
     const char* name;
     int* FUN_004241e0();
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
     bool* FUN_00405070();
 };
 
@@ -36114,7 +36114,7 @@ bool __cdecl Script_GetINISettingFunction(void* a, void* b, void* c, void* d, vo
         FUN_006195d0("INISetting %s >> %i", name, *setting->FUN_004241e0());
         break;
     case 5:
-        FUN_006195d0("INISetting %s >> %.2f", name, *setting->CombatController_SetActualMoveMode());
+        FUN_006195d0("INISetting %s >> %.2f", name, *setting->Setting_GetFloat());
         break;
     case 6:
         FUN_006195d0("INISetting %s >> '%s'", name, *(const char**)setting->FUN_004241e0());
@@ -46769,7 +46769,7 @@ struct Setting {
     char* name;
     int GetType() const { return Setting_GetType(name); }
     const char* GetName() const { return this ? name : 0; }
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
     int* FUN_004241e0();
 };
 struct SettingMap { bool FUN_00bea7b0(const char* name, Setting*& out); };
@@ -46804,7 +46804,7 @@ bool __cdecl Script_GetGameSettingFunction(ParamInfo* paramInfo, void* scriptDat
         case 5:
             *result = found->value.f;
             if (IsConsoleMode())
-                FUN_006195d0("GameSetting %s >> %.2f", found->GetName(), *found->CombatController_SetActualMoveMode());
+                FUN_006195d0("GameSetting %s >> %.2f", found->GetName(), *found->Setting_GetFloat());
             break;
         case 6:
             if (IsConsoleMode())
@@ -48521,7 +48521,7 @@ struct Setting {
     const char* name;
     bool* FUN_00405070();
     int* FUN_004241e0();
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
     void Setting_OperatorAssign(const char* text);
 };
 int __cdecl Setting_GetType(const char* name);
@@ -48571,7 +48571,7 @@ bool __cdecl Script_SetINISettingFunction(void* paramInfo, void* scriptData, voi
         tmp.f = (float)atof(text);
         setting->value.f = tmp.f;
         if (IsConsoleOutput())
-            FUN_006195d0("INISetting %s >> %.2f", name, *setting->CombatController_SetActualMoveMode());
+            FUN_006195d0("INISetting %s >> %.2f", name, *setting->Setting_GetFloat());
         break;
     }
     case 6:
@@ -50388,8 +50388,8 @@ struct Buf52 {
     unsigned size;
     unsigned capacity;
     Buf52() : vtable(DAT_00dd900c), data(0), size(0), capacity(0) {}
-    void BSSimpleArray_Destructor();
-    ~Buf52() { BSSimpleArray_Destructor(); }
+    void BSSimpleArray_Destructor_8();
+    ~Buf52() { BSSimpleArray_Destructor_8(); }
 };
 
 struct QStr52 {
@@ -56122,7 +56122,7 @@ struct QSetting53f1a0 {
     int GetType() const { return Setting_GetType(name); }
     const char* GetName() const { return name; }
     void Setting_OperatorAssign(const char* str);
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
     int* FUN_004241e0();
 };
 
@@ -56154,7 +56154,7 @@ bool __cdecl Script_SetGameSettingFunction(ParamInfo* paramInfo, void* scriptDat
             setting->value.f = found.f;
             if (DAT_0117c250) {
                 const char* n = setting->name;
-                FUN_006195d0(DAT_00dd97a4, n, *setting->CombatController_SetActualMoveMode());
+                FUN_006195d0(DAT_00dd97a4, n, *setting->Setting_GetFloat());
             }
             break;
         case 3:

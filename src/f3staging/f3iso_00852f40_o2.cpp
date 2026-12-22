@@ -18,16 +18,16 @@ struct StrArr
     unsigned short m_usReserved;
     unsigned short m_usGrowBy;
 
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 struct Obj
 {
     void NiTriShapeData_GetViewerStrings(StrArr*);
 };
-char* __cdecl NiGetViewerString_3(void*);
-char* __cdecl NiGetViewerString_4(char const*, unsigned short);
-char* __cdecl NiGetViewerString_6(char const*, void*);
+char* __cdecl FUN_00847b50(void*);
+char* __cdecl NiGetViewerString_7(char const*, unsigned short);
+char* __cdecl NiGetViewerString_11(char const*, void*);
 
 struct ScreenElementsData : Obj {
     unsigned char geometry[0x58];
@@ -41,8 +41,8 @@ inline void AddViewerString(StrArr* strings, char* value)
 {
     unsigned int index = strings->m_usSize;
     if (index >= strings->m_usCapacity)
-        strings->NiTArray_SetSize_4(index + strings->m_usGrowBy);
-    strings->NiTArray_SetAt_5(index, value);
+        strings->NiTArray_SetSize(index + strings->m_usGrowBy);
+    strings->NiTArray_SetAt_4(index, value);
 }
 }
 
@@ -54,25 +54,25 @@ void ScreenElementsData::NiScreenElementsData_GetViewerStrings(void* pkStrings)
 
     NiTriShapeData_GetViewerStrings(strings);
 
-    AddViewerString(strings, NiGetViewerString_3(DAT_0109053c));
+    AddViewerString(strings, FUN_00847b50(DAT_0109053c));
 
-    AddViewerString(strings, NiGetViewerString_6("m_akPolygon", this->m_akPolygon));
+    AddViewerString(strings, NiGetViewerString_11("m_akPolygon", this->m_akPolygon));
 
-    AddViewerString(strings, NiGetViewerString_6("m_ausPIndexer", this->m_ausPIndexer));
+    AddViewerString(strings, NiGetViewerString_11("m_ausPIndexer", this->m_ausPIndexer));
 
-    AddViewerString(strings, NiGetViewerString_4("m_usMaxPQuantity", this->m_usMaxPQuantity));
+    AddViewerString(strings, NiGetViewerString_7("m_usMaxPQuantity", this->m_usMaxPQuantity));
 
-    AddViewerString(strings, NiGetViewerString_4("m_usPGrowBy", this->m_usPGrowBy));
+    AddViewerString(strings, NiGetViewerString_7("m_usPGrowBy", this->m_usPGrowBy));
 
-    AddViewerString(strings, NiGetViewerString_4("m_usPQuantity", this->m_usPQuantity));
+    AddViewerString(strings, NiGetViewerString_7("m_usPQuantity", this->m_usPQuantity));
 
-    AddViewerString(strings, NiGetViewerString_4("m_usMaxVQuantity", this->m_usMaxVQuantity));
+    AddViewerString(strings, NiGetViewerString_7("m_usMaxVQuantity", this->m_usMaxVQuantity));
 
-    AddViewerString(strings, NiGetViewerString_4("m_usVGrowBy", this->m_usVGrowBy));
+    AddViewerString(strings, NiGetViewerString_7("m_usVGrowBy", this->m_usVGrowBy));
 
-    AddViewerString(strings, NiGetViewerString_4("m_usMaxIQuantity", this->m_usMaxIQuantity));
+    AddViewerString(strings, NiGetViewerString_7("m_usMaxIQuantity", this->m_usMaxIQuantity));
 
-    AddViewerString(strings, NiGetViewerString_4("m_usIGrowBy", this->m_usIGrowBy));
+    AddViewerString(strings, NiGetViewerString_7("m_usIGrowBy", this->m_usIGrowBy));
 }
 
 }

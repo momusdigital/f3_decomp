@@ -27,7 +27,7 @@ struct BaseCls
     void NiBSplineTransformInterpolator_GetViewerStrings(StrArr*);
 };
 extern char* g_011f5b48;
-char* NiGetViewerString_4(char*);
+char* _FUN_00a7d330(char*);
 struct MyTarg : BaseCls
 {
     void NiBSplineCompTransformInterpolator_GetViewerStrings(StrArr*);
@@ -39,7 +39,7 @@ struct MyTarg : BaseCls
 void MyTarg::NiBSplineCompTransformInterpolator_GetViewerStrings(StrArr* pkStrings)
 {
     NiBSplineTransformInterpolator_GetViewerStrings(pkStrings);
-    char* tmp = NiGetViewerString_4(g_011f5b48);
+    char* tmp = _FUN_00a7d330(g_011f5b48);
     unsigned int sz = pkStrings->sa;
     if (sz >= pkStrings->s8)
         pkStrings->SetSize(pkStrings->se + sz);

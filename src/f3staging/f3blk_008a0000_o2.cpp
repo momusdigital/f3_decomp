@@ -63,13 +63,13 @@ struct StrArr
     unsigned short unk0c;
     unsigned short m_uiGrowSize;
 
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 
 
-char* __cdecl NiGetViewerString_3(char*);
-char* __cdecl NiGetViewerString_9(char const*, unsigned int);
+char* __cdecl FUN_00847b50(char*);
+char* __cdecl FUN_00847d80(char const*, unsigned int);
 
 struct FUN_00a457d0_shell
 {
@@ -96,35 +96,35 @@ void FUN_00a457d0_shell::NiUVData_GetViewerStrings(StrArr* apViewerStrings)
 
     NiObject_GetViewerStrings(apViewerStrings);
 
-    pString = NiGetViewerString_3(const_cast<char*>(static_cast<const char*>(DAT_01092750)));
+    pString = FUN_00847b50(const_cast<char*>(static_cast<const char*>(DAT_01092750)));
     nIndex = apViewerStrings->m_uiSize;
     if (nIndex >= apViewerStrings->m_uiCapacity)
-        apViewerStrings->NiTArray_SetSize_4(apViewerStrings->m_uiGrowSize + nIndex);
-    apViewerStrings->NiTArray_SetAt_5(nIndex, pString);
+        apViewerStrings->NiTArray_SetSize(apViewerStrings->m_uiGrowSize + nIndex);
+    apViewerStrings->NiTArray_SetAt_4(nIndex, pString);
 
-    pString = NiGetViewerString_9("m_uiNumUOffsetKeys", m_uiNumUOffsetKeys);
+    pString = FUN_00847d80("m_uiNumUOffsetKeys", m_uiNumUOffsetKeys);
     nIndex = apViewerStrings->m_uiSize;
     if (nIndex >= apViewerStrings->m_uiCapacity)
-        apViewerStrings->NiTArray_SetSize_4(apViewerStrings->m_uiGrowSize + nIndex);
-    apViewerStrings->NiTArray_SetAt_5(nIndex, pString);
+        apViewerStrings->NiTArray_SetSize(apViewerStrings->m_uiGrowSize + nIndex);
+    apViewerStrings->NiTArray_SetAt_4(nIndex, pString);
 
-    pString = NiGetViewerString_9("m_uiNumUTilingKeys", m_uiNumUTilingKeys);
+    pString = FUN_00847d80("m_uiNumUTilingKeys", m_uiNumUTilingKeys);
     nIndex = apViewerStrings->m_uiSize;
     if (nIndex >= apViewerStrings->m_uiCapacity)
-        apViewerStrings->NiTArray_SetSize_4(apViewerStrings->m_uiGrowSize + nIndex);
-    apViewerStrings->NiTArray_SetAt_5(nIndex, pString);
+        apViewerStrings->NiTArray_SetSize(apViewerStrings->m_uiGrowSize + nIndex);
+    apViewerStrings->NiTArray_SetAt_4(nIndex, pString);
 
-    pString = NiGetViewerString_9("m_uiNumVOffsetKeys", m_uiNumVOffsetKeys);
+    pString = FUN_00847d80("m_uiNumVOffsetKeys", m_uiNumVOffsetKeys);
     nIndex = apViewerStrings->m_uiSize;
     if (nIndex >= apViewerStrings->m_uiCapacity)
-        apViewerStrings->NiTArray_SetSize_4(apViewerStrings->m_uiGrowSize + nIndex);
-    apViewerStrings->NiTArray_SetAt_5(nIndex, pString);
+        apViewerStrings->NiTArray_SetSize(apViewerStrings->m_uiGrowSize + nIndex);
+    apViewerStrings->NiTArray_SetAt_4(nIndex, pString);
 
-    pString = NiGetViewerString_9("m_uiNumVTilingKeys", m_uiNumVTilingKeys);
+    pString = FUN_00847d80("m_uiNumVTilingKeys", m_uiNumVTilingKeys);
     nIndex = apViewerStrings->m_uiSize;
     if (nIndex >= apViewerStrings->m_uiCapacity)
-        apViewerStrings->NiTArray_SetSize_4(apViewerStrings->m_uiGrowSize + nIndex);
-    apViewerStrings->NiTArray_SetAt_5(nIndex, pString);
+        apViewerStrings->NiTArray_SetSize(apViewerStrings->m_uiGrowSize + nIndex);
+    apViewerStrings->NiTArray_SetAt_4(nIndex, pString);
 }
 
 }
@@ -154,10 +154,10 @@ void __cdecl NiSystemSDM_Shutdown() { using namespace f3m_008a0830; if (DAT_0109
 
 // @f3 0x008a86b0
 namespace f3m_008a86b0 {
-int __cdecl NiStricmp(int a, int b);
+int __cdecl NiStricmp_2(int a, int b);
 // pdb: NiTStringTemplateMap<NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >,NiPointer<BSFaceGenModelMap::Entry> >::IsKeysEqual | BSFaceGenManager.obj | fnv360_0822_retail, vtable, high
 // pdb params: pcKey1, pcKey2
-int __stdcall NiTStringTemplateMap_IsKeysEqual(int a, int b) { return NiStricmp(a, b) == 0; }
+int __stdcall NiTStringTemplateMap_IsKeysEqual(int a, int b) { return NiStricmp_2(a, b) == 0; }
 }   // namespace f3m_008a86b0
 
 // @f3 0x008a8440
@@ -179,15 +179,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void FUN_008d13b0(NameArray*);
     void FUN_008bf080(NameArray*);
@@ -196,7 +196,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_008bf080(NameArray* names) {
     FUN_008d13b0(names);
-    void* value=NiGetViewerString_3(DAT_01092748);
+    void* value=FUN_00847b50(DAT_01092748);
     names->Append(value);
 }
 }
@@ -214,15 +214,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void NiBlendInterpolator_GetViewerStrings(NameArray*);
     void FUN_008bb3b0(NameArray*);
@@ -231,7 +231,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_008bb3b0(NameArray* names) {
     NiBlendInterpolator_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_010926b4);
+    void* value=FUN_00847b50(DAT_010926b4);
     names->Append(value);
 }
 }
@@ -249,15 +249,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void NiKeyBasedInterpolator_GetViewerStrings(NameArray*);
     void FUN_008b96b0(NameArray*);
@@ -266,7 +266,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_008b96b0(NameArray* names) {
     NiKeyBasedInterpolator_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_01092698);
+    void* value=FUN_00847b50(DAT_01092698);
     names->Append(value);
 }
 }
@@ -284,15 +284,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void NiInterpolator_GetViewerStrings(NameArray*);
     void NiKeyBasedInterpolator_GetViewerStrings(NameArray*);
@@ -301,7 +301,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::NiKeyBasedInterpolator_GetViewerStrings(NameArray* names) {
     NiInterpolator_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_01091f98);
+    void* value=FUN_00847b50(DAT_01091f98);
     names->Append(value);
 }
 }
@@ -319,15 +319,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void FUN_008d1230(NameArray*);
     void FUN_008bd0d0(NameArray*);
@@ -336,7 +336,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_008bd0d0(NameArray* names) {
     FUN_008d1230(names);
-    void* value=NiGetViewerString_3(DAT_01092708);
+    void* value=FUN_00847b50(DAT_01092708);
     names->Append(value);
 }
 }
@@ -354,15 +354,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void NiSingleInterpController_GetViewerStrings(NameArray*);
     void FUN_008b0870(NameArray*);
@@ -371,7 +371,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_008b0870(NameArray* names) {
     NiSingleInterpController_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_01091f44);
+    void* value=FUN_00847b50(DAT_01091f44);
     names->Append(value);
 }
 }
@@ -409,14 +409,14 @@ class FUN_00a32940_cls
     unsigned short unk08;
     unsigned short m_0a;
     unsigned short m_0c;
-    void NiTArray_SetAt(unsigned int idx, NiRefStubB5652** a2);
+    void NiTArray_SetAt_9(unsigned int idx, NiRefStubB5652** a2);
 };
 
 // Stores a NiRefStubB5652 pointer at index idx in m_04, updating m_0a, m_0c and reference counts as needed.
 // @fnv 0x00a32940
 // pdb: NiTArray<NiPointer<NiInterpController>,NiTNewInterface<NiPointer<NiInterpController> > >::SetAt | NiControllerSequence.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: uiIndex, element
-void FUN_00a32940_cls::NiTArray_SetAt(unsigned int uiIndex, NiRefStubB5652** apNewStub)
+void FUN_00a32940_cls::NiTArray_SetAt_9(unsigned int uiIndex, NiRefStubB5652** apNewStub)
 {
     static StaticKeyB5652 key(0);
     if (uiIndex >= m_0a)
@@ -482,16 +482,16 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
-void* NiGetViewerString_4(const char*,unsigned short);
+void* FUN_00847b50(const char*);
+void* NiGetViewerString_7(const char*,unsigned short);
 struct Object {
     unsigned int unk00;
     unsigned int unk04;
@@ -516,9 +516,9 @@ struct Object {
 // pdb params: pkStrings
 void Object::NiMultiTargetTransformController_GetViewerStrings(NameArray* names) {
     NiInterpController_GetViewerStrings(names);
-    void* handle=NiGetViewerString_3(DAT_01091f0c);
+    void* handle=FUN_00847b50(DAT_01091f0c);
     names->Append(handle);
-    handle=NiGetViewerString_4(DAT_00e2cfa4,value);
+    handle=NiGetViewerString_7(DAT_00e2cfa4,value);
     names->Append(handle);
 }
 }
@@ -538,11 +538,11 @@ struct Table {
  Node** m_ppkHashTable;
  unsigned int unk0c;
  unsigned char m_bOwnsNodes;
- void NiTStringTemplateMap_Destructor_2();
+ void NiTStringTemplateMap_Destructor_11();
 };
 // @fnv 0x00a2e460
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,NiControllerSequence *>,NiControllerSequence *>::~NiTStringTemplateMap<NiTPointerMap<char const *,NiControllerSequence *>,NiControllerSequence *> | NiControllerManager.obj | fnv360_0721_beta, call_seq, low, conflict (skyrim: BSTScatterTableBase<struct BSTScatterTableTraits<class BSFixedStringCI,class NiControllerSequence *,struct BSTScatterTableDefaultKVStorage,struct BSTScatterTableDefaultHashPolicy<class BSFixedStringCI>,struct BSTScatterTableHeapAllocator<struct BSTScatterTableEntry<class BSFixedStringCI,class NiControllerSequence *,struct BSTScatterTableDefaultKVStorage> >,8> >::~BSTScatterTableBase<struct BSTScatterTableTraits<class BSFixedStringCI,class NiControllerSequence *,struct BSTScatterTableDefaultKVStorage,struct BSTScatterTableDefaultHashPolicy<class BSFixedStringCI>,struct BSTScatterTableHeapAllocator<struct BSTScatterTableEntry<class BSFixedStringCI,class NiControllerSequence *,struct BSTScatterTableDefaultKVStorage> >,8> >)
-void Table::NiTStringTemplateMap_Destructor_2()
+void Table::NiTStringTemplateMap_Destructor_11()
 {
     m_ppVirtualMethodTable = &DAT_00e2cdac;
     if (m_bOwnsNodes != 0)

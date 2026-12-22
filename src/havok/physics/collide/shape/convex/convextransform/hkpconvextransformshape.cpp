@@ -59,7 +59,7 @@ struct Shape_00d5d800
 
 struct Xf_00d5d800 : hkTransform
 {
-    void hkTransform_setMul(const hkTransform& a, const hkTransform& b);
+    void hkTransform_setMul_2(const hkTransform& a, const hkTransform& b);
 };
 
 struct Cls_00d5d800
@@ -76,14 +76,14 @@ struct Cls_00d5d800
     void GetAabb(const hkTransform& t, float tol, Aabb_00d5d800& out);
 };
 
-// Combines t and m_kMotionTransform via hkTransform_setMul and calls the contained shape's getAabb with the result, tol and out.
+// Combines t and m_kMotionTransform via hkTransform_setMul_2 and calls the contained shape's getAabb with the result, tol and out.
 // @fnv 0x00d5d800
 // pdb: hkpConvexTransformShape::getAabbImpl | hkpConvexTransformShape.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: localToWorld, tolerance, out
 void Cls_00d5d800::GetAabb(const hkTransform& t, float tol, Aabb_00d5d800& out)
 {
     __declspec(align(16)) Xf_00d5d800 tmp;
-    tmp.hkTransform_setMul(t, m_kMotionTransform);
+    tmp.hkTransform_setMul_2(t, m_kMotionTransform);
     reinterpret_cast<Shape_00d5d800*>(m_pContainedShape)->getAabb(tmp, tol, out);
 }
 
@@ -342,7 +342,7 @@ class hkpConvexTransformShapeSpheres : public hkpConvexTransformShape
     {
         return (const hkpConvexShapeSpheres*)m_pContainedShape.m_pContainedShape;
     }
-    const hkSphereq* InitHkClass_hk2dAngConstraintAtom_7(hkSphereq* sphereBuffer) const;
+    const hkSphereq* InitHkClass_hk2dAngConstraintAtom_13(hkSphereq* sphereBuffer) const;
 };
 
 extern "C"

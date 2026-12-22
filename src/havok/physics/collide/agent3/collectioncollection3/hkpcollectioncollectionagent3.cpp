@@ -120,9 +120,9 @@ void __cdecl hkBvTreeAgent3_calcStatistics(void* a, void* b, void* c, void* d)
     obj->m7();
 }
 
-extern "C" void __cdecl hkAgentNmMachine_UpdateShapeCollectionFilter(void*, void*);
+extern "C" void __cdecl hkAgentNmMachine_UpdateShapeCollectionFilter_2(void*, void*);
 
-// Fills a Local struct with a3 through a7 and the m10() results of the objects at a3 and a4, then calls hkAgentNmMachine_UpdateShapeCollectionFilter with a2 and the struct.
+// Fills a Local struct with a3 through a7 and the m10() results of the objects at a3 and a4, then calls hkAgentNmMachine_UpdateShapeCollectionFilter_2 with a2 and the struct.
 // @f3 0x009ce320
 struct Obj6 {
     virtual void* m00();
@@ -135,7 +135,7 @@ struct Obj6 {
 struct Local7 {
     void* f0; void* f1; void* f2; void* f3; void* f4; void* f5; void* f6; void* f7;
 };
-extern "C" void __cdecl hkAgentNmMachine_UpdateShapeCollectionFilter(void*, void*);
+extern "C" void __cdecl hkAgentNmMachine_UpdateShapeCollectionFilter_2(void*, void*);
 // pdb: hkpCollectionCollectionAgent3::updateFilter | hkpCollectionCollectionAgent3.obj | tesv_win, caller_sim, low
 void __cdecl FUN_00d34db0(void* apUnused, void* a2, void* apFirstObj, void* apSecondObj, void* a5, void* a6, void* a7)
 {
@@ -151,7 +151,7 @@ void __cdecl FUN_00d34db0(void* apUnused, void* a2, void* apFirstObj, void* apSe
     s.f2 = ((Obj6*)pFirstObj)->m14();
     s.f3 = ((Obj6*)pSecondObj)->m14();
 
-    hkAgentNmMachine_UpdateShapeCollectionFilter(a2, &s);
+    hkAgentNmMachine_UpdateShapeCollectionFilter_2(a2, &s);
 }
 
 
@@ -305,7 +305,7 @@ struct hkAabbUint32Less
     unsigned char m_unused;
 };
 
-void __cdecl hkAlgorithm_quickSortRecursive(hkAabbUint32Key* arr, int iStart, int iEnd, hkAabbUint32Less cmp);
+void __cdecl hkAlgorithm_quickSortRecursive_8(hkAabbUint32Key* arr, int iStart, int iEnd, hkAabbUint32Less cmp);
 
 typedef unsigned int hkUint32;
 
@@ -356,7 +356,7 @@ __forceinline void hkSwap(T& x, T& y)
 // @fnv 0x00d36360
 // pdb: hkAlgorithm::quickSortRecursive<hk1AxisSweep::AabbInt,hkAlgorithm::less<hk1AxisSweep::AabbInt> > | hkpCollectionCollectionAgent3.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: pArr, d, h, cmpLess
-void __cdecl hkAlgorithm_quickSortRecursive(SortEntry* pArr, int aiLow, int aiHigh, SortEntryLess cmpLess)
+void __cdecl hkAlgorithm_quickSortRecursive_8(SortEntry* pArr, int aiLow, int aiHigh, SortEntryLess cmpLess)
 {
     int i, j;
     SortEntry strPivot;
@@ -378,6 +378,6 @@ begin:
             i++;
         }
     } while (i <= j);
-    if (aiLow < j) hkAlgorithm_quickSortRecursive(pArr, aiLow, j, cmpLess);
+    if (aiLow < j) hkAlgorithm_quickSortRecursive_8(pArr, aiLow, j, cmpLess);
     if (i < aiHigh) { aiLow = i; goto begin; }
 }

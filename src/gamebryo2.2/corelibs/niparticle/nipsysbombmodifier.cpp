@@ -124,8 +124,8 @@ namespace fnv_00c2ed00 {
 struct GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610* g_01202790;
 char* __cdecl NiGetViewerString_2(GlobalObjectO2_00a7b610*);
-char* __cdecl FUN_00a7d5e0(const char*, const char*);
-char* __cdecl NiGetViewerString_8(const char*, float);
+char* __cdecl NiGetViewerString_12(const char*, const char*);
+char* __cdecl NiGetViewerString_10(const char*, float);
 
 struct StrArr
 {
@@ -218,12 +218,12 @@ void BombMod::AppendToStrings(StrArr* pkStrings)
     NiPSysModifier_GetViewerStrings(pkStrings);
 
     pkStrings->Add(NiGetViewerString_2(g_01202790));
-    pkStrings->Add(FUN_00a7d5e0("Bomb Object", m_pkBombObject ? m_pkBombObject->m_kName : "None"));
+    pkStrings->Add(NiGetViewerString_12("Bomb Object", m_pkBombObject ? m_pkBombObject->m_kName : "None"));
     pkStrings->Add(m_kBombDirection.NiPoint3_GetViewerString("Bomb Axis"));
-    pkStrings->Add(NiGetViewerString_8("Decay", m_fDistanceDecay));
-    pkStrings->Add(NiGetViewerString_8("DeltaV", m_fDeltaVelocity));
-    pkStrings->Add(FUN_00a7d5e0("Decay Type", GetDecayTypeName(m_eBombDecayType)));
-    pkStrings->Add(FUN_00a7d5e0("Symmetry Type", GetSymmTypeName(m_eSymmetryType)));
+    pkStrings->Add(NiGetViewerString_10("Decay", m_fDistanceDecay));
+    pkStrings->Add(NiGetViewerString_10("DeltaV", m_fDeltaVelocity));
+    pkStrings->Add(NiGetViewerString_12("Decay Type", GetDecayTypeName(m_eBombDecayType)));
+    pkStrings->Add(NiGetViewerString_12("Symmetry Type", GetSymmTypeName(m_eSymmetryType)));
 }
 }  // namespace fnv_00c2ed00
 
@@ -814,7 +814,7 @@ struct ThreeByThreeMatrix
     float m_00, m_01, m_02;
     float m_10, m_11, m_12;
     float m_20, m_21, m_22;
-    BombPoint NiMatrix3_OperatorMultiply_3(const NiPoint3& pt) const;
+    BombPoint NiMatrix3_OperatorMultiply_2(const NiPoint3& pt) const;
 };
 struct NiTransform
 {
@@ -947,7 +947,7 @@ void BombModShell::NiPSysBombModifier_Update(float fTime, NiPSysData* pkData)
         kTargetInv.Multiply(&kBombToTarget, &kBombWorld);
 
         kTargetCenter = kBombToTarget.m_kTranslation;
-        kBombAxis = kBombToTarget.m_kOrientation.NiMatrix3_OperatorMultiply_3(m_kBombDirection);
+        kBombAxis = kBombToTarget.m_kOrientation.NiMatrix3_OperatorMultiply_2(m_kBombDirection);
         kBombAxis.FUN_004a0c10();
     }
 

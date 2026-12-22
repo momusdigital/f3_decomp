@@ -131,8 +131,8 @@ template <class T> struct NiTPrimitiveArray : public StrArr
 extern char const* const g_011f3e6c_arg1;
 
 void __stdcall NiSingleInterpController_GetViewerStrings(StrArr* array);
-void* __cdecl NiGetViewerString_4(void* value);
-char* __cdecl FUN_00a7d5e0(char const* lhs, char const* rhs);
+void* __cdecl _FUN_00a7d330(void* value);
+char* __cdecl NiGetViewerString_12(char const* lhs, char const* rhs);
 
 struct FUN_00a57420_Shell : public NiExtraDataController
 {
@@ -148,7 +148,7 @@ void FUN_00a57420_Shell::NiExtraDataController_GetViewerStrings(NiTPrimitiveArra
 
     NiSingleInterpController_GetViewerStrings(array);
 
-    char* value = static_cast<char*>(NiGetViewerString_4(const_cast<char*>(g_011f3e6c_arg1)));
+    char* value = static_cast<char*>(_FUN_00a7d330(const_cast<char*>(g_011f3e6c_arg1)));
 
     unsigned int index = array->m_usSize;
     if (index >= array->m_usCapacity)
@@ -156,7 +156,7 @@ void FUN_00a57420_Shell::NiExtraDataController_GetViewerStrings(NiTPrimitiveArra
     array->SetAt(index, value);
 
     char const* pcExtraDataName = m_kExtraDataName;
-    value = FUN_00a7d5e0("Extra Data Name", pcExtraDataName);
+    value = NiGetViewerString_12("Extra Data Name", pcExtraDataName);
 
     index = array->m_usSize;
     if (index >= array->m_usCapacity)

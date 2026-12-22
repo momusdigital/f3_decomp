@@ -319,8 +319,8 @@ struct FUN_00a7fa90_obj
     unsigned short m_w0A;
     unsigned short unk0C;
     unsigned short m_w0E;
-    void NiTArray_SetSize_3(unsigned int a);
-    void NiTArray_SetAt(unsigned int a, void** out);
+    void NiTArray_SetSize(unsigned int a);
+    void NiTArray_SetAt_4(unsigned int a, void** out);
 };
 
 struct FUN_00a7fa90_cls
@@ -337,7 +337,7 @@ struct FUN_00a7fa90_cls
 extern unsigned int DAT_011f4ab8;
 extern char str_0109df4c[];
 void* __cdecl NiGetViewerString_2(unsigned int v);
-void* __cdecl NiGetViewerString_7(const char* fmt, void* v);
+void* __cdecl NiGetViewerString_9(const char* fmt, void* v);
 
 // @fnv 0x00a7fa90
 // pdb: NiBinaryExtraData::GetViewerStrings | NiBinaryExtraData.obj | fnv360_0822_retail, vtable, medium
@@ -349,16 +349,16 @@ void FUN_00a7fa90_cls::NiBinaryExtraData_GetViewerStrings(FUN_00a7fa90_obj* pObj
     unsigned int a = pObj->m_w0A;
     if (a >= pObj->m_w08)
     {
-        pObj->NiTArray_SetSize_3(a + pObj->m_w0E);
+        pObj->NiTArray_SetSize(a + pObj->m_w0E);
     }
-    pObj->NiTArray_SetAt(a, &r);
-    r = NiGetViewerString_7(str_0109df4c, m_p10);
+    pObj->NiTArray_SetAt_4(a, &r);
+    r = NiGetViewerString_9(str_0109df4c, m_p10);
     a = pObj->m_w0A;
     if (a >= pObj->m_w08)
     {
-        pObj->NiTArray_SetSize_3(a + pObj->m_w0E);
+        pObj->NiTArray_SetSize(a + pObj->m_w0E);
     }
-    pObj->NiTArray_SetAt(a, &r);
+    pObj->NiTArray_SetAt_4(a, &r);
 }
 
 struct FUN_00cb9c70_cls
@@ -367,12 +367,12 @@ struct FUN_00cb9c70_cls
 };
 struct FUN_00a89ae0_shell
 {
-    bool Character_LoadGame(int);
+    bool Character_LoadGame_2(int);
 };
 // @fnv 0x00a89ae0
 // pdb: Character::LoadGame | Character.obj | fnv360_0822_retail, vtable_prefix, medium
 // pdb params: aiFlags, aiCurrentFlags
-bool FUN_00a89ae0_shell::Character_LoadGame(int a)
+bool FUN_00a89ae0_shell::Character_LoadGame_2(int a)
 {
     return ((FUN_00cb9c70_cls*)this)->Check(a);
 }

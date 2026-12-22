@@ -550,7 +550,7 @@ unsigned unk3c;
 Liquid(S1fc*);
 };
 void bhkWorld_UpdatePosition(Obj*,int,int);
-bool TESObjectREFR_HasAddonFlags(void*);void TESObjectREFR_AddMasterParticleAddonNodes(void*);void PrepareObjectWithNoLightingRecurse(Obj*);void NiTimeController_StartAnimations(Obj*);
+bool TESObjectREFR_HasAddonFlags(void*);void TESObjectREFR_AddMasterParticleAddonNodes(void*);void PrepareObjectWithNoLightingRecurse(Obj*);void NiTimeController_StartAnimations_2(Obj*);
 extern RTTI DAT_01091f04;
 struct Map {__declspec(noalias) bool FUN_00bea7b0(void*,Seq*&);};
 extern FixedStr** DAT_0106e7e4;
@@ -802,7 +802,7 @@ void Explosion::Explosion_Init3D()
                 FUN_00810550(sequence->FUN_00508100());
         }
         else
-            NiTimeController_StartAnimations(obj);
+            NiTimeController_StartAnimations_2(obj);
     }
 }
 

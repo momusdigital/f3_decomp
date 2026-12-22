@@ -762,10 +762,10 @@ void __cdecl FUN_0097ef20(int a, int b, int c) { int r = hkStatisticsCollector_f
 // @f3 0x0097a020
 namespace f3m_0097a020 {
 namespace f3m_0097a020 { extern char DAT_00e7ce98; }
-struct O97a020 { void* vt; unsigned short w4; unsigned short w6; int a8; int ac; int a10; int a14; int a18; unsigned char b1c, b1d; char pad[2]; int a20, a24, a28; O97a020* hkpConstraintInstance_Constructor(unsigned char v); };
+struct O97a020 { void* vt; unsigned short w4; unsigned short w6; int a8; int ac; int a10; int a14; int a18; unsigned char b1c, b1d; char pad[2]; int a20, a24, a28; O97a020* hkpConstraintInstance_Constructor_2(unsigned char v); };
 // pdb: hkpConstraintInstance::hkpConstraintInstance | hkpConstraintInstance.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: priority
-O97a020* O97a020::hkpConstraintInstance_Constructor(unsigned char v) { w6 = 1; vt = &f3m_0097a020::DAT_00e7ce98; a8 = 0; a10 = 0; b1c = v; b1d = 0; a20 = 0; a24 = 0; a28 = 0; return this; }
+O97a020* O97a020::hkpConstraintInstance_Constructor_2(unsigned char v) { w6 = 1; vt = &f3m_0097a020::DAT_00e7ce98; a8 = 0; a10 = 0; b1c = v; b1d = 0; a20 = 0; a24 = 0; a28 = 0; return this; }
 }   // namespace f3m_0097a020
 
 // @f3 0x0097dcc0
@@ -821,7 +821,7 @@ FUN_0097db40::FUN_0097db40(int unused) { ac = 10; }
 // name: medium confidence, the symbol link and a separate reading agree
 extern int DAT_011692cc;
 namespace f3m_0097a5c0 {
-void* __cdecl NiGetViewerString_3(int id);
+void* __cdecl FUN_00847b50(int id);
 struct Arr97a5c0 {
     int vtbl;
     void** data;
@@ -829,18 +829,18 @@ struct Arr97a5c0 {
     unsigned short size;
     unsigned short unk0c;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int newCap);
-    void NiTArray_SetAt_5(unsigned int idx, void** item);
+    void NiTArray_SetSize(unsigned int newCap);
+    void NiTArray_SetAt_4(unsigned int idx, void** item);
 };
 // pdb: bhkVelocityConstraintMotor::GetViewerStrings | bhkVelocityConstraintMotor.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
 void __stdcall bhkVelocityConstraintMotor_GetViewerStrings(Arr97a5c0* arr)
 {
-    void* item = NiGetViewerString_3(DAT_011692cc);
+    void* item = FUN_00847b50(DAT_011692cc);
     unsigned int n = arr->size;
     if (n >= arr->capacity)
-        arr->NiTArray_SetSize_4(arr->growBy + n);
-    arr->NiTArray_SetAt_5(n, &item);
+        arr->NiTArray_SetSize(arr->growBy + n);
+    arr->NiTArray_SetAt_4(n, &item);
 }
 }   // namespace f3m_0097a5c0
 
@@ -928,15 +928,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void bhkShape_GetViewerStrings(NameArray*);
     void FUN_0096ad10(NameArray*);
@@ -945,7 +945,7 @@ struct Object {
 // pdb params: apStrings
 void Object::FUN_0096ad10(NameArray* names) {
     bhkShape_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_011692b4);
+    void* value=FUN_00847b50(DAT_011692b4);
     names->Append(value);
 }
 }
@@ -964,22 +964,22 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void bhkPositionConstraintMotor_GetViewerStrings(NameArray*);
 };
 // pdb: bhkPositionConstraintMotor::GetViewerStrings | bhkPositionConstraintMotor.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
 void Object::bhkPositionConstraintMotor_GetViewerStrings(NameArray* names) {
-    void* handle=NiGetViewerString_3(DAT_011692c4);
+    void* handle=FUN_00847b50(DAT_011692c4);
     names->Append(handle);
 }
 }
@@ -997,22 +997,22 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void bhkSpringDamperConstraintMotor_GetViewerStrings(NameArray*);
 };
 // pdb: bhkSpringDamperConstraintMotor::GetViewerStrings | bhkSpringDamperConstraintMotor.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pkStrings
 void Object::bhkSpringDamperConstraintMotor_GetViewerStrings(NameArray* names) {
-    void* handle=NiGetViewerString_3(DAT_011692d4);
+    void* handle=FUN_00847b50(DAT_011692d4);
     names->Append(handle);
 }
 }
@@ -1385,11 +1385,11 @@ struct Rec963ab0 {
     unsigned short s0, s1, s2, s3;
     int pad08, pad0c;
     n963ab0::Vec v[6];
-    Rec963ab0& hkOstream_OperatorShiftLeft(const Rec963ab0& o);
+    Rec963ab0& hkOstream_OperatorShiftLeft_8(const Rec963ab0& o);
 };
 // pdb: hkOstream::operator<< | hkOStream.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: hkaSkeletonMapperData::ChainMapping::ChainMapping)
 // pdb params: str
-Rec963ab0& Rec963ab0::hkOstream_OperatorShiftLeft(const Rec963ab0& o)
+Rec963ab0& Rec963ab0::hkOstream_OperatorShiftLeft_8(const Rec963ab0& o)
 {
     s0 = o.s0;
     s1 = o.s1;
@@ -3435,7 +3435,7 @@ struct Obj : RefHeader {
 }
 // pdb: bhkStream::LoadBinary | bhkStream.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: arStream, arMoppCode
-int __cdecl bhkStream_LoadBinary(n979ae0::Reader* r, n979ae0::Obj** out)
+int __cdecl bhkStream_LoadBinary_2(n979ae0::Reader* r, n979ae0::Obj** out)
 {
     using namespace n979ae0;
     *out = new Obj;
@@ -3758,7 +3758,7 @@ struct QMotionState {
 };
 static __forceinline void CopyQ(QVec4& d, const QVec4& s) { d.x = s.x; d.y = s.y; d.z = s.z; d.w = s.w; }
 // pdb: hkSweptTransformUtil::warpTo | hkSweptTransformUtil.obj | tesv_win, objrun, medium
-void hkSweptTransformUtil_warpTo(const QTransform& transform, QMotionState& ms)
+void hkSweptTransformUtil_warpTo_2(const QTransform& transform, QMotionState& ms)
 {
     QSwept& st = ms.swept;
     ms.deltaAngle.setZero4();
@@ -6407,11 +6407,11 @@ struct F3Container {
     F3PairArray third;
     unsigned char unk34;
     unsigned char unk35;
-    F3Container* hkaSkeletonMapperUtils_Params_Constructor(const F3Container* other);
+    F3Container* hkaSkeletonMapperUtils_Params_Constructor_2(const F3Container* other);
 };
 // pdb: hkaSkeletonMapperUtils::Params::Params | hkaSkeletonMapperUtils.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: other
-F3Container* F3Container::hkaSkeletonMapperUtils_Params_Constructor(const F3Container* other) {
+F3Container* F3Container::hkaSkeletonMapperUtils_Params_Constructor_2(const F3Container* other) {
     unk00 = other->unk00;
     unk04 = other->unk04;
     unk08 = other->unk08;
@@ -7193,7 +7193,7 @@ struct Result {
     void* vtbl;
     unsigned short m_memSize;
     short m_refCount;
-    Result* hkaRagdollInstance_Constructor(Array<Item*>* items, Array<RefObject*>* links, Skeleton* skeleton, void* extra);
+    Result* hkaRagdollInstance_Constructor_2(Array<Item*>* items, Array<RefObject*>* links, Skeleton* skeleton, void* extra);
 };
 
 struct Builder {
@@ -7228,7 +7228,7 @@ Result* Builder::hkaRagdollInstance_clone(void* arg)
     StackMem* heap = FUN_00d9b080(DAT_010f3170);
     Result* n0 = (Result*)heap->FUN_008f6d30(0x30, 0xe);
     n0->m_memSize = 0x30;
-    Result* result = n0->hkaRagdollInstance_Constructor(&items, &made, skeleton, unk20);
+    Result* result = n0->hkaRagdollInstance_Constructor_2(&items, &made, skeleton, unk20);
     for (int i = 0; i < obj; i++)
         items[i]->FUN_009316f0();
     for (int i = 0; i < a; i++)
@@ -17270,8 +17270,8 @@ struct ChainMapping {
     int pad08, pad0c;
     hkQsTransform m_startAFromBTransform;
     hkQsTransform m_endAFromBTransform;
-    ChainMapping& hkOstream_OperatorShiftLeft(const ChainMapping& o);
-    ChainMapping& operator=(const ChainMapping& o) { return hkOstream_OperatorShiftLeft(o); }
+    ChainMapping& hkOstream_OperatorShiftLeft_8(const ChainMapping& o);
+    ChainMapping& operator=(const ChainMapping& o) { return hkOstream_OperatorShiftLeft_8(o); }
 };
 
 struct hkaSkeletonMapperData {

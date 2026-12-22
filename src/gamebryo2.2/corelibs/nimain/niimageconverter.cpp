@@ -343,7 +343,7 @@ struct NiPixelData
     unsigned int* m_puiOffsetInBytes;
     unsigned int m_uiMipmapLevels;
     char tail[0x10];
-    void NiPointer_OperatorAssign(NiPalette* pal);
+    void NiPointer_OperatorAssign_7(NiPalette* pal);
     NiPalette* GetPalette() const
     {
         return m_spPalette;
@@ -379,7 +379,7 @@ NiPixelData* FUN_00a76c10_shell::NiImageConverter_ConvertPixelData(void* src, vo
                 if (!pkOptDest->m_spPalette)
                 {
                     void* pal = BSFadeNode::operator new(0x24);
-                    pkOptDest->NiPointer_OperatorAssign(pal ? new (pal) NiPalette(*kSrc.GetPalette()) : 0);
+                    pkOptDest->NiPointer_OperatorAssign_7(pal ? new (pal) NiPalette(*kSrc.GetPalette()) : 0);
                 }
                 else
                     pkOptDest->m_spPalette->NiPalette_OperatorAssign(*kSrc.m_spPalette);

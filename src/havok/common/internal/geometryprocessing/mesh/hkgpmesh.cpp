@@ -90,8 +90,8 @@ struct FUN_00d76ca0 {__declspec(nothrow) virtual ~FUN_00d76ca0(); unsigned short
  __declspec(nothrow) FUN_00d76ca0();
  static void* allocate(Allocator& heap,unsigned int bytes) { void* memory=heap.allocate(bytes); ((FUN_00d76ca0*)memory)->memorySize=(unsigned short)bytes; return memory;}
  static void* operator new(unsigned int bytes) {return allocate(FUN_00c85750().getHeap(),bytes);}
- __declspec(nothrow) void InitHkClass_hkSphereMotion_7(FourFloatVector*,int,const Options&);
- __declspec(nothrow) int InitHkClass_hkVehicleVelocityDamper_6();
+ __declspec(nothrow) void InitHkClass_hkSphereMotion_20(FourFloatVector*,int,const Options&);
+ __declspec(nothrow) int InitHkClass_hkVehicleVelocityDamper_19();
 };
 
 void __cdecl __debugbreak();
@@ -101,7 +101,7 @@ struct CharBuffer
     char* end;
     unsigned int capacity;
     void FUN_00cb1600(char*, unsigned int);
-    CharBuffer* hkOstream_OperatorShiftLeft_2(const char*);
+    CharBuffer* hkOstream_OperatorShiftLeft_3(const char*);
     CharBuffer* WriteInt(int);
     void FUN_00cc00e0();
 };
@@ -2760,7 +2760,7 @@ void FUN_00e22f90_cls::FUN_00e22f90(PoolItemAB* item)
             unsigned int buf[128];
             CharBuffer ostr;
             ostr.FUN_00cb1600((char*)buf, sizeof(buf));
-            ostr.hkOstream_OperatorShiftLeft_2("Item does not belong to the pool allocator");
+            ostr.hkOstream_OperatorShiftLeft_3("Item does not belong to the pool allocator");
             if (DAT_01268360->Report(3, 0x90355365, (char*)buf, "d:\\build\\20091222_000100_AiAnBeClDePh\\Source\\Common/Internal/GeometryProcessing/hkGeometryProcessing.inl", 0xaf))
                 __debugbreak();
             ostr.FUN_00cc00e0();
@@ -3509,7 +3509,7 @@ struct FUN_00d76ca0 {
     ~FUN_00d76ca0() throw() { FUN_00d76940(); }
     void FUN_00d76940() throw();
     int FUN_00d77200(const BuildInput&, const BuildOptions*) throw();
-    bool InitHkClass_hkShapeCollection_7(const CellVec&, int, float) throw();
+    bool InitHkClass_hkShapeCollection_20(const CellVec&, int, float) throw();
 };
 }
 template<class T> static __forceinline void CellConstruct(T* p,int n,const T& value) throw() { for(int i=0;i<n;++i) p[i].quad()=value.quad(); }
@@ -4604,7 +4604,7 @@ static __forceinline void AddMul4(__m128& d, __m128 r, const __m128& a) { d = _m
 extern "C" __m128 _mm_set_ss(float);
 
 extern float DAT_0106c2e0;
-void __stdcall hkVector4_setTransformedPos_3(int arg, void* p);
+void __stdcall hkVector4_setTransformedPos_2(int arg, void* p);
 
 struct Ex_Holder {
     int unk00;
@@ -4701,7 +4701,7 @@ struct LocalOwner {
     void FUN_00e15020(int key, int arg2, unsigned int arg3, unsigned char flag);
 };
 
-// For each node with m_30 == key, averages its three vertex vectors, applies hkVector4_setTransformedPos_3, runs FUN_00e13210, and removes the node if m_44 == flag.
+// For each node with m_30 == key, averages its three vertex vectors, applies hkVector4_setTransformedPos_2, runs FUN_00e13210, and removes the node if m_44 == flag.
 // @fnv 0x00e15020
 void LocalOwner::FUN_00e15020(int key, int arg2, unsigned int arg3, unsigned char flag) {
     Ex_Node* node = m_2c;
@@ -4717,7 +4717,7 @@ void LocalOwner::FUN_00e15020(int key, int arg2, unsigned int arg3, unsigned cha
 __m128 K = _mm_shuffle_ps(t,t,0);
                 a.add(node->m_10->m_10);
                 a.mul(K);
-                hkVector4_setTransformedPos_3(arg2, &a);
+                hkVector4_setTransformedPos_2(arg2, &a);
                 Ex_Scratch obj;
                 obj.FUN_00e22ca0();
                 ((Ex_Target*)(*(unsigned int*)&arg3))->FUN_00e13210(&a, &obj);
@@ -6605,7 +6605,7 @@ struct __declspec(align(16)) S_e1ce10_Vec4 {
     __forceinline void setSub4(const S_e1ce10_Vec4& a, const S_e1ce10_Vec4& b) { q() = _mm_sub_ps(a.q(), b.q()); }
     __forceinline void setAdd4(const S_e1ce10_Vec4& a, const S_e1ce10_Vec4& b) { q() = _mm_add_ps(a.q(), b.q()); }
     __forceinline float& operator()(int i) { return (&x)[i]; }
-    void hkVector4_setTransformedPos_3(const struct S_e1ce10_Transform& transform, const S_e1ce10_Vec4& p) throw();
+    void hkVector4_setTransformedPos_2(const struct S_e1ce10_Transform& transform, const S_e1ce10_Vec4& p) throw();
 };
 struct S_e1ce10_Bool {
     char m_cBooleanValue;
@@ -6969,7 +6969,7 @@ struct S_e1ce10_Ostream {
     int unk08;
     S_e1ce10_Ostream(void* buf, int size) throw();   // FUN_00cb1600
     ~S_e1ce10_Ostream() throw();                      // FUN_00cc00e0
-    S_e1ce10_Ostream& operator<<(const char* s) throw(); // hkOstream_OperatorShiftLeft_2
+    S_e1ce10_Ostream& operator<<(const char* s) throw(); // hkOstream_OperatorShiftLeft_3
     S_e1ce10_Ostream& operator<<(int i) throw();         // WriteInt
 };
 template <class T> struct S_e1ce10_PadSpu {
@@ -7051,7 +7051,7 @@ struct PartsMap {
     int FUN_00cb1870(Allocator*,unsigned long,unsigned long);
     void ProcessArgument(Allocator*);
     void FUN_00a29680();
-    void hkMapBase_remove(int);
+    void hkMapBase_remove_3(int);
     __forceinline void reserve(int n) {EnsureCapacity(&FUN_00c85750().getHeap(),n);}
 };
 struct NormalWords { int a,b,c,d; };
@@ -8007,7 +8007,7 @@ struct __declspec(align(16)) ClipVertex160 {
     __forceinline ClipVertex160() {}
     __forceinline __m128 get() const {return value;}
     __forceinline void set(__m128 v) {value=v;}
-    void hkVector4_setTransformedPos_3(const void*,const ClipVertex160*);
+    void hkVector4_setTransformedPos_2(const void*,const ClipVertex160*);
 };
 struct ClipTriangle160 {
     ClipVertex160 vertices[3];
@@ -8880,7 +8880,7 @@ struct ObjA {
     __forceinline ~ObjA() throw() { FUN_00d76940(); }
     __declspec(nothrow) void FUN_00d76d90(void *out) throw();
     __declspec(nothrow) void FUN_00d76940();
-    __declspec(nothrow) int InitHkClass_hkVehicleVelocityDamper_6();
+    __declspec(nothrow) int InitHkClass_hkVehicleVelocityDamper_19();
     __declspec(nothrow) void FUN_00d77200(View *view, ObjB *obj);
     __declspec(nothrow) void FUN_00e124d0(void *arr) throw();
     __declspec(nothrow) void RemoveTriangle(void *item) throw();

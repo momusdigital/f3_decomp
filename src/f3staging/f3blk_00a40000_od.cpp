@@ -298,7 +298,7 @@ struct LongRayVirtualMachine
 
     void queryRayOnTree(const QueryInt* query, const unsigned char* PC, QueryFloat* fq, int level);
     __forceinline void startQuery(const MoppCode* code, const ShapeRayCastInput& input, const RayHitCollector* collector);
-    void hkpMoppLongRayVirtualMachine_queryLongRay(const void* collection, const MoppCode* code, const ShapeRayCastInput& input, const void* body, const RayHitCollector* collector);
+    void hkpMoppLongRayVirtualMachine_queryLongRay_2(const void* collection, const MoppCode* code, const ShapeRayCastInput& input, const void* body, const RayHitCollector* collector);
 };
 
 __forceinline void LongRayVirtualMachine::startQuery(const MoppCode* code, const ShapeRayCastInput& input, const RayHitCollector* collector)
@@ -332,7 +332,7 @@ __forceinline void LongRayVirtualMachine::startQuery(const MoppCode* code, const
 
 // pdb: hkpMoppLongRayVirtualMachine::queryLongRay | hkpMoppLongRayVirtualMachine.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: collection, code, input, body, collector
-void f3o_a54420::LongRayVirtualMachine::hkpMoppLongRayVirtualMachine_queryLongRay(const void* collection, const MoppCode* code, const ShapeRayCastInput& input, const void* body, const RayHitCollector* collector)
+void f3o_a54420::LongRayVirtualMachine::hkpMoppLongRayVirtualMachine_queryLongRay_2(const void* collection, const MoppCode* code, const ShapeRayCastInput& input, const void* body, const RayHitCollector* collector)
 {
     m_collection = collection;
 
@@ -722,7 +722,7 @@ struct LocalEdges : EdgeArray {
     }
 };
 
-void __cdecl hkAlgorithm_quickSortRecursive(Vec4* data,int lo,int hi,int (__cdecl* compare)(const void*,const void*));
+void __cdecl hkAlgorithm_quickSortRecursive_10(Vec4* data,int lo,int hi,int (__cdecl* compare)(const void*,const void*));
 int __cdecl FUN_00a58a60(const void* a,const void* b);
 int __cdecl FUN_00a578b0(LocalVec4Array* planes,int* i0,int* i1,Seed* a,Seed* b);
 void __cdecl FUN_00a56fa0(LocalVec4Array* planes,int a,int b,int c,Vec4* out);
@@ -798,7 +798,7 @@ int __cdecl hkGeometryUtility_createVerticesFromPlaneEquations(const f3m_00a57ba
     LocalVec4Array planes(planesIn.size);
     planes.size=planesIn.size;
     for (int i=0;i<planes.size;++i) planes.data[i]=planesIn.data[i];
-    if (planes.size>1) hkAlgorithm_quickSortRecursive(planes.data,0,planes.size-1,FUN_00a58a60);
+    if (planes.size>1) hkAlgorithm_quickSortRecursive_10(planes.data,0,planes.size-1,FUN_00a58a60);
 
     Seed a,b;
     int indices[2];
@@ -854,7 +854,7 @@ int __cdecl hkGeometryUtility_createVerticesFromPlaneEquations(const f3m_00a57ba
         }
         verts.SetSize((int)(dst-verts.data));
     }
-    if (verts.size>1) hkAlgorithm_quickSortRecursive(verts.data,0,verts.size-1,FUN_00a58a60);
+    if (verts.size>1) hkAlgorithm_quickSortRecursive_10(verts.data,0,verts.size-1,FUN_00a58a60);
     {
         int count;
         hkGeomConvexHullBuilder_weldXsortedVertices(2e-5f,&verts,&count);

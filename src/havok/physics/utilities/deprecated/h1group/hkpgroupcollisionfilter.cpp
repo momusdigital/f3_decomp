@@ -119,7 +119,7 @@ class hkpCollidableCollidableFilterE459
 class hkpShapeCollectionFilterE459
 {
   public:
-    virtual hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled_2(const hkpCollisionInputE459& input, const hkpCdBodyE459& a, const hkpCdBodyE459& b,
+    virtual hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled_4(const hkpCollisionInputE459& input, const hkpCdBodyE459& a, const hkpCdBodyE459& b,
                                     const hkpShapeContainerE459& containerShapeA,
                                     const hkpShapeContainerE459& containerShapeB, unsigned int keyA,
                                     unsigned int keyB) const = 0;
@@ -130,7 +130,7 @@ class hkpGroupCollisionFilterE459 : public hkReferencedObjectE459,
 {
   public:
     hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled(unsigned int infoA, unsigned int infoB) const;
-    virtual hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled_2(const hkpCollisionInputE459& input, const hkpCdBodyE459& a, const hkpCdBodyE459& b,
+    virtual hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled_4(const hkpCollisionInputE459& input, const hkpCdBodyE459& a, const hkpCdBodyE459& b,
                                     const hkpShapeContainerE459& containerShapeA,
                                     const hkpShapeContainerE459& containerShapeB, unsigned int keyA,
                                     unsigned int keyB) const;
@@ -139,7 +139,7 @@ class hkpGroupCollisionFilterE459 : public hkReferencedObjectE459,
 // @fnv 0x00e45910
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: input, collectionBodyA, collectionBodyB, containerShapeA, containerShapeB, keyA, keyB
-hkBoolE459 hkpGroupCollisionFilterE459::hkpGroupCollisionFilter_isCollisionEnabled_2(const hkpCollisionInputE459& input, const hkpCdBodyE459& a,
+hkBoolE459 hkpGroupCollisionFilterE459::hkpGroupCollisionFilter_isCollisionEnabled_4(const hkpCollisionInputE459& input, const hkpCdBodyE459& a,
                                                      const hkpCdBodyE459& b,
                                                      const hkpShapeContainerE459& containerShapeA,
                                                      const hkpShapeContainerE459& containerShapeB, unsigned int keyA,
@@ -201,7 +201,7 @@ class hkpRayShapeCollectionFilterE459
 {
   public:
     virtual ~hkpRayShapeCollectionFilterE459();
-    virtual hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled_3(const hkpShapeRayCastInputE459& aInput, const hkpShapeE459& bShape,
+    virtual hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled_5(const hkpShapeRayCastInputE459& aInput, const hkpShapeE459& bShape,
                                     const hkpShapeContainerE459& bContainer, int bKey) const = 0;
 };
 
@@ -219,7 +219,7 @@ class hkpGroupCollisionFilterE459 : public hkReferencedObjectE459,
 {
   public:
     hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled(unsigned int infoA, unsigned int infoB) const;
-    virtual hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled_3(const hkpShapeRayCastInputE459& aInput, const hkpShapeE459& bShape,
+    virtual hkBoolE459 hkpGroupCollisionFilter_isCollisionEnabled_5(const hkpShapeRayCastInputE459& aInput, const hkpShapeE459& bShape,
                                     const hkpShapeContainerE459& bContainer, int bKey) const;
 };
 
@@ -227,7 +227,7 @@ class hkpGroupCollisionFilterE459 : public hkReferencedObjectE459,
 // @fnv 0x00e45950
 // pdb: hkpGroupCollisionFilter::isCollisionEnabled | hkpGroupCollisionFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: aInput, shape, bContainer, bKey
-hkBoolE459 hkpGroupCollisionFilterE459::hkpGroupCollisionFilter_isCollisionEnabled_3(const hkpShapeRayCastInputE459& aInput, const hkpShapeE459& bShape,
+hkBoolE459 hkpGroupCollisionFilterE459::hkpGroupCollisionFilter_isCollisionEnabled_5(const hkpShapeRayCastInputE459& aInput, const hkpShapeE459& bShape,
                                                      const hkpShapeContainerE459& bContainer, int bKey) const
 {
     unsigned int infoB = bContainer.GetFilterInfoForKey(bKey);

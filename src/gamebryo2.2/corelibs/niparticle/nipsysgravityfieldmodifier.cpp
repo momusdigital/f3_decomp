@@ -454,10 +454,10 @@ struct Point141
 struct Matrix141
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
-    Point141 NiMatrix3_OperatorMultiply_3(const Point141*) const;
+    Point141 NiMatrix3_OperatorMultiply_2(const Point141*) const;
     Point141 operator*(const Point141& p) const
     {
-        return NiMatrix3_OperatorMultiply_3(&p);
+        return NiMatrix3_OperatorMultiply_2(&p);
     }
 };
 struct Transform141

@@ -85,8 +85,8 @@ struct GlobalObjectO2_00a7b610
 extern GlobalObjectO2_00a7b610 g_011f4054;
 
 void __stdcall AppendCameraPathEntries(StrArr*);
-void* __cdecl NiGetViewerString_4(void*);
-char* __cdecl NiGetViewerString_7(char const*, unsigned int);
+void* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_9(char const*, unsigned int);
 
 struct FUN_00a53ba0_shell
 {
@@ -104,7 +104,7 @@ void FUN_00a53ba0_shell::NiBoolData_GetViewerStrings(StrArr* apViewerStrings)
 {
     AppendCameraPathEntries(apViewerStrings);
 
-    char* pString = static_cast<char*>(NiGetViewerString_4(g_011f4054.pObject));
+    char* pString = static_cast<char*>(_FUN_00a7d330(g_011f4054.pObject));
     unsigned int uiIndex = apViewerStrings->m_uiSize;
     unsigned int uiCapacity = apViewerStrings->m_uiCapacity;
 
@@ -113,7 +113,7 @@ void FUN_00a53ba0_shell::NiBoolData_GetViewerStrings(StrArr* apViewerStrings)
 
     apViewerStrings->SetAt(uiIndex, pString);
 
-    pString = NiGetViewerString_7("m_uiNumKeys", m_uiNumKeys);
+    pString = NiGetViewerString_9("m_uiNumKeys", m_uiNumKeys);
     uiIndex = apViewerStrings->m_uiSize;
     uiCapacity = apViewerStrings->m_uiCapacity;
 

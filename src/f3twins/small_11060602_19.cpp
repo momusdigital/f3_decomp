@@ -43,7 +43,7 @@ void C_00b618e0::BSShaderPPLightingProperty_AddDepthMapPass_2x(int a, bool b, bo
 
 
 struct M_00b84f10 { void ImageSpaceTexture_ReturnRenderedTexture(); };
-struct Lst_00b84f10 { void NiTArray_SetAt_5(int, void*); };
+struct Lst_00b84f10 { void NiTArray_SetAt_4(int, void*); };
 struct Q_00b84f10 { char pad[8]; M_00b84f10* f8; M_00b84f10* fc; int f10; int f14; };
 struct C_00b84f10 { char pad[0x28]; Lst_00b84f10 l; Q_00b84f10* q; char pad2[0x4c]; M_00b84f10 m7c; void ImageSpaceEffectDepthOfField_ReturnTextures(); };
 // pdb: ImageSpaceEffectDepthOfField::ReturnTextures | ImageSpaceEffectDepthOfField.obj | fnv360_0822_retail, objrun_prop, medium
@@ -51,13 +51,13 @@ void C_00b84f10::ImageSpaceEffectDepthOfField_ReturnTextures()
 {
     int t;
     q->f8->ImageSpaceTexture_ReturnRenderedTexture();
-    t = 0; l.NiTArray_SetAt_5(2, &t);
+    t = 0; l.NiTArray_SetAt_4(2, &t);
     q->fc->ImageSpaceTexture_ReturnRenderedTexture();
-    t = 0; l.NiTArray_SetAt_5(3, &t);
-    t = 0; l.NiTArray_SetAt_5(4, &t);
+    t = 0; l.NiTArray_SetAt_4(3, &t);
+    t = 0; l.NiTArray_SetAt_4(4, &t);
     if (q->f14 != 0) {
         m7c.ImageSpaceTexture_ReturnRenderedTexture();
-        t = 0; l.NiTArray_SetAt_5(5, &t);
+        t = 0; l.NiTArray_SetAt_4(5, &t);
     }
 }
 
@@ -75,8 +75,8 @@ W_00b850f0::~W_00b850f0() {}
 
 
 struct B_00b855f0 { virtual void vf(); char pad[0x64]; B_00b855f0(); ~B_00b855f0(); };
-struct S28_00b855f0 { void NiTArray_SetSize_4(int); };
-struct S58_00b855f0 { void NiTArray_SetSize(int); };
+struct S28_00b855f0 { void NiTArray_SetSize(int); };
+struct S58_00b855f0 { void NiTArray_SetSize_9(int); };
 struct T_00b123e0 { void ImageSpaceEffectDepthOfField_DoStandard(); };
 struct X_00b855f0 { int e; int f; X_00b855f0() : e(0), f(0) {} ~X_00b855f0(); };
 struct E_00b855f0 { char d[16]; E_00b855f0(); ~E_00b855f0(); };
@@ -97,12 +97,12 @@ struct D_00b855f0 : B_00b855f0
 // pdb: ImageSpaceEffectDepthOfField::ImageSpaceEffectDepthOfField | ImageSpaceEffectDepthOfField.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 D_00b855f0::D_00b855f0() : a(false), b(false), c(false), d(0)
 {
-    ((S28_00b855f0*)((char*)this + 0x28))->NiTArray_SetSize_4(6);
+    ((S28_00b855f0*)((char*)this + 0x28))->NiTArray_SetSize(6);
     f68[0] = 0.0f;
     f68[1] = 0.0f;
     f68[2] = 0.0f;
     f74 = 0;
-    ((S58_00b855f0*)((char*)this + 0x58))->NiTArray_SetSize(4);
+    ((S58_00b855f0*)((char*)this + 0x58))->NiTArray_SetSize_9(4);
     ((T_00b123e0*)this)->ImageSpaceEffectDepthOfField_DoStandard();
 }
 

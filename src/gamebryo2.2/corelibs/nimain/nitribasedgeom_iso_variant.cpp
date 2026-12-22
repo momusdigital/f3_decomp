@@ -143,15 +143,15 @@ struct EntryArray
     unsigned short occupied;
     unsigned short growBy;
 
-    void NiTArray_SetSize_3(unsigned int size);
-    void NiTArray_SetAt(unsigned int position, char* const& entry);
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int position, char* const& entry);
 
     void Append(char* const& entry)
     {
         const unsigned int position = end;
         if (position >= capacity)
-            NiTArray_SetSize_3(position + growBy);
-        NiTArray_SetAt(position, entry);
+            NiTArray_SetSize(position + growBy);
+        NiTArray_SetAt_4(position, entry);
     }
 };
 

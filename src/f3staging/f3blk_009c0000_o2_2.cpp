@@ -132,7 +132,7 @@ struct __declspec(align(16)) Base_e9f0
     int unkB4;
     int m_count;
 };
-void __cdecl hk1dAngularLimitBuildJacobian(const Plane_e9f0* plane, void* out, int arg);
+void __cdecl hk1dAngularLimitBuildJacobian_2(const Plane_e9f0* plane, void* out, int arg);
 // pdb: hkpGenericConstraintData::setConeLimitW | hkpGenericConstraintData.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: currentCommand, currentData, scheme, vars, in, out
 void __stdcall hkpGenericConstraintData_setConeLimitW(const int** pIdx, const Vec4_e9f0** pSrc, int unused, Base_e9f0* base, void* out, int arg)
@@ -150,7 +150,7 @@ void __stdcall hkpGenericConstraintData_setConeLimitW(const int** pIdx, const Ve
     p.m_dist = a.dot3(b);
     p.m_f40 = src->operator()(0);
     p.m_f44 = src->operator()(1);
-    hk1dAngularLimitBuildJacobian(&p, out, arg);
+    hk1dAngularLimitBuildJacobian_2(&p, out, arg);
     base->m_count++;
 }
 

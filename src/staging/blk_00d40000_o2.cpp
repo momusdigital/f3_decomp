@@ -783,7 +783,7 @@ struct FUN_00d49c50_cls
     int m_i100;
     int m_i104;
     void FUN_00d569c0(float f, int i);
-    void* hkpStorageExtendedMeshShape_Constructor(float f, int i);
+    void* hkpStorageExtendedMeshShape_Constructor_2(float f, int i);
 };
 
 // Calls FUN_00d569c0, sets both vtables, and initializes the six fields at offsets 0xF0-0x104, returning this.
@@ -798,7 +798,7 @@ struct FUN_009e4660_stub
 
 // pdb: hkpStorageExtendedMeshShape::hkpStorageExtendedMeshShape | hkpStorageExtendedMeshShape.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: radius, numbits
-void* FUN_00d49c50_cls::hkpStorageExtendedMeshShape_Constructor(float afValue, int i)
+void* FUN_00d49c50_cls::hkpStorageExtendedMeshShape_Constructor_2(float afValue, int i)
 {
     reinterpret_cast<FUN_009e4660_stub*>(this)->FUN_009e4660(afValue, i);
     *(void* volatile*)&m_pVtbl = (void*)&DAT_00e7fa88;
@@ -3419,9 +3419,9 @@ class FUN_00d21ce0_cls
     FUN_00d21ce0_cls(hkFinishLoadedObjectFlagD50 flag)
     {
         if (flag.m_bFinishing)
-            hkpBridgeConstraintAtom_init(m_pOwnerObject);
+            hkpBridgeConstraintAtom_init_2(m_pOwnerObject);
     }
-    void hkpBridgeConstraintAtom_init(void* owner);
+    void hkpBridgeConstraintAtom_init_2(void* owner);
 
     int unk00;
     int unk04;

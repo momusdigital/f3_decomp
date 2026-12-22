@@ -5,10 +5,10 @@
 extern bool DAT_0106dd0e;
 int __cdecl TESForm___AddChunkData(int, void*, int);
 #include <stdlib.h>
-struct S00405e90 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual int v9(); int pad[26]; unsigned f6c; void IngredientItem_Endian(); };
+struct S00405e90 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5(); virtual void v6(); virtual void v7(); virtual void v8(); virtual int v9(); int pad[26]; unsigned f6c; void IngredientItem_Endian_2(); };
 
 // name: inferred, medium confidence: IngredientItem::Endian
-void S00405e90::IngredientItem_Endian()
+void S00405e90::IngredientItem_Endian_2()
 {
     if (DAT_0106dd0e)
         f6c = _byteswap_ulong(f6c);
@@ -22,7 +22,7 @@ void S00405e90::IngredientItem_Endian()
 struct V004a54b0 { virtual void del(int); };
 struct S004a54b0 { V004a54b0* p0; V004a54b0* p1; int f8; int fc; float f10, f14, f18; S004a54b0(int); ~S004a54b0() { if (p0) p0->del(1); if (p1) p1->del(1); } };
 struct S2004a54b0 : S004a54b0 { S2004a54b0() : S004a54b0(0x101) { f10 = f14 = f18 = 1.0f; } };
-struct T004a54b0 { void* NiObject_Clone(S004a54b0*); };
+struct T004a54b0 { void* NiObject_Clone_2(S004a54b0*); };
 struct M004a54b0 { T004a54b0* ModelLoader_LoadFile(void*, int, int, int, int, int); };
 struct Q004a54b0 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void* v5(); };
 struct P004a54b0 { char pad[0x3c]; Q004a54b0 q; };
@@ -42,7 +42,7 @@ void* C004a54b0::BGSExplosion_Clone3D(A004a54b0* a, int b)
     T004a54b0* t = DAT_0106ca70->ModelLoader_LoadFile(o, 0, 1, 0, 0, 0);
     S2004a54b0 s;
     if (t)
-        r = t->NiObject_Clone(&s);
+        r = t->NiObject_Clone_2(&s);
     return r;
 }
 
@@ -50,7 +50,7 @@ void* C004a54b0::BGSExplosion_Clone3D(A004a54b0* a, int b)
 
 struct R004a7000 { virtual void v0(); virtual void v1(); virtual void v2(); virtual void v3(); virtual R004a7000* v4(); char pad[0x2c]; unsigned f30; void SetFlag(unsigned m) { f30 |= m; } };
 struct L004a7000 { int a[7]; L004a7000(float); ~L004a7000(); };
-struct Y004a7000 { R004a7000* NiObject_Clone(L004a7000*); };
+struct Y004a7000 { R004a7000* NiObject_Clone_2(L004a7000*); };
 struct A004a7000;
 struct G004a7000 { bool TESDataHandler_IsFormIDCreated(int); };
 extern G004a7000* DAT_0106cdcc;
@@ -73,7 +73,7 @@ R004a7000* C004a7000::BGSProjectile_Clone3D(A004a7000* a, int b)
             Y004a7000* y = (Y004a7000*)a->F8()->v93(0);
             L004a7000 l(1.0f);
             if (y)
-                r = y->NiObject_Clone(&l);
+                r = y->NiObject_Clone_2(&l);
         } else {
             void* z = v93(a);
             if (z && DAT_0106cdcc->TESDataHandler_IsFormIDCreated(a->Id()) && !DAT_01079858->Bit1())

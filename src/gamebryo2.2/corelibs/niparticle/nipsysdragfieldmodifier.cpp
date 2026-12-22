@@ -294,8 +294,8 @@ struct FNVArray195
     unsigned short count;
     unsigned short elementSize;
     unsigned short growBy;
-    void __thiscall NiTArray_SetSize_3(unsigned int requiredSize);
-    void __thiscall NiTArray_SetAt(unsigned int index, void** value);
+    void __thiscall NiTArray_SetSize(unsigned int requiredSize);
+    void __thiscall NiTArray_SetAt_4(unsigned int index, void** value);
 };
 struct FNVSubObject195
 {
@@ -310,7 +310,7 @@ extern GlobalObjectO2_00a7b610 g_01202770;
 extern char UNK_010bffd0;
 extern char UNK_01044b44;
 void* __cdecl NiGetViewerString_2(void* object);
-void* __cdecl NiGetViewerString(const void* key, unsigned int attribute);
+void* __cdecl NiGetViewerString_3(const void* key, unsigned int attribute);
 struct FNVObject195
 {
     int unk00, unk04, unk08, unk0c;
@@ -332,23 +332,23 @@ void __thiscall FNVObject195::NiPSysDragFieldModifier_GetViewerStrings(FNVArray1
     unsigned int uiIndex = array->count;
     if (uiIndex >= array->capacity)
     {
-        array->NiTArray_SetSize_3(uiIndex + array->growBy);
+        array->NiTArray_SetSize(uiIndex + array->growBy);
     }
-    array->NiTArray_SetAt(uiIndex, &value);
-    value = NiGetViewerString(&UNK_010bffd0, attribute30);
+    array->NiTArray_SetAt_4(uiIndex, &value);
+    value = NiGetViewerString_3(&UNK_010bffd0, attribute30);
     uiIndex = array->count;
     if (uiIndex >= array->capacity)
     {
-        array->NiTArray_SetSize_3(uiIndex + array->growBy);
+        array->NiTArray_SetSize(uiIndex + array->growBy);
     }
-    array->NiTArray_SetAt(uiIndex, &value);
+    array->NiTArray_SetAt_4(uiIndex, &value);
     value = subobject34.NiPoint3_GetViewerString(&UNK_01044b44);
     uiIndex = array->count;
     if (uiIndex >= array->capacity)
     {
-        array->NiTArray_SetSize_3(uiIndex + array->growBy);
+        array->NiTArray_SetSize(uiIndex + array->growBy);
     }
-    array->NiTArray_SetAt(uiIndex, &value);
+    array->NiTArray_SetAt_4(uiIndex, &value);
 }
 
 
@@ -515,7 +515,7 @@ struct NiPoint3Helper : NiPoint3
 
 struct NiTransformHelper : NiTransform
 {
-    NiPoint3 __thiscall NiMatrix3_OperatorMultiply_3(const NiPoint3& kPt) const;
+    NiPoint3 __thiscall NiMatrix3_OperatorMultiply_2(const NiPoint3& kPt) const;
 };
 
 inline NiPoint3 operator-(const NiPoint3& a, const NiPoint3& b)
@@ -596,7 +596,7 @@ void __thiscall DragModifier::NiPSysDragFieldModifier_Update(float fTime, BoundD
     {
         if (((NiPoint3Helper*)&m_kLightVector)->NiPoint3_OperatorNotEquals(_NiPoint3_ZERO))
         {
-            kSub = ((NiTransformHelper*)&kFieldWorld)->NiMatrix3_OperatorMultiply_3(m_kLightVector);
+            kSub = ((NiTransformHelper*)&kFieldWorld)->NiMatrix3_OperatorMultiply_2(m_kLightVector);
             CopyPoint(b, kSub);
             ((NiPoint3Helper*)&b)->FUN_004a0c10();
         }

@@ -170,7 +170,7 @@ inline void CopyNeg(Vec4& d, const Vec4& s) { d.x = -s.x; d.y = -s.y; d.z = -s.z
 inline const Vec4& At(const char* base, unsigned int off) { return *(const Vec4*)(base + off); }
 
 // pdb: buildJacobianFrom2dAngAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0721_beta, objopen_prop, low
-static void buildJacobianFrom2dAngAtom(const Info* info, const char* base, int arg1, const Vec4* sources, int arg3)
+static void buildJacobianFrom2dAngAtom_2(const Info* info, const char* base, int arg1, const Vec4* sources, int arg3)
 {
     unsigned int idx = info->type;
     unsigned int neg = DAT_00e817d9[idx];
@@ -193,7 +193,7 @@ int g_arg3;
 
 void Caller_009f85c0()
 {
-    buildJacobianFrom2dAngAtom(g_info, g_base, g_arg1, g_sources, g_arg3);
+    buildJacobianFrom2dAngAtom_2(g_info, g_base, g_arg1, g_sources, g_arg3);
 }
 }
 }   // namespace f3m_009f85c0
@@ -226,7 +226,7 @@ struct Block {
 };
 void __cdecl hk1dLinearLimitBuildJacobian(Block* block, int p1, int p2);
 // pdb: buildJacobianFromLinLimitAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static void buildJacobianFromLinLimitAtom(Info* info, Frame* self, Frame* other, int p1, int p2)
+static void buildJacobianFromLinLimitAtom_2(Info* info, Frame* self, Frame* other, int p1, int p2)
 {
     Block block;
     block.first = other->base;
@@ -236,7 +236,7 @@ static void buildJacobianFromLinLimitAtom(Info* info, Frame* self, Frame* other,
     block.third = self->entries[info->index];
     hk1dLinearLimitBuildJacobian(&block, p1, p2);
 }
-void Caller(Frame* o, Frame* s, Info* i, int p1, int p2) { buildJacobianFromLinLimitAtom(i, s, o, p1, p2); }
+void Caller(Frame* o, Frame* s, Info* i, int p1, int p2) { buildJacobianFromLinLimitAtom_2(i, s, o, p1, p2); }
 }
 }   // namespace f3m_009f9e20
 
@@ -4121,7 +4121,7 @@ static __forceinline void __cdecl hkSkipSolverResults( hkUint8 numSolverResultsT
 	schema->initShiftSolverResultsPointer( numSolverResultsToSkip );
 	out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema*>( schema + 1 );
 }
-static __forceinline void __cdecl buildJacobianFromRagdollMotorAtom( const hkpRagdollMotorConstraintAtom& atom, const hkpConstraintQueryIn& in, const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out )
+static __forceinline void __cdecl buildJacobianFromRagdollMotorAtom_2( const hkpRagdollMotorConstraintAtom& atom, const hkpConstraintQueryIn& in, const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out )
 {
 	hkUint8* initialized = static_cast<hkUint8*>( hkAddByteOffset( in.m_constraintRuntime.val(), atom.m_initializedOffset ) );
 	hkReal* previousTargetAngles = static_cast<hkReal*>( hkAddByteOffset( in.m_constraintRuntime.val(), atom.m_previousTargetAnglesOffset ) );
@@ -4173,13 +4173,13 @@ static __forceinline void __cdecl buildJacobianFromRagdollMotorAtom( const hkpRa
 		hkSkipSolverResults( 3, out );
 	}
 }
-// A STAND-IN caller, not a function of the game: it only makes the compiler emit the static buildJacobianFromRagdollMotorAtom above (see the head).
+// A STAND-IN caller, not a function of the game: it only makes the compiler emit the static buildJacobianFromRagdollMotorAtom_2 above (see the head).
 void __cdecl standInCallerOfRagdollMotorAtom( const hkpConstraintAtom* atoms, const hkpConstraintQueryIn& tmpIn, hkpConstraintQueryOut& out )
 {
 	hkpConstraintQueryIn in = tmpIn;
 	hkTransform baseA;
 	hkTransform baseB;
-	buildJacobianFromRagdollMotorAtom( *static_cast<const hkpRagdollMotorConstraintAtom*>( atoms ), in, baseA, baseB, out );
+	buildJacobianFromRagdollMotorAtom_2( *static_cast<const hkpRagdollMotorConstraintAtom*>( atoms ), in, baseA, baseB, out );
 }
 
 }  // namespace f3m_009fac30
@@ -5553,7 +5553,7 @@ class hkpVelocityAccumulatorOffset
 
 extern "C"
 {
-	void __cdecl hkBeginConstraints( const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out, hkpSolverResults* sr, int solverResultStriding );
+	void __cdecl hkBeginConstraints_2( const hkpConstraintQueryIn& in, hkpConstraintQueryOut& out, hkpSolverResults* sr, int solverResultStriding );
 	hkp1Lin2AngJacobian* __cdecl hkJacobianBallSocketChainSchema_getJacobians( hkpJacobianSchema* schema );
 	void __cdecl hkLoadVelocityAccumulators( const hkpConstraintQueryIn& in );
 	void __cdecl hkStabilizedBallSocketConstraintBuildJacobian_noSchema( const hkVector4& posA, const hkVector4& posB, hkReal maxAllowedError, const hkpConstraintQueryIn& in, hkp1Lin2AngJacobian* jac );
@@ -5564,7 +5564,7 @@ extern "C"
 void hkpBallSocketChainData::hkpBallSocketChainData_buildJacobian( const hkpConstraintQueryIn &inChain, hkpConstraintQueryOut &out )
 {
 	hkpSolverResults* solverResults = static_cast<hkpSolverResults*>( inChain.m_constraintRuntime.val() );
-	hkBeginConstraints( inChain, out, solverResults, sizeof(hkpSolverResults) );
+	hkBeginConstraints_2( inChain, out, solverResults, sizeof(hkpSolverResults) );
 	hkpConstraintQueryIn newIn = inChain;
 	newIn.m_constraintInstance = 0;
 	newIn.m_constraintRuntime = 0;

@@ -385,7 +385,7 @@ struct Base00c319e0
 };
 
 extern "C" char* __cdecl NiGetViewerString_2(char* s);
-extern "C" char* __cdecl NiGetViewerString_4(const char* key, unsigned short value);
+extern "C" char* __cdecl NiGetViewerString_6(const char* key, unsigned short value);
 
 struct FUN_00c2e430_shell : Base00c319e0, NiPSysBoundUpdateModifier
 {
@@ -399,7 +399,7 @@ void FUN_00c2e430_shell::NiPSysBoundUpdateModifier_GetViewerStrings(NiStream& st
 {
     Base00c319e0::NiPSysModifier_GetViewerStrings(reinterpret_cast<StrArr*>(&stream));
     reinterpret_cast<NiStrTable&>(stream).Add(NiGetViewerString_2((char*)g_01202788));
-    reinterpret_cast<NiStrTable&>(stream).Add(NiGetViewerString_4("Update Skip", *(unsigned short*)((char*)this + 0x18)));
+    reinterpret_cast<NiStrTable&>(stream).Add(NiGetViewerString_6("Update Skip", *(unsigned short*)((char*)this + 0x18)));
 }
 
 class NiPoint3

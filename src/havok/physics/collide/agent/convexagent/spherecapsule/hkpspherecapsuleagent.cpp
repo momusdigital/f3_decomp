@@ -11,7 +11,7 @@ typedef void (*S_00d3ef70_GetPenetrationsFunc)(const S_00d3ef70_CdBody&, const S
 typedef void (*S_00d3ef70_GetClosestPointsFunc)(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
 typedef void (*S_00d3ef70_LinearCastFunc)(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&, S_00d3ef70_Collector*);
 
-void hkpSymmetricAgentLinearCast_staticGetPenetrations(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_9(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
 void FUN_00d3e330(const S_00d3ef70_CdBody&, const S_00d3ef70_CdBody&, const S_00d3ef70_Input&, S_00d3ef70_Collector&);
 
 class InnerCls {
@@ -75,7 +75,7 @@ void __cdecl FUN_00d3e330(unsigned int a, unsigned int b, unsigned int c, FUN_00
 // @fnv 0x00d3f040
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::staticGetPenetrations | hkpSphereTriangleAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int uiValue)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_9(unsigned int a0, unsigned int a1, unsigned int a2, unsigned int uiValue)
 {
     FUN_00d3f040_tmp t;
     t.value = uiValue;
@@ -92,13 +92,13 @@ struct AgentDispatchDescriptor {
 };
 struct CollisionDispatcher {
     void hkpSphereCapsuleAgent_getPenetrations(void* bodyB, void* bodyA, void* input, AgentDispatchDescriptor* descriptor);
-    void hkpSymmetricAgentLinearCast_getPenetrations(void* bodyA, void* bodyB, void* volatile input, unsigned int tag);
+    void hkpSymmetricAgentLinearCast_getPenetrations_10(void* bodyA, void* bodyB, void* volatile input, unsigned int tag);
 };
 // Builds an AgentDispatchDescriptor with the given tag and a fixed dispatch table, then calls hkpSphereCapsuleAgent_getPenetrations with the bodies swapped.
 // @fnv 0x00d3f000
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereCapsuleAgent>::getPenetrations | hkpSphereCapsuleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void CollisionDispatcher::hkpSymmetricAgentLinearCast_getPenetrations(void* bodyA, void* bodyB, void* volatile input, unsigned int tag)
+void CollisionDispatcher::hkpSymmetricAgentLinearCast_getPenetrations_10(void* bodyA, void* bodyB, void* volatile input, unsigned int tag)
 {
     AgentDispatchDescriptor descriptor;
     descriptor.tag = tag;

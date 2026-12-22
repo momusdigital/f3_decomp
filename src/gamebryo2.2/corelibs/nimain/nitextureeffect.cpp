@@ -957,7 +957,7 @@ char* __cdecl NiTextureEffect_GetViewerString(const char* name, int value);
 char* __cdecl BuildFilterModeString(const char* name, int value);
 char* __cdecl BuildTextureAddressModeString(const char* name, int value);
 char* __cdecl BuildProjectionModeString(const char* name, int value);
-char* __cdecl NiGetViewerString(const char* name, bool value);
+char* __cdecl NiGetViewerString_3(const char* name, bool value);
 struct TextureEffectViewer : DynamicEffectViewer
 {
     MatrixViewer modelProjMat;
@@ -987,7 +987,7 @@ void TextureEffectViewer::AppendToStrings(StrArr& strings)
     strings.Add(BuildTextureAddressModeString("m_eClamp", clamp));
     strings.Add(NiTextureEffect_GetViewerString("m_eTextureMode", textureMode));
     strings.Add(BuildProjectionModeString("m_eCoordMode", coordMode));
-    strings.Add(NiGetViewerString("m_bPlaneEnable", planeEnable));
+    strings.Add(NiGetViewerString_3("m_bPlaneEnable", planeEnable));
     strings.Add(modelPlane.NiPlane_GetViewerString("m_kModelPlane"));
 }
 
@@ -1017,9 +1017,9 @@ struct ProjectionMatrix
 {
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     ProjectionMatrix BSMatrix_InvertTo() const;
-    ProjectionMatrix NiMatrix3_OperatorMultiply_2(const ProjectionMatrix&) const;
-    ProjectionMatrix NiMatrix3_OperatorMultiply(float) const;
-    ProjectionPoint NiMatrix3_OperatorMultiply_3(const ProjectionPoint*) const;
+    ProjectionMatrix NiMatrix3_OperatorMultiply(const ProjectionMatrix&) const;
+    ProjectionMatrix NiMatrix3_OperatorMultiply_3(float) const;
+    ProjectionPoint NiMatrix3_OperatorMultiply_2(const ProjectionPoint*) const;
     ProjectionPoint operator*(const ProjectionPoint& p) const
     {
         return ProjectionPoint(m01 * p.y + m00 * p.x + m02 * p.z, m11 * p.y + m10 * p.x + m12 * p.z,
@@ -1079,12 +1079,12 @@ void TextureProjection::UpdateWorldProjection()
     else if (coordGenType == 3 || coordGenType == 4)
     {
         projectionTranslation.x = projectionTranslation.y = projectionTranslation.z = 0.0f;
-        worldProjection = modelProjection.NiMatrix3_OperatorMultiply_2(worldRotation.BSMatrix_InvertTo());
+        worldProjection = modelProjection.NiMatrix3_OperatorMultiply(worldRotation.BSMatrix_InvertTo());
     }
     else
     {
-        worldProjection = modelProjection.NiMatrix3_OperatorMultiply_2(worldRotation.BSMatrix_InvertTo()).NiMatrix3_OperatorMultiply(1.0f / worldScale);
-        projectionTranslation = modelTranslation - worldProjection.NiMatrix3_OperatorMultiply_3(&worldTranslation);
+        worldProjection = modelProjection.NiMatrix3_OperatorMultiply(worldRotation.BSMatrix_InvertTo()).NiMatrix3_OperatorMultiply_3(1.0f / worldScale);
+        projectionTranslation = modelTranslation - worldProjection.NiMatrix3_OperatorMultiply_2(&worldTranslation);
     }
     ProjectionPoint worldNormal;
     worldNormal = worldRotation * modelPlaneNormal;

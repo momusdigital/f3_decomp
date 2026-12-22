@@ -804,11 +804,11 @@ void FUN_00a6d730_shell::NiTimeController_SaveBinary(Stream_a6d730& stream)
 extern const char* DAT_011f49e4;
 
 char* __cdecl NiGetViewerString_2(const char*);
-char* __cdecl NiGetViewerString_8(const char*, float);
-char* __cdecl NiGetViewerString_3(const char*, void*);
+char* __cdecl NiGetViewerString_10(const char*, float);
+char* __cdecl NiGetViewerString_11(const char*, void*);
 char* __cdecl BuildAppTimeOrInitString(const char*, int);
 char* __cdecl NiTimeController_GetViewerString(const char*, int);
-char* __cdecl NiGetViewerString(const char*, bool);
+char* __cdecl NiGetViewerString_3(const char*, bool);
 
 template <class T, class Allocator = NiTMallocInterface<T> > class NiTPrimitiveArray : public NiTArray<T, Allocator>
 {
@@ -842,21 +842,21 @@ class TCController : public NiTimeController
 void TCController::NiTimeController_GetViewerStrings(NiViewerStringsArray* pkViewerStrings)
 {
     pkViewerStrings->Add(NiGetViewerString_2(DAT_011f49e4));
-    pkViewerStrings->Add(NiGetViewerString_8("m_fFrequency", m_fFrequency));
-    pkViewerStrings->Add(NiGetViewerString_8("m_fPhase", m_fPhase));
-    pkViewerStrings->Add(NiGetViewerString_8("m_fLoKeyTime", m_fLoKeyTime));
-    pkViewerStrings->Add(NiGetViewerString_8("m_fHiKeyTime", m_fHiKeyTime));
-    pkViewerStrings->Add(NiGetViewerString_8("m_fStartTime", m_fStartTime));
-    pkViewerStrings->Add(NiGetViewerString_8("m_fLastTime", m_fLastTime));
-    pkViewerStrings->Add(NiGetViewerString_3("m_pkTarget", m_pkTarget));
+    pkViewerStrings->Add(NiGetViewerString_10("m_fFrequency", m_fFrequency));
+    pkViewerStrings->Add(NiGetViewerString_10("m_fPhase", m_fPhase));
+    pkViewerStrings->Add(NiGetViewerString_10("m_fLoKeyTime", m_fLoKeyTime));
+    pkViewerStrings->Add(NiGetViewerString_10("m_fHiKeyTime", m_fHiKeyTime));
+    pkViewerStrings->Add(NiGetViewerString_10("m_fStartTime", m_fStartTime));
+    pkViewerStrings->Add(NiGetViewerString_10("m_fLastTime", m_fLastTime));
+    pkViewerStrings->Add(NiGetViewerString_11("m_pkTarget", m_pkTarget));
     int iAnimType = m_uiObjectFlags & 1;
     pkViewerStrings->Add(BuildAppTimeOrInitString("anim type", iAnimType));
     int iCycleType = (m_uiObjectFlags >> 1) & 3;
     pkViewerStrings->Add(NiTimeController_GetViewerString("cycle type", iCycleType));
     bool bActive = (m_uiObjectFlags >> 3) & 1;
-    pkViewerStrings->Add(NiGetViewerString("Active", bActive));
+    pkViewerStrings->Add(NiGetViewerString_3("Active", bActive));
     bool bBack = (m_uiObjectFlags >> 4) & 1;
-    pkViewerStrings->Add(NiGetViewerString("Play Backwards", bBack));
+    pkViewerStrings->Add(NiGetViewerString_3("Play Backwards", bBack));
 }
 
 class NiTimeControllerA362

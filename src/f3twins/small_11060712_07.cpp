@@ -31,9 +31,9 @@ struct Saved { unsigned short foot, leg, head, grab; bool e0, e1, e2, e3, e4; vo
 struct Rafd { int d[15]; void RagdollFeedbackData_RagdollFeedbackSystemData_Endian(); };
 struct Raps { int d[6]; void FUN_00547d00(); };
 struct Arr80 { void* vt; unsigned short* data; unsigned int size; unsigned int alloc; void FUN_00548d90(unsigned int n, bool b); };
-struct ArrC0 { void* vt; void* data; unsigned int size; unsigned int alloc; void BSSimpleArray_SetSize(unsigned int n, bool b); };
-struct ArrE4 { void* vt; void* data; unsigned int size; unsigned int alloc; void BSSimpleArray_SetSize_2(unsigned int n, bool b); };
-struct Arr108 { void* vt; void* data; unsigned int size; unsigned int alloc; void BSSimpleArray_SetSize_3(unsigned int n, bool b); };
+struct ArrC0 { void* vt; void* data; unsigned int size; unsigned int alloc; void BSSimpleArray_SetSize_3(unsigned int n, bool b); };
+struct ArrE4 { void* vt; void* data; unsigned int size; unsigned int alloc; void BSSimpleArray_SetSize_4(unsigned int n, bool b); };
+struct Arr108 { void* vt; void* data; unsigned int size; unsigned int alloc; void BSSimpleArray_SetSize_5(unsigned int n, bool b); };
 struct BSStr { char* p; int n; void BSStringT_Set(const char* s, int len); };
 inline void Swap16(unsigned short* p) { *p = _byteswap_ushort(*p); }
 struct Ragdoll : TESForm, TESModel {
@@ -91,9 +91,9 @@ bool n_00549bb0::Ragdoll::BGSRagdoll_Load(TESFile* file)
             if (file->IsEndianConversionRequired())
                 saved.FUN_00547cd0();
             a80.FUN_00548d90(saved.foot, true);
-            ac0.BSSimpleArray_SetSize(saved.leg, true);
-            ae4.BSSimpleArray_SetSize_2(saved.head, true);
-            a108.BSSimpleArray_SetSize_3(saved.grab, true);
+            ac0.BSSimpleArray_SetSize_3(saved.leg, true);
+            ae4.BSSimpleArray_SetSize_4(saved.head, true);
+            a108.BSSimpleArray_SetSize_5(saved.grab, true);
             b40 = saved.e0;
             b90 = saved.e1;
             bd0 = saved.e2;

@@ -86,8 +86,8 @@ struct A89C70Base
     void __thiscall GetViewerStrings(A89C70StringArray*);
 };
 
-void* __cdecl NiGetViewerString_4(void*);
-char* __cdecl NiGetViewerString_6(char const*, int);
+void* __cdecl _FUN_00a7d330(void*);
+char* __cdecl NiGetViewerString_8(char const*, int);
 
 struct FUN_00a99d70_shell
 {
@@ -102,14 +102,14 @@ void FUN_00a99d70_shell::NiIntegerExtraData_GetViewerStrings(A89C70StringArray* 
 {
     reinterpret_cast<A89C70Base*>(this)->GetViewerStrings(apViewerStrings);
 
-    char* pString = static_cast<char*>(NiGetViewerString_4(const_cast<char*>(g_01202de0_arg1)));
+    char* pString = static_cast<char*>(_FUN_00a7d330(const_cast<char*>(g_01202de0_arg1)));
 
     unsigned int index = apViewerStrings->m_uiSize;
     if (index >= apViewerStrings->m_uiCapacity)
         apViewerStrings->SetSize(index + apViewerStrings->m_uiGrowSize);
     apViewerStrings->SetAt(index, pString);
 
-    pString = NiGetViewerString_6("m_iValue", *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x0c));
+    pString = NiGetViewerString_8("m_iValue", *reinterpret_cast<int*>(reinterpret_cast<char*>(this) + 0x0c));
 
     index = apViewerStrings->m_uiSize;
     if (index >= apViewerStrings->m_uiCapacity)

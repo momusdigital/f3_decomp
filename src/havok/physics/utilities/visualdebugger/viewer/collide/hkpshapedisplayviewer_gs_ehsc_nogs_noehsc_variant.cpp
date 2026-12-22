@@ -164,7 +164,7 @@ static inline bool HasProperty(const S_00c6d840* props, int key)
     }
     return false;
 }
-static int InitHkClass_hkxMesh_2(S_00c6d840* props, bool checkOverride, bool* usedDefault);
+static int InitHkClass_hkxMesh_20(S_00c6d840* props, bool checkOverride, bool* usedDefault);
 struct ShapeList
 {
     struct ShapeItem** data;
@@ -322,21 +322,21 @@ static void __forceinline TtPushEvent(const char* name)
         data->m_cur = rec + 1;
     }
 }
-// sub ecx,8; jmp InitHkClass_hkConstraintInstance_2: adjustor thunk from multiple inheritance.
+// sub ecx,8; jmp InitHkClass_hkConstraintInstance_15: adjustor thunk from multiple inheritance.
 struct PrimaryBase
 {
-    virtual void InitHkClass_hkConstraintInstance_2();
+    virtual void InitHkClass_hkConstraintInstance_15();
     int unk04;
 };
 struct SecondaryBase
 {
-    virtual void InitHkClass_hkConstraintInstance_2();
+    virtual void InitHkClass_hkConstraintInstance_15();
 };
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d661f0
-    virtual void InitHkClass_hkConstraintInstance_2();
+    virtual void InitHkClass_hkConstraintInstance_15();
 };
 Derived::Derived()
 {}
@@ -654,7 +654,7 @@ struct S65_Item
     S65_IntArr arr;
 };
 
-static void* InitHkClass_hkxMesh_2(S65_Param* p, bool flag, unsigned char* out)
+static void* InitHkClass_hkxMesh_20(S65_Param* p, bool flag, unsigned char* out)
 {
     void* base = p->pointerProperty(0x1135);
     void* alt = p->pointerProperty(0x1235);

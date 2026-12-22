@@ -387,17 +387,17 @@ struct List_b9fcc0
         }
         return 0;
     }
-    RefPtr_b9fcc0 NiTPointerListBase_RemovePos(void*& kPos);
-    RefPtr_b9fcc0 NiTPointerListBase_Remove(const RefPtr_b9fcc0& element);
+    RefPtr_b9fcc0 NiTPointerListBase_RemovePos_2(void*& kPos);
+    RefPtr_b9fcc0 NiTPointerListBase_Remove_2(const RefPtr_b9fcc0& element);
 };
 
 // @fnv 0x00b9fcc0
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiPointer<NiProperty> >::Remove | BSFaceGenManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: element
-RefPtr_b9fcc0 List_b9fcc0::NiTPointerListBase_Remove(const RefPtr_b9fcc0& element)
+RefPtr_b9fcc0 List_b9fcc0::NiTPointerListBase_Remove_2(const RefPtr_b9fcc0& element)
 {
     void* kPos = FindPos(element);
-    return kPos ? NiTPointerListBase_RemovePos(kPos) : element;
+    return kPos ? NiTPointerListBase_RemovePos_2(kPos) : element;
 }
 
 struct ListItem_b9e850
@@ -508,7 +508,7 @@ struct FencePtr
 };
 struct FUN_00c1b4a0_holder
 {
-    void NiTPointerListBase_AddHead(FencePtr*);
+    void NiTPointerListBase_AddHead_2(FencePtr*);
 };
 struct FUN_00b9fba0_s
 {
@@ -525,7 +525,7 @@ void FUN_00b9fba0_s::FUN_00b9fba0()
         fence = reinterpret_cast<NiAVObject*>(new FUN_00a74480(0));
         fence->SetName("fence");
     }
-    reinterpret_cast<FUN_00c1b4a0_holder*>(self + 0xe0)->NiTPointerListBase_AddHead(&fence);
+    reinterpret_cast<FUN_00c1b4a0_holder*>(self + 0xe0)->NiTPointerListBase_AddHead_2(&fence);
     *reinterpret_cast<int*>(self + 0x138) = *reinterpret_cast<int*>(self + 0xe0);
 }
 
@@ -1595,14 +1595,14 @@ struct RemovalList
     RefPtr_b9fcc0 RemoveHead();
     RefPtr_b9fcc0 RemoveTail();
     void FreeItem(ListItem_b9fcc0*);
-    RefPtr_b9fcc0 NiTPointerListBase_RemovePos(void*& position);
+    RefPtr_b9fcc0 NiTPointerListBase_RemovePos_2(void*& position);
 };
 
 // Removes the ListItem_b9fcc0 at position, updating the position pointer to the next item, and returns the removed RefPtr_b9fcc0 element.
 // @fnv 0x00b9efa0
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiPointer<NiAVObject> >::RemovePos | BSPortalGraph.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: kPos
-RefPtr_b9fcc0 RemovalList::NiTPointerListBase_RemovePos(void*& position)
+RefPtr_b9fcc0 RemovalList::NiTPointerListBase_RemovePos_2(void*& position)
 {
     ListItem_b9fcc0* item = (ListItem_b9fcc0*)position;
     if (item == m_pkHead)
@@ -1874,7 +1874,7 @@ struct List_b9f480
         return r;
     }
     void MoveNodeBefore(Node_b9f480*, Node_b9f480*);
-    void NiTPointerListBase_AddHead(GeomHolder_b9f480*);
+    void NiTPointerListBase_AddHead_2(GeomHolder_b9f480*);
 };
 struct ShadowSceneLight_b9f480
 {

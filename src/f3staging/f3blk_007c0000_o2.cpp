@@ -925,7 +925,7 @@ struct InitActorList {
 };
 
 struct InitSetting {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
@@ -1276,7 +1276,7 @@ void InitActor::Projectile_Initialize()
     if (!skip && unkF4 && unkF4->IsVO100()) {
         InitOwner* owner = unkF4;
         if (owner->IsVO35C() && owner->Actor_GetIronSights() && unkF0 && (unkF0->unk100 & 4))
-            unkCC *= *DAT_00f5f54c.CombatController_SetActualMoveMode();
+            unkCC *= *DAT_00f5f54c.Setting_GetFloat();
     }
     bool handled = false;
     if (!skip && GetFlagC0(8))
@@ -2359,7 +2359,7 @@ struct ResourcePointer {
             InterlockedIncrement(&value->refCount18);
     }
     ~ResourcePointer();
-    void NiPointer_OperatorAssign_3(Resource* source);
+    void NiPointer_OperatorAssign_6(Resource* source);
 };
 struct Manager {
     bool PathManager_BuildPath(SubjectPointer, ResourcePointer, bool);
@@ -2391,7 +2391,7 @@ void Owner::ActorMover_FinishLoadGame(void*)
     if (subject1c->GetType() == 5 && !subject1c->stateB0)
         skip = true;
     if (!resource30.value)
-        resource30.NiPointer_OperatorAssign_3(new Resource);
+        resource30.NiPointer_OperatorAssign_6(new Resource);
     if (!skip) {
         if (PathManager_QInstance()->PathManager_BuildPath(subject1c, resource30.value, true))
             return;
@@ -7389,7 +7389,7 @@ struct Node {
 };
 bool __cdecl TESObjectREFR_HasAddonFlags(int id);
 void __cdecl TESObjectREFR_AddMasterParticleAddonNodes(int id);
-void __cdecl NiTimeController_StartAnimations(Node* n);
+void __cdecl NiTimeController_StartAnimations_2(Node* n);
 }
 struct FUN_007c8790_t {
     virtual void a4();
@@ -7538,7 +7538,7 @@ void FUN_007c8790_t::Projectile_Init3D() {
     }
     if (node->GetId() && n7c8790::TESObjectREFR_HasAddonFlags(node->GetId()))
         n7c8790::TESObjectREFR_AddMasterParticleAddonNodes(node->GetId());
-    n7c8790::NiTimeController_StartAnimations(node);
+    n7c8790::NiTimeController_StartAnimations_2(node);
 }
 }   // namespace f3m_007c8790
 
@@ -17099,7 +17099,7 @@ struct OwnerStub
 
 struct SettingStub
 {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 
 float CombatUtilities_GetTargetFiringZOffset(void*, int, int);
@@ -17236,7 +17236,7 @@ void HideProcedure::CombatProcedureHideFromTarget_Update()
                         WorldPos actorPosition = actor2->TESObjectREFR_GetWorldLocation();
                         WorldPos targetPosition = enemy2->TESObjectREFR_GetWorldLocation();
                         if (actorPosition.BGSWorldLocation_GetDistanceSquared(targetPosition) <
-                            *DAT_00f5f78c.CombatController_SetActualMoveMode() * *DAT_00f5f78c.CombatController_SetActualMoveMode())
+                            *DAT_00f5f78c.Setting_GetFloat() * *DAT_00f5f78c.Setting_GetFloat())
                         {
                             owner->FUN_00586150()->CombatState_ClearCoverLocation(1);
                             target7->turn(false);
@@ -18298,7 +18298,7 @@ struct Manager
 
 struct Setting
 {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 
 void __cdecl CombatUtilities_CalculateCoverPositions(Manager*, CoverLocation*, Point&, Point&);
@@ -18402,7 +18402,7 @@ void CoverProcedure::CombatProcedureBeInCover_Update()
     case 1: {
         if (!actor->FUN_006f7770())
         {
-            if (combat->GetStamp().GetElapsedTime() > 0.5 && actor->Actor_GetCurrentAmmoClipPercent() < *DAT_00f5f4d4.CombatController_SetActualMoveMode())
+            if (combat->GetStamp().GetElapsedTime() > 0.5 && actor->Actor_GetCurrentAmmoClipPercent() < *DAT_00f5f4d4.Setting_GetFloat())
             {
                 actor->QueueReload();
             }
@@ -18473,7 +18473,7 @@ void CoverProcedure::CombatProcedureBeInCover_Update()
     }
     case 4: {
         float attackTime = actor->Actor_GetCurrentAmmoClipPercent();
-        if (attackTime < *DAT_00f5f4e0.CombatController_SetActualMoveMode() || actor->FUN_006f7770() || firing.FUN_0073bc30())
+        if (attackTime < *DAT_00f5f4e0.Setting_GetFloat() || actor->FUN_006f7770() || firing.FUN_0073bc30())
         {
             Request request;
             actor->Actor_BuildRequest(request, coverPosition, actor->GetContainingCell(), actor->FUN_004e8880(), 0.0f, 0);
@@ -24846,7 +24846,7 @@ struct Xform
     {
     }
     void NiTransform_InvertNonUniform(Xform& out) const;
-    Xform NiPointer_OperatorAssign(const Xform& b) const;
+    Xform NiPointer_OperatorAssign_3(const Xform& b) const;
     V NiTransform_OperatorMultiply(const V& p) const;
 };
 
@@ -24867,7 +24867,7 @@ V9 V9::NiMatrix3_OperatorMultiply(const V9& b) const
 }
 
 // NiTransform::operator* (header inline compiled out of line).
-Xform Xform::NiPointer_OperatorAssign(const Xform& b) const
+Xform Xform::NiPointer_OperatorAssign_3(const Xform& b) const
 {
     Xform r;
     r.scale = scale * b.scale;
@@ -25612,7 +25612,7 @@ struct Node : Obj
     {
         unk34 = *m;
     }
-    Node* NiObject_Clone(Ctrl& c);
+    Node* NiObject_Clone_2(Ctrl& c);
     void FUN_008264c0(UpdData& u);
     int FUN_00434470(int a);
     void NiObjectNET_SetName(int name);
@@ -26113,7 +26113,7 @@ void Proj::MissileProjectile_ProcessImpale()
                     {
                         Ctrl ctrl(1.0f);
                         ctrl.SetScale(1.0f);
-                        Node* p84 = p60->NiObject_Clone(ctrl);
+                        Node* p84 = p60->NiObject_Clone_2(ctrl);
                         p34->FUN_006f8ed0(owner->unk24);
                         p60 = p84;
                         p60->FUN_00450f90(0);
@@ -26148,7 +26148,7 @@ void Proj::MissileProjectile_ProcessImpale()
                             Xform x148;
                             x148.FUN_00476a80();
                             p28->GetWorldTransform().NiTransform_InvertNonUniform(x148);
-                            xd4 = x148.NiPointer_OperatorAssign(xd4);
+                            xd4 = x148.NiPointer_OperatorAssign_3(xd4);
                             xd4.pos.y -= s_offset;
                             p88->FUN_0043b4a0(0)->FUN_00440460(&xd4.pos);
                             p88->FUN_0043b4a0(0)->FUN_0043fa80(&xd4.rot);
@@ -27081,7 +27081,7 @@ struct Setting {
     void* vtable;
     float value;
     const char* name;
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 extern Setting DAT_00f5feac;
 extern Setting DAT_00f5feb8;
@@ -27357,7 +27357,7 @@ void Owner::GrenadeProjectile_ReportCollision(ContactEvent* contact)
         float distanceSq = delta.x * delta.x + delta.y * delta.y + delta.z * delta.z;
         if (!(distanceSq <= range * range))
             return;
-        newBound = *DAT_00f5feac.CombatController_SetActualMoveMode();
+        newBound = *DAT_00f5feac.Setting_GetFloat();
     }
     if (newBound >= 0.0f)
         bound = newBound;
@@ -31234,7 +31234,7 @@ Proc7c80a0::Proc7c80a0(int)
 namespace S007c6f40_ns {
 
 struct Node7c6f40 {
-    Node7c6f40* NiObject_Clone_2();
+    Node7c6f40* NiObject_Clone();
     void FUN_008268a0();
     void FUN_008264c0(struct UpdData7c6f40& u);
 };
@@ -31295,7 +31295,7 @@ extern Mgr7c6f40* DAT_0106ca70;
 extern float DAT_0106caf8;
 
 void __cdecl TESHavokUtilities_RemoveHavokFromSceneGraph(Node7c6f40* n);
-void __cdecl NiTimeController_StartAnimations(Node7c6f40* n);
+void __cdecl NiTimeController_StartAnimations_2(Node7c6f40* n);
 
 struct Self7c6f40 {
     int m0, m4, m8;
@@ -31314,14 +31314,14 @@ void Self7c6f40::MuzzleFlash_Init(void* arg)
     if (s && s->Length()) {
         Node7c6f40* loaded = DAT_0106ca70->ModelLoader_LoadFile(s->V14(), 0, 1, 0, 0, 0);
         if (loaded)
-            m0c.FUN_008e9650(loaded->NiObject_Clone_2());
+            m0c.FUN_008e9650(loaded->NiObject_Clone());
     }
     if (m0c) {
         TESHavokUtilities_RemoveHavokFromSceneGraph(m0c);
         MuzzleFlash_Position3D(arg);
         if (m0c && m14->m74)
             m10.FUN_008e9650(m14->m74->TESObjectLIGH_GenDynamic(0, m0c, 1));
-        NiTimeController_StartAnimations(m0c);
+        NiTimeController_StartAnimations_2(m0c);
         m0c->FUN_008268a0();
         UpdData7c6f40 data;
         data.fTime = (float)(DAT_0106caf8 - 0.032999999821186066);
@@ -34200,7 +34200,7 @@ struct Controller
 };
 struct Setting
 {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 extern float DAT_0108cba0;
 extern Setting DAT_00f6080c;
@@ -34313,7 +34313,7 @@ void n7d4c00::Procedure::CombatProcedureAttackMelee_CheckForwardPowerAttack(floa
                                        btargetAttacking, !m_04->GetWeapon(), btargetPostAttack, ptarget->V230(),
                                        btargetRecoiling);
                 fPercent = CombatFormulas_ChooseBlock(m_04->GetStyle(), 50, 50, false, btargetAttacking);
-                fMax = FUN_00401e20(100.0 - (fChance + fPercent), *DAT_00f6080c.CombatController_SetActualMoveMode());
+                fMax = FUN_00401e20(100.0 - (fChance + fPercent), *DAT_00f6080c.Setting_GetFloat());
                 if (fChance > fPercent && fChance > fMax)
                 {
                     if (CombatUtilities_CalculateLOS(pattacker, ptarget, pattacker->V1f4(), ptarget->V1f4(), 0, 30))
@@ -35703,7 +35703,7 @@ struct Xform
     M3 rot;
     V pos;
     float scale;
-    Xform NiPointer_OperatorAssign(const Xform& b) const;
+    Xform NiPointer_OperatorAssign_3(const Xform& b) const;
 };
 
 struct Color
@@ -35944,7 +35944,7 @@ void Proj::MissileProjectile_UpdateProjectile(float dt)
         Body* body = imp->unk1C ? FUN_004780d0(&imp->unk1C->unk10) : 0;
         Node* node = Get3D();
         if (body && node) {
-            Xform x = body->xform68.NiPointer_OperatorAssign(unk8C);
+            Xform x = body->xform68.NiPointer_OperatorAssign_3(unk8C);
             node->rot34 = x.rot;
             Projectile_SetProjectileOrientation(x.rot);
             node->pos58 = x.pos;
@@ -37415,7 +37415,7 @@ bool Actor::Projectile_CheckExplosionProximity()
 
 // @f3 0x007c2fa0
 namespace n7c2fa0 {
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 struct Weapon { char pad[0xf4]; unsigned char skill; };
 struct Part { char pad[0x60]; unsigned char flags; char pad61[2]; signed char av; char pad64; unsigned char threshold; };
 struct Body {
@@ -37800,7 +37800,7 @@ void HitData::HitData_DetermineOutcome()
     if (mult > 0.0f) {
         if (mult >= 1.0f && ((unsigned char)(flags >> 10) & 1)) {
             Setting* s = (weapon && weapon->skill > 2) ? &DAT_00f60ce0 : &DAT_00f60cec;
-            mult = *s->CombatController_SetActualMoveMode() * mult;
+            mult = *s->Setting_GetFloat() * mult;
         }
         { float m = mult; damage = m * damage; }
         bool npc = source && !source->IsPlayer() && type == 0x2d;
@@ -39178,7 +39178,7 @@ void Procedure::FUN_007d3200()
 // @f3 0x007c2990
 namespace a413_7c2990 {
 
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f5fe4c;
 extern float DAT_00f61e90;
 extern int DAT_0108d0a0;
@@ -39660,15 +39660,15 @@ void Data::HitData_ReduceDamage(bool flag)
         m1c = r * m1c;
     }
     if (target == DAT_0107a104 && DAT_0108d0a0) {
-        m14 *= *DAT_00f5fe4c.CombatController_SetActualMoveMode();
-        float* s = DAT_00f5fe4c.CombatController_SetActualMoveMode();
+        m14 *= *DAT_00f5fe4c.Setting_GetFloat();
+        float* s = DAT_00f5fe4c.Setting_GetFloat();
         m18 = *s * m18;
-        s = DAT_00f5fe4c.CombatController_SetActualMoveMode();
+        s = DAT_00f5fe4c.Setting_GetFloat();
         m1c = *s * m1c;
-        s = DAT_00f5fe4c.CombatController_SetActualMoveMode();
+        s = DAT_00f5fe4c.Setting_GetFloat();
         m20 = *s * m20;
-        m28 *= *DAT_00f5fe4c.CombatController_SetActualMoveMode();
-        s = DAT_00f5fe4c.CombatController_SetActualMoveMode();
+        m28 *= *DAT_00f5fe4c.Setting_GetFloat();
+        s = DAT_00f5fe4c.Setting_GetFloat();
         m2c = *s * m2c;
     }
 }
@@ -40281,8 +40281,8 @@ struct Setting
     void* vtable;
     float value;
     const char* name;
-    float* CombatController_SetActualMoveMode();
-    float Float() { return *CombatController_SetActualMoveMode(); }
+    float* Setting_GetFloat();
+    float Float() { return *Setting_GetFloat(); }
 };
 
 struct VATSCommand
@@ -42430,7 +42430,7 @@ struct h_Actor {
 };
 
 struct h_Setting {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 
 extern const double DAT_00db38b0;
@@ -42537,7 +42537,7 @@ void h_Task::CombatProcedureAttackMelee_HandleAdvance()
     FUN_007ab510();
     if (reach <= threshold && m_owner->FUN_00798580())
     {
-        if (mid4 && reach < *DAT_00f601dc.CombatController_SetActualMoveMode() * 2.0f)
+        if (mid4 && reach < *DAT_00f601dc.Setting_GetFloat() * 2.0f)
             CombatProcedureAttackMelee_StartClose();
         else
             FUN_007d46e0();
@@ -42551,7 +42551,7 @@ void h_Task::CombatProcedureAttackMelee_HandleAdvance()
     {
         if (CombatUtilities_IsTargetWithinStrikeAngle(ctx, target, 0))
         {
-            if (FUN_00456900() % 100 < (int)(*DAT_00f60260.CombatController_SetActualMoveMode() * 100.0))
+            if (FUN_00456900() % 100 < (int)(*DAT_00f60260.Setting_GetFloat() * 100.0))
             {
                 void** vtable = *(void***)ctx;
                 int attackVal = (ctx->Slot1E4()->Animation_FindNextNoteKey(1, DAT_00f781d0, 0) == 0x6c) ? 0x1a : 0x20;
@@ -43021,7 +43021,7 @@ int u138;
 int u13c;
 char f140; bool flag141;
 int Actor_GetAnimAction(); float Actor_GetFatiguePercentage(); float Actor_GetWalkSpeed(); int Actor_GetAnimGroup(int,int,int,int); float Actor_GetAnimGroupDuration(int); void FUN_006f8cb0(int); void FUN_006f8cc0(); void Actor_StopMoving(); bool FUN_006f8d80(); const char* TESObjectREFR_GetFullName(); };
-struct Random { unsigned BSRandom_UnsignedInt(int); }; struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Random { unsigned BSRandom_UnsignedInt(int); }; struct Setting { float* Setting_GetFloat(); };
 extern Actor* DAT_0107a104; extern double DAT_00de8060,DAT_00dc2d10,DAT_00dba730,DAT_00db38b0; extern float DAT_0108cba0; extern bool DAT_0108c66c; extern Setting DAT_00f5f324;
 extern const char DAT_00e1d344[],DAT_00e1d33c[],DAT_00e1d4c8[],DAT_00e1d4c0[],DAT_00e1d484[];
 bool __cdecl CombatUtilities_IsActorUsingRanged(Actor*); float __cdecl CombatFormulas_ChooseDodge(Style*,int,float,bool); Random* __cdecl FUN_0044a2d0(); float __cdecl CombatUtilities_GetDistanceBetweenFacingActors(Actor*,Actor*,int); float __cdecl CombatUtilities_GetWeaponReach(Actor*,void*); unsigned short __cdecl CombatFormulas_SelectDodgeDirection(Style*,bool,bool,float,float,bool,bool,unsigned short); float __cdecl FUN_005829d0(float,float); int __cdecl TESAnimGroup_GetType(int); float __cdecl FUN_00401e20(float,float); void __cdecl FUN_006195d0(const char*,...);
@@ -43053,7 +43053,7 @@ void Procedure::CombatProcedureAttackMelee_ManeuverDecision() {
  switch(code&15){case 2:action=4;duration=FUN_005829d0(context->GetStyle()->Get6c(),context->GetStyle()->Get70());break;case 4:action=5;duration=FUN_005829d0(context->GetStyle()->Get5c(),context->GetStyle()->Get60());break;case 8:action=6;duration=FUN_005829d0(context->GetStyle()->Get5c(),context->GetStyle()->Get60());break;default:duration=FUN_005829d0(context->GetStyle()->Get64(),context->GetStyle()->Get68());break;}
  if(TESAnimGroup_GetType(FUN_007ab510()->Actor_GetAnimGroup(action,0,0,0))==action){
   float time=actor->Actor_GetAnimGroupDuration(action);duration=FUN_00401e20(time,duration);
-  actor->FUN_006f8cb0(target2 && *DAT_00f5f324.CombatController_SetActualMoveMode()<DAT_00db38b0 ? code|0x200 : code|0x100);reactionTimer.Set(duration);durationTimer.Set(time);
+  actor->FUN_006f8cb0(target2 && *DAT_00f5f324.Setting_GetFloat()<DAT_00db38b0 ? code|0x200 : code|0x100);reactionTimer.Set(duration);durationTimer.Set(time);
   SetMode(2);
  }else if(DAT_0108c66c){const char* name=(code&4)?DAT_00e1d344:(code&8)?DAT_00e1d33c:(code&1)?DAT_00e1d4c8:DAT_00e1d4c0;FUN_006195d0(DAT_00e1d484,actor->TESObjectREFR_GetFullName(),name);}
  }
@@ -43198,7 +43198,7 @@ void Proj::MissileProjectile_ProcessStick()
                 {
                     Xform inverse;
                     ((Xform_7c4fb0*)other->FUN_00461130())->NiTransform_Invert(inverse);
-                    *(Xform*)&unk8C = inverse.NiPointer_OperatorAssign(*root->FUN_00461130());
+                    *(Xform*)&unk8C = inverse.NiPointer_OperatorAssign_3(*root->FUN_00461130());
                 }
             }
             Node* child = root ? root->vf9c(*(const NiFixedString*)DAT_0106e898) : 0;
@@ -43535,7 +43535,7 @@ unsigned int unk170;
 unsigned int unk174;
 unsigned int unk178;
 unsigned short unk17c; unsigned short unk17e; unsigned int unk180; bool unk184; unsigned char unk185; unsigned short unk186; void* unk188; };
-struct Setting { float* CombatController_SetActualMoveMode(); }; extern Setting DAT_00f60cd4; extern float DAT_00f5fec8; extern float DAT_00f60d2c; extern Weapon* DAT_01071694;
+struct Setting { float* Setting_GetFloat(); }; extern Setting DAT_00f60cd4; extern float DAT_00f5fec8; extern float DAT_00f60d2c; extern Weapon* DAT_01071694;
 struct Random {
     unsigned int BSRandom_UnsignedInt(int);
     // Fake match: the inline wrapper preserves bound-argument scheduling after the singleton lookup.
@@ -43573,7 +43573,7 @@ void State::HitData_CheckCriticalStrike() {
         bool detected = unk04->Actor_LineOfSight(0, unk00, 1, 0, 0);
         int detection = unk04->Actor_GetDetectionLevelAgainstActor(0, unk00, &detected, false, 0, false, 0);
         if (detection <= 0) {
-            float* factor = DAT_00f60cd4.CombatController_SetActualMoveMode();
+            float* factor = DAT_00f60cd4.Setting_GetFloat();
             chance = chance * *factor;
             SetFlag(0x400,true);
         }
@@ -44023,7 +44023,7 @@ struct e1fba3d_NiPoint3 {
     float FUN_005a3b00();
 };
 struct e1fba3d_Setting {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 struct e1fba3d_Ctx {
     unsigned short FUN_006f58b0();
@@ -44258,7 +44258,7 @@ void e1fba3d_Task::CombatProcedureAttackMelee_HandleClose()
     FUN_007ab510();
     if (reach <= threshold)
     {
-        if ((flags & 2) && reach < *DAT_00f601dc.CombatController_SetActualMoveMode())
+        if ((flags & 2) && reach < *DAT_00f601dc.Setting_GetFloat())
             FUN_007d5470();
         else
             FUN_007d46e0();
@@ -44680,7 +44680,7 @@ float ItemChange_GetItemHealth(bool);
 float FUN_0047d300(H3380Values*,float,bool);
 };
 struct H3380Extra {int unk00;bool active;unsigned char unk05,unk06,unk07;unsigned char count;};
-struct H3380Setting {float* CombatController_SetActualMoveMode();};
+struct H3380Setting {float* Setting_GetFloat();};
 extern H3380Setting DAT_00f5fee8;
 extern H3380Weapon* DAT_01071694;
 int __cdecl TESAnimGroup_GetType(unsigned short);
@@ -44721,7 +44721,7 @@ void __cdecl HitData_InitializeHitData(H3380HitData* data,H3380Actor* actor,H338
             if(data->extra && data->extra->count>1 && data->CountMult())
                 data->damage*=data->extra->count;
             if(data->extra && data->weapon->IsSpecial() && data->weapon->Automatic())
-                { double automaticMultiplier=*DAT_00f5fee8.CombatController_SetActualMoveMode(); data->damage*=automaticMultiplier; }
+                { double automaticMultiplier=*DAT_00f5fee8.Setting_GetFloat(); data->damage*=automaticMultiplier; }
         } else if(actor->Creature()) data->damage=(float)actor->CreatureDamage();
         else {
             FUN_00584330(&actor->values,target?target->TargetFlag():false,&data->damage,&data->secondary);
@@ -45619,7 +45619,7 @@ struct Result {
     unsigned int owner;
     void FUN_007c7240(Point);
 };
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f607dc, DAT_00f607e8, DAT_00f607f4;
 extern int DAT_00f707e0, DAT_0108d0a0;
 extern Matrix DAT_00f72574;
@@ -45702,13 +45702,13 @@ void Proj::Projectile_CheckExplosion(float elapsed)
                         Scene* marker = BSUtilities_GetObjectByName(scene, DAT_00dce40c, true);
                         if (marker)
                             TESObjectREFR_SetLight(GetScene(), marker->Active());
-                        if (timer > *DAT_00f607dc.CombatController_SetActualMoveMode())
-                            interval = *DAT_00f607e8.CombatController_SetActualMoveMode();
+                        if (timer > *DAT_00f607dc.Setting_GetFloat())
+                            interval = *DAT_00f607e8.Setting_GetFloat();
                         else
                             interval =
-                                *DAT_00f607f4.CombatController_SetActualMoveMode() +
-                                (timer / *DAT_00f607dc.CombatController_SetActualMoveMode()) *
-                                    (*DAT_00f607e8.CombatController_SetActualMoveMode() - *DAT_00f607f4.CombatController_SetActualMoveMode());
+                                *DAT_00f607f4.Setting_GetFloat() +
+                                (timer / *DAT_00f607dc.Setting_GetFloat()) *
+                                    (*DAT_00f607e8.Setting_GetFloat() - *DAT_00f607f4.Setting_GetFloat());
                         Projectile_StartCountdownSound();
                     }
                 }
@@ -46660,7 +46660,7 @@ struct clm_Point : NiPoint3 {
 };
 
 struct clm_Setting {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 
 extern clm_Setting DAT_00f5f534,DAT_00f5f528;
@@ -46673,7 +46673,7 @@ struct FUN_005b8420 {
 };
 
 struct clm_AvoidArray {
-    void BSSimpleArray_Add(const FUN_005b8420& node);
+    void BSSimpleArray_Add_6(const FUN_005b8420& node);
 };
 
 struct FUN_00600eb0 {
@@ -46884,7 +46884,7 @@ struct clm_FullPointer : Pointer {
     // Fake match: getter forces evaluation before constructing the argument.
     Object* Get() { return value; }
 
-    void NiPointer_OperatorAssign_2(FUN_006019c0* h);
+    void NiPointer_OperatorAssign_4(FUN_006019c0* h);
 };
 
 struct clm_FullOwner {
@@ -46962,9 +46962,9 @@ bool Owner::CombatProcedureMove_CreatePath(Pointer* output) {
         if (location.PathingLocation_IsValidLocation(a->FUN_006f9ec0()) && CombatUtilities_CalculateLOS(a, self->m_target38, &pos, &self->m_startPos, 0, -1)) {
             self->m_currentPos = pos;
             if (!output->value) {
-                ((clm_FullPointer*)output)->NiPointer_OperatorAssign_2(new FUN_006019c0());
+                ((clm_FullPointer*)output)->NiPointer_OperatorAssign_4(new FUN_006019c0());
             }
-            ((clm_AvoidArray*)((clm_FullPointer*)output)->Get())->BSSimpleArray_Add(FUN_005b8420(self->m_target38->GetPos(), *(&DAT_00f5f528)->CombatController_SetActualMoveMode(), *(&DAT_00f5f534)->CombatController_SetActualMoveMode()));
+            ((clm_AvoidArray*)((clm_FullPointer*)output)->Get())->BSSimpleArray_Add_6(FUN_005b8420(self->m_target38->GetPos(), *(&DAT_00f5f528)->Setting_GetFloat(), *(&DAT_00f5f534)->Setting_GetFloat()));
         }
     }
 
@@ -47746,7 +47746,7 @@ extern void* DAT_00e02090[];
 
 struct Setting
 {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 extern Setting DAT_00f5f930, DAT_00f5f564, DAT_00f5f558, DAT_00f5f570, DAT_00f5f918, DAT_00f5f924;
 
@@ -48292,7 +48292,7 @@ void MoveProcedure::CombatProcedureMove_Update()
         if (!FUN_007db5c0())
             return;
         if (mode == 15)
-            probe.Set(*DAT_00f5f930.CombatController_SetActualMoveMode());
+            probe.Set(*DAT_00f5f930.Setting_GetFloat());
         break;
     case 1:
     case 2:
@@ -48396,10 +48396,10 @@ void MoveProcedure::CombatProcedureMove_Update()
             MoveLoc location = target->TESObjectREFR_GetWorldLocation();
             float distance;
             if (!actorStatus && !targetStatus)
-                distance = state == 2 ? *DAT_00f5f564.CombatController_SetActualMoveMode() * *DAT_00f5f564.CombatController_SetActualMoveMode()
-                                      : *DAT_00f5f558.CombatController_SetActualMoveMode() * *DAT_00f5f558.CombatController_SetActualMoveMode();
+                distance = state == 2 ? *DAT_00f5f564.Setting_GetFloat() * *DAT_00f5f564.Setting_GetFloat()
+                                      : *DAT_00f5f558.Setting_GetFloat() * *DAT_00f5f558.Setting_GetFloat();
             else
-                distance = *DAT_00f5f570.CombatController_SetActualMoveMode() * *DAT_00f5f570.CombatController_SetActualMoveMode();
+                distance = *DAT_00f5f570.Setting_GetFloat() * *DAT_00f5f570.Setting_GetFloat();
             if (location.BGSWorldLocation_GetDistanceSquared(destination) > distance)
             {
                 destination = location;
@@ -48498,13 +48498,13 @@ void MoveProcedure::CombatProcedureMove_Update()
         if (mode == 15 && probe.FUN_0073bc30())
         {
             MoveLoc loc = actor->TESObjectREFR_GetWorldLocation();
-            if (loc.BGSWorldLocation_GetDistanceSquared(destination) < *DAT_00f5f918.CombatController_SetActualMoveMode() * *DAT_00f5f918.CombatController_SetActualMoveMode())
+            if (loc.BGSWorldLocation_GetDistanceSquared(destination) < *DAT_00f5f918.Setting_GetFloat() * *DAT_00f5f918.Setting_GetFloat())
             {
                 MoveProbe request(destination);
                 if (Pathing_CheckLineOfSight_3(&request, loc.Point(), 0, 0))
                     stop = true;
             }
-            probe.Set(*DAT_00f5f924.CombatController_SetActualMoveMode());
+            probe.Set(*DAT_00f5f924.Setting_GetFloat());
         }
         if (stop)
             actor->Actor_StopMoving();
@@ -48587,7 +48587,7 @@ struct Pointer {
         }
         return *this;
     }
-    void NiPointer_OperatorAssign_2(Object* object);
+    void NiPointer_OperatorAssign_4(Object* object);
     Object* Get() const { return value; }
 };
 struct Movement {
@@ -48634,7 +48634,7 @@ void CombatProcedure::CombatProcedureMove_CreateAvoidNodeArray(Pointer* out)
         target = CombatProcedure_GetTarget();
         break;
     case 4:
-        out->NiPointer_OperatorAssign_2(context->GetMovement()->FUN_007a4620(actor, &position, 0.0f, out->Get()));
+        out->NiPointer_OperatorAssign_4(context->GetMovement()->FUN_007a4620(actor, &position, 0.0f, out->Get()));
         break;
     }
     if (DAT_00f70658[mode].useTarget)
@@ -48985,8 +48985,7 @@ struct TESObjectREFR
     int unk060, unk064, unk068, unk06c, unk070, unk074, unk078, unk07c, unk080, unk084, unk088, unk08c, unk090, unk094, unk098, unk09c, unk0a0, unk0a4, unk0a8, unk0ac, unk0b0, unk0b4, unk0b8, unk0bc;
     unsigned int uiFlags0c0;
 
-    // pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-    bool hkClassMember_isNotOwner(int iBit) { return (uiFlags0c0 >> iBit) & 1; }
+    bool HasFlag(int iBit) { return (uiFlags0c0 >> iBit) & 1; }
     NiPoint3* GetPos() { return &kPos; }
     NiAVObject* Get3DSimple()
     {
@@ -49010,7 +49009,7 @@ struct TESObjectREFR
 void TESObjectREFR::Projectile_MoveHavok(int iUnused)
 {
     bhkCharacterController* pController = MobileObject_GetCharController();
-    if (pController || hkClassMember_isNotOwner(2))
+    if (pController || HasFlag(2))
     {
         NiAVObject* p3D = Get3DSimple();
         TESObjectCELL* pCell = pParentCell;
@@ -52107,7 +52106,7 @@ struct Xform
     V pos;
     float scale;
     Xform() {}
-    Xform NiPointer_OperatorAssign(const Xform& b) const;
+    Xform NiPointer_OperatorAssign_3(const Xform& b) const;
 };
 
 struct Node
@@ -52190,7 +52189,7 @@ struct UpdData
 // this function only: with them visible, the compiler sees that xf's address is
 // not captured by these callees, which is what lets MuzzleFlash_Position3D match. They were
 // not compared against the original and must not be taken as the definitions of
-// NiMatrix3_OperatorMultiply_2, FUN_006b1f50 or NiPointer_OperatorAssign. The NiPointer_OperatorAssign body is my own
+// NiMatrix3_OperatorMultiply_2, FUN_006b1f50 or NiPointer_OperatorAssign_3. The NiPointer_OperatorAssign_3 body is my own
 // loop form; the pack's neighbour has the project's version of that function.
 __declspec(noinline) V V9::NiMatrix3_OperatorMultiply_2(const V& p) const
 {
@@ -52206,7 +52205,7 @@ __declspec(noinline) void V::FUN_006b1f50(float s)
     z *= s;
 }
 
-__declspec(noinline) Xform Xform::NiPointer_OperatorAssign(const Xform& b) const
+__declspec(noinline) Xform Xform::NiPointer_OperatorAssign_3(const Xform& b) const
 {
     Xform r;
     r.scale = scale * b.scale;
@@ -52439,7 +52438,7 @@ void Self::MuzzleFlash_Position3D(Ref* ref)
             xf.pos = xf.rot.NiMatrix3_OperatorMultiply_2(xf.pos);
             xf.pos.FUN_006b1f50(xf.scale);
         }
-        xf = xf.NiPointer_OperatorAssign(p->world);
+        xf = xf.NiPointer_OperatorAssign_3(p->world);
         update = true;
         float fov = DAT_0107a104->PlayerCharacter_GetAnimation_2(1) ? DAT_0107a104->PlayerCharacter_GetAnimation_2(1)->md0 : 0.0f;
         time = fov;
@@ -54162,11 +54161,11 @@ void VatsMgr::VATS_Update() {
                     a = this->cam->time54;
                     this->timer14 = a;
                     if (a <= 0.001f) {
-                        this->timer14 = *DAT_00f5fdd4.CombatController_SetActualMoveMode();
+                        this->timer14 = *DAT_00f5fdd4.Setting_GetFloat();
                         DAT_0108d020 = 0.0f;
                     }
-                    if (*DAT_00f5fde0.CombatController_SetActualMoveMode() > this->timer18)
-                        this->timer18 = *DAT_00f5fde0.CombatController_SetActualMoveMode();
+                    if (*DAT_00f5fde0.Setting_GetFloat() > this->timer18)
+                        this->timer18 = *DAT_00f5fde0.Setting_GetFloat();
 
                     if (y->form && this->cam->kind3C)
                         this->cam->BGSCameraShot_InitCamera(y->form, DAT_0108d010);
@@ -54275,7 +54274,7 @@ void VatsMgr::VATS_Update() {
                     int id = c->GetImageModifier();
                     if (this->image28) {
                         int mod = c->GetFirstModifier();
-                        this->image28->ImageSpaceModifierInstanceForm_StartTransition(mod, *DAT_00f5fdf8.CombatController_SetActualMoveMode(), 1.0f, id);
+                        this->image28->ImageSpaceModifierInstanceForm_StartTransition(mod, *DAT_00f5fdf8.Setting_GetFloat(), 1.0f, id);
                     } else {
                         ImageMod* got = ImageSpaceModifierInstanceForm_Trigger(c->GetFirstModifier(), 1.0f, id);
                         this->image28 = got;
@@ -54314,7 +54313,7 @@ void VatsMgr::VATS_Update() {
                 float x = DAT_01071978;
                 if (x > 0.5f)
                     x = 1.0f - x;
-                this->rb2C->value0C = *DAT_00f5fe10.CombatController_SetActualMoveMode() * x;
+                this->rb2C->value0C = *DAT_00f5fe10.Setting_GetFloat() * x;
             } else {
                 ((CamFx*)&DAT_01090ba0)->BSTimer_SetGlobalTimeMultiplier(1.0f, 0);
             }
@@ -56062,13 +56061,13 @@ void CombatProcedureSearch::CombatProcedureSearch_Update()
                     break;
                 }
                 state = 1;
-                checkDestination.Start(*DAT_00f5f930.CombatController_SetActualMoveMode());
+                checkDestination.Start(*DAT_00f5f930.Setting_GetFloat());
                 investigate = *point;
             }
             else
             {
                 Door* door = group->CombatGroup_FindSearchDoor(
-                    actor, processLevel == 0 ? *DAT_00f5f93c.CombatController_SetActualMoveMode() : *DAT_00f5f954.CombatController_SetActualMoveMode(), 1);
+                    actor, processLevel == 0 ? *DAT_00f5f93c.Setting_GetFloat() : *DAT_00f5f954.Setting_GetFloat(), 1);
                 if (door)
                 {
                     Request req;
@@ -56150,9 +56149,9 @@ void CombatProcedureSearch::CombatProcedureSearch_Update()
                             break;
                         }
                         group->searchingMember = actor;
-                        checkDestination.Start(*DAT_00f5f90c.CombatController_SetActualMoveMode());
+                        checkDestination.Start(*DAT_00f5f90c.Setting_GetFloat());
                         state = 3;
-                        checkSearchDoor.Start(*DAT_00f5f960.CombatController_SetActualMoveMode());
+                        checkSearchDoor.Start(*DAT_00f5f960.Setting_GetFloat());
                     }
                 }
             }
@@ -56178,7 +56177,7 @@ void CombatProcedureSearch::CombatProcedureSearch_Update()
             {
                 WorldLocation world = actor->TESObjectREFR_GetWorldLocation();
                 if (world.BGSWorldLocation_GetDistanceSquared(investigate) <
-                    *DAT_00f5f918.CombatController_SetActualMoveMode() * *DAT_00f5f918.CombatController_SetActualMoveMode())
+                    *DAT_00f5f918.Setting_GetFloat() * *DAT_00f5f918.Setting_GetFloat())
                 {
                     PathingLocation investigationPath(investigate);
                     if (Pathing_CheckLineOfSight_3(&investigationPath, world.Position(), 0, 0))
@@ -56186,7 +56185,7 @@ void CombatProcedureSearch::CombatProcedureSearch_Update()
                         forceComplete = true;
                     }
                 }
-                checkDestination.Start(*DAT_00f5f924.CombatController_SetActualMoveMode());
+                checkDestination.Start(*DAT_00f5f924.Setting_GetFloat());
             }
             if (forceComplete || actor->FUN_006f8d70())
             {
@@ -56270,8 +56269,8 @@ void CombatProcedureSearch::CombatProcedureSearch_Update()
         }
         if (checkSearchDoor.FUN_0073bc30() && !processLevel)
         {
-            checkSearchDoor.Start(*DAT_00f5f960.CombatController_SetActualMoveMode());
-            Door* door = group->CombatGroup_FindSearchDoor(actor, *DAT_00f5f948.CombatController_SetActualMoveMode(), 1);
+            checkSearchDoor.Start(*DAT_00f5f960.Setting_GetFloat());
+            Door* door = group->CombatGroup_FindSearchDoor(actor, *DAT_00f5f948.Setting_GetFloat(), 1);
             if (door)
             {
                 Request req;
@@ -56294,7 +56293,7 @@ void CombatProcedureSearch::CombatProcedureSearch_Update()
                 {
                     Vec vDiff = actor->GetPos() - destination.Position();
                     float dist = vDiff.FUN_0046c090();
-                    if (dist < *DAT_00f5f8e8.CombatController_SetActualMoveMode() * *DAT_00f5f8e8.CombatController_SetActualMoveMode())
+                    if (dist < *DAT_00f5f8e8.Setting_GetFloat() * *DAT_00f5f8e8.Setting_GetFloat())
                     {
                         destination.PathingLocation_ResolveNavMeshInfo(0);
                         if (destination.FUN_005fc750() && graph->FUN_005fe7b0(&destination))
@@ -56304,10 +56303,10 @@ void CombatProcedureSearch::CombatProcedureSearch_Update()
                             if (destination.PathingLocation_GetNavMesh(&navMesh))
                             {
                                 unsigned char neighbors = navMesh->FUN_005f1460(destination.triangle);
-                                if ((neighbors == 1 && dist > *DAT_00f5f900.CombatController_SetActualMoveMode() *
-                                                   *DAT_00f5f900.CombatController_SetActualMoveMode()) ||
-                                    (neighbors == 2 && dist > *DAT_00f5f8f4.CombatController_SetActualMoveMode() *
-                                                   *DAT_00f5f8f4.CombatController_SetActualMoveMode()))
+                                if ((neighbors == 1 && dist > *DAT_00f5f900.Setting_GetFloat() *
+                                                   *DAT_00f5f900.Setting_GetFloat()) ||
+                                    (neighbors == 2 && dist > *DAT_00f5f8f4.Setting_GetFloat() *
+                                                   *DAT_00f5f8f4.Setting_GetFloat()))
                                 {
                                     forceComplete = false;
                                 }
@@ -56319,7 +56318,7 @@ void CombatProcedureSearch::CombatProcedureSearch_Update()
                         }
                     }
                 }
-                checkDestination.Start(*DAT_00f5f90c.CombatController_SetActualMoveMode());
+                checkDestination.Start(*DAT_00f5f90c.Setting_GetFloat());
             }
             if (forceComplete || actor->FUN_006f8d70())
             {
@@ -57137,7 +57136,7 @@ void CombatProcedureAttackRanged::CombatProcedureAttackRanged_Update()
             {
                 if (!FiringTimer.FUN_00798330() && combatState->AimDirection().Heading() != -3.4028234663852886e38)
                 {
-                    float duration = *DAT_00f5f5ac.CombatController_SetActualMoveMode();
+                    float duration = *DAT_00f5f5ac.Setting_GetFloat();
                     unsigned short group = animation->GetGroup(4);
                     if (TESAnimGroup_GetType(group) == 80 || TESAnimGroup_GetType(group) == 86)
                     {
@@ -57155,7 +57154,7 @@ void CombatProcedureAttackRanged::CombatProcedureAttackRanged_Update()
                 if (FiringTimer.FUN_00798330() && FiringTimer.FUN_0073bc30())
                 {
                     FUN_007d65a0();
-                    CooldownTimer.Start(*DAT_00f5f5b8.CombatController_SetActualMoveMode());
+                    CooldownTimer.Start(*DAT_00f5f5b8.Setting_GetFloat());
                     eState = 2;
                 }
             }
@@ -57222,7 +57221,7 @@ void CombatProcedureAttackRanged::CombatProcedureAttackRanged_Update()
     {
         float angle = float(weapon->GetArc() * 0.01745329238474369);
         if (!actor->FUN_006f8d80())
-            angle *= *DAT_00f5f768.CombatController_SetActualMoveMode();
+            angle *= *DAT_00f5f768.Setting_GetFloat();
         if (TargetedPoint.NiPoint3_OperatorNotEquals(::DAT_0108ec68) && CombatUtilities_IsTargetWithinFiringArc(actor, &TargetedPoint, angle, 3.4028234663852886e38f))
             controller->SetAim(4);
         else
@@ -57350,7 +57349,7 @@ void CombatProcedureAttackRanged::CombatProcedureAttackRanged_Update()
         {
             fire = false;
             if (!ExplosiveProjectileBlockedTimer.FUN_00798330())
-                ExplosiveProjectileBlockedTimer.Start(*DAT_00f5f3d8.CombatController_SetActualMoveMode());
+                ExplosiveProjectileBlockedTimer.Start(*DAT_00f5f3d8.Setting_GetFloat());
             else if (ExplosiveProjectileBlockedTimer.FUN_0073bc30())
                 controller->GetState()->SetExplosion(explosion);
         }

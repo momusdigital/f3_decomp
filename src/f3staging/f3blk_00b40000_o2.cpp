@@ -462,7 +462,7 @@ struct Slot {
 
 
 void NiD3DPass_CreateNewPass(Slot** pp);
-void NiPointer_OperatorAssign_2(Tmp** pp);
+void NiD3DTextureStage_CreateNewStage(Tmp** pp);
 void FUN_00b62c70(Tmp* t, int a, int b, int c, int d);
 
 
@@ -529,7 +529,7 @@ bool FUN_00b48bd0_cls::VolumetricFogShader_LoadStagesAndPasses()
         if (*pp == 0) {
             NiD3DPass_CreateNewPass(pp);
             TmpPtr tmp;
-            NiPointer_OperatorAssign_2(&tmp.p);
+            NiD3DTextureStage_CreateNewStage(&tmp.p);
             FUN_00b62c70(tmp.p, 0, 3, 2, 1);
             tmp.p->FUN_0088f0b0(0);
             Slot* s = *pp;
@@ -3538,7 +3538,7 @@ struct PassView
     int unk5c;
     int unk60;
     int references;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct PassPtr
 {
@@ -3548,7 +3548,7 @@ struct PassPtr
     ~PassPtr()
     {
         if (ptr && --ptr->references == 0)
-            ptr->NiPointer_OperatorAssign();
+            ptr->NiD3DPass_ReturnPassToPool();
     }
     void clear()
     {
@@ -3556,7 +3556,7 @@ struct PassPtr
         if (old)
         {
             if (--old->references == 0)
-                old->NiPointer_OperatorAssign();
+                old->NiD3DPass_ReturnPassToPool();
             ptr = 0;
         }
     }
@@ -5246,14 +5246,14 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
     unsigned int Add(char* item)
     {
         unsigned int idx = m_usSize;
         if (idx >= m_usMaxSize)
-            NiTArray_SetSize_4(idx + m_usGrowBy);
-        NiTArray_SetAt_5(idx, item);
+            NiTArray_SetSize(idx + m_usGrowBy);
+        NiTArray_SetAt_4(idx, item);
         return idx;
     }
 };
@@ -5271,9 +5271,9 @@ struct DebugStrGlobal
     char* pData;
 };
 extern DebugStrGlobal DAT_01177d54;
-char* __cdecl NiGetViewerString_3(char*);
-char* __cdecl NiGetViewerString_6(const char*, void*);
-char* __cdecl NiGetViewerString(const char*, bool);
+char* __cdecl FUN_00847b50(char*);
+char* __cdecl NiGetViewerString_11(const char*, void*);
+char* __cdecl NiGetViewerString_3(const char*, bool);
 
 struct ShaderBase_00b690d0
 {
@@ -5391,11 +5391,11 @@ struct TerrainShader : ShaderBase_00b690d0
 void TerrainShader::HairShaderProperty_GetViewerStrings(StrArray* arr)
 {
     BSShaderPPLightingProperty_GetViewerStrings(arr);
-    arr->Add(NiGetViewerString_3(DAT_01177d54.pData));
-    arr->Add(NiGetViewerString_6("height map", m_kTerrainTexture));
-    arr->Add(NiGetViewerString("primary light is point", GetFlag(0x80)));
-    arr->Add(NiGetViewerString("second light", GetFlag(0x100)));
-    arr->Add(NiGetViewerString("third light", GetFlag(0x200)));
+    arr->Add(FUN_00847b50(DAT_01177d54.pData));
+    arr->Add(NiGetViewerString_11("height map", m_kTerrainTexture));
+    arr->Add(NiGetViewerString_3("primary light is point", GetFlag(0x80)));
+    arr->Add(NiGetViewerString_3("second light", GetFlag(0x100)));
+    arr->Add(NiGetViewerString_3("third light", GetFlag(0x200)));
 }
 
 
@@ -5445,7 +5445,7 @@ struct PassView
     int unk5c;
     int unk60;
     int references;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct PassPtr
 {
@@ -5455,7 +5455,7 @@ struct PassPtr
     ~PassPtr()
     {
         if (ptr && --ptr->references == 0)
-            ptr->NiPointer_OperatorAssign();
+            ptr->NiD3DPass_ReturnPassToPool();
     }
     void clear()
     {
@@ -5463,7 +5463,7 @@ struct PassPtr
         if (old)
         {
             if (--old->references == 0)
-                old->NiPointer_OperatorAssign();
+                old->NiD3DPass_ReturnPassToPool();
             ptr = 0;
         }
     }
@@ -6222,7 +6222,7 @@ struct StageReturnPtr
     }
 };
 
-void __cdecl NiPointer_OperatorAssign_2(StageReturnPtr& out);
+void __cdecl NiD3DTextureStage_CreateNewStage(StageReturnPtr& out);
 struct ShaderPassOwner
 {
     int unk00;
@@ -6303,29 +6303,29 @@ bool FUN_00b54160_class::HairShader_LoadStagesAndPasses()
         NiD3DPass_CreateNewPass(m_spOwners[i]);
         StageReturnPtr spRenderPass;
 
-        NiPointer_OperatorAssign_2(spRenderPass);
+        NiD3DTextureStage_CreateNewStage(spRenderPass);
         FUN_00b62c70(spRenderPass.m_p, 0, 1, 2, 1);
         m_spOwners[i]->FUN_00888d30(m_spOwners[i]->m_pDirectInputDevice, spRenderPass);
 
-        NiPointer_OperatorAssign_2(spRenderPass);
+        NiD3DTextureStage_CreateNewStage(spRenderPass);
         FUN_00b62c70(spRenderPass.m_p, 1, 1, 2, 1);
         m_spOwners[i]->FUN_00888d30(m_spOwners[i]->m_pDirectInputDevice, spRenderPass);
 
-        NiPointer_OperatorAssign_2(spRenderPass);
+        NiD3DTextureStage_CreateNewStage(spRenderPass);
         FUN_00b62c70(spRenderPass.m_p, 2, 1, 2, 1);
         m_spOwners[i]->FUN_00888d30(m_spOwners[i]->m_pDirectInputDevice, spRenderPass);
 
-        NiPointer_OperatorAssign_2(spRenderPass);
+        NiD3DTextureStage_CreateNewStage(spRenderPass);
         FUN_00b62c70(spRenderPass.m_p, 3, 3, 2, 1);
         m_spOwners[i]->FUN_00888d30(m_spOwners[i]->m_pDirectInputDevice, spRenderPass);
 
-        NiPointer_OperatorAssign_2(spRenderPass);
+        NiD3DTextureStage_CreateNewStage(spRenderPass);
         FUN_00b62c70(spRenderPass.m_p, 4, 1, 2, 1);
         m_spOwners[i]->FUN_00888d30(m_spOwners[i]->m_pDirectInputDevice, spRenderPass);
 
         if (BSShaderManager_GetShaderLevel(0) >= 2)
         {
-            NiPointer_OperatorAssign_2(spRenderPass);
+            NiD3DTextureStage_CreateNewStage(spRenderPass);
             FUN_00b62c70(spRenderPass.m_p, 5, 3, 2, 1);
             m_spOwners[i]->FUN_00888d30(m_spOwners[i]->m_pDirectInputDevice, spRenderPass);
         }
@@ -7782,7 +7782,7 @@ struct PassView
     int unk5c;
     int unk60;
     int references;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct PassPtr
 {
@@ -7792,7 +7792,7 @@ struct PassPtr
     ~PassPtr()
     {
         if (ptr && --ptr->references == 0)
-            ptr->NiPointer_OperatorAssign();
+            ptr->NiD3DPass_ReturnPassToPool();
     }
     void clear()
     {
@@ -7800,7 +7800,7 @@ struct PassPtr
         if (old)
         {
             if (--old->references == 0)
-                old->NiPointer_OperatorAssign();
+                old->NiD3DPass_ReturnPassToPool();
             ptr = 0;
         }
     }
@@ -7932,7 +7932,7 @@ int unk54;
 int unk58;
 int unk5c;
 int unk60;
-int references; void NiPointer_OperatorAssign(); };
+int references; void NiD3DPass_ReturnPassToPool(); };
 struct NiD3DPassPtr
 {
     PassView* m_pObject;
@@ -7940,7 +7940,7 @@ struct NiD3DPassPtr
     {
         PassView* pkPass = m_pObject;
         if (pkPass && --pkPass->references == 0)
-            pkPass->NiPointer_OperatorAssign();
+            pkPass->NiD3DPass_ReturnPassToPool();
     }
 };
 struct FUN_00b62e90
@@ -8232,7 +8232,7 @@ struct Pass_bc0f80
     int unk5c;
     int unk60;
     int count;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void IncRefCount()
     {
         ++count;
@@ -8240,7 +8240,7 @@ struct Pass_bc0f80
     void DecRefCount()
     {
         if (--count == 0)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
 };
 
@@ -9052,7 +9052,7 @@ struct ShaderPassPtr
 };
 
 void __cdecl NiD3DPass_CreateNewPass(ShaderPassPtr& pass);
-void __cdecl NiPointer_OperatorAssign_2(StagePtr& stage);
+void __cdecl NiD3DTextureStage_CreateNewStage(StagePtr& stage);
 void __cdecl FUN_00b62c70(StageReturn* stage, int a, int b, int c, int d);
 
 struct FUN_00bd2d50_class
@@ -9101,7 +9101,7 @@ void FUN_00bd2d50_class::SpeedTreeFrondShader_LoadStagesAndPasses()
 {
     NiD3DPass_CreateNewPass(m_spPass);
     StagePtr stage;
-    NiPointer_OperatorAssign_2(stage);
+    NiD3DTextureStage_CreateNewStage(stage);
     FUN_00b62c70(stage.m_pObject, 0, 3, 2, 1);
     m_spPass->FUN_00888d30(m_spPass->m_kTextureStages, stage.m_pObject);
     m_spPass->m_spObject5c = m_pObject6c;
@@ -10610,7 +10610,7 @@ public:
 class RendererResource
 {
 public:
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 
     __forceinline void IncRefCount()
     {
@@ -10620,7 +10620,7 @@ public:
     __forceinline void DecRefCount()
     {
         if (--referenceCount == 0)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
 
     unsigned int unk00, unk04, unk08, unk0c, unk10, unk14, unk18;
@@ -12083,20 +12083,20 @@ Finish();
 // @f3 0x00b449a0
 extern const char* DAT_01177ce8;
 namespace f3m_00b449a0 {
-char* __cdecl NiGetViewerString_3(const char* label);
+char* __cdecl FUN_00847b50(const char* label);
 
 class ViewerStrings
 {
 public:
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, char* const& value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            NiTArray_SetSize_4(growBy + index);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(growBy + index);
+        NiTArray_SetAt_4(index, value);
     }
 
     void** table;
@@ -12116,27 +12116,27 @@ public:
 void Owner::FUN_00b449a0(ViewerStrings* strings)
 {
     BSShaderProperty_GetViewerStrings(strings);
-    strings->Add(NiGetViewerString_3(DAT_01177ce8));
+    strings->Add(FUN_00847b50(DAT_01177ce8));
 }
 }   // namespace f3m_00b449a0
 
 // @f3 0x00b46b00
 extern const char* DAT_01177d38;
 namespace f3m_00b46b00 {
-char* __cdecl NiGetViewerString_3(const char* label);
+char* __cdecl FUN_00847b50(const char* label);
 
 class ViewerStrings
 {
 public:
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, char* const& value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            NiTArray_SetSize_4(growBy + index);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(growBy + index);
+        NiTArray_SetAt_4(index, value);
     }
 
     void** table;
@@ -12156,27 +12156,27 @@ public:
 void Owner::FUN_00b46b00(ViewerStrings* strings)
 {
     FUN_008d1230(strings);
-    strings->Add(NiGetViewerString_3(DAT_01177d38));
+    strings->Add(FUN_00847b50(DAT_01177d38));
 }
 }   // namespace f3m_00b46b00
 
 // @f3 0x00b46df0
 extern const char* DAT_01177d44;
 namespace f3m_00b46df0 {
-char* __cdecl NiGetViewerString_3(const char* label);
+char* __cdecl FUN_00847b50(const char* label);
 void __stdcall FUN_008d1230(struct ViewerStrings* strings);
 
 struct ViewerStrings
 {
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, char* const& value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, char* const& value);
 
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            NiTArray_SetSize_4(index + growBy);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, value);
     }
 
     void** table;
@@ -12187,7 +12187,7 @@ struct ViewerStrings
 void __stdcall FUN_00b46df0(ViewerStrings* strings)
 {
     FUN_008d1230(strings);
-    strings->Add(NiGetViewerString_3(DAT_01177d44));
+    strings->Add(FUN_00847b50(DAT_01177d44));
 }
 }   // namespace f3m_00b46df0
 
@@ -12844,21 +12844,21 @@ BB0ED0Base* BB0ED0Base::BoltShaderProperty_CreateClone(BB0ED0CloningProcess& pro
 extern int DAT_0126bea0;
 extern const char* const DAT_010babec;
 namespace f3m_00b47040 {
-char* __cdecl NiGetViewerString_3(const char* label);
+char* __cdecl FUN_00847b50(const char* label);
 
 struct ViewerStrings_b47040
 {
     void** table;
     char** buffer;
     unsigned short capacity, firstFree, count, growBy;
-    void NiTArray_SetSize_4(unsigned int capacity);
-    void NiTArray_SetAt_5(unsigned int index, char* const& value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, char* const& value);
     __forceinline void Add(char* value)
     {
         unsigned int index = firstFree;
         if (index >= capacity)
-            NiTArray_SetSize_4(index + growBy);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, value);
     }
 };
 
@@ -12881,7 +12881,7 @@ struct Owner_b47040
 void Owner_b47040::VolumetricFogShaderProperty_GetViewerStrings(ViewerStrings_b47040* strings)
 {
     BSShaderProperty_GetViewerStrings(strings);
-    strings->Add(NiGetViewerString_3((const char*)DAT_0126bea0));
+    strings->Add(FUN_00847b50((const char*)DAT_0126bea0));
     strings->Add(color60.NiColorA_GetViewerString((const char*)&DAT_010babec));
 }
 }   // namespace f3m_00b47040
@@ -13033,26 +13033,26 @@ struct FUN_00b468a0_Param {
     unsigned short unk0C;
     unsigned short unk0E;
 
-    void NiTArray_SetSize_4(unsigned int value);
-    void NiTArray_SetAt_5(unsigned int value, char*& result);
+    void NiTArray_SetSize(unsigned int value);
+    void NiTArray_SetAt_4(unsigned int value, char*& result);
 };
 
 void __stdcall FUN_008d1230(FUN_00b468a0_Param* param);
-char* __cdecl NiGetViewerString_3(char* value);
+char* __cdecl FUN_00847b50(char* value);
 
 
 // pdb: BSMaterialEmittanceMultController::GetViewerStrings | BSMaterialEmittanceMultController.obj | fnv360_0721_retail, objrun_open, low
 // pdb params: pkStrings
 void __stdcall FUN_00b468a0(FUN_00b468a0_Param* object) {
     FUN_008d1230(object);
-    char* str = NiGetViewerString_3(DAT_01177d2c);
+    char* str = FUN_00847b50(DAT_01177d2c);
 
     unsigned int size = object->unk0A;
 
     if (size >= object->unk08)
-        object->NiTArray_SetSize_4(size + object->unk0E);
+        object->NiTArray_SetSize(size + object->unk0E);
 
-    object->NiTArray_SetAt_5(size, str);
+    object->NiTArray_SetAt_4(size, str);
 }
 }   // namespace f3m_00b468a0
 

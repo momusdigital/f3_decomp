@@ -27,12 +27,12 @@ struct ArrayBase {
 struct PrimitiveArray:ArrayBase {
     PrimitiveArray(){}
     ~PrimitiveArray();
-    void NiTLargeArray_SetSize(unsigned int);
-    void NiTLargeArray_SetAt_2(unsigned int,const Record*);
+    void NiTLargeArray_SetSize_4(unsigned int);
+    void NiTLargeArray_SetAt_4(unsigned int,const Record*);
     void Add(const Record& value) {
         unsigned int index=size;
-        if(index>=capacity)NiTLargeArray_SetSize(index+grow);
-        NiTLargeArray_SetAt_2(index,&value);
+        if(index>=capacity)NiTLargeArray_SetSize_4(index+grow);
+        NiTLargeArray_SetAt_4(index,&value);
     }
 };
 struct __declspec(align(16)) Vector4 {

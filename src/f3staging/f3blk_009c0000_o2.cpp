@@ -487,9 +487,9 @@ namespace f3m_009c00e0 {
 namespace task0789 {
 void hkpMultiRayConvexAgent_staticGetPenetrations();
 void hkpMultiRayConvexAgent_createConvexMultiRayAgent();
-void hkpSymmetricAgentLinearCast_staticGetPenetrations_4();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints();
-void hkpSymmetricAgentLinearCast_staticLinearCast();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_5();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_4();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 void hkpMultiRayConvexAgent_createMultiRayConvexAgent();
 
 void hkpMultiRayConvexAgent_staticGetClosestPoints();
@@ -514,9 +514,9 @@ void hkpMultiRayConvexAgent_registerAgent(Registry* registry)
 {
     Conversion conversionEntry;
     conversionEntry.convert = hkpMultiRayConvexAgent_createConvexMultiRayAgent;
-    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations_4;
-    conversionEntry.copy = hkpSymmetricAgentLinearCast_staticGetClosestPoints;
-    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast;
+    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations_5;
+    conversionEntry.copy = hkpSymmetricAgentLinearCast_staticGetClosestPoints_4;
+    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_6;
     conversionEntry.enabled = true;
     conversionEntry.supported = true;
     registry->hkpCollisionDispatcher_registerCollisionAgent(&conversionEntry, 1, 23);
@@ -536,9 +536,9 @@ void hkpMultiRayConvexAgent_registerAgent(Registry* registry)
 namespace f3m_009d40d0 {
 namespace Task0790 {
 void hkpBvAgent_createShapeBvAgent();
-void hkpSymmetricAgentLinearCast_staticGetPenetrations_3();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints_7();
-void hkpSymmetricAgentLinearCast_staticLinearCast_5();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_13();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_12();
+void hkpSymmetricAgentLinearCast_staticLinearCast_9();
 void hkpBvAgent_createBvShapeAgent();
 void hkpBvAgent_staticGetPenetrations();
 void hkpBvAgent_staticGetClosestPoints();
@@ -555,9 +555,9 @@ void hkpBvAgent_registerAgent(Registry* registry)
 {
     Conversion conversionEntry;
     conversionEntry.convert = hkpBvAgent_createShapeBvAgent;
-    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations_3;
-    conversionEntry.copy = hkpSymmetricAgentLinearCast_staticGetClosestPoints_7;
-    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_5;
+    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations_13;
+    conversionEntry.copy = hkpSymmetricAgentLinearCast_staticGetClosestPoints_12;
+    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_9;
     conversionEntry.enabled = true;
     conversionEntry.supported = true;
     registry->hkpCollisionDispatcher_registerCollisionAgent(&conversionEntry, -1, 26);
@@ -613,9 +613,9 @@ n9c0050::FUN_009bffd0* __cdecl hkpMultiRayConvexAgent_createMultiRayConvexAgent(
 namespace f3m_009d1fd0 {
 namespace task0791 {
 void hkpShapeCollectionAgent_createListBAgent();
-void hkpSymmetricAgentLinearCast_staticGetPenetrations_2();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_3();
 void FUN_009be640();
-void hkpSymmetricAgentLinearCast_staticLinearCast_3();
+void hkpSymmetricAgentLinearCast_staticLinearCast_4();
 void hkpShapeCollectionAgent_createListAAgent();
 void hkpShapeCollectionAgent_staticGetPenetrations();
 void hkpShapeCollectionAgent_staticGetClosestPoints();
@@ -629,9 +629,9 @@ void hkpShapeCollectionAgent_registerAgent(Registry* registry)
 {
     Conversion conversionEntry;
     conversionEntry.convert = hkpShapeCollectionAgent_createListBAgent;
-    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations_2;
+    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations_3;
     conversionEntry.copy = FUN_009be640;
-    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_3;
+    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_4;
     conversionEntry.enabled = true;
     conversionEntry.supported = true;
     registry->hkpCollisionDispatcher_registerCollisionAgent(&conversionEntry, -1, 8);
@@ -650,7 +650,7 @@ void hkpShapeCollectionAgent_registerAgent(Registry* registry)
 // @f3 0x009c9010
 namespace f3m_009c9010 {
 namespace task0793 {
-void hkpSphereCapsuleAgent_createCapsuleSphereAgent(); void hkpSymmetricAgentLinearCast_staticGetPenetrations_6(); void hkpSymmetricAgentLinearCast_staticGetClosestPoints_4(); void hkpSymmetricAgentLinearCast_staticLinearCast();
+void hkpSphereCapsuleAgent_createCapsuleSphereAgent(); void hkpSymmetricAgentLinearCast_staticGetPenetrations_10(); void hkpSymmetricAgentLinearCast_staticGetClosestPoints_9(); void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 void hkpSphereCapsuleAgent_createSphereCapsuleAgent(); void hkpSphereCapsuleAgent_staticGetPenetrations(); void hkpSphereCapsuleAgent_staticGetClosestPoints(); void hkpIterativeLinearCastAgent_staticLinearCast();
 struct AgentFunctions {
  void (*create)(); void (*getPenetrations)(); void (*getClosestPoints)(); void (*linearCast)();
@@ -662,9 +662,9 @@ struct Registry { void hkpCollisionDispatcher_registerCollisionAgent(AgentFuncti
 void hkpSphereCapsuleAgent_registerAgent(Registry* registry) {
  AgentFunctions entry;
  entry.create=hkpSphereCapsuleAgent_createCapsuleSphereAgent;
- entry.getPenetrations=hkpSymmetricAgentLinearCast_staticGetPenetrations_6;
- entry.getClosestPoints=hkpSymmetricAgentLinearCast_staticGetClosestPoints_4;
- entry.linearCast=hkpSymmetricAgentLinearCast_staticLinearCast;
+ entry.getPenetrations=hkpSymmetricAgentLinearCast_staticGetPenetrations_10;
+ entry.getClosestPoints=hkpSymmetricAgentLinearCast_staticGetClosestPoints_9;
+ entry.linearCast=hkpSymmetricAgentLinearCast_staticLinearCast_6;
  entry.flipped=true;
  entry.predictive=false;
  registry->hkpCollisionDispatcher_registerCollisionAgent(&entry,6,2);
@@ -684,9 +684,9 @@ namespace f3m_009c6bf0 {
 namespace task0794 {
 void hkpSphereBoxAgent_staticGetPenetrations();
 void hkpSphereBoxAgent_createBoxSphereAgent();
-void hkpSymmetricAgentLinearCast_staticGetPenetrations_5();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints_3();
-void hkpSymmetricAgentLinearCast_staticLinearCast();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_8();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_7();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 void hkpSphereBoxAgent_createSphereBoxAgent();
 
 void hkpSphereBoxAgent_staticGetClosestPoints();
@@ -711,9 +711,9 @@ void hkpSphereBoxAgent_registerAgent(Registry* registry)
 {
     Conversion conversionEntry;
     conversionEntry.convert = hkpSphereBoxAgent_createBoxSphereAgent;
-    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations_5;
-    conversionEntry.copy = hkpSymmetricAgentLinearCast_staticGetClosestPoints_3;
-    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast;
+    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations_8;
+    conversionEntry.copy = hkpSymmetricAgentLinearCast_staticGetClosestPoints_7;
+    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_6;
     conversionEntry.enabled = true;
     conversionEntry.supported = false;
     registry->hkpCollisionDispatcher_registerCollisionAgent(&conversionEntry, 5, 2);
@@ -734,9 +734,9 @@ namespace f3m_009d2e40 {
 namespace task0795 {
 void hkpMultiSphereAgent_staticGetPenetrations();
 void hkpMultiSphereAgent_createListBAgent();
-void hkpSymmetricAgentLinearCast_staticGetPenetrations_8();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints_6();
-void hkpSymmetricAgentLinearCast_staticLinearCast_4();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_12();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_11();
+void hkpSymmetricAgentLinearCast_staticLinearCast_8();
 void hkpMultiSphereAgent_createListAAgent();
 
 void hkpMultiSphereAgent_staticGetClosestPoints();
@@ -761,9 +761,9 @@ void hkpMultiSphereAgent_registerAgent(Registry* registry)
 {
     Conversion conversionEntry;
     conversionEntry.convert = hkpMultiSphereAgent_createListBAgent;
-    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations_8;
-    conversionEntry.copy = hkpSymmetricAgentLinearCast_staticGetClosestPoints_6;
-    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_4;
+    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations_12;
+    conversionEntry.copy = hkpSymmetricAgentLinearCast_staticGetClosestPoints_11;
+    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_8;
     conversionEntry.enabled = true;
     conversionEntry.supported = true;
     registry->hkpCollisionDispatcher_registerCollisionAgent(&conversionEntry, -1, 20);
@@ -783,9 +783,9 @@ void hkpMultiSphereAgent_registerAgent(Registry* registry)
 namespace f3m_009c18d0 {
 namespace task0799 {
 void hkpMultiSphereTriangleAgent_createTriangleMultiSphereAgent();
-void hkpSymmetricAgentLinearCast_staticGetPenetrations();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints_2();
-void hkpSymmetricAgentLinearCast_staticLinearCast();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_6();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_5();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 void FUN_009c0910();
 void hkpMultiSphereTriangleAgent_staticGetPenetrations();
 void hkpMultiSphereTriangleAgent_staticGetClosestPoints();
@@ -799,9 +799,9 @@ void hkpMultiSphereTriangleAgent_registerAgent(Registry* registry)
 {
     Conversion conversionEntry;
     conversionEntry.convert = hkpMultiSphereTriangleAgent_createTriangleMultiSphereAgent;
-    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations;
-    conversionEntry.copy = hkpSymmetricAgentLinearCast_staticGetClosestPoints_2;
-    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast;
+    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations_6;
+    conversionEntry.copy = hkpSymmetricAgentLinearCast_staticGetClosestPoints_5;
+    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_6;
     conversionEntry.enabled = true;
     conversionEntry.supported = false;
     registry->hkpCollisionDispatcher_registerCollisionAgent(&conversionEntry, 4, 20);
@@ -824,9 +824,9 @@ typedef void* (__cdecl *CreateFunc)(void*, void*, void*, void*);
 typedef void (__cdecl *ContactFunc)(void*, void*, void*, void*);
 typedef void (__cdecl *LinearCastFunc)(void*, void*, void*, void*, void*);
 void* __cdecl hkpTransformAgent_createTransformBAgent(void*, void*, void*, void*);
-void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_7(void*, void*, void*, void*);
-void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_5(void*, void*, void*, void*);
-void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_2(void*, void*, void*, void*, void*);
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_11(void*, void*, void*, void*);
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_10(void*, void*, void*, void*);
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_7(void*, void*, void*, void*, void*);
 void* __cdecl hkpTransformAgent_createTransformAAgent(void*, void*, void*, void*);
 void __cdecl hkpTransformAgent_staticGetPenetrations(void*, void*, void*, void*);
 void __cdecl hkpTransformAgent_staticGetClosestPoints(void*, void*, void*, void*);
@@ -849,9 +849,9 @@ void __cdecl FUN_009cdc20(task0792::Dispatcher* dispatcher)
 {
     task0792::AgentFuncs funcs;
     funcs.create = task0792::hkpTransformAgent_createTransformBAgent;
-    funcs.getPenetrations = task0792::hkpSymmetricAgentLinearCast_staticGetPenetrations_7;
-    funcs.getClosestPoints = task0792::hkpSymmetricAgentLinearCast_staticGetClosestPoints_5;
-    funcs.linearCast = task0792::hkpSymmetricAgentLinearCast_staticLinearCast_2;
+    funcs.getPenetrations = task0792::hkpSymmetricAgentLinearCast_staticGetPenetrations_11;
+    funcs.getClosestPoints = task0792::hkpSymmetricAgentLinearCast_staticGetClosestPoints_10;
+    funcs.linearCast = task0792::hkpSymmetricAgentLinearCast_staticLinearCast_7;
     funcs.flipped = true;
     funcs.predictive = true;
     dispatcher->hkpCollisionDispatcher_registerCollisionAgent(&funcs, -1, 28);
@@ -1434,7 +1434,7 @@ void Object::hkpPrismaticConstraintData_setMotorActive(Arg* a,bool b){enabled=b;
 extern char DAT_00e7f91c;
 namespace f3m_009d5000 {
 struct O_9d5000 { void* vt; unsigned short w4; unsigned short w6; int a8; int ac; };
-void __cdecl hkpStorageSampledHeightFieldShape_Constructor(O_9d5000* o) { if (o) { o->w6 = 1; o->ac = 0xe; o->vt = &DAT_00e7f91c; } }
+void __cdecl hkpStorageSampledHeightFieldShape_Constructor_2(O_9d5000* o) { if (o) { o->w6 = 1; o->ac = 0xe; o->vt = &DAT_00e7f91c; } }
 }   // namespace f3m_009d5000
 
 // @f3 0x009caf70
@@ -3116,7 +3116,7 @@ void MarkerContext::hkpConstraintConstructionKit_restoreStrength(){--depth;Marke
 namespace f3m_009ddac0 {
 // pdb: bhkFixedConstraint::CreateCinfo | bhkFixedConstraint.obj | fnv360_1110_retail, objrun_open, low
 // pdb params: arCreated
-namespace Task9dda{struct Heap{void*MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;extern int DAT_00e7ae04;struct Serializable{int value;int refs;};struct Object{void*methods;Serializable base;int unk0c;int unk10;Object(){base.value=0;unk0c=0;unk10=0;base.refs=1;methods=&DAT_00e7ae04;}static void*operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static Serializable* Create(){Object*p=new Object;return p?&p->base:0;}static Object*From(Serializable*p){return p?(Object*)((char*)p - offsetof(Object,base)):0;}};struct Owner{int unk00;int unk04;int active;Serializable*cached;void FUN_008fc420(Object*);Serializable*bhkFixedConstraint_CreateCinfo(bool*);};Serializable* Owner::bhkFixedConstraint_CreateCinfo(bool*created){if(!cached){cached=Object::Create();if(active)FUN_008fc420(Object::From(cached));*created=true;}else *created=false;return cached;}}
+namespace Task9dda{struct Heap{void*MemoryManager_Allocate(unsigned);};extern Heap DAT_01090a78;extern int DAT_00e7ae04;struct Serializable{int value;int refs;};struct Object{void*methods;Serializable base;int unk0c;int unk10;Object(){base.value=0;unk0c=0;unk10=0;base.refs=1;methods=&DAT_00e7ae04;}static void*operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static Serializable* Create(){Object*p=new Object;return p?&p->base:0;}static Object*From(Serializable*p){return p?(Object*)((char*)p - offsetof(Object,base)):0;}};struct Owner{int unk00;int unk04;int active;Serializable*cached;void FUN_008fc420(Object*);Serializable*bhkFixedConstraint_CreateCinfo_2(bool*);};Serializable* Owner::bhkFixedConstraint_CreateCinfo_2(bool*created){if(!cached){cached=Object::Create();if(active)FUN_008fc420(Object::From(cached));*created=true;}else *created=false;return cached;}}
 }   // namespace f3m_009ddac0
 
 // @f3 0x009dd8f0
@@ -5188,7 +5188,7 @@ struct Parameter {__declspec(align(16)) int* table;float scale;int unk08;int unk
 void hkpTransformAgent_staticLinearCast(void*,void*,Transform*,Parameter*,Parameter*);
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::staticLinearCast | hkpTransformAgent.obj | fnv360_0822_retail, objrun, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void hkpSymmetricAgentLinearCast_staticLinearCast_2(void* first,void* second,const Transform* input,void* a,void* b){
+void hkpSymmetricAgentLinearCast_staticLinearCast_7(void* first,void* second,const Transform* input,void* a,void* b){
  Transform inverted=*input;inverted.rows[5].x=-input->rows[5].x;inverted.rows[5].y=-input->rows[5].y;inverted.rows[5].z=-input->rows[5].z;inverted.rows[5].w=-input->rows[5].w;
  Parameter pa(input->rows[5],a);
  if(b){Parameter pb(input->rows[5],b);hkpTransformAgent_staticLinearCast(second,first,&inverted,&pa,&pb);}else hkpTransformAgent_staticLinearCast(second,first,&inverted,&pa,0);
@@ -5206,7 +5206,7 @@ namespace Command426{struct __declspec(align(16)) Vector{float x,y,z,w;Vector(fl
 
 // @f3 0x009d41e0
 namespace f3m_009d41e0 {
-// hkpSymmetricAgentLinearCast_staticLinearCast_5  --  0x009d41e0, 252 bytes
+// hkpSymmetricAgentLinearCast_staticLinearCast_9  --  0x009d41e0, 252 bytes
 extern const float DAT_00de6e60;
 extern char DAT_00e7e9c8;
 
@@ -5236,7 +5236,7 @@ extern "C" void __cdecl hkpBvAgent_staticLinearCast(int, int, BIG*, RCC*, RCC*);
 
 // pdb: hkpSymmetricAgentLinearCast<hkpBvAgent>::staticLinearCast | hkpBvAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void hkpSymmetricAgentLinearCast_staticLinearCast_5(int a1, int a2, BIG* src, int p4, int p5)
+void hkpSymmetricAgentLinearCast_staticLinearCast_9(int a1, int a2, BIG* src, int p4, int p5)
 {
     BIG buf = *src;
 
@@ -5299,7 +5299,7 @@ struct Q {void* vtable;float scalar;unsigned unk08,unk0c;Vec v;int filter;unsign
 void hkpMultiSphereAgent_staticLinearCast(int,int,Input*,Q*,Q*);
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::staticLinearCast | hkpMultiSphereAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void hkpSymmetricAgentLinearCast_staticLinearCast_4(int a,int b,Input* p,int d,int e){
+void hkpSymmetricAgentLinearCast_staticLinearCast_8(int a,int b,Input* p,int d,int e){
 Input copy=*p;
 copy.v.x=-p->v.x;copy.v.y=-p->v.y;copy.v.z=-p->v.z;copy.v.w=-p->v.w;
 Q qa;qa.scalar=DAT_00de6e60;qa.vtable=&DAT_00e7e9c8;qa.v=p->v;qa.filter=d;
@@ -5338,8 +5338,8 @@ unsigned unk48;
 unsigned unk4c;
 Vec v;unsigned unk60,unk64,unk68,unk6c;};
 struct Q {void* vtable;float scalar;unsigned unk08,unk0c;Vec v;int filter;unsigned unk24,unk28,unk2c;};
-struct Owner { void hkpIterativeLinearCastAgent_linearCast(int,int,Input*,Q*,Q*); void hkpSymmetricAgent_linearCast(int,int,Input*,int,int); };
-void Owner::hkpSymmetricAgent_linearCast(int a,int b,Input* p,int d,int e){
+struct Owner { void hkpIterativeLinearCastAgent_linearCast(int,int,Input*,Q*,Q*); void hkpSymmetricAgent_linearCast_7(int,int,Input*,int,int); };
+void Owner::hkpSymmetricAgent_linearCast_7(int a,int b,Input* p,int d,int e){
 Input copy=*p;
 copy.v.x=-p->v.x;copy.v.y=-p->v.y;copy.v.z=-p->v.z;copy.v.w=-p->v.w;
 Q qa;qa.scalar=DAT_00de6e60;qa.vtable=&DAT_00e7e9c8;qa.v=p->v;qa.filter=d;
@@ -5372,11 +5372,11 @@ struct Filter : Collector {
 }
 struct C9ce1b0 {
     void hkpTransformAgent_linearCast(int a, int b, const n9ce1b0::Body* body, n9ce1b0::Filter* f1, n9ce1b0::Filter* f2);
-    void hkpSymmetricAgent_linearCast_2(int a, int b, const n9ce1b0::Body* body, void* p1, void* p2);
+    void hkpSymmetricAgent_linearCast_8(int a, int b, const n9ce1b0::Body* body, void* p1, void* p2);
 };
 // pdb: hkpSymmetricAgent<hkpTransformAgent>::linearCast | hkpTransformAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void C9ce1b0::hkpSymmetricAgent_linearCast_2(int a, int b, const n9ce1b0::Body* body, void* p1, void* p2)
+void C9ce1b0::hkpSymmetricAgent_linearCast_8(int a, int b, const n9ce1b0::Body* body, void* p1, void* p2)
 {
     n9ce1b0::Body c = *body;
     c.v.x = -body->v.x;
@@ -5511,7 +5511,7 @@ void __cdecl hkpIterativeLinearCastAgent_staticLinearCast(int,int,Input*,Record*
 
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>::staticLinearCast | hkpMultiRayConvexAgent.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast(int a2,int a1,const Input* input,int value,int optional) {
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_6(int a2,int a1,const Input* input,int value,int optional) {
 
     Input local=*input;
 
@@ -5852,11 +5852,11 @@ struct Collector : CollectorBase {
 };
 struct Caster {
     void hkpBvAgent_linearCast(void* a, void* b, Xform* t, CollectorBase* c1, CollectorBase* c2);
-    void hkpSymmetricAgent_linearCast_4(void* a, void* b, const Xform& t, void* c, void* d);
+    void hkpSymmetricAgent_linearCast_10(void* a, void* b, const Xform& t, void* c, void* d);
 };
 // pdb: hkpSymmetricAgent<hkpBvAgent>::linearCast | hkpBvAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void Caster::hkpSymmetricAgent_linearCast_4(void* a, void* b, const Xform& t, void* c, void* d) {
+void Caster::hkpSymmetricAgent_linearCast_10(void* a, void* b, const Xform& t, void* c, void* d) {
     Xform copy = t;
     copy.pos.x = -t.pos.x;
     copy.pos.y = -t.pos.y;
@@ -6331,13 +6331,13 @@ struct CastCollector {
 class LinearCastAgent {
 public:
     void hkpTransformAgent_processCollision(int bodyB, int bodyA, int input, int collector);
-    void hkpSymmetricAgentLinearCast_processCollision_7(int bodyA, int bodyB, int input, int collector);
+    void hkpSymmetricAgentLinearCast_processCollision_13(int bodyA, int bodyB, int input, int collector);
 };
 
 // @fnv 0x00d34c10
 // pdb: hkpSymmetricAgentLinearCast<hkpTransformAgent>::processCollision | hkpTransformAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, result
-void LinearCastAgent::hkpSymmetricAgentLinearCast_processCollision_7(int bodyA, int bodyB, int input, int collectorRaw) {
+void LinearCastAgent::hkpSymmetricAgentLinearCast_processCollision_13(int bodyA, int bodyB, int input, int collectorRaw) {
     CastCollector& collector = *(CastCollector*)collectorRaw;
     float saved_dist = collector.m_dist3030;
     Point* y = collector.m_currentPoint;
@@ -6558,7 +6558,7 @@ struct AngleRecord { float x,y,angle,unk0c; };
 struct AnglePool { Vec4 basis0,basis1,basis2,basis3,basis4,basis5,basis6,basis7,basis8,basis9,basis10; int unkB0,unkB4,count,unkBC; };
 struct __declspec(align(16)) SolverInfo { Vec4 jacobian; float f0,f1,out,scale; };
 float __fastcall calcDeltaAngleAroundAxis(int index, AnglePool* pool);
-void __cdecl hk1dAngularLimitBuildJacobian(SolverInfo*,void*,void*);
+void __cdecl hk1dAngularLimitBuildJacobian_2(SolverInfo*,void*,void*);
 // pdb: hkpGenericConstraintData::setAngularLimitW | hkpGenericConstraintData.obj | fnv360_0822_retail, objrun, medium
 // pdb params: currentCommand, currentData, scheme, vars, in, out
 void __stdcall hkpGenericConstraintData_setAngularLimitW(int** stream, AngleRecord** cursor, int unused, AnglePool* pool, void* a, void* b) {
@@ -6580,7 +6580,7 @@ void __stdcall hkpGenericConstraintData_setAngularLimitW(int** stream, AngleReco
   if(info.out-p->angle>3.1415927410125732) info.out=adjusted;
  }
  p->angle=info.out;
- hk1dAngularLimitBuildJacobian(&info,a,b);
+ hk1dAngularLimitBuildJacobian_2(&info,a,b);
  ++pool->count;
 }
 
@@ -6602,12 +6602,12 @@ struct Collector : CollectorBase {
     __forceinline Collector(const Vec& d, void* t) { early = DAT_00de6e60; v = d; target = t; }
 };
 struct Owner {
-    void hkpSymmetricAgent_linearCast_3(void* a, void* b, const Transform* t, void* c, void* d);
+    void hkpSymmetricAgent_linearCast_9(void* a, void* b, const Transform* t, void* c, void* d);
     void hkpMultiSphereAgent_linearCast(void* b, void* a, const Transform* t, const Collector* c, const Collector* d);
 };
 // pdb: hkpSymmetricAgent<hkpMultiSphereAgent>::linearCast | hkpMultiSphereAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
-void Owner::hkpSymmetricAgent_linearCast_3(void* a, void* b, const Transform* t, void* c, void* d) {
+void Owner::hkpSymmetricAgent_linearCast_9(void* a, void* b, const Transform* t, void* c, void* d) {
     Transform m = *t;
     m.v.x = -t->v.x;
     m.v.y = -t->v.y;
@@ -7049,7 +7049,7 @@ struct MotorParamsD9DD
 
 float __cdecl FUN_00bff9a0(float y, float x);
 void __cdecl hk1dLinearLimitBuildJacobian(JacParamsD9DD* params, InputD9DD* input, void* output);
-void __cdecl hk1dAngularLimitBuildJacobian(AngleParamsD9DD* params, InputD9DD* input, void* output);
+void __cdecl hk1dAngularLimitBuildJacobian_2(AngleParamsD9DD* params, InputD9DD* input, void* output);
 void __cdecl hkInternalConstraintUtils_calcRelativeAngle(const hkVector4* a0, const hkVector4* b0, const hkVector4* a1, const hkVector4* b1,
                           hkVector4* axisOut, float* angleOut);
 void __cdecl hk1dAngularFrictionBuildJacobian(JacPtrParamsD9DD* params, InputD9DD* input, void* output);
@@ -7161,7 +7161,7 @@ void InterpreterD9DD::hkpGenericConstraintData_setAngularLimitW(int** commands, 
     }
     limits->z = target;
     params.target = target;
-    hk1dAngularLimitBuildJacobian(&params, input, output);
+    hk1dAngularLimitBuildJacobian_2(&params, input, output);
     ++state->count;
 }
 
@@ -7183,7 +7183,7 @@ void InterpreterD9DD::hkpGenericConstraintData_setConeLimitW(int** commands, hkV
     ++*data;
     params.minLimit = limits->x;
     params.maxLimit = limits->y;
-    hk1dAngularLimitBuildJacobian(&params, input, output);
+    hk1dAngularLimitBuildJacobian_2(&params, input, output);
     ++state->count;
 }
 
@@ -7204,7 +7204,7 @@ void InterpreterD9DD::hkpGenericConstraintData_setTwistLimitW(int** commands, hk
     ++*data;
     params.minLimit = limits->x;
     params.maxLimit = limits->y;
-    hk1dAngularLimitBuildJacobian(&params, input, output);
+    hk1dAngularLimitBuildJacobian_2(&params, input, output);
     ++state->count;
 }
 
@@ -8288,12 +8288,12 @@ using namespace f3m_009c7ed0;
 struct hkpSymmetricAgentStandIn
 {
     void hkpSphereTriangleAgent_processCollision(const void* bodyA, const void* bodyB, const void* input, hkpProcessCollisionOutput* result);
-    void hkpSymmetricAgentLinearCast_processCollision_5(const void* bodyA, const void* bodyB, const void* input, hkpProcessCollisionOutput* result);
+    void hkpSymmetricAgentLinearCast_processCollision_11(const void* bodyA, const void* bodyB, const void* input, hkpProcessCollisionOutput* result);
 };
 
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::processCollision | hkpSphereTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, result
-void hkpSymmetricAgentStandIn::hkpSymmetricAgentLinearCast_processCollision_5(const void* bodyA, const void* bodyB, const void* input,
+void hkpSymmetricAgentStandIn::hkpSymmetricAgentLinearCast_processCollision_11(const void* bodyA, const void* bodyB, const void* input,
                                             hkpProcessCollisionOutput* result)
 {
     hkpProcessCdPoint* p = result->m_firstFreeContactPoint;
@@ -8416,11 +8416,11 @@ struct Slot7Collector
 struct Slot7Agent
 {
     void hkpMultiSphereAgent_processCollision(void* a, void* b, void* c, Slot7Collector* collector);
-    void hkpSymmetricAgentLinearCast_processCollision_8(void* a, void* b, void* c, Slot7Collector* collector);
+    void hkpSymmetricAgentLinearCast_processCollision_14(void* a, void* b, void* c, Slot7Collector* collector);
 };
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereAgent>::processCollision | hkpMultiSphereAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, result
-void Slot7Agent::hkpSymmetricAgentLinearCast_processCollision_8(void* a, void* b, void* c, Slot7Collector* collector)
+void Slot7Agent::hkpSymmetricAgentLinearCast_processCollision_14(void* a, void* b, void* c, Slot7Collector* collector)
 {
     Slot7RootCdPoint* current = collector->end;
     float previous = collector->tail.m_distance;
@@ -8515,11 +8515,11 @@ struct Slot7Collector
 struct Slot7Agent
 {
     void hkpMultiSphereTriangleAgent_processCollision(void* a, void* b, void* c, Slot7Collector* collector);
-    void hkpSymmetricAgentLinearCast_processCollision_2(void* a, void* b, void* c, Slot7Collector* collector);
+    void hkpSymmetricAgentLinearCast_processCollision_8(void* a, void* b, void* c, Slot7Collector* collector);
 };
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiSphereTriangleAgent>::processCollision | hkpMultiSphereTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, result
-void Slot7Agent::hkpSymmetricAgentLinearCast_processCollision_2(void* a, void* b, void* c, Slot7Collector* collector)
+void Slot7Agent::hkpSymmetricAgentLinearCast_processCollision_8(void* a, void* b, void* c, Slot7Collector* collector)
 {
     Slot7RootCdPoint* current = collector->end;
     float previous = collector->tail.m_distance;
@@ -8614,11 +8614,11 @@ struct Slot7Collector
 struct Slot7Agent
 {
     void hkpBvAgent_processCollision(void* a, void* b, void* c, Slot7Collector* collector);
-    void hkpSymmetricAgentLinearCast_processCollision_9(void* a, void* b, void* c, Slot7Collector* collector);
+    void hkpSymmetricAgentLinearCast_processCollision_15(void* a, void* b, void* c, Slot7Collector* collector);
 };
 // pdb: hkpSymmetricAgentLinearCast<hkpBvAgent>::processCollision | hkpBvAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, result
-void Slot7Agent::hkpSymmetricAgentLinearCast_processCollision_9(void* a, void* b, void* c, Slot7Collector* collector)
+void Slot7Agent::hkpSymmetricAgentLinearCast_processCollision_15(void* a, void* b, void* c, Slot7Collector* collector)
 {
     Slot7RootCdPoint* current = collector->end;
     float previous = collector->tail.m_distance;
@@ -8713,11 +8713,11 @@ struct Slot7Collector
 struct Slot7Agent
 {
     void hkpCapsuleTriangleAgent_processCollision(void* a, void* b, void* c, Slot7Collector* collector);
-    void hkpSymmetricAgentLinearCast_processCollision_3(void* a, void* b, void* c, Slot7Collector* collector);
+    void hkpSymmetricAgentLinearCast_processCollision_9(void* a, void* b, void* c, Slot7Collector* collector);
 };
 // pdb: hkpSymmetricAgentLinearCast<hkpCapsuleTriangleAgent>::processCollision | hkpCapsuleTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, result
-void Slot7Agent::hkpSymmetricAgentLinearCast_processCollision_3(void* a, void* b, void* c, Slot7Collector* collector)
+void Slot7Agent::hkpSymmetricAgentLinearCast_processCollision_9(void* a, void* b, void* c, Slot7Collector* collector)
 {
     Slot7RootCdPoint* current = collector->end;
     float previous = collector->tail.m_distance;
@@ -8812,11 +8812,11 @@ struct Slot7Collector
 struct Slot7Agent
 {
     void hkpSphereBoxAgent_processCollision(void* a, void* b, void* c, Slot7Collector* collector);
-    void hkpSymmetricAgentLinearCast_processCollision_4(void* a, void* b, void* c, Slot7Collector* collector);
+    void hkpSymmetricAgentLinearCast_processCollision_10(void* a, void* b, void* c, Slot7Collector* collector);
 };
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereBoxAgent>::processCollision | hkpSphereBoxAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, result
-void Slot7Agent::hkpSymmetricAgentLinearCast_processCollision_4(void* a, void* b, void* c, Slot7Collector* collector)
+void Slot7Agent::hkpSymmetricAgentLinearCast_processCollision_10(void* a, void* b, void* c, Slot7Collector* collector)
 {
     Slot7RootCdPoint* current = collector->end;
     float previous = collector->tail.m_distance;
@@ -8911,11 +8911,11 @@ struct Slot7Collector
 struct Slot7Agent
 {
     void hkpSphereCapsuleAgent_processCollision(void* a, void* b, void* c, Slot7Collector* collector);
-    void hkpSymmetricAgentLinearCast_processCollision_6(void* a, void* b, void* c, Slot7Collector* collector);
+    void hkpSymmetricAgentLinearCast_processCollision_12(void* a, void* b, void* c, Slot7Collector* collector);
 };
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereCapsuleAgent>::processCollision | hkpSphereCapsuleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, result
-void Slot7Agent::hkpSymmetricAgentLinearCast_processCollision_6(void* a, void* b, void* c, Slot7Collector* collector)
+void Slot7Agent::hkpSymmetricAgentLinearCast_processCollision_12(void* a, void* b, void* c, Slot7Collector* collector)
 {
     Slot7RootCdPoint* current = collector->end;
     float previous = collector->tail.m_distance;
@@ -13487,12 +13487,12 @@ struct QGskOut
 struct QSymAgent
 {
     void hkpMultiRayConvexAgent_processCollision(void* a, void* b, void* c, QGskOut* out);
-    void hkpSymmetricAgentLinearCast_processCollision(void* a, void* b, void* c, QGskOut* out);
+    void hkpSymmetricAgentLinearCast_processCollision_7(void* a, void* b, void* c, QGskOut* out);
 };
 
 // pdb: hkpSymmetricAgentLinearCast<hkpMultiRayConvexAgent>::processCollision | hkpMultiRayConvexAgent.obj | fnv360_0822_debug, objrun, high
 // pdb params: bodyA, bodyB, input, result
-void QSymAgent::hkpSymmetricAgentLinearCast_processCollision(void* a, void* b, void* c, QGskOut* out)
+void QSymAgent::hkpSymmetricAgentLinearCast_processCollision_7(void* a, void* b, void* c, QGskOut* out)
 {
     float oldDist = out->unk3030;
     QRootCdPoint* p = out->m_firstFree;

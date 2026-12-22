@@ -348,9 +348,9 @@ template <typename T> struct hkPointerMapBase
     void FUN_00922e40();
     // memory needed for numOfKeys keys
     static int __cdecl hkMapBase_getSizeInBytesFor(int numOfKeys);
-    Iterator hkMapBase_findKey(T key) const;  // findKey
+    Iterator hkMapBase_findKey_2(T key) const;  // findKey
     void hkMapBase_insert_2(T key, T val);     // insert
-    void hkMapBase_remove(Iterator it);      // remove
+    void hkMapBase_remove_2(Iterator it);      // remove
 
     T getValue(Iterator it) const { return m_elem[(int)it + m_hashMod + 1]; }
     void setValue(Iterator it, T val) { m_elem[(int)it + m_hashMod + 1] = val; }
@@ -436,7 +436,7 @@ void __cdecl hkpTypedBroadPhaseDispatcher_removeDuplicates(EdgeArray* apEdgesA, 
         for (int i = 0; i < newPairs.getSize(); i++)
         {
             hkUint64 key = orderedKey(newPairs[i]);
-            hkPointerMapBase<hkUint64>::Iterator it = map.hkMapBase_findKey(key);
+            hkPointerMapBase<hkUint64>::Iterator it = map.hkMapBase_findKey_2(key);
             if (map.isValid(it))
             {
                 map.setValue(it, map.getValue(it) + 1);
@@ -453,7 +453,7 @@ void __cdecl hkpTypedBroadPhaseDispatcher_removeDuplicates(EdgeArray* apEdgesA, 
         for (int j = 0; j < delPairs.getSize(); j++)
         {
             hkUint64 key = orderedKey(delPairs[j]);
-            hkPointerMapBase<hkUint64>::Iterator it = map.hkMapBase_findKey(key);
+            hkPointerMapBase<hkUint64>::Iterator it = map.hkMapBase_findKey_2(key);
             if (map.isValid(it))
             {
                 hkUint64 val = map.getValue(it);
@@ -463,7 +463,7 @@ void __cdecl hkpTypedBroadPhaseDispatcher_removeDuplicates(EdgeArray* apEdgesA, 
                 }
                 else
                 {
-                    map.hkMapBase_remove(it);
+                    map.hkMapBase_remove_2(it);
                     newPairs[(hkUint32)val >> 8].m_a = 0;
                 }
             }

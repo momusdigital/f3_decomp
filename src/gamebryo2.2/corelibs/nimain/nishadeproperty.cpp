@@ -977,7 +977,7 @@ void FUN_00a81590()
 
 extern void* DAT_011f5ae0;
 void* __cdecl NiGetViewerString_2(void* p);
-void* __cdecl NiGetViewerString(const char* name, bool value);
+void* __cdecl NiGetViewerString_3(const char* name, bool value);
 struct NiArr
 {
     unsigned int m_00;
@@ -986,14 +986,14 @@ struct NiArr
     unsigned short m_0a;
     unsigned short m_0c;
     unsigned short m_0e;
-    void NiTArray_SetSize_3(unsigned int n);
-    void NiTArray_SetAt(unsigned int idx, void** out);
+    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetAt_4(unsigned int idx, void** out);
     void Add(void* x)
     {
         unsigned int i = m_0a;
         if (i >= m_08)
-            NiTArray_SetSize_3(i + m_0e);
-        NiTArray_SetAt(i, &x);
+            NiTArray_SetSize(i + m_0e);
+        NiTArray_SetAt_4(i, &x);
     }
 };
 struct FUN_00a81600_cls
@@ -1012,5 +1012,5 @@ void FUN_00a81600_cls::WriteToArray(NiArr* a)
     AppendString(a);
     a->Add(NiGetViewerString_2(DAT_011f5ae0));
     bool b = (m_18 & 1) != 0;
-    a->Add(NiGetViewerString("m_bSmooth", b));
+    a->Add(NiGetViewerString_3("m_bSmooth", b));
 }

@@ -146,7 +146,7 @@ struct NiShaderConstantMapEntry
     void* m_pConstantData;
     unsigned char unk34;
     bool m_bFlag1;
-    __declspec(noalias) void NiFixedString_OperatorAssign(const NiFixedString& kName);
+    __declspec(noalias) void NiFixedString_OperatorAssign_2(const NiFixedString& kName);
 };
 
 struct Device;
@@ -1422,7 +1422,7 @@ bool HLSLPixelShader::NiD3DHLSLPixelShader_SetShaderConstantArray(NiShaderConsta
         if (!kVariableName.Exists())
         {
             kVariableName.FUN_0043ba10(pkEntry->m_kControlPoint);
-            pkEntry->NiFixedString_OperatorAssign(kVariableName);
+            pkEntry->NiFixedString_OperatorAssign_2(kVariableName);
         }
 
         const char* hConstant = m_pShaderConstantTable->FindConstantByName(NULL, kVariableName);
@@ -2790,14 +2790,14 @@ struct Entry
     int m_uiFormID;
     bool unk34;
     bool m_resolved;
-    __declspec(noalias) void NiFixedString_OperatorAssign(const String& name);
+    __declspec(noalias) void NiFixedString_OperatorAssign_2(const String& name);
     __forceinline char* AcquireName()
     {
         String name(m_name);
         if (name.IsEmpty())
         {
             name = m_path;
-            NiFixedString_OperatorAssign(name);
+            NiFixedString_OperatorAssign_2(name);
         }
         return name.m_p;
     }
@@ -2840,7 +2840,7 @@ bool Player::NiD3DHLSLPixelShader_SetShaderConstant(Entry* entry, int arg, int e
         if (name.IsEmpty())
         {
             name = entry->m_path;
-            entry->NiFixedString_OperatorAssign(name);
+            entry->NiFixedString_OperatorAssign_2(name);
         }
         char* text = name;
         int handle = m_library->Find(0, text);

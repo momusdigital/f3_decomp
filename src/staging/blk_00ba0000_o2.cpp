@@ -969,14 +969,14 @@ struct FUN_00bb3400_Class
     int* m_ac;
     int* m_b0;
 
-    int __thiscall SkyShaderProperty_SetupGeometry(NiAVObject* a, int b, int c);
+    int __thiscall SkyShaderProperty_SetupGeometry_2(NiAVObject* a, int b, int c);
 };
 
 // @fnv 0x00bb3400
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: SkyShaderProperty::SetupGeometry | SkyShaderProperty.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: apGeometry
-int FUN_00bb3400_Class::SkyShaderProperty_SetupGeometry(NiAVObject* apObject, int b, int c)
+int FUN_00bb3400_Class::SkyShaderProperty_SetupGeometry_2(NiAVObject* apObject, int b, int c)
 {
     if (reinterpret_cast<char*>(apObject) + 0x9c == 0)
         apObject->UpdateSceneObject();
@@ -8860,8 +8860,8 @@ struct StrArrView
     unsigned short elementSize;
     unsigned short growBy;
 };
-extern char* __cdecl NiGetViewerString_8(const char*, float);
-extern char* __cdecl FUN_00a7d5e0(const char*, unsigned int);
+extern char* __cdecl NiGetViewerString_10(const char*, float);
+extern char* __cdecl NiGetViewerString_12(const char*, unsigned int);
 
 void* __cdecl NiMemObject_OperatorNew(unsigned int);
 void __cdecl NiMemObject_OperatorDelete(void*, unsigned int);
@@ -8914,7 +8914,7 @@ struct FNVArray
 };
 
 extern void* gSetting;
-extern char* NiGetViewerString_8(const char* name, float value);
+extern char* NiGetViewerString_10(const char* name, float value);
 extern const char gFirstName[];
 extern const char gSecondName[];
 
@@ -8944,8 +8944,8 @@ void FNVCaller::BSFogProperty_GetViewerStrings(FNVArray* destination)
 {
     Initialize(destination);
     destination->Append(NiGetViewerString_2(gSetting));
-    destination->Append(NiGetViewerString_8(gFirstName, value2c));
-    destination->Append(NiGetViewerString_8(gSecondName, value30));
+    destination->Append(NiGetViewerString_10(gFirstName, value2c));
+    destination->Append(NiGetViewerString_10(gSecondName, value30));
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -8981,14 +8981,14 @@ struct EffectArray
     int unk00;
     EffectParam** data;
     int unk08, unk0c;
-    void NiTArray_SetAt(unsigned, EffectParam* const&);
+    void NiTArray_SetAt_4(unsigned, EffectParam* const&);
 };
 struct TextureArray
 {
     int unk00;
     TextureOwned** data;
     int unk08, unk0c;
-    void NiTArray_SetAt(unsigned, TextureOwned* const&);
+    void NiTArray_SetAt_4(unsigned, TextureOwned* const&);
 };
 struct BaseEffect
 {
@@ -9026,27 +9026,27 @@ FUN_00bb83d0::~FUN_00bb83d0()
     if (effects.data[0])
     {
         delete effects.data[0];
-        effects.NiTArray_SetAt(0, (EffectParam*)0);
+        effects.NiTArray_SetAt_4(0, (EffectParam*)0);
     }
     if (effects.data[1])
     {
         delete effects.data[1];
-        effects.NiTArray_SetAt(1, (EffectParam*)0);
+        effects.NiTArray_SetAt_4(1, (EffectParam*)0);
     }
     if (textures.data[3])
     {
         delete textures.data[3];
-        textures.NiTArray_SetAt(3, (TextureOwned*)0);
+        textures.NiTArray_SetAt_4(3, (TextureOwned*)0);
     }
     if (textures.data[4])
     {
         delete textures.data[4];
-        textures.NiTArray_SetAt(4, (TextureOwned*)0);
+        textures.NiTArray_SetAt_4(4, (TextureOwned*)0);
     }
     if (textures.data[2])
     {
         delete textures.data[2];
-        textures.NiTArray_SetAt(2, (TextureOwned*)0);
+        textures.NiTArray_SetAt_4(2, (TextureOwned*)0);
     }
 }
 
@@ -12418,7 +12418,7 @@ struct FUN_00ba12d0 : FUN_00ba3d30
     FUN_00ba3a00 m_98;
     ~FUN_00ba12d0();
 };
-// Deletes each non-null entry in effects.data for indices 0-11 and clears the slot via NiTArray_SetAt.
+// Deletes each non-null entry in effects.data for indices 0-11 and clears the slot via NiTArray_SetAt_4.
 // @fnv 0x00ba12d0
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: ImageSpaceEffectWaterFFT::~ImageSpaceEffectWaterFFT | ImageSpaceEffectWaterFFT.obj | fnv360_0822_retail, objrun_prop, low
@@ -12429,7 +12429,7 @@ FUN_00ba12d0::~FUN_00ba12d0()
         if (effects.data[i])
         {
             delete effects.data[i];
-            effects.NiTArray_SetAt(i, 0);
+            effects.NiTArray_SetAt_4(i, 0);
         }
     }
 }
@@ -12822,7 +12822,7 @@ struct Obj
 
 struct TextureHolder
 {
-    void __thiscall ImageSpaceTexture_SetTexture(void*);
+    void __thiscall ImageSpaceTexture_SetTexture_2(void*);
 };
 struct TextureSource131
 {
@@ -12873,18 +12873,18 @@ extern float DAT_011ae5fc;
 // pdb params: pParam
 bool EffectCtx::ImageSpaceEffectInterface_UpdateParams(int aiUnused)
 {
-    ((TextureHolder*)m_ppTextures[3])->ImageSpaceTexture_SetTexture((void*)DAT_01200810);
-    ((TextureHolder*)m_ppTextures[4])->ImageSpaceTexture_SetTexture((void*)DAT_01200814);
+    ((TextureHolder*)m_ppTextures[3])->ImageSpaceTexture_SetTexture_2((void*)DAT_01200810);
+    ((TextureHolder*)m_ppTextures[4])->ImageSpaceTexture_SetTexture_2((void*)DAT_01200814);
 
     if (DAT_01200818)
     {
-        ((TextureHolder*)m_ppTextures[2])->ImageSpaceTexture_SetTexture((void*)DAT_01200818);
+        ((TextureHolder*)m_ppTextures[2])->ImageSpaceTexture_SetTexture_2((void*)DAT_01200818);
     }
     else
     {
         void** textures = m_ppTextures;
         void* texture = ((TextureSource131*)textures[1])->ImageSpaceTexture_GetTexture();
-        ((TextureHolder*)textures[2])->ImageSpaceTexture_SetTexture(texture);
+        ((TextureHolder*)textures[2])->ImageSpaceTexture_SetTexture_2(texture);
     }
 
     float fa = 0.0f;
@@ -12957,7 +12957,7 @@ int __stdcall FUN_00ba8a90(int arg0, int arg1, int arg2, int arg3, int arg4, int
 
 // The pack names the two 16-bit count pairs as integer storage words.
 // Decode/update those words without accessing a different scalar type.
-void EffectArray::NiTArray_SetAt(unsigned index, EffectParam* const& value)
+void EffectArray::NiTArray_SetAt_4(unsigned index, EffectParam* const& value)
 {
     unsigned size = static_cast<unsigned>(unk08) >> 16;
     if (index >= size)
@@ -12982,7 +12982,7 @@ struct FUN_00baa180 : BaseEffect
     virtual void unused();
     ~FUN_00baa180();
 };
-// Destructor: if the first entry in effects is non-null, deletes it and clears that slot via NiTArray_SetAt(0, 0).
+// Destructor: if the first entry in effects is non-null, deletes it and clears that slot via NiTArray_SetAt_4(0, 0).
 // @fnv 0x00baa180
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: ImageSpaceEffectRadialBlur::~ImageSpaceEffectRadialBlur | ImageSpaceEffectRadialBlur.obj | fnv360_0721_beta, objrun_prop, low
@@ -12991,7 +12991,7 @@ FUN_00baa180::~FUN_00baa180()
     if (effects.data[0] != 0)
     {
         delete effects.data[0];
-        effects.NiTArray_SetAt(0, 0);
+        effects.NiTArray_SetAt_4(0, 0);
     }
 }
 
@@ -13004,8 +13004,8 @@ void __cdecl NiAmbientLight_LinkObject()
     NiLight_LinkObject();
 }
 
-char* __cdecl NiGetViewerString_6(const char*, int);
-char* __cdecl NiGetViewerString(const char*, void*);
+char* __cdecl NiGetViewerString_8(const char*, int);
+char* __cdecl NiGetViewerString_11(const char*, void*);
 unsigned int __cdecl FUN_00c4bb40(void*);
 int __cdecl FUN_00406d00(char*, unsigned int, const char*, ...);
 
@@ -13080,7 +13080,7 @@ void __thiscall FUN_00baeee0_shell::AppendToStringArray(StrArr* arr)
     }
 
     {
-        char* val = NiGetViewerString_6("SOType", soType);
+        char* val = NiGetViewerString_8("SOType", soType);
         unsigned int idx = view->count;
         if (idx >= view->capacity)
             arr->SetSize(view->growBy + idx);
@@ -13091,7 +13091,7 @@ void __thiscall FUN_00baeee0_shell::AppendToStringArray(StrArr* arr)
         const char* name = tex ? tex->name : "";
         if (!name)
             name = "";
-        char* val = FUN_00a7d5e0("Blend Texture", (unsigned int)name);
+        char* val = NiGetViewerString_12("Blend Texture", (unsigned int)name);
         unsigned int idx = view->count;
         if (idx >= view->capacity)
             arr->SetSize(view->growBy + idx);
@@ -13099,7 +13099,7 @@ void __thiscall FUN_00baeee0_shell::AppendToStringArray(StrArr* arr)
     }
 
     {
-        char* val = NiGetViewerString_8("Blend Value", blendValue);
+        char* val = NiGetViewerString_10("Blend Value", blendValue);
         unsigned int idx = view->count;
         if (idx >= view->capacity)
             arr->SetSize(view->growBy + idx);
@@ -13111,7 +13111,7 @@ void __thiscall FUN_00baeee0_shell::AppendToStringArray(StrArr* arr)
         unsigned int r = FUN_00c4bb40(bt);
         if (r)
         {
-            char* val = FUN_00a7d5e0("base texture", r);
+            char* val = NiGetViewerString_12("base texture", r);
             unsigned int idx = view->count;
             if (idx >= view->capacity)
                 arr->SetSize(view->growBy + idx);
@@ -13120,7 +13120,7 @@ void __thiscall FUN_00baeee0_shell::AppendToStringArray(StrArr* arr)
         else
         {
             void* bt2 = baseTex;
-            char* val = NiGetViewerString("base texture", bt2);
+            char* val = NiGetViewerString_11("base texture", bt2);
             unsigned int idx = view->count;
             if (idx >= view->capacity)
                 arr->SetSize(view->growBy + idx);
@@ -13132,7 +13132,7 @@ void __thiscall FUN_00baeee0_shell::AppendToStringArray(StrArr* arr)
     {
         FUN_00406d00(buf, 256, "%d %d %d %d", (int)(col60 * 255.0), (int)(col64 * 255.0), (int)(col68 * 255.0),
                      (int)(col6c * 255.0));
-        char* val = FUN_00a7d5e0("Blend Color", (unsigned int)buf);
+        char* val = NiGetViewerString_12("Blend Color", (unsigned int)buf);
         unsigned int idx = view->count;
         if (idx >= view->capacity)
             arr->SetSize(view->growBy + idx);
@@ -13142,8 +13142,8 @@ void __thiscall FUN_00baeee0_shell::AppendToStringArray(StrArr* arr)
 
 
 namespace fnv_00bb1160 {
-char* NiGetViewerString_6(const char*, int);
-char* NiGetViewerString(const char*, void*);
+char* NiGetViewerString_8(const char*, int);
+char* NiGetViewerString_11(const char*, void*);
 const char* FUN_00c4bb40(void*);
 }  // namespace fnv_00bb1160
 
@@ -13794,7 +13794,7 @@ struct S00ba1770_Param : EffectParam
 
 struct S00ba1770_Tex
 {
-    unsigned int NiTArray_SetSize_2(unsigned int size);
+    unsigned int NiTArray_SetSize(unsigned int size);
 };
 
 struct S00ba1770_Src
@@ -13826,49 +13826,49 @@ struct S00ba1770_Effect : BaseEffect
 void S00ba1770_Effect::ImageSpaceEffectWaterFFT_Setup(S00ba1770_Data* data, int unused)
 {
     SetTextureArraySize(12);
-    reinterpret_cast<S00ba1770_Tex&>(textures).NiTArray_SetSize_2(10);
+    reinterpret_cast<S00ba1770_Tex&>(textures).NiTArray_SetSize(10);
     S00ba1770_Param* p;
 
     p = new S00ba1770_Param;
     p->ImageSpaceShaderParam_InitConstantMap(2, 3);
     p->unk55 = false;
-    effects.NiTArray_SetAt(0, p);
+    effects.NiTArray_SetAt_4(0, p);
     ImageSpaceEffect_SetEffect(0, data->unk08->GetAt(0), p, 0);
 
     p = new S00ba1770_Param;
     p->ImageSpaceShaderParam_InitConstantMap(2, 3);
     p->unk55 = false;
-    effects.NiTArray_SetAt(1, p);
+    effects.NiTArray_SetAt_4(1, p);
     ImageSpaceEffect_SetEffect(1, data->unk08->GetAt(1), p, 0);
 
     p = new S00ba1770_Param;
     p->ImageSpaceShaderParam_InitConstantMap(2, 3);
     p->unk55 = false;
-    effects.NiTArray_SetAt(2, p);
+    effects.NiTArray_SetAt_4(2, p);
     ImageSpaceEffect_SetEffect(2, data->unk08->GetAt(2), p, 0);
 
     p = new S00ba1770_Param;
     p->ImageSpaceShaderParam_InitConstantMap(2, 3);
     p->unk55 = false;
-    effects.NiTArray_SetAt(3, p);
+    effects.NiTArray_SetAt_4(3, p);
     ImageSpaceEffect_SetEffect(3, data->unk08->GetAt(3), p, 0);
 
     p = new S00ba1770_Param;
     p->ImageSpaceShaderParam_InitConstantMap(2, 3);
     p->unk55 = false;
-    effects.NiTArray_SetAt(4, p);
+    effects.NiTArray_SetAt_4(4, p);
     ImageSpaceEffect_SetEffect(4, data->unk08->GetAt(4), p, 0);
 
     p = new S00ba1770_Param;
     p->ImageSpaceShaderParam_InitConstantMap(2, 3);
     p->unk55 = false;
-    effects.NiTArray_SetAt(5, p);
+    effects.NiTArray_SetAt_4(5, p);
     ImageSpaceEffect_SetEffect(5, data->unk08->GetAt(5), p, 0);
 
     p = new S00ba1770_Param;
     p->ImageSpaceShaderParam_InitConstantMap(2, 3);
     p->unk55 = false;
-    effects.NiTArray_SetAt(6, p);
+    effects.NiTArray_SetAt_4(6, p);
     ImageSpaceEffect_SetEffect(6, data->unk08->GetAt(6), p, 0);
 }
 
@@ -17092,8 +17092,8 @@ struct List_b9fcc0
     RefPtr_b9fcc0 PopBack();
     void ReleaseRefCountedNode(SessionNode*);
 
-    RefPtr_b9fcc0 NiTPointerListBase_RemovePos(void*& key);
-    RefPtr_b9fcc0 NiTPointerListBase_Remove(const RefPtr_b9fcc0& item);
+    RefPtr_b9fcc0 NiTPointerListBase_RemovePos_2(void*& key);
+    RefPtr_b9fcc0 NiTPointerListBase_Remove_2(const RefPtr_b9fcc0& item);
 };
 
 struct BA01A0Owner
@@ -17159,7 +17159,7 @@ struct BA01A0Owner
     void ShadowSceneLight_RemoveTriGeom(BA01A0Item* item, void* key);
 };
 
-// If the item's target type is 1 to 12, calls its AddWatcher with this; then calls kList.NiTPointerListBase_RemovePos with key, or NiTPointerListBase_Remove with the item when key is null.
+// If the item's target type is 1 to 12, calls its AddWatcher with this; then calls kList.NiTPointerListBase_RemovePos_2 with key, or NiTPointerListBase_Remove_2 with the item when key is null.
 // @f3 0x00b221a0
 struct Target593 {void BSShaderLightingProperty_RemoveLight(BA01A0Owner*) throw();};
 struct List593 : List_b9fcc0 {
@@ -18186,7 +18186,7 @@ struct Mgr
 };
 struct TexMgr
 {
-    void* __thiscall BSTextureManager_BorrowRenderedTexture_2(void* a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
+    void* __thiscall BSTextureManager_BorrowRenderedTexture(void* a, int b, int c, int d, int e, int f, int g, int h, int i, int j);
 };
 struct ISMArr
 {
@@ -18394,7 +18394,7 @@ void __thiscall Badb90This::ImageSpaceEffectHDR_Render(int a0, int a1, int a2, i
             a2 = 1;
         int nw = w;
         int nh = a2;
-        texB.FUN_00ba37a0(DAT_011f91a8->BSTextureManager_BorrowRenderedTexture_2(DAT_011f9508, nw, nh, 4, 0x71, 0, 0, 0, 0, 0));
+        texB.FUN_00ba37a0(DAT_011f91a8->BSTextureManager_BorrowRenderedTexture(DAT_011f9508, nw, nh, 4, 0x71, 0, 0, 0, 0, 0));
         texB.FUN_00ba3750(1);
         if (nh > 1 || nw > 1)
         {

@@ -372,14 +372,14 @@ struct S_Arr
         m_cap = 0x80000000;
     }
 };
-struct InitHkClass_hkVehicleSuspension : FUN_00ddcc60, S_D, S_E
+struct InitHkClass_hkVehicleSuspension_14 : FUN_00ddcc60, S_D, S_E
 {
     S_Arr m30;
-    virtual ~InitHkClass_hkVehicleSuspension() throw();
+    virtual ~InitHkClass_hkVehicleSuspension_14() throw();
 };
 // Destroys the object: calls PassMembersToTarget on each of m24->m6c up to m24->m70, then clears m30.
 // @fnv 0x00d63cb0
-InitHkClass_hkVehicleSuspension::~InitHkClass_hkVehicleSuspension() throw()
+InitHkClass_hkVehicleSuspension_14::~InitHkClass_hkVehicleSuspension_14() throw()
 {
     if (m24)
     {
@@ -457,7 +457,7 @@ struct FUN_00d63e10_cls
     unsigned short m_uSize;
     unsigned short m_u06;
 
-    void InitHkClass_hkVehicleSuspension();
+    void InitHkClass_hkVehicleSuspension_14();
 
     FUN_00d63e10_cls* Destroy(unsigned char acFlags);
     static void operator delete(void* apMemory) throw();
@@ -623,10 +623,10 @@ void VehicleViewerD635::AddVehicle(hkReferencedObjectD635* pkObj)
 
 
 // VC9 adjustor thunk: dual-slot override + static global forces
-// [thunk]: TO::InitHkClass_hkTyremarksWheel`adjustor{32}' = sub ecx,0x20; jmp TO::InitHkClass_hkTyremarksWheel
+// [thunk]: TO::InitHkClass_hkTyremarksWheel_14`adjustor{32}' = sub ecx,0x20; jmp TO::InitHkClass_hkTyremarksWheel_14
 struct Prim
 {
-    virtual void InitHkClass_hkTyremarksWheel();
+    virtual void InitHkClass_hkTyremarksWheel_14();
     int p04;
     int p08;
     int p0c;
@@ -638,13 +638,13 @@ struct Prim
 
 struct B1
 {
-    virtual void InitHkClass_hkTyremarksWheel();
+    virtual void InitHkClass_hkTyremarksWheel_14();
 };
 
 struct TO : Prim, B1
 {
 // @fnv 0x00d63dd0
-    virtual void InitHkClass_hkTyremarksWheel();
+    virtual void InitHkClass_hkTyremarksWheel_14();
 };
 
 static TO g_thunk;

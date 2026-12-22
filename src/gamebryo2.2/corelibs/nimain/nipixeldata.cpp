@@ -542,7 +542,7 @@ void NiPixelDataLoad::NiPixelData_LoadBinary(NiStreamLoad& stream)
 struct GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610 g_011f4a90;
 char* __cdecl NiGetViewerString_2(char* pcText);
-char* __cdecl NiGetViewerString_7(const char* pcName, unsigned int uiValue);
+char* __cdecl NiGetViewerString_9(const char* pcName, unsigned int uiValue);
 struct StrArr
 {
     void* vtable;
@@ -598,17 +598,17 @@ void FUN_00a7c820_shell::AppendPixelDataDebugStrings(StrArr* pkStrings)
     const PixelView* pkThis = (const PixelView*)this;
     char* pcString = NiGetViewerString_2(*(char**)&g_011f4a90);
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_7("Width", pkThis->GetWidth());
+    pcString = NiGetViewerString_9("Width", pkThis->GetWidth());
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_7("Height", pkThis->GetHeight());
+    pcString = NiGetViewerString_9("Height", pkThis->GetHeight());
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_7("m_uiMipmapLevels", m_uiMipmapLevels);
+    pcString = NiGetViewerString_9("m_uiMipmapLevels", m_uiMipmapLevels);
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_7("m_uiFaces", m_uiFaces);
+    pcString = NiGetViewerString_9("m_uiFaces", m_uiFaces);
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_7("TotalSizeInBytes", PixelTotalSize(this));
+    pcString = NiGetViewerString_9("TotalSizeInBytes", PixelTotalSize(this));
     pkStrings->Add(pcString);
-    pcString = NiGetViewerString_7("FaceSizeInBytes", PixelFaceSize(this));
+    pcString = NiGetViewerString_9("FaceSizeInBytes", PixelFaceSize(this));
     pkStrings->Add(pcString);
 }
 

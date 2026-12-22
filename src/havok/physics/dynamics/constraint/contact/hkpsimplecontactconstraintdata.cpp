@@ -196,9 +196,9 @@ struct S_00d92fd0_Atom
     int unk04, unk08, unk0c, unk10;
     S_00d92fd0_Atom* next;
     void FUN_00d21d00(int a, float b, int c, int d, int e, int f);
-    void InitHkClass_hkbSequenceStringData(int a, float b, int c, int d, int e, int f);
+    void InitHkClass_hkbSequenceStringData_6(int a, float b, int c, int d, int e, int f);
     void FUN_00d21fc0(int a, float b, int c, int d, int e, int f);
-    void InitHkClass_hkbVariableSetTarget(int a, float b, int c, int d, int e, int f);
+    void InitHkClass_hkbVariableSetTarget_6(int a, float b, int c, int d, int e, int f);
 };
 struct S_00d92fd0_Arr
 {

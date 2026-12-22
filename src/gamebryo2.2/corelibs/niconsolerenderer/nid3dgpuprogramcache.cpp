@@ -642,7 +642,7 @@ struct ShaderLibrary8e
     void __thiscall RegisterShader();
 };
 ShaderLibrary8e* __stdcall NiD3DShaderProgramFactory_GetInstance(ShaderProgram8e* pkProgram);
-long __stdcall D3DXCreateBuffer(unsigned int uiNumBytes, ShaderBuffer8e** ppkBuffer);
+long __stdcall D3DXCreateBuffer_2(unsigned int uiNumBytes, ShaderBuffer8e** ppkBuffer);
 extern const char* DAT_0126fa48;
 extern const char* DAT_0126fa40;
 extern ShaderFactory8e* DAT_0126fa3c;
@@ -704,7 +704,7 @@ bool ShaderLoader8e::LoadShaderProgram(ShaderStream8e* pkStream, const FixedStri
     }
 
     ShaderBuffer8e* pkBuffer = 0;
-    if (D3DXCreateBuffer(uiCodeSize, &pkBuffer) < 0)
+    if (D3DXCreateBuffer_2(uiCodeSize, &pkBuffer) < 0)
         return false;
 
     LoadBinary8e(pkStream, (char*)pkBuffer->GetBufferPointer(), uiCodeSize);

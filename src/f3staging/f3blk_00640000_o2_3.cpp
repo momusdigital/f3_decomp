@@ -34,7 +34,7 @@ struct SubList60 {
 };
 
 struct SubList90 {
-    bool ListBox_IsSelected(Tile* tile);
+    bool ListBox_IsSelected_2(Tile* tile);
     void ListBox_DeselectAll(int flag);
     void FUN_00655950(Tile* tile, int mode);
     int LevelUpMenu_CountSelectedPerks();
@@ -168,7 +168,7 @@ public:
 bool Manager::LevelUpMenu_DoClick(int action, Tile* tile) {
     switch (action) {
     case 11: {
-        if (sub90.ListBox_IsSelected(tile)) {
+        if (sub90.ListBox_IsSelected_2(tile)) {
             sub90.FUN_00655950(tile, 2);
             FUN_00656ed0(tile);
         } else if (tile->Tile_GetFloat(DAT_01076904) == DAT_00dbeb78) {

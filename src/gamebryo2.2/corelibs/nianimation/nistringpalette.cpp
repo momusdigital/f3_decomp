@@ -55,7 +55,7 @@ struct FUN_00a471d0_Stream
 // @fnv 0x00a471d0
 // pdb: NiStreamLoadBinary<char> | NiStringPalette.obj | fnv360_0721_beta, caller, medium
 // pdb params: kStream, pValue, uiNumEls
-void NiStreamLoadBinary_2(FUN_00a471d0_Stream* kStream, unsigned char* pBuffer, unsigned int uiNumEls)
+void NiStreamLoadBinary_4(FUN_00a471d0_Stream* kStream, unsigned char* pBuffer, unsigned int uiNumEls)
 {
     FUN_00a471d0_Input* __restrict input = kStream->input;
     unsigned int size = 1;

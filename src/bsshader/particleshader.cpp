@@ -105,7 +105,7 @@ void __thiscall FUN_00ba52f0_shell::FUN_00ba52f0()
 }
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-void NiPointer_OperatorAssign();
+void NiD3DPass_ReturnPassToPool();
 extern "C" void FUN_00be0f10();
 
 struct ComTarget
@@ -125,7 +125,7 @@ struct RefSlot
         {
             if (--*(int*)((char*)p + 0x64) == 0)
             {
-                ((void(__thiscall*)(void*))NiPointer_OperatorAssign)(p);
+                ((void(__thiscall*)(void*))NiD3DPass_ReturnPassToPool)(p);
             }
         }
     }
@@ -136,7 +136,7 @@ struct RefSlot
         {
             if (--*(int*)((char*)p + 0x64) == 0)
             {
-                ((void(__thiscall*)(void*))NiPointer_OperatorAssign)(p);
+                ((void(__thiscall*)(void*))NiD3DPass_ReturnPassToPool)(p);
             }
             value = 0;
         }

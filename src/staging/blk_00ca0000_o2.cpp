@@ -293,12 +293,12 @@ struct FUN_00cbc8b0 : NiTMapBaseStub
     void* m_vtbl;
     void* m_field;
     void* m_p;
-    FUN_00cbc8b0* __thiscall NiTMapBase_ScalarDeletingDestructor(int flags);
+    FUN_00cbc8b0* __thiscall NiTMapBase_ScalarDeletingDestructor_9(int flags);
 };
 // Sets the vtable, calls RemoveAll, frees m_p, and if flags has bit 0 set deallocates this via g_memoryManager; returns this.
 // @fnv 0x00cbc8b0
 // pdb: NiTMapBase<DFALL<NiTMapItem<TESObjectCELL *,bool> >,TESObjectCELL *,bool>::`scalar deleting destructor' | BGSSceneInfo.obj | fnv360_0822_retail, vtable, medium
-FUN_00cbc8b0* __thiscall FUN_00cbc8b0::NiTMapBase_ScalarDeletingDestructor(int flags)
+FUN_00cbc8b0* __thiscall FUN_00cbc8b0::NiTMapBase_ScalarDeletingDestructor_9(int flags)
 {
     m_vtbl = &DAT_010c91a8;
     RemoveAll();
@@ -2045,14 +2045,14 @@ struct S_00ca49a0_Array
     int unk08;
     unsigned int m_uiESize;
     unsigned int m_uiCount;
-    void NiTLargeArray_SetAt_2(unsigned int idx, const S_00ca49a0_Elem& e);
+    void NiTLargeArray_SetAt_4(unsigned int idx, const S_00ca49a0_Elem& e);
 };
 
 // Stores element e at index idx, growing m_uiESize and adjusting m_uiCount when the slot's empty/non-empty state changes.
 // @fnv 0x00ca49a0
 // pdb: NiTLargeArray<hkNiTriStripsData,NiTMallocInterface<hkNiTriStripsData> >::SetAt | hkNiTriStripsShape.obj | fnv360_0822_retail, call_gap_sim, medium
 // pdb params: uiIndex, element
-void S_00ca49a0_Array::NiTLargeArray_SetAt_2(unsigned int uiIndex, const S_00ca49a0_Elem& arElem)
+void S_00ca49a0_Array::NiTLargeArray_SetAt_4(unsigned int uiIndex, const S_00ca49a0_Elem& arElem)
 {
     if (uiIndex >= m_uiESize)
     {
@@ -4640,7 +4640,7 @@ int FUN_00ca9da0_cls::EnsureSpawnedObject()
 
 struct FUN_00ca9b40_Obj
 {
-    void __thiscall PackageLocation_InitLoadGame(int value);
+    void __thiscall PackageLocation_InitLoadGame_2(int value);
 };
 
 struct FUN_00ca9e50_Obj
@@ -4658,7 +4658,7 @@ void __thiscall FUN_00ca9e50_Obj::TESUseItemPackageData_InitLoadGame(int value)
 {
     if (this->unk04 != 0)
     {
-        this->unk04->PackageLocation_InitLoadGame(value);
+        this->unk04->PackageLocation_InitLoadGame_2(value);
     }
 }
 
@@ -7720,8 +7720,8 @@ struct StrArr
 };
 extern char* DAT_012682e8;
 char* __cdecl NiGetViewerString_2(char*);
-char* __cdecl NiGetViewerString_7(const char*, unsigned int);
-char* __cdecl NiGetViewerString_6(const char*, int);
+char* __cdecl NiGetViewerString_9(const char*, unsigned int);
+char* __cdecl NiGetViewerString_8(const char*, int);
 struct PartValue
 {
     int value;
@@ -7808,8 +7808,8 @@ namespace q58
     {
         bool b;
     };
-    char* __cdecl NiGetViewerString(const char* s, Flag58 b);
-    char* __cdecl FUN_00a7d5e0(const char* s, const char* v);
+    char* __cdecl NiGetViewerString_3(const char* s, Flag58 b);
+    char* __cdecl NiGetViewerString_12(const char* s, const char* v);
 }
 using namespace q58;
     // pdb: bhkNiTriStripsShape::GetViewerStrings | bhkNiTriStripsShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
@@ -7824,25 +7824,25 @@ using namespace q58;
         Sub* sub = this ? (Sub*)unk08 : 0;
         unsigned int count = sub->m_84->m_count;
         {
-            char* text = NiGetViewerString_7("Subparts", count);
+            char* text = NiGetViewerString_9("Subparts", count);
             output->AppendReference(text);
         }
         if (count > 5)
             count = 5;
         for (unsigned int i = 0; i < count; ++i)
         {
-            output->Append(NiGetViewerString_7("Part", i));
+            output->Append(NiGetViewerString_9("Part", i));
             PartValue value;
             value.value = (int)sub->m_84->m_entries[i].f0;
             value.AppendToViewerStrings(output);
             const char* matName = DAT_00f79fb0[sub->m_84->m_entries[i].f8 & 0x1f];
-            output->Append(FUN_00a7d5e0("MATERIAL", matName));
+            output->Append(NiGetViewerString_12("MATERIAL", matName));
             Flag58 platform;
             platform.b = (sub->m_84->m_entries[i].f8 >> 5) & 1;
-            output->Append(NiGetViewerString("PLATFORM", platform));
+            output->Append(NiGetViewerString_3("PLATFORM", platform));
             Flag58 stairs;
             stairs.b = (sub->m_84->m_entries[i].f8 >> 6) & 1;
-            output->Append(NiGetViewerString("STAIRS", stairs));
+            output->Append(NiGetViewerString_3("STAIRS", stairs));
         }
     }
 
@@ -8530,20 +8530,20 @@ struct SArr046
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize_3(unsigned int size);
-    void NiTArray_SetAt(unsigned int index, char*& value);
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index, char*& value);
     void AppendReference(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            NiTArray_SetSize_3(index + m_usGrowBy);
-        NiTArray_SetAt(index, value);
+            NiTArray_SetSize(index + m_usGrowBy);
+        NiTArray_SetAt_4(index, value);
     }
     __forceinline void Append(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            NiTArray_SetSize_3(index + m_usGrowBy);
+            NiTArray_SetSize(index + m_usGrowBy);
         if (index >= m_usSize)
         {
             m_usSize = (unsigned short)(index + 1);
@@ -8591,8 +8591,8 @@ struct SubObj046
 
 extern int DAT_012682dc;
 char* __cdecl NiGetViewerString_2(char* a);
-char* __cdecl NiGetViewerString_7(const char* s, unsigned int n);
-char* __cdecl NiGetViewerString_6(const char* s, int n);
+char* __cdecl NiGetViewerString_9(const char* s, unsigned int n);
+char* __cdecl NiGetViewerString_8(const char* s, int n);
 
 struct ThisCls046
 {
@@ -8613,22 +8613,22 @@ struct StringArrayF3
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void NiTArray_SetSize_4(unsigned int size);
-    void NiTArray_SetAt_5(unsigned int index, char*& value);
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index, char*& value);
 
     void AppendReference(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            NiTArray_SetSize_4(index + m_usGrowBy);
-        NiTArray_SetAt_5(index, value);
+            NiTArray_SetSize(index + m_usGrowBy);
+        NiTArray_SetAt_4(index, value);
     }
 
     __forceinline void Append(char* value)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            NiTArray_SetSize_4(index + m_usGrowBy);
+            NiTArray_SetSize(index + m_usGrowBy);
         if (index >= m_usSize)
         {
             m_usSize = (unsigned short)(index + 1);
@@ -8669,8 +8669,8 @@ struct MarkListF3
 };
 
 extern char* DAT_0116da64;
-char* __cdecl NiGetViewerString_3(const char* name);
-char* __cdecl NiGetViewerString_9(const char* format, unsigned int value);
+char* __cdecl FUN_00847b50(const char* name);
+char* __cdecl FUN_00847d80(const char* format, unsigned int value);
 char* __cdecl FUN_00847dd0(const char* format, float value);
 
 // pdb: BSFurnitureMarker::GetViewerStrings | BSFurnitureMarker.obj | fnv360_0822_retail, vtable, medium
@@ -8680,15 +8680,15 @@ void ThisCls046::AppendSubpartNames(SArr046* arrRaw)
     MarkListF3* self = reinterpret_cast<MarkListF3*>(this);
     StringArrayF3* strings = reinterpret_cast<StringArrayF3*>(arrRaw);
     self->NiExtraData_GetViewerStrings(strings);
-    strings->AppendReference(NiGetViewerString_3(DAT_0116da64));
+    strings->AppendReference(FUN_00847b50(DAT_0116da64));
     unsigned int count = self->count;
-    strings->AppendReference(NiGetViewerString_9("iMarks", count));
+    strings->AppendReference(FUN_00847d80("iMarks", count));
     for (unsigned int i = 0; i < count; ++i)
     {
-        strings->Append(NiGetViewerString_9("Mark", i));
+        strings->Append(FUN_00847d80("Mark", i));
         MarkF3& mark = self->marks[i];
         unsigned int markNumber = mark.number;
-        strings->Append(NiGetViewerString_9(" Number", markNumber));
+        strings->Append(FUN_00847d80(" Number", markNumber));
         strings->Append(mark.FUN_00823dc0(" Pos"));
         strings->Append(FUN_00847dd0(" Heading", (float)(mark.heading / 1000.0)));
     }
@@ -10051,13 +10051,13 @@ class CBADDynamicArray : public CA0E60Array
   public:
     void FUN_00cb9d50(void** elements, unsigned int count);
     void ReleaseItems(void** elements, unsigned int count);
-    void BSSimpleArray_SetSize(unsigned int requestedSize, bool compact);
+    void BSSimpleArray_SetSize_25(unsigned int requestedSize, bool compact);
 };
 
 // @fnv 0x00cbadf0
 // pdb: BSSimpleArray<NiPointer<ObstacleUndoData>,1024>::SetSize | NavMesh_LoadSave.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiNewSize, abFreeMemory
-void CBADDynamicArray::BSSimpleArray_SetSize(unsigned int requestedSize, bool compact)
+void CBADDynamicArray::BSSimpleArray_SetSize_25(unsigned int requestedSize, bool compact)
 {
     if (requestedSize == 0)
     {
@@ -10957,7 +10957,7 @@ struct FUN_00cbadb0_Obj
 };
 // Destructor that releases the m_items array via ReleaseItems and releaseItem, then nulls m_items and the two counters.
 // @fnv 0x00cbadb0
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 FUN_00cbadb0_Obj::~FUN_00cbadb0_Obj()
 {
     if (m_items)
@@ -11048,7 +11048,7 @@ FUN_00cbaf90::~FUN_00cbaf90()
 
 struct CBB050Array
 {
-    void BSSimpleArray_SetSize(unsigned int count, bool enabled);
+    void BSSimpleArray_SetSize_25(unsigned int count, bool enabled);
 };
 struct CBB050Object
 {
@@ -11059,7 +11059,7 @@ struct CBB050Object
     void NiExtraData_LoadBinary(ReadStream* stream);
     void bhkRagdollTemplate_LoadBinary(ReadStream* stream);
 };
-// Calls NiExtraData_LoadBinary, loads a count from the stream, passes it to the array's BSSimpleArray_SetSize, then calls stream->NiStream_ReadLinkID count times.
+// Calls NiExtraData_LoadBinary, loads a count from the stream, passes it to the array's BSSimpleArray_SetSize_25, then calls stream->NiStream_ReadLinkID count times.
 // @fnv 0x00cbb050
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: bhkRagdollTemplate::LoadBinary | bhkRagdollTemplate.obj | fnv360_0822_retail, caller_sim, low
@@ -11069,7 +11069,7 @@ void CBB050Object::bhkRagdollTemplate_LoadBinary(ReadStream* stream)
     NiExtraData_LoadBinary(stream);
     unsigned int count = 0;
     Load(*stream->binary, &count, 1);
-    array.BSSimpleArray_SetSize(count, true);
+    array.BSSimpleArray_SetSize_25(count, true);
     for (unsigned int i = 0; i < count; ++i)
         stream->NiStream_ReadLinkID();
 }
@@ -11146,12 +11146,12 @@ extern int DAT_010c925c;
 struct FUN_00cbf6e0_cls
 {
     void* m_ppVirtualMethodTable;
-    FUN_00cbf6e0_cls* LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor(unsigned int flags);
+    FUN_00cbf6e0_cls* LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_3(unsigned int flags);
 };
 
 // @fnv 0x00cbf6e0
 // pdb: LockFreeMap<char const *,KFModel *>::LockFreeMapIterator::`scalar deleting destructor' | ModelLoader.obj | fnv360_0822_retail, vtable, medium
-FUN_00cbf6e0_cls* FUN_00cbf6e0_cls::LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor(unsigned int flags)
+FUN_00cbf6e0_cls* FUN_00cbf6e0_cls::LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_3(unsigned int flags)
 {
     m_ppVirtualMethodTable = &DAT_010c925c;
     if ((flags & 1) != 0)
@@ -13724,7 +13724,7 @@ struct Rec9bd0
     Sub9bd0 sub;
     int pad2[2];
     float score;
-    void PackageLocation_InitLoadGame(Item9bd0*);
+    void PackageLocation_InitLoadGame_2(Item9bd0*);
     void FUN_00ca9aa0();
     static void* operator new(unsigned int size)
     {
@@ -14194,7 +14194,7 @@ struct ExtraArray
         FUN_00aa10f0(old);
     }
     void ClearRecords();
-    void NiTLargeArray_SetAt_2(unsigned int i, const S_00ca49a0_Elem& e)
+    void NiTLargeArray_SetAt_4(unsigned int i, const S_00ca49a0_Elem& e)
     {
         if (i >= m_uiESize)
         {
@@ -14226,7 +14226,7 @@ struct ExtraArray
     {
         if (i >= unk08)
             Resize(i + growBy);
-        NiTLargeArray_SetAt_2(i, e);
+        NiTLargeArray_SetAt_4(i, e);
         return i;
     }
 };
@@ -14239,7 +14239,7 @@ inline void CopyEntry(ExtraArray& out, int i, const ExtraArray& source)
         unsigned n = at + out.growBy;
         out.Resize(n);
     }
-    out.NiTLargeArray_SetAt_2(at, e);
+    out.NiTLargeArray_SetAt_4(at, e);
 }
 struct SavedExtraArray : ExtraArray
 {

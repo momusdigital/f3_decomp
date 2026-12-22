@@ -443,7 +443,7 @@ struct NiAVObject : NiObject
     int GetMode() const { return m_usFlags & 7; }
     NiObject* FUN_00826590(int iType);
     void NiAVObject_AttachProperty(NiObject* pkProperty);
-    void NiAVObject_RemoveProperty(int i);
+    void NiAVObject_RemoveProperty_2(int i);
 };
 
 struct NiNode : NiAVObject
@@ -1029,7 +1029,7 @@ NiTriShape* Precip::Precipitation_CreateShaderGeometry(NiParticleSystem* pkPSys,
         {
             pkShape->NiAVObject_AttachProperty(pkSource->FUN_00826590(0));
         }
-        pkShape->NiAVObject_RemoveProperty(3);
+        pkShape->NiAVObject_RemoveProperty_2(3);
         int iSnow;
         iSnow = ucSnow != 0;
         pkCtrl = new PrecipCtrl(usCount, fSize, &kLocal, &kMin, &kMax, iSnow, iMode);

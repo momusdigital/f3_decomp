@@ -13,11 +13,11 @@ struct ObjHdr
     unsigned short unkA;
     unsigned short unkC;
     unsigned short unkE;
-    void NiTArray_SetSize_3(int v);
-    void NiTArray_SetAt(unsigned int count, void** out);
+    void NiTArray_SetSize(int v);
+    void NiTArray_SetAt_4(unsigned int count, void** out);
 };
 
-// Calls NiTimeController_GetViewerStrings on p, gets a value from NiGetViewerString_2, grows the buffer if unkA >= unk8, then stores the value at index unkA via NiTArray_SetAt.
+// Calls NiTimeController_GetViewerStrings on p, gets a value from NiGetViewerString_2, grows the buffer if unkA >= unk8, then stores the value at index unkA via NiTArray_SetAt_4.
 // @fnv 0x00c2f490
 // pdb: NiPSysResetOnLoopCtlr::GetViewerStrings | NiPSysResetOnLoopCtlr.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: pkStrings
@@ -29,7 +29,7 @@ void __stdcall AppendElement(ObjHdr* apObj)
     unsigned int count = pObj->unkA;
     if (count >= pObj->unk8)
     {
-        pObj->NiTArray_SetSize_3((int)(pObj->unkE + count));
+        pObj->NiTArray_SetSize((int)(pObj->unkE + count));
     }
-    pObj->NiTArray_SetAt(count, &pValue);
+    pObj->NiTArray_SetAt_4(count, &pValue);
 }

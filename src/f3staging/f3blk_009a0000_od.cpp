@@ -435,7 +435,7 @@ class Less
 		__forceinline int operator()( const T& a, const T& b ) { return ( a < b ); }
 };
 
-void __cdecl hkAlgorithm_quickSortRecursive( Key* pArr, int d, int h, Less<Key> cmpLess );   // quick sort, recursive part
+void __cdecl hkAlgorithm_quickSortRecursive_7( Key* pArr, int d, int h, Less<Key> cmpLess );   // quick sort, recursive part
 
 template <typename T, typename L>
 __forceinline void __cdecl quickSort( T* pArr, int nItems, L cmpLess )
@@ -444,7 +444,7 @@ __forceinline void __cdecl quickSort( T* pArr, int nItems, L cmpLess )
 	{
 		int low = 0;
 		int high = nItems - 1;
-		hkAlgorithm_quickSortRecursive( pArr, low, high, cmpLess );
+		hkAlgorithm_quickSortRecursive_7( pArr, low, high, cmpLess );
 	}
 }
 

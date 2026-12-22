@@ -1817,15 +1817,15 @@ void __cdecl ResetColorSlots(int aiStartIndex)
 template <class T> class ViewerArray
 {
   public:
-    void NiTArray_SetSize_3(unsigned int uiMaxSize);                  // SetSize
-    void NiTArray_SetAt(unsigned int uiIndex, const T& element);  // SetAt
+    void NiTArray_SetSize(unsigned int uiMaxSize);                  // SetSize
+    void NiTArray_SetAt_4(unsigned int uiIndex, const T& element);  // SetAt
 
     unsigned int Add(const T& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_3(uiIndex + m_usGrowBy);
-        NiTArray_SetAt(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
         return uiIndex;
     }
 
@@ -2280,7 +2280,7 @@ class S00b700d0_Geom : public NiObjectNET
     }
 
     NiProperty* NiAVObject_GetProperty(unsigned int);
-    void NiAVObject_RemoveProperty(unsigned int);
+    void NiAVObject_RemoveProperty_2(unsigned int);
     void FUN_00439410(S00b700d0_Alpha*);
     void NiAVObject_UpdateProperties();
 
@@ -2367,7 +2367,7 @@ bool S00b700d0_Shader::ApplyAlphaProperty(S00b700d0_Geom* geom)
             {
                 NiProperty* old = geom->NiAVObject_GetProperty(0);
                 if (old != 0)
-                    geom->NiAVObject_RemoveProperty(0);
+                    geom->NiAVObject_RemoveProperty_2(0);
                 S00b700d0_Alpha* alpha = new S00b700d0_Alpha;
                 alpha->FUN_00439390((unsigned char)data->usFlags & 0xffffff01u);
                 alpha->FUN_004393c0((data->usFlags >> 9) & 1);
@@ -3533,7 +3533,7 @@ struct List_b71560
     Pool_b71560 pool;
     void MoveNodeBefore(Node_b71560* pos, Node_b71560* node);
     Node_b71560* NiTPointerListBase_InsertBefore(Node_b71560* node, Light_b71560* const& item);
-    Node_b71560* NiTPointerListBase_AddTail_2(Light_b71560* const& item);
+    Node_b71560* NiTPointerListBase_AddTail(Light_b71560* const& item);
 };
 
 struct Obj_b71560
@@ -3596,7 +3596,7 @@ void Obj_b71560::InsertOrMoveNode(Light_b71560* item, void* a2)
     Light_b71560* light = item;
     if (!FindNodeByItemValue(light, key, &a2))
     {
-        m_list60.NiTPointerListBase_AddTail_2(item);
+        m_list60.NiTPointerListBase_AddTail(item);
     }
     m_b74 = true;
     if (light->byteEC)
@@ -3605,7 +3605,7 @@ void Obj_b71560::InsertOrMoveNode(Light_b71560* item, void* a2)
     }
 }
 
-Node_b71560* List_b71560::NiTPointerListBase_AddTail_2(Light_b71560* const& item)
+Node_b71560* List_b71560::NiTPointerListBase_AddTail(Light_b71560* const& item)
 {
     Node_b71560* node = pool.FUN_0043a010();
     node->item = item;

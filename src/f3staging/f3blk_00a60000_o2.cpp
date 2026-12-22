@@ -1697,14 +1697,14 @@ struct FilterResult {
     FilterResult(bool value) : allowed(value) {}
 };
 struct Sub {
-    FilterResult hkpGroupFilter_isCollisionEnabled_3(int filterA, int filterB);
+    FilterResult hkpGroupFilter_isCollisionEnabled(int filterA, int filterB);
 };
 struct Owner {
-    FilterResult hkpGroupFilter_isCollisionEnabled(Table** dispatcher, Node* initial, int unusedBody, Obj* container, int shapeKey);
+    FilterResult hkpGroupFilter_isCollisionEnabled_6(Table** dispatcher, Node* initial, int unusedBody, Obj* container, int shapeKey);
 };
 // pdb: hkpGroupFilter::isCollisionEnabled | hkpGroupFilter.obj | fnv360_0822_retail, vtable, high
 // pdb params: input, a, b, bContainer, bKey
-FilterResult Owner::hkpGroupFilter_isCollisionEnabled(Table** dispatcher, Node* initial, int, Obj* container, int shapeKey)
+FilterResult Owner::hkpGroupFilter_isCollisionEnabled_6(Table** dispatcher, Node* initial, int, Obj* container, int shapeKey)
 {
     int filterB = container->vf4(shapeKey);
     int filterA;
@@ -1742,7 +1742,7 @@ FilterResult Owner::hkpGroupFilter_isCollisionEnabled(Table** dispatcher, Node* 
     }
 compare:
     Sub* compareOwner = reinterpret_cast<Sub*>(reinterpret_cast<char*>(this) - 0xc);
-    return compareOwner->hkpGroupFilter_isCollisionEnabled_3(filterA, filterB);
+    return compareOwner->hkpGroupFilter_isCollisionEnabled(filterA, filterB);
 }
 }   // namespace f3m_00a76b30
 
@@ -2320,7 +2320,7 @@ struct FUN_00a732b0_Obj {
     float unk40;
     float unk44;
 
-    FUN_00a732b0_Obj* hkpReorientAction_Constructor(void* a, const Vector417* b,
+    FUN_00a732b0_Obj* hkpReorientAction_Constructor_2(void* a, const Vector417* b,
         const Vector417* c, float d, float e);
 };
 
@@ -2329,7 +2329,7 @@ void __stdcall FUN_009ae990(void* a, int b);
 
 // pdb: hkpReorientAction::hkpReorientAction | hkpReorientAction.obj | fnv360_0822_retail, call_seq, high
 // pdb params: body, rotationAxis, upAxis, strength, damping
-FUN_00a732b0_Obj* __thiscall FUN_00a732b0_Obj::hkpReorientAction_Constructor(
+FUN_00a732b0_Obj* __thiscall FUN_00a732b0_Obj::hkpReorientAction_Constructor_2(
     void* a, const Vector417* b, const Vector417* c, float d, float e)
 {
     FUN_009ae990(a, 0);
@@ -3724,11 +3724,11 @@ struct Owner60e80 {
     void* vtbl;
     int unk04;
     Other60e80* other;
-    void __thiscall hkIArchive_Constructor();
+    void __thiscall hkIArchive_Constructor_2();
 };
 // pdb: hkIArchive::hkIArchive | hkIArchive.obj | fnv360_0822_retail, objrun, low
 // pdb params: mem, memSize, byteswap
-void __thiscall Owner60e80::hkIArchive_Constructor()
+void __thiscall Owner60e80::hkIArchive_Constructor_2()
 {
     Other60e80* other = this->other;
     vtbl = (void*)&_UNK_010d7c80;
@@ -5470,12 +5470,12 @@ QBool60 QMesh60::FUN_00a60990()
 namespace f3m_00a62560 {
 namespace InitA62560 {
 struct Flag {char value;Flag(bool v):value(v){}Flag(const Flag& other):value(other.value){}};
-struct Item {virtual void destroy(int);short managed,refs;Item* hkBufferedStreamWriter_Constructor(void*,unsigned);};
+struct Item {virtual void destroy(int);short managed,refs;Item* hkBufferedStreamWriter_Constructor_2(void*,unsigned);};
 struct Allocator {Item* FUN_008f6d30(unsigned,int);};extern void* (__stdcall* DAT_00d9b080)(unsigned long);extern unsigned long DAT_010f3170;extern char DAT_00e86d58;
-struct Object {void* vtable;int unk04;Item* item;void FUN_009ee7e0(Item*,Flag);Object* hkDisplaySerializeOStream_Constructor(void*);};
+struct Object {void* vtable;int unk04;Item* item;void FUN_009ee7e0(Item*,Flag);Object* hkDisplaySerializeOStream_Constructor_2(void*);};
 // pdb: hkDisplaySerializeOStream::hkDisplaySerializeOStream | hkDisplaySerializeOStream.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: writer
-Object* Object::hkDisplaySerializeOStream_Constructor(void* source){Allocator* allocator=(Allocator*)DAT_00d9b080(DAT_010f3170);Item* created=allocator->FUN_008f6d30(0x1c,0x1a);created->managed=0x1c;created=created->hkBufferedStreamWriter_Constructor(source,0x2000);FUN_009ee7e0(created,Flag(false));vtable=&DAT_00e86d58;Item* current=item;if(current->managed&&--current->refs==0)current->destroy(1);return this;}
+Object* Object::hkDisplaySerializeOStream_Constructor_2(void* source){Allocator* allocator=(Allocator*)DAT_00d9b080(DAT_010f3170);Item* created=allocator->FUN_008f6d30(0x1c,0x1a);created->managed=0x1c;created=created->hkBufferedStreamWriter_Constructor_2(source,0x2000);FUN_009ee7e0(created,Flag(false));vtable=&DAT_00e86d58;Item* current=item;if(current->managed&&--current->refs==0)current->destroy(1);return this;}
 }
 
 }   // namespace f3m_00a62560
@@ -5600,13 +5600,13 @@ struct ConstraintData : ConstraintBase
     Transform m_transformB;
 };
 
-struct NiDynamicEffect_GetRTTI : ConstraintData
+struct FUN_00a74790 : ConstraintData
 {
-    NiDynamicEffect_GetRTTI();
+    FUN_00a74790();
 };
 
 // pdb: hkpPointToPathConstraintData::hkpPointToPathConstraintData | hkpPointToPathConstraintData.obj | fnv360_0721_beta, caller_sim, medium
-NiDynamicEffect_GetRTTI::NiDynamicEffect_GetRTTI()
+FUN_00a74790::FUN_00a74790()
 {
     m_child = 0;
     m_1c = 0.0f;
@@ -6204,14 +6204,14 @@ struct Owner60 {
     unsigned int unk14;
     Other60* other;
     int hkProcessFactory_getProcessId(SlotEntry* entry);
-    int hkProcessFactory_createProcess_2(int idx, int param);
-    int hkProcessFactory_createProcess(SlotEntry* entry, int param);
+    int hkProcessFactory_createProcess(int idx, int param);
+    int hkProcessFactory_createProcess_2(SlotEntry* entry, int param);
 };
 }
 
 // pdb: hkProcessFactory::createProcess | hkProcessFactory.obj | fnv360_0822_debug, caller_sim, low
 // pdb params: processName, contexts
-int Owner60::hkProcessFactory_createProcess(SlotEntry* entry, int param) {
+int Owner60::hkProcessFactory_createProcess_2(SlotEntry* entry, int param) {
     Other60* edi = other;
     edi->FUN_00908a00();
     int eax = hkProcessFactory_getProcessId(entry);
@@ -6219,7 +6219,7 @@ int Owner60::hkProcessFactory_createProcess(SlotEntry* entry, int param) {
     if (eax < 0) {
         esi = 0;
     } else {
-        esi = hkProcessFactory_createProcess_2(eax, param);
+        esi = hkProcessFactory_createProcess(eax, param);
     }
     int m1 = -1;
     edi->unk018 = m1;
@@ -6635,13 +6635,13 @@ struct Obj {
     void* vtable;
     unsigned short memSizeAndFlags;
     unsigned short referenceCount;
-    void hkIArchive_Constructor();
+    void hkIArchive_Constructor_2();
     Obj* hkIArchive_ScalarDeletingDestructor(unsigned int flags);
 };
 // pdb: hkIArchive::`scalar deleting destructor' | hkIArchive.obj | fnv360_0822_retail, vtable, high
 Obj* Obj::hkIArchive_ScalarDeletingDestructor(unsigned int flags)
 {
-    hkIArchive_Constructor();
+    hkIArchive_Constructor_2();
     if (flags & 1) {
         Heap* heap = (Heap*)DAT_00d9b080(DAT_010f3170);
         heap->hkThreadMemory_deallocateChunk(this, memSizeAndFlags, 0x1a);

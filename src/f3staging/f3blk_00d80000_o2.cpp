@@ -1414,13 +1414,13 @@ namespace CleanupD954d0 {
 struct Container;
 struct Table { void* first; void* second; void (__thiscall *release)(Container*,void*); };
 extern const Table DAT_00e02d40;
-struct Container { const Table* table; void* data; unsigned size,capacity; void BSSimpleArray_Destructor_7(void*,unsigned); };
+struct Container { const Table* table; void* data; unsigned size,capacity; void BSSimpleArray_Destructor_66(void*,unsigned); };
 extern Container DAT_00f69f9c;
 void FUN_00d954d0() {
  DAT_00f69f9c.table=&DAT_00e02d40;
  void* data=DAT_00f69f9c.data;
  if(data) {
- DAT_00f69f9c.BSSimpleArray_Destructor_7(data,DAT_00f69f9c.size);
+ DAT_00f69f9c.BSSimpleArray_Destructor_66(data,DAT_00f69f9c.size);
  DAT_00f69f9c.table->release(&DAT_00f69f9c,DAT_00f69f9c.data);
  DAT_00f69f9c.data=0;
  DAT_00f69f9c.capacity=0;
@@ -1454,13 +1454,13 @@ namespace CleanupD97540 {
 struct Container;
 struct Table { void* first; void* second; void (__thiscall *release)(Container*,void*); };
 extern const Table DAT_00e125ac;
-struct Container { const Table* table; void* data; unsigned size,capacity; void BSSimpleArray__DestructItems_2(void*,unsigned); };
+struct Container { const Table* table; void* data; unsigned size,capacity; void BSSimpleArray__DestructItems(void*,unsigned); };
 extern Container DAT_00f6e074;
 void FUN_00d97540() {
  DAT_00f6e074.table=&DAT_00e125ac;
  void* data=DAT_00f6e074.data;
  if(data) {
- DAT_00f6e074.BSSimpleArray__DestructItems_2(data,DAT_00f6e074.size);
+ DAT_00f6e074.BSSimpleArray__DestructItems(data,DAT_00f6e074.size);
  DAT_00f6e074.table->release(&DAT_00f6e074,DAT_00f6e074.data);
  DAT_00f6e074.data=0;
  DAT_00f6e074.capacity=0;
@@ -2862,7 +2862,7 @@ struct Obj00d80750 {
     void FUN_0x9b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int);
 };
 extern Obj00d80750 DAT_0x116b344;
-void InitHkClass_hkpWorld()
+void InitHkClass_hkpWorld_6()
 {
     DAT_0x116b344.FUN_0x9b08a0(DAT_00e34e00, DAT_0116c3c0, 0x310, 0, 0, DAT_00e84130, 2, DAT_00e84158, 0x44, 0, 0, 1);
 }
@@ -3188,9 +3188,9 @@ void Destroy_uWaterMemoryBudgetCapInterior()
 }
 
 // @f3 0x00d87900
-struct GlobalCleanupD879 { void NiTMap_Destructor_6(); };
+struct GlobalCleanupD879 { void NiTMap_Destructor_9(); };
 extern GlobalCleanupD879 DAT_00f4bf88;
-void FUN_00d87900() { DAT_00f4bf88.NiTMap_Destructor_6(); }
+void FUN_00d87900() { DAT_00f4bf88.NiTMap_Destructor_9(); }
 
 // @f3 0x00d95980
 struct CleanupOwnerB {
@@ -4039,9 +4039,9 @@ void DestroySetting_sCanNotTrainAnymore()
 }
 
 // @f3 0x00d99e80
-struct CleanupD99E { void SettingT_Destructor(); };
+struct CleanupD99E { void SettingT_Destructor_3(); };
 extern CleanupD99E DAT_01178178;
-void FUN_00d99e80() { DAT_01178178.SettingT_Destructor(); }
+void FUN_00d99e80() { DAT_01178178.SettingT_Destructor_3(); }
 
 // @f3 0x00d89d40
 namespace Cleanup_00d89d40 {
@@ -4093,9 +4093,9 @@ void DestroySetting_fCrimeDispPickpocket() { DAT_00f614d8.FUN_00403170(); }
 
 // @f3 0x00d95610
 namespace CleanupD956 {
-struct Object { void SettingT_Destructor(); };
+struct Object { void SettingT_Destructor_3(); };
 extern Object DAT_010758a0;
-void FUN_00d95610() { DAT_010758a0.SettingT_Destructor(); }
+void FUN_00d95610() { DAT_010758a0.SettingT_Destructor_3(); }
 }
 
 // @f3 0x00d8f300
@@ -4162,12 +4162,12 @@ void __cdecl DestroySetting_sDifficulty() { DAT_00f64880.FUN_00403170(); }
 
 // @f3 0x00d88630
 struct CleanupB_00d88630 {
-    void SettingT_Destructor();
+    void SettingT_Destructor_3();
 };
 extern CleanupB_00d88630 DAT_0106f808;
 void FUN_00d88630()
 {
-    DAT_0106f808.SettingT_Destructor();
+    DAT_0106f808.SettingT_Destructor_3();
 }
 
 // @f3 0x00d89670
@@ -5380,12 +5380,12 @@ void Destroy_uEmittersCountBudgetCap()
 
 // @f3 0x00d989f0
 struct CleanupB_00d989f0 {
-    void FUN_008dbb30();
+    void NiTMap_Destructor_54();
 };
 extern CleanupB_00d989f0 DAT_00f79774;
 void FUN_00d989f0()
 {
-    DAT_00f79774.FUN_008dbb30();
+    DAT_00f79774.NiTMap_Destructor_54();
 }
 
 // @f3 0x00d8aa20
@@ -5397,13 +5397,13 @@ void __cdecl DestroySetting_fSneakSkillMult() { DAT_00f5e214.FUN_00403170(); }
 // @f3 0x00d88520
 namespace f3_00d88520 {
 struct Obj {
-    void SettingT_Destructor();
+    void SettingT_Destructor_3();
 };
 extern Obj DAT_0106fcc0;
 }
 
 void __cdecl FUN_00d88520() {
-    f3_00d88520::DAT_0106fcc0.SettingT_Destructor();
+    f3_00d88520::DAT_0106fcc0.SettingT_Destructor_3();
 }
 
 // @f3 0x00d88160
@@ -6062,13 +6062,13 @@ void DestroySetting_iMessTargetedLimbExplodeBonus()
 // @f3 0x00d99750
 namespace f3_00d99750 {
 struct Obj {
-    void SettingT_Destructor();
+    void SettingT_Destructor_3();
 };
 extern Obj DAT_0116f2dc;
 }
 
 void __cdecl FUN_00d99750() {
-    f3_00d99750::DAT_0116f2dc.SettingT_Destructor();
+    f3_00d99750::DAT_0116f2dc.SettingT_Destructor_3();
 }
 
 // @f3 0x00d910e0
@@ -6167,13 +6167,13 @@ void __cdecl DestroySetting_fChase3rdPersonZUnitsPerSecond(){DAT_00f5ea84.FUN_00
 // @f3 0x00d88c10
 namespace f3_00d88c10 {
 struct Obj {
-    void SettingT_Destructor();
+    void SettingT_Destructor_3();
 };
 extern Obj DAT_0106ff28;
 }
 
 void __cdecl FUN_00d88c10() {
-    f3_00d88c10::DAT_0106ff28.SettingT_Destructor();
+    f3_00d88c10::DAT_0106ff28.SettingT_Destructor_3();
 }
 
 // @f3 0x00d8c7d0
@@ -6386,9 +6386,9 @@ void __cdecl DestroySetting_fWorldQuestMarkerMaxSize() {
 
 // @f3 0x00d885a0
 namespace Cleanup_00d885a0 {
-struct Owner { void SettingT_Destructor(); };
+struct Owner { void SettingT_Destructor_3(); };
 extern Owner DAT_0106fca8;
-void FUN_00d885a0() { DAT_0106fca8.SettingT_Destructor(); }
+void FUN_00d885a0() { DAT_0106fca8.SettingT_Destructor_3(); }
 }
 
 // @f3 0x00d97fc0
@@ -6737,13 +6737,13 @@ void __cdecl DestroySetting_fFurnitureMarker04DeltaZ() {
 // @f3 0x00d96800
 namespace f3_00d96800 {
 struct Obj {
-    void NiTPointerMap_Destructor_7();
+    void NiTPointerMap_Destructor_11();
 };
 extern Obj DAT_00f6c294;
 }
 
 void __cdecl FUN_00d96800() {
-    f3_00d96800::DAT_00f6c294.NiTPointerMap_Destructor_7();
+    f3_00d96800::DAT_00f6c294.NiTPointerMap_Destructor_11();
 }
 
 // @f3 0x00d8b940
@@ -6762,13 +6762,13 @@ void __cdecl DestroySetting_fSandboxSleepStartMax() {
 // @f3 0x00d877f0
 namespace f3_00d877f0 {
 struct Obj {
-    void SettingT_Destructor();
+    void SettingT_Destructor_3();
 };
 extern Obj DAT_0106df48;
 }
 
 void __cdecl FUN_00d877f0() {
-    f3_00d877f0::DAT_0106df48.SettingT_Destructor();
+    f3_00d877f0::DAT_0106df48.SettingT_Destructor_3();
 }
 
 // @f3 0x00d91010
@@ -7370,9 +7370,9 @@ void Destroy_bDebugFaceGenMultithreading()
 }
 
 // @f3 0x00d88620
-struct StaticCleanupA143 { void SettingT_Destructor(); };
+struct StaticCleanupA143 { void SettingT_Destructor_3(); };
 extern StaticCleanupA143 DAT_0106f948;
-void __cdecl FUN_00d88620() { DAT_0106f948.SettingT_Destructor(); }
+void __cdecl FUN_00d88620() { DAT_0106f948.SettingT_Destructor_3(); }
 
 // @f3 0x00d91230
 // name: invented. Exit code: destroys the setting "sHackingDenied".
@@ -7767,13 +7767,13 @@ void FUN_00d99020()
 // @f3 0x00d88c20
 namespace f3_00d88c20 {
 struct Obj {
-    void SettingT_Destructor();
+    void SettingT_Destructor_3();
 };
 extern Obj DAT_0106fefc;
 }
 
 void __cdecl FUN_00d88c20() {
-    f3_00d88c20::DAT_0106fefc.SettingT_Destructor();
+    f3_00d88c20::DAT_0106fefc.SettingT_Destructor_3();
 }
 
 // @f3 0x00d83d30
@@ -7888,13 +7888,13 @@ void DestroySetting_sWhite()
 // @f3 0x00d86ea0
 namespace f3_00d86ea0 {
 struct Obj {
-    void SettingT_Destructor();
+    void SettingT_Destructor_3();
 };
 extern Obj DAT_0106cd48;
 }
 
 void __cdecl FUN_00d86ea0() {
-    f3_00d86ea0::DAT_0106cd48.SettingT_Destructor();
+    f3_00d86ea0::DAT_0106cd48.SettingT_Destructor_3();
 }
 
 // @f3 0x00d8fbc0
@@ -7979,9 +7979,9 @@ void FUN_00d88dd0()
 }
 
 // @f3 0x00d8a390
-struct CleanupObjectD8a390 { void NiTMap_Destructor(); };
+struct CleanupObjectD8a390 { void NiTMap_Destructor_23(); };
 extern CleanupObjectD8a390 DAT_00f5dc90;
-void __cdecl FUN_00d8a390(){DAT_00f5dc90.NiTMap_Destructor();}
+void __cdecl FUN_00d8a390(){DAT_00f5dc90.NiTMap_Destructor_23();}
 
 // @f3 0x00d8ee10
 // name: invented. Exit code: destroys the setting "fPersBullyResp".
@@ -11332,13 +11332,13 @@ void __cdecl DestroySetting_fMagicExplosionIncorporealTime() {
 // @f3 0x00d885d0
 namespace f3_00d885d0 {
 struct Obj {
-    void SettingT_Destructor();
+    void SettingT_Destructor_3();
 };
 extern Obj DAT_0106fbd8;
 }
 
 void __cdecl FUN_00d885d0() {
-    f3_00d885d0::DAT_0106fbd8.SettingT_Destructor();
+    f3_00d885d0::DAT_0106fbd8.SettingT_Destructor_3();
 }
 
 // @f3 0x00d8f870
@@ -11634,13 +11634,13 @@ void FUN_00d87030()
 // @f3 0x00d89cc0
 namespace f3_00d89cc0 {
 struct Obj {
-    void FUN_004d8dd0();
+    void NiTMap_Destructor_20();
 };
 extern Obj DAT_00f4fa78;
 }
 
 void __cdecl FUN_00d89cc0() {
-    f3_00d89cc0::DAT_00f4fa78.FUN_004d8dd0();
+    f3_00d89cc0::DAT_00f4fa78.NiTMap_Destructor_20();
 }
 
 // @f3 0x00d8d070
@@ -12971,9 +12971,9 @@ void __cdecl DestroySetting_sSneakHidden() {
 }
 
 // @f3 0x00d88600
-struct StaticCleanupA265 { void SettingT_Destructor(); };
+struct StaticCleanupA265 { void SettingT_Destructor_3(); };
 extern StaticCleanupA265 DAT_0106fab4;
-void __cdecl FUN_00d88600() { DAT_0106fab4.SettingT_Destructor(); }
+void __cdecl FUN_00d88600() { DAT_0106fab4.SettingT_Destructor_3(); }
 
 // @f3 0x00d8aa10
 // name: invented. Exit code: destroys the setting "fSneakBootWeightMult".
@@ -13225,9 +13225,9 @@ void __cdecl DestroySetting_sNoWaitTrespass() {
 }
 
 // @f3 0x00d87800
-struct CleanupObjectD87800 { void SettingT_Destructor(); };
+struct CleanupObjectD87800 { void SettingT_Destructor_3(); };
 extern CleanupObjectD87800 DAT_0106df0c;
-void __cdecl FUN_00d87800(){DAT_0106df0c.SettingT_Destructor();}
+void __cdecl FUN_00d87800(){DAT_0106df0c.SettingT_Destructor_3();}
 
 // @f3 0x00d8cd60
 // name: invented. Exit code: destroys the setting "fVATSTargetTimeUpdateMult".
@@ -13396,9 +13396,9 @@ void FUN_00d878f0()
 
 // @f3 0x00d885b0
 namespace Cleanup_00d885b0 {
-struct Owner { void SettingT_Destructor(); };
+struct Owner { void SettingT_Destructor_3(); };
 extern Owner DAT_0106f778;
-void FUN_00d885b0() { DAT_0106f778.SettingT_Destructor(); }
+void FUN_00d885b0() { DAT_0106f778.SettingT_Destructor_3(); }
 }
 
 // @f3 0x00d8cb20
@@ -14348,10 +14348,10 @@ void __cdecl DestroySetting_sBloodParticleMeleeDefault() {
 
 // @f3 0x00d88590
 namespace Cleanup_00d88590 {
-struct Owner { void SettingT_Destructor(); };
+struct Owner { void SettingT_Destructor_3(); };
 extern Owner DAT_0106fc9c;
 // pdb: `dynamic atexit destructor for 'BSRenderer::bTransparencyMultisampling'' | BSRenderer.obj | tesv_win, udata, high
-void Destroy_BSRenderer_bTransparencyMultisampling() { DAT_0106fc9c.SettingT_Destructor(); }
+void Destroy_BSRenderer_bTransparencyMultisampling() { DAT_0106fc9c.SettingT_Destructor_3(); }
 }
 
 // @f3 0x00d94a60
@@ -14868,14 +14868,14 @@ namespace f3m_00d86eb0 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106cbdc;
 
 void __cdecl FUN_00d86eb0()
 {
-    DAT_0106cbdc.SettingT_Destructor();
+    DAT_0106cbdc.SettingT_Destructor_3();
 }
 
 }
@@ -14897,14 +14897,14 @@ namespace f3m_00d86ec0 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106cc34;
 
 void __cdecl FUN_00d86ec0()
 {
-    DAT_0106cc34.SettingT_Destructor();
+    DAT_0106cc34.SettingT_Destructor_3();
 }
 
 }
@@ -15432,14 +15432,14 @@ namespace f3m_00d877e0 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106df70;
 
 void __cdecl FUN_00d877e0()
 {
-    DAT_0106df70.SettingT_Destructor();
+    DAT_0106df70.SettingT_Destructor_3();
 }
 
 }
@@ -18370,13 +18370,13 @@ void DestroySetting_iSoundLevelLoud()
 // @f3 0x00d89d90
 namespace f3_00d89d90 {
 struct Obj {
-    void FUN_004d8dd0();
+    void NiTMap_Destructor_20();
 };
 extern Obj DAT_00f5013c;
 }
 
 void __cdecl FUN_00d89d90() {
-    f3_00d89d90::DAT_00f5013c.FUN_004d8dd0();
+    f3_00d89d90::DAT_00f5013c.NiTMap_Destructor_20();
 }
 
 // @f3 0x00d8fa70
@@ -18922,9 +18922,9 @@ void DestroySetting_fBlinkUpTime()
 }
 
 // @f3 0x00d88c30
-struct StaticCleanupA322 { void SettingT_Destructor(); };
+struct StaticCleanupA322 { void SettingT_Destructor_3(); };
 extern StaticCleanupA322 DAT_0106ff40;
-void __cdecl FUN_00d88c30() { DAT_0106ff40.SettingT_Destructor(); }
+void __cdecl FUN_00d88c30() { DAT_0106ff40.SettingT_Destructor_3(); }
 
 // @f3 0x00d957b0
 namespace Cleanup_00d957b0 {
@@ -19339,14 +19339,14 @@ namespace f3m_00d884f0 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106f8b0;
 
 void __cdecl FUN_00d884f0()
 {
-    DAT_0106f8b0.SettingT_Destructor();
+    DAT_0106f8b0.SettingT_Destructor_3();
 }
 
 }
@@ -19369,14 +19369,14 @@ namespace f3m_00d88500 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106f900;
 
 void __cdecl FUN_00d88500()
 {
-    DAT_0106f900.SettingT_Destructor();
+    DAT_0106f900.SettingT_Destructor_3();
 }
 
 }
@@ -19386,14 +19386,14 @@ namespace f3m_00d88510 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106f6b4;
 
 void __cdecl FUN_00d88510()
 {
-    DAT_0106f6b4.SettingT_Destructor();
+    DAT_0106f6b4.SettingT_Destructor_3();
 }
 
 }
@@ -19409,7 +19409,7 @@ namespace f3m_00d88530 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106f9f4;
@@ -19417,7 +19417,7 @@ extern Target DAT_0106f9f4;
 // pdb: `dynamic atexit destructor for 'BSRenderer::bDrawShadows'' | BSRenderer.obj | tesv_win, udata, high
 void __cdecl Destroy_BSRenderer_bDrawShadows()
 {
-    DAT_0106f9f4.SettingT_Destructor();
+    DAT_0106f9f4.SettingT_Destructor_3();
 }
 
 }
@@ -19427,14 +19427,14 @@ namespace f3m_00d88540 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fa48;
 
 void __cdecl FUN_00d88540()
 {
-    DAT_0106fa48.SettingT_Destructor();
+    DAT_0106fa48.SettingT_Destructor_3();
 }
 
 }
@@ -19452,14 +19452,14 @@ namespace f3m_00d88550 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106f918;
 
 void __cdecl FUN_00d88550()
 {
-    DAT_0106f918.SettingT_Destructor();
+    DAT_0106f918.SettingT_Destructor_3();
 }
 
 }
@@ -19597,14 +19597,14 @@ namespace f3m_00d88560 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106f7a8;
 
 void __cdecl FUN_00d88560()
 {
-    DAT_0106f7a8.SettingT_Destructor();
+    DAT_0106f7a8.SettingT_Destructor_3();
 }
 
 }
@@ -19633,14 +19633,14 @@ namespace f3m_00d88570 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fc90;
 
 void __cdecl FUN_00d88570()
 {
-    DAT_0106fc90.SettingT_Destructor();
+    DAT_0106fc90.SettingT_Destructor_3();
 }
 
 }
@@ -19650,14 +19650,14 @@ namespace f3m_00d88580 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fb98;
 
 void __cdecl FUN_00d88580()
 {
-    DAT_0106fb98.SettingT_Destructor();
+    DAT_0106fb98.SettingT_Destructor_3();
 }
 
 }
@@ -19686,14 +19686,14 @@ namespace f3m_00d885c0 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fc74;
 
 void __cdecl FUN_00d885c0()
 {
-    DAT_0106fc74.SettingT_Destructor();
+    DAT_0106fc74.SettingT_Destructor_3();
 }
 
 }
@@ -19703,14 +19703,14 @@ namespace f3m_00d885e0 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fc4c;
 
 void __cdecl FUN_00d885e0()
 {
-    DAT_0106fc4c.SettingT_Destructor();
+    DAT_0106fc4c.SettingT_Destructor_3();
 }
 
 }
@@ -19720,14 +19720,14 @@ namespace f3m_00d885f0 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fa84;
 
 void __cdecl FUN_00d885f0()
 {
-    DAT_0106fa84.SettingT_Destructor();
+    DAT_0106fa84.SettingT_Destructor_3();
 }
 
 }
@@ -19737,14 +19737,14 @@ namespace f3m_00d88610 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106f7f0;
 
 void __cdecl FUN_00d88610()
 {
-    DAT_0106f7f0.SettingT_Destructor();
+    DAT_0106f7f0.SettingT_Destructor_3();
 }
 
 }
@@ -19754,14 +19754,14 @@ namespace f3m_00d88640 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106f7fc;
 
 void __cdecl FUN_00d88640()
 {
-    DAT_0106f7fc.SettingT_Destructor();
+    DAT_0106f7fc.SettingT_Destructor_3();
 }
 
 }
@@ -19771,14 +19771,14 @@ namespace f3m_00d88650 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fa3c;
 
 void __cdecl FUN_00d88650()
 {
-    DAT_0106fa3c.SettingT_Destructor();
+    DAT_0106fa3c.SettingT_Destructor_3();
 }
 
 }
@@ -19788,14 +19788,14 @@ namespace f3m_00d88660 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fbe4;
 
 void __cdecl FUN_00d88660()
 {
-    DAT_0106fbe4.SettingT_Destructor();
+    DAT_0106fbe4.SettingT_Destructor_3();
 }
 
 }
@@ -19813,14 +19813,14 @@ namespace f3m_00d88670 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106f82c;
 
 void __cdecl FUN_00d88670()
 {
-    DAT_0106f82c.SettingT_Destructor();
+    DAT_0106f82c.SettingT_Destructor_3();
 }
 
 }
@@ -19830,14 +19830,14 @@ namespace f3m_00d88680 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106f7e4;
 
 void __cdecl FUN_00d88680()
 {
-    DAT_0106f7e4.SettingT_Destructor();
+    DAT_0106f7e4.SettingT_Destructor_3();
 }
 
 }
@@ -20051,14 +20051,14 @@ namespace f3m_00d88be0 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fea0;
 
 void __cdecl FUN_00d88be0()
 {
-    DAT_0106fea0.SettingT_Destructor();
+    DAT_0106fea0.SettingT_Destructor_3();
 }
 
 }
@@ -20098,14 +20098,14 @@ namespace f3m_00d88c00 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fe54;
 
 void __cdecl FUN_00d88c00()
 {
-    DAT_0106fe54.SettingT_Destructor();
+    DAT_0106fe54.SettingT_Destructor_3();
 }
 
 }
@@ -20132,14 +20132,14 @@ namespace f3m_00d88c50 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fd7c;
 
 void __cdecl FUN_00d88c50()
 {
-    DAT_0106fd7c.SettingT_Destructor();
+    DAT_0106fd7c.SettingT_Destructor_3();
 }
 
 }
@@ -20149,14 +20149,14 @@ namespace f3m_00d88c60 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fee0;
 
 void __cdecl FUN_00d88c60()
 {
-    DAT_0106fee0.SettingT_Destructor();
+    DAT_0106fee0.SettingT_Destructor_3();
 }
 
 }
@@ -20316,7 +20316,7 @@ namespace f3m_00d88d00 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0106fdb0;
@@ -20324,7 +20324,7 @@ extern Target DAT_0106fdb0;
 // pdb: `dynamic atexit destructor for 'TESWaterSystem::bUseWaterDisplacements'' | TESWater1.obj | tesv_win, objrun, medium
 void __cdecl Destroy_TESWaterSystem_bUseWaterDisplacements()
 {
-    DAT_0106fdb0.SettingT_Destructor();
+    DAT_0106fdb0.SettingT_Destructor_3();
 }
 
 }
@@ -21295,14 +21295,14 @@ namespace f3m_00d89e60 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0107177c;
 
 void __cdecl FUN_00d89e60()
 {
-    DAT_0107177c.SettingT_Destructor();
+    DAT_0107177c.SettingT_Destructor_3();
 }
 
 }
@@ -22097,9 +22097,9 @@ void __cdecl DestroySetting_sEyes() {
 }
 
 // @f3 0x00d989e0
-struct StaticCleanupA345 { void FUN_008dbaa0(); };
+struct StaticCleanupA345 { void NiTMap_Destructor_53(); };
 extern StaticCleanupA345 DAT_00f79764;
-void __cdecl FUN_00d989e0() { DAT_00f79764.FUN_008dbaa0(); }
+void __cdecl FUN_00d989e0() { DAT_00f79764.NiTMap_Destructor_53(); }
 
 // @f3 0x00d89010
 // name: invented. Exit code: destroys the setting "fFurnitureMarker05DeltaX".
@@ -24421,14 +24421,14 @@ namespace f3m_00d95640 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_0107592c;
 
 void __cdecl FUN_00d95640()
 {
-    DAT_0107592c.SettingT_Destructor();
+    DAT_0107592c.SettingT_Destructor_3();
 }
 
 }
@@ -24510,14 +24510,14 @@ namespace f3m_00d95680 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_010758e0;
 
 void __cdecl FUN_00d95680()
 {
-    DAT_010758e0.SettingT_Destructor();
+    DAT_010758e0.SettingT_Destructor_3();
 }
 
 }
@@ -24590,14 +24590,14 @@ namespace f3m_00d956c0 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_01075938;
 
 void __cdecl FUN_00d956c0()
 {
-    DAT_01075938.SettingT_Destructor();
+    DAT_01075938.SettingT_Destructor_3();
 }
 
 }
@@ -25418,7 +25418,7 @@ namespace f3m_00d95a10 {
 
 struct Target
 {
-    void __thiscall BSSimpleList_RemoveAll();
+    void __thiscall BSSimpleList_RemoveAll_2();
 };
 
 extern Target DAT_01076218;
@@ -25426,7 +25426,7 @@ extern Target DAT_01076218;
 // pdb: `dynamic atexit destructor for 'HackingMenu::listSoundsToPlay'' | HackingMenu.obj | fnv360_0822_retail, caller_sim, low
 void __cdecl FUN_00d95a10()
 {
-    DAT_01076218.BSSimpleList_RemoveAll();
+    DAT_01076218.BSSimpleList_RemoveAll_2();
 }
 
 }
@@ -26597,9 +26597,9 @@ void DestroySetting_sKarmicTitleNeutral01()
 
 // @f3 0x00d96960
 namespace f3m_00d96960 {
-struct CleanupObject { void NiTPointerMap_Destructor_8(); };
+struct CleanupObject { void NiTPointerMap_Destructor_12(); };
 extern CleanupObject DAT_00f6c5e8;
-void __cdecl FUN_00d96960() { DAT_00f6c5e8.NiTPointerMap_Destructor_8(); }
+void __cdecl FUN_00d96960() { DAT_00f6c5e8.NiTPointerMap_Destructor_12(); }
 }   // namespace f3m_00d96960
 
 // @f3 0x00d8b3b0
@@ -34428,14 +34428,14 @@ namespace f3m_00d99d40 {
 
 struct Target
 {
-    void __thiscall SettingT_Destructor();
+    void __thiscall SettingT_Destructor_3();
 };
 
 extern Target DAT_01177d10;
 
 void __cdecl FUN_00d99d40()
 {
-    DAT_01177d10.SettingT_Destructor();
+    DAT_01177d10.SettingT_Destructor_3();
 }
 
 }
@@ -35087,14 +35087,14 @@ namespace f3m_00d9a420 {
 
 struct Target
 {
-    void __thiscall FUN_00beb650();
+    void __thiscall NiTPointerMap_Destructor_23();
 };
 
 extern Target DAT_0106a3c8;
 
 void __cdecl FUN_00d9a420()
 {
-    DAT_0106a3c8.FUN_00beb650();
+    DAT_0106a3c8.NiTPointerMap_Destructor_23();
 }
 
 }
@@ -35587,7 +35587,7 @@ void __cdecl DestroySetting_sNoSpareParts() {
 // @f3 0x00d878e0
 struct Obj00f4bf68
 {
-    void NiTMap_Destructor_5();
+    void NiTMap_Destructor_8();
 };
 
 extern Obj00f4bf68 DAT_00f4bf68;
@@ -35595,7 +35595,7 @@ extern Obj00f4bf68 DAT_00f4bf68;
 // pdb: `public: static class NiTMap<class NiTexture *,bool> & __cdecl `anonymous namespace'::TextureTrack::QTextureTracker(void)'::`2'::`dynamic atexit destructor for 'TextureTracker'' | BGSSceneInfo.obj | tesv_win, caller_sim, low
 void FUN_00d878e0()
 {
-    DAT_00f4bf68.NiTMap_Destructor_5();
+    DAT_00f4bf68.NiTMap_Destructor_8();
 }
 
 // @f3 0x00d8b5e0
@@ -35614,27 +35614,27 @@ void __cdecl DestroySetting_iActorTorsoMaxRotation() {
 // @f3 0x00d87910
 struct Obj00f4bf98
 {
-    void NiTMap_Destructor_4();
+    void NiTMap_Destructor_7();
 };
 
 extern Obj00f4bf98 DAT_00f4bf98;
 
 void FUN_00d87910()
 {
-    DAT_00f4bf98.NiTMap_Destructor_4();
+    DAT_00f4bf98.NiTMap_Destructor_7();
 }
 
 // @f3 0x00d87920
 struct Obj00f4bfa8
 {
-    void NiTMap_Destructor_7();
+    void NiTMap_Destructor_10();
 };
 
 extern Obj00f4bfa8 DAT_00f4bfa8;
 
 void FUN_00d87920()
 {
-    DAT_00f4bfa8.NiTMap_Destructor_7();
+    DAT_00f4bfa8.NiTMap_Destructor_10();
 }
 
 // @f3 0x00d91c60
@@ -56706,13 +56706,13 @@ void __cdecl DestroySetting_sWorldMapTabText() {
 // @f3 0x00d98d80
 namespace f3_00d98d80 {
 struct Obj {
-    void FUN_0092f540();
+    void NiTMap_Destructor_56();
 };
 extern Obj DAT_00f7b6a8;
 }
 
 void __cdecl FUN_00d98d80() {
-    f3_00d98d80::DAT_00f7b6a8.FUN_0092f540();
+    f3_00d98d80::DAT_00f7b6a8.NiTMap_Destructor_56();
 }
 
 // @f3 0x00d93dd0
@@ -63438,14 +63438,14 @@ namespace Thunk_00d87010
 {
 struct Owner
 {
-    void NiTMap_Destructor_2();
+    void NiTMap_Destructor_5();
 };
 
 extern Owner DAT_00f49bb8;
 
 void FUN_00d87010()
 {
-    DAT_00f49bb8.NiTMap_Destructor_2();
+    DAT_00f49bb8.NiTMap_Destructor_5();
 }
 }
 
@@ -63935,14 +63935,14 @@ namespace f3m_00d978c0 {
 
 struct Target
 {
-    void __thiscall FUN_0074e360();
+    void __thiscall NiTMap_Destructor_47();
 };
 
 extern Target DAT_00f6e8fc;
 
 void __cdecl FUN_00d978c0()
 {
-    DAT_00f6e8fc.FUN_0074e360();
+    DAT_00f6e8fc.NiTMap_Destructor_47();
 }
 
 }
@@ -64409,7 +64409,7 @@ struct Obj00d82170 {
     void FUN_0x9b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int);
 };
 extern Obj00d82170 DAT_0x116c868;
-void Init_hkpRagdollMotorConstraintAtomClass()
+void Init_hkpRagdollMotorConstraintAtomClass_6()
 {
     DAT_0x116c868.FUN_0x9b08a0(DAT_00e457cc, DAT_0116c4a8, 0x50, 0, 0, 0, 0, DAT_00e87738, 5, 0, 0, 0);
 }
@@ -64423,7 +64423,7 @@ struct Obj00d82380 {
     void FUN_0x9b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int);
 };
 extern Obj00d82380 DAT_0x116ca78;
-void InitHkClass_hkxMeshUserChannelInfo()
+void InitHkClass_hkxMeshUserChannelInfo_14()
 {
     DAT_0x116ca78.FUN_0x9b08a0(DAT_00e31b70, DAT_0116cf50, 0x10, 0, 0, 0, 0, DAT_00e87a08, 2, 0, 0, 0);
 }
@@ -64438,7 +64438,7 @@ extern const int DAT_00e44e94;
 extern InitObj_0116aee4 DAT_0116aee4;
 }
 
-void __cdecl Init_hkpCollidableCollidableFilterClass()
+void __cdecl Init_hkpCollidableCollidableFilterClass_6()
 {
     f3m_00d800b0::DAT_0116aee4.FUN_009b08a0(&f3m_00d800b0::DAT_00e44e94, 0, 4, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -64453,7 +64453,7 @@ extern const int DAT_00e34a5c;
 extern InitObj_0116cb98 DAT_0116cb98;
 }
 
-void __cdecl InitHkClass_hkBaseObject()
+void __cdecl InitHkClass_hkBaseObject_28()
 {
     f3m_00d824b0::DAT_0116cb98.FUN_009b08a0(&f3m_00d824b0::DAT_00e34a5c, 0, 4, 0, 1, 0, 0, 0, 0, 0, 0, 0);
 }
@@ -64550,7 +64550,7 @@ extern const MemberInfo DAT_01065a18[];
 extern const Defaults DAT_00e87608;
 }
 
-void __cdecl Init_hkpConeLimitConstraintAtomClass()
+void __cdecl Init_hkpConeLimitConstraintAtomClass_6()
 {
     using namespace f3m_00d820d0;
     DAT_0116c7d8.FUN_009b08a0(DAT_00e45774, &DAT_0116c4a8, 0x14, 0, 0,
@@ -64686,7 +64686,7 @@ extern const char DAT_00e45614[];
 extern const MemberInfo DAT_00e87310[];
 }
 
-void __cdecl Init_hkpSetLocalTransformsConstraintAtomClass()
+void __cdecl Init_hkpSetLocalTransformsConstraintAtomClass_6()
 {
     using namespace f3m_00d81eb0;
     DAT_0116c5c8.FUN_009b08a0(DAT_00e45614, &DAT_0116c4a8, 0x90, 0, 0,
@@ -64717,7 +64717,7 @@ extern const MemberInfo DAT_00e874a8[];
 extern const Defaults DAT_00e87520;
 }
 
-void __cdecl Init_hkpAngLimitConstraintAtomClass()
+void __cdecl Init_hkpAngLimitConstraintAtomClass_6()
 {
     using namespace f3m_00d82060;
     DAT_0116c778.FUN_009b08a0(DAT_00e45724, &DAT_0116c4a8, 0x10, 0, 0,
@@ -64748,7 +64748,7 @@ extern const MemberInfo DAT_00e87538[];
 extern const Defaults DAT_00e875c8;
 }
 
-void __cdecl Init_hkpTwistLimitConstraintAtomClass()
+void __cdecl Init_hkpTwistLimitConstraintAtomClass_6()
 {
     using namespace f3m_00d82090;
     DAT_0116c7a8.FUN_009b08a0(DAT_00e45740, &DAT_0116c4a8, 0x14, 0, 0,
@@ -64779,7 +64779,7 @@ extern const EnumInfo DAT_00e88f30[];
 extern const MemberInfo DAT_00e88f78[];
 }
 
-void __cdecl InitHkClass_hkxMaterial()
+void __cdecl InitHkClass_hkxMaterial_28()
 {
     using namespace f3m_00d828a0;
     DAT_0116cfe0.FUN_009b08a0(DAT_00e31be4, &DAT_0116cf50, 0x70, 0, 0,
@@ -64797,7 +64797,7 @@ struct Obj00d82260 {
     void FUN_0x9b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int);
 };
 extern Obj00d82260 DAT_0x116c958;
-void Init_hkpSoftContactModifierConstraintAtomClass()
+void Init_hkpSoftContactModifierConstraintAtomClass_6()
 {
     DAT_0x116c958.FUN_0x9b08a0(DAT_00e4585c, DAT_0116c928, 0x30, 0, 0, 0, 0, DAT_00e87948, 2, 0, 0, 0);
 }
@@ -64817,7 +64817,7 @@ extern Registry DAT_0116d040;
 extern char DAT_00e44ca8;
 extern char DAT_00e89074;
 
-void __cdecl InitHkClass_hkxVertexBuffer()
+void __cdecl InitHkClass_hkxVertexBuffer_28()
 {
     DAT_0116d040.FUN_009b08a0(&DAT_00e44ca8, 0, 0x10, 0, 0, 0, 0, &DAT_00e89074, 2, 0, 0, 0);
 }
@@ -64833,7 +64833,7 @@ struct Obj00d80040 {
     void FUN_0x9b08a0(void*, void*, int, int, int, void*, int, void*, int, int, int, int);
 };
 extern Obj00d80040 DAT_0x116ae84;
-void __cdecl Init_hkpConvexListFilterClass()
+void __cdecl Init_hkpConvexListFilterClass_6()
 {
     DAT_0x116ae84.FUN_0x9b08a0(DAT_00e44ed0, DAT_0116c3c0, 8, 0, 0, DAT_00e837c0, 1, 0, 0, 0, 0, 0);
 }
@@ -64867,7 +64867,7 @@ extern char DAT_00e31bd4;
 extern char DAT_00e89350;
 extern char DAT_00e89364;
 }
-void __cdecl InitHkClass_hkxAttribute() {
+void __cdecl InitHkClass_hkxAttribute_26() {
     f3_00d829a0::DAT_0116d0d4.FUN_009b08a0(&f3_00d829a0::DAT_00e31bd4, 0, 12, 0, 0, &f3_00d829a0::DAT_00e89350, 1, &f3_00d829a0::DAT_00e89364, 2, 0, 0, 0);
 }
 
@@ -64881,7 +64881,7 @@ extern Obj_0116d0a4 DAT_0116d0a4;
 extern char DAT_00e44cb8;
 extern char DAT_00e89200;
 }
-void __cdecl InitHkClass_hkxVertexFormat() {
+void __cdecl InitHkClass_hkxVertexFormat_28() {
     f3_00d82970::DAT_0116d0a4.FUN_009b08a0(&f3_00d82970::DAT_00e44cb8, 0, 12, 0, 0, 0, 0, &f3_00d82970::DAT_00e89200, 12, 0, 0, 0);
 }
 
@@ -64895,7 +64895,7 @@ extern Obj_0116d070 DAT_0116d070;
 extern char DAT_00e31bc0;
 extern char DAT_00e890a4;
 }
-void __cdecl InitHkClass_hkxAttributeGroup() {
+void __cdecl InitHkClass_hkxAttributeGroup_26() {
     f3_00d82940::DAT_0116d070.FUN_009b08a0(&f3_00d82940::DAT_00e31bc0, 0, 12, 0, 0, 0, 0, &f3_00d82940::DAT_00e890a4, 2, 0, 0, 0);
 }
 
@@ -64910,7 +64910,7 @@ extern char DAT_00e44c98;
 extern char DAT_00e89060;
 extern char DAT_010662c0;
 }
-void __cdecl InitHkClass_hkxIndexBuffer() {
+void __cdecl InitHkClass_hkxIndexBuffer_28() {
     f3_00d828e0::DAT_0116d010.FUN_009b08a0(&f3_00d828e0::DAT_00e44c98, 0, 28, 0, 0, &f3_00d828e0::DAT_00e89060, 1, &f3_00d828e0::DAT_010662c0, 5, 0, 0, 0);
 }
 
@@ -64924,7 +64924,7 @@ extern Obj_0116cfb0 DAT_0116cfb0;
 extern char DAT_00e31ba0;
 extern char DAT_00e88f44;
 }
-void __cdecl InitHkClass_hkxMaterialTextureStage() {
+void __cdecl InitHkClass_hkxMaterialTextureStage_28() {
     f3_00d82870::DAT_0116cfb0.FUN_009b08a0(&f3_00d82870::DAT_00e31ba0, 0, 12, 0, 0, 0, 0, &f3_00d82870::DAT_00e88f44, 2, 0, 0, 0);
 }
 
@@ -64938,7 +64938,7 @@ extern Obj_0116cf80 DAT_0116cf80;
 extern char DAT_00e44998;
 extern char DAT_00e88d00;
 }
-void __cdecl InitHkClass_hkSweptTransform() {
+void __cdecl InitHkClass_hkSweptTransform_28() {
     f3_00d82840::DAT_0116cf80.FUN_009b08a0(&f3_00d82840::DAT_00e44998, 0, 80, 0, 0, 0, 0, &f3_00d82840::DAT_00e88d00, 5, 0, 0, 0);
 }
 
@@ -64952,7 +64952,7 @@ extern Obj_0116cf50 DAT_0116cf50;
 extern char DAT_00e31b5c;
 extern char DAT_00e88a50;
 }
-void __cdecl InitHkClass_hkxAttributeHolder() {
+void __cdecl InitHkClass_hkxAttributeHolder_14() {
     f3_00d82810::DAT_0116cf50.FUN_009b08a0(&f3_00d82810::DAT_00e31b5c, 0, 8, 0, 0, 0, 0, &f3_00d82810::DAT_00e88a50, 1, 0, 0, 0);
 }
 
@@ -64966,7 +64966,7 @@ extern Obj_0116cf20 DAT_0116cf20;
 extern char DAT_00e31b88;
 extern char DAT_00e889f0;
 }
-void __cdecl InitHkClass_hkxMeshSection() {
+void __cdecl InitHkClass_hkxMeshSection_28() {
     f3_00d827e0::DAT_0116cf20.FUN_009b08a0(&f3_00d827e0::DAT_00e31b88, 0, 24, 0, 0, 0, 0, &f3_00d827e0::DAT_00e889f0, 4, 0, 0, 0);
 }
 
@@ -64980,7 +64980,7 @@ extern Obj_0116cef0 DAT_0116cef0;
 extern char DAT_00e4591c;
 extern char DAT_00e889a8;
 }
-void __cdecl Init_hkpSimpleContactConstraintDataInfoClass() {
+void __cdecl Init_hkpSimpleContactConstraintDataInfoClass_6() {
     f3_00d827b0::DAT_0116cef0.FUN_009b08a0(&f3_00d827b0::DAT_00e4591c, 0, 32, 0, 0, 0, 0, &f3_00d827b0::DAT_00e889a8, 3, 0, 0, 0);
 }
 
@@ -64995,7 +64995,7 @@ extern char DAT_00e44a30;
 extern char DAT_00e886f8;
 extern char DAT_01065fe0;
 }
-void __cdecl InitHkClass_hkMonitorStreamFrameInfo() {
+void __cdecl InitHkClass_hkMonitorStreamFrameInfo_26() {
     f3_00d82780::DAT_0116cec0.FUN_009b08a0(&f3_00d82780::DAT_00e44a30, 0, 36, 0, 0, &f3_00d82780::DAT_00e886f8, 1, &f3_00d82780::DAT_01065fe0, 9, 0, 0, 0);
 }
 
@@ -65009,7 +65009,7 @@ extern Obj_0116ce90 DAT_0116ce90;
 extern char DAT_00e449d0;
 extern char DAT_00e886c8;
 }
-void __cdecl InitHkClass_hkMonitorStreamStringMap() {
+void __cdecl InitHkClass_hkMonitorStreamStringMap_26() {
     f3_00d82740::DAT_0116ce90.FUN_009b08a0(&f3_00d82740::DAT_00e449d0, 0, 12, 0, 0, 0, 0, &f3_00d82740::DAT_00e886c8, 1, 0, 0, 0);
 }
 
@@ -65023,7 +65023,7 @@ extern Obj_0116ce60 DAT_0116ce60;
 extern char DAT_00e449ac;
 extern char DAT_00e88698;
 }
-void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap() {
+void __cdecl InitHkClass_hkMonitorStreamStringMapStringMap_26() {
     f3_00d82710::DAT_0116ce60.FUN_009b08a0(&f3_00d82710::DAT_00e449ac, 0, 16, 0, 0, 0, 0, &f3_00d82710::DAT_00e88698, 2, 0, 0, 0);
 }
 
@@ -65037,7 +65037,7 @@ extern Obj_0116cc88 DAT_0116cc88;
 extern char DAT_00e44a8c;
 extern char DAT_00e88290;
 }
-void __cdecl InitHkClass_hkClassEnum_2() {
+void __cdecl InitHkClass_hkClassEnum_30() {
     f3_00d826e0::DAT_0116cc88.FUN_009b08a0(&f3_00d826e0::DAT_00e44a8c, 0, 20, 0, 0, 0, 0, &f3_00d826e0::DAT_00e88290, 4, 0, 0, 0);
 }
 
@@ -65051,7 +65051,7 @@ extern Obj_0116cc58 DAT_0116cc58;
 extern char DAT_00e44a7c;
 extern char DAT_00e8825c;
 }
-void __cdecl InitHkClass_hkClassEnumItem_2() {
+void __cdecl InitHkClass_hkClassEnumItem_30() {
     f3_00d826b0::DAT_0116cc58.FUN_009b08a0(&f3_00d826b0::DAT_00e44a7c, 0, 8, 0, 0, 0, 0, &f3_00d826b0::DAT_00e8825c, 2, 0, 0, 0);
 }
 
@@ -65066,7 +65066,7 @@ extern char DAT_00e44aac;
 extern char DAT_00e88220;
 extern char DAT_01065c90;
 }
-void __cdecl InitHkClass_hkClassMember_2() {
+void __cdecl InitHkClass_hkClassMember_30() {
     f3_00d82680::DAT_0116cc28.FUN_009b08a0(&f3_00d82680::DAT_00e44aac, 0, 24, 0, 0, &f3_00d82680::DAT_00e88220, 3, &f3_00d82680::DAT_01065c90, 9, 0, 0, 0);
 }
 
@@ -65080,7 +65080,7 @@ extern Obj_0116cbf8 DAT_0116cbf8;
 extern char DAT_00e44a74;
 extern char DAT_00e87fc0;
 }
-void __cdecl InitHkClass_hkClass_4() {
+void __cdecl InitHkClass_hkClass_32() {
     f3_00d82510::DAT_0116cbf8.FUN_009b08a0(&f3_00d82510::DAT_00e44a74, 0, 48, 0, 0, 0, 0, &f3_00d82510::DAT_00e87fc0, 10, 0, 0, 0);
 }
 
@@ -65094,7 +65094,7 @@ extern Obj_0116cbc8 DAT_0116cbc8;
 extern char DAT_00e44a74;
 extern char DAT_00e87ed0;
 }
-void __cdecl InitHkClass_hkClass_3() {
+void __cdecl InitHkClass_hkClass_31() {
     f3_00d824e0::DAT_0116cbc8.FUN_009b08a0(&f3_00d824e0::DAT_00e44a74, 0, 48, 0, 0, 0, 0, &f3_00d824e0::DAT_00e87ed0, 10, 0, 0, 0);
 }
 
@@ -65108,7 +65108,7 @@ extern Obj_0116cb68 DAT_0116cb68;
 extern char DAT_00e44b08;
 extern char DAT_00e87d30;
 }
-void __cdecl InitHkClass_hkMotionState() {
+void __cdecl InitHkClass_hkMotionState_28() {
     f3_00d82470::DAT_0116cb68.FUN_009b08a0(&f3_00d82470::DAT_00e44b08, 0, 176, 0, 0, 0, 0, &f3_00d82470::DAT_00e87d30, 9, 0, 0, 0);
 }
 
@@ -65123,7 +65123,7 @@ extern char DAT_00e44984;
 extern char DAT_00e87cc0;
 extern char DAT_00e87ce8;
 }
-void __cdecl Init_hkMultiThreadCheckClass() {
+void __cdecl Init_hkMultiThreadCheckClass_9() {
     f3_00d82440::DAT_0116cb38.FUN_009b08a0(&f3_00d82440::DAT_00e44984, 0, 8, 0, 0, &f3_00d82440::DAT_00e87cc0, 2, &f3_00d82440::DAT_00e87ce8, 3, 0, 0, 0);
 }
 
@@ -65137,7 +65137,7 @@ extern Obj_0116cb08 DAT_0116cb08;
 extern char DAT_00e44ac4;
 extern char DAT_00e87c08;
 }
-void __cdecl Init_hkAabbUint32Class() {
+void __cdecl Init_hkAabbUint32Class_6() {
     f3_00d82410::DAT_0116cb08.FUN_009b08a0(&f3_00d82410::DAT_00e44ac4, 0, 32, 0, 0, 0, 0, &f3_00d82410::DAT_00e87c08, 6, 0, 0, 0);
 }
 
@@ -65151,7 +65151,7 @@ extern Obj_0116cad8 DAT_0116cad8;
 extern char DAT_00e44abc;
 extern char DAT_00e87bd8;
 }
-void __cdecl InitHkClass_hkAabb() {
+void __cdecl InitHkClass_hkAabb_28() {
     f3_00d823e0::DAT_0116cad8.FUN_009b08a0(&f3_00d823e0::DAT_00e44abc, 0, 32, 0, 0, 0, 0, &f3_00d823e0::DAT_00e87bd8, 2, 0, 0, 0);
 }
 
@@ -65165,7 +65165,7 @@ extern Obj_0116caa8 DAT_0116caa8;
 extern char DAT_00e31b98;
 extern char DAT_00e87a38;
 }
-void __cdecl InitHkClass_hkxMesh() {
+void __cdecl InitHkClass_hkxMesh_28() {
     f3_00d823b0::DAT_0116caa8.FUN_009b08a0(&f3_00d823b0::DAT_00e31b98, 0, 16, 0, 0, 0, 0, &f3_00d823b0::DAT_00e87a38, 2, 0, 0, 0);
 }
 
@@ -65179,7 +65179,7 @@ extern Obj_0116ca48 DAT_0116ca48;
 extern char DAT_00e44ae0;
 extern char DAT_00e879d8;
 }
-void __cdecl InitHkClass_hkContactPoint() {
+void __cdecl InitHkClass_hkContactPoint_28() {
     f3_00d82350::DAT_0116ca48.FUN_009b08a0(&f3_00d82350::DAT_00e44ae0, 0, 32, 0, 0, 0, 0, &f3_00d82350::DAT_00e879d8, 2, 0, 0, 0);
 }
 
@@ -65193,7 +65193,7 @@ extern Obj_0116ca18 DAT_0116ca18;
 extern char DAT_00e458fc;
 extern char DAT_0116c928;
 }
-void __cdecl Init_hkpIgnoreModifierConstraintAtomClass() {
+void __cdecl Init_hkpIgnoreModifierConstraintAtomClass_3() {
     f3_00d82320::DAT_0116ca18.FUN_009b08a0(&f3_00d82320::DAT_00e458fc, &f3_00d82320::DAT_0116c928, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -65208,7 +65208,7 @@ extern char DAT_00e458d4;
 extern char DAT_00e879c0;
 extern char DAT_0116c928;
 }
-void __cdecl Init_hkpMovingSurfaceModifierConstraintAtomClass() {
+void __cdecl Init_hkpMovingSurfaceModifierConstraintAtomClass_6() {
     f3_00d822f0::DAT_0116c9e8.FUN_009b08a0(&f3_00d822f0::DAT_00e458d4, &f3_00d822f0::DAT_0116c928, 48, 0, 0, 0, 0, &f3_00d822f0::DAT_00e879c0, 1, 0, 0, 0);
 }
 
@@ -65222,7 +65222,7 @@ extern Obj_0116c9b8 DAT_0116c9b8;
 extern char DAT_00e458ac;
 extern char DAT_0116c928;
 }
-void __cdecl Init_hkpViscousSurfaceModifierConstraintAtomClass() {
+void __cdecl Init_hkpViscousSurfaceModifierConstraintAtomClass_6() {
     f3_00d822c0::DAT_0116c9b8.FUN_009b08a0(&f3_00d822c0::DAT_00e458ac, &f3_00d822c0::DAT_0116c928, 32, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -65237,7 +65237,7 @@ extern char DAT_00e45884;
 extern char DAT_00e87978;
 extern char DAT_0116c928;
 }
-void __cdecl Init_hkpMassChangerModifierConstraintAtomClass() {
+void __cdecl Init_hkpMassChangerModifierConstraintAtomClass_6() {
     f3_00d82290::DAT_0116c988.FUN_009b08a0(&f3_00d82290::DAT_00e45884, &f3_00d82290::DAT_0116c928, 48, 0, 0, 0, 0, &f3_00d82290::DAT_00e87978, 3, 0, 0, 0);
 }
 
@@ -65252,7 +65252,7 @@ extern char DAT_00e45840;
 extern char DAT_00e878e8;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpModifierConstraintAtomClass() {
+void __cdecl Init_hkpModifierConstraintAtomClass_6() {
     f3_00d82230::DAT_0116c928.FUN_009b08a0(&f3_00d82230::DAT_00e45840, &f3_00d82230::DAT_0116c4a8, 32, 0, 0, 0, 0, &f3_00d82230::DAT_00e878e8, 4, 0, 0, 0);
 }
 
@@ -65267,7 +65267,7 @@ extern char DAT_00e45828;
 extern char DAT_00e87888;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpPulleyConstraintAtomClass() {
+void __cdecl Init_hkpPulleyConstraintAtomClass_6() {
     f3_00d82200::DAT_0116c8f8.FUN_009b08a0(&f3_00d82200::DAT_00e45828, &f3_00d82200::DAT_0116c4a8, 64, 0, 0, 0, 0, &f3_00d82200::DAT_00e87888, 4, 0, 0, 0);
 }
 
@@ -65282,7 +65282,7 @@ extern char DAT_00e4580c;
 extern char DAT_00e877f8;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpLinMotorConstraintAtomClass() {
+void __cdecl Init_hkpLinMotorConstraintAtomClass_6() {
     f3_00d821d0::DAT_0116c8c8.FUN_009b08a0(&f3_00d821d0::DAT_00e4580c, &f3_00d821d0::DAT_0116c4a8, 16, 0, 0, 0, 0, &f3_00d821d0::DAT_00e877f8, 6, 0, 0, 0);
 }
 
@@ -65297,7 +65297,7 @@ extern char DAT_00e457ec;
 extern char DAT_00e877b0;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpLinFrictionConstraintAtomClass() {
+void __cdecl Init_hkpLinFrictionConstraintAtomClass_6() {
     f3_00d821a0::DAT_0116c898.FUN_009b08a0(&f3_00d821a0::DAT_00e457ec, &f3_00d821a0::DAT_0116c4a8, 8, 0, 0, 0, 0, &f3_00d821a0::DAT_00e877b0, 3, 0, 0, 0);
 }
 
@@ -65312,7 +65312,7 @@ extern char DAT_00e457b0;
 extern char DAT_00e87690;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpAngMotorConstraintAtomClass() {
+void __cdecl Init_hkpAngMotorConstraintAtomClass_6() {
     f3_00d82140::DAT_0116c838.FUN_009b08a0(&f3_00d82140::DAT_00e457b0, &f3_00d82140::DAT_0116c4a8, 20, 0, 0, 0, 0, &f3_00d82140::DAT_00e87690, 7, 0, 0, 0);
 }
 
@@ -65327,7 +65327,7 @@ extern char DAT_00e45790;
 extern char DAT_00e87630;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpAngFrictionConstraintAtomClass() {
+void __cdecl Init_hkpAngFrictionConstraintAtomClass_6() {
     f3_00d82110::DAT_0116c808.FUN_009b08a0(&f3_00d82110::DAT_00e45790, &f3_00d82110::DAT_0116c4a8, 12, 0, 0, 0, 0, &f3_00d82110::DAT_00e87630, 4, 0, 0, 0);
 }
 
@@ -65342,7 +65342,7 @@ extern char DAT_00e4570c;
 extern char DAT_00e87478;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpAngConstraintAtomClass() {
+void __cdecl Init_hkpAngConstraintAtomClass_6() {
     f3_00d82030::DAT_0116c748.FUN_009b08a0(&f3_00d82030::DAT_00e4570c, &f3_00d82030::DAT_0116c4a8, 4, 0, 0, 0, 0, &f3_00d82030::DAT_00e87478, 2, 0, 0, 0);
 }
 
@@ -65357,7 +65357,7 @@ extern char DAT_00e456f4;
 extern char DAT_00e87460;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkp2dAngConstraintAtomClass() {
+void __cdecl Init_hkp2dAngConstraintAtomClass_6() {
     f3_00d82000::DAT_0116c718.FUN_009b08a0(&f3_00d82000::DAT_00e456f4, &f3_00d82000::DAT_0116c4a8, 4, 0, 0, 0, 0, &f3_00d82000::DAT_00e87460, 1, 0, 0, 0);
 }
 
@@ -65372,7 +65372,7 @@ extern char DAT_00e456bc;
 extern char DAT_00e873d0;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpLinSoftConstraintAtomClass() {
+void __cdecl Init_hkpLinSoftConstraintAtomClass_6() {
     f3_00d81fa0::DAT_0116c6b8.FUN_009b08a0(&f3_00d81fa0::DAT_00e456bc, &f3_00d81fa0::DAT_0116c4a8, 12, 0, 0, 0, 0, &f3_00d81fa0::DAT_00e873d0, 3, 0, 0, 0);
 }
 
@@ -65387,7 +65387,7 @@ extern char DAT_00e456a4;
 extern char DAT_00e873b8;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpLinConstraintAtomClass() {
+void __cdecl Init_hkpLinConstraintAtomClass_6() {
     f3_00d81f70::DAT_0116c688.FUN_009b08a0(&f3_00d81f70::DAT_00e456a4, &f3_00d81f70::DAT_0116c4a8, 4, 0, 0, 0, 0, &f3_00d81f70::DAT_00e873b8, 1, 0, 0, 0);
 }
 
@@ -65402,7 +65402,7 @@ extern char DAT_00e45684;
 extern char DAT_00e873a0;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpOverwritePivotConstraintAtomClass() {
+void __cdecl Init_hkpOverwritePivotConstraintAtomClass_6() {
     f3_00d81f40::DAT_0116c658.FUN_009b08a0(&f3_00d81f40::DAT_00e45684, &f3_00d81f40::DAT_0116c4a8, 4, 0, 0, 0, 0, &f3_00d81f40::DAT_00e873a0, 1, 0, 0, 0);
 }
 
@@ -65417,7 +65417,7 @@ extern char DAT_00e45660;
 extern char DAT_00e87370;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpSetLocalRotationsConstraintAtomClass() {
+void __cdecl Init_hkpSetLocalRotationsConstraintAtomClass_6() {
     f3_00d81f10::DAT_0116c628.FUN_009b08a0(&f3_00d81f10::DAT_00e45660, &f3_00d81f10::DAT_0116c4a8, 112, 0, 0, 0, 0, &f3_00d81f10::DAT_00e87370, 2, 0, 0, 0);
 }
 
@@ -65432,7 +65432,7 @@ extern char DAT_00e45638;
 extern char DAT_00e87340;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpSetLocalTranslationsConstraintAtomClass() {
+void __cdecl Init_hkpSetLocalTranslationsConstraintAtomClass_6() {
     f3_00d81ee0::DAT_0116c5f8.FUN_009b08a0(&f3_00d81ee0::DAT_00e45638, &f3_00d81ee0::DAT_0116c4a8, 48, 0, 0, 0, 0, &f3_00d81ee0::DAT_00e87340, 2, 0, 0, 0);
 }
 
@@ -65447,7 +65447,7 @@ extern char DAT_00e455f4;
 extern char DAT_00e872f8;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpStiffSpringConstraintAtomClass() {
+void __cdecl Init_hkpStiffSpringConstraintAtomClass_6() {
     f3_00d81e80::DAT_0116c598.FUN_009b08a0(&f3_00d81e80::DAT_00e455f4, &f3_00d81e80::DAT_0116c4a8, 8, 0, 0, 0, 0, &f3_00d81e80::DAT_00e872f8, 1, 0, 0, 0);
 }
 
@@ -65461,7 +65461,7 @@ extern Obj_0116c568 DAT_0116c568;
 extern char DAT_00e455d8;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpBallSocketConstraintAtomClass() {
+void __cdecl Init_hkpBallSocketConstraintAtomClass_6() {
     f3_00d81e50::DAT_0116c568.FUN_009b08a0(&f3_00d81e50::DAT_00e455d8, &f3_00d81e50::DAT_0116c4a8, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -65476,7 +65476,7 @@ extern char DAT_00e455b8;
 extern char DAT_00e87238;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpSimpleContactConstraintAtomClass() {
+void __cdecl Init_hkpSimpleContactConstraintAtomClass_6() {
     f3_00d81e20::DAT_0116c538.FUN_009b08a0(&f3_00d81e20::DAT_00e455b8, &f3_00d81e20::DAT_0116c4a8, 48, 0, 0, 0, 0, &f3_00d81e20::DAT_00e87238, 8, 0, 0, 0);
 }
 
@@ -65490,7 +65490,7 @@ extern Obj_0116c508 DAT_0116c508;
 extern char DAT_00e455a8;
 extern char DAT_00e87220;
 }
-void __cdecl Init_hkpBridgeAtomsClass() {
+void __cdecl Init_hkpBridgeAtomsClass_6() {
     f3_00d81df0::DAT_0116c508.FUN_009b08a0(&f3_00d81df0::DAT_00e455a8, 0, 12, 0, 0, 0, 0, &f3_00d81df0::DAT_00e87220, 1, 0, 0, 0);
 }
 
@@ -65505,7 +65505,7 @@ extern char DAT_00e45590;
 extern char DAT_00e871f0;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpBridgeConstraintAtomClass() {
+void __cdecl Init_hkpBridgeConstraintAtomClass_6() {
     f3_00d81dc0::DAT_0116c4d8.FUN_009b08a0(&f3_00d81dc0::DAT_00e45590, &f3_00d81dc0::DAT_0116c4a8, 12, 0, 0, 0, 0, &f3_00d81dc0::DAT_00e871f0, 2, 0, 0, 0);
 }
 
@@ -65520,7 +65520,7 @@ extern char DAT_00e4557c;
 extern char DAT_00e871c8;
 extern char DAT_010659fc;
 }
-void __cdecl Init_hkpConstraintAtomClass() {
+void __cdecl Init_hkpConstraintAtomClass_6() {
     f3_00d81d90::DAT_0116c4a8.FUN_009b08a0(&f3_00d81d90::DAT_00e4557c, 0, 2, 0, 0, &f3_00d81d90::DAT_00e871c8, 2, &f3_00d81d90::DAT_010659fc, 1, 0, 0, 0);
 }
 
@@ -65534,7 +65534,7 @@ extern Obj_0116c44c DAT_0116c44c;
 extern char DAT_00e44e24;
 extern char DAT_00e86a20;
 }
-void __cdecl InitHkClass_hkPackfileSectionHeader() {
+void __cdecl InitHkClass_hkPackfileSectionHeader_28() {
     f3_00d81cd0::DAT_0116c44c.FUN_009b08a0(&f3_00d81cd0::DAT_00e44e24, 0, 48, 0, 0, 0, 0, &f3_00d81cd0::DAT_00e86a20, 9, 0, 0, 0);
 }
 
@@ -65548,7 +65548,7 @@ extern Obj_0116c41c DAT_0116c41c;
 extern char DAT_00e44e10;
 extern char DAT_00e86900;
 }
-void __cdecl InitHkClass_hkPackfileHeader() {
+void __cdecl InitHkClass_hkPackfileHeader_28() {
     f3_00d81ca0::DAT_0116c41c.FUN_009b08a0(&f3_00d81ca0::DAT_00e44e10, 0, 64, 0, 0, 0, 0, &f3_00d81ca0::DAT_00e86900, 11, 0, 0, 0);
 }
 
@@ -65563,7 +65563,7 @@ extern char DAT_00e44a4c;
 extern char DAT_00e86178;
 extern char DAT_0116cb98;
 }
-void __cdecl InitHkClass_hkReferencedObject() {
+void __cdecl InitHkClass_hkReferencedObject_28() {
     f3_00d81c70::DAT_0116c3c0.FUN_009b08a0(&f3_00d81c70::DAT_00e44a4c, &f3_00d81c70::DAT_0116cb98, 8, 0, 0, 0, 0, &f3_00d81c70::DAT_00e86178, 2, 0, 0, 0);
 }
 
@@ -65577,7 +65577,7 @@ extern Obj_0116c37c DAT_0116c37c;
 extern char DAT_00e31b2c;
 extern char DAT_00e85e8c;
 }
-void __cdecl Init_hkCustomAttributesClass() {
+void __cdecl Init_hkCustomAttributesClass_6() {
     f3_00d81c10::DAT_0116c37c.FUN_009b08a0(&f3_00d81c10::DAT_00e31b2c, 0, 8, 0, 0, 0, 0, &f3_00d81c10::DAT_00e85e8c, 1, 0, 0, 0);
 }
 
@@ -65591,7 +65591,7 @@ extern Obj_0116c34c DAT_0116c34c;
 extern char DAT_00e31b40;
 extern char DAT_00e85e5c;
 }
-void __cdecl Init_hkCustomAttributesAttributeClass() {
+void __cdecl Init_hkCustomAttributesAttributeClass_6() {
     f3_00d81be0::DAT_0116c34c.FUN_009b08a0(&f3_00d81be0::DAT_00e31b40, 0, 12, 0, 0, 0, 0, &f3_00d81be0::DAT_00e85e5c, 2, 0, 0, 0);
 }
 
@@ -65605,7 +65605,7 @@ extern Obj_0116c31c DAT_0116c31c;
 extern char DAT_00e44a8c;
 extern char DAT_00e85e2c;
 }
-void __cdecl InitHkClass_hkClassEnum() {
+void __cdecl InitHkClass_hkClassEnum_29() {
     f3_00d81bb0::DAT_0116c31c.FUN_009b08a0(&f3_00d81bb0::DAT_00e44a8c, 0, 12, 0, 0, 0, 0, &f3_00d81bb0::DAT_00e85e2c, 2, 0, 0, 0);
 }
 
@@ -65619,7 +65619,7 @@ extern Obj_0116c2ec DAT_0116c2ec;
 extern char DAT_00e44a7c;
 extern char DAT_00e85dfc;
 }
-void __cdecl InitHkClass_hkClassEnumItem() {
+void __cdecl InitHkClass_hkClassEnumItem_29() {
     f3_00d81b80::DAT_0116c2ec.FUN_009b08a0(&f3_00d81b80::DAT_00e44a7c, 0, 8, 0, 0, 0, 0, &f3_00d81b80::DAT_00e85dfc, 2, 0, 0, 0);
 }
 
@@ -65634,7 +65634,7 @@ extern char DAT_00e44aac;
 extern char DAT_00e85dc0;
 extern char DAT_01064cb8;
 }
-void __cdecl InitHkClass_hkClassMember() {
+void __cdecl InitHkClass_hkClassMember_29() {
     f3_00d81b50::DAT_0116c2bc.FUN_009b08a0(&f3_00d81b50::DAT_00e44aac, 0, 20, 0, 0, &f3_00d81b50::DAT_00e85dc0, 3, &f3_00d81b50::DAT_01064cb8, 8, 0, 0, 0);
 }
 
@@ -65648,7 +65648,7 @@ extern Obj_0116c28c DAT_0116c28c;
 extern char DAT_00e44a74;
 extern char DAT_00e85ba8;
 }
-void __cdecl InitHkClass_hkClass_2() {
+void __cdecl InitHkClass_hkClass_30() {
     f3_00d81a20::DAT_0116c28c.FUN_009b08a0(&f3_00d81a20::DAT_00e44a74, 0, 36, 0, 0, 0, 0, &f3_00d81a20::DAT_00e85ba8, 7, 0, 0, 0);
 }
 
@@ -65662,7 +65662,7 @@ extern Obj_0116c25c DAT_0116c25c;
 extern char DAT_00e44a74;
 extern char DAT_00e85b00;
 }
-void __cdecl InitHkClass_hkClass() {
+void __cdecl InitHkClass_hkClass_29() {
     f3_00d819f0::DAT_0116c25c.FUN_009b08a0(&f3_00d819f0::DAT_00e44a74, 0, 36, 0, 0, 0, 0, &f3_00d819f0::DAT_00e85b00, 7, 0, 0, 0);
 }
 
@@ -65677,7 +65677,7 @@ extern char DAT_00e45260;
 extern char DAT_00e85444;
 extern char DAT_0116ae54;
 }
-void __cdecl InitHkClass_hkpBoxShape() {
+void __cdecl InitHkClass_hkpBoxShape_6() {
     f3_00d81960::DAT_0116bf04.FUN_009b08a0(&f3_00d81960::DAT_00e45260, &f3_00d81960::DAT_0116ae54, 48, 0, 0, 0, 0, &f3_00d81960::DAT_00e85444, 1, 0, 0, 0);
 }
 
@@ -66178,7 +66178,7 @@ extern Obj_0116b444 DAT_0116b444;
 extern char DAT_00e461e8;
 extern char DAT_0116b944;
 }
-void __cdecl InitHkClass_hkpStabilizedBoxMotion() {
+void __cdecl InitHkClass_hkpStabilizedBoxMotion_6() {
     f3_00d808e0::DAT_0116b444.FUN_009b08a0(&f3_00d808e0::DAT_00e461e8, &f3_00d808e0::DAT_0116b944, 288, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -66306,7 +66306,7 @@ extern char DAT_00e46610;
 extern char DAT_00e83ab8;
 extern char DAT_0116a9f4;
 }
-void __cdecl InitHkClass_hkpMouseSpringAction() {
+void __cdecl InitHkClass_hkpMouseSpringAction_6() {
     f3_00d80410::DAT_0116b134.FUN_009b08a0(&f3_00d80410::DAT_00e46610, &f3_00d80410::DAT_0116a9f4, 96, 0, 0, 0, 0, &f3_00d80410::DAT_00e83ab8, 8, 0, 0, 0);
 }
 
@@ -66419,7 +66419,7 @@ extern char DAT_00e45204;
 extern char DAT_00e83820;
 extern char DAT_0116af14;
 }
-void __cdecl Init_hkMoppBvTreeShapeBaseClass() {
+void __cdecl Init_hkMoppBvTreeShapeBaseClass_6() {
     f3_00d80110::DAT_0116af44.FUN_009b08a0(&f3_00d80110::DAT_00e45204, &f3_00d80110::DAT_0116af14, 48, 0, 0, 0, 0, &f3_00d80110::DAT_00e83820, 4, 0, 0, 0);
 }
 
@@ -66433,7 +66433,7 @@ extern Obj_0116af14 DAT_0116af14;
 extern char DAT_00e451f4;
 extern char DAT_0116ad64;
 }
-void __cdecl Init_hkpBvTreeShapeClass() {
+void __cdecl Init_hkpBvTreeShapeClass_6() {
     f3_00d800e0::DAT_0116af14.FUN_009b08a0(&f3_00d800e0::DAT_00e451f4, &f3_00d800e0::DAT_0116ad64, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
@@ -66449,7 +66449,7 @@ extern char DAT_00e8380c;
 extern char DAT_01063fa8;
 extern char DAT_0116c3c0;
 }
-void __cdecl Init_hkpCollisionFilterClass() {
+void __cdecl Init_hkpCollisionFilterClass_6() {
     f3_00d80080::DAT_0116aeb4.FUN_009b08a0(&f3_00d80080::DAT_00e44ebc, &f3_00d80080::DAT_0116c3c0, 48, 0, 4, &f3_00d80080::DAT_00e8380c, 1, &f3_00d80080::DAT_01063fa8, 3, 0, 0, 0);
 }
 
@@ -66465,7 +66465,7 @@ extern char DAT_00e8377c;
 extern char DAT_00e83790;
 extern char DAT_0116ac64;
 }
-void __cdecl Init_hkpConvexShapeClass() {
+void __cdecl Init_hkpConvexShapeClass_6() {
     f3_00d80010::DAT_0116ae54.FUN_009b08a0(&f3_00d80010::DAT_00e45250, &f3_00d80010::DAT_0116ac64, 20, 0, 0, &f3_00d80010::DAT_00e8377c, 1, &f3_00d80010::DAT_00e83790, 1, 0, 0, 0);
 }
 
@@ -66480,7 +66480,7 @@ extern char DAT_00e456d8;
 extern char DAT_00e87418;
 extern char DAT_0116c4a8;
 }
-void __cdecl Init_hkpLinLimitConstraintAtomClass() {
+void __cdecl Init_hkpLinLimitConstraintAtomClass_6() {
     f3_00d81fd0::DAT_0116c6e8.FUN_009b08a0(&f3_00d81fd0::DAT_00e456d8, &f3_00d81fd0::DAT_0116c4a8, 12, 0, 0, 0, 0, &f3_00d81fd0::DAT_00e87418, 3, 0, 0, 0);
 }
 

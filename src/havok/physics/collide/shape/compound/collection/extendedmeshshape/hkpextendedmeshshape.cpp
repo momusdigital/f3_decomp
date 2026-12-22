@@ -940,11 +940,11 @@ class hkpShapeContainerD569
     virtual ~hkpShapeContainerD569() throw();
 };
 
-class InitHkClass_hkbGenerator : public hkpShapeD569, public hkpShapeContainerD569
+class InitHkClass_hkbGenerator_6 : public hkpShapeD569, public hkpShapeContainerD569
 {
   public:
-    InitHkClass_hkbGenerator(unsigned int uiType, unsigned char ucCollectionType) throw();
-    virtual ~InitHkClass_hkbGenerator() throw();
+    InitHkClass_hkbGenerator_6(unsigned int uiType, unsigned char ucCollectionType) throw();
+    virtual ~InitHkClass_hkbGenerator_6() throw();
 
     char m_bDisableWelding;
     unsigned char m_eCollectionType;
@@ -1104,7 +1104,7 @@ struct __declspec(align(16)) hkVector4q
     {
         return reinterpret_cast<const hkReal*>(&m_vComponents)[i];
     }
-    void hkVector4_setTransformedPos_3(const hkTransformq& t, const hkVector4q& v);
+    void hkVector4_setTransformedPos_2(const hkTransformq& t, const hkVector4q& v);
 };
 
 struct VertexScratch
@@ -1223,7 +1223,7 @@ extern "C" __m128 _mm_max_ps(__m128, __m128);
 struct __declspec(align(16)) Vec4Q
 {
     float x, y, z, w;
-    void __thiscall hkVector4_setTransformedPos_3(const void* transform, const Vec4Q* point);
+    void __thiscall hkVector4_setTransformedPos_2(const void* transform, const Vec4Q* point);
 };
 
 extern "C" __m128 _mm_load_ps1(const float* p);
@@ -1534,7 +1534,7 @@ struct Base2
     int unk14, unk18, unk1c;
 };
 
-struct InitHkClass_hkbGenerator : public Base1, public Base2
+struct InitHkClass_hkbGenerator_6 : public Base1, public Base2
 {
-    InitHkClass_hkbGenerator(int, int) throw();
+    InitHkClass_hkbGenerator_6(int, int) throw();
 };

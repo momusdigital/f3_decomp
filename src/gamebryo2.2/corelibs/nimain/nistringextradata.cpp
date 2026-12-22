@@ -259,7 +259,7 @@ struct NiStrTable
 };
 
 extern "C" char* __cdecl NiGetViewerString_2(char* s);
-extern "C" char* __cdecl FUN_00a7d5e0(const char* key, char* value);
+extern "C" char* __cdecl NiGetViewerString_12(const char* key, char* value);
 
 struct FUN_00a74380_shell : NiStringExtraData
 {
@@ -275,5 +275,5 @@ void FUN_00a74380_shell::NiStringExtraData_GetViewerStrings(NiStream& stream)
     NiExtraData_GetViewerStrings(stream);
     reinterpret_cast<NiStrTable&>(stream).Add(NiGetViewerString_2((char*)DAT_011f4a38));
     char* s = *(char**)((char*)this + 0x0c);
-    reinterpret_cast<NiStrTable&>(stream).Add(FUN_00a7d5e0("m_kString", s));
+    reinterpret_cast<NiStrTable&>(stream).Add(NiGetViewerString_12("m_kString", s));
 }

@@ -874,8 +874,8 @@ TESSound* __stdcall TESDataHandler_GetSound(unsigned int id)
 // name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern int DAT_00db72c8;
 extern void (__stdcall *DAT_00db72d0)(void*);
-struct F3Buffer_004216b0 {void* vtable; void* data; unsigned int count,capacity; void BSSimpleArray_Destructor_2();};
-void F3Buffer_004216b0::BSSimpleArray_Destructor_2() {
+struct F3Buffer_004216b0 {void* vtable; void* data; unsigned int count,capacity; void BSSimpleArray_Destructor_3();};
+void F3Buffer_004216b0::BSSimpleArray_Destructor_3() {
     vtable=&DAT_00db72c8;
     if(data) { DAT_00db72d0(data); data=0; capacity=0; count=0; }
 }
@@ -2890,9 +2890,9 @@ public:
         if (!DAT_0117957c) DAT_0117957c = new RendererSettingCollection;
         DAT_0117957c->Register(this);
     }
-    void SettingT_Destructor();
+    void SettingT_Destructor_3();
 };
-template<> void SettingT<RendererSettingCollection>::SettingT_Destructor() {
+template<> void SettingT<RendererSettingCollection>::SettingT_Destructor_3() {
     this->SettingT<RendererSettingCollection>::~SettingT();
 }
 
@@ -2903,14 +2903,14 @@ public:
     unsigned int unk00;
     void** items;
     unsigned short capacity, count, unk0C, growBy;
-    void NiTArray_SetSize_4(unsigned int size);
-    void NiTArray_SetAt_5(unsigned int index, void* value);
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index, void* value);
     unsigned int FUN_0043eac0(unsigned int index, void* value);
 };
 unsigned int GrowingArray::FUN_0043eac0(unsigned int index, void* value) {
     if (index >= capacity)
-        NiTArray_SetSize_4(index + growBy);
-    NiTArray_SetAt_5(index, value);
+        NiTArray_SetSize(index + growBy);
+    NiTArray_SetAt_4(index, value);
     return index;
 }
 
@@ -4652,7 +4652,7 @@ namespace f3m_00435e70 {
 struct Item435e70;
 void __cdecl MakeNewGeomData(Item435e70* item);
 struct Owner435e70 {
-    Item435e70* NiObject_Clone(int key);
+    Item435e70* NiObject_Clone_2(int key);
 };
 // pdb: TES::CreateDeepCopySameTextures | TES.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apObject, arCloneData
@@ -4660,7 +4660,7 @@ Item435e70* __stdcall FUN_00435e70(Owner435e70* owner, int key)
 {
     Item435e70* item = 0;
     if (owner) {
-        item = owner->NiObject_Clone(key);
+        item = owner->NiObject_Clone_2(key);
         MakeNewGeomData(item);
     }
     return item;
@@ -5755,7 +5755,7 @@ struct F3Arr421010 {
     unsigned int unk00;
     float* data;
     unsigned int size;
-    void BSSimpleArray__MoveItems_7(float* dst, float* src, unsigned int n);
+    void FUN_005e30b0(float* dst, float* src, unsigned int n);
 };
 
 struct F3Obj421010 {
@@ -5777,7 +5777,7 @@ void F3Obj421010::FUN_00421010()
                 n = 1;
             float* d = a->data;
             float* src = d + (a->size - n);
-            a->BSSimpleArray__MoveItems_7(d + i, src, n);
+            a->FUN_005e30b0(d + i, src, n);
             a->size--;
             i--;
         }
@@ -15901,7 +15901,7 @@ struct SsArr1425 {
  unsigned int capacity;
 };
 // pdb: BSSimpleArray<CombatTimeStamp,1024>::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_retail, vtable, medium
-SsArr1425* __fastcall BSSimpleArray_ScalarDeletingDestructor(SsArr1425* object, int, unsigned int flags) {
+SsArr1425* __fastcall BSSimpleArray_ScalarDeletingDestructor_2(SsArr1425* object, int, unsigned int flags) {
  object->SsArr1425::~SsArr1425();
  if (flags & 1) task1425::DAT_01090a78.MemoryManager_Deallocate(object);
  return object;
@@ -15957,10 +15957,10 @@ extern void (__stdcall *DAT_00db72d0)(void*);
 struct Array {
  virtual ~Array(){if(data){DAT_00db72d0(data);data=0;capacity=0;count=0;}}
  void* data; int count; int capacity;
- Array* BSSimpleArray_ScalarDeletingDestructor_2(unsigned int flags);
+ Array* BSSimpleArray_ScalarDeletingDestructor_3(unsigned int flags);
 };
 // pdb: BSSimpleArray<unsigned int,1024>::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_retail, vtable, medium
-Array* Array::BSSimpleArray_ScalarDeletingDestructor_2(unsigned int flags){this->Array::~Array();if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Array* Array::BSSimpleArray_ScalarDeletingDestructor_3(unsigned int flags){this->Array::~Array();if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 
 // @f3 0x00420690
@@ -18947,7 +18947,7 @@ struct RefPtr {
         }
         return *this;
     }
-    RefPtr& NiPointer_OperatorAssign_4(const RefPtr& other);
+    RefPtr& NiPointer_OperatorAssign_9(const RefPtr& other);
 };
 struct Node {
     void* key;
@@ -18987,7 +18987,7 @@ int Owner::FUN_00436aa0(void* key, RefPtr& out)
             RefPtr* p = slots;
             for (; i < 3; i++, p++) {
                 if (p->m_pObject && p->m_pObject->unk18 == 0) {
-                    out.NiPointer_OperatorAssign_4(slots[i]);
+                    out.NiPointer_OperatorAssign_9(slots[i]);
                     result = 2;
                     break;
                 }
@@ -20924,7 +20924,7 @@ struct GroupPtr {
     Task* object;
     GroupPtr() : object(0) {}
     ~GroupPtr();
-    void NiPointer_OperatorAssign_5(Task* value);
+    void NiPointer_OperatorAssign_10(Task* value);
 };
 struct ItemPtr {
     Item* object;
@@ -20974,7 +20974,7 @@ void Loader::ModelLoader_QueueReplacementKFList(Node* list, Target* owner, int a
                     owner->Animation_QueueReplacementAnimation(out);
                 } else {
                     if (!group.object && !groups->GetAt(owner, group))
-                        group.NiPointer_OperatorAssign_5(new Group(owner, a3));
+                        group.NiPointer_OperatorAssign_10(new Group(owner, a3));
                     ItemPtr item = new Item(path, a3, owner, group.object);
                     item->FUN_00427860(group.object);
                     item->V20();
@@ -21698,7 +21698,7 @@ struct TaskPtr {
     Task* object;
     TaskPtr() : object(0) {}
     __forceinline ~TaskPtr() { if (object) object->DecRef(); }
-    void NiPointer_OperatorAssign_5(Task* value);
+    void NiPointer_OperatorAssign_10(Task* value);
     __forceinline TaskPtr& operator=(Task* value) { if (object != value) { if (object) object->DecRef(); object = value; if (object) object->IncRef(); } return *this; }
 };
 struct TaskMap {
@@ -21740,25 +21740,25 @@ void Loader::ModelLoader_QueueReference(Form* form, int priority, bool queue)
     MemScope scope(0x31);
     if (form == DAT_0107a104) {
         MemScope inner(0x34);
-        task.NiPointer_OperatorAssign_5(new TaskA(priority));
+        task.NiPointer_OperatorAssign_10(new TaskA(priority));
     } else {
         FormType* t2 = form->formType;
         switch (t2->type) {
         case 0x25:
-            task.NiPointer_OperatorAssign_5(new TaskB(form, priority));
+            task.NiPointer_OperatorAssign_10(new TaskB(form, priority));
             break;
         case 0x2a: {
             MemScope inner(0x32);
-            task.NiPointer_OperatorAssign_5(new TaskC(form, priority));
+            task.NiPointer_OperatorAssign_10(new TaskC(form, priority));
             break;
         }
         case 0x2b: {
             MemScope inner(0x32);
-            task.NiPointer_OperatorAssign_5(new TaskD(form, priority));
+            task.NiPointer_OperatorAssign_10(new TaskD(form, priority));
             break;
         }
         default:
-            task.NiPointer_OperatorAssign_5(new TaskE(form, priority));
+            task.NiPointer_OperatorAssign_10(new TaskE(form, priority));
             break;
         }
     }
@@ -21920,7 +21920,7 @@ struct TaskPtr {
     Task* object;
     TaskPtr() : object(0) {}
     ~TaskPtr() { if (object) object->DecRef(); }
-    __declspec(noalias) void NiPointer_OperatorAssign_5(Task* value);
+    __declspec(noalias) void NiPointer_OperatorAssign_10(Task* value);
 };
 struct Key { unsigned int a; unsigned int b; };
 void __cdecl BSTexturePalette_GetTexture(const char* path, AssetPtr* out);
@@ -21961,11 +21961,11 @@ bool Manager::ModelLoader_QueueTexture(const char* path, int priority, Owner* ow
     TaskPtr task;
     Task* t;
     if (entry) {
-        task.NiPointer_OperatorAssign_5(new EntryTask(entry, priority));
+        task.NiPointer_OperatorAssign_10(new EntryTask(entry, priority));
         t = task.object;
         t->QueuedFileEntry_SetFileName(fixed);
     } else {
-        task.NiPointer_OperatorAssign_5(new PathTask(path, priority));
+        task.NiPointer_OperatorAssign_10(new PathTask(path, priority));
         t = task.object;
     }
     t->FUN_00427860(target);
@@ -22321,7 +22321,7 @@ struct Task : FUN_00424c00 {
         InterlockedIncrement(&r->refCount);
     }
 };
-struct Queue { int value; void NiPointer_OperatorAssign_5(Task* t); };
+struct Queue { int value; void NiPointer_OperatorAssign_10(Task* t); };
 struct Sink { void FUN_0042e0a0(int v); };
 extern Sink* DAT_0106ca70;
 struct Owner {
@@ -22345,7 +22345,7 @@ void Owner::QueuedReference_AttachDistant3D(Ref* r) {
         actor->TESActorBase_SetStartsDead(1);
     } else {
         Task* t = new Task(actor, r);
-        queue.NiPointer_OperatorAssign_5(t);
+        queue.NiPointer_OperatorAssign_10(t);
         DAT_0106ca70->FUN_0042e0a0(queue.value);
     }
 }
@@ -24818,7 +24818,7 @@ virtual void v123();
 virtual void v124();
 virtual const Point* GetPosition();};extern Player* DAT_0107a104;
 struct Global {void IOManager_LoadQueuedPriority(int);};extern Global* DAT_0116d138;extern Point DAT_00f725a4;void TESTerrainLODManager_UpdateGrass(Point,Point,float);
-struct Setting {float* CombatController_SetActualMoveMode();};extern Setting DAT_00f49354;
+struct Setting {float* Setting_GetFloat();};extern Setting DAT_00f49354;
 struct Interface {void FaderManager_CreateFader(int,float,bool);};extern Interface* DAT_01075974;
 struct Process {void ProcessLists_PlaceActorsinBedsOrChairs();void FUN_0078d410();};extern Process DAT_0107c0a0;
 struct Update {float time;bool controllers,multi,f6,f7,f8;Update(float t,bool c,bool m):time(t),controllers(c),multi(m),f6(false),f7(false),f8(false){}};
@@ -24858,7 +24858,7 @@ bool Busy(){return flag51||flag52;}
 void TES::TES_ReloadGridCells(const Point*position,bool reload){
 if(!DAT_0106cdcc||interior)return;if(DAT_0106cd85)return;Grid* initialGrid=grid;DAT_0106cd85=true;
 if(reload){initialGrid->Reset();DAT_00f4c96c=true;ClearRef();world->FUN_00501cc0()->BGSTerrainManager_UnloadAll();world->FUN_00501cc0()->BGSTerrainManager_Update(DAT_0107a104->GetPosition(),15);grid->SetGridPosition(gridX,gridY);FUN_00435070(false,0);FUN_00433420(false);TES_InitModelsToLoad(false);TES_GridArrayLoad();DAT_0116d138->IOManager_LoadQueuedPriority(4);Point point(position->x,position->y,0.0f);TES_GetLandHeight(*position,point.z);DAT_01067ba0=false;TESTerrainLODManager_UpdateGrass(point,DAT_00f725a4,1.0f);DAT_01067ba0=true;
-if(!Busy())DAT_01075974->FaderManager_CreateFader(1,*DAT_00f49354.CombatController_SetActualMoveMode(),false);TES_CreateFurnitureList();DAT_0107c0a0.ProcessLists_PlaceActorsinBedsOrChairs();DAT_0107c0a0.FUN_0078d410();
+if(!Busy())DAT_01075974->FaderManager_CreateFader(1,*DAT_00f49354.Setting_GetFloat(),false);TES_CreateFurnitureList();DAT_0107c0a0.ProcessLists_PlaceActorsinBedsOrChairs();DAT_0107c0a0.FUN_0078d410();
 }else{initialGrid->SetGridPosition(gridX,gridY);TES_InitModelsToLoad(true);TES_GridArrayLoad();}
 TES_RunScripts();Update update(0.0f,false,false);root->FUN_008264c0(update);FUN_00433420(false);DAT_0106cdcc->TESDataHandler_CloseAllTES();DAT_0106cd85=false;
 }
@@ -25156,7 +25156,7 @@ struct FormMap {
                 return table[i];
         return 0;
     }
-    void NiTMapBase_GetNext_2(MapIter*& iter, unsigned int& pos, TESForm*& form) const
+    void NiTMapBase_GetNext_7(MapIter*& iter, unsigned int& pos, TESForm*& form) const
     {
         pos = iter->key;
         form = iter->val;
@@ -25193,7 +25193,7 @@ void TESDataHandler_CheckIcons()
     unsigned int pos;
     MapIter* iter = DAT_0106dd14->FUN_004d4210();
     while (iter) {
-        DAT_0106dd14->NiTMapBase_GetNext_2(iter, pos, form);
+        DAT_0106dd14->NiTMapBase_GetNext_7(iter, pos, form);
         TESForm* f = form;
         if (f) {
             TESIcon* icon = dynamic_cast<TESIcon*>(f);
@@ -25584,7 +25584,7 @@ public:
  virtual ~FUN_00aa5160();
  int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24;
 };
-struct QueuedPtr { FUN_00aa5160* ptr; void NiPointer_OperatorAssign_5(FUN_00aa5160* p); };
+struct QueuedPtr { FUN_00aa5160* ptr; void NiPointer_OperatorAssign_10(FUN_00aa5160* p); };
 struct Model { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; short unkbc; short unkbe; int unkc0; int unkc4; int unkc8; };
 struct PathSrc { virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10(); virtual const char* GetPath(); };
 struct Entry {
@@ -25615,7 +25615,7 @@ void Owner::FUN_00437990() {
  FUN_00aa5160* cur = unka4.ptr;
  if (cur == 0) {
   Scope context;
-  unka4.NiPointer_OperatorAssign_5(new FUN_00aa5160(5));
+  unka4.NiPointer_OperatorAssign_10(new FUN_00aa5160(5));
   unsigned int count = DAT_0106cdcc->count182;
   for (unsigned int i = 0; i < count; i++) {
    Entry* e = DAT_0106cdcc->FUN_0043c570(i);
@@ -26534,7 +26534,7 @@ public:
 
 struct QueuedPtr {
     FUN_00aa5160* ptr;
-    void NiPointer_OperatorAssign_5(FUN_00aa5160* p);
+    void NiPointer_OperatorAssign_10(FUN_00aa5160* p);
 };
 
 struct Listener {
@@ -26598,7 +26598,7 @@ void Owner::TES_PreloadForms()
     FUN_00aa5160* cur = unkAC.ptr;
     if (cur == 0) {
         Scope context;
-        unkAC.NiPointer_OperatorAssign_5(new FUN_00aa5160(5));
+        unkAC.NiPointer_OperatorAssign_10(new FUN_00aa5160(5));
         for (Node* n = &DAT_0106cdcc->list124; n; ) {
             if (n->IsEmpty())
                 break;
@@ -26697,7 +26697,7 @@ struct ObjectHolder {
 };
 
 struct Source {
-    Object* NiObject_Clone_2();
+    Object* NiObject_Clone();
 };
 
 struct Entry {
@@ -26757,7 +26757,7 @@ void Owner::QueuedReference_UseDistant3D()
         Ref* ref = 0;
         Source* s = entry.p->unk0C;
         if (s) {
-            Object* obj = s->NiObject_Clone_2();
+            Object* obj = s->NiObject_Clone();
             if (obj) {
                 ref = obj->v0C();
                 if (!ref) {
@@ -26850,7 +26850,7 @@ struct RefObj {
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount() { if (InterlockedDecrement(&refCount) == 0) DeleteThis(); }
 };
-struct Src { RefObj* NiObject_Clone_2(); };
+struct Src { RefObj* NiObject_Clone(); };
 }
 struct CopyPtr {
     f3m_00437c70::RefObj* p;
@@ -26901,7 +26901,7 @@ void Owner::TES_AddTemporaryParticleObjectToCache(Src* key)
     node->values = new CopyPtr[3];
     node->values[0].FUN_008e9650(key);
     for (int i = 1; i < 3; i++)
-        node->values[i].Set(key->NiObject_Clone_2());
+        node->values[i].Set(key->NiObject_Clone());
 }
 }
 
@@ -35569,10 +35569,10 @@ struct Object {
  int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c;
  Ref* ref;
  void FUN_00aa53c0();
- Object* QueuedModel_ScalarDeletingDestructor(unsigned flags);
+ Object* QueuedModel_ScalarDeletingDestructor_2(unsigned flags);
 };
 // pdb: QueuedModel::`scalar deleting destructor' | ModelLoader.obj | fnv360_0822_retail, vtable, medium
-Object* Object::QueuedModel_ScalarDeletingDestructor(unsigned flags) {
+Object* Object::QueuedModel_ScalarDeletingDestructor_2(unsigned flags) {
  if(ref) InterlockedDecrement(&ref->count);
  FUN_00aa53c0();
  if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -42355,7 +42355,7 @@ struct PtrArray {
     unsigned short cap;        // 0x008
     unsigned short size;       // 0x00a
     unsigned short used;       // 0x00c
-    void NiTArray_Compact();
+    void NiTArray_Compact_2();
     void SetAt(unsigned int index, Entry* item);
 };
 
@@ -42381,7 +42381,7 @@ struct ThisClass {
 // pdb: TESDataHandler::SortInteriorCells | TESDataHandler.obj | fnv360_0822_retail, call_dedup, low
 void ThisClass::TESDataHandler_SortInteriorCells()
 {
-    arr.NiTArray_Compact();
+    arr.NiTArray_Compact_2();
     int count = arr.used;
     int next = 0;
     for (int i = 0; i < count - 1; ++i) {
@@ -42544,7 +42544,7 @@ struct Node : Entry {
     int unk70, unk74, unk78, unk7c, unk80, unk84, unk88, unk8c, unk90, unk94, unk98, unk9c;
     int unka0, unka4, unka8;
     Prop* FUN_00826590(int index);
-    void NiAVObject_RemoveProperty(int index);
+    void NiAVObject_RemoveProperty_2(int index);
     Node(int value);
     static void* operator new(unsigned int bytes) { return FUN_0089eb90(bytes); }
     static void operator delete(void* p) { NodeMemoryFree(p); }
@@ -42682,12 +42682,12 @@ void Loaded::Model_InitModel(const char* path, Model* model, bool a, bool b) {
     if (DAT_0116d6bc < 0) DAT_0116d6bc = 0;
     Prop* p = node->FUN_00826590(0xb);
     if (p && p->id == DAT_0108f0b4->id) {
-        node->NiAVObject_RemoveProperty(0xb);
+        node->NiAVObject_RemoveProperty_2(0xb);
         warn = true;
     }
     p = node->FUN_00826590(0xa);
     if (p && p->id == DAT_0108f0a8->id) {
-        node->NiAVObject_RemoveProperty(0xa);
+        node->NiAVObject_RemoveProperty_2(0xa);
         warn = true;
     }
     if (warn) {
@@ -47543,9 +47543,9 @@ struct SimpleArray {
     void* data;
     unsigned size;
     unsigned capacity;
-    void BSSimpleArray_Destructor();
+    void BSSimpleArray_Destructor_2();
 };
-void SimpleArray::BSSimpleArray_Destructor() {
+void SimpleArray::BSSimpleArray_Destructor_2() {
     vtable = &DAT_00db72a0;
     if (data) {
         DAT_00db72a8(data);

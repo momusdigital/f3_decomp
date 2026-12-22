@@ -566,7 +566,7 @@ struct Matrix
         r.z = (m02 * p.x + m12 * p.y + m22 * p.z);
         return r;
     }
-    __declspec(noalias) P3 NiMatrix3_OperatorMultiply_3(const P3*);
+    __declspec(noalias) P3 NiMatrix3_OperatorMultiply_2(const P3*);
 };
 struct Transform
 {
@@ -1256,7 +1256,7 @@ struct Mat3
     float m10, m11, m12;
 
     float m20, m21, m22;
-    __declspec(noalias) Vec3 NiMatrix3_OperatorMultiply_3(const Vec3&) const;
+    __declspec(noalias) Vec3 NiMatrix3_OperatorMultiply_2(const Vec3&) const;
     Vec3 RotateCaptured(const Vec3& v, const float& cachedm01, const float& cachedm02, const float& cachedm10) const
     {
         Vec3 r;
@@ -1581,7 +1581,7 @@ struct Mat3
     float m00, m01, m02;
     float m10, m11, m12;
     float m20, m21, m22;
-    __declspec(noalias) NiPoint3 NiMatrix3_OperatorMultiply_3(const NiPoint3*) const;
+    __declspec(noalias) NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3*) const;
 };
 
 struct Transform

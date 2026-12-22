@@ -178,7 +178,7 @@ struct FUN_00bc7610_Owner
     float* m_08;
     float* m_0c;
     unsigned char m_10;
-    float Random_Next();
+    float Random_Next_2();
     void PosGen_Build(int flag);
     float SymGen_Next();
 };
@@ -196,7 +196,7 @@ float FUN_00bc7610_Owner::SymGen_Next()
     do
     {
         scale = 1.0f;
-        x = Random_Next();
+        x = Random_Next_2();
         if (x > 0.5f)
         {
             scale = -1.0f;
@@ -204,8 +204,8 @@ float FUN_00bc7610_Owner::SymGen_Next()
         }
         idx = (int)(x * m_04);
         float a = m_08[idx];
-        tmp = a + (m_08[idx + 1] - a) * Random_Next();
-        v = Random_Next() * m_0c[idx];
+        tmp = a + (m_08[idx + 1] - a) * Random_Next_2();
+        v = Random_Next_2() * m_0c[idx];
     } while (v >= m_0c[idx + 1] && v >= Slot3(tmp));
     return tmp * scale;
 }
@@ -468,7 +468,7 @@ struct Sound {
 struct Entry {Entry* next;unsigned key;FUN_00bd0910* value;};
 struct Map { virtual void v00(); virtual unsigned Hash(unsigned); virtual bool Equals(unsigned,unsigned); unsigned unk04;Entry** buckets;unsigned unk0c;
  bool FUN_00bea7b0(unsigned key,FUN_00bd0910** out){unsigned h=Hash(key);for(Entry* e=buckets[h];e;e=e->next)if(Equals(key,e->key)){*out=e->value;return true;}return false;}
- void NiTMapBase_SetAt_4(unsigned,FUN_00bd0910*); };
+ void NiTMapBase_SetAt_11(unsigned,FUN_00bd0910*); };
 struct Audio {
  unsigned unk000;
  unsigned unk004;
@@ -517,7 +517,7 @@ struct Audio {
  unsigned unk0bc;
  unsigned unk0c0;
  unsigned lock;
- void NiTMapBase_SetAt_4(unsigned,FUN_00bd0910*);
+ void NiTMapBase_SetAt_11(unsigned,FUN_00bd0910*);
  void BSAudioManager_SetVoiceState(unsigned,Sound*);
 };
 struct Heap { void* MemoryManager_Allocate(unsigned); };
@@ -556,7 +556,7 @@ void Audio::BSAudioManager_SetVoiceState(unsigned key,Sound* sound) {
   void* memory=DAT_01090a78.MemoryManager_Allocate(sizeof(FUN_00bd0910));
   result=memory?new(memory) FUN_00bd0910(info):0;
   if(debugging) { result->SetDebug(debug); }
-  map.NiTMapBase_SetAt_4(key,result);
+  map.NiTMapBase_SetAt_11(key,result);
  }
  LeaveCriticalSection(&lock);
 }

@@ -4,7 +4,7 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct RC_00b530e0 { virtual void V0(); virtual void Release(); long refs; };
-struct R_00b530e0 { char pad[0x64]; int refs; void NiPointer_OperatorAssign(); };
+struct R_00b530e0 { char pad[0x64]; int refs; void NiD3DPass_ReturnPassToPool(); };
 struct C_00b530e0 { char pad[0x8c]; RC_00b530e0* a1[26]; RC_00b530e0* a2[13]; void BSShader_Initialize(); bool SkinShader_Initialize(); };
 extern R_00b530e0* DAT_01178060[26];
 
@@ -32,7 +32,7 @@ bool C_00b530e0::SkinShader_Initialize()
         R_00b530e0* r = DAT_01178060[j];
         if (r) {
             if (--r->refs == 0)
-                r->NiPointer_OperatorAssign();
+                r->NiD3DPass_ReturnPassToPool();
             DAT_01178060[j] = 0;
         }
     }
@@ -78,7 +78,7 @@ void C_00b53b10::HairShader_RecreateRendererData()
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct RC { virtual void V0(); virtual void Release(); long refs; };
-struct R { char pad[0x64]; int refs; void NiPointer_OperatorAssign(); };
+struct R { char pad[0x64]; int refs; void NiD3DPass_ReturnPassToPool(); };
 struct C_00b545f0 { char pad[0x8c]; R* rs[2]; RC* a[7]; RC* b[3]; RC* c[7]; RC* e[3]; void BSShader_Initialize(); bool HairShader_Initialize(); };
 
 // name: inferred, medium confidence: HairShader::Initialize
@@ -121,7 +121,7 @@ bool C_00b545f0::HairShader_Initialize()
         R* r = rs[j];
         if (r) {
             if (--r->refs == 0)
-                r->NiPointer_OperatorAssign();
+                r->NiD3DPass_ReturnPassToPool();
             rs[j] = 0;
         }
     }

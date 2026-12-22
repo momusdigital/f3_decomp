@@ -3044,7 +3044,7 @@ struct SubObj
 };
 
 extern int DAT_011f6238;
-extern "C" Reader* __cdecl FileFinder_GetFile(int, int, int);
+extern "C" Reader* __cdecl FileFinder_GetFile_2(int, int, int);
 
 struct FUN_00b7fe40_cls
 {
@@ -3091,7 +3091,7 @@ bool FUN_00b7fe40_cls::LoadFromReader(int param)
     buf.key = 0;
     if (param != 0)
     {
-        Reader* obj = FileFinder_GetFile(param, 0, 0);
+        Reader* obj = FileFinder_GetFile_2(param, 0, 0);
         if (obj != 0)
         {
             ((ReaderStub*)obj)->vfn_1c(0, 0);

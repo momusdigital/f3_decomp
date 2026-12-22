@@ -782,7 +782,7 @@ typedef char CheckBitTreeOffset[offsetof(deflate_state,bl_tree)==0xa74?1:-1];
 typedef char CheckBitBufferOffset[offsetof(deflate_state,bi_buf)==0x16b0?1:-1];
 
 // pdb: send_tree | trees.obj | fnv360_0721_beta, call_seq, medium
-static void send_tree(deflate_state* s, ct_data* tree, int max_code)
+static void send_tree_2(deflate_state* s, ct_data* tree, int max_code)
 {
     int n;                     
     int prevlen = -1;          
@@ -974,10 +974,10 @@ void SendAllTrees(deflate_state* s, int lcodes, int dcodes, int blcodes)
     }
     ;
 
-    send_tree(s, (ct_data *)s->dyn_ltree, lcodes-1); 
+    send_tree_2(s, (ct_data *)s->dyn_ltree, lcodes-1); 
     ;
 
-    send_tree(s, (ct_data *)s->dyn_dtree, dcodes-1); 
+    send_tree_2(s, (ct_data *)s->dyn_dtree, dcodes-1); 
     ;
 }
 }   // namespace f3m_00b9fac0
@@ -2546,7 +2546,7 @@ struct StageReturn
             FUN_0088fe30();
     }
 };
-void NiPointer_OperatorAssign_2(StageReturn*& sr);
+void NiD3DTextureStage_CreateNewStage(StageReturn*& sr);
 class Sub30
 {
   public:
@@ -2606,7 +2606,7 @@ class ObjC
     NIPtr m_5c;
     int m_60;
     int m_64;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(int a, StageReturn* sr);
 };
 class ObjPtr
@@ -2620,7 +2620,7 @@ class ObjPtr
         if (m_pObject)
         {
             if (--m_pObject->m_64 == 0)
-                m_pObject->NiPointer_OperatorAssign();
+                m_pObject->NiD3DPass_ReturnPassToPool();
         }
     }
     ObjPtr& operator=(ObjC* p)
@@ -2630,7 +2630,7 @@ class ObjPtr
             if (m_pObject)
             {
                 if (--m_pObject->m_64 == 0)
-                    m_pObject->NiPointer_OperatorAssign();
+                    m_pObject->NiD3DPass_ReturnPassToPool();
             }
             m_pObject = p;
             if (m_pObject)
@@ -2697,7 +2697,7 @@ void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->NiPointer_OperatorAssign();
+                pObj.m_pObject->NiD3DPass_ReturnPassToPool();
         }
         pObj.m_pObject = DAT_01174500;
         if (pObj.m_pObject)
@@ -2705,7 +2705,7 @@ void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
     }
     if (pObj->GetM18() < 1)
     {
-        NiPointer_OperatorAssign_2(sr.m_pObject);
+        NiD3DTextureStage_CreateNewStage(sr.m_pObject);
         FUN_00b62c70(sr.m_pObject, 0, 1, 2, 1);
         pObj->FUN_00888d30(pObj->m_14, sr.m_pObject);
     }
@@ -2736,7 +2736,7 @@ void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->NiPointer_OperatorAssign();
+                pObj.m_pObject->NiD3DPass_ReturnPassToPool();
         }
         pObj.m_pObject = DAT_01174504;
         if (pObj.m_pObject)
@@ -2744,7 +2744,7 @@ void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
     }
     if (pObj->GetM18() < 1)
     {
-        NiPointer_OperatorAssign_2(sr.m_pObject);
+        NiD3DTextureStage_CreateNewStage(sr.m_pObject);
         FUN_00b62c70(sr.m_pObject, 0, 1, 2, 1);
         pObj->FUN_00888d30(pObj->m_14, sr.m_pObject);
     }
@@ -2775,7 +2775,7 @@ void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->NiPointer_OperatorAssign();
+                pObj.m_pObject->NiD3DPass_ReturnPassToPool();
         }
         pObj.m_pObject = DAT_01174508;
         if (pObj.m_pObject)
@@ -2783,7 +2783,7 @@ void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
     }
     if (pObj->GetM18() < 1)
     {
-        NiPointer_OperatorAssign_2(sr.m_pObject);
+        NiD3DTextureStage_CreateNewStage(sr.m_pObject);
         FUN_00b62c70(sr.m_pObject, 0, 1, 2, 1);
         pObj->FUN_00888d30(pObj->m_14, sr.m_pObject);
     }
@@ -2820,7 +2820,7 @@ void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->NiPointer_OperatorAssign();
+                pObj.m_pObject->NiD3DPass_ReturnPassToPool();
         }
         pObj.m_pObject = DAT_0117450c;
         if (pObj.m_pObject)
@@ -2850,7 +2850,7 @@ void FUN_00b78980_shell::ShadowLightShader_PresetRenderNormalsPasses_2x()
         if (pObj.m_pObject)
         {
             if (--pObj.m_pObject->m_64 == 0)
-                pObj.m_pObject->NiPointer_OperatorAssign();
+                pObj.m_pObject->NiD3DPass_ReturnPassToPool();
         }
         pObj.m_pObject = DAT_01174510;
         if (pObj.m_pObject)
@@ -2991,7 +2991,7 @@ struct ShaderPass
     {
         return stageCount;
     }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00888d30(unsigned int, ShaderStage*);
     __forceinline RenderStateBlock* const& GetState()
     {
@@ -3008,14 +3008,14 @@ struct ShaderPassPointer
     ~ShaderPassPointer()
     {
         if (object && --object->references == 0)
-            object->NiPointer_OperatorAssign();
+            object->NiD3DPass_ReturnPassToPool();
     }
     __forceinline void operator=(ShaderPass* const& value)
     {
         if (object != value)
         {
             if (object && --object->references == 0)
-                object->NiPointer_OperatorAssign();
+                object->NiD3DPass_ReturnPassToPool();
             object = value;
             if (object)
                 ++object->references;
@@ -3340,7 +3340,7 @@ struct FNVConfigObject
     ::NiPointer<ShaderMap0230> m_spBeta;
     unsigned int unk60;
     unsigned int m_uiReferences;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void IncRefCount()
     {
         ++m_uiReferences;
@@ -3348,7 +3348,7 @@ struct FNVConfigObject
     void DecRefCount()
     {
         if (--m_uiReferences == 0)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
 };
 extern NiPointer<FNVConfigObject> DAT_01174520;
@@ -3460,7 +3460,7 @@ template <class T> class NiTPrimitiveArray
     {
         return m_pBase[i];
     }
-    void NiTArray_SetAt_5(unsigned int i, const T& val);
+    void NiTArray_SetAt_4(unsigned int i, const T& val);
 };
 
 struct FUN_00b850f0
@@ -3494,27 +3494,27 @@ FUN_00b85180::~FUN_00b85180()
     if (m_Array.GetAt(2))
     {
         delete m_Array.GetAt(2);
-        m_Array.NiTArray_SetAt_5(2, 0);
+        m_Array.NiTArray_SetAt_4(2, 0);
     }
     if (m_Array.GetAt(1))
     {
         delete m_Array.GetAt(1);
-        m_Array.NiTArray_SetAt_5(1, 0);
+        m_Array.NiTArray_SetAt_4(1, 0);
     }
     if (m_Array.GetAt(0))
     {
         delete m_Array.GetAt(0);
-        m_Array.NiTArray_SetAt_5(0, 0);
+        m_Array.NiTArray_SetAt_4(0, 0);
     }
     if (m_Array.GetAt(0))
     {
         delete m_Array.GetAt(0);
-        m_Array.NiTArray_SetAt_5(0, 0);
+        m_Array.NiTArray_SetAt_4(0, 0);
     }
     if (m_Array.GetAt(3))
     {
         delete m_Array.GetAt(3);
-        m_Array.NiTArray_SetAt_5(3, 0);
+        m_Array.NiTArray_SetAt_4(3, 0);
     }
 }
 
@@ -4028,9 +4028,9 @@ static void send_all_trees(deflate_state* s, int lcodes, int dcodes, int blcodes
 };
     }
 
-    send_tree(s, (ct_data *)s->dyn_ltree, lcodes-1); 
+    send_tree_2(s, (ct_data *)s->dyn_ltree, lcodes-1); 
 
-    send_tree(s, (ct_data *)s->dyn_dtree, dcodes-1); 
+    send_tree_2(s, (ct_data *)s->dyn_dtree, dcodes-1); 
 }
 void EmitHeader0572(deflate_state* s,int literals,int distances,int lengths) { send_all_trees(s,literals,distances,lengths); }
 }
@@ -4849,7 +4849,7 @@ struct Pass
     unsigned int unk60;
     unsigned int refCount;
 
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void NiD3DPass_SetVertexShader(AtomicObject* value);
     void FUN_00886650(AtomicObject* value);
     __forceinline void SetState(unsigned int state, unsigned int value, bool save)
@@ -4879,7 +4879,7 @@ struct PassRef
     {
         Pass* previous = ptr;
         if (previous && !--previous->refCount)
-            previous->NiPointer_OperatorAssign();
+            previous->NiD3DPass_ReturnPassToPool();
     }
     __declspec(noinline) PassRef& operator=(const PassRef& other)
     {
@@ -4891,7 +4891,7 @@ struct PassRef
         if (ptr != other.ptr)
         {
             if (ptr && !--ptr->refCount)
-                ptr->NiPointer_OperatorAssign();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = other.ptr;
             if (ptr)
                 ++ptr->refCount;
@@ -6367,7 +6367,7 @@ struct GraphicsSystem
     unsigned int unk60;
     unsigned int strongCount64;
     void FUN_00888d30(unsigned int device, unsigned int value);
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct TemporaryResource
 {
@@ -6395,14 +6395,14 @@ struct ScopedSystem
     ~ScopedSystem()
     {
         if (ptr && --ptr->strongCount64 == 0)
-            ptr->NiPointer_OperatorAssign();
+            ptr->NiD3DPass_ReturnPassToPool();
     }
     void reset(GraphicsSystem* p)
     {
         if (p != ptr)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->NiPointer_OperatorAssign();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -6413,7 +6413,7 @@ struct ScopedSystem
         if (ptr != p)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->NiPointer_OperatorAssign();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -6441,7 +6441,7 @@ extern GraphicsResource* DAT_01173d38;
 extern GraphicsResource* DAT_01173d3c;
 extern GraphicsResource* DAT_011739ec;
 extern int DAT_01172760, DAT_01173340, DAT_01172764, DAT_01173344;
-extern "C" void __cdecl NiPointer_OperatorAssign_2(ScopedTemporary* out);
+extern "C" void __cdecl NiD3DTextureStage_CreateNewStage(ScopedTemporary* out);
 extern "C" void __cdecl FUN_00b62c70(TemporaryResource* res, unsigned int a, unsigned int b, unsigned int c,
                                            unsigned int d);
 extern "C" GraphicsManager* __cdecl FUN_00890750();
@@ -6454,10 +6454,10 @@ void __cdecl ShadowLightShader_PresetTextureEffectPasses_2x()
     systemScope.reset(DAT_011746b8);
     if (systemScope->GetVersion() < 2)
     {
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         systemScope->FUN_00888d30(systemScope->device14, (unsigned int)temporary.ptr);
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         systemScope->FUN_00888d30(systemScope->device14, (unsigned int)temporary.ptr);
     }
@@ -6491,10 +6491,10 @@ void __cdecl ShadowLightShader_PresetTextureEffectPasses_2x()
     systemScope.resetFromGlobal(DAT_011746bc);
     if (systemScope->GetVersion() < 2)
     {
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         systemScope->FUN_00888d30(systemScope->device14, (unsigned int)temporary.ptr);
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         systemScope->FUN_00888d30(systemScope->device14, (unsigned int)temporary.ptr);
     }
@@ -6601,9 +6601,9 @@ class NiD3DPass
     void DecRefCount()
     {
         if (--m_uiRefCount == 0)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 
     D3DRenderStateGroup* GetRenderStateGroup()
     {
@@ -7161,7 +7161,7 @@ void caller_of_FUN_00b9bd70()
 namespace f3m_00b87e10 {
 
 struct C1 { void ImageSpaceTexture_BorrowRenderedTexture(int size); };
-struct C2 { void NiTArray_SetAt_5(int a, int* value); };
+struct C2 { void NiTArray_SetAt_4(int a, int* value); };
 
 struct Obj00b87e10 {
     void FUN_00b87e10(int a);
@@ -7173,10 +7173,10 @@ void Obj00b87e10::FUN_00b87e10(int a) {
     C1* local = (C1*)((char*)this + 0x5c);
     local->ImageSpaceTexture_BorrowRenderedTexture(0x19);
     C2* p2 = (C2*)((char*)this + 0x28);
-    p2->NiTArray_SetAt_5(2, (int*)&local);
+    p2->NiTArray_SetAt_4(2, (int*)&local);
     local = (C1*)((char*)this + 0x6c);
     local->ImageSpaceTexture_BorrowRenderedTexture(0x19);
-    p2->NiTArray_SetAt_5(3, (int*)&local);
+    p2->NiTArray_SetAt_4(3, (int*)&local);
 }
 }   // namespace f3m_00b87e10
 
@@ -7480,7 +7480,7 @@ template <class T> struct NiTPrimitiveArray4e60 {
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetAt_5(unsigned int i, const T& val);
+    void NiTArray_SetAt_4(unsigned int i, const T& val);
 };
 
 struct Params4e60 { unsigned char unk00, unk01, unk02, enabled; };
@@ -7504,21 +7504,21 @@ void Effect4e60::ImageSpaceEffectDepthOfField_BorrowTextures(void* unused)
 {
     ImageSpaceTexture4e60* tex = &tex8c;
     tex8c.ImageSpaceTexture_BorrowRenderedTexture(0x24);
-    textures.NiTArray_SetAt_5(2, tex);
+    textures.NiTArray_SetAt_4(2, tex);
     tex = &tex9c;
     tex9c.ImageSpaceTexture_BorrowRenderedTexture(0x25);
-    textures.NiTArray_SetAt_5(3, tex);
+    textures.NiTArray_SetAt_4(3, tex);
     if (params->enabled) {
         tex = &tex7c;
-        textures.NiTArray_SetAt_5(5, tex);
+        textures.NiTArray_SetAt_4(5, tex);
     } else {
         tex7c.ImageSpaceTexture_ReturnRenderedTexture();
         tex = 0;
-        textures.NiTArray_SetAt_5(5, tex);
+        textures.NiTArray_SetAt_4(5, tex);
     }
     tex = &texac;
     texac.ImageSpaceTexture_SetTexture_2(BSShaderManager_GetSceneDepthTexture());
-    textures.NiTArray_SetAt_5(4, tex);
+    textures.NiTArray_SetAt_4(4, tex);
 }
 }
 }   // namespace f3m_00b84e60
@@ -7532,11 +7532,11 @@ extern "C" void __cdecl FUN_0089e890(void*);
 struct Array {
  int unk00; unsigned char* data;
  unsigned short capacity,size,count;
- void NiTArray_SetSize(unsigned int);
+ void NiTArray_SetSize_9(unsigned int);
 };
 // pdb: NiTArray<bool,NiTMallocInterface<bool> >::SetSize | ImageSpaceEffectDepthOfField.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: uiMaxSize
-void Array::NiTArray_SetSize(unsigned int desired) {
+void Array::NiTArray_SetSize_9(unsigned int desired) {
  if(desired==capacity) return;
  if(desired<size) {
   for(unsigned short i=static_cast<unsigned short>(desired);i<size;++i) {

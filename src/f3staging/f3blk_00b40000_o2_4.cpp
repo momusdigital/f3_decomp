@@ -25,7 +25,7 @@ struct PassPointer1535 {
         }
     }
     void FUN_008e9650(PassProgram1535*);
-    void NiPointer_OperatorAssign_4(const PassPointer1535&);
+    void NiPointer_OperatorAssign_9(const PassPointer1535&);
 };
 struct PassRenderer1535 {
     virtual void Unknown00();
@@ -287,8 +287,8 @@ void PassProperty1535::SkinShader_InitPass(unsigned int pass)
         program30=program7C;
         program34=program80;
     } else {
-        program30.NiPointer_OperatorAssign_4(program84);
-        program34.NiPointer_OperatorAssign_4(program88);
+        program30.NiPointer_OperatorAssign_9(program84);
+        program34.NiPointer_OperatorAssign_9(program88);
     }
 }
 }   // namespace f3m_00b533b0

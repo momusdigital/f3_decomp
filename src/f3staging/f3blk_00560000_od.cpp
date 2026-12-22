@@ -242,7 +242,7 @@ struct FormID {
 };
 void __cdecl TESForm_AddChunk(unsigned int tag, unsigned int value);
 void __cdecl TESForm_AddChunk_2(unsigned int tag);
-void __cdecl TESForm_AddChunkArray(unsigned int tag, const void* data, unsigned int count);
+void __cdecl TESForm_AddChunkArray_2(unsigned int tag, const void* data, unsigned int count);
 void __cdecl FUN_00455560(unsigned int tag, const void* data, unsigned int size);
 void __cdecl TESForm_AddChunk_3(unsigned int tag, float value);
 void __cdecl TESForm_AddChunk_4(unsigned int tag, unsigned short value);
@@ -308,13 +308,13 @@ void TESRace::Save()
         unsigned int ids[2];
         ids[0] = ToID(form4bc);
         ids[1] = ToID(form4c0);
-        TESForm_AddChunkArray('KCTV', ids, 2);
+        TESForm_AddChunkArray_2('KCTV', ids, 2);
     }
     if (form94 || form98) {
         unsigned int ids[2];
         ids[0] = ToID(form94);
         ids[1] = ToID(form98);
-        TESForm_AddChunkArray('MAND', ids, 2);
+        TESForm_AddChunkArray_2('MAND', ids, 2);
     }
     FUN_00455560('MANC', &unk9c, 2);
     TESForm_AddChunk_3('MANP', unka0);
@@ -362,7 +362,7 @@ void TESRace::Save()
         unsigned int k = 0;
         for (; list && list->item; list = list->next)
             arr[k++].id = list->item->refID;
-        TESForm_AddChunkArray('MANH', arr, count);
+        TESForm_AddChunkArray_2('MANH', arr, count);
         delete[] arr;
     }
     {
@@ -375,7 +375,7 @@ void TESRace::Save()
         unsigned int k = 0;
         for (; list && list->item; list = list->next)
             arr[k++].id = list->item->refID;
-        TESForm_AddChunkArray('MANE', arr, count);
+        TESForm_AddChunkArray_2('MANE', arr, count);
         delete[] arr;
     }
     for (unsigned int sex = 0; sex < 2; sex++) {
@@ -397,7 +397,7 @@ void TESRace::Save()
                 else if (sex == 1)
                     buf[i] = (&fg1[0].coeffs[0])[fg1[0].stride * i];
             }
-            TESForm_AddChunkArray('SGGF', buf, count);
+            TESForm_AddChunkArray_2('SGGF', buf, count);
             DAT_01090a78.MemoryManager_Deallocate(buf);
         }
         if (sex == 0)
@@ -413,7 +413,7 @@ void TESRace::Save()
                 else if (sex == 1)
                     buf[i] = (&fg1[1].coeffs[0])[fg1[1].stride * i];
             }
-            TESForm_AddChunkArray('AGGF', buf, count);
+            TESForm_AddChunkArray_2('AGGF', buf, count);
             DAT_01090a78.MemoryManager_Deallocate(buf);
         }
         if (sex == 0)
@@ -429,7 +429,7 @@ void TESRace::Save()
                 else if (sex == 1)
                     buf[i] = (&fg1[2].coeffs[0])[fg1[2].stride * i];
             }
-            TESForm_AddChunkArray('STGF', buf, count);
+            TESForm_AddChunkArray_2('STGF', buf, count);
             DAT_01090a78.MemoryManager_Deallocate(buf);
         }
         TESForm_AddChunk_4('MANS', unk4b8);

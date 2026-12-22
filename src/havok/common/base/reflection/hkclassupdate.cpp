@@ -143,7 +143,7 @@ void __cdecl UpdateStateFlags(void* data);
 
 extern void* g_E04D30Last;
 
-// Stand-in for the file-static updateConstraintInstance300: its body here is a placeholder; only its
+// Stand-in for the file-static updateConstraintInstance300_2: its body here is a placeholder; only its
 // existence as a static function (which MSVC calls with the argument in eax) matters.
 static __declspec(noinline) void E04D30Finish(void* registry)
 {
@@ -219,7 +219,7 @@ extern const char DAT_00e459d4[];
 extern RegistryMethods DAT_011693b0;
 int __cdecl hkString_strCmp(const char*, const char*);
 // pdb: `anonymous namespace'::updateConstraintInstance300 | hkClassUpdate.obj | fnv360_0822_retail, caller_sim, medium
-static void updateConstraintInstance300(TraverseNode* node, VisitMap* visited)
+static void updateConstraintInstance300_2(TraverseNode* node, VisitMap* visited)
 {
     void* nodePtr = node;
     MapMethods* map = (MapMethods*)visited;
@@ -238,12 +238,12 @@ static void updateConstraintInstance300(TraverseNode* node, VisitMap* visited)
 }
 volatile TraverseNode* g_node;
 volatile VisitMap* g_map;
-void CallTraversalProbe() { updateConstraintInstance300((TraverseNode*)g_node, (VisitMap*)g_map); }
+void CallTraversalProbe() { updateConstraintInstance300_2((TraverseNode*)g_node, (VisitMap*)g_map); }
 
 
 void CallTraversal(TraverseNode* node, VisitMap* visited)
 {
-    updateConstraintInstance300(node, visited);
+    updateConstraintInstance300_2(node, visited);
 }
 
 struct ParentNodeView : TypeNode

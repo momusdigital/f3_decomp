@@ -63,7 +63,7 @@ CC0D30Result __cdecl FUN_00cc0bc0(const void* data, const CC0D30Registry& regist
 // @fnv 0x00cc0d30
 // pdb: hkpHavokSnapshot::save | hkpHavokSnapshot.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: data, writer, binaryFormat, targetLayout
-CC0D30Result __cdecl hkpHavokSnapshot_save(const void* data, const void* pClassInfo, void* out, int flags)
+CC0D30Result __cdecl hkpHavokSnapshot_save_2(const void* data, const void* pClassInfo, void* out, int flags)
 {
     return FUN_00cc0bc0(data, g_CC0D30DefaultRegistry, pClassInfo, out, flags);
 }
@@ -86,11 +86,11 @@ struct S_00cc0d60_A
     void hkpPhysicsData_populateFromWorld(void* a, int b);
     void hkpPhysicsData_Destructor();
 };
-S_00cc0d60_R* hkpHavokSnapshot_save(void** pa, S_00cc0d60_A* a, void* b, int c, int d);
+S_00cc0d60_R* hkpHavokSnapshot_save_2(void** pa, S_00cc0d60_A* a, void* b, int c, int d);
 // @fnv 0x00cc0d60
 // pdb: hkpHavokSnapshot::save | hkpHavokSnapshot.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: world, writer, binaryFormat, targetLayout, saveContactPoints
-S_00cc0d60_R hkpHavokSnapshot_save_2(void* a2, void* a3, int a4, int a5, int a6)
+S_00cc0d60_R hkpHavokSnapshot_save_3(void* a2, void* a3, int a4, int a5, int a6)
 {
     S_00cc0d60_R res;
     void* c;
@@ -100,7 +100,7 @@ S_00cc0d60_R hkpHavokSnapshot_save_2(void* a2, void* a3, int a4, int a5, int a6)
         S_00cc0d60_A obj;
         obj.hkpPhysicsData_Constructor();
         obj.hkpPhysicsData_populateFromWorld(c, a6);
-        char r = hkpHavokSnapshot_save(&a2, &obj, a3, a4, a5)->v;
+        char r = hkpHavokSnapshot_save_2(&a2, &obj, a3, a4, a5)->v;
         obj.hkpPhysicsData_Destructor();
         res.v = r;
     }
@@ -181,7 +181,7 @@ struct QObjA39
 {
     unsigned int unk00;
     unsigned short m_04;
-    QObjA39* hkpStorageMeshShape_Constructor(void* v);
+    QObjA39* hkpStorageMeshShape_Constructor_2(void* v);
 };
 struct QObjB39
 {
@@ -223,7 +223,7 @@ void FUN_00cc08f0_cls::hkpHavokSnapshot_ConvertListener_addObjectCallback(void**
         void* v = *a1;
         QObjA39* o = (QObjA39*)QAlloc39(0x70);
         o->m_04 = 0x70;
-        o = o->hkpStorageMeshShape_Constructor(v);
+        o = o->hkpStorageMeshShape_Constructor_2(v);
         PtrList* list = &m_08;
         if (list->m_04 == (list->m_08 & 0x3fffffff))
             hkArrayUtil__reserveMore(list, 4);

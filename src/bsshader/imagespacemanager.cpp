@@ -2355,18 +2355,18 @@ class FUN_00b8b760_cls
 {
   public:
     int unk00;
-    void ImageSpaceManager_ApplyRadialBlurParamModifier_2(float a1, float a2, float a3, float a4, float a5, int* out);
-    void ImageSpaceManager_ApplyRadialBlurParamModifier(float a1, float a2, float a3, float a4, float a5, int a6);
+    void ImageSpaceManager_ApplyRadialBlurParamModifier(float a1, float a2, float a3, float a4, float a5, int* out);
+    void ImageSpaceManager_ApplyRadialBlurParamModifier_2(float a1, float a2, float a3, float a4, float a5, int a6);
 };
-// Calls FUN_00b59d30 with a6 and local, then passes a3 and a5 adjusted by a6's float bits to ImageSpaceManager_ApplyRadialBlurParamModifier_2.
+// Calls FUN_00b59d30 with a6 and local, then passes a3 and a5 adjusted by a6's float bits to ImageSpaceManager_ApplyRadialBlurParamModifier.
 // @fnv 0x00b8b760
 // pdb: ImageSpaceManager::ApplyRadialBlurParamModifier | ImageSpaceManager.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afStrength, afRampup, afStart, afRampDown, afDownStart, aBound
-void FUN_00b8b760_cls::ImageSpaceManager_ApplyRadialBlurParamModifier(float a1, float a2, float a3, float a4, float a5, int a6)
+void FUN_00b8b760_cls::ImageSpaceManager_ApplyRadialBlurParamModifier_2(float a1, float a2, float a3, float a4, float a5, int a6)
 {
     int local[2];
     FUN_00b59d30(a6, local, &a5 + 1);
-    ImageSpaceManager_ApplyRadialBlurParamModifier_2(a1, a2, *(float*)&a6 + a3, a4, *(float*)&a6 + a5, local);
+    ImageSpaceManager_ApplyRadialBlurParamModifier(a1, a2, *(float*)&a6 + a3, a4, *(float*)&a6 + a5, local);
 }
 
 namespace fnv_00b8b8d0 {

@@ -2203,7 +2203,7 @@ namespace hkAlgorithm
 	{
 		quickSort( pArr, iSize, less<T>() );
 	}
-	void __cdecl hkAlgorithm_quickSortRecursive(unsigned int *pArr, int d, int h, less<unsigned int> cmpLess);
+	void __cdecl hkAlgorithm_quickSortRecursive_7(unsigned int *pArr, int d, int h, less<unsigned int> cmpLess);
 }
 
 namespace hkAlgorithm
@@ -2215,7 +2215,7 @@ void __cdecl quickSort(T *pArr, int iSize, L cmpLess)
 	{
 		int	low = 0;
 		int high = iSize - 1;
-		hkAlgorithm_quickSortRecursive(pArr,low,high, cmpLess);
+		hkAlgorithm_quickSortRecursive_7(pArr,low,high, cmpLess);
 	}
 }
 }

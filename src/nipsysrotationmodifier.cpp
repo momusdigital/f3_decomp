@@ -155,9 +155,9 @@ struct Base00c319e0
     void NiPSysModifier_GetViewerStrings(StrArr*);
 };
 
-char* NiGetViewerString_4(char const*);
-char* NiGetViewerString_2(char const*, bool);
-char* NiGetViewerString_8(char const*, float);
+char* _FUN_00a7d330(char const*);
+char* NiGetViewerString_3(char const*, bool);
+char* NiGetViewerString_10(char const*, float);
 
 struct NiPoint3Proxy
 {
@@ -182,31 +182,31 @@ void FUN_00c20d00_shell::AddRotationStrings(void* ptr)
     StrArr* strings = reinterpret_cast<StrArr*>(ptr);
     reinterpret_cast<Base00c319e0*>(this)->NiPSysModifier_GetViewerStrings(strings);
     char* value;
-    value = NiGetViewerString_4(DAT_0116ec28);
+    value = _FUN_00a7d330(DAT_0116ec28);
     unsigned int index0 = strings->_a;
     if (index0 >= strings->_8) strings->SetSize(index0 + strings->_e);
     strings->SetAt(index0, value);
-    value = NiGetViewerString_8(DAT_00e8c968, m_fInitialRotationSpeed);
+    value = NiGetViewerString_10(DAT_00e8c968, m_fInitialRotationSpeed);
     unsigned int index1 = strings->_a;
     if (index1 >= strings->_8) strings->SetSize(index1 + strings->_e);
     strings->SetAt(index1, value);
-    value = NiGetViewerString_8(DAT_00e8c944, m_fInitialRotationSpeedVariation);
+    value = NiGetViewerString_10(DAT_00e8c944, m_fInitialRotationSpeedVariation);
     unsigned int index2 = strings->_a;
     if (index2 >= strings->_8) strings->SetSize(index2 + strings->_e);
     strings->SetAt(index2, value);
-    value = NiGetViewerString_2(DAT_00e8c92c, m_bRandomInitialRotationSpeedSign);
+    value = NiGetViewerString_3(DAT_00e8c92c, m_bRandomInitialRotationSpeedSign);
     unsigned int index3 = strings->_a;
     if (index3 >= strings->_8) strings->SetSize(index3 + strings->_e);
     strings->SetAt(index3, value);
-    value = NiGetViewerString_8(DAT_00e8c914, m_fInitialRotationAngle);
+    value = NiGetViewerString_10(DAT_00e8c914, m_fInitialRotationAngle);
     unsigned int index4 = strings->_a;
     if (index4 >= strings->_8) strings->SetSize(index4 + strings->_e);
     strings->SetAt(index4, value);
-    value = NiGetViewerString_8(DAT_00e8c8f0, m_fInitialRotationAngleVariation);
+    value = NiGetViewerString_10(DAT_00e8c8f0, m_fInitialRotationAngleVariation);
     unsigned int index5 = strings->_a;
     if (index5 >= strings->_8) strings->SetSize(index5 + strings->_e);
     strings->SetAt(index5, value);
-    value = NiGetViewerString_2(DAT_00e8c8dc, m_bUseRandomRotationAxis);
+    value = NiGetViewerString_3(DAT_00e8c8dc, m_bUseRandomRotationAxis);
     unsigned int index6 = strings->_a;
     if (index6 >= strings->_8) strings->SetSize(index6 + strings->_e);
     strings->SetAt(index6, value);

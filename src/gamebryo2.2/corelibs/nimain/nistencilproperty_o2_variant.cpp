@@ -288,8 +288,8 @@ struct FUN_00a62a40_this
 };
 extern char* DAT_011f4a0c;
 char* __cdecl NiGetViewerString_2(const char*);
-char* __cdecl NiGetViewerString(const char*, bool);
-char* __cdecl NiGetViewerString_7(const char*, unsigned int);
+char* __cdecl NiGetViewerString_3(const char*, bool);
+char* __cdecl NiGetViewerString_9(const char*, unsigned int);
 char* __cdecl NiStencilProperty_GetViewerString(const char*, int);
 char* __cdecl NiStencilProperty_GetViewerString_2(const char*, int);
 char* __cdecl NiStencilProperty_GetViewerString_3(const char*, int);
@@ -314,11 +314,11 @@ void StencilDebugProperty::NiStencilProperty_GetViewerStrings(StrArr* strings)
     ((Property284*)this)->AppendString((S_00a5f640_Arr*)strings);
     strings->Append(NiGetViewerString_2(DAT_011f4a0c));
     bool enabled = (mode & 1) != 0;
-    strings->Append(NiGetViewerString("Enabled", enabled));
+    strings->Append(NiGetViewerString_3("Enabled", enabled));
     unsigned int ref = reference;
-    strings->Append(NiGetViewerString_7("m_uiRef", ref));
+    strings->Append(NiGetViewerString_9("m_uiRef", ref));
     unsigned int m = mask;
-    strings->Append(NiGetViewerString_7("m_uiMask", m));
+    strings->Append(NiGetViewerString_9("m_uiMask", m));
     int testFunc = mode >> 12;
     strings->Append(NiStencilProperty_GetViewerString("Test Funtion", testFunc));
     int failAction = (mode >> 1) & 7;

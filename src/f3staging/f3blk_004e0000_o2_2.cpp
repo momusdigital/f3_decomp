@@ -282,7 +282,7 @@ struct Scene {
  int unk60;
  float scale;
  void FUN_008264c0(Update&);
- bool NiObjectNET_AddExtraData(void*);
+ bool NiObjectNET_AddExtraData_2(void*);
 };
 struct Bounds { int a,b,c,d,e,f; Vec3 extent; };
 struct BoundsRef { Bounds* FUN_0040cdd0(); };
@@ -588,7 +588,7 @@ void Target::TESObjectREFR_InitHavokForAcousticSpace() {
  Collision* coll=new Collision(GetScene());
  FUN_00aa5fa0* extra=new FUN_00aa5fa0;
  extra->flags|=2;
- GetScene()->NiObjectNET_AddExtraData(extra);
+ GetScene()->NiObjectNET_AddExtraData_2(extra);
  coll->bhkNiCollisionObject_SetWorldObject(body);
  body->FUN_008f9c30(GetScene(),0);
  if(body) body->AddWorld(world);

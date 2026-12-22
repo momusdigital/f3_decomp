@@ -63,12 +63,12 @@ class AE8DE0_Class
   public:
     int unk00;
 
-    void NiTMapBase_SetValue(AE8DE0_Record* a1, int a2, NiObjPtr a3);
+    void NiTMapBase_SetValue_8(AE8DE0_Record* a1, int a2, NiObjPtr a3);
 };
 
 // pdb: NiTMapBase<DFALL<NiTMapItem<bhkRigidBody *,NiPointer<ObstacleData> > >,bhkRigidBody *,NiPointer<ObstacleData> >::SetValue | NavMeshObstacleManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkItem, key, val
-void AE8DE0_Class::NiTMapBase_SetValue(AE8DE0_Record* a1, int a2, NiObjPtr a3)
+void AE8DE0_Class::NiTMapBase_SetValue_8(AE8DE0_Record* a1, int a2, NiObjPtr a3)
 {
     a1->m_04 = a2;
     a1->m_08 = a3;

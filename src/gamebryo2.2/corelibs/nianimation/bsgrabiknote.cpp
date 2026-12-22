@@ -384,7 +384,7 @@ void FUN_00a445c0_cls::ReadFromStream(StreamOwner* stream)
 }
 
 char* NiGetViewerStr(const char* pcName, const char* pcValue);
-char* NiGetViewerString_8(const char* pcName, float fValue);
+char* NiGetViewerString_10(const char* pcName, float fValue);
 
 struct ViewerStrings
 {
@@ -440,7 +440,7 @@ void ArmNote::BSGrabIKNote_GetViewerStrings(ViewerStrings* pkStrings)
     default:
         pkStrings->Add(NiGetViewerStr("Arm", ""));
     }
-    pkStrings->Add(NiGetViewerString_8("Gain", m_fGain));
+    pkStrings->Add(NiGetViewerString_10("Gain", m_fGain));
     switch (m_eAnimationState)
     {
     case 1:

@@ -3984,7 +3984,7 @@ struct Base {
   unsigned int unk24;
   unsigned int unk28;
   unsigned int unk2c;
-  void NiBlendInterpolator_Constructor(int, float, int);
+  void NiBlendInterpolator_Constructor_2(int, float, int);
 };
 struct Object : Base {
   unsigned int unk30;
@@ -3999,12 +3999,12 @@ struct Object : Base {
   unsigned char unk54;
   Object* InitObject(int a, float b, int c);
 };
-// Calls NiBlendInterpolator_Constructor, sets the vtable and several fields from globals, and allocates an array of FUN_00a362f0 sized by count into unk50.
+// Calls NiBlendInterpolator_Constructor_2, sets the vtable and several fields from globals, and allocates an array of FUN_00a362f0 sized by count into unk50.
 // @fnv 0x00a363b0
 // pdb: NiBlendAccumTransformInterpolator::NiBlendAccumTransformInterpolator | NiTransformController.obj | fnv360_0822_retail, call_seq, high
 // pdb params: bManagerControlled, fWeightThreshold, ucArraySize
 Object* Object::InitObject(int aiArg, float afArg, int aiArg2) {
-  NiBlendInterpolator_Constructor(aiArg,afArg,aiArg2);
+  NiBlendInterpolator_Constructor_2(aiArg,afArg,aiArg2);
   vtable = &DAT_01096784;
   unk30 = DAT_011a8400;
   unk34 = DAT_011a8404;
@@ -5408,7 +5408,7 @@ extern "C" void* __fastcall NiScreenGeometryData_ScreenElement_Constructor(void*
 // @fnv 0x00a2a1b0
 // pdb: NiTNewInterface<NiScreenGeometryData::ScreenElement>::Allocate | NiOldScreenSpace.obj | fnv360_0721_beta, call_seq, high
 // pdb params: uiNumElements
-NiColorKey_K* NiTNewInterface_Allocate(unsigned int count)
+NiColorKey_K* NiTNewInterface_Allocate_2(unsigned int count)
 {
     unsigned int requested;
     new(requested) LinearColorArrayDetail::ArrayElement[count];
@@ -5433,7 +5433,7 @@ struct A2CC30_Shell {
 // @fnv 0x00a2cc30
 // pdb: BGSDecalNode::AttachChild | BGSDecalNode.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apAVObj, bFirstAvail
-bool __cdecl BGSDecalNode_AttachChild(int param_1, int param_2)
+bool __cdecl BGSDecalNode_AttachChild_2(int param_1, int param_2)
 {
     return A2CC30_Shell::FUN_00a291a0(reinterpret_cast<const Helper*>(param_1),
                                       reinterpret_cast<const Helper*>(param_2));

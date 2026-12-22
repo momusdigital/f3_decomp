@@ -99,7 +99,7 @@ struct PipboyPass
     {
         PipboyFree(pvMem);
     }
-    void ImageSpaceTexture_SetTexture(NiTextureStandIn* pkTexture);
+    void ImageSpaceTexture_SetTexture_2(NiTextureStandIn* pkTexture);
     void NonActorMagicCaster_SetCurrentSpell(int iValue);
     PipboySourceTexture* ImageSpaceTexture_GetTexture();
 };
@@ -165,8 +165,8 @@ template <class T> struct PipboyArray
 {
     void* m_vtbl;
     T* m_pBase;
-    void NiTArray_SetSize_2(unsigned int uiSize);
-    __declspec(noalias) void NiTArray_SetAt(unsigned int uiIndex, T const& kElem);
+    void NiTArray_SetSize(unsigned int uiSize);
+    __declspec(noalias) void NiTArray_SetAt_4(unsigned int uiIndex, T const& kElem);
     T& GetAt(unsigned int uiIndex) const
     {
         return m_pBase[uiIndex];
@@ -305,22 +305,22 @@ struct PipboyShader2
 void PipboyShader2::SetupPipboyPasses(PipboyGeometry* pkGeometry, int iUnused)
 {
     SetTextureArraySize(1);
-    m_kPasses.NiTArray_SetSize_2(4);
+    m_kPasses.NiTArray_SetSize(4);
 
     BSShaderManager_GetTexture(s_szDistortMap, 1, &g_pkDistortMap_01200840, 0, 0);
     BSShaderManager_GetTexture(s_szScanlines, 1, &g_pkScanlines_0120083c, 0, 0);
     NiTextureStandIn* pkScanlines = g_pkScanlines_0120083c;
     NiTextureStandIn* pkDistort = g_pkDistortMap_01200840;
 
-    m_kPasses.NiTArray_SetAt(1, new PipboyPass);
+    m_kPasses.NiTArray_SetAt_4(1, new PipboyPass);
     m_kPasses.GetAt(1)->NonActorMagicCaster_SetCurrentSpell(0);
-    m_kPasses.GetAt(1)->ImageSpaceTexture_SetTexture(0);
-    m_kPasses.NiTArray_SetAt(2, new PipboyPass);
+    m_kPasses.GetAt(1)->ImageSpaceTexture_SetTexture_2(0);
+    m_kPasses.NiTArray_SetAt_4(2, new PipboyPass);
     m_kPasses.GetAt(2)->NonActorMagicCaster_SetCurrentSpell(0);
-    m_kPasses.GetAt(2)->ImageSpaceTexture_SetTexture(pkDistort);
-    m_kPasses.NiTArray_SetAt(3, new PipboyPass);
+    m_kPasses.GetAt(2)->ImageSpaceTexture_SetTexture_2(pkDistort);
+    m_kPasses.NiTArray_SetAt_4(3, new PipboyPass);
     m_kPasses.GetAt(3)->NonActorMagicCaster_SetCurrentSpell(3);
-    m_kPasses.GetAt(3)->ImageSpaceTexture_SetTexture(pkScanlines);
+    m_kPasses.GetAt(3)->ImageSpaceTexture_SetTexture_2(pkScanlines);
 
     float fTexelX = 0;
     float fTexelY = 0;
@@ -341,7 +341,7 @@ void PipboyShader2::SetupPipboyPasses(PipboyGeometry* pkGeometry, int iUnused)
     pkConst->ImageSpaceShaderParam_SetPixelConstant(3, g_f01200824, g_f01200828, g_f011ae608, 0.0f);
     pkConst->ImageSpaceShaderParam_SetPixelConstant(4, g_f0120082c, g_f01200830, g_f01200834, 1.0f);
 
-    m_kConstants.NiTArray_SetAt(0, pkConst);
+    m_kConstants.NiTArray_SetAt_4(0, pkConst);
     ImageSpaceEffect_SetEffectInputs(0, 1, 2, 3, 0, 0, 0);
     ImageSpaceEffect_SetEffect(0, pkGeometry->unk08->unk134, pkConst, 0);
 }

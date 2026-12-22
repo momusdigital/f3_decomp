@@ -43,11 +43,11 @@ void FUN_00873cd0(int a, S_00873cd0* b)
 
 
 
-struct S_008865a0 { int p[25]; int rc; void NiPointer_OperatorAssign(); };
+struct S_008865a0 { int p[25]; int rc; void NiD3DPass_ReturnPassToPool(); };
 void __fastcall FUN_008865a0(S_008865a0** pp)
 {
     S_008865a0* p = *pp;
-    if (p && --p->rc == 0) p->NiPointer_OperatorAssign();
+    if (p && --p->rc == 0) p->NiD3DPass_ReturnPassToPool();
 }
 
 // ---- family f220

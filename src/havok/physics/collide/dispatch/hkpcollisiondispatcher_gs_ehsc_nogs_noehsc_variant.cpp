@@ -4202,7 +4202,7 @@ struct hkOstream : DispatcherReferencedObject
     hkOstream(void*, int);
     virtual ~hkOstream();
     void GridCellArray_MoveItem(const InlineStorageString&);
-    void hkOstream_OperatorShiftLeft_2(const char*);
+    void hkOstream_OperatorShiftLeft_3(const char*);
 };
 struct DispatcherAgentFuncs
 {

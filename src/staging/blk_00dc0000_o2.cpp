@@ -207,12 +207,12 @@ struct FUN_00dcc5a0_class
     int m_00;
     int m_04;
     FUN_00dcc5a0_vt* m_08;
-    FUN_00dcc5a0_class* hkIstream_OperatorShiftRight(int arg);
+    FUN_00dcc5a0_class* hkIstream_OperatorShiftRight_2(int arg);
 };
 // @fnv 0x00dcc5a0
 // pdb: hkIstream::operator>> | hkIStream.obj | fnv360_0822_retail, objrun, medium
 // pdb params: c
-FUN_00dcc5a0_class* FUN_00dcc5a0_class::hkIstream_OperatorShiftRight(int arg)
+FUN_00dcc5a0_class* FUN_00dcc5a0_class::hkIstream_OperatorShiftRight_2(int arg)
 {
     m_08->v4(arg, 1);
     return this;

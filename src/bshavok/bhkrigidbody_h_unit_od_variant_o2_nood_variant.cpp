@@ -392,20 +392,20 @@ struct ViewerList
     unsigned int state00;
     void** items;
     unsigned short capacity, length, occupied, growth;
-    void NiTArray_SetSize_4(unsigned int count);
-    void NiTArray_SetAt_5(unsigned int index, void** entry);
+    void NiTArray_SetSize(unsigned int count);
+    void NiTArray_SetAt_4(unsigned int index, void** entry);
     __forceinline void append(void*& entry)
     {
         unsigned int location = length;
         if (location >= capacity)
-            NiTArray_SetSize_4(location + growth);
-        NiTArray_SetAt_5(location, &entry);
+            NiTArray_SetSize(location + growth);
+        NiTArray_SetAt_4(location, &entry);
     }
     __forceinline void appendInline(void* const& entry)
     {
         unsigned int location = length;
         if (location >= capacity)
-            NiTArray_SetSize_4(location + growth);
+            NiTArray_SetSize(location + growth);
         if (location >= length)
         {
             length = (unsigned short)(location + 1);
@@ -438,10 +438,10 @@ struct QuaternionOps { void* NiQuaternion_GetViewerString(const char*) const; };
 struct InfoOps { const char* bhkRigidBodyCinfo_GetQualityTypeString(); };
 extern const char* DAT_010f3220;
 extern double DAT_00db88e8;
-extern "C" void* __cdecl NiGetViewerString_3(const char*);
+extern "C" void* __cdecl FUN_00847b50(const char*);
 extern "C" void* __cdecl FUN_00847dd0(const char*,float);
-extern "C" void* __cdecl NiGetViewerString_7(const char*,const char*);
-extern "C" void* __cdecl NiGetViewerString_9(const char*,unsigned int);
+extern "C" void* __cdecl FUN_00847e70(const char*,const char*);
+extern "C" void* __cdecl FUN_00847d80(const char*,unsigned int);
 extern "C" void __cdecl bhkRigidBody_AddMotionType(ViewerList*,int);
 extern "C" int __cdecl FUN_00403230(char*,unsigned int,const char*,...);
 __forceinline void FreeInfoRecords(void* const& data,int count)
@@ -498,12 +498,12 @@ void MaterialInspector::bhkRigidBody_GetViewerStrings(InspectorList* outputArg)
     ViewerList* output=(ViewerList*)outputArg;
     ((InspectorOps*)this)->bhkEntity_GetViewerStrings(output);
     {
-        void* entry = NiGetViewerString_3(DAT_010f3220);
+        void* entry = FUN_00847b50(DAT_010f3220);
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->NiTArray_SetSize_4(index + output->growth);
-            output->NiTArray_SetAt_5(index, &entry);
+                output->NiTArray_SetSize(index + output->growth);
+            output->NiTArray_SetAt_4(index, &entry);
         }
     }
     InspectorInfo info;
@@ -521,44 +521,44 @@ void MaterialInspector::bhkRigidBody_GetViewerStrings(InspectorList* outputArg)
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->NiTArray_SetSize_4(index + output->growth);
-            output->NiTArray_SetAt_5(index, &entry);
+                output->NiTArray_SetSize(index + output->growth);
+            output->NiTArray_SetAt_4(index, &entry);
         }
         entry = ((QuaternionOps*)&rotation)->NiQuaternion_GetViewerString(str_00de0224);
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->NiTArray_SetSize_4(index + output->growth);
-            output->NiTArray_SetAt_5(index, &entry);
+                output->NiTArray_SetSize(index + output->growth);
+            output->NiTArray_SetAt_4(index, &entry);
         }
         ExtractPoint(&point, &info.centerOfMass);
         entry = ((PointOps*)&point)->FUN_00823dc0(str_00e348f4);
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->NiTArray_SetSize_4(index + output->growth);
-            output->NiTArray_SetAt_5(index, &entry);
+                output->NiTArray_SetSize(index + output->growth);
+            output->NiTArray_SetAt_4(index, &entry);
         }
         entry = FUN_00847dd0(str_00e348ec, info.mass);
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->NiTArray_SetSize_4(index + output->growth);
-            output->NiTArray_SetAt_5(index, &entry);
+                output->NiTArray_SetSize(index + output->growth);
+            output->NiTArray_SetAt_4(index, &entry);
         }
         entry = FUN_00847dd0(str_00e348e4, info.linDamp);
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->NiTArray_SetSize_4(index + output->growth);
-            output->NiTArray_SetAt_5(index, &entry);
+                output->NiTArray_SetSize(index + output->growth);
+            output->NiTArray_SetAt_4(index, &entry);
         }
         entry = FUN_00847dd0(str_00e348dc, info.angDamp);
         {
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->NiTArray_SetSize_4(index + output->growth);
-            output->NiTArray_SetAt_5(index, &entry);
+                output->NiTArray_SetSize(index + output->growth);
+            output->NiTArray_SetAt_4(index, &entry);
         }
         entry = FUN_00847dd0(str_00e348d0, info.friction);
         output->append(entry);
@@ -583,7 +583,7 @@ void MaterialInspector::bhkRigidBody_GetViewerStrings(InspectorList* outputArg)
         output->append(entry);
         entry = FUN_00847dd0(str_00e34884, info.penetration);
         output->append(entry);
-        entry = NiGetViewerString_7(str_00e34878, ((InfoOps*)&info)->bhkRigidBodyCinfo_GetQualityTypeString());
+        entry = FUN_00847e70(str_00e34878, ((InfoOps*)&info)->bhkRigidBodyCinfo_GetQualityTypeString());
         output->append(entry);
         unsigned int count = 0;
         InspectionNode* node = &firstField;
@@ -592,7 +592,7 @@ void MaterialInspector::bhkRigidBody_GetViewerStrings(InspectorList* outputArg)
             ++count;
             node = node->next;
         }
-        entry = NiGetViewerString_9(str_00e3486c, count);
+        entry = FUN_00847d80(str_00e3486c, count);
         output->append(entry);
     }
     for (InspectionNode* current = &firstField; current && current->item; current = current->next)
@@ -601,7 +601,7 @@ void MaterialInspector::bhkRigidBody_GetViewerStrings(InspectorList* outputArg)
         const char* name = field->description()->m_pcName;
         char message[128];
         FUN_00403230(message, 128, str_00e34360, name, field);
-        output->appendInline(NiGetViewerString_7(str_00e34864, message));
+        output->appendInline(FUN_00847e70(str_00e34864, message));
     }
 }
 

@@ -12,7 +12,7 @@ namespace Task1882 {
 struct Tile{bool Tile_IsVisible();bool Tile_IsTrue(int);float Tile_GetFloat(int);void Tile_PlayTileSound(int);Tile* Tile_GetChildByID(int);void FUN_00bee190(int,float,bool);void Tile_Set(int,const char*,bool);};
 struct Option{virtual void v0();int unk04;void(*callback)();unsigned modes;int unk10;};
 struct UserOption:Option{int value;int unk18;int type;unsigned count;};
-struct OptionList{virtual void v0();virtual Tile* GetHighlightedItem();Option* FUN_00632d70();void ListBox_SetEnabled_4(int);void FUN_0067d9c0(int);void ListBox_Traverse(void(*)(),int,int);bool ListBox_IsEnabled_5();};
+struct OptionList{virtual void v0();virtual Tile* GetHighlightedItem();Option* FUN_00632d70();void ListBox_SetEnabled_4(int);void FUN_0067d9c0(int);void ListBox_Traverse(void(*)(),int,int);bool ListBox_IsEnabled_14();};
 struct Input{bool FUN_00be9a90();};struct Controls{Input* FUN_006e4eb0(int,int,unsigned char);};extern Controls* DAT_0107a0d4;
 struct Pause{bool LoadingMenu_ForceFinish();};extern Pause* DAT_010769ac;
 struct Setting{int unk00;const char* value;};extern Setting* DAT_01073954[];extern const char* DAT_00f64ac4;extern const char* DAT_00f62c88;
@@ -149,8 +149,8 @@ case 10: if(tile3c->Tile_IsTrue(0xfaf)){FUN_006213f0(10);StartMenu_ChooseBack();
 case 5:case 9: if(!Flag(1)&&tile4c->Tile_IsTrue(0xfa3)&&tile4c->Tile_GetFloat(0xfa9)!=0.0){StartMenu__UpdateProfileSpecificData();FUN_0067aea0()->Reset();return true;}break;
 case 12:if(tile38->Tile_IsVisible()&&tile38->Tile_IsTrue(0xfaf)){tile38->Tile_PlayTileSound(0xfcb);Click(4,tile38);return true;}break;
 case 11:if(tile64->Tile_IsVisible()&&tile64->Tile_IsTrue(0xfaf)){tile64->Tile_PlayTileSound(0xfcb);Click(15,tile64);return true;}break;
-case 3:case 4:if(list.ListBox_IsEnabled_5()&&list.GetHighlightedItem()){int id=button==4?100:101;Tile*tile=list.GetHighlightedItem()->Tile_GetChildByID(id);if(tile&&tile->Tile_IsVisible()&&tile->Tile_IsTrue(0xfaf)){Click(id,tile);tile->Tile_PlayTileSound(0xfcb);return true;}else if(id==101&&list.FUN_00632d70()&&list.FUN_00632d70()->callback==FUN_0067c6f0){Click(-1,list.GetHighlightedItem());tile->Tile_PlayTileSound(0xfcb);return true;}}break;
-case 15:case 16:if(list.ListBox_IsEnabled_5()){UserOption* option=(UserOption*)__RTDynamicCast_2(list.FUN_00632d70(),0,&DAT_00f6b3e8,&DAT_00f6b408,0);if(option&&option->type==2){int delta=(int)BSRoundToNearest(list.GetHighlightedItem()->Tile_GetFloat(0x1005),1.0f);int id=101;if(button==15){delta*=-1;id=100;}option->value+=delta;if(option->value<0)option->value=0;else if((unsigned)option->value>=option->count)option->value=option->count-1;dirty=option;list.GetHighlightedItem()->Tile_GetChildByID(id)->Tile_PlayTileSound(0xfcb);return true;}}break;
+case 3:case 4:if(list.ListBox_IsEnabled_14()&&list.GetHighlightedItem()){int id=button==4?100:101;Tile*tile=list.GetHighlightedItem()->Tile_GetChildByID(id);if(tile&&tile->Tile_IsVisible()&&tile->Tile_IsTrue(0xfaf)){Click(id,tile);tile->Tile_PlayTileSound(0xfcb);return true;}else if(id==101&&list.FUN_00632d70()&&list.FUN_00632d70()->callback==FUN_0067c6f0){Click(-1,list.GetHighlightedItem());tile->Tile_PlayTileSound(0xfcb);return true;}}break;
+case 15:case 16:if(list.ListBox_IsEnabled_14()){UserOption* option=(UserOption*)__RTDynamicCast_2(list.FUN_00632d70(),0,&DAT_00f6b3e8,&DAT_00f6b408,0);if(option&&option->type==2){int delta=(int)BSRoundToNearest(list.GetHighlightedItem()->Tile_GetFloat(0x1005),1.0f);int id=101;if(button==15){delta*=-1;id=100;}option->value+=delta;if(option->value<0)option->value=0;else if((unsigned)option->value>=option->count)option->value=option->count-1;dirty=option;list.GetHighlightedItem()->Tile_GetChildByID(id)->Tile_PlayTileSound(0xfcb);return true;}}break;
 }}return false;}
 }
 }   // namespace f3m_00683980

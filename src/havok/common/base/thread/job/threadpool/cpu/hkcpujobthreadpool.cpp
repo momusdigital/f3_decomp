@@ -129,10 +129,10 @@ int FUN_00d2ce40_cls::FUN_00d2ce40()
     return m_numThreads;
 }
 
-class InitHkClass_hkbVariableSetVariable_3
+class InitHkClass_hkbVariableSetVariable_8
 {
   public:
-    ~InitHkClass_hkbVariableSetVariable_3() throw();
+    ~InitHkClass_hkbVariableSetVariable_8() throw();
 };
 
 class hkMemoryAllocatorXd2d3b0
@@ -159,7 +159,7 @@ struct hkMemoryRouterXd2d3b0
 
 extern "C" hkMemoryRouterXd2d3b0& __cdecl FUN_00c85750() throw();
 
-class hkObjd2d3b0 : public InitHkClass_hkbVariableSetVariable_3
+class hkObjd2d3b0 : public InitHkClass_hkbVariableSetVariable_8
 {
   public:
     hkObjd2d3b0* DestroyIfFlagged(unsigned int uiFlags) throw();

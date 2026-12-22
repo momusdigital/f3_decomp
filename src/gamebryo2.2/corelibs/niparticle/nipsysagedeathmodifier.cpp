@@ -166,8 +166,8 @@ struct Base00c319e0
     void NiPSysModifier_GetViewerStrings(StrArr*);
 };
 char* __cdecl NiGetViewerString_2(char*);
-char* __cdecl NiGetViewerString(char const*, bool);
-char* __cdecl FUN_00a7d5e0(char const*, char const*);
+char* __cdecl NiGetViewerString_3(char const*, bool);
+char* __cdecl NiGetViewerString_12(char const*, char const*);
 extern char const* const g_011d1f8c_arg1;
 struct SpawnModifier_00c2f2c0
 {
@@ -192,14 +192,14 @@ void FUN_00c2f2c0_shell::NiPSysAgeDeathModifier_GetViewerStrings(StrArr* pkStrin
     if (uiIndex >= ((unsigned short*)pkStrings)[4])
         pkStrings->SetSize(((unsigned short*)pkStrings)[7] + uiIndex);
     pkStrings->SetAt(uiIndex, pcString);
-    pcString = NiGetViewerString("Spawn on Death", m_bHasString);
+    pcString = NiGetViewerString_3("Spawn on Death", m_bHasString);
     uiIndex = ((unsigned short*)pkStrings)[5];
     if (uiIndex >= ((unsigned short*)pkStrings)[4])
         pkStrings->SetSize(((unsigned short*)pkStrings)[7] + uiIndex);
     pkStrings->SetAt(uiIndex, pcString);
     char const* pcModifierName =
         m_pSpawnModifier ? ((SpawnModifier_00c2f2c0*)m_pSpawnModifier)->m_kName : (char const*)&g_011d1f8c_arg1;
-    pcString = FUN_00a7d5e0("Spawn Modifier", pcModifierName);
+    pcString = NiGetViewerString_12("Spawn Modifier", pcModifierName);
     uiIndex = ((unsigned short*)pkStrings)[5];
     if (uiIndex >= ((unsigned short*)pkStrings)[4])
         pkStrings->SetSize(((unsigned short*)pkStrings)[7] + uiIndex);

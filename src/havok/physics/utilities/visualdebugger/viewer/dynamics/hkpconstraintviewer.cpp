@@ -462,24 +462,24 @@ struct FUN_00d69af0_MemoryRouter
 
 extern "C" FUN_00d69af0_MemoryRouter& __cdecl FUN_00c85750();
 
-struct InitHkClass_hkConstraintChainData_3
+struct InitHkClass_hkConstraintChainData_16
 {
     unsigned short m_usMemSizeAndFlags;
     short m_sReferenceCount;
 
-    InitHkClass_hkConstraintChainData_3();
-    virtual ~InitHkClass_hkConstraintChainData_3();
+    InitHkClass_hkConstraintChainData_16();
+    virtual ~InitHkClass_hkConstraintChainData_16();
 
     static void operator delete(void* p, unsigned int nbytes)
     {
-        InitHkClass_hkConstraintChainData_3* b = static_cast<InitHkClass_hkConstraintChainData_3*>(p);
+        InitHkClass_hkConstraintChainData_16* b = static_cast<InitHkClass_hkConstraintChainData_16*>(p);
         FUN_00c85750().heap().ReleaseBlock(p, b->m_usMemSizeAndFlags);
     }
 };
 
 // Constructor with an empty body; the class has a vtable, m_usMemSizeAndFlags and m_sReferenceCount.
 // @fnv 0x00d69af0
-InitHkClass_hkConstraintChainData_3::InitHkClass_hkConstraintChainData_3()
+InitHkClass_hkConstraintChainData_16::InitHkClass_hkConstraintChainData_16()
 {}
 }  // namespace fnv_00d69af0
 

@@ -36,7 +36,7 @@ struct TMatrix3
 {
     float m_afEntries[3][3];
 
-    TPoint3 NiMatrix3_OperatorMultiply_3(const TPoint3& kPt) const;
+    TPoint3 NiMatrix3_OperatorMultiply_2(const TPoint3& kPt) const;
 };
 
 struct NiTransform
@@ -196,7 +196,7 @@ void TFieldModifier::NiPSysVortexFieldModifier_Update(float fTime, TPSysData* pk
     {
         NiTransform kFieldToPSys = kInvPSys.FUN_0062c250(kFieldXform);
         TPoint3 kFieldPos = kFieldToPSys.m_kTranslation;
-        TPoint3 kFieldDir = kFieldToPSys.m_kOrientation.NiMatrix3_OperatorMultiply_3(m_kLightVector);
+        TPoint3 kFieldDir = kFieldToPSys.m_kOrientation.NiMatrix3_OperatorMultiply_2(m_kLightVector);
         kFieldDir.FUN_004a0c10();
 
         for (unsigned short i = 0; i < pkData->GetShaderParticleCount(); i++)

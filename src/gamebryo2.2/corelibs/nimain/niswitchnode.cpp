@@ -499,7 +499,7 @@ struct SwitchChildB10050
 
 struct SwitchHolderB10050
 {
-    void __thiscall NiTArray_SetAt(unsigned int, void*);
+    void __thiscall NiTArray_SetAt_4(unsigned int, void*);
 };
 
 struct SwitchOutB10050
@@ -535,7 +535,7 @@ void __thiscall FUN_00a93ef0_cls::UpdateSwitchChild(unsigned int arg)
             SwitchOutB10050 block;
             if (m_0c0[idx] != m_0b8)
             {
-                m_0bc.NiTArray_SetAt((unsigned int)idx, &m_0b8);
+                m_0bc.NiTArray_SetAt_4((unsigned int)idx, &m_0b8);
                 block.m_00 = m_0b4;
                 block.m_04 = (unsigned char)(((unsigned char)m_uFlags >> 1) & 1);
                 block.m_05 = 0;
@@ -631,7 +631,7 @@ struct FNV_ChildVirtual : NiAVObject
 };
 struct FNV_SwitchTracker
 {
-    void NiTArray_SetAt(int, unsigned int*);
+    void NiTArray_SetAt_4(int, unsigned int*);
 };
 struct FUN_00a94040_shell : NiSwitchNode
 {
@@ -666,7 +666,7 @@ void FUN_00a94040_shell::UpdateSwitchState(FNV_UpdateFlags* update, unsigned int
             if (child)
             {
                 child->NotifySelected(update, flags);
-                m_pTracker.NiTArray_SetAt((int)m_iIndex, count);
+                m_pTracker.NiTArray_SetAt_4((int)m_iIndex, count);
                 NiObject* raw = reinterpret_cast<NiObject*>(child);
                 FNV_Color4* color = raw->m_020 ? reinterpret_cast<FNV_Color4*>(raw->m_020) : &DAT_011f4288;
                 FNV_Color4* out = reinterpret_cast<FNV_Color4*>(m_020);
@@ -750,7 +750,7 @@ class SwitchChildX
 struct SwitchSubX
 {
     unsigned int unk00;
-    void NiTArray_SetAt(int idx, int* counter);
+    void NiTArray_SetAt_4(int idx, int* counter);
 };
 
 void __stdcall NiAVObject_UpdateObjectControllers(NiUpdateData* upd, int value);
@@ -867,7 +867,7 @@ void FUN_00a94130_cls::NiSwitchNode_UpdateSelectedDownwardPass(NiUpdateData& upd
                 child->f42(upd, flag);
             }
         }
-        m_bc.NiTArray_SetAt(m_b0, &m_b8);
+        m_bc.NiTArray_SetAt_4(m_b0, &m_b8);
         SwitchValX* src = child->m_20;
         if (src == 0)
         {
@@ -1322,8 +1322,8 @@ void FUN_00a94570_Node::FUN_00a94570(BA94570Stream& kStream)
 
 extern char* DAT_011f5eb4;
 char* __cdecl NiGetViewerString_2(char const*);
-char* __cdecl NiGetViewerString_6(char const*, int);
-char* __cdecl NiGetViewerString(char const*, bool);
+char* __cdecl NiGetViewerString_8(char const*, int);
+char* __cdecl NiGetViewerString_3(char const*, bool);
 
 struct FUN_00a5ea70_Obj
 {
@@ -1364,9 +1364,9 @@ void FUN_00a94680_shell::AppendDebugStrings(StrArr* pkStrings)
 {
     reinterpret_cast<FUN_00a5ea70_Obj*>(this)->NiNode_GetViewerStrings(pkStrings);
     AddString(pkStrings, NiGetViewerString_2(DAT_011f5eb4));
-    AddString(pkStrings, NiGetViewerString_6("m_iIndex", reinterpret_cast<int>(m_iIndex)));
+    AddString(pkStrings, NiGetViewerString_8("m_iIndex", reinterpret_cast<int>(m_iIndex)));
     bool bUpdateOnlyActive = m_uFlags & 1;
-    AddString(pkStrings, NiGetViewerString("m_bUpdateOnlyActive", bUpdateOnlyActive));
+    AddString(pkStrings, NiGetViewerString_3("m_bUpdateOnlyActive", bUpdateOnlyActive));
 }
 
 // FNV_UpdateFlags, FNV_Color4, DAT_011f4288 and NiAVObject_UpdateObjectControllers are declared by the translation unit.
@@ -1482,7 +1482,7 @@ class SwitchNodeBase : public SwitchAVObject
 class SwitchRevList
 {
   public:
-    void NiTArray_SetAt(int aiIndex, unsigned int* apuiRevID);
+    void NiTArray_SetAt_4(int aiIndex, unsigned int* apuiRevID);
 };
 
 class SwitchNodeUpdate : public SwitchNodeBase
@@ -1519,7 +1519,7 @@ void SwitchNodeUpdate::NiSwitchNode_UpdateRigidDownwardPass(FNV_UpdateFlags* apD
             {
                 if (pkChild->GetSelectiveUpdate())
                     pkChild->UpdateDownwardPass(apData, auiFlags);
-                m_kRevList.NiTArray_SetAt(m_iIndex, &m_uiRevID);
+                m_kRevList.NiTArray_SetAt_4(m_iIndex, &m_uiRevID);
                 const FNV_Color4* pkBound = pkChild->m_pWorldBound ? pkChild->m_pWorldBound : &DAT_011f4288;
                 float fFourth = pkBound->fourth;
                 FNV_Color4* pkDest = m_pWorldBound;

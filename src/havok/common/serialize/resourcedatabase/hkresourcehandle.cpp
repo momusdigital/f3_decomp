@@ -44,10 +44,10 @@ extern int DAT_010eb288;
 // name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00600920 {
 struct Helper { void FUN_005fc430(int*); char pad[0x28]; };
-struct X { int m_p; Helper h; int unk2c; int unk30; int unk34; int unk38; X* PathingNode_Constructor(int*, int*); };
+struct X { int m_p; Helper h; int unk2c; int unk30; int unk34; int unk38; X* PathingNode_Constructor_2(int*, int*); };
 // pdb: PathingNode::PathingNode | PathingNode.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: aLocation, aTangent
-X* X::PathingNode_Constructor(int* p, int* q)
+X* X::PathingNode_Constructor_2(int* p, int* q)
 {
     m_p = 0;
     h.FUN_005fc430(p);
@@ -597,12 +597,12 @@ extern int DAT_010eb288;
 // Initializes the object handle, class pointer, reference count, target, and flags, then returns this.
 // @f3 0x00422160
 extern char DAT_00db5760;
-struct Target1203 {void* NiTMap_Destructor();};
+struct Target1203 {void* NiTMap_Destructor_3();};
 struct Reset1203 { void** vtable; Reset1203(void** slot):vtable(slot){} ~Reset1203(){*vtable=&DAT_00db5760;} };
 // pdb: ExtraWaterZoneMap::~ExtraWaterZoneMap | ExtraDataObjects.obj | fnv360_0822_retail, call_seq, medium
 void* FUN_00e2e9e0_class::Ctor() {
  Reset1203 reset(&m_class);
- return reinterpret_cast<Target1203*>(&m_target)->NiTMap_Destructor();
+ return reinterpret_cast<Target1203*>(&m_target)->NiTMap_Destructor_3();
 }
 
 

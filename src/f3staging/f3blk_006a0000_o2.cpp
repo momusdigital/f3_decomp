@@ -2657,13 +2657,13 @@ struct Effect {
  unsigned unk44;
  Script* script;
  FUN_00516560* locals;
- void ActiveEffect_LoadGame_2(Buffer*);
+ void ActiveEffect_LoadGame_3(Buffer*);
  void ScriptEffect_LoadGame_2(Buffer*);
 };
 // pdb: ScriptEffect::LoadGame | ScriptEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apLoadGameBuffer
 void Effect::ScriptEffect_LoadGame_2(Buffer* buffer) {
- ActiveEffect_LoadGame_2(buffer);
+ ActiveEffect_LoadGame_3(buffer);
  unsigned char hasLocals=0;
  buffer->FUN_006e0750(&hasLocals,1);
  if(hasLocals) {
@@ -4158,19 +4158,19 @@ template<> class BSSimpleArray<NiPointer<ParticleShaderProperty>,1024> {
 public:
  virtual ~BSSimpleArray(){Clear();}
  void Clear(){
-  if(buffer){BSSimpleArray__DestructItems_2(buffer,size);Free(buffer);buffer=0;storage=0;size=0;}
+  if(buffer){BSSimpleArray__DestructItems(buffer,size);Free(buffer);buffer=0;storage=0;size=0;}
  }
  virtual NiPointer<ParticleShaderProperty>* Allocate(unsigned int);
  virtual void Free(NiPointer<ParticleShaderProperty>*);
  NiPointer<ParticleShaderProperty>* buffer;
  unsigned int size;unsigned int storage;
- void BSSimpleArray__DestructItems_2(NiPointer<ParticleShaderProperty>*,unsigned int);
- void BSSimpleArray_Add();
+ void BSSimpleArray__DestructItems(NiPointer<ParticleShaderProperty>*,unsigned int);
+ void BSSimpleArray_Add_4();
 };
 
 // pdb: BSSimpleArray<NiPointer<ParticleShaderProperty>,1024>::Add | MagicShaderHitEffect.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aValue
-void BSSimpleArray<NiPointer<ParticleShaderProperty>,1024>::BSSimpleArray_Add(){this->BSSimpleArray::~BSSimpleArray();}
+void BSSimpleArray<NiPointer<ParticleShaderProperty>,1024>::BSSimpleArray_Add_4(){this->BSSimpleArray::~BSSimpleArray();}
 
 // @f3 0x006b9db0
 // Proposed name (inferred, medium confidence): ScriptEffect::ScriptEffect
@@ -11404,10 +11404,10 @@ TurnUndeadEffect* __cdecl FUN_006bc3e0(void* a,void* b,void* c) { return new Tur
 namespace f3m_006bc6b0 {
 namespace Transfer6bc6 {
 struct Stream;struct Table{unsigned char (__thiscall* version)(Stream*);};struct Stream{Table* table;void FUN_006e0750(void*,unsigned);};
-struct Object{int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int value;void ActiveEffect_LoadGame_2(Stream*);void ValueAndConditionsEffect_LoadGame_2(Stream*);};
+struct Object{int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int value;void ActiveEffect_LoadGame_3(Stream*);void ValueAndConditionsEffect_LoadGame_2(Stream*);};
 // pdb: ValueAndConditionsEffect::LoadGame | ValueAndConditionsEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void Object::ValueAndConditionsEffect_LoadGame_2(Stream* stream){ActiveEffect_LoadGame_2(stream);if(stream->table->version(stream)>=8)stream->FUN_006e0750(&value,4);}
+void Object::ValueAndConditionsEffect_LoadGame_2(Stream* stream){ActiveEffect_LoadGame_3(stream);if(stream->table->version(stream)>=8)stream->FUN_006e0750(&value,4);}
 }
 }   // namespace f3m_006bc6b0
 
@@ -14276,7 +14276,7 @@ void __cdecl FUN_006a2690(Stream* s, Node* node)
 
 // @f3 0x006a6650
 namespace n6a6650 {
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f60b54;
 struct SoundHandle { int unk00; int unk04; int unk08; void BSSoundHandle_Play(); };
 struct Audio { SoundHandle BSAudio_GetSoundHandleByName(const char* name, int flags, int unk); };
@@ -14531,7 +14531,7 @@ void Obj::ConcussionEffect_CheckApplyConcussion(Actor* actor)
         if (actor->Actor_GetPerceptionCondition() == 0.0f && !actor->handler.v2(0x48)) {
             DAT_0107801c = true;
             if (actor->v215() && !DAT_0107a104->unk5b8) {
-                ImageSpaceModifierInstanceForm_Trigger(TESImageSpaceModifier_GetConcussion(*DAT_00f60b54.CombatController_SetActualMoveMode(), 0));
+                ImageSpaceModifierInstanceForm_Trigger(TESImageSpaceModifier_GetConcussion(*DAT_00f60b54.Setting_GetFloat(), 0));
                 DAT_011790c8->BSAudio_GetSoundHandleByName("FXCrippleHead", 0x101, 0).BSSoundHandle_Play();
             }
             actor->process->v16(actor, 0, 2, 1, 0, 1);
@@ -15696,10 +15696,10 @@ struct FUN_006b58f0 {
     virtual ~FUN_006b58f0();
     virtual void unk1();
     virtual void Release(void* p);
-    void BSSimpleArray__DestructItems_2(void* p, unsigned n);
+    void BSSimpleArray__DestructItems(void* p, unsigned n);
     void Clear() {
         if (data) {
-            BSSimpleArray__DestructItems_2(data, unk08);
+            BSSimpleArray__DestructItems(data, unk08);
             Release(data);
             data = 0; unk0C = 0; unk08 = 0;
         }
@@ -19051,7 +19051,7 @@ struct C6bc650 {
     int unk44;
     int unk48;
     int unk4C;
-    void ActiveEffect_LoadGame_3(int arg);
+    void ActiveEffect_LoadGame_2(int arg);
     void ValueAndConditionsEffect_LoadGame(int arg);
 };
 
@@ -19063,7 +19063,7 @@ struct C6bc650Stream {
 // pdb params: apActor
 void C6bc650::ValueAndConditionsEffect_LoadGame(int arg)
 {
-    ActiveEffect_LoadGame_3(arg);
+    ActiveEffect_LoadGame_2(arg);
     ((C6bc650Stream*)DAT_01079ca4)->FUN_006db490(&unk4C, 4);
 }
 }   // namespace f3m_006bc650
@@ -20443,7 +20443,7 @@ struct Cont9C {
     int unk08;
     unsigned short unk0C;
     int unk10;
-    void NiTArray_RemoveAll();
+    void NiTArray_RemoveAll_2();
 };
 
 struct f3m_x {
@@ -20663,7 +20663,7 @@ void f3m_006adab0::Inner::MagicCaster_InterruptCast()
         if (x && x->cont9C.unk0C > 0)
         {
             flag = true;
-            x->cont9C.NiTArray_RemoveAll();
+            x->cont9C.NiTArray_RemoveAll_2();
         }
         Del6b* p = unk04;
         if (p)
@@ -21678,18 +21678,18 @@ struct Owner {
  void* m_pData;
  unsigned int m_uiSize;
  unsigned int m_uiReservedSize;
- void BSSimpleArray__DestructItems_2(void* data, unsigned int size);
- Owner* BSSimpleArray_ScalarDeletingDestructor_2(unsigned char flags);
+ void BSSimpleArray__DestructItems(void* data, unsigned int size);
+ Owner* BSSimpleArray_ScalarDeletingDestructor_87(unsigned char flags);
 };
 // @fnv 0x00cbaec0
 // pdb: BSSimpleArray<NiPointer<NiAVObject>,1024>::`scalar deleting destructor' | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
-Owner* __thiscall Owner::BSSimpleArray_ScalarDeletingDestructor_2(unsigned char flags)
+Owner* __thiscall Owner::BSSimpleArray_ScalarDeletingDestructor_87(unsigned char flags)
 {
     void* oldData = m_pData;
     *reinterpret_cast<int**>(this) = &DAT_00e0b890;
     if (oldData)
     {
-        BSSimpleArray__DestructItems_2(oldData, m_uiSize);
+        BSSimpleArray__DestructItems(oldData, m_uiSize);
         vf08(m_pData);
         m_pData = 0;
         m_uiReservedSize = 0;
@@ -21721,16 +21721,16 @@ struct ArrayObject {
     void* data;
     unsigned int size;
     unsigned int reserved;
-    void BSSimpleArray__DestructItems_2(void* data, unsigned int count);
-    ArrayObject* BSSimpleArray_ScalarDeletingDestructor(unsigned char flags);
+    void BSSimpleArray__DestructItems(void* data, unsigned int count);
+    ArrayObject* BSSimpleArray_ScalarDeletingDestructor_86(unsigned char flags);
 };
 // pdb: BSSimpleArray<NiPointer<ParticleShaderProperty>,1024>::`scalar deleting destructor' | MagicShaderHitEffect.obj | fnv360_0822_retail, vtable, medium
-ArrayObject* ArrayObject::BSSimpleArray_ScalarDeletingDestructor(unsigned char flags)
+ArrayObject* ArrayObject::BSSimpleArray_ScalarDeletingDestructor_86(unsigned char flags)
 {
     void* oldData = data;
     reinterpret_cast<ObjectHeader*>(this)->vtable = &DAT_00e0b87c;
     if (oldData) {
-        BSSimpleArray__DestructItems_2(oldData, size);
+        BSSimpleArray__DestructItems(oldData, size);
         FreeData(data);
         data = 0;
         reserved = 0;
@@ -23028,7 +23028,7 @@ struct MagicBase6b59 {
 struct Ref6b59;
 struct Table6b59 { void* unk00; void (__thiscall* destroy)(Ref6b59*); };
 struct Ref6b59 { Table6b59* table; long references; void IncRefCount(){InterlockedIncrement(&references);} void DecRefCount(){if(InterlockedDecrement(&references)==0)table->destroy(this);} };
-struct ArrayFirst6b59 { void* table; void* buffer; unsigned size; unsigned storage; ArrayFirst6b59(MagicBase6b59* owner) { owner->table=&G6b59::DAT_00e0b8bc; table=&G6b59::DAT_00e0b87c; buffer=0; size=0; storage=0; } void BSSimpleArray_Add(); ~ArrayFirst6b59(){BSSimpleArray_Add();} };
+struct ArrayFirst6b59 { void* table; void* buffer; unsigned size; unsigned storage; ArrayFirst6b59(MagicBase6b59* owner) { owner->table=&G6b59::DAT_00e0b8bc; table=&G6b59::DAT_00e0b87c; buffer=0; size=0; storage=0; } void BSSimpleArray_Add_4(); ~ArrayFirst6b59(){BSSimpleArray_Add_4();} };
 struct ArraySecond6b59 { void* table; void* buffer; unsigned size; unsigned storage; ArraySecond6b59():table(&G6b59::DAT_00e0b890),buffer(0),size(0),storage(0){} void FUN_006b58f0(); ~ArraySecond6b59(){FUN_006b58f0();} };
 struct Shader6b59 : MagicBase6b59 {
     bool flag28;
@@ -26866,7 +26866,7 @@ int field0; int field1; int field2; int field3; int field4; int field5; int fiel
  List* owner; };
 struct Manager {void ModelLoader_LoadFile(int,int,int,int,int,int);}; extern Manager* DAT_0106ca70;
 struct Base {void* table;int a04;float duration;int a0c;int a10;int a14;int a18;Player* target;int a20;int a24; void FUN_006b19d0(void*,void*);void FUN_006b1ea0();Base(void* a){FUN_006b19d0(a,0);}~Base(){FUN_006b1ea0();}};
-struct A {void* table;void* data;unsigned size;unsigned cap;A(Base* b){b->table=&DAT_00e0b8bc;table=&DAT_00e0b87c;data=0;size=0;cap=0;}void BSSimpleArray_Add();~A(){BSSimpleArray_Add();}};
+struct A {void* table;void* data;unsigned size;unsigned cap;A(Base* b){b->table=&DAT_00e0b8bc;table=&DAT_00e0b87c;data=0;size=0;cap=0;}void BSSimpleArray_Add_4();~A(){BSSimpleArray_Add_4();}};
 struct B {void* table;void* data;unsigned size;unsigned cap;B():table(&DAT_00e0b890),data(0),size(0),cap(0){}void FUN_006b58f0();~B(){FUN_006b58f0();}};
 extern float FUN_00db9568; inline double ClampDuration(float t){if(t<0.0f)return FUN_00db9568;return t;} struct FUN_006b5c50 : Base {bool flag28;int unk2c;Shader* shader;float value34;A first;P ref48;bool player;B second;float value60;float value64;P ref68;void SetDuration(double value){duration=(float)value;} FUN_006b5c50(void*,Shader*,float);};
 // pdb: MagicShaderHitEffect::MagicShaderHitEffect | MagicShaderHitEffect.obj | fnv360_0822_retail, call_seq, medium, conflict (skyrim: UIUtils::ShowHUDMessage)
@@ -26876,7 +26876,7 @@ FUN_006b5c50::FUN_006b5c50(void* actor,Shader* s,float time):Base(actor),first(t
 
 // @f3 0x006bb530
 namespace f3m_006bb530 {
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f62780;
 extern Setting DAT_00f62774;
 extern float DAT_00f6c1bc;
@@ -26913,7 +26913,7 @@ void Action::SunDamageEffect_Update(float delta) {
         if (actor->TESObjectREFR_GetInterior() && !(cell && (cell->flags & 0x80))) {
             SunDamageEffect_UpdateHitEffect(false);
             if (actor == DAT_0107a104)
-                DAT_00f6c1bc = *DAT_00f62780.CombatController_SetActualMoveMode();
+                DAT_00f6c1bc = *DAT_00f62780.Setting_GetFloat();
         } else {
             float amount = SunDamageEffect_GetDamageAmount();
             SunDamageEffect_UpdateHitEffect(amount > 0.01f);
@@ -26922,9 +26922,9 @@ void Action::SunDamageEffect_Update(float delta) {
                 DAT_0107a104->table->apply(DAT_0107a104, amount, 0.0f, 0);
                 if (DAT_00f6c1bc < 0.0f) {
                     DAT_0107a104->Actor_TriggerPain(1, 1);
-                    DAT_00f6c1bc = *DAT_00f62774.CombatController_SetActualMoveMode();
+                    DAT_00f6c1bc = *DAT_00f62774.Setting_GetFloat();
                 } else if (DAT_00f6c1bc == 3.4028234663852886e+38) {
-                    DAT_00f6c1bc = *DAT_00f62780.CombatController_SetActualMoveMode();
+                    DAT_00f6c1bc = *DAT_00f62780.Setting_GetFloat();
                 }
                 DAT_00f6c1bc -= delta;
             }
@@ -28577,7 +28577,7 @@ struct Color {
         b = (float)(b / 255.0);
     }
 };
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f627f8;
 extern Setting DAT_00f62450;
 extern Setting DAT_00f627ec;
@@ -28672,17 +28672,17 @@ void Self::LightEffect_AttachLight()
             }
             {
                 float t = unk1c;
-                float val = (float)((double)(t + *DAT_00f627f8.CombatController_SetActualMoveMode()) * *DAT_00f62450.CombatController_SetActualMoveMode());
+                float val = (float)((double)(t + *DAT_00f627f8.Setting_GetFloat()) * *DAT_00f62450.Setting_GetFloat());
                 unk48->FUN_004b02f0(Vec3(val, 0.0f, 0.0f));
             }
             unk48->SetDimmer(data->unkb4);
             if (DAT_0116efb8)
                 DAT_0116efb8->ShadowSceneNode_AddLight(unk48, 1);
             {
-                float x = (float)((double)a->TESObjectREFR_GetScale() * *DAT_00f627ec.CombatController_SetActualMoveMode());
+                float x = (float)((double)a->TESObjectREFR_GetScale() * *DAT_00f627ec.Setting_GetFloat());
                 Vec3 tmp;
-                float y = (float)(((double)a->v1dc(&tmp)->y + *DAT_00f627d4.CombatController_SetActualMoveMode()) * a->TESObjectREFR_GetScale());
-                float z = (float)((double)a->TESObjectREFR_GetScale() * *DAT_00f627e0.CombatController_SetActualMoveMode() + a->Actor_GetHeight());
+                float y = (float)(((double)a->v1dc(&tmp)->y + *DAT_00f627d4.Setting_GetFloat()) * a->TESObjectREFR_GetScale());
+                float z = (float)((double)a->TESObjectREFR_GetScale() * *DAT_00f627e0.Setting_GetFloat() + a->Actor_GetHeight());
                 unk48->FUN_0047b180(x, y, z);
             }
             ScenePtr scene(a == (Actor*)DAT_0107a104 ? DAT_0107a104->PlayerCharacter_Get3D_2(0) : a->v1d0());
@@ -30912,7 +30912,7 @@ int unk7C;
 };
 struct Caster {virtual void v0(); virtual void Cast(Spell*,bool); int unk04; int unk08; };
 struct ActorView : Primary, Caster, Target {};
-struct Setting { float* CombatController_SetActualMoveMode(); }; extern Setting DAT_00f62bdc;
+struct Setting { float* Setting_GetFloat(); }; extern Setting DAT_00f62bdc;
 struct Random { unsigned BSRandom_UnsignedInt(int); }; Random* FUN_0044a2d0();
 void __cdecl BGSEntryPoint_HandleEntryPoint(int,ActorView*,float*); void __cdecl FUN_0048c3a0(int,int); void* __cdecl TESForm_GetFormByNumericID(unsigned);
 extern char DAT_00f49898, DAT_00f46078; void* __cdecl __RTDynamicCast_2(void*,int,void*,void*,int);
@@ -30927,8 +30927,8 @@ bool Target::MagicTarget_CheckAddiction(Item* item) {
  void* effect=item->effects.EffectItemList_GetUsageMonitorEffect();
  if(effect) {
  float resistance=MagicTarget_GetUsageMonitorEffectMagnitude(&item->magic);
- if(resistance<=*DAT_00f62bdc.CombatController_SetActualMoveMode()) return false;
- else chance=(resistance-*DAT_00f62bdc.CombatController_SetActualMoveMode())/100.0;
+ if(resistance<=*DAT_00f62bdc.Setting_GetFloat()) return false;
+ else chance=(resistance-*DAT_00f62bdc.Setting_GetFloat())/100.0;
  }
  BGSEntryPoint_HandleEntryPoint(0x17,actor,&chance);
  Random* rng=FUN_0044a2d0();
@@ -37010,7 +37010,7 @@ struct Subject
 };
 struct Setting
 {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 extern Setting DAT_00f62b58;
 extern bool DAT_01077c7c;
@@ -37044,7 +37044,7 @@ void Controller::AbsorbEffect_Update3D(float dt)
     rotation.FUN_00823a50(heading, 0.0f, -pitch);
     output->rotation = rotation;
     Subject* s = subject;
-    s->BoltShaderProperty_UpdateAndMoveBolt(dt, horizontal, *DAT_00f62b58.CombatController_SetActualMoveMode(), false);
+    s->BoltShaderProperty_UpdateAndMoveBolt(dt, horizontal, *DAT_00f62b58.Setting_GetFloat(), false);
 }
 }
 
@@ -37099,7 +37099,7 @@ struct AVObject_4110
 };
 struct Model_4110
 {
-    AVObject_4110* NiObject_Clone(CloningProcess_4110& cp);
+    AVObject_4110* NiObject_Clone_2(CloningProcess_4110& cp);
 };
 struct Loader_4110
 {
@@ -37119,7 +37119,7 @@ AVObject_4110* __cdecl MagicProjectile_Clone3D(const char* path)
         if (model)
         {
             CloningProcess_4110 cp(0x101);
-            obj = model->NiObject_Clone(cp);
+            obj = model->NiObject_Clone_2(cp);
             if (obj)
             {
                 obj->m_uiFlags &= ~1u;
@@ -37503,11 +37503,11 @@ struct PropertyArray {
     void** pBuffer;
     unsigned int iSize;
     unsigned int iAlloc;
-    void BSSimpleArray__DestructItems_2(void** buffer, unsigned int count);
+    void BSSimpleArray__DestructItems(void** buffer, unsigned int count);
     void Clear()
     {
         if (pBuffer) {
-            BSSimpleArray__DestructItems_2(pBuffer, iSize);
+            BSSimpleArray__DestructItems(pBuffer, iSize);
             Free(pBuffer);
             pBuffer = 0;
             iAlloc = 0;
@@ -42658,7 +42658,7 @@ struct SourceA { ActorA* FUN_006ad230(); };
 struct SourceB { ActorA* MagicTarget_GetTargetAsActor(); };
 struct Inner { char pad[0x58]; unsigned int m_58; };
 struct Outer { char pad[0x14]; Inner* m_14; };
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f62564;
 double CombatFormulas_CalcWeaponReach(float value);
 struct EffectA
@@ -42725,7 +42725,7 @@ void EffectA::AbsorbEffect_Update(float dt)
     else
     {
         float d = target->TESObjectREFR_GetDistanceFromReference(caster, 0, 0);
-        if (d > CombatFormulas_CalcWeaponReach(*DAT_00f62564.CombatController_SetActualMoveMode()))
+        if (d > CombatFormulas_CalcWeaponReach(*DAT_00f62564.Setting_GetFloat()))
             FUN_006a2e00(0);
         else if (ProcessA* p = target->m_60)
         {
@@ -44162,7 +44162,7 @@ void Projectile::MagicBoltProjectile_Collide(NiPoint3 kPos, int iIndex, Ref* pkT
 
 namespace f3m_006aee30 {
 
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f62558;
 extern Setting DAT_00f625f4;
 extern Setting DAT_00f62600;
@@ -44751,7 +44751,7 @@ void MagicCaster::MagicCaster_FindTargets(float power, Form* source, bool immedi
             target6 = GetCurrentMagicTarget();
             if (target6 && !source && !didTarget2 && target6->GetObject())
             {
-                float reach = *DAT_00f62558.CombatController_SetActualMoveMode();
+                float reach = *DAT_00f62558.Setting_GetFloat();
                 if (casterObjectSlot2->IsActor() &&
                     (casterObjectSlot2 == DAT_0107a104 || !target6->GetObject()->IsActor() ||
                      target6->GetObject()->GetActorType() != 9))
@@ -44904,11 +44904,11 @@ void MagicCaster::MagicCaster_FindTargets(float power, Form* source, bool immedi
                 instance2->BSTempEffectParticle_PlaySequence(DAT_00dc0a00);
                 if (instance2->GetNode())
                 {
-                    float areaScale = (float)((double)areaEffect7->EffectItem_GetArea() * *DAT_00f625f4.CombatController_SetActualMoveMode());
-                    if (areaScale > *DAT_00f62600.CombatController_SetActualMoveMode())
-                        areaScale = *DAT_00f62600.CombatController_SetActualMoveMode();
-                    else if (areaScale < *DAT_00f6260c.CombatController_SetActualMoveMode())
-                        areaScale = *DAT_00f6260c.CombatController_SetActualMoveMode();
+                    float areaScale = (float)((double)areaEffect7->EffectItem_GetArea() * *DAT_00f625f4.Setting_GetFloat());
+                    if (areaScale > *DAT_00f62600.Setting_GetFloat())
+                        areaScale = *DAT_00f62600.Setting_GetFloat();
+                    else if (areaScale < *DAT_00f6260c.Setting_GetFloat())
+                        areaScale = *DAT_00f6260c.Setting_GetFloat();
                     instance2->GetNode()->SetScale(areaScale);
                 }
             }
@@ -48839,7 +48839,7 @@ struct Item;
 struct Effects {Item* EffectItemList_GetCostliestEffect(int,int);};
 struct Spell {unsigned a,b,c;Effects effects;Effect* MagicItem_GetAVEffect(int);};
 struct Node {const Point& Pos()const{return *(const Point*)((const char*)this+0x8c);}};
-struct Setting {unsigned type;float value;float* CombatController_SetActualMoveMode();};extern Setting DAT_00f62618;
+struct Setting {unsigned type;float value;float* Setting_GetFloat();};extern Setting DAT_00f62618;
 Point FUN_007b9c70(Ref*,Ref*,float,float,int);
 Point CombatUtilities_GetAngleToProjectedTarget(Point,Ref*,float,float,int);
 struct Caster;
@@ -48871,7 +48871,7 @@ void Caster::MagicCaster_FireProjectile(){
  if(h){cf.z=h->AdjustRot(0);cf.x=h->FUN_00765430();b=*s->Pos();float delta=s->Upper().z-s->Lower().z;q.z=delta*DAT_00de7d18;b+=q;}
  else{float distance=a->Distance()*DAT_00f62618.value;const Point& rot=s->Rotation();cf=FUN_007b9c70(s,p,distance,0.0f,2)+rot;b=*s->Pos();b.z+=(s->Upper().z-s->Lower().z)*0.5;}
  Node* eb=GetMagicNode();if(eb)b=eb->Pos();
- if(this!=(DAT_0107a104?(Caster*)((char*)DAT_0107a104+0x80):0)&&h&&p){float aAux=*DAT_00f62618.CombatController_SetActualMoveMode()*(a?a->Distance():1.0f);float mode=0;Aux* aux=h->GetAux();int elev=aux?aux->FUN_007995b0():1;cf=CombatUtilities_GetAngleToProjectedTarget(b,p,aAux,mode,elev);}
+ if(this!=(DAT_0107a104?(Caster*)((char*)DAT_0107a104+0x80):0)&&h&&p){float aAux=*DAT_00f62618.Setting_GetFloat()*(a?a->Distance():1.0f);float mode=0;Aux* aux=h->GetAux();int elev=aux?aux->FUN_007995b0():1;cf=CombatUtilities_GetAngleToProjectedTarget(b,p,aAux,mode,elev);}
  MagicProjectile_Launch(this,0,apTargetLight,GetSelectedMagicItem(),i,a,b,cf);apTargetLight=0;
  }
 }
@@ -53535,8 +53535,7 @@ struct Table { void* unk00; void* unk04; Node* (__thiscall* list)(Owner*); };
 struct Owner { Table* table; bool FUN_006b6e50(); };
 
 
-// pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-inline bool hkClassMember_isNotOwner(Sub2* f) { return f->unk58 >> 2 & 1; }
+inline bool HasFlag(Sub2* f) { return f->unk58 >> 2 & 1; }
 
 // pdb: MagicTarget::HasDamageHealthEffect | MagicTarget.obj | fnv360_0822_retail, call_gap_sim, low
 bool Owner::FUN_006b6e50()
@@ -53554,7 +53553,7 @@ bool Owner::FUN_006b6e50()
             Sub2*& form = sub->unk14;
             if (form->UsesValue())
                 if (sub->ValueType()==0x10)
-                    if (hkClassMember_isNotOwner(form))
+                    if (HasFlag(form))
                         result = true;
         }
         node = node->next;
@@ -53695,7 +53694,7 @@ struct Object {
  unsigned int GetFlags()const{return link?link->GetFlags():0;}
  float Mass()const{return link?link->body.hkpMotion_getMass_2():0.0f;}
 };
-struct Setting {float* CombatController_SetActualMoveMode();};
+struct Setting {float* Setting_GetFloat();};
 extern Setting DAT_00f60734;
 extern float DAT_00f60708,DAT_00f60714,DAT_00f60720,DAT_00f6072c,DAT_00f60744;
 extern double DAT_00e0b860;
@@ -53708,7 +53707,7 @@ void __stdcall MagicProjectile_ApplyCollisionForce(float px,float py,float pz,fl
  if(!obj || !obj->Ready())return;
  double value;
  switch(obj->GetFlags()&0x7f){
- case 14:value=*DAT_00f60734.CombatController_SetActualMoveMode();break;
+ case 14:value=*DAT_00f60734.Setting_GetFloat();break;
  case 8:case 29:value=DAT_00f6072c;break;
  case 2:case 10:value=DAT_00f60720;break;
  default:value=DAT_00f60714;break;
@@ -58728,12 +58727,12 @@ struct Owner {
     void* form3c;
     Node* list40;
     int ref44;
-    void ActiveEffect_LoadGame_2(Buffer* buffer);
+    void ActiveEffect_LoadGame_3(Buffer* buffer);
 };
 
 // pdb: ActiveEffect::LoadGame | ActiveEffect.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apLoadGameBuffer
-void Owner::ActiveEffect_LoadGame_2(Buffer* buffer)
+void Owner::ActiveEffect_LoadGame_3(Buffer* buffer)
 {
     buffer->FUN_006e0750(&unk04, 4);
     buffer->FUN_006e0750(&b10, 1);
@@ -59715,7 +59714,7 @@ struct Player {
 };
 extern Player* DAT_0107a104;
 struct Input {int Controls_GetUserAction(int,int);};struct OS {Input* FUN_006e4eb0();};extern OS* DAT_0107a0d4;
-struct Setting {float* CombatController_SetActualMoveMode();};
+struct Setting {float* Setting_GetFloat();};
 extern Setting DAT_00f62804,DAT_00f62810,DAT_00f6281c,DAT_00f62828,DAT_00f628ac,DAT_00f62450;
 struct Effect {
  unsigned int unk00;
@@ -59762,33 +59761,33 @@ void Effect::TelekinesisEffect_Update(float delta)
         {
             if (DAT_0107a0d4->FUN_006e4eb0()->Controls_GetUserAction(6, 0) && DAT_0107a0d4->FUN_006e4eb0()->Controls_GetUserAction(4, 0))
             {
-                if (velocity > *DAT_00f62804.CombatController_SetActualMoveMode() + *DAT_00f62810.CombatController_SetActualMoveMode() * FUN_00dc0ac8)
+                if (velocity > *DAT_00f62804.Setting_GetFloat() + *DAT_00f62810.Setting_GetFloat() * FUN_00dc0ac8)
                     released = true;
                 FUN_006a2e00(false);
             }
             else if (DAT_0107a0d4->FUN_006e4eb0()->Controls_GetUserAction(4, 0))
             {
-                if (velocity < *DAT_00f62804.CombatController_SetActualMoveMode())
-                    velocity = *DAT_00f62804.CombatController_SetActualMoveMode();
-                velocity += *DAT_00f62810.CombatController_SetActualMoveMode() * delta;
-                if (velocity > *DAT_00f6281c.CombatController_SetActualMoveMode())
-                    velocity = *DAT_00f6281c.CombatController_SetActualMoveMode();
+                if (velocity < *DAT_00f62804.Setting_GetFloat())
+                    velocity = *DAT_00f62804.Setting_GetFloat();
+                velocity += *DAT_00f62810.Setting_GetFloat() * delta;
+                if (velocity > *DAT_00f6281c.Setting_GetFloat())
+                    velocity = *DAT_00f6281c.Setting_GetFloat();
             }
             else if (DAT_0107a0d4->FUN_006e4eb0()->Controls_GetUserAction(6, 0))
             {
-                if (velocity > -*DAT_00f62804.CombatController_SetActualMoveMode())
-                    velocity = -*DAT_00f62804.CombatController_SetActualMoveMode();
-                velocity -= *DAT_00f62810.CombatController_SetActualMoveMode() * delta;
-                if (velocity < -*DAT_00f6281c.CombatController_SetActualMoveMode())
-                    velocity = -*DAT_00f6281c.CombatController_SetActualMoveMode();
+                if (velocity > -*DAT_00f62804.Setting_GetFloat())
+                    velocity = -*DAT_00f62804.Setting_GetFloat();
+                velocity -= *DAT_00f62810.Setting_GetFloat() * delta;
+                if (velocity < -*DAT_00f6281c.Setting_GetFloat())
+                    velocity = -*DAT_00f6281c.Setting_GetFloat();
             }
             else
                 velocity = 0.0f;
             strength = vel * delta + DAT_0107a104->GetTelekinesisStrength();
-            if (strength < *DAT_00f62828.CombatController_SetActualMoveMode())
-                strength = *DAT_00f62828.CombatController_SetActualMoveMode();
-            if (strength > *DAT_00f628ac.CombatController_SetActualMoveMode() * (*DAT_00f62450.CombatController_SetActualMoveMode() * GetFloatAtOffset1C()))
-                strength = GetFloatAtOffset1C() * *DAT_00f62450.CombatController_SetActualMoveMode() * *DAT_00f628ac.CombatController_SetActualMoveMode();
+            if (strength < *DAT_00f62828.Setting_GetFloat())
+                strength = *DAT_00f62828.Setting_GetFloat();
+            if (strength > *DAT_00f628ac.Setting_GetFloat() * (*DAT_00f62450.Setting_GetFloat() * GetFloatAtOffset1C()))
+                strength = GetFloatAtOffset1C() * *DAT_00f62450.Setting_GetFloat() * *DAT_00f628ac.Setting_GetFloat();
             DAT_0107a104->SetField644(strength);
             if (!skipCost)
                 DAT_0107a104->PlayerCharacter_UpdateMouseSpring(delta);
@@ -61669,12 +61668,12 @@ struct PropertyArray
     unsigned int GetSize() { return size; }
     ParticleShaderProperty* GetAt(unsigned int i) { return buffer[i]; }
     int FUN_006b5880(const PropertyPtr& p);
-    void BSSimpleArray__DestructItems_2(ParticleShaderProperty** p, unsigned int n);
+    void BSSimpleArray__DestructItems(ParticleShaderProperty** p, unsigned int n);
     __forceinline void RemoveAll()
     {
         if (buffer)
         {
-            BSSimpleArray__DestructItems_2(buffer, size);
+            BSSimpleArray__DestructItems(buffer, size);
             Free(buffer);
             buffer = 0;
             storage = 0;
@@ -63709,13 +63708,13 @@ template <class T> struct TArray {
     T* m_pData;
     unsigned int m_uiSize;
     unsigned int m_uiAlloc;
-    void BSSimpleArray__DestructItems_2(T* data, unsigned int count);
+    void BSSimpleArray__DestructItems(T* data, unsigned int count);
     unsigned int GetSize() { return m_uiSize; }
     T GetAt(unsigned int i) { return m_pData[i]; }
     void RemoveAll()
     {
         if (m_pData) {
-            BSSimpleArray__DestructItems_2(m_pData, m_uiSize);
+            BSSimpleArray__DestructItems(m_pData, m_uiSize);
             Free(m_pData);
             m_pData = 0;
             m_uiAlloc = 0;
@@ -65119,9 +65118,9 @@ struct Obj {
     int unk04;
     void* unk08;
     void FUN_006bd950();
-    void NiTMapBase_Destructor();
+    void NiTMapBase_Destructor_14();
 };
-void Obj::NiTMapBase_Destructor() {
+void Obj::NiTMapBase_Destructor_14() {
     vtable = &DAT_00e0c5c0;
     FUN_006bd950();
     FUN_0089e890(unk08);
@@ -65140,9 +65139,9 @@ struct SimpleArray {
     void* data;
     unsigned size;
     unsigned capacity;
-    void BSSimpleArray_Destructor();
+    void BSSimpleArray_Destructor_73();
 };
-void SimpleArray::BSSimpleArray_Destructor() {
+void SimpleArray::BSSimpleArray_Destructor_73() {
     vtable = &DAT_00e0b8a4;
     if (data) {
         DAT_00e0b8ac(data);
@@ -65678,9 +65677,9 @@ struct SoundMap {
         }
         return false;
     }
-    void NiTMapBase_SetAt_4(unsigned int key, SoundHandle* value);
+    void NiTMapBase_SetAt_11(unsigned int key, SoundHandle* value);
     bool FUN_00899cf0(unsigned int key);
-    void NiTMapBase_GetNext_2(void*& pos, unsigned int& key, SoundHandle*& value) const {
+    void NiTMapBase_GetNext_7(void*& pos, unsigned int& key, SoundHandle*& value) const {
         Item* item = static_cast<Item*>(pos);
         key = item->key;
         value = item->value;
@@ -65708,7 +65707,7 @@ struct SoundMap {
 struct Setting {
     void* vtable;
     float value;
-    float* CombatController_SetActualMoveMode() {
+    float* Setting_GetFloat() {
         if (this)
             return &value;
         DAT_0116d104 = 0.0f;
@@ -65811,17 +65810,17 @@ void FalloutAudio_UpdateRegionSounds()
                 SoundHandle* loop = new SoundHandle;
                 *loop = DAT_011790c8->FUN_00bcfc40(sound->Filename(), 0x11011, sound);
                 loop->assumeSuccess = true;
-                DAT_00f6c294.NiTMapBase_SetAt_4(sound->ID(), loop);
-                loop->FUN_00bd03e0(static_cast<unsigned int>(*DAT_010790a0.CombatController_SetActualMoveMode() * 1000.0));
+                DAT_00f6c294.NiTMapBase_SetAt_11(sound->ID(), loop);
+                loop->FUN_00bd03e0(static_cast<unsigned int>(*DAT_010790a0.Setting_GetFloat() * 1000.0));
             }
             else if (looping && found) {
                 if (existingHandle->FUN_00bd0160() && !allowed) {
-                    existingHandle->BSSoundHandle_FadeOutAndRelease(static_cast<unsigned int>(*DAT_0107906c.CombatController_SetActualMoveMode() * 1000.0));
+                    existingHandle->BSSoundHandle_FadeOutAndRelease(static_cast<unsigned int>(*DAT_0107906c.Setting_GetFloat() * 1000.0));
                     DAT_00f6c294.FUN_00899cf0(sound->ID());
                     delete existingHandle;
                 }
                 else if (existingHandle->BSSoundHandle_IsValid() && !existingHandle->FUN_00bd0160() && allowed)
-                    existingHandle->FUN_00bd03e0(static_cast<unsigned int>(*DAT_010790a0.CombatController_SetActualMoveMode() * 1000.0));
+                    existingHandle->FUN_00bd03e0(static_cast<unsigned int>(*DAT_010790a0.Setting_GetFloat() * 1000.0));
             }
             else if (!looping && allowed) {
                 float probability = static_cast<float>(static_cast<float>(entry->chance) / 20000000.0);
@@ -65853,7 +65852,7 @@ void FalloutAudio_UpdateRegionSounds()
         void* pos = DAT_00f6c294.FUN_004d4210();
         cursor = sounds;
         while (pos) {
-            DAT_00f6c294.NiTMapBase_GetNext_2(pos, key, existingHandle);
+            DAT_00f6c294.NiTMapBase_GetNext_7(pos, key, existingHandle);
             while (cursor && !cursor->IsEmpty()) {
                 if (key == cursor->item->sound->ID()) {
                     keep = true;
@@ -65864,7 +65863,7 @@ void FalloutAudio_UpdateRegionSounds()
             if (!keep) {
                 DAT_00f6c294.FUN_00899cf0(key);
                 pos = DAT_00f6c294.FUN_004d4210();
-                existingHandle->BSSoundHandle_FadeOutAndRelease(static_cast<unsigned int>(*DAT_0107906c.CombatController_SetActualMoveMode() * 1000.0));
+                existingHandle->BSSoundHandle_FadeOutAndRelease(static_cast<unsigned int>(*DAT_0107906c.Setting_GetFloat() * 1000.0));
                 delete existingHandle;
             }
         }
@@ -65874,7 +65873,7 @@ void FalloutAudio_UpdateRegionSounds()
         void* pos = DAT_00f6c294.FUN_004d4210();
         while (pos) {
             unsigned int key;
-            DAT_00f6c294.NiTMapBase_GetNext_2(pos, key, existingHandle);
+            DAT_00f6c294.NiTMapBase_GetNext_7(pos, key, existingHandle);
             DAT_00f6c294.FUN_00899cf0(key);
             pos = DAT_00f6c294.FUN_004d4210();
             existingHandle->BSSoundHandle_FadeOutAndRelease(300);

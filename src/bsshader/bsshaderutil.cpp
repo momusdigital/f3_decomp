@@ -422,7 +422,7 @@ extern TextureFormatPrefs DAT_011a9598;
 int FUN_00e7bd20(const NiPixelFormat*);
 HRESULT __stdcall FUN_00ee6de6(IDirect3DSurface9*, const PALETTEENTRY*, const RECT*, IDirect3DSurface9*,
                                const PALETTEENTRY*, const RECT*, DWORD, D3DCOLOR);
-NiTexture* NiSourceTexture_Create_2(NiPixelData*, void*, TextureFormatPrefs*);
+NiTexture* NiSourceTexture_Create_3(NiPixelData*, void*, TextureFormatPrefs*);
 
 // Converts a NiTexture to a supported D3D format by copying each mip level and swapping RGB bytes when needed, then builds a new NiTexture from the result.
 // @fnv 0x00b6bbd0
@@ -498,7 +498,7 @@ NiTexture* FUN_00b6bbd0(NiTexture* texture, const NiPixelFormat* pixelFormat)
     unsigned char oldFlag = DAT_011f4448;
     DAT_011f4448 = 0;
     void* pvGlobalData = *(void**)DAT_011fa050;
-    NiTexture* pResultTexture = NiSourceTexture_Create_2(pixels, pvGlobalData, &DAT_011a9598);
+    NiTexture* pResultTexture = NiSourceTexture_Create_3(pixels, pvGlobalData, &DAT_011a9598);
     DAT_011a9595 = levels > 1;
     DAT_011f4448 = oldFlag;
     return pResultTexture;

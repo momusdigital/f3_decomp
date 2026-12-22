@@ -3,13 +3,13 @@
 
 // hkAlgorithm::less<T>: the empty comparison functor the sort takes by value.
 struct LessC852 {};
-void __cdecl hkAlgorithm_quickSortRecursive(void* owner, int a2, int a3, LessC852 cmpLess);
+void __cdecl hkAlgorithm_quickSortRecursive_2(void* owner, int a2, int a3, LessC852 cmpLess);
 // hkAlgorithm::quickSort(pArr, numElem, cmpLess)
 __forceinline void QuickSortC852(void* pArr, int numElem, LessC852 cmpLess)
 {
     if (numElem > 1)
     {
-        hkAlgorithm_quickSortRecursive(pArr, 0, numElem - 1, cmpLess);
+        hkAlgorithm_quickSortRecursive_2(pArr, 0, numElem - 1, cmpLess);
     }
 }
 

@@ -198,7 +198,7 @@ extern const char str_01099f08[];
 extern const char str_01099ee8[];
 
 void* __cdecl NiGetViewerString_2(void* pv);
-void* __cdecl NiGetViewerString_7(const char* pcName, unsigned int uiValue);
+void* __cdecl NiGetViewerString_9(const char* pcName, unsigned int uiValue);
 
 struct ArrayArg
 {
@@ -208,8 +208,8 @@ struct ArrayArg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void NiTArray_SetSize_3(unsigned int uiNewEnd);
-    void NiTArray_SetAt(unsigned int uiPos, void* pvData);
+    void NiTArray_SetSize(unsigned int uiNewEnd);
+    void NiTArray_SetAt_4(unsigned int uiPos, void* pvData);
 };
 
 struct NiBase_stand
@@ -242,27 +242,27 @@ void FUN_00a52a20_cls::LoadFromStream(ArrayArg& kStream)
         unsigned int uiPos = kStream.m_0a;
         if (uiPos >= kStream.m_08)
         {
-            kStream.NiTArray_SetSize_3(uiPos + kStream.m_0e);
+            kStream.NiTArray_SetSize(uiPos + kStream.m_0e);
         }
-        kStream.NiTArray_SetAt(uiPos, &p);
+        kStream.NiTArray_SetAt_4(uiPos, &p);
     }
     {
-        void* q = NiGetViewerString_7(str_01099f08, m_10);
+        void* q = NiGetViewerString_9(str_01099f08, m_10);
         unsigned int uiPos = kStream.m_0a;
         if (uiPos >= kStream.m_08)
         {
-            kStream.NiTArray_SetSize_3(uiPos + kStream.m_0e);
+            kStream.NiTArray_SetSize(uiPos + kStream.m_0e);
         }
-        kStream.NiTArray_SetAt(uiPos, &q);
+        kStream.NiTArray_SetAt_4(uiPos, &q);
     }
     {
-        void* r = NiGetViewerString_7(str_01099ee8, m_14);
+        void* r = NiGetViewerString_9(str_01099ee8, m_14);
         unsigned int uiPos = kStream.m_0a;
         if (uiPos >= kStream.m_08)
         {
-            kStream.NiTArray_SetSize_3(uiPos + kStream.m_0e);
+            kStream.NiTArray_SetSize(uiPos + kStream.m_0e);
         }
-        kStream.NiTArray_SetAt(uiPos, &r);
+        kStream.NiTArray_SetAt_4(uiPos, &r);
     }
 }
 

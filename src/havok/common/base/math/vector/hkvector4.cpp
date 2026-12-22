@@ -681,7 +681,7 @@ struct __declspec(align(16)) FUN_00c7f640_cls
 {
     __m128 m_vResult;
 
-    void hkVector4_setTransformedPos_3(const SpawnedMatrix* apMatrix, const __m128* apVector);
+    void hkVector4_setTransformedPos_2(const SpawnedMatrix* apMatrix, const __m128* apVector);
 };
 
 struct S_00c7f690_V
@@ -798,7 +798,7 @@ struct QueryVector
         q = ref;
         return *this;
     }
-    void hkVector4_setTransformedPos_3(void* a, const QueryVector* v);
+    void hkVector4_setTransformedPos_2(void* a, const QueryVector* v);
     void hkVector4_setTransformedInversePos(const Mat16* t, const QueryVector* v);
 };
 struct Mat16

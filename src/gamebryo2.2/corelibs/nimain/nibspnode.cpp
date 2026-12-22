@@ -360,7 +360,7 @@ struct SubObject
 };
 struct ChildNode
 {
-    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetSize_2(unsigned int);
 };
 struct FourInts
 {
@@ -386,7 +386,7 @@ void* NodeOwner::FUN_00a9ae00(void* arg)
         *(void**)memory = &vtable_010a1024;
         ((SubObject*)(memory + 0xac))->FUN_00a69940();
         ((SubObject*)(memory + 0xbc))->FUN_00a69940();
-        ((ChildNode*)(memory + 0x9c))->NiTArray_SetSize(2);
+        ((ChildNode*)(memory + 0x9c))->NiTArray_SetSize_2(2);
         *(unsigned short*)(memory + 0xaa) = 0;
         result = memory;
     }

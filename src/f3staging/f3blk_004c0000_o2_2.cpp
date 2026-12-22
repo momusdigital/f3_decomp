@@ -886,7 +886,7 @@ struct Base_004da190 {
     virtual void vf2c();
     virtual void vf30();
     virtual void vf34();
-    virtual bool TESForm_SavesBefore(Item_004da190* item);
+    virtual bool TESForm_SavesBefore_2(Item_004da190* item);
     virtual bool vf3c(void* form);
 };
 
@@ -903,12 +903,12 @@ struct Cell_004da190 : Base_004da190 {
 
     unsigned int TESObjectCELL_GetGroupBlockKey();
     unsigned int FUN_004d4c00();
-    bool TESObjectCELL_SavesBefore(Item_004da190* item);
+    bool TESObjectCELL_SavesBefore_2(Item_004da190* item);
 };
 
 // pdb: TESObjectCELL::SavesBefore | TESObjectCELL.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apGroupFORM
-bool Cell_004da190::TESObjectCELL_SavesBefore(Item_004da190* item)
+bool Cell_004da190::TESObjectCELL_SavesBefore_2(Item_004da190* item)
 {
     bool result = false;
     if (item && item->type == DAT_00f4a768_x)
@@ -916,7 +916,7 @@ bool Cell_004da190::TESObjectCELL_SavesBefore(Item_004da190* item)
         switch (item->kind)
         {
         case 0:
-            result = Base_004da190::TESForm_SavesBefore(item);
+            result = Base_004da190::TESForm_SavesBefore_2(item);
             break;
 
         case 2:
@@ -1217,7 +1217,7 @@ struct FUN_00aa5160
 struct TextureListPtr
 {
     FUN_00aa5160* list;
-    TextureListPtr& NiPointer_OperatorAssign_5(FUN_00aa5160* p);
+    TextureListPtr& NiPointer_OperatorAssign_10(FUN_00aa5160* p);
     FUN_00aa5160* Get() const { return list; }
 };
 
@@ -1540,7 +1540,7 @@ bool LandForm::TESObjectLAND_LoadVerticesIntoArrays()
                 {
                     TESLandTexture* landTexture = mesh->quadTexture[baseChunk.quadrant];
                     if (!textureList.Get())
-                        textureList.NiPointer_OperatorAssign_5(new FUN_00aa5160(5));
+                        textureList.NiPointer_OperatorAssign_10(new FUN_00aa5160(5));
                     landTexture->FUN_004d2af0(5, textureList.Get());
                 }
             }
@@ -1581,7 +1581,7 @@ bool LandForm::TESObjectLAND_LoadVerticesIntoArrays()
                 if (landTexture)
                 {
                     if (!textureList.Get())
-                        textureList.NiPointer_OperatorAssign_5(new FUN_00aa5160(5));
+                        textureList.NiPointer_OperatorAssign_10(new FUN_00aa5160(5));
                     landTexture->FUN_004d2af0(5, textureList.Get());
                 }
                 lastQuadrant = layerChunk.quadrant;
@@ -1828,7 +1828,7 @@ struct Renderer {
     virtual void GetBackground(Color& color);
 };
 struct TextureManager {
-    BSRenderedTexture* BSTextureManager_BorrowRenderedTexture(Renderer*, int, int, int, int);
+    BSRenderedTexture* BSTextureManager_BorrowRenderedTexture_2(Renderer*, int, int, int, int);
     BSRenderedTexture* FUN_00af0600(Renderer*, int, int, int);
     void BSTextureManager_ReturnRenderedTexture(BSRenderedTexture*);
 };
@@ -1965,7 +1965,7 @@ void MapCell::TESObjectCELL_TakeLocalMapPicture(NiCamera* pkCamera, NiPointer<BS
     NiPointer<BSRenderedTexture> spareTexture;
     NiPointer<BSRenderedTexture> output;
     NiPointer<BSRenderedTexture> shader;
-    shader = DAT_0116ef98->BSTextureManager_BorrowRenderedTexture(DAT_0116f2f8, 29, 0, 0, 0);
+    shader = DAT_0116ef98->BSTextureManager_BorrowRenderedTexture_2(DAT_0116f2f8, 29, 0, 0, 0);
     output = DAT_0116ef98->FUN_00af0600(DAT_0116f2f8, 27, 0, 0);
     if (output && shader) {
         Color oldColor(0, 0, 0, 0);

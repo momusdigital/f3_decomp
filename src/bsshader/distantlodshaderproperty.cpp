@@ -699,7 +699,7 @@ struct ListNode
 struct KeyedList
 {
     ListNode* first;
-    void __thiscall NiTPointerListBase_AddTail(unsigned int* key);
+    void __thiscall NiTPointerListBase_AddTail_2(unsigned int* key);
     bool Find(const unsigned int& k, ListNode** out)
     {
         ListNode* n = first;
@@ -847,7 +847,7 @@ void __cdecl DistantLODShaderProperty_AddDistantLOD(void* a1, unsigned int key, 
     ListNode* node;
     if (!pKeyedList->Find(key, &node) || node == 0)
     {
-        pKeyedList->NiTPointerListBase_AddTail(&key);
+        pKeyedList->NiTPointerListBase_AddTail_2(&key);
     }
 }
 
@@ -2442,7 +2442,7 @@ bool LocalCache::FUN_005c8b00(void* key, Ref<Resource>* out)
     }
     return false;
 }
-struct LocalScene : Scene { void NiAVObject_RemoveProperty(unsigned int); NiProperty* FUN_00826590(int); GeometryData* GetData() const { return data; } };
+struct LocalScene : Scene { void NiAVObject_RemoveProperty_2(unsigned int); NiProperty* FUN_00826590(int); GeometryData* GetData() const { return data; } };
 struct LocalData : GeometryData {
     unsigned short* FUN_006a05c0(); unsigned short* FUN_008404e0();
     CopyPoint3* GetPositions() const { return (CopyPoint3*)positions; }
@@ -2737,7 +2737,7 @@ Resource* __cdecl DistantLODShaderProperty_GetCachedGeometry(Input* input)
                         texture = shader->GetTexture(0, 0);
                 }
 
-                ((LocalScene*)geometry)->NiAVObject_RemoveProperty(0);
+                ((LocalScene*)geometry)->NiAVObject_RemoveProperty_2(0);
 
                 NiAlphaProperty* alpha = new NiAlphaProperty;
 

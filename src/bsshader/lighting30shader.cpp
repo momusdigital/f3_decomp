@@ -1065,7 +1065,7 @@ struct StateView
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     int unk60, refs;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 }
 struct ShaderStateReference;
@@ -1075,7 +1075,7 @@ extern NiPointer<NiRefObject> shaderResources[17];
 Lighting30Shader* __cdecl BSShaderManager_GetShader(int);
 D3DRenderStateGroup* __cdecl FUN_00890750();
 struct clm_0f379a96f4d74f97a479_Map {
-    void NiPointer_OperatorAssign_4(const NiPointer<NiD3DShaderConstantMap>*);
+    void NiPointer_OperatorAssign_9(const NiPointer<NiD3DShaderConstantMap>*);
 };
 extern unsigned int DAT_011767c8[];
 extern unsigned int DAT_01176608[];
@@ -1111,9 +1111,9 @@ void __cdecl UpdateLightingPassState(unsigned int pass)
     if (shader && (pass == 480 || pass == 481))
     {
         reinterpret_cast<clm_0f379a96f4d74f97a479_Map*>(&shader->m_spFirstShaderConstantMap)
-            ->NiPointer_OperatorAssign_4(&shader->m_spFillColorConstantMap);
+            ->NiPointer_OperatorAssign_9(&shader->m_spFillColorConstantMap);
         reinterpret_cast<clm_0f379a96f4d74f97a479_Map*>(&shader->m_spSecondShaderConstantMap)
-            ->NiPointer_OperatorAssign_4(&shader->m_spFogConstantMap);
+            ->NiPointer_OperatorAssign_9(&shader->m_spFogConstantMap);
         return;
     }
     PFN_RefCb_b3fec0 decFn = DAT_00d9b064;
@@ -4053,7 +4053,7 @@ unsigned int __stdcall Lighting30Shader_GetRenderPass(int a1);
 class Lighting30Sub_cls
 {
   public:
-    void NiPointer_OperatorAssign_2(void* p);
+    void NiPointer_OperatorAssign_9(void* p);
 };
 
 class FUN_00bbe020_cls
@@ -4071,7 +4071,7 @@ class FUN_00bbe020_cls
     void* m_78;
 };
 
-// Stores a1 via Lighting30Shader_GetRenderPass, marks globals dirty, and either swaps m_30/m_34 with m_6c/m_70 or calls NiPointer_OperatorAssign_2 on them when a1 is not 0x1e0/0x1e1.
+// Stores a1 via Lighting30Shader_GetRenderPass, marks globals dirty, and either swaps m_30/m_34 with m_6c/m_70 or calls NiPointer_OperatorAssign_9 on them when a1 is not 0x1e0/0x1e1.
 // @fnv 0x00bbe020
 // Proposed name (inferred, low confidence): Lighting30Shader::SetupPass
 void FUN_00bbe020_cls::SetLighting(int a1)
@@ -4125,8 +4125,8 @@ void FUN_00bbe020_cls::SetLighting(int a1)
     }
     else
     {
-        reinterpret_cast<Lighting30Sub_cls*>(&m_30)->NiPointer_OperatorAssign_2(&m_74);
-        reinterpret_cast<Lighting30Sub_cls*>(&m_34)->NiPointer_OperatorAssign_2(&m_78);
+        reinterpret_cast<Lighting30Sub_cls*>(&m_30)->NiPointer_OperatorAssign_9(&m_74);
+        reinterpret_cast<Lighting30Sub_cls*>(&m_34)->NiPointer_OperatorAssign_9(&m_78);
     }
 }
 }  // namespace fnv_00bbe020
@@ -5557,7 +5557,7 @@ struct ShaderStateReference
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
     int unk40, unk44, unk48, unk4c, unk50, unk54, unk58, unk5c;
     int unk60, refs;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 extern NiPointer<NiRefObject> DAT_01200dd8[57];
 __if_not_exists(BSPixelShader)
@@ -5635,7 +5635,7 @@ FUN_00bbc9c0::~FUN_00bbc9c0()
         if (state)
         {
             if (!--state->refs)
-                state->NiPointer_OperatorAssign();
+                state->NiD3DPass_ReturnPassToPool();
             shaderStates[i] = 0;
         }
     }

@@ -62,13 +62,13 @@ struct HelperData00a57a40
 };
 struct StandIn00a57a40
 {
-    void NiFloatController_ProcessClone(CloningProcess&);
+    void NiFloatController_ProcessClone_2(CloningProcess&);
 };
 // Calls ProcessClone on this and, if the pointer at offset 0x38 is set, on that object too.
 // @fnv 0x00a57a40
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFloatController::ProcessClone | NiFloatController.obj | tesv_win, caller_sim, low
-void StandIn00a57a40::NiFloatController_ProcessClone(CloningProcess& kCloning)
+void StandIn00a57a40::NiFloatController_ProcessClone_2(CloningProcess& kCloning)
 {
     ((HelperBase00a57a40*)this)->ProcessClone(kCloning);
     HelperData00a57a40* pData = *(HelperData00a57a40**)((char*)this + 0x38);
@@ -125,20 +125,20 @@ struct StrArr
     void SetAt(unsigned int, char*&);
 };
 extern char const* const g_011f3f58_arg1;
-char* __cdecl NiGetViewerString_4(char const*);
+char* __cdecl _FUN_00a7d330(char const*);
 struct FUN_00a57bb0_shell
 {
     void NiTimeController_GetViewerStrings(StrArr*);
     void AppendString(StrArr*);
 };
-// Calls NiTimeController_GetViewerStrings, gets a string via NiGetViewerString_4, grows the array if full, then stores the string at the current size index.
+// Calls NiTimeController_GetViewerStrings, gets a string via _FUN_00a7d330, grows the array if full, then stores the string at the current size index.
 // @fnv 0x00a57bb0
 // pdb: NiRollController::GetViewerStrings | NiRollController.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: pStrings
 void FUN_00a57bb0_shell::AppendString(StrArr* pStrArr)
 {
     NiTimeController_GetViewerStrings(pStrArr);
-    char* psz = NiGetViewerString_4(g_011f3f58_arg1);
+    char* psz = _FUN_00a7d330(g_011f3f58_arg1);
     unsigned int uiSize = *(unsigned short*)((char*)pStrArr + 0xa);
     unsigned int uiCapacity = *(unsigned short*)((char*)pStrArr + 8);
     if (uiSize >= uiCapacity)
@@ -227,12 +227,12 @@ struct Holder
 {
     char pad[0x38];
     FloatIface* ptr;
-    bool NiFloatController_RegisterStreamables(NiStream&);
+    bool NiFloatController_RegisterStreamables_2(NiStream&);
 };
 // @fnv 0x00a57ad0
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiFloatController::RegisterStreamables | NiFloatController.obj | tesv_win, caller_sim, low
-bool Holder::NiFloatController_RegisterStreamables(NiStream& stream)
+bool Holder::NiFloatController_RegisterStreamables_2(NiStream& stream)
 {
     if (!((BaseCall*)this)->NiTimeController_RegisterStreamables(stream))
         return false;

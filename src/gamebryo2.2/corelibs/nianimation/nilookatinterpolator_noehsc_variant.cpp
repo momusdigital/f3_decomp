@@ -378,8 +378,8 @@ struct Arg_b9286
     unsigned short m0a;
     unsigned short m0c;
     unsigned short m0e;
-    void __thiscall NiTArray_SetSize_3(unsigned int n);
-    void __thiscall NiTArray_SetAt(unsigned int n, void** out);
+    void __thiscall NiTArray_SetSize(unsigned int n);
+    void __thiscall NiTArray_SetAt_4(unsigned int n, void** out);
 };
 struct Holder_b9286
 {

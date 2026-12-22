@@ -9,7 +9,7 @@
 #include <string.h>
 #include <stdio.h>
 char* NiGetViewerString_2(char*);
-char* NiGetViewerString_7(const char*, unsigned int);
+char* NiGetViewerString_9(const char*, unsigned int);
 void* NiMalloc(unsigned int);
 extern char* DAT_011f3728;
 extern NiRTTI DAT_011f3e58, DAT_011f3738;
@@ -89,11 +89,11 @@ void MorphViewer::NiGeomMorpherController_GetViewerStrings(StrArr* array)
     {
         header.text = NiGetViewerString_2(DAT_01091f78);
         array->append(header.text);
-        header.text = NiGetViewerString_7("NumTargets",
+        header.text = NiGetViewerString_9("NumTargets",
                                    m_spMorphTargetData.m_pObject ? m_spMorphTargetData.m_pObject->m_uiNumTargets : 0);
         array->append(header.text);
         header.text =
-            NiGetViewerString_7("NumVertsPerTarget",
+            NiGetViewerString_9("NumVertsPerTarget",
                          m_spMorphTargetData.m_pObject ? m_spMorphTargetData.m_pObject->m_uiNumVertsPerTarget : 0);
         array->append(header.text);
     }

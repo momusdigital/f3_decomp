@@ -364,7 +364,7 @@ struct __declspec(align(16)) FUN_00e36900_V
         };
     };
     void hkVector4_setTransformedInversePos(void* ws, void* result);
-    void hkVector4_setTransformedPos_3(void* ws, void* src);
+    void hkVector4_setTransformedPos_2(void* ws, void* src);
 };
 
 class FUN_00e36900_Wrap : public hkpVehicleLinearCastWheelCollide
@@ -386,7 +386,7 @@ void FUN_00e36900_Wrap::FUN_00e36900(int unused, unsigned char wheelIndex, FUN_0
 
     first.z = 0.0f;
 
-    second.hkVector4_setTransformedPos_3(ws, &first);
+    second.hkVector4_setTransformedPos_2(ws, &first);
 
     result->vec = second.vec;
 }

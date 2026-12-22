@@ -236,7 +236,7 @@ struct Obj_00e92cd0
 // Calls the object's cleanup method, frees it via g_memoryManager when flags has bit 0 set, and returns the object pointer.
 // @fnv 0x00e92cd0
 // pdb: NiTMap<WaterZone *,int>::`scalar deleting destructor' | ExtraDataObjects.obj | fnv360_0822_debug, vtable, medium
-Obj_00e92cd0* __fastcall NiTMap_ScalarDeletingDestructor(Obj_00e92cd0* self, int, unsigned int flags)
+Obj_00e92cd0* __fastcall NiTMap_ScalarDeletingDestructor_2(Obj_00e92cd0* self, int, unsigned int flags)
 {
     self->FUN_00e925a0();
     if (flags & 1)
@@ -320,12 +320,12 @@ struct FUN_00e926b0_shell : NiTMapBaseStub
     void* vftable;
     void* a;
     void* field;
-    void* NiTMapBase_ScalarDeletingDestructor(bool flag);
+    void* NiTMapBase_ScalarDeletingDestructor_19(bool flag);
 };
 // Resets the vftable, removes all entries, frees the field pointer, and optionally deallocates this object.
 // @fnv 0x00e926b0
 // pdb: NiTMapBase<DFALL<NiTMapItem<TESObjectREFR *,NiNode *> >,TESObjectREFR *,NiNode *>::`scalar deleting destructor' | TESObjectCELL.obj | fnv360_0822_retail, vtable, medium
-void* FUN_00e926b0_shell::NiTMapBase_ScalarDeletingDestructor(bool abFree)
+void* FUN_00e926b0_shell::NiTMapBase_ScalarDeletingDestructor_19(bool abFree)
 {
     vftable = &DAT_010f0c20;
     RemoveAll();
@@ -895,7 +895,7 @@ struct Renderer89b770 {
 };
 struct ShaderMap89b770 {
     void* FUN_004d4210();
-    void NiTMapBase_GetNext_2(void** position, const char** name, Shader89b770** shader);
+    void NiTMapBase_GetNext_7(void** position, const char** name, Shader89b770** shader);
 };
 }
 using namespace f3m_0089b770;
@@ -911,7 +911,7 @@ void ShaderFactoryShell::NiD3DShaderFactory_RestoreAllShaderRendererData()
     const char* name;
     if (position) {
         do {
-            ((ShaderMap89b770*)m_pShaderMapStorage)->NiTMapBase_GetNext_2(&position, &name, &shader);
+            ((ShaderMap89b770*)m_pShaderMapStorage)->NiTMapBase_GetNext_7(&position, &name, &shader);
             Shader89b770* current = *static_cast<Shader89b770* volatile*>(&shader);
             if (current) {
                 if (!current->IsInitialized()) {
@@ -1123,7 +1123,7 @@ struct ShaderObjRef_e92a40
 };
 struct FUN_00e927f0_class
 {
-    void NiTStringTemplateMap_SetAt(void* a, ShaderObjRef_e92a40 b);
+    void NiTStringTemplateMap_SetAt_3(void* a, ShaderObjRef_e92a40 b);
 };
 struct ShaderFactory_e92a40 : NiD3DShaderFactory
 {
@@ -1135,7 +1135,7 @@ void ShaderFactory_e92a40::FUN_00e92a40(FUN_00d47a30_class* p)
 {
     if (p)
     {
-        reinterpret_cast<FUN_00e927f0_class*>(m_pShaderLibraryStorage)->NiTStringTemplateMap_SetAt(p->BaseProcess_GetInstanceDataThatIsRunning(), p);
+        reinterpret_cast<FUN_00e927f0_class*>(m_pShaderLibraryStorage)->NiTStringTemplateMap_SetAt_3(p->BaseProcess_GetInstanceDataThatIsRunning(), p);
     }
 }
 

@@ -231,7 +231,7 @@ struct BaseCall
 {
     void NiObject_GetViewerStrings(StrArr*);
 };
-char* NiGetViewerString_4(const char*);
+char* _FUN_00a7d330(const char*);
 struct NiUVController
 {
     void FUN_00a46150(StrArr*);
@@ -240,7 +240,7 @@ struct NiUVController
 void NiUVController::FUN_00a46150(StrArr* pStrArr)
 {
     ((BaseCall*)this)->NiObject_GetViewerStrings(pStrArr);
-    char* s = NiGetViewerString_4((const char*)g_011f3f18);
+    char* s = _FUN_00a7d330((const char*)g_011f3f18);
     unsigned int a = *(unsigned short*)((char*)pStrArr + 0xA);
     unsigned int b = *(unsigned short*)((char*)pStrArr + 8);
     if (a >= b)

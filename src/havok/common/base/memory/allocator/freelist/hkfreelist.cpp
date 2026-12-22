@@ -174,7 +174,7 @@ class hkBoolDD72
 typedef void(__cdecl* hkMemoryWalkCallbackDD72)(void* start, int size, hkBoolDD72 allocated, int pool, void* param);
 
 bool __cdecl CompareLessThan(const hkFreeListNode* pkA, const hkFreeListNode* pkB);
-void __cdecl hkAlgorithm_quickSortRecursive(hkFreeListNode** ppArray, int iLow, int iHigh,
+void __cdecl hkAlgorithm_quickSortRecursive_4(hkFreeListNode** ppArray, int iLow, int iHigh,
                           bool(__cdecl* pfnLess)(const hkFreeListNode*, const hkFreeListNode*));
 
 struct hkBoolDD7C
@@ -198,7 +198,7 @@ struct hkBool
 typedef void(__cdecl* hkMemoryWalkCallback)(void* start, unsigned int size, hkBool allocated, int pool, void* param);
 
 bool __cdecl CompareLessThan(void* a, void* b);
-void __cdecl hkAlgorithm_quickSortRecursive(void** arr, int lo, int hi, bool(__cdecl* cmpLess)(void*, void*));
+void __cdecl hkAlgorithm_quickSortRecursive_4(void** arr, int lo, int hi, bool(__cdecl* cmpLess)(void*, void*));
 
 namespace fnv_00dd74b0 {
 

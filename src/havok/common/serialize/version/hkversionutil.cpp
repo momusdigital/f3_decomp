@@ -220,7 +220,7 @@ struct EntryDC10
 class SetDC10
 {
   public:
-    int hkClass_getMemberByName(int key) throw();
+    int hkClass_getMemberByName_2(int key) throw();
 };
 
 class SectionsDC10
@@ -228,7 +228,7 @@ class SectionsDC10
   public:
     int hkClass_getObjectSize() throw();
     int hkClass_getNumMembers() throw();
-    EntryDC10* hkClass_getMember(int i) throw();
+    EntryDC10* hkClass_getMember_2(int i) throw();
     void InvokeTarget(int i, FUN_00d27520* pkWriter) throw();
 };
 
@@ -240,9 +240,9 @@ void __cdecl hkVersionUtil_copyDefaults(void* apvBuffer, SetDC10* pkSet, Section
     FUN_00d274c0 kWriter(apvBuffer, pkSections->hkClass_getObjectSize(), false);
     for (int i = 0; i < pkSections->hkClass_getNumMembers(); i++)
     {
-        EntryDC10* pkEntry = pkSections->hkClass_getMember(i);
+        EntryDC10* pkEntry = pkSections->hkClass_getMember_2(i);
         int key = pkEntry->m_key;
-        if (!pkSet->hkClass_getMemberByName(key))
+        if (!pkSet->hkClass_getMemberByName_2(key))
         {
             int iOffset = pkEntry->m_offset;
             kWriter.hkBufferedStreamWriter_seek(iOffset, 0);

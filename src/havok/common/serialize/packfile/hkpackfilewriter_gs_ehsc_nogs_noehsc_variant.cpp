@@ -766,7 +766,7 @@ struct Message
 {
     int field00, field04, field08;
     void __thiscall FUN_00cb1600(char*, int) throw();
-    Message* __thiscall hkOstream_OperatorShiftLeft_2(const char*) throw();
+    Message* __thiscall hkOstream_OperatorShiftLeft_3(const char*) throw();
     Message* __thiscall WriteName(const void*) throw();
     void __thiscall FUN_00cc00e0() throw();
     Message(char* buffer, int size) throw()
@@ -914,7 +914,7 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
                 else
                 {
                     Message message(buffer, 512);
-                    message.hkOstream_OperatorShiftLeft_2("Some RBS have duplicated names : ")->hkOstream_OperatorShiftLeft_2((const char*)name);
+                    message.hkOstream_OperatorShiftLeft_3("Some RBS have duplicated names : ")->hkOstream_OperatorShiftLeft_3((const char*)name);
                     DAT_010f3364->report(1, 0xabba98aa, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x283);
                     message.FUN_00cc00e0();
                 }
@@ -943,10 +943,10 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
                 else
                 {
                     Message message(buffer, 512);
-                    message.hkOstream_OperatorShiftLeft_2("Found more than one constraint between rigid bodies ")
-                        ->hkOstream_OperatorShiftLeft_2((const char*)((RigidBodyLayout*)a)->getName())
-                        ->hkOstream_OperatorShiftLeft_2(" and ")
-                        ->hkOstream_OperatorShiftLeft_2((const char*)((RigidBodyLayout*)b)->getName());
+                    message.hkOstream_OperatorShiftLeft_3("Found more than one constraint between rigid bodies ")
+                        ->hkOstream_OperatorShiftLeft_3((const char*)((RigidBodyLayout*)a)->getName())
+                        ->hkOstream_OperatorShiftLeft_3(" and ")
+                        ->hkOstream_OperatorShiftLeft_3((const char*)((RigidBodyLayout*)b)->getName());
                     DAT_010f3364->report(1, 0xabba82ff, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x2a9);
                     message.FUN_00cc00e0();
                 }
@@ -955,7 +955,7 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
         if (!constraint)
         {
             Message message(buffer, 512);
-            message.hkOstream_OperatorShiftLeft_2("Couldn't find constraint for bone : ")->hkOstream_OperatorShiftLeft_2(bone.name.tagged);
+            message.hkOstream_OperatorShiftLeft_3("Couldn't find constraint for bone : ")->hkOstream_OperatorShiftLeft_3(bone.name.tagged);
             DAT_010f3364->report(1, 0xabba9f9f, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x2b0);
             message.FUN_00cc00e0();
             return 0;
@@ -966,7 +966,7 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
     {
         {
             Message message(buffer, 512);
-            message.hkOstream_OperatorShiftLeft_2("Some bones have no name - can't create rag doll");
+            message.hkOstream_OperatorShiftLeft_3("Some bones have no name - can't create rag doll");
             DAT_010f3364->report(1, 0xabbae6a2, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x2bb);
             message.FUN_00cc00e0();
         }
@@ -975,7 +975,7 @@ Ragdoll* __cdecl hkaRagdollUtils_createRagdollInstanceFromSkeleton(Skeleton* ske
     if (!matchedBodies.size)
     {
         Message message(buffer, 512);
-        message.hkOstream_OperatorShiftLeft_2("Skeleton has no associated rigid bodies - can't create rag doll");
+        message.hkOstream_OperatorShiftLeft_3("Skeleton has no associated rigid bodies - can't create rag doll");
         DAT_010f3364->report(1, 0xabbae6e4, buffer, ".\\Utils\\hkaRagdollUtils.cpp", 0x2c2);
         message.FUN_00cc00e0();
         return 0;

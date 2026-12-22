@@ -905,7 +905,7 @@ extern NiPointer<NiTexture> DAT_011f9544, DAT_011f9530, DAT_011f953c;
 
 extern NiPointer<NiTexture> DAT_011f9540, DAT_011f9534, DAT_011f9538;
 
-NiTexture* NiSourceTexture_Create_2(NiPixelData*, const char*, NiTexture::TextureFormatPreferences&);
+NiTexture* NiSourceTexture_Create_3(NiPixelData*, const char*, NiTexture::TextureFormatPreferences&);
 
 NiTexture* CreateCubeMap(const char*, const char*, const char*, const char*, const char*, const char*, NiRenderer*,
                         const NiFixedString&, NiTexture::TextureFormatPreferences&);
@@ -1017,7 +1017,7 @@ extern NiPointer<NiTexture> DAT_0116f330;
 extern NiPointer<NiTexture> DAT_0116f324;
 extern NiPointer<NiTexture> DAT_0116f328;
 extern NiTexture::TextureFormatPreferences DAT_00f72be0;
-extern "C" NiTexture* __cdecl NiSourceTexture_Create(NiPixelData*, const char*, NiTexture::TextureFormatPreferences&);
+extern "C" NiTexture* __cdecl FUN_0082f6d0(NiPixelData*, const char*, NiTexture::TextureFormatPreferences&);
 extern "C" double __cdecl FUN_00c00d40(double);
 extern const char str_00e94734[];
 extern const char str_00e9471c[];
@@ -1347,7 +1347,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name(str_00e94734);
-        DAT_0116f304 = NiSourceTexture_Create(error.object, name.m_kHandle, DAT_00f72be0);
+        DAT_0116f304 = FUN_0082f6d0(error.object, name.m_kHandle, DAT_00f72be0);
     }
 
     PixelOwner normal(new NiPixelData(16, 16, DAT_011aa2e8, 1, 1));
@@ -1370,7 +1370,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name(str_00e9471c);
-        DAT_0116f300 = NiSourceTexture_Create(normal.object, name.m_kHandle, DAT_00f72be0);
+        DAT_0116f300 = FUN_0082f6d0(normal.object, name.m_kHandle, DAT_00f72be0);
     }
 
     PixelOwner gloss(new NiPixelData(16, 16, gNiPoint3StartupSrc, 1, 1));
@@ -1395,7 +1395,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name(str_00e94700);
-        DAT_0116f308 = NiSourceTexture_Create(gloss.object, name.m_kHandle, DAT_00f72be0);
+        DAT_0116f308 = FUN_0082f6d0(gloss.object, name.m_kHandle, DAT_00f72be0);
     }
 
     normal.Assign(new NiPixelData(16, 16, DAT_011aa2e8, 1, 1));
@@ -1416,7 +1416,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name(str_00e946e8);
-        DAT_0116f30c = NiSourceTexture_Create(normal.object, name.m_kHandle, DAT_00f72be0);
+        DAT_0116f30c = FUN_0082f6d0(normal.object, name.m_kHandle, DAT_00f72be0);
     }
 
     BSShaderManager::GetTexture(str_00e946b4, true, DAT_0116f310, true, false);
@@ -1445,7 +1445,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name(str_00e94668);
-        DAT_0116f318 = NiSourceTexture_Create(secret.object, name.m_kHandle, DAT_00f72be0);
+        DAT_0116f318 = FUN_0082f6d0(secret.object, name.m_kHandle, DAT_00f72be0);
     }
 
     PixelOwner effect(new NiPixelData(4, 4, gNiPoint3StartupSrc, 1, 1));
@@ -1470,7 +1470,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name(str_00e9464c);
-        DAT_0116f31c = NiSourceTexture_Create(effect.object, name.m_kHandle, DAT_00f72be0);
+        DAT_0116f31c = FUN_0082f6d0(effect.object, name.m_kHandle, DAT_00f72be0);
     }
 
     char texturePath[260];
@@ -1525,7 +1525,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name(str_00e945a8);
-        DAT_0116f330 = NiSourceTexture_Create(noise.object, name.m_kHandle, DAT_00f72be0);
+        DAT_0116f330 = FUN_0082f6d0(noise.object, name.m_kHandle, DAT_00f72be0);
     }
 
     PixelOwner attenuation(new NiPixelData(128, 128, DAT_011aa2e8, 1, 1));
@@ -1564,7 +1564,7 @@ void BSShaderManager_GenerateNormalizationCubeMap()
 
     {
         NiFixedString name(str_00e94584);
-        DAT_0116f324 = NiSourceTexture_Create(attenuation.object, name.m_kHandle, prefs);
+        DAT_0116f324 = FUN_0082f6d0(attenuation.object, name.m_kHandle, prefs);
     }
 
     CopyTextureReference(DAT_0116f328, DAT_0116f324);

@@ -171,7 +171,7 @@ static void FUN_00817d90(const OrientedBox* box, const BoxVec3* direction, float
 
 // pdb: NiSqrDistance::Compute | NiDistSegBox.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: kSeg, kBox, fSegParam, fBoxParam0, fBoxParam1, fBoxParam2
-float __cdecl NiSqrDistance_Compute(const S00eb50f0_Seg* apSegment, const OrientedBox* box, float* pfLParam, float* pfBParam0,
+float __cdecl NiSqrDistance_Compute_5(const S00eb50f0_Seg* apSegment, const OrientedBox* box, float* pfLParam, float* pfBParam0,
                            float* pfBParam1, float* pfBParam2)
 {
     BoxVec3 kDiff = S00eb50f0_Sub(apSegment->origin, box->center);

@@ -50,7 +50,7 @@ __declspec(align(16)) struct Col_009bda50
     Col_009bda50(float d) { f2c = d; f4 = d; hit = false; }
 };
 void hkpIterativeLinearCastAgent_staticLinearCast(int, int, int, Col_009bda50*, Col_009bda50*);
-void hkpSymmetricAgentLinearCast_staticLinearCast_3(int, int, int, int, int);
+void hkpSymmetricAgentLinearCast_staticLinearCast_4(int, int, int, int, int);
 // pdb: hkpConvexListAgent::staticLinearCast | hkpConvexListAgent.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 void hkpConvexListAgent_staticLinearCast(int a, int b, int c, int d, int e)
 {
@@ -81,7 +81,7 @@ void hkpConvexListAgent_staticLinearCast(int a, int b, int c, int d, int e)
                 mStream.m_kRayEnd = (char*)(h + 1);
             }
         }
-        hkpSymmetricAgentLinearCast_staticLinearCast_3(a, b, c, d, e);
+        hkpSymmetricAgentLinearCast_staticLinearCast_4(a, b, c, d, e);
     }
     {
         MonitorStream_009bda50& mStream = MonitorStream_009bda50::GetMonitorStream();

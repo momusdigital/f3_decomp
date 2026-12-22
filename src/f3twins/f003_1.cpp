@@ -20,36 +20,36 @@ void* C_00bf1b70::Tile3D_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_00bfcf10 { void* NiTPointerMap_ScalarDeletingDestructor(unsigned char f); };
+struct C_00bfcf10 { void* NiTPointerMap_ScalarDeletingDestructor_36(unsigned char f); };
 // pdb: NiTPointerMap<char const *,XMLStorage *>::`scalar deleting destructor' | Menu.obj | fnv360_0822_debug, vtable, medium
-void* C_00bfcf10::NiTPointerMap_ScalarDeletingDestructor(unsigned char f)
+void* C_00bfcf10::NiTPointerMap_ScalarDeletingDestructor_36(unsigned char f)
 {
     FUN_00bfccb0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00bfcf30 { void* NiTStringTemplateMap_ScalarDeletingDestructor(unsigned char f); };
+struct C_00bfcf30 { void* NiTStringTemplateMap_ScalarDeletingDestructor_14(unsigned char f); };
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,XMLStorage *>,XMLStorage *>::`scalar deleting destructor' | Menu.obj | fnv360_0822_retail, vtable, medium
-void* C_00bfcf30::NiTStringTemplateMap_ScalarDeletingDestructor(unsigned char f)
+void* C_00bfcf30::NiTStringTemplateMap_ScalarDeletingDestructor_14(unsigned char f)
 {
     FUN_00bfcd20(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00bfcf90 { void* NiTPointerMap_ScalarDeletingDestructor_2(unsigned char f); };
+struct C_00bfcf90 { void* NiTPointerMap_ScalarDeletingDestructor_37(unsigned char f); };
 // pdb: NiTPointerMap<char const *,Tile::BuildStorage *>::`scalar deleting destructor' | Menu.obj | fnv360_0822_debug, vtable, medium
-void* C_00bfcf90::NiTPointerMap_ScalarDeletingDestructor_2(unsigned char f)
+void* C_00bfcf90::NiTPointerMap_ScalarDeletingDestructor_37(unsigned char f)
 {
     FUN_00bfcdd0(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
 }
 
-struct C_00bfd0d0 { void* NiTStringTemplateMap_ScalarDeletingDestructor_2(unsigned char f); };
+struct C_00bfd0d0 { void* NiTStringTemplateMap_ScalarDeletingDestructor_15(unsigned char f); };
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,Tile::BuildStorage *>,Tile::BuildStorage *>::`scalar deleting destructor' | Menu.obj | fnv360_0822_retail, vtable, medium
-void* C_00bfd0d0::NiTStringTemplateMap_ScalarDeletingDestructor_2(unsigned char f)
+void* C_00bfd0d0::NiTStringTemplateMap_ScalarDeletingDestructor_15(unsigned char f)
 {
     FUN_00bfce40(this);
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);

@@ -217,7 +217,7 @@ extern const char DAT_0109dc8c[];
 extern const char DAT_0109dc84[];
 extern const char DAT_010a0eb4[];
 char* __cdecl NiGetViewerString_2(const char*);
-char* __cdecl NiGetViewerString_8(const char*, float);
+char* __cdecl NiGetViewerString_10(const char*, float);
 struct VolumeViewer : NiPSysVolumeEmitter
 {
     void NiPSysVolumeEmitter_GetViewerStrings(StrArr*);
@@ -235,9 +235,9 @@ void BoxViewer::NiPSysBoxEmitter_GetViewerStrings(StrArr* strings)
 {
     ((VolumeViewer*)this)->NiPSysVolumeEmitter_GetViewerStrings(strings);
     strings->Add(NiGetViewerString_2(DAT_01202518));
-    strings->Add(NiGetViewerString_8(DAT_0109dc8c, width));
-    strings->Add(NiGetViewerString_8(DAT_0109dc84, height));
-    strings->Add(NiGetViewerString_8(DAT_010a0eb4, depth));
+    strings->Add(NiGetViewerString_10(DAT_0109dc8c, width));
+    strings->Add(NiGetViewerString_10(DAT_0109dc84, height));
+    strings->Add(NiGetViewerString_10(DAT_010a0eb4, depth));
 }
 
 struct FUN_00c61f60_class

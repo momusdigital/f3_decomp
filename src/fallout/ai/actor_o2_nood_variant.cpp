@@ -613,7 +613,7 @@ __forceinline void ReleaseString(char* text) {
     if (text != DAT_0109b220) InterlockedDecrement(&((InternedHeader*)text - 1)->references);
 }
 struct MatrixTransform;
-void __cdecl NI2HK(void*, const MatrixTransform*);
+void __cdecl NI2HK_4(void*, const MatrixTransform*);
 struct BoneTransformData;
 struct FUN_00a5d3a0 {
     virtual void Reserved();
@@ -769,9 +769,9 @@ struct BoneTransformData {
     __forceinline BoneName& GetBone(int i) { BoneName* p = &bones[i]; return *p; }
     __forceinline MatrixTransform& GetLocalTransform() { return localTransform; }
 };
-__forceinline void CachedScene::ApplyTransform(const MatrixTransform& value) { NI2HK(skeleton->transform, &value); }
-__forceinline void CachedScene::ApplyTransformPointer(const MatrixTransform* value) { NI2HK(skeleton->transform, value); }
-__forceinline void CachedScene::ApplyFinalTransform(const MatrixTransform& value) { NI2HK(GetSkeleton()->GetTransform(), &value); }
+__forceinline void CachedScene::ApplyTransform(const MatrixTransform& value) { NI2HK_4(skeleton->transform, &value); }
+__forceinline void CachedScene::ApplyTransformPointer(const MatrixTransform* value) { NI2HK_4(skeleton->transform, value); }
+__forceinline void CachedScene::ApplyFinalTransform(const MatrixTransform& value) { NI2HK_4(GetSkeleton()->GetTransform(), &value); }
 struct InputScene {
     int reserved0, FunctionAtSlot4;
     BoneTransformData* skeleton;
@@ -797,7 +797,7 @@ struct FUN_00cdb400 {
     static void operator delete(void*);
 };
 typedef FUN_00cdb400 SkinState;
-void __cdecl NI2HK(void*, const MatrixTransform*);
+void __cdecl NI2HK_4(void*, const MatrixTransform*);
 InputScene* __cdecl FUN_00c802d0(Argument*);
 extern float DAT_01267c7c, DAT_01267c88, DAT_01267c94, DAT_01267ca0;
 extern float DAT_01267cac, DAT_01267cb8, DAT_01267cc4, DAT_01267cd0;
@@ -1128,7 +1128,7 @@ struct ObjectTransform {
     float rotation[3][3];
     float x, y, z, scale;
     void FUN_00851550();
-    ObjectTransform NiPointer_OperatorAssign(const ObjectTransform&) const;
+    ObjectTransform NiPointer_OperatorAssign_3(const ObjectTransform&) const;
 };
 struct SceneObject {
     virtual void Reserved();
@@ -1327,7 +1327,7 @@ void SceneOwner::bhkRagdollController_Init(Argument* sourceInput, const char* re
                     HK2NI_3(&bodyTransform, &physicsTransform);
                 }
                 ObjectTransform rootTransform;
-                rootTransform = collision->GetSceneObject()->GetLocal().NiPointer_OperatorAssign(bodyTransform);
+                rootTransform = collision->GetSceneObject()->GetLocal().NiPointer_OperatorAssign_3(bodyTransform);
                 ShareOf(this)->SetReferenceTransform(rootTransform);
             }
             if (ShareOf(this)->skeleton) {
@@ -1745,7 +1745,7 @@ extern "C" __m128 _mm_setr_ps(float, float, float, float);
 struct Heap { virtual void Unused(); virtual void* Allocate(unsigned); };
 struct Context { int unk00, unk04, unk08, unk0c; Heap* heap; };
 extern void* __cdecl FUN_00c74ea0(unsigned);
-extern void __cdecl NI2HK(void*, void*);
+extern void __cdecl NI2HK_4(void*, void*);
 extern float DAT_01050c98, DAT_01050c48, DAT_01011d78, DAT_01012068;
 static __forceinline void* AllocateBuffer(unsigned n) { Context* context=(Context*)(void*)FUN_00c85750(); Heap* heap=context->heap; return (heap->Allocate)(n); }
 static __forceinline int Maximum(int first,int second) { return first >= second ? first : second; }
@@ -2044,7 +2044,7 @@ struct FUN_004e5c20_quat
 
 extern double FUN_00dbe7c0;
 
-C74QsTransform* NI2HK(C74QsTransform* out, const C74Transform* in)
+C74QsTransform* NI2HK_4(C74QsTransform* out, const C74Transform* in)
 {
     FUN_00837260_quat q;
     q.NiQuaternion_FromRotation(&in->m_kOrientation);

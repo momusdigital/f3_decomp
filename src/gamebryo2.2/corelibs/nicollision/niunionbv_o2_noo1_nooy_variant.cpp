@@ -81,7 +81,7 @@ typedef P03MM MemoryManager;
 extern MemoryManager g_memoryManager;
 struct S
 {
-    S* NiUnionBV_Constructor(void*);
+    S* NiUnionBV_Constructor_2(void*);
 };
 S* __fastcall FUN_00e9efb0(void* self);
 // FUN_00e9ecc0 - 6-byte leaf stub of the retail binary.

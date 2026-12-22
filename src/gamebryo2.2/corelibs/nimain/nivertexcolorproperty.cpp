@@ -82,7 +82,7 @@ struct FUN_00a62a40_this
 };
 
 extern double* _g_011f4430;
-char* __cdecl NiGetViewerString_4(double* value);
+char* __cdecl _FUN_00a7d330(double* value);
 char* __cdecl BuildSourceString(const char* name, unsigned int value);
 char* __cdecl BuildLightingEnumString(const char* name, unsigned int value);
 
@@ -101,7 +101,7 @@ void FUN_00a5f3a0_shell::AppendVertexColorProperties(StrArr* strings)
 {
     reinterpret_cast<FUN_00a81600_cls*>(this)->AppendString(reinterpret_cast<NiArr*>(strings));
 
-    char* value = NiGetViewerString_4(_g_011f4430);
+    char* value = _FUN_00a7d330(_g_011f4430);
     unsigned int index = strings->_count;
     if (index >= strings->_capacity)
         strings->SetSize(index + strings->_growBy);

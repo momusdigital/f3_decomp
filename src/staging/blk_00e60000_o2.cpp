@@ -504,12 +504,12 @@ struct FUN_00e7afc0_Class : NiTMapBaseStub
     int vtbl;
     int _04;
     int _08;
-    FUN_00e7afc0_Class* __thiscall NiTMapBase_ScalarDeletingDestructor(int);
+    FUN_00e7afc0_Class* __thiscall NiTMapBase_ScalarDeletingDestructor_14(int);
 };
 // Sets the vtable, removes all entries, frees the buffer at _08, and deallocates this object when ai has bit 0 set.
 // @fnv 0x00e7afc0
 // pdb: NiTMapBase<NiTPointerAllocator<unsigned int>,TESWaterForm *,bool>::`scalar deleting destructor' | TESWater.obj | fnv360_0822_retail, vtable, medium
-FUN_00e7afc0_Class* FUN_00e7afc0_Class::NiTMapBase_ScalarDeletingDestructor(int aiFlags)
+FUN_00e7afc0_Class* FUN_00e7afc0_Class::NiTMapBase_ScalarDeletingDestructor_14(int aiFlags)
 {
     vtbl = (int)&DAT_010eec54;
     RemoveAll();
@@ -4245,7 +4245,7 @@ FUN_00e7d620_cls* FUN_00e7d620_cls::NiDX92DBufferData_ScalarDeletingDestructor(u
 }  // namespace fnv_00e7d620
 
 namespace fnv_00e7eb50 {
-extern "C" void* __cdecl NiTNewInterface_Allocate(unsigned int count);
+extern "C" void* __cdecl NiTNewInterface_Allocate_3(unsigned int count);
 struct Block
 {
     char* data;
@@ -4256,7 +4256,7 @@ struct Block
         count = n;
         next = 0;
         if (n > 0)
-            data = (char*)NiTNewInterface_Allocate(n);
+            data = (char*)NiTNewInterface_Allocate_3(n);
         else
             data = 0;
     }
@@ -5601,7 +5601,7 @@ typedef bool(__cdecl* FNVCallbackFn)(void*);
 void __cdecl FUN_00c24b70(const char* msg);
 
 struct FUN_00e74c00_stub {
-    bool FUN_00878700();
+    bool NiDX9Renderer_Recreate();
 };
 
 // pdb: NiDX9Renderer::LostDeviceRestore | NiDX9Renderer.obj | tesv_win, ustr, medium
@@ -5611,7 +5611,7 @@ bool FUN_00e74c00_cls::HandleDeviceLost()
     int code = ((FNVSlot3Fn)(*(void***)obj)[3])(obj);
     if (code == (int)0x88760869)
     {
-        return ((FUN_00e74c00_stub*)this)->FUN_00878700();
+        return ((FUN_00e74c00_stub*)this)->NiDX9Renderer_Recreate();
     }
     if (code == (int)0x88760868)
     {
@@ -9186,7 +9186,7 @@ template <class T, class TAlloc> class ModeArrayBase
     {
         return m_pBase[i];
     }
-    void NiTArray_SetSize_2(unsigned int size) throw();
+    void NiTArray_SetSize(unsigned int size) throw();
     void SetAt(unsigned int uiIndex, const T& element) throw()
     {
         if (uiIndex >= m_usSize)
@@ -9213,7 +9213,7 @@ template <class T, class TAlloc> class ModeArrayBase
     unsigned int SetAtGrow(unsigned int uiIndex, const T& element) throw()
     {
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_2(uiIndex + m_usGrowBy);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
         SetAt(uiIndex, element);
         return uiIndex;
     }
@@ -10653,7 +10653,7 @@ struct S00e67ae0_HullFace
     int m_uiContentCount;
 };
 
-extern "C" Ni2DBufferStub* __cdecl Ni2DBuffer_Create(unsigned int width, unsigned int height, RendererDataStub* data);
+extern "C" Ni2DBufferStub* __cdecl Ni2DBuffer_Create_2(unsigned int width, unsigned int height, RendererDataStub* data);
 NiPixelFormat* __cdecl CreatePixelFormat(unsigned int eD3DFormat);
 struct D3DDevice_e7d850
 {
@@ -10732,7 +10732,7 @@ NiDX9AdditionalDepthStencilBufferData* __cdecl NiDX9ImplicitDepthStencilBufferDa
 
     if (!pkBuffer)
     {
-        pkBuffer = Ni2DBuffer_Create(kDesc.Width, kDesc.Height, pkData);
+        pkBuffer = Ni2DBuffer_Create_2(kDesc.Width, kDesc.Height, pkData);
     }
     else
     {

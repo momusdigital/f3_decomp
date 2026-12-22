@@ -190,7 +190,7 @@ void __cdecl hk1dAngularFrictionBuildJacobian(Tmp_9fa730* t, Ctx_9fa730* obj, Re
 using namespace f3m_009fa730;
 
 // pdb: buildJacobianFromAngFrictionAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static void buildJacobianFromAngFrictionAtom(Src_9fa730* src, Rec_9fa730** cur, Ctx_9fa730* obj, int a1)
+static void buildJacobianFromAngFrictionAtom_2(Src_9fa730* src, Rec_9fa730** cur, Ctx_9fa730* obj, int a1)
 {
     if (src->m02 != 0 && src->m08 != 0.0f)
     {
@@ -211,7 +211,7 @@ static void buildJacobianFromAngFrictionAtom(Src_9fa730* src, Rec_9fa730** cur, 
     *cur = p + 1;
 }
 Src_9fa730* volatile g_src_9fa730; Rec_9fa730** volatile g_cur_9fa730; Ctx_9fa730* volatile g_obj_9fa730; int g_a_9fa730;
-void caller_of_FUN_009fa730() { buildJacobianFromAngFrictionAtom(g_src_9fa730, g_cur_9fa730, g_obj_9fa730, g_a_9fa730); }
+void caller_of_FUN_009fa730() { buildJacobianFromAngFrictionAtom_2(g_src_9fa730, g_cur_9fa730, g_obj_9fa730, g_a_9fa730); }
 }   // namespace f3m_009fa730
 
 // @f3 0x009ee430
@@ -422,7 +422,7 @@ struct Record1149 {
  int value;
 };
 // pdb: hkBeginConstraints | hkpBuildJacobianFromAtoms.obj | tesv_win, call_seq, medium
-void __cdecl hkBeginConstraints(const Source1149* source,Record1149** dest,volatile unsigned int input,volatile unsigned char option) {
+void __cdecl hkBeginConstraints_2(const Source1149* source,Record1149** dest,volatile unsigned int input,volatile unsigned char option) {
  Record1149* record=*dest;
  double next=record->accumulator+DAT_00e20408;
  int last=source->context54;
@@ -1426,11 +1426,11 @@ struct StrArr
     unsigned short mA;
     unsigned short fieldC;
     unsigned short mE;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 void __stdcall bhkShape_GetViewerStrings(StrArr*);
-char* NiGetViewerString_3(const char*);
+char* FUN_00847b50(const char*);
 struct GlobalObjectO2_00a7b610
 {
     const char* f0;
@@ -1442,14 +1442,14 @@ extern GlobalObjectO2_00a7b610 DAT_011697d0;
 void __stdcall bhkHeightFieldShape_GetViewerStrings(StrArr* pStrArr)
 {
     bhkShape_GetViewerStrings(pStrArr);
-    char* pStr = NiGetViewerString_3(DAT_011697d0.f0);
+    char* pStr = FUN_00847b50(DAT_011697d0.f0);
     unsigned int uiIndex = pStrArr->mA;
     unsigned int cnt = pStrArr->m8;
     if (uiIndex >= cnt)
     {
-        pStrArr->NiTArray_SetSize_4(pStrArr->mE + uiIndex);
+        pStrArr->NiTArray_SetSize(pStrArr->mE + uiIndex);
     }
-    pStrArr->NiTArray_SetAt_5(uiIndex, pStr);
+    pStrArr->NiTArray_SetAt_4(uiIndex, pStr);
 }
 
 // @f3 0x009e1b90
@@ -1619,12 +1619,12 @@ FUN_009e1b50::FUN_009e1b50()
 // @f3 0x009e41f0
 namespace f3m_009e41f0 {
 namespace task1059 {
-void __cdecl hkAabbUtil_calcAabb(void*,void*,void*,float,int);
+void __cdecl hkAabbUtil_calcAabb_3(void*,void*,void*,float,int);
 struct Vec{float x,y,z,w;};
 struct Object{Vec unk00,unk10,unk20,field30,field40;void FUN_009e41f0(void*,float,int);};
 // pdb: hkpExtendedMeshShape::operator delete | hkpExtendedMeshShape.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: p
-void Object::FUN_009e41f0(void* p,float v,int n){hkAabbUtil_calcAabb(p,&field30,&field40,v,n);}
+void Object::FUN_009e41f0(void* p,float v,int n){hkAabbUtil_calcAabb_3(p,&field30,&field40,v,n);}
 }
 }   // namespace f3m_009e41f0
 
@@ -2002,10 +2002,10 @@ struct Array8 {
     int count;
     unsigned int capacity;
 
-    void hkArray_insertAt(int index, const Element8* src, int num);
+    void hkArray_insertAt_2(int index, const Element8* src, int num);
 };
 
-void Array8::hkArray_insertAt(int index, const Element8* src, int num)
+void Array8::hkArray_insertAt_2(int index, const Element8* src, int num)
 {
     int newCount = count + num;
     int n = count - index;
@@ -4470,14 +4470,14 @@ struct hkpConvexListShape
     void hkpConvexListShape_getAabb(const hkTransform& localToWorld, float tolerance, hkAabb& aabbOut) const;
 };
 
-void hkAabbUtil_calcAabb(const hkTransform& localToWorld, const hkVector4& halfExtents, const hkVector4& center,
+void hkAabbUtil_calcAabb_3(const hkTransform& localToWorld, const hkVector4& halfExtents, const hkVector4& center,
                   float radius, hkAabb& aabbOut);
 
 void hkpConvexListShape::hkpConvexListShape_getAabb(const hkTransform& localToWorld, float tolerance, hkAabb& aabbOut) const
 {
     if (m_useCachedAabb)
     {
-        hkAabbUtil_calcAabb(localToWorld, m_halfExtents, m_center, m_radius + tolerance, aabbOut);
+        hkAabbUtil_calcAabb_3(localToWorld, m_halfExtents, m_center, m_radius + tolerance, aabbOut);
         return;
     }
 
@@ -6535,7 +6535,7 @@ union Arg { unsigned int i; unsigned short s; unsigned char b; void* p; };
 struct Record { unsigned char type,flag; unsigned short unused,low,high; Arg data,whole; };
 extern double DAT_00e20408;
 // pdb: _hkBeginConstraints | hkpBuildJacobianFromAtoms.obj | tesv_win, objrun, medium
-static void _hkBeginConstraints(WriterContext* source,Record** cursor,WriterArgs args) {
+static void _hkBeginConstraints_2(WriterContext* source,Record** cursor,WriterArgs args) {
     Record* record=*cursor;
     float value=*(float*)record;
     unsigned int high=source->unk54;
@@ -6551,7 +6551,7 @@ static void _hkBeginConstraints(WriterContext* source,Record** cursor,WriterArgs
     record->flag=(unsigned char)args.index;
     *cursor=record+1;
 }
-void RecordWrite_use(WriterContext* source,Record** cursor,WriterArgs args) { _hkBeginConstraints(source,cursor,args); }
+void RecordWrite_use(WriterContext* source,Record** cursor,WriterArgs args) { _hkBeginConstraints_2(source,cursor,args); }
 }
 
 // @f3 0x009f5b00
@@ -7150,12 +7150,12 @@ public:
 
     void FUN_0099f010(int type);
     void hkpExtendedMeshShape_recalcAabbExtents();
-    Shape* hkpExtendedMeshShape_Constructor(const Cinfo* cinfo);
+    Shape* hkpExtendedMeshShape_Constructor_2(const Cinfo* cinfo);
 };
 
 // pdb: hkpExtendedMeshShape::hkpExtendedMeshShape | hkpExtendedMeshShape.obj | fnv360_0822_retail, objrun, high
 // pdb params: meshShape
-Shape* Shape::hkpExtendedMeshShape_Constructor(const Cinfo* cinfo)
+Shape* Shape::hkpExtendedMeshShape_Constructor_2(const Cinfo* cinfo)
 {
     FUN_0099f010(0xf);
     m_vptr00 = DAT_00e8066c;
@@ -7740,7 +7740,7 @@ static Sphere FUN_009ea810(const hkVector4& d, const hkVector4& c, const hkVecto
     return s;
 }
 // pdb: miniSphereRecurseCall | hkGeometryUtility.obj | tesv_win, call_seq, medium
-Sphere miniSphereRecurseCall(hkVector4* pts, int n, unsigned int level, float t)
+Sphere miniSphereRecurseCall_2(hkVector4* pts, int n, unsigned int level, float t)
 {
     Sphere s;
     switch (level) {
@@ -7769,7 +7769,7 @@ Sphere miniSphereRecurseCall(hkVector4* pts, int n, unsigned int level, float t)
                 pts[j] = pts[j - 1];
                 pts[j - 1] = tmp;
             }
-            s = miniSphereRecurseCall(pts + 1, i, level + 1, t);
+            s = miniSphereRecurseCall_2(pts + 1, i, level + 1, t);
         }
     }
     return s;
@@ -8063,7 +8063,7 @@ inline void Copy(Vec4& d, const Vec4& s) { d.x = s.x; d.y = s.y; d.z = s.z; d.w 
 inline const Vec4& At(const char* base, unsigned int off) { return *(const Vec4*)(base + off); }
 
 // pdb: buildJacobianFromAngAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0721_beta, objrun_prop, low
-static void buildJacobianFromAngAtom(const Info* info, int arg1, const char* base, const char* p10, int arg3)
+static void buildJacobianFromAngAtom_2(const Info* info, int arg1, const char* base, const char* p10, int arg3)
 {
     for (int i = info->start; i < info->start + info->count; ++i) {
         Planes planes;
@@ -8082,7 +8082,7 @@ int g_arg3;
 
 void Caller_009f86b0()
 {
-    buildJacobianFromAngAtom(g_info, g_arg1, g_base, g_p10, g_arg3);
+    buildJacobianFromAngAtom_2(g_info, g_arg1, g_base, g_p10, g_arg3);
 }
 
 }
@@ -8568,7 +8568,7 @@ extern hkVector4 DAT_010f3370;
 struct PulleyInfo { hkVector4 positionA, positionB, pivotA, pivotB; float ropeLength, leverage; };
 struct Work { hkVector4 unk00, unk10, unk20, dirA, dirB, unk50, unk60; float unk70, unk74, rhsFactor, massFactor; };
 // pdb: buildJacobianFromPulleyAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static void buildJacobianFromPulleyAtom(const PulleyAtom& atom, const hkTransform& baseA, const hkTransform& baseB, const QueryIn& in, Jacobian** cursor)
+static void buildJacobianFromPulleyAtom_2(const PulleyAtom& atom, const hkTransform& baseA, const hkTransform& baseB, const QueryIn& in, Jacobian** cursor)
 {
     int e0 = in.unk00;
     int e1 = in.unk04;
@@ -8648,7 +8648,7 @@ const hkTransform* volatile zB;
 const PulleyAtom* volatile zAtom;
 const QueryIn* volatile zIn;
 Jacobian** volatile zCursor;
-void zCaller_009fbbc0() { buildJacobianFromPulleyAtom(*zAtom, *zA, *zB, *zIn, zCursor); }
+void zCaller_009fbbc0() { buildJacobianFromPulleyAtom_2(*zAtom, *zA, *zB, *zIn, zCursor); }
 }
 
 // @f3 0x009e4220
@@ -9011,7 +9011,7 @@ static __forceinline int Impl(const Rec* rec, Out* out, AObj* a, const Vec4& u, 
     return 0;
 }
 // pdb: buildJacobianFromConeLimitAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static int buildJacobianFromConeLimitAtom(AObj* a, const Vec4* B, const Vec4* C, const Rec* rec, Out* out)
+static int buildJacobianFromConeLimitAtom_2(AObj* a, const Vec4* B, const Vec4* C, const Rec* rec, Out* out)
 {
     const Vec4& v = B[rec->iB];
     return Impl(rec, out, a, C[rec->iC], v);
@@ -9026,8 +9026,8 @@ void Caller009fa300()
 {
     Out* o = g_out;
     const Rec* r = g_rec;
-    g_res = buildJacobianFromConeLimitAtom(g_a, g_b, g_c, r, o);
-    g_res += buildJacobianFromConeLimitAtom(g_a, g_b, g_c, r, o);
+    g_res = buildJacobianFromConeLimitAtom_2(g_a, g_b, g_c, r, o);
+    g_res += buildJacobianFromConeLimitAtom_2(g_a, g_b, g_c, r, o);
 }
 }
 
@@ -9719,12 +9719,12 @@ public:
     void* m_08;
     hkBool m_0c;
 
-    C_9eead0* hkOArchive_Constructor(int a, int b, hkBool c);
+    C_9eead0* hkOArchive_Constructor_2(int a, int b, hkBool c);
 };
 
 // pdb: hkOArchive::hkOArchive | hkOArchive.obj | fnv360_0822_debug, objrun, high
 // pdb params: arr, bs
-C_9eead0* C_9eead0::hkOArchive_Constructor(int a, int b, hkBool c)
+C_9eead0* C_9eead0::hkOArchive_Constructor_2(int a, int b, hkBool c)
 {
     m_06 = 1;
     m_00 = DAT_00e808d0;
@@ -10836,7 +10836,7 @@ static __forceinline void rotateNegToCore(const hkpVelocityAccumulator* m, const
 }
 
 // pdb: _hk1dAngularVelocityMotorBeginJacobian | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static void _hk1dAngularVelocityMotorBeginJacobian(const hkVector4& directionOfConstraint, const hkpConstraintQueryIn& in, hkp2AngJacobian* jac, hkp1dBilateralConstraintStatus& statusOut)
+static void _hk1dAngularVelocityMotorBeginJacobian_2(const hkVector4& directionOfConstraint, const hkpConstraintQueryIn& in, hkp2AngJacobian* jac, hkp1dBilateralConstraintStatus& statusOut)
 {
     const hkVector4& dir = directionOfConstraint;
     const hkpVelocityAccumulator* mB = in.m_bodyB;
@@ -10858,7 +10858,7 @@ hkp1dBilateralConstraintStatus* volatile g_status;
 
 void Caller_009f9370()
 {
-    _hk1dAngularVelocityMotorBeginJacobian(*g_dir, *g_in, g_jac, *g_status);
+    _hk1dAngularVelocityMotorBeginJacobian_2(*g_dir, *g_in, g_jac, *g_status);
 }
 }   // namespace f3m_009f9370
 
@@ -11518,7 +11518,7 @@ static __forceinline void buildRows(const S9fb4b0_Work& w, S9fb4b0_Jac* jac)
 // "Inputs in registers"). __restrict on the output lets the cursor store be scheduled into the final float code
 // as in the original; without it only that store moves (a guess at the source).
 // pdb: hkPulleyConstraintBuildJacobian | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static void hkPulleyConstraintBuildJacobian(const S9fb4b0_Info* info, const S9fb4b0_In* in, S9fb4b0_Out* __restrict out)
+static void hkPulleyConstraintBuildJacobian_2(const S9fb4b0_Info* info, const S9fb4b0_In* in, S9fb4b0_Out* __restrict out)
 {
     S9fb4b0_Body* bodyA = in->m_bodyA;
     S9fb4b0_Body* bodyB = in->m_bodyB;
@@ -11577,7 +11577,7 @@ S9fb4b0_Out* volatile g_out;
 
 void Caller_009fb4b0()
 {
-    hkPulleyConstraintBuildJacobian(g_info, g_in, g_out);
+    hkPulleyConstraintBuildJacobian_2(g_info, g_in, g_out);
 }
 
 }
@@ -11846,7 +11846,7 @@ __forceinline float Build(const S009f90f0_In* in, const S009f90f0_Bodies* b, S00
 }
 // pdb: hk1dAngularLimitBuildJacobian | hkpBuildJacobianFromAtoms.obj | fnv360_0721_beta, objrun, medium
 // pdb params: info, in, out
-void hk1dAngularLimitBuildJacobian(const S009f90f0_In* in, const S009f90f0_Bodies* b, S009f90f0_Out** pp)
+void hk1dAngularLimitBuildJacobian_2(const S009f90f0_In* in, const S009f90f0_Bodies* b, S009f90f0_Out** pp)
 {
     float wgt = in->v1.v[3];
     S009f90f0_Out* s = *pp;
@@ -12059,7 +12059,7 @@ void Owner9::hkDisplayCylinder_buildGeometry(){
 // rebuilt from the library's debug records. The body follows the SDK's unoptimized expansion statement by statement.
 // hkAddVelocityBuildJacobian is DEFINED in this file with a stand-in body (see the note at it): with only a
 // declaration the compiler must assume the vector passed to it escapes, and it then loads the fourth lane of the
-// contact normal two instructions early. Only buildJacobianFromMovingSurfaceModifier carries the packet's name.
+// contact normal two instructions early. Only buildJacobianFromMovingSurfaceModifier_2 carries the packet's name.
 namespace f3m_009fc870 {
 
 typedef float  hkReal;
@@ -12974,7 +12974,7 @@ class hkpJacobianHeaderSchema
 };
 // A STAND-IN body, not the game's function at 0x00a4e3c0: the original file defines hkAddVelocityBuildJacobian
 // itself, so the compiler can see that the vector passed to it does not escape. That changes how it orders
-// the copy of the contact normal in buildJacobianFromMovingSurfaceModifier below. The call stays a real call.
+// the copy of the contact normal in buildJacobianFromMovingSurfaceModifier_2 below. The call stays a real call.
 __declspec(noinline) void __cdecl hkAddVelocityBuildJacobian( const hkVector4& velocity, int bodyIndex, hkpConstraintQueryOut& out )
 {
 	hkVector4* schema = reinterpret_cast<hkVector4*>( out.m_jacobianSchemas.val() );
@@ -12987,7 +12987,7 @@ static __forceinline void __cdecl hkInitHeader( const hkpConstraintQueryIn& in, 
 	header->initHeader( in.m_constraintInstance, in.m_accumulatorAIndex, in.m_accumulatorBIndex, results, resultStriding );
 	out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema*>( header + 1 );
 }
-static __forceinline void __cdecl buildJacobianFromMovingSurfaceModifier( const hkpMovingSurfaceModifierConstraintAtom& atom, hkpConstraintQueryIn& in, const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out )
+static __forceinline void __cdecl buildJacobianFromMovingSurfaceModifier_2( const hkpMovingSurfaceModifierConstraintAtom& atom, hkpConstraintQueryIn& in, const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out )
 {
 	hkVector4 velocity = atom.getVelocity();
 	hkpConstraintQueryIn modifiedIn = in;
@@ -13025,13 +13025,13 @@ static __forceinline void __cdecl buildJacobianFromMovingSurfaceModifier( const 
 	deltaVel.setNeg4( deltaVel );
 	hkAddVelocityBuildJacobian( deltaVel, accumIndex, out );
 }
-// A STAND-IN caller, not a function of the game: it only makes the compiler emit the static buildJacobianFromMovingSurfaceModifier above (see the head).
+// A STAND-IN caller, not a function of the game: it only makes the compiler emit the static buildJacobianFromMovingSurfaceModifier_2 above (see the head).
 void __cdecl standInCallerOfMovingSurfaceModifier( const hkpConstraintAtom* atoms, const hkpConstraintQueryIn& tmpIn, hkpConstraintQueryOut& out )
 {
 	hkpConstraintQueryIn in = tmpIn;
 	hkTransform baseA;
 	hkTransform baseB;
-	buildJacobianFromMovingSurfaceModifier( *static_cast<const hkpMovingSurfaceModifierConstraintAtom*>( atoms ), in, baseA, baseB, out );
+	buildJacobianFromMovingSurfaceModifier_2( *static_cast<const hkpMovingSurfaceModifierConstraintAtom*>( atoms ), in, baseA, baseB, out );
 }
 
 }  // namespace f3m_009fc870
@@ -15105,7 +15105,7 @@ struct Out;
 struct Ctx;
 void __cdecl hk1dLinearBilateralConstraintUserTauBuildJacobian(const Query* query, Ctx* ctx, Out* out);
 // pdb: buildJacobianFromLinSoftAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static void buildJacobianFromLinSoftAtom(const Info* info, Ctx* ctx, Out* out, Shape* shape, Shape* other)
+static void buildJacobianFromLinSoftAtom_2(const Info* info, Ctx* ctx, Out* out, Shape* shape, Shape* other)
 {
     Query q;
     q.a = other->vertices[3];
@@ -15120,7 +15120,7 @@ extern Shape* volatile g_other;
 extern Info* volatile g_info;
 extern Ctx* volatile g_ctx;
 extern Out* volatile g_out;
-void caller_of_FUN_009f9d90() { buildJacobianFromLinSoftAtom(g_info, g_ctx, g_out, g_shape, g_other); }
+void caller_of_FUN_009f9d90() { buildJacobianFromLinSoftAtom_2(g_info, g_ctx, g_out, g_shape, g_other); }
 }
 
 // @f3 0x009f8d90
@@ -17289,7 +17289,7 @@ void __cdecl hkSolverBuildJacobianFromAtoms_2(const S009fc620_Atom* atoms, int s
 
 using namespace w533_hk;
 
-static void buildJacobianFromMassChangerModifier(const S009fc620_MassChangerAtom* atom, const S009fc620_QueryIn& in, S009fc620_QueryOut& out)
+static void buildJacobianFromMassChangerModifier_2(const S009fc620_MassChangerAtom* atom, const S009fc620_QueryIn& in, S009fc620_QueryOut& out)
 {
 	S009fc620_QueryIn newIn = in;
 	hkReal factorA = atom->m_factorA;
@@ -17335,7 +17335,7 @@ static void buildJacobianFromMassChangerModifier(const S009fc620_MassChangerAtom
 int g_S009fc620_in;
 void S009fc620_caller(const S009fc620_QueryIn& in, S009fc620_QueryOut& out)
 {
-	buildJacobianFromMassChangerModifier((const S009fc620_MassChangerAtom*)g_S009fc620_in, in, out);
+	buildJacobianFromMassChangerModifier_2((const S009fc620_MassChangerAtom*)g_S009fc620_in, in, out);
 }
 }   // namespace f3m_009fc620
 
@@ -17453,7 +17453,7 @@ void __cdecl hkSolverBuildJacobianFromAtoms_2(const Atom* atoms, int sizeOfAllAt
 
 using namespace n9fc3e0;
 
-static void buildJacobianFromSoftContactModifier(const ModifierAtom* atom, const QueryIn& in, QueryOut& out)
+static void buildJacobianFromSoftContactModifier_2(const ModifierAtom* atom, const QueryIn& in, QueryOut& out)
 {
 	out.m_jacobianSchemas = out.m_jacobianSchemas - 16;
 	const hkReal tau = atom->m_tau;
@@ -17495,7 +17495,7 @@ static void buildJacobianFromSoftContactModifier(const ModifierAtom* atom, const
 int g_009fc3e0_atom;
 void Caller009fc3e0(const QueryIn& in, QueryOut& out)
 {
-	buildJacobianFromSoftContactModifier((const ModifierAtom*)g_009fc3e0_atom, in, out);
+	buildJacobianFromSoftContactModifier_2((const ModifierAtom*)g_009fc3e0_atom, in, out);
 }
 }
 }   // namespace f3m_009fc3e0
@@ -17658,7 +17658,7 @@ void __cdecl standInCallerOfStabilizedRhs( const hkpVelocityAccumulator* bodyA, 
 // @f3 0x009fa7a0
 // name: inferred, medium confidence: buildJacobianFromAngMotorAtom
 // buildJacobianFromAngMotorAtom — Havok 5.5.0 hkpConstraintSolver.lib / hkpBuildJacobianFromAtoms.obj
-// Wrapped in namespace f3m_009fa7a0; the static function carries the pack symbol buildJacobianFromAngMotorAtom.
+// Wrapped in namespace f3m_009fa7a0; the static function carries the pack symbol buildJacobianFromAngMotorAtom_2.
 namespace f3m_009fa7a0 {
 typedef float  hkReal;
 typedef signed char		hkInt8;
@@ -18201,7 +18201,7 @@ static __forceinline void __cdecl hkSkipSolverResults( hkUint8 numSolverResultsT
 	out.m_jacobianSchemas = reinterpret_cast<hkpJacobianSchema*>( schema + 1 );
 }
 
-static inline void __cdecl buildJacobianFromAngMotorAtom( const hkpAngMotorConstraintAtom& atom, const hkpConstraintQueryIn& in, const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out )
+static inline void __cdecl buildJacobianFromAngMotorAtom_2( const hkpAngMotorConstraintAtom& atom, const hkpConstraintQueryIn& in, const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out )
 {
 	hkUint8& initialized = *static_cast<hkUint8*>( hkAddByteOffset( in.m_constraintRuntime.val(), atom.m_initializedOffset ) );
 	hkReal& previousTargetAngle = *static_cast<hkReal*>( hkAddByteOffset( in.m_constraintRuntime.val(), atom.m_previousTargetAngleOffset ) );
@@ -18282,7 +18282,7 @@ static inline void __cdecl buildJacobianFromAngMotorAtom( const hkpAngMotorConst
 
 void __cdecl FUN_009fa7a0_caller( const hkpAngMotorConstraintAtom& atom, const hkpConstraintQueryIn& in, const hkTransform& baseA, const hkTransform& baseB, hkpConstraintQueryOut& out )
 {
-	buildJacobianFromAngMotorAtom( atom, in, baseA, baseB, out );
+	buildJacobianFromAngMotorAtom_2( atom, in, baseA, baseB, out );
 }
 
 } // namespace f3m_009fa7a0

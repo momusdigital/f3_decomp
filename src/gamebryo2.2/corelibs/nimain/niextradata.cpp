@@ -309,7 +309,7 @@ struct StrArr
 extern const char* const g_01270908_arg1;
 extern const char DAT_01097790[];
 extern "C" char* NiGetViewerString_2(const char*);
-char* FUN_00a7d5e0(const char*, const char*);
+char* NiGetViewerString_12(const char*, const char*);
 struct ExtraDataStrings
 {
     void* vtable;
@@ -327,5 +327,5 @@ struct ExtraDataStrings
 void ExtraDataStrings::NiExtraData_GetViewerStrings(StrArr* strings)
 {
     strings->Add(NiGetViewerString_2(g_01270908_arg1));
-    strings->Add(FUN_00a7d5e0(DAT_01097790, GetName()));
+    strings->Add(NiGetViewerString_12(DAT_01097790, GetName()));
 }

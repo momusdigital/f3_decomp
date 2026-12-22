@@ -824,7 +824,7 @@ struct ChildArray
     ChildLink** data;
     unsigned short capacity;
     unsigned short size;
-    void NiTArray_RemoveAll();
+    void NiTArray_RemoveAll_2();
 };
 class LinkOwner
 {
@@ -881,7 +881,7 @@ void LinkOwner::NiNode_DetachAllChildren()
         if (child)
             child->parent = 0;
     }
-    children.NiTArray_RemoveAll();
+    children.NiTArray_RemoveAll_2();
 }
 
 // @f3 0x004eea80
@@ -1584,7 +1584,7 @@ struct NodeE21
 };
 
 // pdb: NiTMap<NiAVObject *,TESObjectCELL::QUEUED_ATTACH>::NewItem | TESObjectCELL.obj | fnv360_0822_retail, vtable, medium
-NodeE21* NiTMap_NewItem()
+NodeE21* NiTMap_NewItem_4()
 {
     return new NodeE21();
 }
@@ -13431,7 +13431,7 @@ extern "C" void _ReadWriteBarrier(void);
 
 // pdb: NiTMap<NiAVObject *,TESObjectCELL::QUEUED_ATTACH>::DeleteItem | TESObjectCELL.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkItem
-void __stdcall NiTMap_DeleteItem(void* p)
+void __stdcall NiTMap_DeleteItem_2(void* p)
 {
     SubType* edi;
     {
@@ -17901,7 +17901,7 @@ struct QKey {
 };
 struct QMap {
     void* FUN_004d4210();
-    void NiTMapBase_GetNext_2(void** pos, QKey** key, void** val);
+    void NiTMapBase_GetNext_7(void** pos, QKey** key, void** val);
 };
 struct QExtra;
 struct QExtras {
@@ -17951,7 +17951,7 @@ void QObj::TESObjectREFR_RemoveFromAllWater(bool flag)
                 while (pos) {
                     QKey* key;
                     void* val;
-                    map->NiTMapBase_GetNext_2(&pos, &key, &val);
+                    map->NiTMapBase_GetNext_7(&pos, &key, &val);
                     QKey* k = *(QKey* volatile*)&key;
                     k->FUN_00567f60(static_cast<QItem*>(k->Find(this)));
                     mgr->FUN_00499af0(k->unk10, this, k->unk18);
@@ -19760,13 +19760,13 @@ class S_0055e3f0_cls
     unsigned int unk14;
     S_0055e3f0_sub sub;
     bool TESObjectREFR_GetRefPersists();
-    bool TESObjectREFR_SavesBefore(S_0055e3f0_ref* a1);
+    bool TESObjectREFR_SavesBefore_2(S_0055e3f0_ref* a1);
 };
 
 // @fnv 0x0055e3f0
 // pdb: TESObjectREFR::SavesBefore | TESObjectREFR.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apGroupFORM
-bool S_0055e3f0_cls::TESObjectREFR_SavesBefore(S_0055e3f0_ref* apRef)
+bool S_0055e3f0_cls::TESObjectREFR_SavesBefore_2(S_0055e3f0_ref* apRef)
 {
     bool result = false;
     if (apRef != 0 && apRef->vptr == DAT_00f4a768)
@@ -22390,7 +22390,7 @@ Cell::Cell() {
 #include <intrin.h>
 namespace f3m_004ef950 {
 // pdb: CheckWithinMultiBoundTask::PostProcess | TESObjectREFR.obj | fnv360_0822_retail, vtable, medium
-namespace Task4ef9{struct Ref;struct NodeOwner{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;int unk9c;int unka0;int unka4;int unka8;int unkac;int unkb0;int unkb4;int unkb8;int unkbc;int unkc0;int unkc4;int unkc8;Ref*ref;};struct Node{void**methods;};typedef NodeOwner*(__thiscall*Get)(Node*);struct Target{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int enabled;};struct Lookup{bool FUN_00bea7b0(Ref*,int*);};struct Handler{void NiTMapBase_SetAt_4(Ref*,Target*);};extern Lookup DAT_00f4fa78;extern Handler DAT_00f5013c;struct Owner{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;Target*target;Node*node;int unk20;bool active;Ref* GetRef(){Node*current=node;if(current){NodeOwner*p=((Get)current->methods[4])(current);if(p)return p->ref;}return 0;}void CheckWithinMultiBoundTask_PostProcess();};void Owner::CheckWithinMultiBoundTask_PostProcess(){if(!active)return;Ref*ref=GetRef();_ReadWriteBarrier();if(!ref||!target->enabled)return;int result;if(DAT_00f4fa78.FUN_00bea7b0(ref,&result))DAT_00f5013c.NiTMapBase_SetAt_4(ref,target);}}
+namespace Task4ef9{struct Ref;struct NodeOwner{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;int unk4c;int unk50;int unk54;int unk58;int unk5c;int unk60;int unk64;int unk68;int unk6c;int unk70;int unk74;int unk78;int unk7c;int unk80;int unk84;int unk88;int unk8c;int unk90;int unk94;int unk98;int unk9c;int unka0;int unka4;int unka8;int unkac;int unkb0;int unkb4;int unkb8;int unkbc;int unkc0;int unkc4;int unkc8;Ref*ref;};struct Node{void**methods;};typedef NodeOwner*(__thiscall*Get)(Node*);struct Target{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int enabled;};struct Lookup{bool FUN_00bea7b0(Ref*,int*);};struct Handler{void NiTMapBase_SetAt_11(Ref*,Target*);};extern Lookup DAT_00f4fa78;extern Handler DAT_00f5013c;struct Owner{int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;Target*target;Node*node;int unk20;bool active;Ref* GetRef(){Node*current=node;if(current){NodeOwner*p=((Get)current->methods[4])(current);if(p)return p->ref;}return 0;}void CheckWithinMultiBoundTask_PostProcess();};void Owner::CheckWithinMultiBoundTask_PostProcess(){if(!active)return;Ref*ref=GetRef();_ReadWriteBarrier();if(!ref||!target->enabled)return;int result;if(DAT_00f4fa78.FUN_00bea7b0(ref,&result))DAT_00f5013c.NiTMapBase_SetAt_11(ref,target);}}
 }   // namespace f3m_004ef950
 
 // @f3 0x004ed620
@@ -22679,7 +22679,7 @@ void __cdecl FUN_00455560(unsigned int, const char*, unsigned int);
 void __cdecl FUN_004556a0(unsigned int, unsigned int);
 void __cdecl TESForm_AddChunk(unsigned int, unsigned int);
 void __cdecl TESForm___AddChunkData(unsigned int, const void*, unsigned int);
-void __cdecl TESForm_AddChunkArray(unsigned int, const unsigned int*, unsigned int);
+void __cdecl TESForm_AddChunkArray_2(unsigned int, const unsigned int*, unsigned int);
 struct Text
 {
     const char* data;
@@ -22749,7 +22749,7 @@ void Owner::TESWaterForm_Save()
     ids[0] = groups[0] ? groups[0]->id : 0;
     ids[1] = groups[1] ? groups[1]->id : 0;
     ids[2] = groups[2] ? groups[2]->id : 0;
-    TESForm_AddChunkArray(0x4d414e47, ids, 3);
+    TESForm_AddChunkArray_2(0x4d414e47, ids, 3);
     TESForm_CloseForm();
 }
 }
@@ -33591,7 +33591,7 @@ struct PairNode {
 
 void __cdecl TESForm_AddChunk_3(unsigned int tag, int value);
 void __cdecl FUN_00455560(unsigned int tag, void* data, unsigned int size);
-void __cdecl TESForm_AddChunkArray(unsigned int tag, void* data, unsigned int size);
+void __cdecl TESForm_AddChunkArray_2(unsigned int tag, void* data, unsigned int size);
 void __cdecl TESForm___AddChunkData(unsigned int tag, void* data, unsigned int size);
 
 struct Form {
@@ -33688,9 +33688,9 @@ void Form::TESWeather_Save() {
     modelA0.TESModel_Save(0x4c444f4d, 0x54444f4d);
     TESForm_AddChunk_3(0x4d414e4c, count2f0);
     FUN_00455560(0x4d414e4f, &value5c, 4);
-    TESForm_AddChunkArray(0x4d414e50, color60, 0x10);
-    TESForm_AddChunkArray(0x304d414e, dataE0, 0x28);
-    TESForm_AddChunkArray(0x4d414e46, flagsC8, 6);
+    TESForm_AddChunkArray_2(0x4d414e50, color60, 0x10);
+    TESForm_AddChunkArray_2(0x304d414e, dataE0, 0x28);
+    TESForm_AddChunkArray_2(0x4d414e46, flagsC8, 6);
     if (DAT_0106dd0e)
         for (int i = 0; i < 2; ++i)
             stages1c0[i].ImageSpaceParameterData_Endian();
@@ -35414,7 +35414,7 @@ public:
     float scale064;
 
     void FUN_008264c0(UpdateParams& params);
-    bool NiObjectNET_AddExtraData(Motion* motion);
+    bool NiObjectNET_AddExtraData_2(Motion* motion);
     __forceinline void SetScale(float scale)
     {
         float absolute = AbsScale(scale);
@@ -35648,7 +35648,7 @@ void Actor::TESObjectREFR_InitHavokForCollisionObject()
 
         Motion* motion = new Motion;
         motion->flags0c |= 2;
-        Get3D()->NiObjectNET_AddExtraData(motion);
+        Get3D()->NiObjectNET_AddExtraData_2(motion);
 
         RigidBody* body = new RigidBody(info);
         FourFloatVector translation;
@@ -47531,12 +47531,12 @@ public:
     unsigned int GetFormID() const { return refID; }
     FileStub* TESForm_GetFile(int index);
     void TESObjectCELL_SaveReferences(FileStub* file);
-    bool TESObjectCELL_Save(FileStub* file);
+    bool TESObjectCELL_Save_2(FileStub* file);
 };
 
 // pdb: TESObjectCELL::Save | TESObjectCELL.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apFile
-bool CellForm::TESObjectCELL_Save(FileStub* file)
+bool CellForm::TESObjectCELL_Save_2(FileStub* file)
 {
     if (IsDeleted())
         return false;
@@ -51059,8 +51059,8 @@ struct Map
     virtual unsigned Hash(Ref* key);
     unsigned bucketCount; void** buckets;
     void* FUN_004d4210(){for(unsigned i=0;i<bucketCount;++i) if(buckets[i]) return buckets[i];return 0;}
-    void NiTMapBase_GetNext_3(void*&, Ref*&, Ptr&);
-    Ref* GetNext(void*& pos, Ptr& node){Ref* key = 0; NiTMapBase_GetNext_3(pos, key, node); return key;}
+    void NiTMapBase_GetNext_8(void*&, Ref*&, Ptr&);
+    Ref* GetNext(void*& pos, Ptr& node){Ref* key = 0; NiTMapBase_GetNext_8(pos, key, node); return key;}
 };
 Ptr::Ptr(Obj* object) : ptr(object) {
     if (object) object->IncRefCount();
@@ -51073,7 +51073,7 @@ Ptr& Ptr::operator=(Obj* value) {
     }
     return *this;
 }
-void Map::NiTMapBase_GetNext_3(void*& pos, Ref*& key, Ptr& value) {
+void Map::NiTMapBase_GetNext_8(void*& pos, Ref*& key, Ptr& value) {
     struct Entry { Entry* next; Ref* key; Obj* value; };
     Entry* entry = static_cast<Entry*>(pos);
     key = entry->key;
@@ -51178,7 +51178,7 @@ extern Ref* DAT_0107a104;
 extern Manager* DAT_0116d138;
 struct Pending
 {
-    void NiTMapBase_SetAt_4(Ref*, Ref*);
+    void NiTMapBase_SetAt_11(Ref*, Ref*);
 };
 extern Pending DAT_00f4fa78;
 bool AILinearTaskThreadManager_ShouldQueue3DTask();
@@ -51325,7 +51325,7 @@ void Cell::TESObjectCELL_TestObjectAgainstMultibounds(Ref* ref, bool force, bool
             Ref* key33;
             {
                 Ref* keyOutput = 0;
-                loaded->map.NiTMapBase_GetNext_3(pos33, keyOutput, nodeTmp);
+                loaded->map.NiTMapBase_GetNext_8(pos33, keyOutput, nodeTmp);
                 key33=keyOutput;
             }
             Obj* initialNode=nodeTmp;
@@ -51360,7 +51360,7 @@ void Cell::TESObjectCELL_TestObjectAgainstMultibounds(Ref* ref, bool force, bool
                         {
                             if (ref->FUN_004e7790(owner))
                             {
-                                DAT_00f4fa78.NiTMapBase_SetAt_4(ref, key33);
+                                DAT_00f4fa78.NiTMapBase_SetAt_11(ref, key33);
                                 Obj* graph2 = ref->Get3D();
                                 DAT_0116d138->Queue(new Task(key33, graph2));
                                 {
@@ -55317,7 +55317,7 @@ struct Obj3D {
     int unka8; int unkac; int value;
     SoundExtra* FUN_00824a50(NameToken* n);
     void NiObjectNET_RemoveExtraData(NameToken* n);
-    void NiObjectNET_AddExtraData(SoundExtra* e);
+    void NiObjectNET_AddExtraData_2(SoundExtra* e);
     bool GetAppCulled() const { return (flags & 1) != 0; }
     bool IsKindOf(const RttiInfo* rtti)
     {
@@ -55366,7 +55366,7 @@ void n4ef680::Walker::TESObjectREFR_UpdateAddonNodeSoundsRecursive(n4ef680::Obj3
                 position = object->GetWorldTranslate();
                 extra->handle.FUN_00bd0290(position.x, position.y, position.z);
                 extra->handle.BSSoundHandle_Play(false);
-                object->NiObjectNET_AddExtraData(extra);
+                object->NiObjectNET_AddExtraData_2(extra);
             }
         }
     }
@@ -55554,7 +55554,7 @@ struct Matrix {
 };
 struct Params {float x,y,z,w; Params(float a,float b,float c,float d) {x=a;y=b;z=c;w=d;} };
 struct Update {float time; bool unk04,unk05,unk06,unk07,unk08; Update() {} Update(float t,bool a,bool b) {time=t;unk04=a;unk05=false;unk06=false;unk07=false;unk08=b;} };
-struct ChildList {void NiTArray_RemoveAll();};
+struct ChildList {void NiTArray_RemoveAll_2();};
 struct Scene;
 struct Scene {
  virtual void v00();
@@ -55836,7 +55836,7 @@ void Owner::TESObjectREFR_DrawActivateRefLink(bool enable) {
    Scene* obj=root->v9c(NiFixedString("ActivateLine"));
    Scene* container=obj ? obj->v0c() : 0;
    if(container) {
-    container->children.NiTArray_RemoveAll();
+    container->children.NiTArray_RemoveAll_2();
     if(!enable) {
      root->ve8(container);
      container=0;
@@ -56767,7 +56767,7 @@ struct S4fa540_Node {
   int unk20, unk24, unk28, unk2c, unk30;
   float rotate[9];
   S4fa540_Extra* FUN_00824a50(void* name);
-  void NiObjectNET_AddExtraData(S4fa540_Extra* extra);
+  void NiObjectNET_AddExtraData_2(S4fa540_Extra* extra);
 };
 
 // inline; out of line: FUN_004e5ea0
@@ -56981,7 +56981,7 @@ void S4fa540_Refr::TESObjectREFR_InitHavokForPlaceableWater() {
     S4fa540_Extra* extra = vf1d0()->FUN_00824a50(DAT_01202ddc);
     if (!extra) {
       extra = new S4fa540_Extra;
-      vf1d0()->NiObjectNET_AddExtraData(extra);
+      vf1d0()->NiObjectNET_AddExtraData_2(extra);
     }
     extra->bits |= 2;
     wrapper->bhkNiCollisionObject_SetWorldObject(rigid);
@@ -57023,7 +57023,7 @@ void S4fa540_Refr::TESObjectREFR_InitHavokForPlaceableWater() {
     S4fa540_Extra* extra = vf1d0()->FUN_00824a50(DAT_01202ddc);
     if (!extra) {
       extra = new S4fa540_Extra;
-      vf1d0()->NiObjectNET_AddExtraData(extra);
+      vf1d0()->NiObjectNET_AddExtraData_2(extra);
     }
     extra->bits |= 2;
     wrapper->bhkNiCollisionObject_SetWorldObject(rigid);
@@ -57369,7 +57369,7 @@ class NiAVObject
         m_fLocalScale = NiAbs(fScale);
     }
     void FUN_008264c0(NiUpdateData& kData);
-    bool NiObjectNET_AddExtraData(NiExtraData* pExtra);
+    bool NiObjectNET_AddExtraData_2(NiExtraData* pExtra);
 };
 
 class bhkNiCollisionObject : public NiMemObject
@@ -57583,7 +57583,7 @@ void TESObjectREFR::TESObjectREFR_InitHavokForPrimitiveTrigger()
     new bhkSPCollisionObject(GetNiNode());
     BSXFlags* pFlags = new BSXFlags;
     pFlags->SetFlag(2);
-    GetNiNode()->NiObjectNET_AddExtraData(pFlags);
+    GetNiNode()->NiObjectNET_AddExtraData_2(pFlags);
     m_pRenderState->m_spPhantom->FUN_008f9c30(GetNiNode(), 0);
     if (m_pRenderState->m_spPhantom)
         m_pRenderState->m_spPhantom->SetWorld(pWorld);
@@ -58757,10 +58757,10 @@ struct MemoryHeap {
 };
 struct Target {
     ~Target();
-    void* BSMap_ScalarDeletingDestructor(unsigned int flags);
+    void* BSMap_ScalarDeletingDestructor_3(unsigned int flags);
 };
 // pdb: BSMap<TESObjectREFR *,bool>::`scalar deleting destructor' | TESObjectREFR.obj | fnv360_0822_debug, vtable, medium
-void* Target::BSMap_ScalarDeletingDestructor(unsigned int flags) {
+void* Target::BSMap_ScalarDeletingDestructor_3(unsigned int flags) {
     this->~Target();
     if (flags & 1) {
         reinterpret_cast<MemoryHeap&>(g_heap_004f0590).Free(this);

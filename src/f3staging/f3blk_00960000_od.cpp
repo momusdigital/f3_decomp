@@ -1371,12 +1371,12 @@ struct Matrix3
 
 struct Rotation : Matrix3
 {
-    void hkMatrix3_invertSymmetric();
+    void hkMatrix3_invertSymmetric_2();
 };
 }
 
 // pdb: hkMatrix3::invertSymmetric | hkMatrix3.obj | tesv_win, call_seq, medium
-void f3m_0096cac0::Rotation::hkMatrix3_invertSymmetric()
+void f3m_0096cac0::Rotation::hkMatrix3_invertSymmetric_2()
 {
     Matrix3& m = *this;
     Vec4 r0;

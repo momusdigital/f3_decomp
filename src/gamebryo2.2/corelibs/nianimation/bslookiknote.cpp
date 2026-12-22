@@ -656,8 +656,8 @@ struct S_00a441f0_arg
     unsigned short m_0a;
     unsigned short unk0c;
     unsigned short m_0e;
-    void NiTArray_SetSize_3(unsigned int n);
-    void NiTArray_SetAt(unsigned int idx, char* const& v);
+    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetAt_4(unsigned int idx, char* const& v);
 };
 
 extern const char str_01097d24[];
@@ -665,8 +665,8 @@ extern const char str_01044a7c[];
 extern const char str_010477f4[];
 extern const char str_010639ec[];
 extern const char str_0102909c[];
-char* __cdecl NiGetViewerString_8(const char* fmt, float v);
-char* __cdecl FUN_00a7d5e0(const char* fmt, const char* s);
+char* __cdecl NiGetViewerString_10(const char* fmt, float v);
+char* __cdecl NiGetViewerString_12(const char* fmt, const char* s);
 
 struct S_00a441f0_cls
 {
@@ -685,9 +685,9 @@ inline void S_Push(S_00a441f0_arg* p, char* s)
     unsigned int n = p->m_0a;
     if (n >= p->m_08)
     {
-        p->NiTArray_SetSize_3(n + p->m_0e);
+        p->NiTArray_SetSize(n + p->m_0e);
     }
-    p->NiTArray_SetAt(n, s);
+    p->NiTArray_SetAt_4(n, s);
 }
 
 // @fnv 0x00a441f0
@@ -696,14 +696,14 @@ inline void S_Push(S_00a441f0_arg* p, char* s)
 void S_00a441f0_cls::AppendFormattedFields(S_00a441f0_arg* p)
 {
     BSAnimNote_GetViewerStrings(p);
-    S_Push(p, NiGetViewerString_8(str_01097d24, m_10));
+    S_Push(p, NiGetViewerString_10(str_01097d24, m_10));
     switch (m_14)
     {
     case 1:
-        S_Push(p, FUN_00a7d5e0(str_01044a7c, str_010477f4));
+        S_Push(p, NiGetViewerString_12(str_01044a7c, str_010477f4));
     case 2:
-        S_Push(p, FUN_00a7d5e0(str_01044a7c, str_010639ec));
+        S_Push(p, NiGetViewerString_12(str_01044a7c, str_010639ec));
     default:
-        S_Push(p, FUN_00a7d5e0(str_01044a7c, str_0102909c));
+        S_Push(p, NiGetViewerString_12(str_01044a7c, str_0102909c));
     }
 }

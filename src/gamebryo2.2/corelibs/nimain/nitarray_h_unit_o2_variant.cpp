@@ -28,7 +28,7 @@ struct FUN_00cc6540_Class
     void hkRagdollLimitsConstraintCinfo_GetViewerStrings(StrArr* array);
 };
 
-char* __cdecl NiGetViewerString_8(char const* name, float value);
+char* __cdecl NiGetViewerString_10(char const* name, float value);
 
 // @fnv 0x00cc6540
 // name: medium confidence, the symbol link and a separate reading agree
@@ -41,35 +41,35 @@ void FUN_00cc6540_Class::hkRagdollLimitsConstraintCinfo_GetViewerStrings(StrArr*
     unsigned char* data = static_cast<unsigned char*>(m_pUserData);
     if (data)
     {
-        char* value = NiGetViewerString_8("ConeMinAngle", *reinterpret_cast<float*>(data + 0xa0));
+        char* value = NiGetViewerString_10("ConeMinAngle", *reinterpret_cast<float*>(data + 0xa0));
         unsigned int index = array->m_uiItemCount;
         unsigned int size = array->m_iElementCount;
         if (index >= size)
             array->SetSize(index + array->m_growth);
         array->SetAt(index, value);
 
-        value = NiGetViewerString_8("PlaneMinAngle", *reinterpret_cast<float*>(data + 0xb0));
+        value = NiGetViewerString_10("PlaneMinAngle", *reinterpret_cast<float*>(data + 0xb0));
         index = array->m_uiItemCount;
         size = array->m_iElementCount;
         if (index >= size)
             array->SetSize(index + array->m_growth);
         array->SetAt(index, value);
 
-        value = NiGetViewerString_8("PlaneMaxAngle", *reinterpret_cast<float*>(data + 0xb4));
+        value = NiGetViewerString_10("PlaneMaxAngle", *reinterpret_cast<float*>(data + 0xb4));
         index = array->m_uiItemCount;
         size = array->m_iElementCount;
         if (index >= size)
             array->SetSize(index + array->m_growth);
         array->SetAt(index, value);
 
-        value = NiGetViewerString_8("TwistMinAngle", *reinterpret_cast<float*>(data + 0x88));
+        value = NiGetViewerString_10("TwistMinAngle", *reinterpret_cast<float*>(data + 0x88));
         index = array->m_uiItemCount;
         size = array->m_iElementCount;
         if (index >= size)
             array->SetSize(index + array->m_growth);
         array->SetAt(index, value);
 
-        value = NiGetViewerString_8("TwistMaxAngle", *reinterpret_cast<float*>(data + 0x8c));
+        value = NiGetViewerString_10("TwistMaxAngle", *reinterpret_cast<float*>(data + 0x8c));
         index = array->m_uiItemCount;
         size = array->m_iElementCount;
         if (index >= size)
@@ -276,9 +276,9 @@ struct C8AD40ViewerObj
     virtual void* GetType();
 };
 const char* __cdecl bhkConstraintManager_GetTypeName(void*);
-char* __cdecl NiGetViewerString_7(const char*, const char*);
+char* __cdecl FUN_00847e70(const char*, const char*);
 int __cdecl FUN_00403230(char*, unsigned int, const char*, ...);
-char* __cdecl NiGetViewerString_5(const char*, int);
+char* __cdecl NiGetViewerString_8(const char*, int);
 
 // pdb: hkConstraintCinfo::GetViewerStrings | bhkConstraint.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
@@ -288,16 +288,16 @@ void ViewerConstraint::hkConstraintCinfo_GetViewerStrings(BC8AD40StringArray* ar
     char buffer[32];
     if (object)
     {
-        text = NiGetViewerString_7("Type", bhkConstraintManager_GetTypeName(((C8AD40ViewerObj*)object)->GetType()));
+        text = FUN_00847e70("Type", bhkConstraintManager_GetTypeName(((C8AD40ViewerObj*)object)->GetType()));
         array->Add(text);
     }
     FUN_00403230(buffer, 32, "0x%8X", entityA);
-    text = NiGetViewerString_7("hkpEntityA", buffer);
+    text = FUN_00847e70("hkpEntityA", buffer);
     array->Add(text);
     FUN_00403230(buffer, 32, "0x%8X", entityB);
-    text = NiGetViewerString_7("hkpEntityB", buffer);
+    text = FUN_00847e70("hkpEntityB", buffer);
     array->Add(text);
-    text = NiGetViewerString_5("ePriority", priority);
+    text = NiGetViewerString_8("ePriority", priority);
     array->Add(text);
 }
 
@@ -372,14 +372,14 @@ struct CF4520Array
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize_3(unsigned int size);
-    void NiTArray_SetAt(unsigned int index, char* const& item);
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index, char* const& item);
     unsigned int Add(char* const& item)
     {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            NiTArray_SetSize_3(index + m_usGrowBy);
-        NiTArray_SetAt(index, item);
+            NiTArray_SetSize(index + m_usGrowBy);
+        NiTArray_SetAt_4(index, item);
         return index;
     }
 };
@@ -514,7 +514,7 @@ struct CAA010This
 #include <intrin.h>
 extern const char DAT_00e7a8dc[],DAT_00e7a8d0[];
 char* __cdecl FUN_00847dd0(const char*,float);
-char* __cdecl NiGetViewerString(const char*,bool);
+char* __cdecl NiGetViewerString_3(const char*,bool);
 struct Inner948 {
     virtual void Slot00();
     virtual void Slot04();
@@ -545,7 +545,7 @@ void CAA010This::hkBreakableConstraintCinfo_GetViewerStrings(CAA010Arr* array)
         array->SetAtGrow(array->m_usSize, value);
     }
     {
-        char* value = NiGetViewerString(DAT_00e7a8d0, m_pUserData ? ((Data948*)m_pUserData)->IsBroken() : false);
+        char* value = NiGetViewerString_3(DAT_00e7a8d0, m_pUserData ? ((Data948*)m_pUserData)->IsBroken() : false);
         array->SetAtGrow(array->m_usSize, value);
     }
     Inner948* inner = m_pUserData ? ((Data948*)m_pUserData)->inner : 0;
@@ -566,8 +566,8 @@ void CAA010This::hkBreakableConstraintCinfo_GetViewerStrings(CAA010Arr* array)
 // @f3 0x004a3380
 extern const char DAT_00dc3b84[], DAT_00dc3b70[];
 namespace f3m_004a3380 {
-char* __cdecl NiGetViewerString_3(const char* name);
-char* __cdecl NiGetViewerString_9(const char* name, unsigned int count);
+char* __cdecl FUN_00847b50(const char* name);
+char* __cdecl FUN_00847d80(const char* name, unsigned int count);
 
 struct CArr4a3380 {
     void* vtable;
@@ -576,13 +576,13 @@ struct CArr4a3380 {
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize_4(unsigned int size);
-    void NiTArray_SetAt_5(unsigned int index, char* const& item);
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index, char* const& item);
     unsigned int Add(char* const& item) {
         unsigned int index = m_usSize;
         if (index >= m_usMaxSize)
-            NiTArray_SetSize_4(index + m_usGrowBy);
-        NiTArray_SetAt_5(index, item);
+            NiTArray_SetSize(index + m_usGrowBy);
+        NiTArray_SetAt_4(index, item);
         return index;
     }
 };
@@ -597,9 +597,9 @@ struct Holder4a3380 {
 unsigned int Holder4a3380::GameSettingCollection_GetViewerStrings(CArr4a3380* pkArray)
 {
     unsigned int I;
-    pkArray->Add(NiGetViewerString_3(DAT_00dc3b84));
+    pkArray->Add(FUN_00847b50(DAT_00dc3b84));
     I = SettingCollectionMap_GetViewerStrings(pkArray);
-    pkArray->Add(NiGetViewerString_9(DAT_00dc3b70, I));
+    pkArray->Add(FUN_00847d80(DAT_00dc3b70, I));
     return I;
 }
 }   // namespace f3m_004a3380

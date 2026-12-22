@@ -209,13 +209,13 @@ struct NodePoolView
 };
 struct FUN_00b58570_Class
 {
-    void* __thiscall NiTPointerListBase_AddTail_2(void* source);
+    void* __thiscall NiTPointerListBase_AddTail(void* source);
 };
 // Allocates a node from the pool at this+8, links it after the current tail (this+4) or as the first node, and returns it.
 // @fnv 0x00b58570
 // pdb: NiTPointerListBase<NiTPointerAllocator<unsigned int>,NiAVObject *>::AddTail | Main.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: element
-void* __thiscall FUN_00b58570_Class::NiTPointerListBase_AddTail_2(void* source)
+void* __thiscall FUN_00b58570_Class::NiTPointerListBase_AddTail(void* source)
 {
     void* node = ((NodePoolView*)((char*)this + 8))->AddHead();
     *(void**)((char*)node + 8) = *(void**)source;
@@ -263,14 +263,14 @@ struct FUN_00b584e0_Class
     void* pHead;
     FUN_00b584e0_Node* pTail;
     unsigned int ItemUpdateArray;
-    FUN_00b584e0_Node* NiTPointerListBase_AddTail(void* pData);
+    FUN_00b584e0_Node* NiTPointerListBase_AddTail_2(void* pData);
 };
 
 // Allocates a 12-byte node, stores the value pointed to by pData, links it before pTail, and updates pHead/pTail and the count.
 // @fnv 0x00b584e0
 // pdb: NiTPointerListBase<DFALL<NiTListItem<TESObjectCELL *> >,TESObjectCELL *>::AddTail | TESObjectCELL.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: element
-FUN_00b584e0_Node* FUN_00b584e0_Class::NiTPointerListBase_AddTail(void* pData)
+FUN_00b584e0_Node* FUN_00b584e0_Class::NiTPointerListBase_AddTail_2(void* pData)
 {
     FUN_00b584e0_Node* pNewNode =
         static_cast<FUN_00b584e0_Node*>(reinterpret_cast<P03MM*>(&g_memoryManager)->Allocate(0xc));
@@ -2103,7 +2103,7 @@ template <class T> struct Values
     unsigned int unk00;
     T** values;
     unsigned int unk08, unk0c;
-    void NiTArray_SetAt(int, T**);
+    void NiTArray_SetAt_4(int, T**);
 };
 struct FUN_00ba3d30
 {
@@ -2120,7 +2120,7 @@ struct FUN_00b5a110 : FUN_00ba3d30
     FUN_00ba3a00 storageB4[2];
     virtual ~FUN_00b5a110();
 };
-// Destructor that deletes the item at index 2 and the params at indices 1 and 0, clearing each slot via NiTArray_SetAt.
+// Destructor that deletes the item at index 2 and the params at indices 1 and 0, clearing each slot via NiTArray_SetAt_4.
 // @fnv 0x00b5a110
 // pdb: ImageSpaceEffectDepthRadialBlur::~ImageSpaceEffectDepthRadialBlur | ImageSpaceEffectRadialBlur.obj | fnv360_0822_retail, objrun, medium
 FUN_00b5a110::~FUN_00b5a110()
@@ -2129,19 +2129,19 @@ FUN_00b5a110::~FUN_00b5a110()
     {
         delete items.values[2];
         FUN_00ba3a00* p = 0;
-        items.NiTArray_SetAt(2, &p);
+        items.NiTArray_SetAt_4(2, &p);
     }
     if (params.values[1])
     {
         delete params.values[1];
         Param* p = 0;
-        params.NiTArray_SetAt(1, &p);
+        params.NiTArray_SetAt_4(1, &p);
     }
     if (params.values[0])
     {
         delete params.values[0];
         Param* p = 0;
-        params.NiTArray_SetAt(0, &p);
+        params.NiTArray_SetAt_4(0, &p);
     }
 }
 
@@ -2357,7 +2357,7 @@ struct EffectArray480
     virtual void Method();
     void* data;
     unsigned short capacity, size, effectiveSize, growBy;
-    void NiTArray_SetSize_2(unsigned size);
+    void NiTArray_SetSize(unsigned size);
 };
 struct FUN_00ba4080
 {
@@ -2377,7 +2377,7 @@ struct FUN_00b5a410 : FUN_00ba4080
 // pdb: ImageSpaceEffectRadialBlur::ImageSpaceEffectRadialBlur | ImageSpaceEffectRadialBlur.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 FUN_00b5a410::FUN_00b5a410()
 {
-    array28.NiTArray_SetSize_2(2);
+    array28.NiTArray_SetSize(2);
     amount6c = 0.5f;
     amount70 = 0.5f;
 }
@@ -2396,7 +2396,7 @@ struct FUN_00b59c20 : FUN_00ba3d30
         Param** values;
         unsigned int unk08;
         unsigned int unk0c;
-        void __thiscall NiTArray_SetAt(int, Param* const&) throw();
+        void __thiscall NiTArray_SetAt_4(int, Param* const&) throw();
     } params;
     virtual ~FUN_00b59c20();
 };
@@ -2409,7 +2409,7 @@ __thiscall FUN_00b59c20::~FUN_00b59c20()
     if (params.values[0])
     {
         delete params.values[0];
-        params.NiTArray_SetAt(0, 0);
+        params.NiTArray_SetAt_4(0, 0);
     }
 }
 
@@ -2595,7 +2595,7 @@ struct List_b9fcc0
     TextureNode* head;
     TextureNode* tail;
     unsigned int count;
-    RefPtr_b9fcc0 NiTPointerListBase_Remove(const RefPtr_b9fcc0& value);
+    RefPtr_b9fcc0 NiTPointerListBase_Remove_2(const RefPtr_b9fcc0& value);
     TextureNode* Find(const RefPtr_b9fcc0& value)
     {
         TextureNode* pos = head;
@@ -2731,7 +2731,7 @@ struct TextureOwner
     int unk1E0;
 
     void RemoveLightFromNode(const RefPtr_b9fcc0& value, TextureNode** pos);
-    void ShadowSceneNode_RemoveQueuedLight(const RefPtr_b9fcc0& value);
+    void ShadowSceneNode_RemoveQueuedLight_2(const RefPtr_b9fcc0& value);
 };
 
 // If value.ptr->unk240 differs from unk1E0 adds value to m_c0 or m_b4, otherwise finds it there and calls RemoveLightFromNode; unkEC picks the list.
@@ -2753,15 +2753,15 @@ static __forceinline TextureNode* QFindTextureNode(List_b9fcc0& list, const RefP
 
 // pdb: ShadowSceneNode::RemoveQueuedLight | ShadowSceneNode.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apSSLight
-void TextureOwner::ShadowSceneNode_RemoveQueuedLight(const RefPtr_b9fcc0& value)
+void TextureOwner::ShadowSceneNode_RemoveQueuedLight_2(const RefPtr_b9fcc0& value)
 {
     TextureDesc* desc = value.ptr;
     if (desc->unk240 != unk1E0)
     {
         if (desc->unkEC)
-            m_c0.NiTPointerListBase_Remove(value);
+            m_c0.NiTPointerListBase_Remove_2(value);
         else
-            m_b4.NiTPointerListBase_Remove(value);
+            m_b4.NiTPointerListBase_Remove_2(value);
     }
     else
     {

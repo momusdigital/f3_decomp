@@ -39,7 +39,7 @@ void __cdecl FUN_0089e890(void*);
 extern void* DAT_00f75264;
 extern void* DAT_00f75260;
 extern char DAT_00e26d58;
-void __cdecl NiTNewInterface_Deallocate(void*);
+void __cdecl NiTNewInterface_Deallocate_2(void*);
 extern void* DAT_01068918;
 extern void* DAT_01068914;
 extern char DAT_00ea3374;
@@ -56,7 +56,7 @@ void FUN_00d98680()
 {
     void* p = DAT_00f75264;
     DAT_00f75260 = &DAT_00e26d58;
-    NiTNewInterface_Deallocate(p);
+    NiTNewInterface_Deallocate_2(p);
 }
 
 void FUN_00d99aa0()

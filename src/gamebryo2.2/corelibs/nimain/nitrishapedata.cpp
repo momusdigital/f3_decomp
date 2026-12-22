@@ -216,8 +216,8 @@ void Obj::NiPSysModifier_Destructor()
 
 extern const char* const g_011f5af4_arg1;
 char* __cdecl NiGetViewerString_2(const char*);
-char* __cdecl NiGetViewerString_7(const char*, unsigned int);
-char* __cdecl NiGetViewerString(const char*, void*);
+char* __cdecl NiGetViewerString_9(const char*, unsigned int);
+char* __cdecl NiGetViewerString_11(const char*, void*);
 
 struct StrArr
 {
@@ -258,8 +258,8 @@ void Obj::AppendTriListInfo(StrArr* pStrArr)
 {
     AppendTrianglesInfo(pStrArr);
     pStrArr->Add(NiGetViewerString_2(g_011f5af4_arg1));
-    pStrArr->Add(NiGetViewerString_7("m_uiTriListLength", len));
-    pStrArr->Add(NiGetViewerString("m_pusTriList", list));
+    pStrArr->Add(NiGetViewerString_9("m_uiTriListLength", len));
+    pStrArr->Add(NiGetViewerString_11("m_pusTriList", list));
 }
 
 struct NiAVObject;
@@ -665,7 +665,7 @@ class HolderArray
     unsigned short m_usUnknown0C;
     unsigned short m_usUnknown0E;
 
-    void __thiscall NiTArray_SetAt(unsigned int index, void*& value);
+    void __thiscall NiTArray_SetAt_4(unsigned int index, void*& value);
 
     virtual ~HolderArray();
 };
@@ -716,7 +716,7 @@ FUN_00ba3d30::~FUN_00ba3d30()
             void* element = ((void**)m_holder38.m_pData)[index];
             DAT_011f6238.MemoryManager_Deallocate(element);
             void* cleared = 0;
-            m_holder38.NiTArray_SetAt(index, cleared);
+            m_holder38.NiTArray_SetAt_4(index, cleared);
         }
     }
     m_holder48.Release();

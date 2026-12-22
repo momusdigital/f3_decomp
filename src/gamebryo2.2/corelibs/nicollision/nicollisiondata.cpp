@@ -1622,7 +1622,7 @@ struct NiPoint3b
 
 struct M_004b4500
 {
-    NiPoint3b NiMatrix3_OperatorMultiply_3(const NiPoint3* pkPoint);
+    NiPoint3b NiMatrix3_OperatorMultiply_2(const NiPoint3* pkPoint);
 };
 
 struct NiTransform : M_004b4500
@@ -1748,11 +1748,11 @@ void NiCollDataStandIn::UpdateCollision(NiAVObjectStandIn* pkObject)
             if (pkData)
             {
                 m_kWorldVelocity =
-                    pkData->m_kWorldVelocity + pkParent->m_kWorldSpaceTransform.NiMatrix3_OperatorMultiply_3((const NiPoint3*)&m_kLocalVelocity);
+                    pkData->m_kWorldVelocity + pkParent->m_kWorldSpaceTransform.NiMatrix3_OperatorMultiply_2((const NiPoint3*)&m_kLocalVelocity);
             }
             else
             {
-                m_kWorldVelocity = pkParent->m_kWorldSpaceTransform.NiMatrix3_OperatorMultiply_3((const NiPoint3*)&m_kLocalVelocity);
+                m_kWorldVelocity = pkParent->m_kWorldSpaceTransform.NiMatrix3_OperatorMultiply_2((const NiPoint3*)&m_kLocalVelocity);
             }
         }
         else

@@ -7,7 +7,7 @@
 // @f3 0x00925840
 namespace f3m_00925840 {
 
-extern "C" void __stdcall bhkRigidBody_GetRotation(void* dest);
+extern "C" void __stdcall bhkRigidBody_GetRotation_2(void* dest);
 
 struct __declspec(align(16)) Vec { float x, y, z, w; };
 
@@ -24,7 +24,7 @@ public:
 // pdb params: arRot
 void* C925840::FUN_00925840(void* arg) {
     Vec v;
-    bhkRigidBody_GetRotation(&v);
+    bhkRigidBody_GetRotation_2(&v);
     ((ArgDb610*)arg)->FUN_008db610(&v, (unsigned char*)this + 0x20);
     return arg;
 }
@@ -149,8 +149,8 @@ struct Target0092c520 {
     unsigned short unk0C;
     unsigned short unk0E;
 
-    void NiTArray_SetSize_4(int value);
-    void NiTArray_SetAt_5(unsigned short value, int* result);
+    void NiTArray_SetSize(int value);
+    void NiTArray_SetAt_4(unsigned short value, int* result);
 };
 
 struct __declspec(align(16)) Output0092c520 {
@@ -172,21 +172,21 @@ struct __declspec(align(16)) Output0092c520 {
 
 struct Owner0092c520 {
     void bhkUnaryAction_GetViewerStrings(Target0092c520* target);
-    void bhkOrientHingedBodyAction_CopyCinfo(Output0092c520* out);
+    void bhkOrientHingedBodyAction_CopyCinfo_2(Output0092c520* out);
     void bhkOrientHingedBodyAction_GetViewerStrings(Target0092c520* target);
 };
 
-int __cdecl NiGetViewerString_3(int value);
+int __cdecl FUN_00847b50(int value);
 
 void Owner0092c520::bhkOrientHingedBodyAction_GetViewerStrings(Target0092c520* target)
 {
     bhkUnaryAction_GetViewerStrings(target);
-    int result = NiGetViewerString_3(DAT_010f33e8);
+    int result = FUN_00847b50(DAT_010f33e8);
     unsigned int index = target->unk0A;
     if (index >= target->unk08) {
-        target->NiTArray_SetSize_4(target->unk0E + index);
+        target->NiTArray_SetSize(target->unk0E + index);
     }
-    target->NiTArray_SetAt_5(index, &result);
+    target->NiTArray_SetAt_4(index, &result);
 
     Output0092c520 out;
     out.unk30 = 0.5f;
@@ -201,7 +201,7 @@ void Owner0092c520::bhkOrientHingedBodyAction_GetViewerStrings(Target0092c520* t
     out.unk28 = 0.0f;
     out.unk24 = 0.0f;
     out.unk20 = 0.0f;
-    bhkOrientHingedBodyAction_CopyCinfo(&out);
+    bhkOrientHingedBodyAction_CopyCinfo_2(&out);
 }
 }   // namespace f3m_0092c520
 
@@ -221,7 +221,7 @@ struct __declspec(align(8)) View
     void* raw;
     Context* context;
     void FUN_0093d600(const View*, const char*);
-    void hkClassMemberAccessor_Constructor_2(void*, void*, const char*);
+    void hkClassMemberAccessor_Constructor_3(void*, void*, const char*);
     const bool* FUN_0093d640(bool*);
     void* FUN_0093d650();
     int* FUN_0093d6b0(int);
@@ -241,9 +241,9 @@ void __cdecl FUN_0093c340(const View* destination, const View* source)
     {
 
         void* destinationMeta = destinationFormat.FUN_0093d790()->FUN_0093d890();
-        bitWidth.hkClassMemberAccessor_Constructor_2(destinationFormat.FUN_0093d650(), destinationMeta, DAT_00e67078);
+        bitWidth.hkClassMemberAccessor_Constructor_3(destinationFormat.FUN_0093d650(), destinationMeta, DAT_00e67078);
         void* sourceMeta = sourceFormat.FUN_0093d790()->FUN_0093d890();
-        maxBitWidth.hkClassMemberAccessor_Constructor_2(sourceFormat.FUN_0093d650(), sourceMeta, DAT_00e3ff4c);
+        maxBitWidth.hkClassMemberAccessor_Constructor_3(sourceFormat.FUN_0093d650(), sourceMeta, DAT_00e3ff4c);
         if (*bitWidth.FUN_0093d640(&present) && *maxBitWidth.FUN_0093d640(&present))
         {
             signed char* width = bitWidth.hkClassMemberAccessor_asInt8(0);
@@ -251,12 +251,12 @@ void __cdecl FUN_0093c340(const View* destination, const View* source)
         }
 
         block.FUN_0093d600(source, DAT_00e3fef8);
-        preserved.hkClassMemberAccessor_Constructor_2(sourceFormat.FUN_0093d650(), sourceMeta, DAT_00e3ff40);
+        preserved.hkClassMemberAccessor_Constructor_3(sourceFormat.FUN_0093d650(), sourceMeta, DAT_00e3ff40);
         int width = *preserved.hkClassMemberAccessor_asInt8(0) * 4;
         int kept = *preserved.hkClassMemberAccessor_asInt8(0);
         int rest = *block.FUN_0093d6b0(0) - kept;
         int packed = (*maxBitWidth.hkClassMemberAccessor_asInt8(0) * rest + 7) / 8 + width;
-        offset.hkClassMemberAccessor_Constructor_2(sourceFormat.FUN_0093d650(), sourceMeta, DAT_00e38554);
+        offset.hkClassMemberAccessor_Constructor_3(sourceFormat.FUN_0093d650(), sourceMeta, DAT_00e38554);
         int multiplier = static_cast<const int*>(offset.FUN_0093d650())[1];
         *total.FUN_0093d6b0(0) = multiplier * packed;
     }
@@ -3121,7 +3121,7 @@ struct hkpLimitedHingeConstraintData : hkpConstraintData
     };
 
     // setInWorldSpace
-    void hkpLimitedHingeConstraintData_setInBodySpace(const hkTransform& bodyATransform, const hkTransform& bodyBTransform, const hkVector4& pivot,
+    void hkpLimitedHingeConstraintData_setInBodySpace_2(const hkTransform& bodyATransform, const hkTransform& bodyBTransform, const hkVector4& pivot,
                       const hkVector4& axisIn);
 
     Atoms m_atoms;
@@ -3129,7 +3129,7 @@ struct hkpLimitedHingeConstraintData : hkpConstraintData
 
 // pdb: hkpLimitedHingeConstraintData::setInBodySpace | hkpLimitedHingeConstraintData.obj | fnv360_0721_beta, objrun, medium
 // pdb params: pivotA, pivotB, axisA, axisB, axisAPerp, axisBPerp
-void hkpLimitedHingeConstraintData::hkpLimitedHingeConstraintData_setInBodySpace(const hkTransform& bodyATransform,
+void hkpLimitedHingeConstraintData::hkpLimitedHingeConstraintData_setInBodySpace_2(const hkTransform& bodyATransform,
                                                  const hkTransform& bodyBTransform, const hkVector4& pivot,
                                                  const hkVector4& axisIn)
 {
@@ -3256,7 +3256,7 @@ struct Target {
 struct Owner {
     int unk00;
     Target* m_target;
-    void hkConstraintCinfo_LoadBinary(Loader* loader, Block* block);
+    void hkConstraintCinfo_LoadBinary_2(Loader* loader, Block* block);
     void hkHingeConstraintCinfo_LoadBinary(Loader* loader, Block* block);
 };
 
@@ -3265,7 +3265,7 @@ void Owner::hkHingeConstraintCinfo_LoadBinary(Loader* loader, Block* block)
     Block local;
     if (block == 0) {
         block = &local;
-        hkConstraintCinfo_LoadBinary(loader, block);
+        hkConstraintCinfo_LoadBinary_2(loader, block);
     }
     Target* t = m_target;
 
@@ -5548,7 +5548,7 @@ namespace f3m_00931d40 {
 struct __declspec(align(16)) QVec4 {
     float x, y, z, w;
 };
-void hkAabbUtil_calcAabb(const float* pts, int count, int stride, QVec4* out)
+void hkAabbUtil_calcAabb_2(const float* pts, int count, int stride, QVec4* out)
 {
     QVec4 mn;
     mn.x = pts[0]; mn.y = pts[1]; mn.z = pts[2];

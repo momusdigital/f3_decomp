@@ -276,8 +276,8 @@ struct FUN_00a536d0_arr
     unsigned short m_usElementCount;
     unsigned short unk0c;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize_3(unsigned int newSize);
-    void NiTArray_SetAt(unsigned int index, void* item);
+    void NiTArray_SetSize(unsigned int newSize);
+    void NiTArray_SetAt_4(unsigned int index, void* item);
 };
 struct FUN_00a536d0_self
 {
@@ -288,7 +288,7 @@ struct FUN_00a536d0_self
     void FUN_00a3cbf0(FUN_00a536d0_arr* pArr);
 };
 void* NiGetViewerString_2(int value);
-void* NiGetViewerString_3(const char* fmt, unsigned int value);
+void* NiGetViewerString_5(const char* fmt, unsigned int value);
 void* FUN_00a7d5a0(const char* fmt, void* value);
 extern int DAT_011f404c;
 struct FUN_00a536d0_cls

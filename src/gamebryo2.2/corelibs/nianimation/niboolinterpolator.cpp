@@ -401,8 +401,8 @@ struct FUN_00a536d0_arr
     unsigned short m_usElementCount;
     unsigned short unk0c;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize_3(unsigned int newSize);
-    void NiTArray_SetAt(unsigned int index, void* item);
+    void NiTArray_SetSize(unsigned int newSize);
+    void NiTArray_SetAt_4(unsigned int index, void* item);
 };
 
 struct FUN_00a536d0_self
@@ -415,8 +415,8 @@ struct FUN_00a536d0_self
 };
 
 void* NiGetViewerString_2(int value);
-void* NiGetViewerString_3(const char* fmt, unsigned int value);
-void* NiGetViewerString(const char* fmt, void* value);
+void* NiGetViewerString_5(const char* fmt, unsigned int value);
+void* NiGetViewerString_11(const char* fmt, void* value);
 extern int DAT_011f404c;
 
 struct FUN_00a536d0_cls
@@ -438,26 +438,26 @@ void FUN_00a536d0_cls::NiBoolInterpolator_GetViewerStrings(FUN_00a536d0_arr* pAr
     idx = pArr->m_usElementCount;
     if (idx >= pArr->m_usCapacity)
     {
-        pArr->NiTArray_SetSize_3(idx + pArr->m_usGrowBy);
+        pArr->NiTArray_SetSize(idx + pArr->m_usGrowBy);
     }
-    pArr->NiTArray_SetAt(idx, &v);
+    pArr->NiTArray_SetAt_4(idx, &v);
 
-    v = NiGetViewerString_3("m_bBoolValue", self->m_bBoolValue);
+    v = NiGetViewerString_5("m_bBoolValue", self->m_bBoolValue);
     idx = pArr->m_usElementCount;
     if (idx >= pArr->m_usCapacity)
     {
-        pArr->NiTArray_SetSize_3(idx + pArr->m_usGrowBy);
+        pArr->NiTArray_SetSize(idx + pArr->m_usGrowBy);
     }
-    pArr->NiTArray_SetAt(idx, &v);
+    pArr->NiTArray_SetAt_4(idx, &v);
 
     void* pBoolData = self->m_spBoolData;
-    v = NiGetViewerString("m_spBoolData", pBoolData);
+    v = NiGetViewerString_11("m_spBoolData", pBoolData);
     idx = pArr->m_usElementCount;
     if (idx >= pArr->m_usCapacity)
     {
-        pArr->NiTArray_SetSize_3(idx + pArr->m_usGrowBy);
+        pArr->NiTArray_SetSize(idx + pArr->m_usGrowBy);
     }
-    pArr->NiTArray_SetAt(idx, &v);
+    pArr->NiTArray_SetAt_4(idx, &v);
 }
 
 // Based on unverified previous work by another contributor (2026-10-22).

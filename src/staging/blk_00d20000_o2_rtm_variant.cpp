@@ -14,8 +14,8 @@ void FUN_00d3d8c0();
 void hkpIterativeLinearCastAgent_staticLinearCast();
 void __cdecl CreateTargetAgent(void);
 void __cdecl QueryD3DCollector(void);
-void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_3(void);
-void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_5(void);
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_8(void);
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_6(void);
 struct CollisionAgentFunctionTable {
     void* a;
     void* b;
@@ -159,8 +159,8 @@ void FUN_00d3d8c0();
 void hkpIterativeLinearCastAgent_staticLinearCast();
 void CreateTargetAgent();
 void QueryD3DCollector();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints_3();
-void hkpSymmetricAgentLinearCast_staticLinearCast_5();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_8();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 struct AgentFuncsD3D {
     AgentFuncsD3D() : m_bA(false), m_bB(false) {}
 
@@ -184,8 +184,8 @@ static void InitFuncsA(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateTargetAgent;
     pkFuncs->m_pfnB = QueryD3DCollector;
-    pkFuncs->m_pfnC = hkpSymmetricAgentLinearCast_staticGetClosestPoints_3;
-    pkFuncs->m_pfnD = hkpSymmetricAgentLinearCast_staticLinearCast_5;
+    pkFuncs->m_pfnC = hkpSymmetricAgentLinearCast_staticGetClosestPoints_8;
+    pkFuncs->m_pfnD = hkpSymmetricAgentLinearCast_staticLinearCast_6;
     pkFuncs->m_bA = true;
     pkFuncs->m_bB = false;
 }
@@ -214,8 +214,8 @@ void FUN_00d3d8c0();
 void hkpIterativeLinearCastAgent_staticLinearCast();
 void CreateTargetAgent();
 void QueryD3DCollector();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints_3();
-void hkpSymmetricAgentLinearCast_staticLinearCast_5();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_8();
+void hkpSymmetricAgentLinearCast_staticLinearCast_6();
 struct D390Callback {
     virtual void method00();
     virtual void method04();
@@ -756,7 +756,7 @@ struct hkpCdBodyPairCollector {
 };
 template<class Agent> class hkpSymmetricAgent : public Agent {
 public:
-    void hkpSymmetricAgentLinearCast_getPenetrations_4(const hkpCdBody&, const hkpCdBody&,
+    void hkpSymmetricAgentLinearCast_getPenetrations_5(const hkpCdBody&, const hkpCdBody&,
                      const CollisionAgentContext&, hkpCdBodyPairCollector&);
 };
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

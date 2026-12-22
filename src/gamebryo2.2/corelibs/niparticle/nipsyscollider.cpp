@@ -82,11 +82,11 @@ struct StrArr
 };
 
 void __stdcall AppendCameraPathEntries(StrArr* arr);
-char* __cdecl NiGetViewerString_4(char const* value);
-char* __cdecl NiGetViewerString_2(char const* value, bool flag);
-char* __cdecl NiGetViewerString_8(char const* value, float number);
-char* __cdecl NiGetViewerString(char const* value, void* object);
-char* __cdecl FUN_00a7d5e0(char const* value, char const* name);
+char* __cdecl _FUN_00a7d330(char const* value);
+char* __cdecl NiGetViewerString_3(char const* value, bool flag);
+char* __cdecl NiGetViewerString_10(char const* value, float number);
+char* __cdecl NiGetViewerString_11(char const* value, void* object);
+char* __cdecl NiGetViewerString_12(char const* value, char const* name);
 
 extern const char g_011d1f8c_arg1[];
 
@@ -185,28 +185,28 @@ void FUN_00c329c0_object::AppendProperties(StrArr* arr)
 
     AppendCameraPathEntries(arr);
 
-    value = NiGetViewerString_4((char const*)DAT_0126b708);
+    value = _FUN_00a7d330((char const*)DAT_0126b708);
     index = arr->size;
     capacity = arr->capacity;
     if (index >= capacity)
         arr->SetSize(arr->growth + index);
     arr->SetAt(index, value);
 
-    value = NiGetViewerString_8("Bounce", this->bounce);
+    value = NiGetViewerString_10("Bounce", this->bounce);
     index = arr->size;
     capacity = arr->capacity;
     if (index >= capacity)
         arr->SetSize(arr->growth + index);
     arr->SetAt(index, value);
 
-    value = NiGetViewerString_2("Spawn on Collide", this->spawnOnCollide);
+    value = NiGetViewerString_3("Spawn on Collide", this->spawnOnCollide);
     index = arr->size;
     capacity = arr->capacity;
     if (index >= capacity)
         arr->SetSize(arr->growth + index);
     arr->SetAt(index, value);
 
-    value = NiGetViewerString_2("Die on Collide", this->dieOnCollide);
+    value = NiGetViewerString_3("Die on Collide", this->dieOnCollide);
     index = arr->size;
     capacity = arr->capacity;
     if (index >= capacity)
@@ -215,7 +215,7 @@ void FUN_00c329c0_object::AppendProperties(StrArr* arr)
 
     {
         const char* name = this->spawn ? this->spawn->name : g_011d1f8c_arg1;
-        value = FUN_00a7d5e0("Spawn Modifier", name);
+        value = NiGetViewerString_12("Spawn Modifier", name);
     }
     index = arr->size;
     capacity = arr->capacity;
@@ -223,7 +223,7 @@ void FUN_00c329c0_object::AppendProperties(StrArr* arr)
         arr->SetSize(arr->growth + index);
     arr->SetAt(index, value);
 
-    value = NiGetViewerString("Manager", this->manager);
+    value = NiGetViewerString_11("Manager", this->manager);
     index = arr->size;
     capacity = arr->capacity;
     if (index >= capacity)

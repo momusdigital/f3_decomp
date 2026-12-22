@@ -1363,8 +1363,8 @@ struct S_00ea0730_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 // Formats name as "name = CAPSULE_BV", grows the array if needed, and appends the buffer pointer to arr.
 // @fnv 0x00ea0730
@@ -1377,8 +1377,8 @@ void __stdcall AddCapsuleBV(const char* name, S_00ea0730_Arr* arr)
     FUN_00a305b0(buf, n, "%s = CAPSULE_BV", name);
     unsigned int i = arr->esize;
     if (i >= arr->size)
-        arr->NiTArray_SetSize_3(i + arr->growBy);
-    arr->NiTArray_SetAt(i, buf);
+        arr->NiTArray_SetSize(i + arr->growBy);
+    arr->NiTArray_SetAt_4(i, buf);
 }
 
 namespace fnv_00e9fdc0 {

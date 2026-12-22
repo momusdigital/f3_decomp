@@ -447,7 +447,7 @@ void CopyRecord5C::NavMeshGrid_CopyTo(CopyRecord5C* destination)
 namespace f3m_005c13b0 {
 struct Entry { int unk00; int unk04; int unk08; int unk0C; };
 struct Foo { int unk00; };
-struct Ref { Foo* p; Ref(); ~Ref(); void NiPointer_OperatorAssign_4(Foo* f); };
+struct Ref { Foo* p; Ref(); ~Ref(); void NiPointer_OperatorAssign_9(Foo* f); };
 struct Self;
 struct Ctx {
     int unk00;
@@ -560,7 +560,7 @@ bool Self::NavMesh_RemoveObstacle(unsigned idx, void* arg)
             if (x->unk08 == 1) {
                 c.NavMeshObstacleCutter_UndoNavMeshFromObstacleUndoData(this, x, arg);
                 if (i > idx) {
-                    arr[n].NiPointer_OperatorAssign_4((Foo*)((char*)At(i) + 0xc));
+                    arr[n].NiPointer_OperatorAssign_9((Foo*)((char*)At(i) + 0xc));
                     n++;
                 }
             }
@@ -846,7 +846,7 @@ void FUN_005d0e70_Obj::FUN_005d0e70()
 // @f3 0x005c1270
 namespace f3m_005c1270 {
 // pdb: NiTMap<Actor *,__int64>::NewItem | CombatManager.obj | fnv360_0822_retail, vtable, medium
-void* NiTMap_NewItem()
+void* NiTMap_NewItem_6()
 {
     return DAT_01090a78.MemoryManager_Allocate(0x10);
 }
@@ -1825,11 +1825,11 @@ struct Cls_005d03f0 {
     void* unk04;
     int unk08;
     int unk0c;
-    void* FUN_005d03f0(int flags);
+    void* BSSimpleArray_ScalarDeletingDestructor_39(int flags);
 };
 
 // pdb: BSSimpleArray<NavMeshSearchNode,1024>::`scalar deleting destructor' | NavMeshSearchMaxCost.obj | fnv360_0822_retail, vtable, medium
-void* Cls_005d03f0::FUN_005d03f0(int flags)
+void* Cls_005d03f0::BSSimpleArray_ScalarDeletingDestructor_39(int flags)
 {
     unk00 = 0xe011dc;
     void* p = unk04;
@@ -1873,7 +1873,7 @@ extern Allocator _g_memoryManager;
 
 // pdb: BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::_Allocate | NavMeshBounds.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* __stdcall BSSimpleArray__Allocate(unsigned int count)
+void* __stdcall BSSimpleArray__Allocate_6(unsigned int count)
 {
     return _g_memoryManager.Allocate(count * 6);
 }
@@ -1981,10 +1981,10 @@ struct FUN_005cc6a0_cls {
     void* unk04;
     int unk08;
     int unk0c;
-    void BSSimpleArray_Destructor_7();
+    void BSSimpleArray_Destructor_34();
 };
 
-void FUN_005cc6a0_cls::BSSimpleArray_Destructor_7() {
+void FUN_005cc6a0_cls::BSSimpleArray_Destructor_34() {
     void* p = this->unk04;
     this->unk00 = (void*)0xe01090;
     if (p) {
@@ -2116,12 +2116,12 @@ bool __cdecl NavMeshMath_Get2DBaryCentricCoord(const float* apVertexA, const flo
 }   // namespace f3m_005dcac0
 
 // @f3 0x005dfe40
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern int DAT_00e01a9c;
 namespace f3m_005dfe40 {
 extern void (__stdcall *DAT_00e01aa4)(void*);
-struct Buffer5d { int* unk00; void* unk04; int unk08; int unk0C; void FUN_005dfe40(); };
-void Buffer5d::FUN_005dfe40(){unk00=&DAT_00e01a9c; if(unk04){DAT_00e01aa4(unk04); unk04=0; unk0C=0; unk08=0;}}
+struct Buffer5d { int* unk00; void* unk04; int unk08; int unk0C; void BSSimpleArray_Destructor_42(); };
+void Buffer5d::BSSimpleArray_Destructor_42(){unk00=&DAT_00e01a9c; if(unk04){DAT_00e01aa4(unk04); unk04=0; unk0C=0; unk08=0;}}
 
 }   // namespace f3m_005dfe40
 
@@ -2153,10 +2153,10 @@ struct CodexArrayCleanup {
     ~CodexArrayCleanup() { object->~CodexArrayBase(); }
 };
 struct CodexArrayDerived : CodexArrayBase {
-    void BSScrapArray_Destructor();
+    void BSScrapArray_Destructor_2();
 };
 // pdb: BSScrapArray<AStarNode<NavMeshPOVSearchNode,NavMeshPOVSearchLink> *,1024>::~BSScrapArray<AStarNode<NavMeshPOVSearchNode,NavMeshPOVSearchLink> *,1024> | NavMeshPOVSearch.obj | fnv360_0822_debug, call_seq, medium
-void CodexArrayDerived::BSScrapArray_Destructor() {
+void CodexArrayDerived::BSScrapArray_Destructor_2() {
     CodexArrayCleanup cleanup(this);
     if (data) {
         DAT_00e00f04(data);
@@ -2181,8 +2181,8 @@ int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int
 extern void* DAT_00e012d0[];
 namespace f3m_005d39d0 {
 extern void (__stdcall *DAT_00e012d8)(void*);
-struct SimplePOVArray5D { void** vtable; void* buffer; unsigned size; unsigned capacity; void BSSimpleArray_Destructor_9(); };
-void SimplePOVArray5D::BSSimpleArray_Destructor_9() {
+struct SimplePOVArray5D { void** vtable; void* buffer; unsigned size; unsigned capacity; void BSSimpleArray_Destructor_36(); };
+void SimplePOVArray5D::BSSimpleArray_Destructor_36() {
  vtable=DAT_00e012d0;
  if(buffer) { DAT_00e012d8(buffer); buffer=0; capacity=0; size=0; }
 }
@@ -2305,8 +2305,8 @@ namespace f3m_005c6180 {
 struct Point5c6180 { int x,y,z; };
 struct Edge5c6180 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; void FUN_005c4570(Edge5c6180*); };
 struct Node5c6180 { int unk00; int unk04; Point5c6180 position; Edge5c6180 edge; Node5c6180* next; };
-struct Points5c6180 { int unk00; Point5c6180* data; void BSSimpleArray_SetSize_2(unsigned,bool); __forceinline Point5c6180* At(int i) { return &data[i]; } };
-struct Edges5c6180 { int unk00; Edge5c6180* data; void BSSimpleArray_SetSize_6(unsigned,bool); __forceinline Edge5c6180* At(int i) { return &data[i]; } };
+struct Points5c6180 { int unk00; Point5c6180* data; void BSSimpleArray_SetSize_6(unsigned,bool); __forceinline Point5c6180* At(int i) { return &data[i]; } };
+struct Edges5c6180 { int unk00; Edge5c6180* data; void BSSimpleArray_SetSize_13(unsigned,bool); __forceinline Edge5c6180* At(int i) { return &data[i]; } };
 struct Owner5c6180 { bool AStarSearch_GetPathToNode(Node5c6180*,Points5c6180*,Edges5c6180*); };
 // pdb: AStarSearch<PathSmootherPOVNode,PathSmootherPOVLink>::GetPathToNode | PathSmootherPOV.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apFinalNode, apReturnArray, apReturnLinkArray
@@ -2314,7 +2314,7 @@ bool Owner5c6180::AStarSearch_GetPathToNode(Node5c6180* node,Points5c6180* point
  if(!node) return false;
  int count=0; Node5c6180* p=node;
  do { ++count; p=p->next; } while(p);
- points->BSSimpleArray_SetSize_2(count,true); edges->BSSimpleArray_SetSize_6(count-1,true);
+ points->BSSimpleArray_SetSize_6(count,true); edges->BSSimpleArray_SetSize_13(count-1,true);
  int i=count-1; do { *points->At(i)=node->position; if(i>0) edges->At(i-1)->FUN_005c4570(&node->edge); node=node->next; --i; } while(node);
  return true;
 }
@@ -2328,10 +2328,10 @@ namespace Allocation1490
     struct Heap { void* MemoryManager_Allocate(unsigned int); };
     extern Heap DAT_01090a78;
 }
-struct Allocator1490 { void* BSSimpleArray__Allocate_2(unsigned int); };
+struct Allocator1490 { void* BSSimpleArray__Allocate_7(unsigned int); };
 // pdb: BSSimpleArray<SandBoxChoiceListItem,1024>::_Allocate | SandBoxPackage.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* Allocator1490::BSSimpleArray__Allocate_2(unsigned int count)
+void* Allocator1490::BSSimpleArray__Allocate_7(unsigned int count)
 {
     return Allocation1490::DAT_01090a78.MemoryManager_Allocate(count*16);
 }
@@ -2342,10 +2342,10 @@ namespace Allocation1491
     struct Heap { void* MemoryManager_Allocate(unsigned int); };
     extern Heap DAT_01090a78;
 }
-struct Allocator1491 { void* BSSimpleArray__Allocate_3(unsigned int); };
+struct Allocator1491 { void* BSSimpleArray__Allocate_9(unsigned int); };
 // pdb: BSSimpleArray<BGSDistantTreeBlock::InstanceData,1024>::_Allocate | BGSDistantTreeBlock.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* Allocator1491::BSSimpleArray__Allocate_3(unsigned int count)
+void* Allocator1491::BSSimpleArray__Allocate_9(unsigned int count)
 {
     return Allocation1491::DAT_01090a78.MemoryManager_Allocate(count*32);
 }
@@ -2377,11 +2377,11 @@ struct Array5D
     unsigned int size;
     unsigned int capacity;
 
-    void* FUN_005dbd60(int flag);
+    void* BSSimpleArray_ScalarDeletingDestructor_47(int flag);
 };
 
 // pdb: BSSimpleArray<AStarNode<NavMeshInfo const *,TESObjectREFR *> *,1024>::`scalar deleting destructor' | NavMeshInfoSearch.obj | fnv360_0822_retail, vtable, medium
-void* Array5D::FUN_005dbd60(int flag)
+void* Array5D::BSSimpleArray_ScalarDeletingDestructor_47(int flag)
 {
     vtable = &DAT_00e01a0c;
     if (items)
@@ -2439,7 +2439,7 @@ Owner5ceb* Owner5ceb::NavMeshSearchHide_Constructor(){FUN_005cc480();unk00=&DAT_
 // @f3 0x005c8720
 namespace f3m_005c8720 {
 struct Options5C87 { float value; bool b4; bool b5; bool b6; bool b7; bool b8; Options5C87() { value=0; b4=false; b5=false; b6=false; b7=false; b8=false; } };
-struct Member9C5C87 { void NiTArray_RemoveAll(); };
+struct Member9C5C87 { void NiTArray_RemoveAll_2(); };
 struct Manager5C87 { int unk00;
  int unk04;
  int unk08;
@@ -2610,7 +2610,7 @@ struct Manager5C87 { int unk00;
  int unk1FC;
  // pdb: NavMeshRender::SetDraw | NavMeshRender.obj | fnv360_0822_retail, call_gap, low
  // pdb params: abDraw
- Member2005C87 member; bool enabled; void FUN_005c8720(bool); }; void Owner5C87::FUN_005c8720(bool state) { if(state) { DAT_01074598->FUN_008268a0(); Options5C87 options; DAT_01074598->FUN_008264c0(&options); } else { DAT_01074598->member.NiTArray_RemoveAll(); DAT_01074598->FUN_008268a0(); Options5C87 options; DAT_01074598->FUN_008264c0(&options); member.FUN_006bd950(); } enabled=state; }
+ Member2005C87 member; bool enabled; void FUN_005c8720(bool); }; void Owner5C87::FUN_005c8720(bool state) { if(state) { DAT_01074598->FUN_008268a0(); Options5C87 options; DAT_01074598->FUN_008264c0(&options); } else { DAT_01074598->member.NiTArray_RemoveAll_2(); DAT_01074598->FUN_008268a0(); Options5C87 options; DAT_01074598->FUN_008264c0(&options); member.FUN_006bd950(); } enabled=state; }
 
 }   // namespace f3m_005c8720
 
@@ -2621,10 +2621,10 @@ extern void (__stdcall *DAT_00e012ec)(void*);
 struct Heap5d3b60 { void MemoryManager_Deallocate(void*); };
 struct Cleanup5d3b60 {
  void* unk00; void* unk04; int unk08; int unk0C;
- Cleanup5d3b60* FUN_005d3b60(unsigned);
+ Cleanup5d3b60* BSSimpleArray_ScalarDeletingDestructor_43(unsigned);
 };
 // pdb: BSSimpleArray<PathSmootherPOVLink,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-Cleanup5d3b60* Cleanup5d3b60::FUN_005d3b60(unsigned flags) {
+Cleanup5d3b60* Cleanup5d3b60::BSSimpleArray_ScalarDeletingDestructor_43(unsigned flags) {
  unk00=&DAT_00e012e4;
  if(unk04) { DAT_00e012ec(unk04); unk04=0; unk0C=0; unk08=0; }
  if(flags&1) ((Heap5d3b60*)&DAT_01090a78)->MemoryManager_Deallocate(this);
@@ -2636,8 +2636,8 @@ Cleanup5d3b60* Cleanup5d3b60::FUN_005d3b60(unsigned flags) {
 // name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005c56a0 {
 extern int DAT_00e00e44;extern void (__stdcall *DAT_00e00e4c)(void*);
-struct Buffer5c56 {int* unk00;void* unk04;int unk08,unk0C;void BSSimpleArray_Destructor();};
-void Buffer5c56::BSSimpleArray_Destructor(){unk00=&DAT_00e00e44;if(unk04){DAT_00e00e4c(unk04);unk04=0;unk0C=0;unk08=0;}}
+struct Buffer5c56 {int* unk00;void* unk04;int unk08,unk0C;void BSSimpleArray_Destructor_27();};
+void Buffer5c56::BSSimpleArray_Destructor_27(){unk00=&DAT_00e00e44;if(unk04){DAT_00e00e4c(unk04);unk04=0;unk0C=0;unk08=0;}}
 }   // namespace f3m_005c56a0
 
 // @f3 0x005cc0b0
@@ -2710,7 +2710,7 @@ struct BSSimpleArrayActor
 struct S5460 : public BSSimpleArrayActor
 {
     void FUN_005b8620(unsigned int, unsigned int);
-    void BSSimpleArray_SetSize_3(unsigned int, bool);
+    void BSSimpleArray_SetSize_10(unsigned int, bool);
 };
 
 struct FUN_005c44c0_shell
@@ -2721,7 +2721,7 @@ struct FUN_005c44c0_shell
 // @fnv 0x006949d0
 // pdb: BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024>::SetSize | NavMeshPOVSearch.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: aiNewSize, abFreeMemory
-void S5460::BSSimpleArray_SetSize_3(unsigned int uiNewSize, bool bShrinkCapacity)
+void S5460::BSSimpleArray_SetSize_10(unsigned int uiNewSize, bool bShrinkCapacity)
 {
     if (uiNewSize == 0)
     {
@@ -2784,11 +2784,11 @@ struct FUN_005d3bb0_Obj {
 };
 
 struct FUN_005d3bb0_Class {
-    unsigned int* FUN_005d3bb0(unsigned char flag);
+    unsigned int* BSSimpleArray_ScalarDeletingDestructor_44(unsigned char flag);
 };
 
 // pdb: BSSimpleArray<PathSmootherPOVSearch::PathEdgeVert,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-unsigned int* __thiscall FUN_005d3bb0_Class::FUN_005d3bb0(unsigned char flag) {
+unsigned int* __thiscall FUN_005d3bb0_Class::BSSimpleArray_ScalarDeletingDestructor_44(unsigned char flag) {
     FUN_005d3bb0_Obj* self = reinterpret_cast<FUN_005d3bb0_Obj*>(this);
     self->unk00 = 0xe012f8;
     if (self->unk04) {
@@ -2810,10 +2810,10 @@ namespace f3m_005c4fa0 {
 namespace Realloc4FA0 {
 struct Array;
 struct Table { void* unk00; void* (__thiscall *Allocate)(Array*,unsigned); void (__thiscall *Free)(Array*,void*); void* (__thiscall *Reallocate)(Array*,void*,unsigned); };
-struct Array { Table* table; void* data; unsigned size; unsigned capacity; void BSSimpleArray__MoveItems_3(void*,void*,unsigned); void FUN_005c4fa0(unsigned,unsigned); };
+struct Array { Table* table; void* data; unsigned size; unsigned capacity; void BSSimpleArray__MoveItems_5(void*,void*,unsigned); void FUN_005c4fa0(unsigned,unsigned); };
 // pdb: BSSimpleArray<PathingNode,1024>::_ReallocateBuffer | NavMeshPOVSearch.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: aiNewSize, aiCopyCount
-void Array::FUN_005c4fa0(unsigned newCapacity,unsigned copyCount) { if(data) { if(copyCount==capacity) { data=table->Reallocate(this,data,newCapacity); return; } void* buffer=table->Allocate(this,newCapacity); BSSimpleArray__MoveItems_3(buffer,data,copyCount); table->Free(this,data); data=buffer; } else { void* buffer=table->Allocate(this,newCapacity); capacity=newCapacity; data=buffer; } }
+void Array::FUN_005c4fa0(unsigned newCapacity,unsigned copyCount) { if(data) { if(copyCount==capacity) { data=table->Reallocate(this,data,newCapacity); return; } void* buffer=table->Allocate(this,newCapacity); BSSimpleArray__MoveItems_5(buffer,data,copyCount); table->Free(this,data); data=buffer; } else { void* buffer=table->Allocate(this,newCapacity); capacity=newCapacity; data=buffer; } }
 }
 }   // namespace f3m_005c4fa0
 
@@ -2859,13 +2859,13 @@ void Owner5c3620::FUN_005c3620() {
 }   // namespace f3m_005c3620
 
 // @f3 0x005d3a00
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace match5d3a00 {
 struct Owner5d3a00;
 extern void* DAT_00e012e4;
 extern void (__thiscall *DAT_00e012ec)(Owner5d3a00*,void*);
-struct Owner5d3a00 {void* vtable;void* data;unsigned count,capacity;void FUN_005d3a00();};
-void Owner5d3a00::FUN_005d3a00() {
+struct Owner5d3a00 {void* vtable;void* data;unsigned count,capacity;void BSSimpleArray_Destructor_37();};
+void Owner5d3a00::BSSimpleArray_Destructor_37() {
  vtable=&DAT_00e012e4;
  if(data) {DAT_00e012ec(this,data);data=0;capacity=0;count=0;}
 }
@@ -2976,11 +2976,11 @@ namespace f3m_005ccbc0 {
 struct RecordCBC0 { int a,b,c,d,e; };
 struct EdgeCBC0 { int a,b,c; };
 struct NodeCBC0 { int unk00; int unk04; RecordCBC0 record; EdgeCBC0 edge; NodeCBC0* next; };
-struct RecordsCBC0 { void* table; RecordCBC0* data; void BSSimpleArray_SetSize_5(unsigned,bool); };
-struct EdgesCBC0 { void* table; EdgeCBC0* data; void BSSimpleArray_SetSize_2(unsigned,bool); };
+struct RecordsCBC0 { void* table; RecordCBC0* data; void BSSimpleArray_SetSize_12(unsigned,bool); };
+struct EdgesCBC0 { void* table; EdgeCBC0* data; void BSSimpleArray_SetSize_6(unsigned,bool); };
 // pdb: AStarSearch<NavMeshSearchNode,NavMeshSearchLink>::Search | NavMeshSearch.obj | fnv360_0721_beta, call_gap, low
 // pdb params: apReturnArray, apReturnLinkArray, abReturnBestPathIfFailed
-bool __stdcall FUN_005ccbc0(NodeCBC0* node,RecordsCBC0* records,EdgesCBC0* edges) { if(!node) return false; void* first=node; unsigned count=0; for(NodeCBC0* p=node;p;p=p->next) ++count; records->BSSimpleArray_SetSize_5(count,true); edges->BSSimpleArray_SetSize_2(count-1,true); int index=count-1; for(NodeCBC0* current=(NodeCBC0*)first;current;current=current->next,--index) { records->data[index]=current->record; if(index>0) edges->data[index-1]=current->edge; } return true; }
+bool __stdcall FUN_005ccbc0(NodeCBC0* node,RecordsCBC0* records,EdgesCBC0* edges) { if(!node) return false; void* first=node; unsigned count=0; for(NodeCBC0* p=node;p;p=p->next) ++count; records->BSSimpleArray_SetSize_12(count,true); edges->BSSimpleArray_SetSize_6(count-1,true); int index=count-1; for(NodeCBC0* current=(NodeCBC0*)first;current;current=current->next,--index) { records->data[index]=current->record; if(index>0) edges->data[index-1]=current->edge; } return true; }
 }   // namespace f3m_005ccbc0
 
 // @f3 0x005d96e0
@@ -3017,7 +3017,7 @@ struct Record44F0 { int unk00; int unk04; int unk08; int unk0C; int unk10; int u
 extern void* __cdecl FUN_00c01530(void*,const void*,unsigned);
 // pdb: BSSimpleArray<PathingNode,1024>::_MoveItems | NavMeshPOVSearch.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apDestAddr, apSrcAddr, aiCount
-void __stdcall BSSimpleArray__MoveItems_3(Record44F0* target,const Record44F0* source,unsigned count) { if(count>0) { if(target<source) { for(unsigned i=0;i<count;++i) FUN_00c01530(target+i,source+i,sizeof(Record44F0)); } else if(target>source) { for(int i=count-1;i>=0;--i) FUN_00c01530(target+i,source+i,sizeof(Record44F0)); } } }
+void __stdcall BSSimpleArray__MoveItems_5(Record44F0* target,const Record44F0* source,unsigned count) { if(count>0) { if(target<source) { for(unsigned i=0;i<count;++i) FUN_00c01530(target+i,source+i,sizeof(Record44F0)); } else if(target>source) { for(int i=count-1;i>=0;--i) FUN_00c01530(target+i,source+i,sizeof(Record44F0)); } } }
 }   // namespace f3m_005c44f0
 
 // @f3 0x005cc130
@@ -3079,10 +3079,10 @@ void Owner5D::FUN_005d4bb0() {
 }   // namespace f3m_005d4bb0
 
 // @f3 0x005dbd30
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005dbd30 {
-extern int DAT_00e01a0c;extern void (__stdcall *DAT_00e01a14)(void*);struct Buffer5dbd {int* unk00;void* unk04;int unk08,unk0C;void FUN_005dbd30();};
-void Buffer5dbd::FUN_005dbd30(){unk00=&DAT_00e01a0c;if(unk04){DAT_00e01a14(unk04);unk04=0;unk0C=0;unk08=0;}}
+extern int DAT_00e01a0c;extern void (__stdcall *DAT_00e01a14)(void*);struct Buffer5dbd {int* unk00;void* unk04;int unk08,unk0C;void BSSimpleArray_Destructor_41();};
+void Buffer5dbd::BSSimpleArray_Destructor_41(){unk00=&DAT_00e01a0c;if(unk04){DAT_00e01a14(unk04);unk04=0;unk0C=0;unk08=0;}}
 }   // namespace f3m_005dbd30
 
 // @f3 0x005d8770
@@ -3201,14 +3201,14 @@ unsigned int Owner5c1190::FUN_005c1190(unsigned short index,Output5c1190* out) {
 
 // @f3 0x005c3540
 namespace f3m_005c3540 {
-struct PartC5c3540 { int unk00; int unk04; int unk08; int unk0C; void BSSimpleArray_CopyTo_2(PartC5c3540*); };
+struct PartC5c3540 { int unk00; int unk04; int unk08; int unk0C; void BSSimpleArray_CopyTo_7(PartC5c3540*); };
 struct PartB5c3540 { void BSSimpleArray_CopyTo(PartB5c3540*); };
 struct Owner5c3540 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; PartC5c3540 partC; PartB5c3540 partB; void FUN_005c3540(Owner5c3540*); };
 // pdb: NavMeshBounds::CopyTo | NavMeshBounds.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apDestBounds
 void Owner5c3540::FUN_005c3540(Owner5c3540* dest) {
  dest->unk00=unk00; dest->unk04=unk04; dest->unk08=unk08; dest->unk0C=unk0C; dest->unk10=unk10; dest->unk14=unk14;
- partB.BSSimpleArray_CopyTo(&dest->partB); partC.BSSimpleArray_CopyTo_2(&dest->partC);
+ partB.BSSimpleArray_CopyTo(&dest->partB); partC.BSSimpleArray_CopyTo_7(&dest->partC);
 }
 }   // namespace f3m_005c3540
 
@@ -3217,9 +3217,9 @@ namespace f3m_005c5a00 {
 namespace match5c5a00 {
 struct Owner5c5a00;extern void* DAT_00e00ed4;extern void (__thiscall *DAT_00e00edc)(Owner5c5a00*,void*);
 struct Heap5c5a00 {void MemoryManager_Deallocate(void*);};extern Heap5c5a00 DAT_01090a78;
-struct Owner5c5a00 {void* vtable;void* data;unsigned count,capacity;Owner5c5a00* BSSimpleArray_ScalarDeletingDestructor_3(unsigned);};
+struct Owner5c5a00 {void* vtable;void* data;unsigned count,capacity;Owner5c5a00* BSSimpleArray_ScalarDeletingDestructor_31(unsigned);};
 // pdb: BSSimpleArray<NavMeshPOVSearchLink,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-Owner5c5a00* Owner5c5a00::BSSimpleArray_ScalarDeletingDestructor_3(unsigned flags) {vtable=&DAT_00e00ed4;if(data){DAT_00e00edc(this,data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Owner5c5a00* Owner5c5a00::BSSimpleArray_ScalarDeletingDestructor_31(unsigned flags) {vtable=&DAT_00e00ed4;if(data){DAT_00e00edc(this,data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 }   // namespace f3m_005c5a00
 
@@ -3264,9 +3264,9 @@ bool FUN_005c19f0_cls::FUN_005c19f0(int key, int value) {
 
 // @f3 0x005c5b10
 namespace f3m_005c5b10 {
-extern int DAT_00e00e7c;extern void (__stdcall *DAT_00e00e84)(void*);namespace Heap5c5b {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}struct Buffer5c5b {int* unk00;void* unk04;int unk08,unk0C;Buffer5c5b* BSSimpleArray_ScalarDeletingDestructor_6(unsigned);};
+extern int DAT_00e00e7c;extern void (__stdcall *DAT_00e00e84)(void*);namespace Heap5c5b {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;}struct Buffer5c5b {int* unk00;void* unk04;int unk08,unk0C;Buffer5c5b* BSSimpleArray_ScalarDeletingDestructor_35(unsigned);};
 // pdb: BSSimpleArray<AStarNode<NavMeshPOVSearchNode,NavMeshPOVSearchLink> *,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-Buffer5c5b* Buffer5c5b::BSSimpleArray_ScalarDeletingDestructor_6(unsigned flags){unk00=&DAT_00e00e7c;if(unk04){DAT_00e00e84(unk04);unk04=0;unk0C=0;unk08=0;}if(flags&1)Heap5c5b::DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Buffer5c5b* Buffer5c5b::BSSimpleArray_ScalarDeletingDestructor_35(unsigned flags){unk00=&DAT_00e00e7c;if(unk04){DAT_00e00e84(unk04);unk04=0;unk0C=0;unk08=0;}if(flags&1)Heap5c5b::DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }   // namespace f3m_005c5b10
 
 // @f3 0x005d3c00
@@ -3278,10 +3278,10 @@ struct CodexDeleteArrayD {
     void* data;
     unsigned size;
     unsigned capacity;
-    CodexDeleteArrayD* FUN_005d3c00(unsigned);
+    CodexDeleteArrayD* BSSimpleArray_ScalarDeletingDestructor_45(unsigned);
 };
 // pdb: BSSimpleArray<NavMesh *,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-CodexDeleteArrayD* CodexDeleteArrayD::FUN_005d3c00(unsigned flags) {
+CodexDeleteArrayD* CodexDeleteArrayD::BSSimpleArray_ScalarDeletingDestructor_45(unsigned flags) {
     vtable = DAT_00e0130c;
     if (data) {
         DAT_00e01314(data);
@@ -3875,12 +3875,12 @@ struct CodexRemoveArray {
     int unk00;
     NiPointer<CodexRemoveRef>* data;
     unsigned count;
-    void BSSimpleArray__MoveItems_7(NiPointer<CodexRemoveRef>*,NiPointer<CodexRemoveRef>*,unsigned);
+    void FUN_005e30b0(NiPointer<CodexRemoveRef>*,NiPointer<CodexRemoveRef>*,unsigned);
     __forceinline void Remove(unsigned index) {
         unsigned remaining=count-index-1;
         unsigned moved=remaining < 1 ? remaining : 1;
         data[index].~NiPointer<CodexRemoveRef>();
-        BSSimpleArray__MoveItems_7(data+index,data+count-moved,moved);
+        FUN_005e30b0(data+index,data+count-moved,moved);
         --count;
     }
 };
@@ -3969,13 +3969,13 @@ template<> class BSSimpleArray<unsigned short,1024> {
 public:
  virtual __forceinline ~BSSimpleArray() {if(buffer) {DAT_00dffe58(this,buffer);buffer=0;capacity=0;size=0;}}
  unsigned short* buffer;unsigned int size;unsigned int capacity;
- void FUN_005b9440();
+ void BSSimpleArray_Destructor_14();
  void* VectorDeletingDestructor(unsigned int);
 };
 void* Array5c39f0::VectorDeletingDestructor(unsigned int flags) {
  if(flags&2) {
  unsigned int* cookie=reinterpret_cast<unsigned int*>(this)-1;
- FUN_00c00799(this,sizeof(Array5c39f0),*cookie,&Array5c39f0::FUN_005b9440);
+ FUN_00c00799(this,sizeof(Array5c39f0),*cookie,&Array5c39f0::BSSimpleArray_Destructor_14);
  if(flags&1) heap5c39f0::DAT_01090a78.MemoryManager_Deallocate(cookie);
  return cookie;
  }
@@ -4538,12 +4538,12 @@ struct Element5df910 {
 };
 
 struct FUN_005df910_cls {
-    void* BSSimpleArray__Reallocate_2(void* data, unsigned int count);
+    void* BSSimpleArray__Reallocate_8(void* data, unsigned int count);
 };
 
 // pdb: BSSimpleArray<CombatSearchLocation,1024>::_Reallocate | CombatGroup.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* FUN_005df910_cls::BSSimpleArray__Reallocate_2(void* data, unsigned int count) {
+void* FUN_005df910_cls::BSSimpleArray__Reallocate_8(void* data, unsigned int count) {
     return H5df910::DAT_01090a78.MemoryManager_Reallocate(data, count * sizeof(Element5df910));
 }
 
@@ -5147,11 +5147,11 @@ unsigned int FUN_005d3d10_Array::FUN_005d3d10() {
 }   // namespace f3m_005d3d10
 
 // @f3 0x005d3a90
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005d3a90 {
 struct Array5D3A;extern void* DAT_00e01320[];extern void (__thiscall *DAT_00e01328)(Array5D3A*,void*);
-struct Array5D3A {void** table;void* data;unsigned size;unsigned capacity;void FUN_005d3a90();};
-void Array5D3A::FUN_005d3a90(){table=DAT_00e01320;if(data){DAT_00e01328(this,data);data=0;capacity=0;size=0;}}
+struct Array5D3A {void** table;void* data;unsigned size;unsigned capacity;void BSSimpleArray_Destructor_40();};
+void Array5D3A::BSSimpleArray_Destructor_40(){table=DAT_00e01320;if(data){DAT_00e01328(this,data);data=0;capacity=0;size=0;}}
 }   // namespace f3m_005d3a90
 
 // @f3 0x005d3ca0
@@ -5226,9 +5226,9 @@ namespace f3m_005cc720 {
 namespace MatchCC7 {
 struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Table {void* unk00;void* unk04;void (__stdcall* free)(void*);};extern Table DAT_00e01090;
-struct Owner {Table* table;void* data;unsigned count;unsigned capacity;Owner* BSSimpleArray_ScalarDeletingDestructor_9(unsigned);};
+struct Owner {Table* table;void* data;unsigned count;unsigned capacity;Owner* BSSimpleArray_ScalarDeletingDestructor_38(unsigned);};
 // pdb: BSSimpleArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024>::`scalar deleting destructor' | NavMeshSearch.obj | fnv360_0822_retail, vtable, medium
-Owner* Owner::BSSimpleArray_ScalarDeletingDestructor_9(unsigned flags){table=&DAT_00e01090;if(data){DAT_00e01090.free(data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Owner* Owner::BSSimpleArray_ScalarDeletingDestructor_38(unsigned flags){table=&DAT_00e01090;if(data){DAT_00e01090.free(data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 }   // namespace f3m_005cc720
 
@@ -5488,10 +5488,10 @@ struct Owner61 {
     OwnerVtable61* vtable;
     Entry61* data;
     unsigned int count,capacity;
-    void BSSimpleArray_Destructor_2();
+    void BSSimpleArray_Destructor_28();
 };
 // pdb: BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024>::~BSSimpleArray<BSSimpleArray<NavMeshPOV *,1024>,1024> | NavMeshPOVSearch.obj | fnv360_0822_retail, call_seq, medium
-void Owner61::BSSimpleArray_Destructor_2() {
+void Owner61::BSSimpleArray_Destructor_28() {
     vtable=&DAT_00e00eac;
     Entry61* current=data;
     if(current) {
@@ -5566,7 +5566,7 @@ Owner136& Owner136::FastNavMeshEdgeLocation_OperatorAssign(const Owner136& other
 }   // namespace f3m_005c4280
 
 // @f3 0x005d3a30
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern int DAT_00e012f8;
 namespace f3m_005d3a30 {
 extern void (__stdcall *DAT_00e01300)(void*);
@@ -5575,9 +5575,9 @@ struct Buffer137 {
  void* data;
  unsigned int capacity;
  unsigned int length;
- void FUN_005d3a30();
+ void BSSimpleArray_Destructor_38();
 };
-void Buffer137::FUN_005d3a30(){
+void Buffer137::BSSimpleArray_Destructor_38(){
  vtable=&DAT_00e012f8;
  if(data){DAT_00e01300(data);data=0;length=0;capacity=0;}
 }
@@ -5590,7 +5590,7 @@ namespace f3m_005c2f60 {
 struct Owner143{
  virtual void slot00();virtual void* Allocate(unsigned int);virtual void Free(void*);virtual void* Reallocate(void*,unsigned int);
  void* data;unsigned int capacity,count;
- void BSSimpleArray__MoveItems(void*,void*,unsigned int);
+ void BSSimpleArray__MoveItems_4(void*,void*,unsigned int);
  void FUN_005c2f60(unsigned int size,unsigned int length);
 };
 // pdb: BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::SetSize | NavMeshBounds.obj | fnv360_0822_retail, call_dedup, low
@@ -5598,7 +5598,7 @@ struct Owner143{
 void Owner143::FUN_005c2f60(unsigned int size,unsigned int length){
  if(data){
   if(length==count)data=Reallocate(data,size);
-  else{void* replacement=Allocate(size);BSSimpleArray__MoveItems(replacement,data,length);Free(data);data=replacement;}
+  else{void* replacement=Allocate(size);BSSimpleArray__MoveItems_4(replacement,data,length);Free(data);data=replacement;}
  }else{void* replacement=Allocate(size);count=size;data=replacement;}
 }
 }   // namespace f3m_005c2f60
@@ -5640,10 +5640,10 @@ struct Pool168{void MemoryManager_Deallocate(void*);};
 namespace Heap168{extern Pool168 DAT_01090a78;}
 struct Owner168{
  void* vtable;void* data;unsigned int capacity,length;
- void* BSSimpleArray_ScalarDeletingDestructor(unsigned int flags);
+ void* BSSimpleArray_ScalarDeletingDestructor_28(unsigned int flags);
 };
 // pdb: BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::`scalar deleting destructor' | NavMeshBounds.obj | fnv360_0822_retail, vtable, medium
-void* Owner168::BSSimpleArray_ScalarDeletingDestructor(unsigned int flags){
+void* Owner168::BSSimpleArray_ScalarDeletingDestructor_28(unsigned int flags){
  vtable=&DAT_00e00ddc;
  if(data){DAT_00e00de4(data);data=0;length=0;capacity=0;}
  if(flags&1)Heap168::DAT_01090a78.MemoryManager_Deallocate(this);
@@ -5660,10 +5660,10 @@ struct Pool170{void MemoryManager_Deallocate(void*);};
 namespace Heap170{extern Pool170 DAT_01090a78;}
 struct Owner170{
  void* vtable;void* data;unsigned int capacity,length;
- void* BSSimpleArray_ScalarDeletingDestructor_7(unsigned int flags);
+ void* BSSimpleArray_ScalarDeletingDestructor_36(unsigned int flags);
 };
 // pdb: BSSimpleArray<NiColorA,1024>::`scalar deleting destructor' | NavMeshRender.obj | fnv360_0822_retail, vtable, medium
-void* Owner170::BSSimpleArray_ScalarDeletingDestructor_7(unsigned int flags){
+void* Owner170::BSSimpleArray_ScalarDeletingDestructor_36(unsigned int flags){
  vtable=&DAT_00e00ff4;
  if(data){DAT_00e00ffc(data);data=0;length=0;capacity=0;}
  if(flags&1)Heap170::DAT_01090a78.MemoryManager_Deallocate(this);
@@ -5684,10 +5684,10 @@ struct Owner176 {
     OwnerVtable176* vtable;
     Entry176* data;
     unsigned int count,capacity;
-    void BSSimpleArray_Destructor_4();
+    void BSSimpleArray_Destructor_30();
 };
 // pdb: BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024>::~BSSimpleArray<BSSimpleArray<FastNavMeshVertHandle,1024>,1024> | NavMeshPOVSearch.obj | fnv360_0822_retail, call_seq, medium
-void Owner176::BSSimpleArray_Destructor_4() {
+void Owner176::BSSimpleArray_Destructor_30() {
     vtable=&DAT_00e00ee8;
     Entry176* current=data;
     if(current) {
@@ -5732,20 +5732,20 @@ namespace match5d0360 {
 struct Base5d0360;extern void* DAT_00e01218;extern void* DAT_00e011f0;
 extern void (__thiscall *DAT_00e01220)(Base5d0360*,void*);extern void (__thiscall *DAT_00e011f8)(Base5d0360*,void*);
 struct Base5d0360 {void* vtable;void* data;unsigned count,capacity;~Base5d0360(){vtable=&DAT_00e011f0;if(data){DAT_00e011f8(this,data);data=0;capacity=0;count=0;}}};
-struct Owner5d0360:Base5d0360 {void BSScrapArray_Destructor_3();};
+struct Owner5d0360:Base5d0360 {void BSScrapArray_Destructor_5();};
 struct Cleanup5d0360 {Base5d0360* object;Cleanup5d0360(Base5d0360* p):object(p){object->vtable=&DAT_00e01218;}~Cleanup5d0360(){object->~Base5d0360();}};
 // pdb: BSScrapArray<NavMeshSearchLink,1024>::~BSScrapArray<NavMeshSearchLink,1024> | NavMeshSearchMaxCost.obj | fnv360_0822_debug, call_seq, medium
-void Owner5d0360::BSScrapArray_Destructor_3() {Cleanup5d0360 cleanup(this);if(data){DAT_00e01220(this,data);data=0;capacity=0;count=0;}}
+void Owner5d0360::BSScrapArray_Destructor_5() {Cleanup5d0360 cleanup(this);if(data){DAT_00e01220(this,data);data=0;capacity=0;count=0;}}
 }
 }   // namespace f3m_005d0360
 
 // @f3 0x005dba10
 namespace f3m_005dba10 {
-struct Input5dba {unsigned key;};struct Map5dba{void NiTMapBase_SetAt_4(unsigned,Input5dba*);};
+struct Input5dba {unsigned key;};struct Map5dba{void NiTMapBase_SetAt_11(unsigned,Input5dba*);};
 struct Owner5dba{void**table;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;Map5dba map;void NavMeshInfoMap_AddInfoToCellKeyMap(Input5dba*);void FUN_005dba10(Input5dba*);};
 // pdb: NavMeshInfoMap::AddNavMeshInfo | NavMeshInfoMap.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apNavMeshInfo
-void Owner5dba::FUN_005dba10(Input5dba*input){map.NiTMapBase_SetAt_4(input->key,input);NavMeshInfoMap_AddInfoToCellKeyMap(input);((void(__thiscall*)(Owner5dba*,int))table[50])(this,1);}
+void Owner5dba::FUN_005dba10(Input5dba*input){map.NiTMapBase_SetAt_11(input->key,input);NavMeshInfoMap_AddInfoToCellKeyMap(input);((void(__thiscall*)(Owner5dba*,int))table[50])(this,1);}
 }   // namespace f3m_005dba10
 
 // @f3 0x005cc410
@@ -6006,13 +6006,13 @@ void Manager5cc3c0::FUN_005cc3c0() {
 // @f3 0x005cc6d0
 namespace f3m_005cc6d0 {
 // pdb: BSSimpleArray<NavMeshStaticAvoidNode *,1024>::`scalar deleting destructor' | NavMeshSearch.obj | fnv360_0822_retail, vtable, medium
-namespace N5CC6 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;extern int DAT_00e010b4;extern void (__stdcall *DAT_00e010bc)(void*);struct Object {void* vtable;void* data;unsigned size;unsigned capacity;void* BSSimpleArray_ScalarDeletingDestructor_8(unsigned);};void* Object::BSSimpleArray_ScalarDeletingDestructor_8(unsigned mode){vtable=&DAT_00e010b4;if(data){DAT_00e010bc(data);data=0;capacity=0;size=0;}if(mode&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}}
+namespace N5CC6 {struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;extern int DAT_00e010b4;extern void (__stdcall *DAT_00e010bc)(void*);struct Object {void* vtable;void* data;unsigned size;unsigned capacity;void* BSSimpleArray_ScalarDeletingDestructor_37(unsigned);};void* Object::BSSimpleArray_ScalarDeletingDestructor_37(unsigned mode){vtable=&DAT_00e010b4;if(data){DAT_00e010bc(data);data=0;capacity=0;size=0;}if(mode&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}}
 
 }   // namespace f3m_005cc6d0
 
 // @f3 0x005c25b0
 namespace f3m_005c25b0 {
-struct Value5c25{unsigned short first,second;};struct Map5c25{void**table;unsigned hashSize;void**buckets;unsigned count;bool NiTMapBase_GetAt_2(unsigned short,Value5c25&);};
+struct Value5c25{unsigned short first,second;};struct Map5c25{void**table;unsigned hashSize;void**buckets;unsigned count;bool NiTMapBase_GetAt_3(unsigned short,Value5c25&);};
 struct Owner5c25{
 int unk00;
 int unk04;
@@ -6051,18 +6051,18 @@ int unk84;
 Map5c25 map;void NavMesh_CreatePOVs();bool NavMesh_GetPOVForVertex(unsigned short,Value5c25&);};
 // pdb: NavMesh::GetPOVForVertex | NavMesh_Util.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: ausVertex, aRetData
-bool Owner5c25::NavMesh_GetPOVForVertex(unsigned short key,Value5c25&out){if(!map.count)NavMesh_CreatePOVs();return map.NiTMapBase_GetAt_2(key,out);}
+bool Owner5c25::NavMesh_GetPOVForVertex(unsigned short key,Value5c25&out){if(!map.count)NavMesh_CreatePOVs();return map.NiTMapBase_GetAt_3(key,out);}
 }   // namespace f3m_005c25b0
 
 // @f3 0x005d9910
 namespace f3m_005d9910 {
 namespace Match5d99 {
 struct Value5d99 {void FUN_0078c030(int);};struct Node5d99;
-struct Container5d99 {int unk00;unsigned unk04;Node5d99** unk08;Node5d99* Begin(){for(unsigned i=0;i<unk04;++i)if(unk08[i])return unk08[i];return 0;}void NiTMapBase_GetNext_2(Node5d99**,unsigned*,Value5d99**);};
+struct Container5d99 {int unk00;unsigned unk04;Node5d99** unk08;Node5d99* Begin(){for(unsigned i=0;i<unk04;++i)if(unk08[i])return unk08[i];return 0;}void NiTMapBase_GetNext_7(Node5d99**,unsigned*,Value5d99**);};
 struct Owner5d99 {int unk00,unk04,unk08,unk0C,unk10,unk14,unk18;Container5d99 unk1C;void TESForm_SetAltered(bool);void NavMeshInfoMap_SetAltered(bool);};
 // pdb: NavMeshInfoMap::SetAltered | NavMeshInfoMap.obj | fnv360_0822_retail, vtable, medium
 // pdb params: abVal
-void Owner5d99::NavMeshInfoMap_SetAltered(bool enabled){TESForm_SetAltered(enabled);if(!enabled){Node5d99* cursor=unk1C.Begin();while(cursor){unsigned key;Value5d99* value;unk1C.NiTMapBase_GetNext_2(&cursor,&key,&value);value->FUN_0078c030(0);}}}
+void Owner5d99::NavMeshInfoMap_SetAltered(bool enabled){TESForm_SetAltered(enabled);if(!enabled){Node5d99* cursor=unk1C.Begin();while(cursor){unsigned key;Value5d99* value;unk1C.NiTMapBase_GetNext_7(&cursor,&key,&value);value->FUN_0078c030(0);}}}
 }
 }   // namespace f3m_005d9910
 
@@ -6075,11 +6075,11 @@ struct ResizeOperations {void* unk00;ResizeElement* (__thiscall* allocate)(Resiz
 struct ResizeArray {
  ResizeOperations* operations;ResizeElement* data;unsigned size,capacity;
  void FUN_005b8620(unsigned,unsigned);void FUN_005c86f0(ResizeElement*,unsigned);
- void BSSimpleArray_SetSize_4(unsigned,bool);
+ void BSSimpleArray_SetSize_11(unsigned,bool);
 };
 // pdb: BSSimpleArray<NiColorA,1024>::SetSize | NavMeshRender.obj | fnv360_0721_beta, call_gap, low
 // pdb params: aiNewSize, abFreeMemory
-void ResizeArray::BSSimpleArray_SetSize_4(unsigned requested,bool release) {
+void ResizeArray::BSSimpleArray_SetSize_11(unsigned requested,bool release) {
  if(requested==0) {
   if(data) {
    if(release) {operations->release(this,data);data=0;capacity=0;}
@@ -6104,7 +6104,7 @@ void ResizeArray::BSSimpleArray_SetSize_4(unsigned requested,bool release) {
 }   // namespace f3m_005c9070
 
 // @f3 0x005dfea0
-// Proposed name (inferred, medium confidence): BSSimpleArray::~BSSimpleArray
+// name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 extern void* DAT_00e01ac4[];
 namespace f3m_005dfea0 {
 extern void (__stdcall* DAT_00e01acc)(void*);
@@ -6113,9 +6113,9 @@ struct ReleasableArray {
  void* data;
  unsigned size;
  unsigned capacity;
- void FUN_005dfea0();
+ void BSSimpleArray_Destructor_43();
 };
-void ReleasableArray::FUN_005dfea0() {
+void ReleasableArray::BSSimpleArray_Destructor_43() {
  void* storage=data;
  table=DAT_00e01ac4;
  if(storage) {DAT_00e01acc(storage);data=0;capacity=0;size=0;}
@@ -6204,7 +6204,7 @@ void Owner5dff70::FUN_005dff70() {Cleanup5dff70 cleanup(this);if(data){DAT_00e01
 // @f3 0x005c58e0
 // name: inferred, medium confidence: BSSimpleArray::~BSSimpleArray
 namespace f3m_005c58e0 {
-namespace N5C58{extern int DAT_00e00e68;extern void (__stdcall *DAT_00e00e70)(void*);struct Owner{void* vtable;void* data;unsigned size,capacity;void BSSimpleArray_Destructor_5();};void Owner::BSSimpleArray_Destructor_5(){vtable=&DAT_00e00e68;if(data){DAT_00e00e70(data);data=0;capacity=0;size=0;}}}
+namespace N5C58{extern int DAT_00e00e68;extern void (__stdcall *DAT_00e00e70)(void*);struct Owner{void* vtable;void* data;unsigned size,capacity;void BSSimpleArray_Destructor_31();};void Owner::BSSimpleArray_Destructor_31(){vtable=&DAT_00e00e68;if(data){DAT_00e00e70(data);data=0;capacity=0;size=0;}}}
 }   // namespace f3m_005c58e0
 
 // @f3 0x005c2800
@@ -6212,7 +6212,7 @@ namespace N5C58{extern int DAT_00e00e68;extern void (__stdcall *DAT_00e00e70)(vo
 namespace f3m_005c2800 {
 namespace Match5c28 {
 struct Element5c28 {short unk00,unk02,unk04;};extern void* __cdecl FUN_00c01530(void*,const void*,unsigned);
-void __stdcall BSSimpleArray__MoveItems(Element5c28* destination,const Element5c28* source,unsigned count){if(count>0){if(destination<source){for(unsigned i=0;i<count;++i)FUN_00c01530(destination+i,source+i,sizeof(Element5c28));}else if(destination>source){for(int i=count-1;i>=0;--i)FUN_00c01530(destination+i,source+i,sizeof(Element5c28));}}}
+void __stdcall BSSimpleArray__MoveItems_4(Element5c28* destination,const Element5c28* source,unsigned count){if(count>0){if(destination<source){for(unsigned i=0;i<count;++i)FUN_00c01530(destination+i,source+i,sizeof(Element5c28));}else if(destination>source){for(int i=count-1;i>=0;--i)FUN_00c01530(destination+i,source+i,sizeof(Element5c28));}}}
 }
 }   // namespace f3m_005c2800
 
@@ -6220,9 +6220,9 @@ void __stdcall BSSimpleArray__MoveItems(Element5c28* destination,const Element5c
 namespace f3m_005c59b0 {
 struct Owner5c59b0;extern void* DAT_00e00ec0;extern void(__thiscall *DAT_00e00ec8)(Owner5c59b0*,void*);
 
-struct Owner5c59b0 {void** table;void* data;unsigned count;unsigned capacity;void* BSSimpleArray_ScalarDeletingDestructor_2(unsigned);};
+struct Owner5c59b0 {void** table;void* data;unsigned count;unsigned capacity;void* BSSimpleArray_ScalarDeletingDestructor_30(unsigned);};
 // pdb: BSSimpleArray<NavMeshPOVSearchNode,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-void* Owner5c59b0::BSSimpleArray_ScalarDeletingDestructor_2(unsigned flags){table=&DAT_00e00ec0;if(data){DAT_00e00ec8(this,data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+void* Owner5c59b0::BSSimpleArray_ScalarDeletingDestructor_30(unsigned flags){table=&DAT_00e00ec0;if(data){DAT_00e00ec8(this,data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }   // namespace f3m_005c59b0
 
 // @f3 0x005d3ac0
@@ -6230,9 +6230,9 @@ extern void* DAT_00e012bc[];
 namespace f3m_005d3ac0 {
 extern void (__stdcall* DAT_00e012c4)(void*);
 struct ArrayFreeHeap {void MemoryManager_Deallocate(void*);};
-struct DeletingArray {void** table;void* data;unsigned size,capacity;DeletingArray* FUN_005d3ac0(unsigned);};
+struct DeletingArray {void** table;void* data;unsigned size,capacity;DeletingArray* BSSimpleArray_ScalarDeletingDestructor_41(unsigned);};
 // pdb: BSSimpleArray<PathSmootherPOV *,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-DeletingArray* DeletingArray::FUN_005d3ac0(unsigned flags) {
+DeletingArray* DeletingArray::BSSimpleArray_ScalarDeletingDestructor_41(unsigned flags) {
  void* storage=data;table=DAT_00e012bc;
  if(storage) {DAT_00e012c4(storage);data=0;capacity=0;size=0;}
  if(flags&1)reinterpret_cast<ArrayFreeHeap*>(&DAT_01090a78)->MemoryManager_Deallocate(this);
@@ -6589,7 +6589,7 @@ struct FUN_005c5ac0_Obj
     void* unk04;
     void* unk08;
     void* unk0C;
-    FUN_005c5ac0_Obj* BSSimpleArray_ScalarDeletingDestructor_5(unsigned int flags);
+    FUN_005c5ac0_Obj* BSSimpleArray_ScalarDeletingDestructor_34(unsigned int flags);
 };
 
 struct FUN_005c5ac0_Vtbl_T
@@ -6603,7 +6603,7 @@ struct FUN_005c5ac0_Vtbl_T
 extern FUN_005c5ac0_Vtbl_T vtbl_005c5ac0;
 
 // pdb: BSSimpleArray<RemoveIndex,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-FUN_005c5ac0_Obj* FUN_005c5ac0_Obj::BSSimpleArray_ScalarDeletingDestructor_5(unsigned int flags)
+FUN_005c5ac0_Obj* FUN_005c5ac0_Obj::BSSimpleArray_ScalarDeletingDestructor_34(unsigned int flags)
 {
     void* buffer = unk04;
     vtable = &vtbl_005c5ac0;
@@ -6716,8 +6716,8 @@ void ArrayInitializer::FUN_005c86f0(ZeroVector4* first,unsigned count) {
 namespace f3m_005c57d0 {
 namespace Match5c57 {
 extern const char DAT_00e00ec0[];extern void (__stdcall *DAT_00e00ec8)(void*);
-struct Owner5c57 {const void* unk00;void* unk04;int unk08,unk0C;void BSSimpleArray_Destructor_3();};
-void Owner5c57::BSSimpleArray_Destructor_3(){unk00=DAT_00e00ec0;if(unk04){DAT_00e00ec8(unk04);unk04=0;unk0C=0;unk08=0;}}
+struct Owner5c57 {const void* unk00;void* unk04;int unk08,unk0C;void BSSimpleArray_Destructor_29();};
+void Owner5c57::BSSimpleArray_Destructor_29(){unk00=DAT_00e00ec0;if(unk04){DAT_00e00ec8(unk04);unk04=0;unk0C=0;unk08=0;}}
 }
 }   // namespace f3m_005c57d0
 
@@ -6776,10 +6776,10 @@ template<class T,unsigned int G> class BSScrapArray;
 template<> class BSScrapArray<Segment5cc7e0,1024>:public Base5cc7e0 {
 public:
  virtual __forceinline ~BSScrapArray() {if(pBuffer) {DAT_00e010d0(pBuffer);pBuffer=0;capacity=0;size=0;}}
- void BSScrapArray_Destructor_2();
+ void BSScrapArray_Destructor_3();
 };
 // pdb: BSScrapArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024>::~BSScrapArray<AStarNode<NavMeshSearchNode,NavMeshSearchLink> *,1024> | NavMeshSearch.obj | fnv360_0822_debug, call_seq, medium
-void BSScrapArray<Segment5cc7e0,1024>::BSScrapArray_Destructor_2() {
+void BSScrapArray<Segment5cc7e0,1024>::BSScrapArray_Destructor_3() {
  this->BSScrapArray::~BSScrapArray();
 }
 
@@ -6889,9 +6889,9 @@ void Self::NavMeshObstacleCutter_SetObstacleCount()
 extern void* DAT_00e01320[];
 namespace f3m_005d3c50 {
 extern void (__stdcall *DAT_00e01328)(void*);
-struct BufferD3 { void** unk00; void* unk04; unsigned unk08; unsigned unk0c; BufferD3* FUN_005d3c50(unsigned flags); };
+struct BufferD3 { void** unk00; void* unk04; unsigned unk08; unsigned unk0c; BufferD3* BSSimpleArray_ScalarDeletingDestructor_46(unsigned flags); };
 // pdb: BSSimpleArray<AStarNode<PathSmootherPOVNode,PathSmootherPOVLink> *,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-BufferD3* BufferD3::FUN_005d3c50(unsigned flags) { unk00 = DAT_00e01320; if (unk04) { DAT_00e01328(unk04); unk04=0; unk0c=0; unk08=0; } if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; }
+BufferD3* BufferD3::BSSimpleArray_ScalarDeletingDestructor_46(unsigned flags) { unk00 = DAT_00e01320; if (unk04) { DAT_00e01328(unk04); unk04=0; unk0c=0; unk08=0; } if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; }
 }   // namespace f3m_005d3c50
 
 // @f3 0x005c5a70
@@ -6899,9 +6899,9 @@ extern void* DAT_00e00e90[];
 namespace f3m_005c5a70 {
 extern void (__stdcall* DAT_00e00e98)(void*);
 struct ArrayFreeHeap {void MemoryManager_Deallocate(void*);};
-struct DeletingArray {void** table;void* data;unsigned size,capacity;DeletingArray* BSSimpleArray_ScalarDeletingDestructor_4(unsigned);};
+struct DeletingArray {void** table;void* data;unsigned size,capacity;DeletingArray* BSSimpleArray_ScalarDeletingDestructor_33(unsigned);};
 // pdb: BSSimpleArray<FastNavMeshVertHandle,1024>::`scalar deleting destructor' | NavMeshPOVSearch.obj | fnv360_0822_retail, vtable, medium
-DeletingArray* DeletingArray::BSSimpleArray_ScalarDeletingDestructor_4(unsigned flags) {
+DeletingArray* DeletingArray::BSSimpleArray_ScalarDeletingDestructor_33(unsigned flags) {
  void* storage=data;table=DAT_00e00e90;
  if(storage) {DAT_00e00e98(storage);data=0;capacity=0;size=0;}
  if(flags&1)reinterpret_cast<ArrayFreeHeap*>(&DAT_01090a78)->MemoryManager_Deallocate(this);
@@ -7277,14 +7277,14 @@ struct Element64 {
 struct This36 {
     int unk00;
     Element64* unk04;
-    int BSSimpleArray_AddUninitialized_2();   // declared, not defined: forces a real thiscall
+    int BSSimpleArray_AddUninitialized();   // declared, not defined: forces a real thiscall
     int FUN_005d4830(int arg);
 };
 
 // pdb: BSSimpleArray<TESObjectREFR *,1024>::GetAt | BGSTerrainManager.obj | fnv360_0822_debug, objopen_prop, low
 // pdb params: aiIndex
 int This36::FUN_005d4830(int arg) {
-    int v = BSSimpleArray_AddUninitialized_2();
+    int v = BSSimpleArray_AddUninitialized();
     unk04[v].FUN_005c4570(arg);
     return v;
 }
@@ -7387,12 +7387,12 @@ struct QCell {
     unsigned short* data;
     unsigned int count;
     unsigned int capacity;
-    void BSSimpleArray__MoveItems_3(void* dst, void* src, unsigned int n);
+    void BSSimpleArray__MoveItems_5(void* dst, void* src, unsigned int n);
     void Grow(unsigned int n, unsigned int copy) {
         if (data) {
             if (copy == capacity) { data = Reallocate(data, n); return; }
             unsigned short* b = Allocate(n);
-            BSSimpleArray__MoveItems_3(b, data, copy);
+            BSSimpleArray__MoveItems_5(b, data, copy);
             Free(data);
             data = b;
         } else {
@@ -7974,7 +7974,7 @@ extern MM _g_memoryManager;
 
 // pdb: BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::_Reallocate | NavMeshBounds.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void* __stdcall BSSimpleArray__Reallocate(void* memory, unsigned int count)
+void* __stdcall BSSimpleArray__Reallocate_7(void* memory, unsigned int count)
 {
     return _g_memoryManager.MemoryManager_Reallocate(memory, count * 6);
 }
@@ -8049,7 +8049,7 @@ extern void* DAT_00e01a0c[];
 extern void (__stdcall* DAT_00e01a38)(void*);
 struct SmallArray;
 extern void (__thiscall* DAT_00e01a14)(SmallArray*,void*);
-struct SmallArray { void** table; void* data; unsigned size; unsigned capacity; void BSScrapArray_Destructor_4(); };
+struct SmallArray { void** table; void* data; unsigned size; unsigned capacity; void BSScrapArray_Destructor_7(); };
 struct ArrayBaseCleanup {
  SmallArray* owner;
  ArrayBaseCleanup(SmallArray* p):owner(p) { p->table=DAT_00e01a30; }
@@ -8060,7 +8060,7 @@ struct ArrayBaseCleanup {
  }
 };
 // pdb: BSScrapArray<AStarNode<NavMeshInfo const *,TESObjectREFR *> *,1024>::~BSScrapArray<AStarNode<NavMeshInfo const *,TESObjectREFR *> *,1024> | NavMeshInfoSearch.obj | fnv360_0822_debug, call_seq, medium
-void SmallArray::BSScrapArray_Destructor_4() {
+void SmallArray::BSScrapArray_Destructor_7() {
  ArrayBaseCleanup cleanup(this);
  if(data) {DAT_00e01a38(data);data=0;capacity=0;size=0;}
 }
@@ -8072,9 +8072,9 @@ void SmallArray::BSScrapArray_Destructor_4() {
 namespace f3m_005d3b10 {
 extern int DAT_00e012d0;
 extern void (__stdcall *DAT_00e012d8)(void*);
-struct Owner5d3b10 { void* table; void* buffer; unsigned count,capacity; Owner5d3b10* FUN_005d3b10(unsigned); };
+struct Owner5d3b10 { void* table; void* buffer; unsigned count,capacity; Owner5d3b10* BSSimpleArray_ScalarDeletingDestructor_42(unsigned); };
 // pdb: BSSimpleArray<PathSmootherPOVNode,1024>::`scalar deleting destructor' | PathSmootherPOV.obj | fnv360_0822_retail, vtable, medium
-Owner5d3b10* Owner5d3b10::FUN_005d3b10(unsigned flags) { table=&DAT_00e012d0; if(buffer) { DAT_00e012d8(buffer); buffer=0; capacity=0; count=0; } if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; }
+Owner5d3b10* Owner5d3b10::BSSimpleArray_ScalarDeletingDestructor_42(unsigned flags) { table=&DAT_00e012d0; if(buffer) { DAT_00e012d8(buffer); buffer=0; capacity=0; count=0; } if(flags&1) DAT_01090a78.MemoryManager_Deallocate(this); return this; }
 }   // namespace f3m_005d3b10
 
 // @f3 0x005cf880
@@ -8756,7 +8756,7 @@ struct Arr
     unsigned int size; // 0x08
     unsigned int cap;  // 0x0c
 
-    void BSSimpleArray_Destructor_8();
+    void BSSimpleArray_Destructor_35();
 };
 
 // The class' static table (stored into the object) and the free/release
@@ -8764,7 +8764,7 @@ struct Arr
 extern const void* DAT_00e012bc[];
 extern void(__thiscall* DAT_00e012c4)(Arr* self, void* p);
 
-void Arr::BSSimpleArray_Destructor_8()
+void Arr::BSSimpleArray_Destructor_35()
 {
     vtbl = DAT_00e012bc;
     if (data) {
@@ -9111,10 +9111,10 @@ bool NavMeshMath_CheckArcAgainstCircle(Sph* a, Arc* c, Sph* b) {
 // @f3 0x005d3e70
 // name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005d3e70 {
-struct Array5d3e70 { virtual void v00(); virtual void* Allocate(unsigned); virtual void Free(void*); void* buffer; unsigned count,capacity; void FUN_0046e640(unsigned,unsigned); __forceinline void SetCount(unsigned value) { count=value; } void BSSimpleArray_SetSize_6(unsigned,bool); };
+struct Array5d3e70 { virtual void v00(); virtual void* Allocate(unsigned); virtual void Free(void*); void* buffer; unsigned count,capacity; void FUN_0046e640(unsigned,unsigned); __forceinline void SetCount(unsigned value) { count=value; } void BSSimpleArray_SetSize_13(unsigned,bool); };
 // pdb: BSSimpleArray<PathSmootherPOVLink,1024>::SetSize | PathSmootherPOV.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: aiNewSize, abFreeMemory
-void Array5d3e70::BSSimpleArray_SetSize_6(unsigned size,bool exact) {
+void Array5d3e70::BSSimpleArray_SetSize_13(unsigned size,bool exact) {
  if(!size) { if(buffer) { if(exact) { Free(buffer); buffer=0; capacity=0; } count=0; } return; }
  if(size>capacity) {
   if(!capacity) { buffer=Allocate(size); capacity=size; }
@@ -9131,8 +9131,8 @@ void Array5d3e70::BSSimpleArray_SetSize_6(unsigned size,bool exact) {
 namespace f3m_005cc870 {
 namespace MatchCC8 {
 struct Owner;struct Table {void* unk00;void* (__thiscall* Allocate)(Owner*,unsigned);void (__thiscall* Free)(Owner*,void*);};
-struct Owner {Table* table;void* data;unsigned count;unsigned capacity;void FUN_007ad4b0(unsigned,unsigned);void* Allocate(unsigned n){return table->Allocate(this,n);} void BSSimpleArray_SetSize_5(unsigned,bool);};
-void Owner::BSSimpleArray_SetSize_5(unsigned size,bool release){if(!size){if(data){if(release){table->Free(this,data);data=0;capacity=0;}count=0;}return;}if(size>capacity){if(!capacity){data=Allocate(size);capacity=size;}else {FUN_007ad4b0(size,count);capacity=size;}count=size;}else if(size<count){count=size;if(release && size<=capacity/4){FUN_007ad4b0(size,size);capacity=size;}}else count=size;}
+struct Owner {Table* table;void* data;unsigned count;unsigned capacity;void FUN_007ad4b0(unsigned,unsigned);void* Allocate(unsigned n){return table->Allocate(this,n);} void BSSimpleArray_SetSize_12(unsigned,bool);};
+void Owner::BSSimpleArray_SetSize_12(unsigned size,bool release){if(!size){if(data){if(release){table->Free(this,data);data=0;capacity=0;}count=0;}return;}if(size>capacity){if(!capacity){data=Allocate(size);capacity=size;}else {FUN_007ad4b0(size,count);capacity=size;}count=size;}else if(size<count){count=size;if(release && size<=capacity/4){FUN_007ad4b0(size,size);capacity=size;}}else count=size;}
 }
 }   // namespace f3m_005cc870
 
@@ -9213,7 +9213,7 @@ namespace f3m_005cc9d0 {
 namespace slot25cc9d0 {
 extern void (__stdcall* const DAT_00d9b074)(unsigned);
 struct Node {float x,score;int unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24;Node* parent;Node** prev;Node* next;};
-struct Array {void* table;Node** data;unsigned count,capacity;void* pool;Array(){FUN_005cc770();}~Array(){BSScrapArray_Destructor_2();}void FUN_005cc770();void BSScrapArray_Destructor_2();void Clear(){if(data)count=0;}};
+struct Array {void* table;Node** data;unsigned count,capacity;void* pool;Array(){FUN_005cc770();}~Array(){BSScrapArray_Destructor_3();}void FUN_005cc770();void BSScrapArray_Destructor_3();void Clear(){if(data)count=0;}};
 struct Hash {float extent;Node* buckets[20];Node* FUN_005cc0e0();void AStarQueue_AddNode(Node*);Node* Pop(){Node* result=0;unsigned i=0;Node** slot=buckets;for(;i<20;++i,++slot){if(*slot!=result){result=*slot;if(result->next){result->next->prev=slot;*slot=(*slot)->next;}else *slot=0;result->prev=0;result->next=0;break;}}return result;}};
 struct Owner;
 struct Table {void* slot00;void(__thiscall* neighbors)(Owner*,Node*,Array*);bool(__thiscall* goal)(Owner*,Node*);};
@@ -9939,7 +9939,7 @@ struct EventMap {
         }
         return 0;
     }
-    __declspec(noalias) void NiTMapBase_GetNext_2(MapItem*& pos, unsigned int& key, Event*& value);
+    __declspec(noalias) void NiTMapBase_GetNext_7(MapItem*& pos, unsigned int& key, Event*& value);
 };
 class Manager {
 public:
@@ -9957,7 +9957,7 @@ void N5db3b0::Manager::FUN_005db3b0(EventArray* out) {
     Event* value;
     MapItem* pos = events.GetFirstPos();
     while (pos) {
-        events.NiTMapBase_GetNext_2(pos, key, value);
+        events.NiTMapBase_GetNext_7(pos, key, value);
         out->Append(value);
     }
 }
@@ -10616,7 +10616,7 @@ struct SearchBase {Cache cache;
     virtual ~SearchBase(){}
 };
 struct SearchState {unsigned int unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C;
-    void __thiscall BSSimpleArray_Destructor_2();~SearchState(){BSSimpleArray_Destructor_2();}
+    void __thiscall BSSimpleArray_Destructor_28();~SearchState(){BSSimpleArray_Destructor_28();}
 };
 struct Location {void* vtable;unsigned int unk04,unk08,unk0C,unk10,unk14,unk18,unk1C,unk20,unk24;
     ~Location(){vtable=DAT_00dc4dc0;}
@@ -10635,7 +10635,7 @@ namespace match5df9a0 {
 struct State5df9a0 { unsigned char unk00; unsigned char unk01; unsigned char unk02; unsigned char unk03; unsigned char unk04; unsigned char unk05; unsigned char unk06; __forceinline bool Dead() { return !unk05 && !unk04; } };
 struct Ref5df9a0 { virtual void unused(); virtual void destroy(); long refs; void release() {if(!InterlockedDecrement(&refs)) destroy();} };
 struct Entry5df9a0 { State5df9a0* first; State5df9a0* second; int unk08; int unk0C; int unk10; int unk14; int unk18; Ref5df9a0* unk1C; };
-struct Array5df9a0 { int unk00; Entry5df9a0** data; unsigned count; void BSSimpleArray__MoveItems_7(Entry5df9a0**,Entry5df9a0**,unsigned); void erase(unsigned i) {unsigned n=count-i-1; if(n>=1)n=1; BSSimpleArray__MoveItems_7(data+i,data+count-n,n); --count;} };
+struct Array5df9a0 { int unk00; Entry5df9a0** data; unsigned count; void FUN_005e30b0(Entry5df9a0**,Entry5df9a0**,unsigned); void erase(unsigned i) {unsigned n=count-i-1; if(n>=1)n=1; FUN_005e30b0(data+i,data+count-n,n); --count;} };
 struct Owner5df9a0 {
  int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C;
  Array5df9a0 entries;
@@ -12226,7 +12226,7 @@ Obj_005d8c80::~Obj_005d8c80()
 // name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_005cbe40 {
 struct Options { float value; bool b4; bool b5; bool b6; bool b7; bool b8; Options() { value=0; b4=false; b5=false; b6=false; b7=false; b8=false; } };
-struct Member9C { void NiTArray_RemoveAll(); };
+struct Member9C { void NiTArray_RemoveAll_2(); };
 struct Manager {
  int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C;
  int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C;
@@ -12255,7 +12255,7 @@ struct Owner {
 extern Owner* DAT_01074570;
 // pdb: NavMeshRender::UpdateRenderOnlyNavMeshes | NavMeshRender.obj | fnv360_0822_retail, call_dedup, low
 void Owner::NavMeshRender_UpdateRenderOnlyNavMeshes() {
- DAT_01074598->member.NiTArray_RemoveAll();
+ DAT_01074598->member.NiTArray_RemoveAll_2();
  DAT_01074598->FUN_008268a0();
  { Options options; DAT_01074598->FUN_008264c0(&options); }
  member.FUN_006bd950();
@@ -12432,7 +12432,7 @@ struct OutputVt5c1190 {void* unk00;unsigned short* (__thiscall* allocate)(Output
 struct Output5c1190 {
  OutputVt5c1190* vtable;unsigned short* buffer;unsigned int size;unsigned int capacity;
  void FUN_00548790(unsigned int,unsigned int);
- unsigned int BSSimpleArray_AddUninitialized();
+ unsigned int BSSimpleArray_AddUninitialized_2();
  void Clear() {if(buffer) size=0;}
  __forceinline void Add(unsigned short value) {
  if(size==capacity) {
@@ -12444,7 +12444,7 @@ struct Output5c1190 {
  }
 };
 struct Value5c25{unsigned short first,second;};
-struct Map5c25{void**table;unsigned hashSize;void**buckets;unsigned count;bool NiTMapBase_GetAt_2(unsigned short,Value5c25&);};
+struct Map5c25{void**table;unsigned hashSize;void**buckets;unsigned count;bool NiTMapBase_GetAt_3(unsigned short,Value5c25&);};
 struct Face5c1190 {unsigned short indices[3];unsigned short unk06;int unk08;int unk0C;};
 
 struct Owner5c2490 {
@@ -12500,7 +12500,7 @@ unsigned int Owner5c2490::NavMesh_GetPOVsForTriangle(unsigned short index, Outpu
  for (int i = 0; i < 3; ++i) {
   unsigned short value = face->indices[i];
   Value5c25 val;
-  if (map.NiTMapBase_GetAt_2(value, val)) {
+  if (map.NiTMapBase_GetAt_3(value, val)) {
    out->Add(value);
    ++found;
   }
@@ -12508,7 +12508,7 @@ unsigned int Owner5c2490::NavMesh_GetPOVsForTriangle(unsigned short index, Outpu
  if (index >= unkA0) return found;
 unsigned short* p = &unk9C[index];
  if (*p != 0xFFFF) {
-  unsigned int pos = out->BSSimpleArray_AddUninitialized();
+  unsigned int pos = out->BSSimpleArray_AddUninitialized_2();
   unsigned short* buf = out->buffer;
   buf[pos] = *p;
   return found + 1;
@@ -13696,7 +13696,7 @@ int unk2c;
 int unk30;
 int unk34;
 int unk38;
-void PathingNode_Constructor(void*,void*); EntryC5c(void* a,void* b) { PathingNode_Constructor(a,b); } };
+void PathingNode_Constructor_2(void*,void*); EntryC5c(void* a,void* b) { PathingNode_Constructor_2(a,b); } };
 struct ArrayC5c { virtual void v0(); EntryC5c* data; unsigned count;unsigned capacity;unsigned FUN_005c5800(); __forceinline unsigned Append(void* a,void* b) { unsigned i=FUN_005c5800(); new (&data[i]) EntryC5c(a,b); return i; }};
 struct OwnerC5c {
 int unk00;
@@ -14030,9 +14030,9 @@ struct NodeList {
     unsigned capacity;
     void* allocator;
     void FUN_005c5b60();
-    void BSScrapArray_Destructor();
+    void BSScrapArray_Destructor_2();
     __forceinline NodeList() { FUN_005c5b60(); }
-    __forceinline ~NodeList() { BSScrapArray_Destructor(); }
+    __forceinline ~NodeList() { BSScrapArray_Destructor_2(); }
     __forceinline void Clear() { if (data) size = 0; }
 };
 struct OpenSet {
@@ -14153,9 +14153,9 @@ struct NodeList {
     unsigned capacity;
     void* allocator;
     void FUN_005dbdb0();
-    void BSScrapArray_Destructor_4();
+    void BSScrapArray_Destructor_7();
     __forceinline NodeList() { FUN_005dbdb0(); }
-    __forceinline ~NodeList() { BSScrapArray_Destructor_4(); }
+    __forceinline ~NodeList() { BSScrapArray_Destructor_7(); }
     __forceinline void Clear() { if (data) size = 0; }
 };
 struct OpenSet {
@@ -14468,7 +14468,7 @@ template <class V> struct Map {
         for (unsigned int i = 0; i < hashSize; ++i) if (table[i]) return table[i];
         return 0;
     }
-    __declspec(noalias) void NiTMapBase_GetNext_2(void** pos, void** key, V** value);
+    __declspec(noalias) void NiTMapBase_GetNext_7(void** pos, void** key, V** value);
     void FUN_006bd950();
 };
 struct Owner {
@@ -14497,7 +14497,7 @@ void Owner::FUN_005d9990()
     while (pos) {
         void* key;
         OuterVal* value;
-        map1.NiTMapBase_GetNext_2(&pos, &key, &value);
+        map1.NiTMapBase_GetNext_7(&pos, &key, &value);
         if (value) {
             value->NavMeshInfo_Destructor();
             DAT_01090a78.MemoryManager_Deallocate(value);
@@ -14508,7 +14508,7 @@ void Owner::FUN_005d9990()
     while (pos) {
         void* key;
         InnerMap* value;
-        map2.NiTMapBase_GetNext_2(&pos, &key, &value);
+        map2.NiTMapBase_GetNext_7(&pos, &key, &value);
         Item* it = value->GetFirstPos();
         while (it) {
             void* k;
@@ -15300,7 +15300,7 @@ struct Record {
  void NavMeshInfo_FillPortalChunk(void*);
 };
 struct Item;
-struct Map {void* table;unsigned count;Item** buckets;unsigned size;void NiTMapBase_GetNext_2(Item**,unsigned*,Record**);Record* Next(Item*& p){unsigned k;Record* r;NiTMapBase_GetNext_2(&p,&k,&r);return r;}Item* First(){unsigned index=0;unsigned limit=count;if(index<limit){Item** base=buckets;Item** slot=base;do{if(*slot)return base[index];++index;++slot;}while(index<limit);}return 0;}};
+struct Map {void* table;unsigned count;Item** buckets;unsigned size;void NiTMapBase_GetNext_7(Item**,unsigned*,Record**);Record* Next(Item*& p){unsigned k;Record* r;NiTMapBase_GetNext_7(&p,&k,&r);return r;}Item* First(){unsigned index=0;unsigned limit=count;if(index<limit){Item** base=buckets;Item** slot=base;do{if(*slot)return base[index];++index;++slot;}while(index<limit);}return 0;}};
 struct Owner {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18;Map map;void TESForm_StartForm();void TESForm_CloseForm();void NavMeshInfoMap_Save();};
 struct Header {
  unsigned tag,size,flags,form,stamp;unsigned short version,unknown;
@@ -15380,11 +15380,11 @@ struct Node;
 struct Map {
     int unk00; unsigned size; Node** table;
     Node* Begin() { for (unsigned i = 0; i < size; ++i) if (table[i]) return table[i]; return 0; }
-    __declspec(noalias) void NiTMapBase_GetNext_2(Node*& pos, unsigned& key, Entry*& value);
-    __forceinline void AdvanceTyped(Node*& pos, Entry*& value) { unsigned key; NiTMapBase_GetNext_2(pos,key,value); }
+    __declspec(noalias) void NiTMapBase_GetNext_7(Node*& pos, unsigned& key, Entry*& value);
+    __forceinline void AdvanceTyped(Node*& pos, Entry*& value) { unsigned key; NiTMapBase_GetNext_7(pos,key,value); }
 };
 __forceinline Held::Held(Map& map, Node*& pos, Entry*& value) {
-    map.NiTMapBase_GetNext_2(pos, key, value);
+    map.NiTMapBase_GetNext_7(pos, key, value);
     obj = 0;
 }
 struct Typed { int unk00; char type; };
@@ -15461,7 +15461,7 @@ bool Owner::NavMeshInfoMap_ProcessBeforeSave()
             Node* pos = map.Begin();
             while (pos) {
                 unsigned key; Entry* value;
-                map.NiTMapBase_GetNext_2(pos, key, value);
+                map.NiTMapBase_GetNext_7(pos, key, value);
             }
             vfc8(0);
         } else {
@@ -15708,7 +15708,7 @@ struct Outer5d9b {
     virtual unsigned KeyToHashIndex(unsigned key) const;
     unsigned unk04; Node5d9b** unk08;
     Node5d9b* Begin() { for (unsigned i = 0; i < unk04; ++i) if (unk08[i]) return unk08[i]; return 0; }
-    void NiTMapBase_GetNext_2(Node5d9b** pos, unsigned* key, Inner5d9b** val)
+    void NiTMapBase_GetNext_7(Node5d9b** pos, unsigned* key, Inner5d9b** val)
     {
         Node5d9b* item = *pos;
         *key = item->key;
@@ -15745,7 +15745,7 @@ bool Owner5d9b::NavMeshInfoMap_CheckAllNavmeshBoundingBoxes()
     {
         unsigned key;
         Inner5d9b* value;
-        unk2C.NiTMapBase_GetNext_2(&cursor, &key, &value);
+        unk2C.NiTMapBase_GetNext_7(&cursor, &key, &value);
         Item5d9b* item = value->Begin();
         while (item)
         {
@@ -18294,14 +18294,14 @@ struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Dea
 extern Heap DAT_01090a78;
 struct EdgeArray {
  virtual ~EdgeArray() { if(data) BSSimpleArray__Deallocate(data); data=0; capacity=0; count=0; }
- virtual EdgeRecord* BSSimpleArray__Allocate_4(unsigned int);
+ virtual EdgeRecord* BSSimpleArray__Allocate_16(unsigned int);
  virtual void BSSimpleArray__Deallocate(void*);
  EdgeRecord* data; unsigned int count,capacity;
- EdgeArray(unsigned int initial=0):data(0),count(0),capacity(initial) { if(initial) data=BSSimpleArray__Allocate_4(initial); }
+ EdgeArray(unsigned int initial=0):data(0),count(0),capacity(initial) { if(initial) data=BSSimpleArray__Allocate_16(initial); }
  void FUN_0079ecc0(unsigned int,unsigned int);
  __forceinline void Append(GridMesh* mesh,unsigned short triangle,int edge) {
   if(count==capacity) {
-   if(!capacity) { data=BSSimpleArray__Allocate_4(4); capacity=4; }
+   if(!capacity) { data=BSSimpleArray__Allocate_16(4); capacity=4; }
    else { unsigned int next=capacity>1024 ? capacity+1024 : capacity*2;
     FUN_0079ecc0(next,count); capacity=next; }
   }
@@ -18324,10 +18324,10 @@ struct IncidentMapBase {
  virtual ~IncidentMapBase() { FUN_006bd950(); FUN_0089e890(buckets); }
  virtual unsigned int FUN_005bd020(VertexKey) const;
  virtual bool NiTMapBase_IsKeysEqual_2(VertexKey,VertexKey) const;
- virtual void NiTMapBase_SetValue_3(IncidentNode*,VertexKey,IncidentEntry*);
+ virtual void NiTMapBase_SetValue_7(IncidentNode*,VertexKey,IncidentEntry*);
  virtual void FUN_0078c030(IncidentNode*);
- virtual IncidentNode* NiTMap_NewItem()=0;
- virtual void NiTMap_DeleteItem(IncidentNode*)=0;
+ virtual IncidentNode* NiTMap_NewItem_6()=0;
+ virtual void NiTMap_DeleteItem_4(IncidentNode*)=0;
  unsigned int bucketCount; IncidentNode** buckets; unsigned int count;
  IncidentMapBase(unsigned int size):bucketCount(size),count(0) {
   buckets=(IncidentNode**)FUN_0089e810(size*sizeof(IncidentNode*));
@@ -18339,11 +18339,11 @@ struct IncidentMapBase {
 struct IncidentMap : IncidentMapBase {
  IncidentMap(unsigned int size):IncidentMapBase(size){}
  virtual ~IncidentMap() { FUN_006bd950(); }
- virtual IncidentNode* NiTMap_NewItem();
- virtual void NiTMap_DeleteItem(IncidentNode*);
+ virtual IncidentNode* NiTMap_NewItem_6();
+ virtual void NiTMap_DeleteItem_4(IncidentNode*);
  typedef IncidentNode* Position;
  bool FUN_005bcf10(VertexKey,IncidentEntry**);
- void NiTMapBase_SetAt_2(VertexKey,IncidentEntry*);
+ void NiTMapBase_SetAt_5(VertexKey,IncidentEntry*);
  void FUN_005bcf90(Position*,VertexKey*,IncidentEntry**);
  Position GetFirstPosition() const {
   for(unsigned int i=0;i<bucketCount;++i) if(buckets[i]) return buckets[i];
@@ -18433,7 +18433,7 @@ void GridMesh::NavMesh_CreatePOVs() {
     if(!incidents.FUN_005bcf10(VertexKey(this,vertex),&a)) {
      IncidentEntry* fresh=new IncidentEntry;
      fresh->mesh=this; fresh->vertex=vertex; a=fresh;
-     incidents.NiTMapBase_SetAt_2(VertexKey(this,vertex),a);
+     incidents.NiTMapBase_SetAt_5(VertexKey(this,vertex),a);
     }
     a->boundaryEdges.Append(this,(unsigned short)triangleIndex,edge);
     vertex=triangle.vertex[(edge+1)%3];
@@ -18441,7 +18441,7 @@ void GridMesh::NavMesh_CreatePOVs() {
     if(!incidents.FUN_005bcf10(VertexKey(this,vertex),&b)) {
      IncidentEntry* fresh=new IncidentEntry;
      fresh->mesh=this; fresh->vertex=vertex; b=fresh;
-     incidents.NiTMapBase_SetAt_2(VertexKey(this,vertex),b);
+     incidents.NiTMapBase_SetAt_5(VertexKey(this,vertex),b);
     }
     b->boundaryEdges.Append(this,(unsigned short)triangleIndex,edge);
    } else if(triangle.flags&(1u<<edge)) {
@@ -18450,7 +18450,7 @@ void GridMesh::NavMesh_CreatePOVs() {
     if(!incidents.FUN_005bcf10(VertexKey(this,vertex),&a)) {
      IncidentEntry* fresh=new IncidentEntry;
      fresh->mesh=this; fresh->vertex=vertex; a=fresh;
-     incidents.NiTMapBase_SetAt_2(VertexKey(this,vertex),a);
+     incidents.NiTMapBase_SetAt_5(VertexKey(this,vertex),a);
     }
     a->flaggedEdges.Append(this,(unsigned short)triangleIndex,edge);
     vertex=triangle.vertex[(edge+1)%3];
@@ -18458,7 +18458,7 @@ void GridMesh::NavMesh_CreatePOVs() {
     if(!incidents.FUN_005bcf10(VertexKey(this,vertex),&b)) {
      IncidentEntry* fresh=new IncidentEntry;
      fresh->mesh=this; fresh->vertex=vertex; b=fresh;
-     incidents.NiTMapBase_SetAt_2(VertexKey(this,vertex),b);
+     incidents.NiTMapBase_SetAt_5(VertexKey(this,vertex),b);
     }
     b->flaggedEdges.Append(this,(unsigned short)triangleIndex,edge);
    }
@@ -18979,7 +18979,7 @@ struct Map5db660 {
             if (unk08[i]) return unk08[i];
         return 0;
     }
-    __declspec(noalias) void NiTMapBase_GetNext_2(Node5db660** pos, unsigned* key, Value5db660** val);
+    __declspec(noalias) void NiTMapBase_GetNext_7(Node5db660** pos, unsigned* key, Value5db660** val);
     void FUN_00899cf0(unsigned key);
 };
 
@@ -19029,7 +19029,7 @@ void Owner5db660::NavMeshInfoMap_InitItem()
     unsigned key;
     Value5db660* value;
     while (pos) {
-        map.NiTMapBase_GetNext_2(&pos, &key, &value);
+        map.NiTMapBase_GetNext_7(&pos, &key, &value);
         bool missing = false;
         TESForm5db660* form = TESForm_GetFormByNumericID(value->unk04);
         if (!form) {
@@ -20246,7 +20246,7 @@ struct CopyArray6 {
     }
     T& GetAt(int aiValue) { return pBuffer[aiValue]; }
     void SetSize(unsigned int size, bool shrink);
-    void BSSimpleArray_CopyTo_2(CopyArray6* apTarget);
+    void BSSimpleArray_CopyTo_7(CopyArray6* apTarget);
 };
 
 __forceinline void CopyArray6::SetSize(unsigned int size, bool shrink)
@@ -20289,7 +20289,7 @@ __forceinline void CopyArray6::SetSize(unsigned int size, bool shrink)
 
 // pdb: BSSimpleArray<NavMeshBounds::NavMeshBoundsTriangle,1024>::CopyTo<1024> | NavMeshBounds.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aDestArray
-void CopyArray6::BSSimpleArray_CopyTo_2(CopyArray6* apTarget)
+void CopyArray6::BSSimpleArray_CopyTo_7(CopyArray6* apTarget)
 {
     apTarget->SetSize(iSize, true);
     for (unsigned int i = 0; i < iSize; i++)
@@ -22299,7 +22299,7 @@ template <class K, class V> struct PtrMap {
     MapItem<K, V>** table;
     unsigned int count;
     bool FUN_00bea7b0(K key, V& val);
-    void NiTMapBase_SetAt_4(K key, V val);
+    void NiTMapBase_SetAt_11(K key, V val);
 };
 // The lookup is a template member, so the original compiler saw its body too. With it visible the compiler knows
 // the address of the result variable is not kept, and the result then lives in a register with one stack home
@@ -22359,12 +22359,12 @@ void n5db4a0::Owner::NavMeshInfoMap_AddInfoToCellKeyMap(Info* info)
                 hashSize = 1009;
         }
         cells = new CellMap(hashSize);
-        map.NiTMapBase_SetAt_4(id, cells);
+        map.NiTMapBase_SetAt_11(id, cells);
     }
     InfoArray* array;
     if (!cells->FUN_00bea7b0(key, array)) {
         array = new InfoArray;
-        cells->NiTMapBase_SetAt_4(key, array);
+        cells->NiTMapBase_SetAt_11(key, array);
     }
     if (array->Find(info) == -1)
         array->Add(info);
@@ -23412,14 +23412,14 @@ struct Node {Node* next;unsigned key;FUN_005d8be0* value;};
 struct Map {
  virtual void v00(); virtual unsigned Hash(unsigned); virtual bool IsKeysEqual(unsigned,unsigned); unsigned count;Node** data;unsigned unk0c;
  Node* Begin(){for(unsigned i=0;i<count;++i)if(data[i])return data[i];return 0;}
- void NiTMapBase_GetNext_2(Node**,unsigned*,FUN_005d8be0**);
+ void NiTMapBase_GetNext_7(Node**,unsigned*,FUN_005d8be0**);
  // NiTMapBase::GetAt: a template defined in a header, so its body is visible to the caller (the out-value does not escape)
  bool FUN_00bea7b0(unsigned key,FUN_005d8be0*& value){unsigned index=Hash(key);Node* item=data[index];while(item){if(IsKeysEqual(key,item->key)){value=item->value;return true;}item=item->next;}return false;}
- void NiTMapBase_SetAt_4(unsigned,FUN_005d8be0*);
+ void NiTMapBase_SetAt_11(unsigned,FUN_005d8be0*);
  // inline lookup returning the found info or 0 (like NavMeshInfoMap::GetNavMeshInfo); the returned pointer takes no scratch-register turn
  FUN_005d8be0* Lookup(unsigned id){FUN_005d8be0* v;if(FUN_00bea7b0(id,v))return v;return 0;}
 };
-void Map::NiTMapBase_GetNext_2(Node** cursor,unsigned* key,FUN_005d8be0** value) {
+void Map::NiTMapBase_GetNext_7(Node** cursor,unsigned* key,FUN_005d8be0** value) {
  Node* entry=*cursor; *key=entry->key; *value=entry->value;
  if(entry->next) {*cursor=entry->next; return;}
  unsigned bucket=Hash(entry->key)+1;
@@ -23519,7 +23519,7 @@ bool Owner::NavMeshInfoMap_Load(File* file){
   Node* cursor=map.Begin();
   while(cursor){
    unsigned key;FUN_005d8be0* info;
-   map.NiTMapBase_GetNext_2(&cursor,&key,&info);
+   map.NiTMapBase_GetNext_7(&cursor,&key,&info);
    FUN_005d8be0* record=info;
    for(unsigned i=0;i<record->doors.count;++i){
     record->doors.SetAt(i,((Link*)record->doors.GetAt(i))->parent);
@@ -23580,7 +23580,7 @@ bool Owner::NavMeshInfoMap_Load(File* file){
      preferred.FUN_00602700(preferredMember);
      doors.FUN_00602700(doorsMember);
      delete info;
-   }else map.NiTMapBase_SetAt_4(info->id,info);
+   }else map.NiTMapBase_SetAt_11(info->id,info);
    break;
   }
   }
@@ -23692,7 +23692,7 @@ struct TransitionZ {
 unsigned int unk0000; unsigned int unk0004; unsigned int unk0008; unsigned int unk000c; struct CellZ* cell1; unsigned int unk0014; unsigned int unk0018; PointZ position1;   CellZ* cell2; unsigned int unk002c; unsigned int unk0030; PointZ position2;  
 };
 
-struct OutZ { OutZ(FUN_005fc4d0* p, void* c) { PathingNode_Constructor(p,c); } void PathingNode_Constructor(FUN_005fc4d0*,void*); unsigned unk00; unsigned unk04; unsigned unk08; unsigned unk0c; unsigned unk10; unsigned unk14; unsigned unk18; unsigned unk1c; unsigned unk20; unsigned unk24; unsigned unk28; unsigned unk2c; unsigned unk30; unsigned unk34; unsigned unk38; };
+struct OutZ { OutZ(FUN_005fc4d0* p, void* c) { PathingNode_Constructor_2(p,c); } void PathingNode_Constructor_2(FUN_005fc4d0*,void*); unsigned unk00; unsigned unk04; unsigned unk08; unsigned unk0c; unsigned unk10; unsigned unk14; unsigned unk18; unsigned unk1c; unsigned unk20; unsigned unk24; unsigned unk28; unsigned unk2c; unsigned unk30; unsigned unk34; unsigned unk38; };
 struct ArrayZ { virtual void slot0(); virtual OutZ* allocate(unsigned); OutZ* data; unsigned count,capacity;
  void FUN_005c4fa0(unsigned,unsigned);
  OutZ& GetAt(const unsigned& k){ return data[k]; } unsigned append() { if(count==capacity) { if(!capacity) {data=allocate(4);capacity=4;} else {unsigned n=capacity>0x400?capacity+0x400:capacity*2;FUN_005c4fa0(n,count);capacity=n;} } ++count;return count-1; }
@@ -27092,7 +27092,7 @@ template <class T> struct SimpleArray {
     unsigned int capacity;
 
     void FUN_00799ae0(unsigned int newCapacity, unsigned int oldSize);
-    void BSSimpleArray__MoveItems_7(T* dest, T* src, unsigned int count);
+    void FUN_005e30b0(T* dest, T* src, unsigned int count);
 
     unsigned int GetSize() { return iSize; }
     T& GetAt(unsigned short index) { return pBuffer[index]; }
@@ -27109,7 +27109,7 @@ template <class T> struct SimpleArray {
     __forceinline void RemoveFast(unsigned int index) {
         unsigned int remaining = iSize - index - 1;
         unsigned int moved = remaining < 1 ? remaining : 1;
-        BSSimpleArray__MoveItems_7(pBuffer + index, pBuffer + iSize - moved, moved);
+        FUN_005e30b0(pBuffer + index, pBuffer + iSize - moved, moved);
         --iSize;
     }
     __forceinline void Add(T const& value) {
@@ -28409,12 +28409,11 @@ struct PtrList {
  void FUN_005e4fb0(unsigned,bool);
 };
 struct Out {void* table;PtrList* data;unsigned count,capacity; unsigned Size()const{return count;} Ref* RefAt(unsigned i){return &((Ref*)data)[i];} PtrList& operator[](unsigned i){return data[i];} PtrList* At(unsigned i){return &data[i];}
- void BSSimpleArray_SetSize_3(unsigned,bool);
- void Reserve(unsigned n){BSSimpleArray_SetSize_3(n+1,true);}
+ void BSSimpleArray_SetSize_10(unsigned,bool);
+ void Reserve(unsigned n){BSSimpleArray_SetSize_10(n+1,true);}
 };
 struct Ends {Vec* first;Vec* second; Vec* Start()const{return first;} Vec* End()const{return second;}};
-// pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-struct Face {unsigned short i0,i1,i2,unk06;unsigned unk08;unsigned flags; bool hkClassMember_isNotOwner(int e)const{return (flags&(1<<e))!=0;}};
+struct Face {unsigned short i0,i1,i2,unk06;unsigned unk08;unsigned flags; bool HasFlag(int e)const{return (flags&(1<<e))!=0;}};
 struct Graph {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28;Vec* points;int unk30,unk34,unk38;Face* faces;
  unsigned NavMesh_GetPOVsForTriangle(unsigned short,UShortList*);unsigned FUN_005c1190(unsigned short,UShortList*);bool NavMesh_GetPOVForVertex(unsigned short,Encoded&);
  Ends NavMesh_GetEdgeVertices(unsigned short,unsigned);
@@ -28473,7 +28472,7 @@ bool Owner::NavMeshPOVSearch_BuildPOVListForTriangles(Out* input,Out* out) {
        p->kind=0;p->pos=r->graph->Point(r->index);p->radius=settings->GetRadius();p->index=r->index;
        Face* a=r->graph->FaceAt(ends.first.Triangle());
        Face* b=r->graph->FaceAt(ends.second.Triangle());
-       if(a->hkClassMember_isNotOwner(ends.first.Edge())||b->hkClassMember_isNotOwner(ends.second.Edge()))p->kind=1;
+       if(a->HasFlag(ends.first.Edge())||b->HasFlag(ends.second.Edge()))p->kind=1;
        Ends e1=r->graph->NavMesh_GetEdgeVertices(ends.first.Triangle(),ends.first.Edge());
        Ends e2=r->graph->NavMesh_GetEdgeVertices(ends.second.Triangle(),ends.second.Edge());
        p->first=*e1.End()-*e1.Start();p->second=*e2.End()-*e2.Start();
@@ -28544,14 +28543,14 @@ struct S5c3dd0_ShortArray {
     unsigned size;
     unsigned capacity;
     void FUN_005480e0(unsigned short* dest, unsigned short* src, unsigned count);
-    void BSSimpleArray__MoveItems_7(unsigned short* dest, unsigned short* src, unsigned count);
+    void FUN_005e30b0(unsigned short* dest, unsigned short* src, unsigned count);
     __forceinline void Resize(unsigned n, unsigned keep) {
         if (data) {
             if (keep == capacity) {
                 data = Reallocate(data, n);
             } else {
                 unsigned short* p = Allocate(n);
-                BSSimpleArray__MoveItems_7(p, data, keep);
+                FUN_005e30b0(p, data, keep);
                 Free(data);
                 data = p;
             }
@@ -28744,14 +28743,14 @@ public:
     }
     T& GetAt(unsigned int index) { return pBuffer[index]; }
     T* GetAtPointer(unsigned int index) { return &pBuffer[index]; }
-    void BSSimpleArray__MoveItems_7(T* destination, T* source, unsigned int count);
+    void FUN_005e30b0(T* destination, T* source, unsigned int count);
     void FUN_00799ae0(unsigned int newCapacity, unsigned int preserveCount) {
         if (pBuffer) {
             if (preserveCount == iAllocSize) {
                 pBuffer = _Reallocate(pBuffer, newCapacity);
             } else {
                 T* newBuffer = _Allocate(newCapacity);
-                BSSimpleArray__MoveItems_7(newBuffer, pBuffer, preserveCount);
+                FUN_005e30b0(newBuffer, pBuffer, preserveCount);
                 _Deallocate(pBuffer);
                 pBuffer = newBuffer;
             }
@@ -28820,7 +28819,7 @@ public:
         return false;
     }
     bool FUN_00bea7b0(K key, V& val) const;
-    void NiTMapBase_GetNext_2(void*& pos, K& key, V& val) const {
+    void NiTMapBase_GetNext_7(void*& pos, K& key, V& val) const {
         NiTMapItem<K, V>* item = (NiTMapItem<K, V>*)pos;
         key = item->m_key;
         val = item->m_val;
@@ -29043,7 +29042,7 @@ void NavMeshInfoMap::NavMeshInfoMap_CheckMap()
     while (it) {
         unsigned int navmeshID;
         NavMeshInfo* pinfo;
-        InfoMap.NiTMapBase_GetNext_2(it, navmeshID, pinfo);
+        InfoMap.NiTMapBase_GetNext_7(it, navmeshID, pinfo);
         if (!pinfo->GetParentSpace()) {
             FUN_00887da0(DAT_00e01900, pinfo->GetNavMeshID(), pinfo->NavMeshInfo_GetCell() ? pinfo->NavMeshInfo_GetCell()->GetEditorID() : "");
             infosToRemove.Add(pinfo);
@@ -29195,10 +29194,10 @@ struct MemoryManager { void MemoryManager_Deallocate(void*); };
 extern MemoryManager DAT_01090a78;
 struct Obj {
     void FUN_005c8c40();
-    Obj* NiTMap_ScalarDeletingDestructor(unsigned flags);
+    Obj* NiTMap_ScalarDeletingDestructor_31(unsigned flags);
 };
 // pdb: NiTMap<TESObjectCELL *,NiPointer<NiNode> >::`scalar deleting destructor' | NavMeshRender.obj | fnv360_0822_debug, vtable, medium
-Obj* Obj::NiTMap_ScalarDeletingDestructor(unsigned flags) {
+Obj* Obj::NiTMap_ScalarDeletingDestructor_31(unsigned flags) {
     FUN_005c8c40();
     if (flags & 1) DAT_01090a78.MemoryManager_Deallocate(this);
     return this;
@@ -29216,9 +29215,9 @@ struct SimpleArray {
     void* data;
     unsigned size;
     unsigned capacity;
-    void BSSimpleArray_Destructor_6();
+    void BSSimpleArray_Destructor_32();
 };
-void SimpleArray::BSSimpleArray_Destructor_6() {
+void SimpleArray::BSSimpleArray_Destructor_32() {
     vtable = &DAT_00e00ff4;
     if (data) {
         DAT_00e00ffc(data);
@@ -29464,7 +29463,7 @@ template<class T> struct Array {
     virtual void Free(T*);
     virtual T* Reallocate(T*, unsigned);
     void FUN_0079ecc0(unsigned, unsigned);
-    void BSSimpleArray_SetSize_4(unsigned, bool);
+    void BSSimpleArray_SetSize_11(unsigned, bool);
 
     void FUN_005c86f0(T* p, unsigned count) { for (unsigned i = 0; i < count; ++i) new (p + i) T; }
     Array(unsigned count) : data(0), size(0), capacity(0) {
@@ -29748,7 +29747,7 @@ void Renderer::NavMeshRender_AddDrawOnlyNavMeshes(Cell* apCell, bool abUpdate)
                 if (triColor)
                 {
                     triVertList.SetSize(triVertexCount + 3, true);
-                    triColorList.BSSimpleArray_SetSize_4(triVertexCount + 3, true);
+                    triColorList.BSSimpleArray_SetSize_11(triVertexCount + 3, true);
                     triVertList.SetAt(triVertexCount, triVertList.GetAt(verts[0]));
                     triColorList.GetAt(triVertexCount) = GetColor(triColor);
                     triIndices[indexCount] = triVertexCount;

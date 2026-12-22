@@ -74,8 +74,8 @@ struct FUN_00a41520_cls
     unsigned short m_uGrowStep;
 
     int FindPairIndex(void* apFirst, void* apSecond);
-    void NiTArray_SetSize_2(unsigned int auiNewSize);
-    void NiTArray_SetAt(unsigned int auiIndex, KeyPair** appEntry);
+    void NiTArray_SetSize(unsigned int auiNewSize);
+    void NiTArray_SetAt_4(unsigned int auiIndex, KeyPair** appEntry);
 
     bool FUN_00a41520(void* apFirst, void* apSecond);
 };
@@ -91,9 +91,9 @@ bool FUN_00a41520_cls::FUN_00a41520(void* apFirst, void* apSecond)
 
         unsigned int ItemUpdateArray = m_uCount;
         if (ItemUpdateArray >= m_uCapacity)
-            NiTArray_SetSize_2(m_uGrowStep + ItemUpdateArray);
+            NiTArray_SetSize(m_uGrowStep + ItemUpdateArray);
 
-        NiTArray_SetAt(ItemUpdateArray, &pEntry);
+        NiTArray_SetAt_4(ItemUpdateArray, &pEntry);
     }
     return false;
 }
@@ -138,7 +138,7 @@ struct S_Interface
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTArray<Actor *,NiTMallocInterface<Actor *> >::SetSize | DetailedActorPathHandler.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: uiMaxSize
-void FUN_00a41520_cls::NiTArray_SetSize_2(unsigned int auiNewSize)
+void FUN_00a41520_cls::NiTArray_SetSize(unsigned int auiNewSize)
 {
     if (auiNewSize == m_uCapacity)
         return;
@@ -182,7 +182,7 @@ void FUN_00a41520_cls::NiTArray_SetSize_2(unsigned int auiNewSize)
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTArray<NiAVObject *,NiTMallocInterface<NiAVObject *> >::SetAt | BSTempEffectParticle.obj | fnv360_0721_beta, objrun, low
 // pdb params: uiIndex, element
-void FUN_00a41520_cls::NiTArray_SetAt(unsigned int auiIndex, KeyPair** appEntry)
+void FUN_00a41520_cls::NiTArray_SetAt_4(unsigned int auiIndex, KeyPair** appEntry)
 {
     if (auiIndex >= m_uCount)
     {
@@ -328,7 +328,7 @@ class NiTObjectArrayA47
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetSize_6(unsigned int uiMaxSize);
 };
 
 // Resizes the object array to uiMaxSize, releasing surplus elements and reallocating m_pBase while preserving existing entries.
@@ -336,7 +336,7 @@ class NiTObjectArrayA47
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiTArray<NiPointer<NiMetricsOutputModule>,NiTNewInterface<NiPointer<NiMetricsOutputModule> > >::SetSize | NiMetricsLayer.obj | fnv360_0721_beta, call_dedup, low
 // pdb params: uiMaxSize
-void NiTObjectArrayA47::NiTArray_SetSize(unsigned int uiMaxSize)
+void NiTObjectArrayA47::NiTArray_SetSize_6(unsigned int uiMaxSize)
 {
     if (uiMaxSize == m_usMaxSize)
         return;
@@ -900,12 +900,12 @@ struct S_00c1e9a0_Array
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetSize_6(unsigned int uiMaxSize);
 };
 
 // Sets the array capacity to uiMaxSize, clearing entries past it, copying entries into a new buffer from FUN_00c1d740 and releasing the old buffer.
 // @fnv 0x00c1e9a0
-void S_00c1e9a0_Array::NiTArray_SetSize(unsigned int uiMaxSize)
+void S_00c1e9a0_Array::NiTArray_SetSize_6(unsigned int uiMaxSize)
 {
     if (uiMaxSize == m_usMaxSize)
         return;
@@ -1270,13 +1270,13 @@ class NiTArrayX
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
 
-    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetSize_6(unsigned int uiMaxSize);
     void Set(unsigned int uiIndex, const ElemPtr& element);
 
     unsigned int SetAtGrow(unsigned int uiIndex, const ElemPtr& element)
     {
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize(uiIndex + m_usGrowBy);
+            NiTArray_SetSize_6(uiIndex + m_usGrowBy);
         Set(uiIndex, element);
         return uiIndex;
     }
@@ -1393,7 +1393,7 @@ struct ShaderConstantEntryArray
     unsigned short grow;
 
     void Resize(unsigned int newCapacity);
-    void NiTArray_SetAt_2(unsigned int index, void* element);
+    void NiTArray_SetAt_14(unsigned int index, void* element);
     unsigned int FUN_00e87800(const ElemPtr& element);
 };
 
@@ -1417,6 +1417,6 @@ unsigned int ShaderConstantEntryArray::FUN_00e87800(const ElemPtr& element)
     unsigned int oldCount = count;
     if (oldCount >= capacity)
         Resize(grow + oldCount);
-    NiTArray_SetAt_2(oldCount, (void*)&element);
+    NiTArray_SetAt_14(oldCount, (void*)&element);
     return oldCount;
 }

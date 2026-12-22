@@ -287,7 +287,7 @@ class BA8F690StringArray
 extern const char* g_pcA8F690Name;
 
 char* __cdecl NiGetViewerString_2(const char* pcString);
-char* __cdecl NiGetViewerString(const char* pcName, bool bValue);
+char* __cdecl NiGetViewerString_3(const char* pcName, bool bValue);
 
 class BA8F690Property
 {
@@ -313,7 +313,7 @@ void BA8F690Property::GetViewerStrings(BA8F690StringArray* pkStrings)
     BaseGetViewerStrings(pkStrings);
     pkStrings->Add(NiGetViewerString_2(g_pcA8F690Name));
     bool bCulled = (m_ucFlags & 1) != 0;
-    pkStrings->Add(NiGetViewerString("bCulled", bCulled));
+    pkStrings->Add(NiGetViewerString_3("bCulled", bCulled));
 }
 
 extern int DAT_0109f68c;

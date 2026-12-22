@@ -38,13 +38,13 @@ void S_00cd4b60::hkMatrix3_transpose()
 
 struct S_00cd55a0
 {
-    void hkMatrix3_invertSymmetric();
+    void hkMatrix3_invertSymmetric_2();
 };
 // @fnv 0x00cd55a0
 // Only jumps to hkMatrix3::invertSymmetric (0x0096cac0).
 void FUN_00cd55a0(S_00cd55a0* p)
 {
-    p->hkMatrix3_invertSymmetric();
+    p->hkMatrix3_invertSymmetric_2();
 }
 
 struct CD4BA0Matrix3
@@ -81,7 +81,7 @@ struct Matrix3x4
 class CMatrixOps
 {
   public:
-    bool bhkCapsuleShape_Init(struct S_91db00* arInfo);
+    bool bhkCapsuleShape_Init_2(struct S_91db00* arInfo);
 
   private:
     Matrix3x4 m_mat;
@@ -140,7 +140,7 @@ class CMatrixOpsBridge
     virtual void v45();
     virtual void v46();
     virtual bool v47(void* p);
-    void bhkCapsuleShape_Init_2(const float* pB, const float* pA, float f);
+    void bhkCapsuleShape_Init(const float* pB, const float* pA, float f);
 };
 
 // The capsule's construction info: the radius and the two end points.
@@ -161,7 +161,7 @@ struct S_91db00
 };
 // pdb: bhkCapsuleShape::Init | bhkCapsuleShape.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: arInfo
-bool CMatrixOps::bhkCapsuleShape_Init(S_91db00* p)
+bool CMatrixOps::bhkCapsuleShape_Init_2(S_91db00* p)
 {
     if (p != 0)
     {
@@ -175,7 +175,7 @@ bool CMatrixOps::bhkCapsuleShape_Init(S_91db00* p)
         b[1] = p->m_14;
         b[2] = p->m_18;
         b[3] = p->m_1c;
-        reinterpret_cast<CMatrixOpsBridge*>(this)->bhkCapsuleShape_Init_2(b, a, p->m_04);
+        reinterpret_cast<CMatrixOpsBridge*>(this)->bhkCapsuleShape_Init(b, a, p->m_04);
     }
     return reinterpret_cast<CMatrixOpsBridge*>(this)->v47(p);
 }
@@ -628,7 +628,7 @@ struct hkMatInv
 
 // Computes three column cross products, substitutes a value when the determinant is below a threshold, then scales the columns by its reciprocal.
 // @fnv 0x00cd5050
-void S_00cd55a0::hkMatrix3_invertSymmetric()
+void S_00cd55a0::hkMatrix3_invertSymmetric_2()
 {
     hkMatInv* m = (hkMatInv*)this;
     hkVecInv r0;

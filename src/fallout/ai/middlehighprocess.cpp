@@ -11425,7 +11425,7 @@ struct P124Matrix
     P124Matrix();
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     void NiMatrix3_MakeZRotation(float);
-    P124Point NiMatrix3_OperatorMultiply_3(const P124Point*);
+    P124Point NiMatrix3_OperatorMultiply_2(const P124Point*);
 };
 struct P124Marker
 {
@@ -13846,7 +13846,7 @@ class ThreeByThreeMatrix : public S_006815c0
     float m21;
     float m22;
     void NiMatrix3_MakeZRotation(float);
-    NiPoint3 NiMatrix3_OperatorMultiply_3(const NiPoint3*) const;
+    NiPoint3 NiMatrix3_OperatorMultiply_2(const NiPoint3*) const;
 };
 
 using ::TESBoundObject;

@@ -108,6 +108,7 @@ Provenance markers:
 - A name we invent is marked `// name: invented` and never presented as original. Start-up code gets such names from what
   the executable shows it doing: `InitSetting_<setting>`, `DestroySetting_<setting>`, `InitHkClass_<class>`, `InitRTTI_<class>`.
 - A number at the end (`ModelLoader_QueueModel_2`) keeps functions with the same original name apart, usually overloads.
+  A number belongs to one function in the whole tree, not per file: before you add one, check that no other address has it.
 
 ## Project profile
 

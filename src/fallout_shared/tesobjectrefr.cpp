@@ -5662,7 +5662,7 @@ struct S0041b470
 struct XActor
 {
     S0041b470* GetExtra() const;
-    unsigned int NiTMap_DeleteItem();
+    unsigned int NiTMap_DeleteItem_3();
 };
 
 }  // namespace fnv_00572d10
@@ -7006,7 +7006,7 @@ struct InventoryChanges
 {
     bool CreateForReference();
     static InventoryChanges* __cdecl CreateForReference(TESObjectREFR*);
-    void BSMapBase_ScalarDeletingDestructor(BGSLoadFormBuffer*);
+    void BSMapBase_ScalarDeletingDestructor_3(BGSLoadFormBuffer*);
 };
 struct ExtraDataList
 {
@@ -9012,7 +9012,7 @@ struct RefStub
     virtual void v071();
     virtual void v072();
     virtual void Update(int a, int b);
-    virtual int hkClassMember_isNotOwner();
+    virtual int HasFlag();
     int unk04;
     int unk08;
     int unk0C;
@@ -10584,7 +10584,7 @@ struct XRef
     void FUN_00693ef0(bool);
     void FUN_00570f70(XNode*);
     bool FUN_00448a20();
-    void TESTopicInfo_SavesBefore();
+    void TESTopicInfo_SavesBefore_2();
     float GetScale();
     XM3 FUN_0056fa00();
     XNode* FUN_0081e570(int);
@@ -10839,7 +10839,7 @@ struct RefX
     virtual void v115();
     virtual NiAVObject* GetNiNode();
     CharCtlX* GetPhysicsCharacterController();
-    bool hkClassMember_isNotOwner(int);
+    bool HasFlag(int);
     NiAVObject* Get3DSimple();
     TESObjectCELL* GetParentCell();
     NiPoint3* GetPos();
@@ -14635,7 +14635,7 @@ struct Actor79
     void FUN_005726e0(Node79*, int);
     void FUN_00484b90(unsigned int);
     Base79* FUN_007af430();
-    bool FUN_00572d30(int);
+    bool NiTMapBase_ScalarDeletingDestructor_29(int);
     bool FUN_00561d90();
     void FUN_005710c0();
     void* FUN_00566970(void*);
@@ -14650,7 +14650,7 @@ struct Actor79
     bool FUN_008a16d0();
     void* FUN_008b70d0();
     Extra79* FUN_005d43c0();
-    void TESTopicInfo_SavesBefore();
+    void TESTopicInfo_SavesBefore_2();
 };
 extern Actor79* DAT_011dea3c;
 extern const char* DAT_011977d8;
@@ -14866,7 +14866,7 @@ struct TargetMatrix
 {
     float m0, m1, m2, m3, m4, m5, m6, m7, m8;
     TargetMatrix FUN_004b45b0() const;
-    TargetPoint NiMatrix3_OperatorMultiply_3(const TargetPoint*) const;
+    TargetPoint NiMatrix3_OperatorMultiply_2(const TargetPoint*) const;
 };
 
 struct TargetNode;
@@ -15042,7 +15042,7 @@ struct Matrix
     float m00, m01, m02, m10, m11, m12, m20, m21, m22;
     Matrix();
     void NiMatrix3_MakeZRotation(float);
-    Vector NiMatrix3_OperatorMultiply_3(const Vector&);
+    Vector NiMatrix3_OperatorMultiply_2(const Vector&);
 };
 struct Update
 {
@@ -15240,7 +15240,7 @@ struct Body
 };
 struct SequenceTime
 {
-    float BSSimpleArray_Destructor_9();
+    float BSSimpleArray_Destructor_53();
 };
 struct Sequence
 {
@@ -15835,7 +15835,7 @@ struct Reference
     bool TESTopic_CreateConversation();
     EnableData* FUN_00568e50();
     float FUN_00567400();
-    void TESTopicInfo_SavesBefore();
+    void TESTopicInfo_SavesBefore_2();
     void FUN_008b0bd0(Scene*);
     Process* FUN_008d8520();
     void FUN_008d4b60();
@@ -16094,7 +16094,7 @@ struct XObj
     void FUN_0057c730(void* a1);
     void FUN_009707f0(int a1);
     void FUN_00420ba0(int a1);
-    void NiTPointerListBase_Remove();
+    void NiTPointerListBase_Remove_2();
     void FUN_0056fcb0();
 };
 
@@ -20279,7 +20279,7 @@ struct Ref
     void FUN_0056a1e0(bool);
     void FUN_00567490(float);
     float FUN_00567400();
-    bool FUN_00572d30(int);
+    bool NiTMapBase_ScalarDeletingDestructor_29(int);
     void FUN_0057ada0();
     CopyHolder* FUN_00568e70();
     void* FUN_00569140();
@@ -20732,7 +20732,7 @@ struct Ref
     void FUN_0057a3c0(bool);
     void ResetAnimation();
     void FUN_00574920(bool);
-    bool FUN_00572d30(int);
+    bool NiTMapBase_ScalarDeletingDestructor_29(int);
     void FUN_00577330(void*);
 };
 }  // namespace fnv_005629a0

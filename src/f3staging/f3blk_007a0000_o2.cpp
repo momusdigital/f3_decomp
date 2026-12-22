@@ -899,13 +899,13 @@ struct FUN_0079ded0 {
 struct Owner374 {
     unsigned int unk00;
     FUN_0079ded0* items;
-    int BSSimpleArray_AddUninitialized_2();
-    int BSSimpleArray_Add(const FUN_0079ded0* value);
+    int BSSimpleArray_AddUninitialized_4();
+    int BSSimpleArray_Add_7(const FUN_0079ded0* value);
 };
 // pdb: BSSimpleArray<CombatTarget,1024>::Add | CombatGroup.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: aValue
-int Owner374::BSSimpleArray_Add(const FUN_0079ded0* value) {
-    int index = BSSimpleArray_AddUninitialized_2();
+int Owner374::BSSimpleArray_Add_7(const FUN_0079ded0* value) {
+    int index = BSSimpleArray_AddUninitialized_4();
     new (&items[index]) FUN_0079ded0;
     items[index] = *value;
     return index;
@@ -1156,7 +1156,7 @@ struct SettingF3
     void* vtbl;
     float value;
     const char* name;
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 extern SettingF3 DAT_00f61004;
 extern SettingF3 DAT_00f5f39c;
@@ -1342,11 +1342,11 @@ void ExplShell7b::CombatThreatMap_AddThreat_2(ExplProj7b* projectile)
                     if (projectile->unkdc != 3.4028234663852886e+38)
                     {
                         duration = projectile->unkdc + 1.0;
-                        if (duration > *DAT_00f5fa20.CombatController_SetActualMoveMode())
-                            elapsed = duration - *DAT_00f5fa20.CombatController_SetActualMoveMode();
+                        if (duration > *DAT_00f5fa20.Setting_GetFloat())
+                            elapsed = duration - *DAT_00f5fa20.Setting_GetFloat();
                     }
                     else
-                        duration = *DAT_00f5fa5c.CombatController_SetActualMoveMode();
+                        duration = *DAT_00f5fa5c.Setting_GetFloat();
                 }
                 if (duration > 0.0f)
                     CombatThreatMap_AddThreat(projectile, length, elapsed, duration, radius);
@@ -2006,7 +2006,7 @@ struct DistanceActor {
     float TESObjectREFR_GetDistanceFromReference(DistanceActor*, bool, bool);
 };
 struct DistanceSetting {
-    const float* CombatController_SetActualMoveMode() const;
+    const float* Setting_GetFloat() const;
 };
 extern DistanceSetting DAT_00f60adc;
 extern float CombatUtilities_GetAttackerTargetExtentSum(DistanceActor*, DistanceActor*);
@@ -2030,7 +2030,7 @@ float CombatUtilities_GetDistanceBetweenFacingActors(DistanceActor* first, Dista
         Vector secondPosition = *sourcePosition;
 
         if (ignoreThreshold ||
-            (testVertical && fabsf(firstPosition.z - secondPosition.z) >= *DAT_00f60adc.CombatController_SetActualMoveMode())) {
+            (testVertical && fabsf(firstPosition.z - secondPosition.z) >= *DAT_00f60adc.Setting_GetFloat())) {
             const float upperFirst = first->UpperExtent().z + firstPosition.z;
             const float lowerFirst = first->LowerExtent().z + firstPosition.z;
             const float upperSecond = second->UpperExtent().z + secondExtentPosition.z;
@@ -2253,8 +2253,8 @@ __forceinline void Resize(unsigned int n) { if(!n){if(data){Free(data);data=0;ca
 struct Block3C { int data[15];void FUN_007b1060(Reader*); };
 struct Item8 {int key; Scalar value;};
 struct Item14 {Point point;int unk0c; Scalar value;};
-struct Arr8 { int unk00;Item8* data;int unk08,unk0c;void BSSimpleArray_SetSize_3(unsigned int,int);};
-struct Arr14 { int unk00;Item14* data;int unk08,unk0c;void BSSimpleArray_SetSize_4(unsigned int,int);};
+struct Arr8 { int unk00;Item8* data;int unk08,unk0c;void BSSimpleArray_SetSize_20(unsigned int,int);};
+struct Arr14 { int unk00;Item14* data;int unk08,unk0c;void BSSimpleArray_SetSize_21(unsigned int,int);};
 struct Manager { void CombatCoverMap_ReserveCoverLocation(int,Extra78*); };
 struct ManagerGlobal {int unk00,unk04,unk08,unk0c,unk10,unk14;Manager* unk18;};
 extern ManagerGlobal* DAT_0108c988;
@@ -2389,8 +2389,8 @@ if(flags&4){ unkE0=new Extra78;unkE0->FUN_007acab0(r);if(unkE0->unk01){unkE0->un
 if(flags&16){Extra20* extra=new Extra20;unk184=extra;extra->unk00.BGSWorldLocation_LoadGame(r);r->FUN_006e0750(&extra->unk14,4);r->FUN_006e0750((void*)&extra->unk18,4);r->FUN_006e0750((void*)&extra->unk1C,4);r->BGSLoadGameBuffer_LoadFormID_2(&extra->unk10);}
 if(flags&32){Extra20B* extra=new Extra20B;unkBC=extra;r->FUN_006e0750(&extra->unk00,1);r->FUN_006e0750(&extra->unk01,1);r->FUN_006e0750((void*)&extra->unk18,4);r->FUN_006e0750((void*)&extra->unk1C,4);r->BGSLoadGameBuffer_LoadFormID_2(&extra->unk04);extra->unk08.BGSWorldLocation_LoadGame(r);}
 if(flags&2)unkE4.FUN_007b1060(r);if(flags&8)unk120.FUN_007b1060(r);
-n=r->BGSLoadGameBuffer_LoadVariableSizedValue();unk15C.BSSimpleArray_SetSize_3(n,1);for(unsigned int i=0;i<n;i++){Item8* item=&unk15C.data[i];r->FUN_006e0750(&item->key,4);item->value.CombatTimeStamp_LoadGame(r);}
-n=r->BGSLoadGameBuffer_LoadVariableSizedValue();unk16C.BSSimpleArray_SetSize_4(n,1);for(unsigned int i=0;i<n;i++){Item14* item=&unk16C.data[i];item->point.BGSWorldLocation_LoadGame(r);item->value.CombatTimeStamp_LoadGame(r);}
+n=r->BGSLoadGameBuffer_LoadVariableSizedValue();unk15C.BSSimpleArray_SetSize_20(n,1);for(unsigned int i=0;i<n;i++){Item8* item=&unk15C.data[i];r->FUN_006e0750(&item->key,4);item->value.CombatTimeStamp_LoadGame(r);}
+n=r->BGSLoadGameBuffer_LoadVariableSizedValue();unk16C.BSSimpleArray_SetSize_21(n,1);for(unsigned int i=0;i<n;i++){Item14* item=&unk16C.data[i];item->point.BGSWorldLocation_LoadGame(r);item->value.CombatTimeStamp_LoadGame(r);}
 unk17C.CombatTimeStamp_LoadGame(r);r->FUN_006e0750(&unk180,1);unsigned char mask=0;r->FUN_006e0750(&mask,1);
 for(unsigned int i=0;i<5;i++){if(mask&(1<<i)){unk188[i]=new Extra8;r->BGSLoadGameBuffer_LoadFormID_2(unk188[i]);unk188[i]->unk04=dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(r->BGSLoadGameBuffer_LoadFormID()));}}
 for(unsigned int i=0;i<2;i++){unk19C[i]=dynamic_cast<TESBoundObject*>(TESForm_GetFormByNumericID(r->BGSLoadGameBuffer_LoadFormID()));unk1A4[i].CombatTimer_LoadGame(r);}
@@ -3765,21 +3765,21 @@ namespace f3m_007a8360 {
 namespace n7a8360 {
 struct Value { int a, b; };
 struct Map {
-    bool NiTMapBase_GetAt(int key, Value* out);
-    void NiTMapBase_SetAt_3(int key, int a, int b);
+    bool NiTMapBase_GetAt_4(int key, Value* out);
+    void NiTMapBase_SetAt_8(int key, int a, int b);
 };
 struct Obj {
     char pad[0x10];
     Map* map;
-    void BSSimpleArray_Add_3(int unused, int key);
+    void BSSimpleArray_Add_9(int unused, int key);
 };
 // pdb: BSSimpleArray<CombatMember,1024>::Add | CombatGroup.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aValue
-void Obj::BSSimpleArray_Add_3(int unused, int key)
+void Obj::BSSimpleArray_Add_9(int unused, int key)
 {
     Value v;
-    if (!map->NiTMapBase_GetAt(key, &v))
-        map->NiTMapBase_SetAt_3(key, 0, 0);
+    if (!map->NiTMapBase_GetAt_4(key, &v))
+        map->NiTMapBase_SetAt_8(key, 0, 0);
 }
 }
 }   // namespace f3m_007a8360
@@ -3799,11 +3799,11 @@ struct Map {
     unsigned int m_uiHashSize;
     Item** m_ppkHashTable;
     unsigned int m_uiCount;
-    void NiTMapBase_SetAt_3(int key, Val val);
+    void NiTMapBase_SetAt_8(int key, Val val);
 };
 // pdb: NiTMapBase<DFALL<NiTMapItem<Actor *,__int64> >,Actor *,__int64>::SetAt | CombatManager.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: key, val
-void Map::NiTMapBase_SetAt_3(int key, Val val)
+void Map::NiTMapBase_SetAt_8(int key, Val val)
 {
     unsigned int index = KeyToHashIndex(key);
     Item* item = m_ppkHashTable[index];
@@ -3850,7 +3850,7 @@ extern Heap DAT_01090a78;
 struct Obj7a8ae0 { int unk00, unk04, unk08, unk0c; };
 // pdb: NiTMap<Actor *,__int64>::DeleteItem | CombatManager.obj | fnv360_0822_retail, vtable, medium
 // pdb params: pkItem
-void __stdcall NiTMap_DeleteItem(Obj7a8ae0* p)
+void __stdcall NiTMap_DeleteItem_7(Obj7a8ae0* p)
 {
     p->unk08 = 0;
     p->unk0c = 0;
@@ -3882,7 +3882,7 @@ void __stdcall CombatGroupStrategyAmbush_Execute(Obj7a6d20* o, int unused)
 namespace f3m_007ad430 {
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Elem7ad430 { int unk00; float value; Elem7ad430() { value = 0.0f; } };
-void __stdcall BSSimpleArray__ConstructItems_2(Elem7ad430* p, unsigned int n)
+void __stdcall BSSimpleArray__ConstructItems_6(Elem7ad430* p, unsigned int n)
 {
     for (unsigned int i = 0; i < n; ++i)
         new (&p[i]) Elem7ad430;
@@ -3996,11 +3996,11 @@ public:
     unsigned int capacity;
     void FUN_005df930(unsigned int newCapacity, unsigned int keep);
     void FUN_0079ec70(Elem7a1540* p, unsigned int count);
-    void BSSimpleArray_SetSize_2(unsigned int count, bool shrink);
+    void BSSimpleArray_SetSize_19(unsigned int count, bool shrink);
 };
 // pdb: BSSimpleArray<CombatSearchLocation,1024>::SetSize | CombatGroup.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiNewSize, abFreeMemory
-void Array7a1540::BSSimpleArray_SetSize_2(unsigned int count, bool shrink)
+void Array7a1540::BSSimpleArray_SetSize_19(unsigned int count, bool shrink)
 {
     if (count == 0) {
         if (data) {
@@ -4164,13 +4164,13 @@ struct Array {
     void FUN_005f3bc0(bool);
     void BSSimpleArray__ReallocateBuffer(unsigned int,unsigned int);
     void FUN_005f1350(CombatTarget*,unsigned int);
-    void BSSimpleArray__DestructItems(void*,unsigned int);
-    void BSSimpleArray_SetSize_5(unsigned int,bool);
+    void BSSimpleArray__DestructItems_2(void*,unsigned int);
+    void BSSimpleArray_SetSize_22(unsigned int,bool);
 };
 // @fnv 0x0098ed80
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::SetSize | CombatState.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiNewSize, abFreeMemory
-void __thiscall Array::BSSimpleArray_SetSize_5(unsigned int auiCount, bool abShrink)
+void __thiscall Array::BSSimpleArray_SetSize_22(unsigned int auiCount, bool abShrink)
 {
     if (auiCount == 0)
     {
@@ -4194,7 +4194,7 @@ void __thiscall Array::BSSimpleArray_SetSize_5(unsigned int auiCount, bool abShr
     }
     else if (auiCount < m_iElementCount)
     {
-        this->BSSimpleArray__DestructItems(reinterpret_cast<char*>(m_buffer + auiCount),
+        this->BSSimpleArray__DestructItems_2(reinterpret_cast<char*>(m_buffer + auiCount),
                                                                   m_iElementCount - auiCount);
         m_iElementCount = auiCount;
 
@@ -4424,11 +4424,11 @@ struct Map0816
     virtual unsigned int GetHashIndex(unsigned int key);
     unsigned int bucketCount;
     MapEntry0816** buckets;
-    void NiTMapBase_GetNext(MapEntry0816*& cursor, unsigned int* key, unsigned __int64* value);
+    void NiTMapBase_GetNext_6(MapEntry0816*& cursor, unsigned int* key, unsigned __int64* value);
 };
 // pdb: NiTMapBase<DFALL<NiTMapItem<Actor *,__int64> >,Actor *,__int64>::GetNext | CombatManager.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: pos, key, val
-void Map0816::NiTMapBase_GetNext(MapEntry0816*& cursor, unsigned int* key, unsigned __int64* value)
+void Map0816::NiTMapBase_GetNext_6(MapEntry0816*& cursor, unsigned int* key, unsigned __int64* value)
 {
     MapEntry0816* item = cursor;
     unsigned int index;
@@ -4493,7 +4493,7 @@ struct Array {
  virtual Entry** Reallocate(Entry**,unsigned int);
  Entry** buffer;
  unsigned int size, capacity;
- void BSSimpleArray__MoveItems_2(Entry**,Entry**,unsigned int);
+ void BSSimpleArray__MoveItems_11(Entry**,Entry**,unsigned int);
  void FUN_007ad4b0(unsigned int,unsigned int);
 };
 // pdb: BSSimpleArray<UnreachableLocation,1024>::_ReallocateBuffer | CombatState.obj | fnv360_0822_retail, call_seq, low
@@ -4503,7 +4503,7 @@ void Array::FUN_007ad4b0(unsigned int newCapacity,unsigned int preserveCount) {
   if(preserveCount==capacity) buffer=Reallocate(buffer,newCapacity);
   else {
    Entry** newBuffer=Allocate(newCapacity);
-   BSSimpleArray__MoveItems_2(newBuffer,buffer,preserveCount);
+   BSSimpleArray__MoveItems_11(newBuffer,buffer,preserveCount);
    Deallocate(buffer);
    buffer=0;
    buffer=newBuffer;
@@ -4520,11 +4520,11 @@ void Array::FUN_007ad4b0(unsigned int newCapacity,unsigned int preserveCount) {
 namespace f3m_007acb30 {
 namespace task0828 {
 void* __cdecl FUN_00c01530(void*,const void*,unsigned int);
-struct FUN_007acb30_shell {void BSSimpleArray__MoveItems_2(void*,const void*,unsigned int);};
+struct FUN_007acb30_shell {void BSSimpleArray__MoveItems_11(void*,const void*,unsigned int);};
 // @fnv 0x006d0730
 // pdb: BSSimpleArray<CombatMember,1024>::_MoveItems | CombatGroup.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apDestAddr, apSrcAddr, aiCount
-void FUN_007acb30_shell::BSSimpleArray__MoveItems_2(void* pDest, void const* pSource, unsigned int count)
+void FUN_007acb30_shell::BSSimpleArray__MoveItems_11(void* pDest, void const* pSource, unsigned int count)
 {
     if (!(count > 0))
         return;
@@ -4582,12 +4582,12 @@ struct Arr7adff0 {
     unsigned int size;
     unsigned int cap;
     void FUN_005bb6f0(unsigned int newCap, unsigned int count);
-    void BSSimpleArray__ConstructItems_2(n7adff0::Elem* p, unsigned int n);
-    void BSSimpleArray_SetSize_3(unsigned int n, bool shrink);
+    void BSSimpleArray__ConstructItems_6(n7adff0::Elem* p, unsigned int n);
+    void BSSimpleArray_SetSize_20(unsigned int n, bool shrink);
 };
 // pdb: BSSimpleArray<UnreachableCoverLocation,1024>::SetSize | CombatState.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiNewSize, abFreeMemory
-void Arr7adff0::BSSimpleArray_SetSize_3(unsigned int n, bool shrink)
+void Arr7adff0::BSSimpleArray_SetSize_20(unsigned int n, bool shrink)
 {
     if (n == 0) {
         if (data) {
@@ -4617,7 +4617,7 @@ void Arr7adff0::BSSimpleArray_SetSize_3(unsigned int n, bool shrink)
             cap = n;
         }
     } else {
-        BSSimpleArray__ConstructItems_2(data + size, n - size);
+        BSSimpleArray__ConstructItems_6(data + size, n - size);
         size = n;
     }
 }
@@ -4642,11 +4642,11 @@ public:
     int unk08;
     int unk0C;
 
-    FUN_007a1800_Obj* __thiscall BSSimpleArray_ScalarDeletingDestructor_3(unsigned char flags);
+    FUN_007a1800_Obj* __thiscall BSSimpleArray_ScalarDeletingDestructor_98(unsigned char flags);
 };
 
 // pdb: BSSimpleArray<CombatSearchLocation,1024>::`scalar deleting destructor' | CombatGroup.obj | fnv360_0822_retail, vtable, medium
-FUN_007a1800_Obj* __thiscall FUN_007a1800_Obj::BSSimpleArray_ScalarDeletingDestructor_3(unsigned char flags)
+FUN_007a1800_Obj* __thiscall FUN_007a1800_Obj::BSSimpleArray_ScalarDeletingDestructor_98(unsigned char flags)
 {
     void* object = unk04;
 
@@ -4674,7 +4674,7 @@ namespace f3m_007aeba0 {
 namespace Task0839 {
 struct Triple {int a,b,c;};
 struct Word {int a;};
-struct Elements {int unk00,unk04,unk08,unk0c; void BSSimpleArray_CopyTo_2(Elements*) const;};
+struct Elements {int unk00,unk04,unk08,unk0c; void BSSimpleArray_CopyTo_11(Elements*) const;};
 struct State {
  Triple first,second;
  float value18;
@@ -4693,7 +4693,7 @@ void State::FUN_007aeba0(const State* source) {
  second=source->second;
  value18=source->value18;
  value1c=source->value1c;
- source->elements.BSSimpleArray_CopyTo_2(&elements);
+ source->elements.BSSimpleArray_CopyTo_11(&elements);
  value30=source->value30;
  value34=source->value34;
  flag38=source->flag38;
@@ -4842,7 +4842,7 @@ bool Perception::FUN_007a1e40(TargetEntry* target)
             float sinceOther = DAT_0108cba0 - target->unk60;
             if (sinceOther >= DAT_00f5f694 && target->unk50 == DAT_00db7268) {
                 float age = DAT_0108cba0 - target->unk58;
-                if (age > *DAT_00f5f684.CombatController_SetActualMoveMode())
+                if (age > *DAT_00f5f684.Setting_GetFloat())
                     return true;
             }
         }
@@ -5198,8 +5198,8 @@ char __stdcall CombatPlanner_IsGoalNode(Outer* o) {
 extern int DAT_00e1ab44;
 namespace f3m_007aa030 {
 extern void (__stdcall *DAT_00e1ab4c)(void*);
-struct Buffer308{void*vtable;void*data;unsigned int capacity,length;void BSSimpleArray_Destructor_4();};
-void Buffer308::BSSimpleArray_Destructor_4(){vtable=&DAT_00e1ab44;if(data){DAT_00e1ab4c(data);data=0;length=0;capacity=0;}}
+struct Buffer308{void*vtable;void*data;unsigned int capacity,length;void BSSimpleArray_Destructor_85();};
+void Buffer308::BSSimpleArray_Destructor_85(){vtable=&DAT_00e1ab44;if(data){DAT_00e1ab4c(data);data=0;length=0;capacity=0;}}
 }   // namespace f3m_007aa030
 
 // @f3 0x007bbc50
@@ -5684,11 +5684,11 @@ void FUN_007a45e0_t::FUN_007a45e0(n7a45e0::Actor* actor, n7a45e0::Event* ev) {
 
 // @f3 0x007a1ca0
 namespace f3m_007a1ca0 {
-struct Sub_7a1ca0 { int u; void BSSimpleArray_CopyTo(Sub_7a1ca0* o); };
+struct Sub_7a1ca0 { int u; void BSSimpleArray_CopyTo_10(Sub_7a1ca0* o); };
 struct O_7a1ca0 { int u0, u4; Sub_7a1ca0 sub; void CombatGroup_CopyTargets(O_7a1ca0* o); };
 // pdb: CombatGroup::CopyTargets | CombatGroup.obj | fnv360_0721_beta, call_seq, medium
 // pdb params: apGroup
-void O_7a1ca0::CombatGroup_CopyTargets(O_7a1ca0* o) { o->sub.BSSimpleArray_CopyTo(&sub); }
+void O_7a1ca0::CombatGroup_CopyTargets(O_7a1ca0* o) { o->sub.BSSimpleArray_CopyTo_10(&sub); }
 }   // namespace f3m_007a1ca0
 
 // @f3 0x007a6820
@@ -5751,9 +5751,9 @@ namespace f3m_007aa0d0 {
 namespace Cleanup357{
 extern int DAT_00e1ab80;extern void(__stdcall*DAT_00e1ab88)(void*);
 struct Heap{void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
-struct Owner{void*vtable;void*data;unsigned int size,capacity;Owner*BSSimpleArray_ScalarDeletingDestructor_7(unsigned int);};
+struct Owner{void*vtable;void*data;unsigned int size,capacity;Owner*BSSimpleArray_ScalarDeletingDestructor_102(unsigned int);};
 // pdb: BSSimpleArray<CombatPlanLink *,1024>::`scalar deleting destructor' | CombatPlanner.obj | fnv360_0822_retail, vtable, medium
-Owner*Owner::BSSimpleArray_ScalarDeletingDestructor_7(unsigned int flags){vtable=&DAT_00e1ab80;if(data){DAT_00e1ab88(data);data=0;capacity=0;size=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Owner*Owner::BSSimpleArray_ScalarDeletingDestructor_102(unsigned int flags){vtable=&DAT_00e1ab80;if(data){DAT_00e1ab88(data);data=0;capacity=0;size=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 
 }   // namespace f3m_007aa0d0
@@ -5979,14 +5979,14 @@ struct FUN_007a1940_cls {
     void** m_pBuffer;
     unsigned int m_uiLogicalSize;
     unsigned int m_iReservedSize;
-    void BSSimpleArray__ReallocateBuffer_2(unsigned int newCap, unsigned int oldSize);
-    unsigned int BSSimpleArray_AddUninitialized_2();
+    void BSSimpleArray__ReallocateBuffer_3(unsigned int newCap, unsigned int oldSize);
+    unsigned int BSSimpleArray_AddUninitialized_4();
 };
 
 // Ensures capacity by allocating or growing the buffer when full, then increments the count and returns the previous index.
 // @fnv 0x00a11ee0
 // pdb: BSSimpleArray<CombatTarget,1024>::AddUninitialized | CombatGroup.obj | fnv360_0822_retail, call_seq, medium
-unsigned int FUN_007a1940_cls::BSSimpleArray_AddUninitialized_2() {
+unsigned int FUN_007a1940_cls::BSSimpleArray_AddUninitialized_4() {
     unsigned int unkC, tmp0, a0;
     unsigned int cap;
     unsigned int newCap;
@@ -6002,7 +6002,7 @@ unsigned int FUN_007a1940_cls::BSSimpleArray_AddUninitialized_2() {
             m_iReservedSize = cap;
         } else {
             newCap = (m_iReservedSize > 0x400) ? m_iReservedSize + 0x400 : m_iReservedSize * 2;
-            BSSimpleArray__ReallocateBuffer_2(newCap, m_uiLogicalSize);
+            BSSimpleArray__ReallocateBuffer_3(newCap, m_uiLogicalSize);
             m_iReservedSize = newCap;
         }
     }
@@ -6097,7 +6097,7 @@ namespace f3m_007ae220 {
 struct Heap_7ae220 { void MemoryManager_Reallocate(void* p, unsigned int n); };
 // pdb: BSSimpleArray<UnreachableLocation,1024>::_Reallocate | CombatState.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apBuffer, aiNewSizeInItem
-void __stdcall BSSimpleArray__Reallocate(void* p, int n) { ((Heap_7ae220*)&DAT_01090a78)->MemoryManager_Reallocate(p, n * 20); }
+void __stdcall BSSimpleArray__Reallocate_17(void* p, int n) { ((Heap_7ae220*)&DAT_01090a78)->MemoryManager_Reallocate(p, n * 20); }
 }   // namespace f3m_007ae220
 
 // @f3 0x007a9d50
@@ -6144,9 +6144,9 @@ struct Table {void* slot00;void* slot04;void (__thiscall *Free)(Object*,void*);}
 extern Table DAT_00e1ae90;
 struct MemoryManager {void MemoryManager_Deallocate(void*);};
 extern MemoryManager DAT_01090a78;
-struct Object {Table* table;void* data;int size,capacity;Object* BSSimpleArray_ScalarDeletingDestructor_8(unsigned char);};
+struct Object {Table* table;void* data;int size,capacity;Object* BSSimpleArray_ScalarDeletingDestructor_103(unsigned char);};
 // pdb: BSSimpleArray<TESObjectWEAP *,1024>::`scalar deleting destructor' | CombatState.obj | fnv360_0822_retail, vtable, medium
-Object* Object::BSSimpleArray_ScalarDeletingDestructor_8(unsigned char flags) {
+Object* Object::BSSimpleArray_ScalarDeletingDestructor_103(unsigned char flags) {
  void* old=data;
  table=&DAT_00e1ae90;
  if(old) {DAT_00e1ae90.Free(this,old);data=0;capacity=0;size=0;}
@@ -6173,7 +6173,7 @@ struct SsArr {
  int a,b;
 };
 // pdb: BSSimpleArray<UnreachableLocation,1024>::`scalar deleting destructor' | CombatState.obj | fnv360_0822_retail, vtable, medium
-SsArr* __fastcall FUN_007ae340(SsArr* p,int,unsigned flags) {
+SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor_105(SsArr* p,int,unsigned flags) {
  p->SsArr::~SsArr();
  if(flags&1) DAT_01090a78.MemoryManager_Deallocate(p);
  return p;
@@ -6198,7 +6198,7 @@ struct SsArr {
  int a,b;
 };
 // pdb: BSSimpleArray<CombatSearchDoor,1024>::`scalar deleting destructor' | CombatGroup.obj | fnv360_0822_retail, vtable, medium
-SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor_4(SsArr* p,int,unsigned flags) {
+SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor_99(SsArr* p,int,unsigned flags) {
  p->SsArr::~SsArr();
  if(flags&1) DAT_01090a78.MemoryManager_Deallocate(p);
  return p;
@@ -6218,7 +6218,7 @@ struct SsArr {
  ~SsArr() { vtable=&DAT_00e1aec0; if(data) { DAT_00e1aec8(data); data=0; b=0; a=0; } }
 };
 // pdb: BSSimpleArray<UnreachableCoverLocation,1024>::`scalar deleting destructor' | CombatState.obj | fnv360_0822_retail, vtable, medium
-SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor_9(SsArr* p, int, unsigned flags) {
+SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor_104(SsArr* p, int, unsigned flags) {
  p->SsArr::~SsArr();
  if(flags & 1) DAT_01090a78.MemoryManager_Deallocate(p);
  return p;
@@ -6239,7 +6239,7 @@ struct Array {
  }
 };
 // pdb: BSSimpleArray<CombatPlanNode *,1024>::`scalar deleting destructor' | CombatPlanner.obj | fnv360_0822_retail, vtable, medium
-Array* __fastcall BSSimpleArray_ScalarDeletingDestructor_6(Array* array,int,unsigned int flags) {
+Array* __fastcall BSSimpleArray_ScalarDeletingDestructor_101(Array* array,int,unsigned int flags) {
  array->Array::~Array();
  if(flags&1) DAT_01090a78.MemoryManager_Deallocate(array);
  return array;
@@ -6262,7 +6262,7 @@ struct Array939 {
     int a, b;
 };
 // pdb: BSSimpleArray<CombatGroupCluster *,1024>::`scalar deleting destructor' | CombatGroup.obj | fnv360_0822_retail, vtable, medium
-Array939* __fastcall BSSimpleArray_ScalarDeletingDestructor_5(Array939* p, int, unsigned int flags)
+Array939* __fastcall BSSimpleArray_ScalarDeletingDestructor_100(Array939* p, int, unsigned int flags)
 {
     p->Array939::~Array939();
     if (flags & 1) ExplosionAllocation::DAT_01090a78.MemoryManager_Deallocate(p);
@@ -6288,7 +6288,7 @@ struct SsArr {
  int a,b;
 };
 // pdb: BSSimpleArray<CombatTarget,1024>::`scalar deleting destructor' | CombatGroup.obj | fnv360_0822_retail, vtable, medium
-SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor(SsArr* p,int,unsigned flags) {
+SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor_96(SsArr* p,int,unsigned flags) {
  p->SsArr::~SsArr();
  if(flags&1) DAT_01090a78.MemoryManager_Deallocate(p);
  return p;
@@ -6308,7 +6308,7 @@ struct SsArr {
  ~SsArr() { vtable=&DAT_00e1a654; if(data) { DAT_00e1a65c(data); data=0; b=0; a=0; } }
 };
 // pdb: BSSimpleArray<CombatMember,1024>::`scalar deleting destructor' | CombatGroup.obj | fnv360_0822_retail, vtable, medium
-SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor_2(SsArr* p, int, unsigned flags) {
+SsArr* __fastcall BSSimpleArray_ScalarDeletingDestructor_97(SsArr* p, int, unsigned flags) {
  p->SsArr::~SsArr();
  if(flags & 1) DAT_01090a78.MemoryManager_Deallocate(p);
  return p;
@@ -6348,7 +6348,7 @@ struct SsArr0934 {
  unsigned int capacity;
 };
 // pdb: BSSimpleArray<TESAmmo *,1024>::`scalar deleting destructor' | PlayerCharacter.obj | fnv360_0822_retail, vtable, medium
-SsArr0934* __fastcall FUN_007ae3e0(SsArr0934* object, int, unsigned int flags) {
+SsArr0934* __fastcall BSSimpleArray_ScalarDeletingDestructor_106(SsArr0934* object, int, unsigned int flags) {
  object->SsArr0934::~SsArr0934();
  if (flags & 1) task0934::DAT_01090a78.MemoryManager_Deallocate(object);
  return object;
@@ -6361,8 +6361,8 @@ SsArr0934* __fastcall FUN_007ae3e0(SsArr0934* object, int, unsigned int flags) {
 namespace task1006 {
 struct Object;struct Table{void* slot0;void* slot4;void (__thiscall *Free)(Object*,void*);};
 extern Table DAT_00e1a640;
-struct Object{Table* table;void* data;int size,capacity;void BSSimpleArray_Destructor();};
-void Object::BSSimpleArray_Destructor(){void* old=data;table=&DAT_00e1a640;if(old){DAT_00e1a640.Free(this,old);data=0;capacity=0;size=0;}}
+struct Object{Table* table;void* data;int size,capacity;void BSSimpleArray_Destructor_82();};
+void Object::BSSimpleArray_Destructor_82(){void* old=data;table=&DAT_00e1a640;if(old){DAT_00e1a640.Free(this,old);data=0;capacity=0;size=0;}}
 }
 
 // @f3 0x007adfc0
@@ -6370,8 +6370,8 @@ void Object::BSSimpleArray_Destructor(){void* old=data;table=&DAT_00e1a640;if(ol
 namespace task1015 {
 struct Object;struct Table{void* slot0;void* slot4;void (__thiscall *Free)(Object*,void*);};
 extern Table DAT_00e1aec0;
-struct Object{Table* table;void* data;int size,capacity;void BSSimpleArray_Destructor_5();};
-void Object::BSSimpleArray_Destructor_5(){void* old=data;table=&DAT_00e1aec0;if(old){DAT_00e1aec0.Free(this,old);data=0;capacity=0;size=0;}}
+struct Object{Table* table;void* data;int size,capacity;void BSSimpleArray_Destructor_86();};
+void Object::BSSimpleArray_Destructor_86(){void* old=data;table=&DAT_00e1aec0;if(old){DAT_00e1aec0.Free(this,old);data=0;capacity=0;size=0;}}
 }
 
 // @f3 0x007a3a50
@@ -6384,9 +6384,9 @@ struct FUN_007a3a50_c {
     void* vptr;
     n7a3a50::Item* data;
     unsigned int FUN_007ae1c0();
-    unsigned int BSSimpleArray_Add_2(const n7a3a50::Item& item);
+    unsigned int BSSimpleArray_Add_8(const n7a3a50::Item& item);
 };
-unsigned int FUN_007a3a50_c::BSSimpleArray_Add_2(const n7a3a50::Item& item)
+unsigned int FUN_007a3a50_c::BSSimpleArray_Add_8(const n7a3a50::Item& item)
 {
     unsigned int i = FUN_007ae1c0();
     data[i] = item;
@@ -6724,8 +6724,8 @@ bool FUN_007a4aa0_c::FUN_007a4aa0(n7a4aa0::Ref* skip, n7a4aa0::VecArray* out)
 namespace task1026 {
 struct Object;struct Table{void* slot0;void* slot4;void (__thiscall *Free)(Object*,void*);};
 extern Table DAT_00e1aee8;
-struct Object{Table* table;void* data;int size,capacity;void BSSimpleArray_Destructor_6();};
-void Object::BSSimpleArray_Destructor_6(){void* old=data;table=&DAT_00e1aee8;if(old){DAT_00e1aee8.Free(this,old);data=0;capacity=0;size=0;}}
+struct Object{Table* table;void* data;int size,capacity;void BSSimpleArray_Destructor_87();};
+void Object::BSSimpleArray_Destructor_87(){void* old=data;table=&DAT_00e1aee8;if(old){DAT_00e1aee8.Free(this,old);data=0;capacity=0;size=0;}}
 }
 
 // @f3 0x007aba20
@@ -6888,8 +6888,8 @@ extern int DAT_00e1a6b0;
 namespace f3m_007a16e0 {
 namespace task1005 {
 extern void (__stdcall *DAT_00e1a6b8)(void*);
-struct Owner {void* vtable; void* data; unsigned size,capacity; void BSSimpleArray_Destructor_3();};
-void Owner::BSSimpleArray_Destructor_3() {vtable=&DAT_00e1a6b0; if(data) {DAT_00e1a6b8(data); data=0; capacity=0; size=0;}}
+struct Owner {void* vtable; void* data; unsigned size,capacity; void BSSimpleArray_Destructor_84();};
+void Owner::BSSimpleArray_Destructor_84() {vtable=&DAT_00e1a6b0; if(data) {DAT_00e1a6b8(data); data=0; capacity=0; size=0;}}
 }
 }   // namespace f3m_007a16e0
 
@@ -7056,9 +7056,9 @@ struct Table {void* slot0;void* allocate;void (__thiscall *free)(Array*,void*);}
 extern Table DAT_00e1a69c;
 struct Array {
  Table* table;void* data;unsigned int size,capacity;
- void BSSimpleArray_Destructor_2();
+ void BSSimpleArray_Destructor_83();
 };
-void Array::BSSimpleArray_Destructor_2(){
+void Array::BSSimpleArray_Destructor_83(){
  table=&DAT_00e1a69c;
  if(data){table->free(this,data);data=0;capacity=0;size=0;}
 }
@@ -7069,7 +7069,7 @@ namespace f3m_007a14f0 {
 struct Heap_7a14f0 { void* MemoryManager_Allocate(unsigned int n); };
 // pdb: BSSimpleArray<CombatSearchLocation,1024>::_Allocate | CombatGroup.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* __stdcall BSSimpleArray__Allocate(int n) { return ((Heap_7a14f0*)&DAT_01090a78)->MemoryManager_Allocate(n * 28); }
+void* __stdcall BSSimpleArray__Allocate_18(int n) { return ((Heap_7a14f0*)&DAT_01090a78)->MemoryManager_Allocate(n * 28); }
 }   // namespace f3m_007a14f0
 
 // @f3 0x007b8840
@@ -7628,12 +7628,12 @@ template<class T,unsigned int Growth> struct BSSimpleArray {
  T* data;unsigned int size,capacity;
  __forceinline BSSimpleArray() : data(0),size(0),capacity(0) {}
 };
-template<class T,unsigned int Growth> struct BSScrapArray_Constructor : BSSimpleArray<T,Growth> {
+template<class T,unsigned int Growth> struct BSScrapArray_Constructor_8 : BSSimpleArray<T,Growth> {
  void* allocator;
- BSScrapArray_Constructor();
- virtual ~BSScrapArray_Constructor();
+ BSScrapArray_Constructor_8();
+ virtual ~BSScrapArray_Constructor_8();
 };
-template<> BSScrapArray_Constructor<AStarNode<CombatPlanNode*,CombatPlanLink*>*,1024>::BSScrapArray_Constructor() { allocator=DAT_01090a78.MemoryManager_GetThreadScrapHeap();data=0;size=0;capacity=0; }
+template<> BSScrapArray_Constructor_8<AStarNode<CombatPlanNode*,CombatPlanLink*>*,1024>::BSScrapArray_Constructor_8() { allocator=DAT_01090a78.MemoryManager_GetThreadScrapHeap();data=0;size=0;capacity=0; }
 }
 
 }   // namespace f3m_007aa200
@@ -7773,10 +7773,10 @@ float Owner::CombatState_GetLocationTargetDistance() { bool flag=FUN_007ac880();
 namespace f3m_007a1710 {
 namespace task7a1710 {
 struct Item { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; };
-struct Array {int unk00; Item* data; unsigned count; void BSSimpleArray_SetSize(unsigned,int); void BSSimpleArray_CopyTo(Array*);};
+struct Array {int unk00; Item* data; unsigned count; void BSSimpleArray_SetSize_18(unsigned,int); void BSSimpleArray_CopyTo_10(Array*);};
 // pdb: BSSimpleArray<CombatTarget,1024>::CopyTo<1024> | CombatGroup.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aDestArray
-void Array::BSSimpleArray_CopyTo(Array* dst) {dst->BSSimpleArray_SetSize(count,1); for(unsigned i=0;i<count;i++) dst->data[i]=data[i];}
+void Array::BSSimpleArray_CopyTo_10(Array* dst) {dst->BSSimpleArray_SetSize_18(count,1); for(unsigned i=0;i<count;i++) dst->data[i]=data[i];}
 }
 }   // namespace f3m_007a1710
 
@@ -7891,7 +7891,7 @@ public:
     unsigned int size;
     unsigned int capacity;
 
-    int BSSimpleArray_Add(const CombatMember* value);
+    int BSSimpleArray_Add_7(const CombatMember* value);
 };
 
 struct CombatSystem
@@ -7945,7 +7945,7 @@ bool CombatGroup::CombatGroup_AddTarget(CombatActor* actor)
         return false;
     }
 
-    members.BSSimpleArray_Add(&CombatMember(actor, unkD0));
+    members.BSSimpleArray_Add_7(&CombatMember(actor, unkD0));
     ((CombatSystem*)DAT_0108c988)->FUN_007a8320(this, actor);
     return true;
 }
@@ -11052,11 +11052,11 @@ void O_7a9e50::CombatPlannerData_Destructor() {
 // @f3 0x007aeb50
 namespace f3m_007aeb50 {
 struct El_7aeb50 { char b[0x54]; void FUN_00601fa0(const El_7aeb50* src); };
-struct Arr_7aeb50 { int u0; char* data; unsigned int count; void BSSimpleArray_SetSize_5(unsigned int n, int z); void BSSimpleArray_CopyTo_2(Arr_7aeb50* dst); };
+struct Arr_7aeb50 { int u0; char* data; unsigned int count; void BSSimpleArray_SetSize_22(unsigned int n, int z); void BSSimpleArray_CopyTo_11(Arr_7aeb50* dst); };
 // pdb: BSSimpleArray<PathingCoverLocation,1024>::CopyTo<1024> | CombatState.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aDestArray
-void Arr_7aeb50::BSSimpleArray_CopyTo_2(Arr_7aeb50* dst) {
-    dst->BSSimpleArray_SetSize_5(count, 1);
+void Arr_7aeb50::BSSimpleArray_CopyTo_11(Arr_7aeb50* dst) {
+    dst->BSSimpleArray_SetSize_22(count, 1);
     unsigned int i = 0;
     if (i < count) {
         unsigned int off = 0;
@@ -11971,11 +11971,11 @@ struct Arr_d810 {
     Item_d810* data;
     unsigned int count;
     unsigned int capacity;
-    void BSSimpleArray__MoveItems_2(Item_d810* dst, Item_d810* src, unsigned int n);
+    void BSSimpleArray__MoveItems_11(Item_d810* dst, Item_d810* src, unsigned int n);
     void RemoveFast(unsigned int i)
     {
         unsigned int n = MinV_d810(count - i - 1, 1u);
-        BSSimpleArray__MoveItems_2(&data[i], &data[count - n], n);
+        BSSimpleArray__MoveItems_11(&data[i], &data[count - n], n);
         count--;
     }
 };
@@ -13073,8 +13073,8 @@ namespace f3m_007a8160 {
 typedef void* (__thiscall *Fn7a228)(void*);
 struct M7a8160 {
     void FUN_007f2cc0(void* b);
-    bool NiTMapBase_GetAt(void* a, void* out);
-    void NiTMapBase_SetAt_3(void* a, int x, int y);
+    bool NiTMapBase_GetAt_4(void* a, void* out);
+    void NiTMapBase_SetAt_8(void* a, int x, int y);
 };
 struct T7a8160 { char pad[0x10]; void* m; };
 struct C7a8160 { void CombatManager_AddSpectatorForCombatGroup(void* a, void* b); };
@@ -13494,8 +13494,8 @@ void C7a8160::CombatManager_AddSpectatorForCombatGroup(void* a, void* b)
         ((M7a8160*)r)->FUN_007f2cc0(b);
     T7a8160* t = (T7a8160*)this;
     int local[2];
-    if (!((M7a8160*)t->m)->NiTMapBase_GetAt(a, local))
-        ((M7a8160*)t->m)->NiTMapBase_SetAt_3(a, 0, 0);
+    if (!((M7a8160*)t->m)->NiTMapBase_GetAt_4(a, local))
+        ((M7a8160*)t->m)->NiTMapBase_SetAt_8(a, 0, 0);
 }
 }   // namespace f3m_007a8160
 
@@ -13808,7 +13808,7 @@ struct Arr14Helper {
 
 // pdb: BSSimpleArray<UnreachableLocation,1024>::SetSize | CombatState.obj | fnv360_0822_retail, call_gap, low
 // pdb params: aiNewSize, abFreeMemory
-void Arr14::BSSimpleArray_SetSize_4(unsigned int count, int flag)
+void Arr14::BSSimpleArray_SetSize_21(unsigned int count, int flag)
 {
     Arr14Virtual* object = reinterpret_cast<Arr14Virtual*>(this);
     Arr14Helper* helper = reinterpret_cast<Arr14Helper*>(this);
@@ -14149,14 +14149,14 @@ struct Array7a14 {
     FUN_0079ded0* m_pBase;
     unsigned int m_uiSize;
     unsigned int m_uiMaxSize;
-    void BSSimpleArray__ReallocateBuffer_2(unsigned int n, unsigned int oldSize);
-    void BSSimpleArray__ConstructItems(FUN_0079ded0* p, unsigned int count);
-    void BSSimpleArray_SetSize(unsigned int n, bool bTrim);
+    void BSSimpleArray__ReallocateBuffer_3(unsigned int n, unsigned int oldSize);
+    void BSSimpleArray__ConstructItems_5(FUN_0079ded0* p, unsigned int count);
+    void BSSimpleArray_SetSize_18(unsigned int n, bool bTrim);
 };
 
 // pdb: BSSimpleArray<CombatTarget,1024>::SetSize | CombatGroup.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiNewSize, abFreeMemory
-void Array7a14::BSSimpleArray_SetSize(unsigned int n, bool bTrim)
+void Array7a14::BSSimpleArray_SetSize_18(unsigned int n, bool bTrim)
 {
     if (n == 0) {
         if (m_pBase) {
@@ -14173,9 +14173,9 @@ void Array7a14::BSSimpleArray_SetSize(unsigned int n, bool bTrim)
         if (m_uiMaxSize == 0)
             m_pBase = vf04(n);
         else
-            BSSimpleArray__ReallocateBuffer_2(n, m_uiSize);
+            BSSimpleArray__ReallocateBuffer_3(n, m_uiSize);
         m_uiMaxSize = n;
-        BSSimpleArray__ConstructItems(&m_pBase[m_uiSize], n - m_uiSize);
+        BSSimpleArray__ConstructItems_5(&m_pBase[m_uiSize], n - m_uiSize);
         m_uiSize = n;
         return;
     }
@@ -14183,11 +14183,11 @@ void Array7a14::BSSimpleArray_SetSize(unsigned int n, bool bTrim)
         m_uiSize = n;
         if (!bTrim) return;
         if (n > m_uiMaxSize / 4) return;
-        BSSimpleArray__ReallocateBuffer_2(n, n);
+        BSSimpleArray__ReallocateBuffer_3(n, n);
         m_uiMaxSize = n;
         return;
     }
-    BSSimpleArray__ConstructItems(&m_pBase[m_uiSize], n - m_uiSize);
+    BSSimpleArray__ConstructItems_5(&m_pBase[m_uiSize], n - m_uiSize);
     m_uiSize = n;
 }
 }   // namespace f3m_007a1400
@@ -14927,7 +14927,7 @@ Vector second;};struct Owner{void CombatGroup_ComputeMemberBoundingBox(Bounds*,i
 namespace f3m_007b67d0 {
 // pdb: CombatThreatMap::LoadGame | CombatThreatMap.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apLoadGameBuffer
-namespace Deserialize419{struct Stream{unsigned int BGSLoadGameBuffer_LoadVariableSizedValue();void BGSLoadGameBuffer_LoadFormID_2(void**);void FUN_006e0750(void*,int);};struct Heap{void*MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;struct Value{float value;void CombatTimeStamp_LoadGame(Stream*);};struct FUN_007b60d0{void*key;float first;Value second,third;float fourth;volatile unsigned int unk14;unsigned int unk18,unk1c,unk20,unk24,unk28;volatile float last;FUN_007b60d0(){key=0;first=0;second.value=0;third.value=0;fourth=0;unk14=0;last=0;}~FUN_007b60d0();static void*operator new(unsigned int size){return DAT_01090a78.MemoryManager_Allocate(size);}static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}};struct Owner{void NiTMapBase_SetAt_4(void*,FUN_007b60d0*);void CombatThreatMap_LoadGame(Stream*);};void Owner::CombatThreatMap_LoadGame(Stream*stream){unsigned int size=stream->BGSLoadGameBuffer_LoadVariableSizedValue();if(size>0){unsigned int left=size;do{FUN_007b60d0*node=new FUN_007b60d0;void*key;stream->BGSLoadGameBuffer_LoadFormID_2(&key);node->key=key;stream->FUN_006e0750(&node->first,4);node->second.CombatTimeStamp_LoadGame(stream);node->third.CombatTimeStamp_LoadGame(stream);stream->FUN_006e0750(&node->fourth,4);if(key)NiTMapBase_SetAt_4(key,node);else delete node;}while(--left);}}}
+namespace Deserialize419{struct Stream{unsigned int BGSLoadGameBuffer_LoadVariableSizedValue();void BGSLoadGameBuffer_LoadFormID_2(void**);void FUN_006e0750(void*,int);};struct Heap{void*MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;struct Value{float value;void CombatTimeStamp_LoadGame(Stream*);};struct FUN_007b60d0{void*key;float first;Value second,third;float fourth;volatile unsigned int unk14;unsigned int unk18,unk1c,unk20,unk24,unk28;volatile float last;FUN_007b60d0(){key=0;first=0;second.value=0;third.value=0;fourth=0;unk14=0;last=0;}~FUN_007b60d0();static void*operator new(unsigned int size){return DAT_01090a78.MemoryManager_Allocate(size);}static void operator delete(void*p){DAT_01090a78.MemoryManager_Deallocate(p);}};struct Owner{void NiTMapBase_SetAt_11(void*,FUN_007b60d0*);void CombatThreatMap_LoadGame(Stream*);};void Owner::CombatThreatMap_LoadGame(Stream*stream){unsigned int size=stream->BGSLoadGameBuffer_LoadVariableSizedValue();if(size>0){unsigned int left=size;do{FUN_007b60d0*node=new FUN_007b60d0;void*key;stream->BGSLoadGameBuffer_LoadFormID_2(&key);node->key=key;stream->FUN_006e0750(&node->first,4);node->second.CombatTimeStamp_LoadGame(stream);node->third.CombatTimeStamp_LoadGame(stream);stream->FUN_006e0750(&node->fourth,4);if(key)NiTMapBase_SetAt_11(key,node);else delete node;}while(--left);}}}
 
 
 }   // namespace f3m_007b67d0
@@ -15260,17 +15260,17 @@ namespace timed_entry_append {
 extern float DAT_0108cba0;
 struct Scalar {float value;Scalar(float v):value(v){}};
 struct Entry {void* object;Scalar time;};
-struct Array {void* vtable;Entry* data;int count;unsigned int capacity;int BSSimpleArray_AddUninitialized();};
+struct Array {void* vtable;Entry* data;int count;unsigned int capacity;int BSSimpleArray_AddUninitialized_3();};
 struct Owner {unsigned int unk000;unsigned int unk004;unsigned int unk008;unsigned int unk00C;unsigned int unk010;unsigned int unk014;unsigned int unk018;unsigned int unk01C;unsigned int unk020;unsigned int unk024;unsigned int unk028;unsigned int unk02C;unsigned int unk030;unsigned int unk034;unsigned int unk038;unsigned int unk03C;unsigned int unk040;unsigned int unk044;unsigned int unk048;unsigned int unk04C;unsigned int unk050;unsigned int unk054;unsigned int unk058;unsigned int unk05C;unsigned int unk060;unsigned int unk064;unsigned int unk068;unsigned int unk06C;unsigned int unk070;unsigned int unk074;unsigned int unk078;unsigned int unk07C;unsigned int unk080;unsigned int unk084;unsigned int unk088;unsigned int unk08C;unsigned int unk090;unsigned int unk094;unsigned int unk098;unsigned int unk09C;unsigned int unk0A0;unsigned int unk0A4;unsigned int unk0A8;unsigned int unk0AC;unsigned int unk0B0;unsigned int unk0B4;unsigned int unk0B8;unsigned int unk0BC;unsigned int unk0C0;unsigned int unk0C4;unsigned int unk0C8;unsigned int unk0CC;unsigned int unk0D0;unsigned int unk0D4;unsigned int unk0D8;unsigned int unk0DC;unsigned int unk0E0;unsigned int unk0E4;unsigned int unk0E8;unsigned int unk0EC;unsigned int unk0F0;unsigned int unk0F4;unsigned int unk0F8;unsigned int unk0FC;unsigned int unk100;unsigned int unk104;unsigned int unk108;unsigned int unk10C;unsigned int unk110;unsigned int unk114;unsigned int unk118;unsigned int unk11C;unsigned int unk120;unsigned int unk124;unsigned int unk128;unsigned int unk12C;unsigned int unk130;unsigned int unk134;unsigned int unk138;unsigned int unk13C;unsigned int unk140;unsigned int unk144;unsigned int unk148;unsigned int unk14C;unsigned int unk150;unsigned int unk154;unsigned int unk158;Array entries;void CombatState_AddUnreachableCoverLocation(void*);};
 // pdb: CombatState::AddUnreachableCoverLocation | CombatState.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiCoverKey
-void Owner::CombatState_AddUnreachableCoverLocation(void* value){if(value){int index=entries.BSSimpleArray_AddUninitialized();entries.data[index].object=value;entries.data[index].time=Scalar(DAT_0108cba0);}}
+void Owner::CombatState_AddUnreachableCoverLocation(void* value){if(value){int index=entries.BSSimpleArray_AddUninitialized_3();entries.data[index].object=value;entries.data[index].time=Scalar(DAT_0108cba0);}}
 }
 
 // @f3 0x007b1060
 struct Reader;
 struct CoverView { virtual ~CoverView(); virtual void Read(Reader*); int unk04; int unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50; };
-struct CoversView { virtual void vf0(); CoverView* data; unsigned int size, capacity; void BSSimpleArray_SetSize_5(unsigned int,int); };
+struct CoversView { virtual void vf0(); CoverView* data; unsigned int size, capacity; void BSSimpleArray_SetSize_22(unsigned int,int); };
 struct BCView { int unk00[3]; int unk0c[3]; int unk18; Scalar unk1c; CoversView unk20; int unk30, unk34; unsigned char unk38; };
 // pdb: CombatCoverSearchInfo::LoadGame | CombatState.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apLoadGameBuffer
@@ -15284,7 +15284,7 @@ void Block3C::FUN_007b1060(Reader* r) {
     r->FUN_006e0750(&v->unk34,4);
     v->unk1c.CombatTimeStamp_LoadGame(r);
     unsigned int count = r->BGSLoadGameBuffer_LoadVariableSizedValue();
-    v->unk20.BSSimpleArray_SetSize_5(count,1);
+    v->unk20.BSSimpleArray_SetSize_22(count,1);
     for (unsigned int i=0;i<count;i++) { CoverView* p = &v->unk20.data[i]; p->Read(r); }
 }
 
@@ -16766,9 +16766,9 @@ struct Obj7a9280 {
     unsigned short growth;
     void* unk10;
     void FUN_007a9280(bool a1);
-    void NiTArray_SetAt_5(unsigned int index, void* out);
+    void NiTArray_SetAt_4(unsigned int index, void* out);
     void CombatManager_UpdateDebugGeometry();
-    void NiTArray_Compact();
+    void NiTArray_Compact_2();
 };
 
 struct Rel7a9280 {
@@ -16790,12 +16790,12 @@ void Obj7a9280::FUN_007a9280(bool a1)
                     ((Elem7a9280*)esi)->FUN_007a3a90();
                     ExplosionAllocation::DAT_01090a78.MemoryManager_Deallocate(esi);
                     int flag = 0;
-                    this->NiTArray_SetAt_5(i, &flag);
+                    this->NiTArray_SetAt_4(i, &flag);
                 }
             }
         }
         if (unused == 0) {
-            this->NiTArray_Compact();
+            this->NiTArray_Compact_2();
             ((Rel7a9280*)unk10)->FUN_006bd950();
         }
     }
@@ -16898,7 +16898,7 @@ public:
         }
         return 0;
     }
-    void NiTMapBase_GetNext_2(MapItem7b69*& pos, unsigned int& key, void*& val);
+    void NiTMapBase_GetNext_7(MapItem7b69*& pos, unsigned int& key, void*& val);
     void CombatThreatMap_FinishLoadGame(void* arg);
 };
 // pdb: CombatThreatMap::FinishLoadGame | CombatThreatMap.obj | fnv360_0822_retail, call_seq, medium
@@ -16909,7 +16909,7 @@ void Map7b69::CombatThreatMap_FinishLoadGame(void* arg)
     while (pos) {
         unsigned int key;
         void* val;
-        NiTMapBase_GetNext_2(pos, key, val);
+        NiTMapBase_GetNext_7(pos, key, val);
     }
 }
 }   // namespace f3m_007b6970
@@ -17335,10 +17335,10 @@ struct TargetList
     void* vtable;
     TargetEntry* items;
     unsigned int size;
-    unsigned int BSSimpleArray_Add_2(const TargetEntry& entry);
+    unsigned int BSSimpleArray_Add_8(const TargetEntry& entry);
 };
 struct CombatGroup3db0;
-struct CombatSystem3db0 { void BSSimpleArray_Add_3(CombatGroup3db0* group, Actor3db0* actor); };
+struct CombatSystem3db0 { void BSSimpleArray_Add_9(CombatGroup3db0* group, Actor3db0* actor); };
 extern CombatSystem3db0* DAT_0108c988;
 extern "C" void __cdecl FUN_00887da0(const char* format, unsigned int id, const char* name);
 Vec4_3db0* __cdecl FUN_0051e160(unsigned int key);
@@ -17377,8 +17377,8 @@ bool CombatGroup3db0::CombatGroup_AddMember(Actor3db0* actor)
         FUN_00887da0("COMBAT: Trying to add actor %08X %s to Combat Group member list when they are a target.", actor->refID, name);
         return false;
     }
-    targets.BSSimpleArray_Add_2(TargetEntry(actor));
-    DAT_0108c988->BSSimpleArray_Add_3(this, actor);
+    targets.BSSimpleArray_Add_8(TargetEntry(actor));
+    DAT_0108c988->BSSimpleArray_Add_9(this, actor);
     if (DAT_0108c8d0 && actor->GetProcess())
     {
         Vec4_3db0 v = *FUN_0051e160(unk00);
@@ -18047,7 +18047,7 @@ namespace Timer511
 extern float DAT_0108cba0;
 extern const float DAT_00dbcbd0;
 extern float DAT_00f5fb20, DAT_00f5faa8, DAT_00f5fab4;
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 extern Setting DAT_00f5fabc;
 struct Timer
 {
@@ -18118,7 +18118,7 @@ void Owner::CombatGroup_Update()
             if (total > 0.0f)
             {
                 float ratio = accepted / total;
-                if (ratio > DAT_00f5fab4 && ratio < *DAT_00f5fabc.CombatController_SetActualMoveMode())
+                if (ratio > DAT_00f5fab4 && ratio < *DAT_00f5fabc.Setting_GetFloat())
                     verdict = 1;
             }
         }
@@ -18706,7 +18706,7 @@ struct FUN_007b5b80 {
     virtual unsigned int KeyToHashIndex(int key);
     unsigned int count;
     void** entries;
-    void NiTMapBase_GetNext_2(void*& pos, int& key, Item*& value);
+    void NiTMapBase_GetNext_7(void*& pos, int& key, Item*& value);
     void FUN_006bd950();
     void* GetFirstPos() const {
         for (unsigned int i = 0; i < count; i++) {
@@ -18724,7 +18724,7 @@ struct ItemMap : FUN_007b5b80 {
 struct MapNode { MapNode* next; int key; Item* value; };
 
 // NiTMapBase::GetNext shape, reconstructed: defined here so VC2005 sees the callee
-__declspec(noinline) void FUN_007b5b80::NiTMapBase_GetNext_2(void*& pos, int& key, Item*& value)
+__declspec(noinline) void FUN_007b5b80::NiTMapBase_GetNext_7(void*& pos, int& key, Item*& value)
 {
     MapNode* node = (MapNode*)pos;
     key = node->key;
@@ -18749,7 +18749,7 @@ ItemMap::~ItemMap()
     while (pos) {
         int key;
         Item* value = 0;
-        NiTMapBase_GetNext_2(pos, key, value);
+        NiTMapBase_GetNext_7(pos, key, value);
         delete value;
     }
     FUN_006bd950();
@@ -18912,7 +18912,7 @@ struct FUN_007a19a0 {
     static void* operator new(unsigned int size) { return DAT_01090a78.MemoryManager_Allocate(size); }
     static void operator delete(void* p);
 };
-struct ListA { void NiTMapBase_SetAt_3(unsigned int id, int a, int b); };
+struct ListA { void NiTMapBase_SetAt_8(unsigned int id, int a, int b); };
 struct ListB { void CombatThreatMap_LoadGame(Buffer* buf); };
 struct MapA { int x; void CombatTimeStamp_LoadGame(Buffer* buf); };
 struct MapB { int x; void CombatTimer_LoadGame(Buffer* buf); };
@@ -18923,7 +18923,7 @@ struct Arr {
     unsigned short size;
     unsigned short esize;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int n);
+    void NiTArray_SetSize(unsigned int n);
     void SetAt(unsigned int idx, FUN_007a19a0* const& el)
     {
         if (idx >= size)
@@ -18950,7 +18950,7 @@ struct Arr {
     void SetAtGrow(unsigned int idx, FUN_007a19a0* const& el)
     {
         if (idx >= maxSize)
-            NiTArray_SetSize_4(idx + growBy);
+            NiTArray_SetSize(idx + growBy);
         SetAt(idx, el);
     }
 };
@@ -18990,7 +18990,7 @@ void Mgr::CombatManager_LoadGame(Buffer* buf)
     {
         unsigned int id = 0;
         buf->BGSLoadGameBuffer_LoadFormID_2(&id);
-        f10->NiTMapBase_SetAt_3(id, 0, 0);
+        f10->NiTMapBase_SetAt_8(id, 0, 0);
     }
     f20.CombatTimeStamp_LoadGame(buf);
     f24.CombatTimer_LoadGame(buf);
@@ -19315,19 +19315,19 @@ extern int DAT_00e1b064, DAT_00e1b0a4;
 namespace f3m_007b7250 {
 extern void* __cdecl FUN_0089e810(unsigned);
 extern void* __cdecl FUN_00c00610(void*,int,unsigned);
-struct FUN_007b69f0 {
+struct NiTMap_Destructor_51 {
     void* table;
     unsigned count;
     void* data;
     unsigned used;
-    FUN_007b69f0() : table(&DAT_00e1b064), count(37), used(0) {
+    NiTMap_Destructor_51() : table(&DAT_00e1b064), count(37), used(0) {
         data=FUN_0089e810(148);
         FUN_00c00610(data,0,count*sizeof(void*));
     }
-    ~FUN_007b69f0();
+    ~NiTMap_Destructor_51();
 };
 struct Member7250 { void FUN_0059acd0(); };
-struct FUN_007b7250 : FUN_007b69f0 {
+struct FUN_007b7250 : NiTMap_Destructor_51 {
     Member7250 member;
     FUN_007b7250();
 };
@@ -20040,7 +20040,7 @@ Actor* GetActor(){return actor;}Item* GetItem(){return item;}Flags* GetFlags(){r
 };
 extern float DAT_0108cba0;
 struct Timer {float stamp;float GetElapsedTime(){return DAT_0108cba0-stamp;}};
-struct Setting {float* CombatController_SetActualMoveMode();};extern Setting DAT_00f5f7ec;
+struct Setting {float* Setting_GetFloat();};extern Setting DAT_00f5f7ec;
 struct State {
 int unk00,unk04;float radius;
 int unk00c;
@@ -20172,7 +20172,7 @@ float scaled=actor->Actor_CalculateCombatStrength(b);
 float result=scaled/divB;
 if(result<radius)radius=result;
 }}}
-if(mode==2 && count<4){if(item->CombatGroup_FindTargetNearLocation(actor->TESObjectREFR_GetWorldLocation(),*DAT_00f5f7ec.CombatController_SetActualMoveMode(),1))CombatState_BoostConfidence(true);}
+if(mode==2 && count<4){if(item->CombatGroup_FindTargetNearLocation(actor->TESObjectREFR_GetWorldLocation(),*DAT_00f5f7ec.Setting_GetFloat(),1))CombatState_BoostConfidence(true);}
 }}}
 }
 }
@@ -23246,7 +23246,7 @@ template <class T, ArrayTable<T>* VT> struct SimpleArray {
     }
     unsigned int FUN_007ae1c0();
     unsigned int FUN_005e5350();
-    void BSSimpleArray__MoveItems_2(T* dst, T* src, unsigned int count);
+    void BSSimpleArray__MoveItems_11(T* dst, T* src, unsigned int count);
     T& GetAt(unsigned int i) { return data[i]; }
     T& Item(unsigned int i) { unsigned int offset = i * sizeof(T); return *(T*)((char*)data + offset); }
     unsigned int GetSize() { return size; }
@@ -23254,7 +23254,7 @@ template <class T, ArrayTable<T>* VT> struct SimpleArray {
     {
         unsigned int left = size - index - count;
         unsigned int n = left < count ? left : count;
-        BSSimpleArray__MoveItems_2(data + index, data + (size - n), n);
+        BSSimpleArray__MoveItems_11(data + index, data + (size - n), n);
         size -= count;
     }
     unsigned int Find(const T& value)
@@ -23601,7 +23601,7 @@ extern float DAT_00f5f850;
 extern const double DAT_00db7268;
 struct Setting
 {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 extern Setting DAT_00f5f864;
 extern MemMgr5 DAT_01090a78;
@@ -24206,7 +24206,7 @@ void Group::CombatGroup_UpdateSearch()
                                 if (!shape)
                                     shape = new Shape;
                                 shape->PathingLOSGridMap_Initialize(region, radius);
-                                shape->hkpSimulationIsland_markForWrite(*DAT_00f5f864.CombatController_SetActualMoveMode());
+                                shape->hkpSimulationIsland_markForWrite(*DAT_00f5f864.Setting_GetFloat());
                                 changed = 1;
                             }
                         }
@@ -24585,8 +24585,7 @@ int unk214;
 int unk218;
 Task* task;
 int state;
-// pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-bool hkClassMember_isNotOwner(int bit){return (*(volatile unsigned*)&flags>>bit)&1;}void FUN_007b3c70();void FUN_007aec10();void CombatState_FindBetterWeapon();void CombatState_UpdateThreatRatio();bool CombatState_QueuePathCheck(bool);void FUN_007acba0();bool CombatState_CheckShouldFlee();};
+bool HasFlag(int bit){return (*(volatile unsigned*)&flags>>bit)&1;}void FUN_007b3c70();void FUN_007aec10();void CombatState_FindBetterWeapon();void CombatState_UpdateThreatRatio();bool CombatState_QueuePathCheck(bool);void FUN_007acba0();bool CombatState_CheckShouldFlee();};
 // pdb: CombatState::UpdatePeriodicData | CombatState.obj | fnv360_0822_retail, caller_sim, low
 void State::FUN_007b3c70(){
 Actor* actor=owner->GetActor();Actor* target=owner->GetTarget();
@@ -24624,7 +24623,7 @@ if(state==-1 && task){task->ref14.Release();task=0;}
 else if((flags&3)&&target){
 if(t1.duration==0.0f){t1.start=DAT_0108cba0;t1.duration=DAT_00db954c;}
 if(t1.Expired()){
-if(!hkClassMember_isNotOwner(1)||!CombatState_QueuePathCheck(true))CombatState_QueuePathCheck(false);
+if(!HasFlag(1)||!CombatState_QueuePathCheck(true))CombatState_QueuePathCheck(false);
 t1.start=DAT_0108cba0;t1.duration=DAT_00db954c;
 }}
 else t1.duration=0.0f;
@@ -24662,13 +24661,13 @@ template <> struct Array<Entry68> {
     void* vtbl;
     Entry68* data;
     unsigned int count;
-    void BSSimpleArray__MoveItems(Entry68* dst, Entry68* src, unsigned int n);
+    void BSSimpleArray__MoveItems_10(Entry68* dst, Entry68* src, unsigned int n);
     __forceinline void RemoveFast(unsigned int i)
     {
         unsigned int n = count - i - 1;
         if (n >= 1)
             n = 1;
-        BSSimpleArray__MoveItems(&data[i], &data[count - n], n);
+        BSSimpleArray__MoveItems_10(&data[i], &data[count - n], n);
         count--;
     }
 };
@@ -24676,12 +24675,12 @@ template <> struct Array<Entry14> {
     void* vtbl;
     Entry14* data;
     unsigned int count;
-    void BSSimpleArray__MoveItems_2(Entry14* dst, Entry14* src, unsigned int n);
+    void BSSimpleArray__MoveItems_11(Entry14* dst, Entry14* src, unsigned int n);
     __forceinline void RemoveFast(unsigned int i)
     {
         unsigned int left = count - i - 1;
         unsigned int n = left < 1 ? left : 1;
-        BSSimpleArray__MoveItems_2(&data[i], &data[count - n], n);
+        BSSimpleArray__MoveItems_11(&data[i], &data[count - n], n);
         count--;
     }
 };
@@ -25154,12 +25153,12 @@ struct ElList {
     int unk00;
     El68* entries;
     unsigned int count;
-    void BSSimpleArray__MoveItems(El68* dst, El68* src, unsigned int n);
+    void BSSimpleArray__MoveItems_10(El68* dst, El68* src, unsigned int n);
     Arg7a1c20* KeyAt(unsigned int i) const { return entries[i].key; }
     void RemoveAt(unsigned int i) {
         unsigned int left = count - i - 1;
         unsigned int k = (left < 1) ? left : 1;
-        BSSimpleArray__MoveItems(&entries[i], &entries[count - k], k);
+        BSSimpleArray__MoveItems_10(&entries[i], &entries[count - k], k);
         count--;
     }
 };
@@ -26873,7 +26872,7 @@ struct Map6e20 {
         }
         return 0;
     }
-    void NiTMapBase_GetNext_2(void*& pos, void*& key, Entry6e20*& value);
+    void NiTMapBase_GetNext_7(void*& pos, void*& key, Entry6e20*& value);
     void FUN_00899cf0(void* key);
     void CombatThreatMap_UpdateThreats();
 };
@@ -26894,7 +26893,7 @@ void Map6e20::CombatThreatMap_UpdateThreats()
     do {
         void* key = 0;
         Entry6e20* value = 0;
-        NiTMapBase_GetNext_2(pos, key, value);
+        NiTMapBase_GetNext_7(pos, key, value);
         Entry6e20* e = static_cast<Entry6e20* const volatile&>(value);
         if (e && limit > e->unk0C) {
             e->FUN_007b60d0();
@@ -27226,9 +27225,9 @@ struct NodeList {
     unsigned size;
     unsigned capacity;
     void* allocator;
-    void BSScrapArray_Constructor();
+    void BSScrapArray_Constructor_8();
     void FUN_007aa270();
-    __forceinline NodeList() { BSScrapArray_Constructor(); }
+    __forceinline NodeList() { BSScrapArray_Constructor_8(); }
     __forceinline ~NodeList() { FUN_007aa270(); }
     __forceinline void Clear() { if (data) size = 0; }
 };
@@ -27276,11 +27275,11 @@ public:
     __forceinline SearchState& State() {
         return *reinterpret_cast<SearchState*>(reinterpret_cast<char*>(this) + 0x1ff4);
     }
-    PathNode* AStarSearch_ComputePath();
+    PathNode* AStarSearch_ComputePath_2();
 };
 }
 using namespace PathSearch;
-PathNode* Search::AStarSearch_ComputePath()
+PathNode* Search::AStarSearch_ComputePath_2()
 {
     NodeList neighbors;
     State().current = State().open.FUN_007a9d50();
@@ -27649,7 +27648,7 @@ struct Map {
         }
         return 0;
     }
-    void NiTMapBase_GetNext_2(void*& iter, unsigned int& key, void*& value);
+    void NiTMapBase_GetNext_7(void*& iter, unsigned int& key, void*& value);
     void CombatThreatMap_SaveGame(Buffer* buffer);
 };
 
@@ -27664,7 +27663,7 @@ void Map::CombatThreatMap_SaveGame(Buffer* output)
     unsigned int key;
     while (iter) {
         void* entry = 0;
-        NiTMapBase_GetNext_2(iter, key, entry);
+        NiTMapBase_GetNext_7(iter, key, entry);
         Element* value = (Element*)entry;
         if (value) {
             buffer->BGSSaveGameBuffer_SaveFormID(key, 0);
@@ -28082,7 +28081,7 @@ namespace Append415{extern __declspec(thread) int DAT_0117c298;struct Tag{int pr
     Entry** buckets;
 
     bool FUN_00bea7b0(void* key, Array** out);
-    void NiTMapBase_SetAt_4(void*,Array*);
+    void NiTMapBase_SetAt_11(void*,Array*);
     void CombatTargetMap_AddTargetAttacker(void*,void*);
 
     __forceinline Array* FindOrCreate(void* key)
@@ -28090,7 +28089,7 @@ namespace Append415{extern __declspec(thread) int DAT_0117c298;struct Tag{int pr
         Array* found = 0;
         if (!FUN_00bea7b0(key,&found)) {
             Array* array = new Array(5);
-            NiTMapBase_SetAt_4(key,array);
+            NiTMapBase_SetAt_11(key,array);
             return array;
         }
         return found;
@@ -28759,7 +28758,7 @@ void Owner::CombatManager_SaveGame(Save* s)
     while (cursor) {
         unsigned int key;
         unsigned __int64 value;
-        map->NiTMapBase_GetNext(cursor, &key, &value);
+        map->NiTMapBase_GetNext_6(cursor, &key, &value);
         s->FUN_006e17e0(key, 0);
         written++;
     }
@@ -29705,7 +29704,7 @@ extern "C" bool __cdecl Script_SetActionFlag(void*,void*,unsigned int);
 extern "C" void __stdcall PlayerCharacter_AddPlayerAction(int,float,int);
 extern "C" void __cdecl HitData_InitializeExplosionData(HitData32*,Query32*,Query32*,Projectile32*,float);
 extern "C" Pair32* __cdecl FUN_004c3880(Pair32*,float,const Pair32*);
-struct Setting32 {const float* CombatController_SetActualMoveMode();};
+struct Setting32 {const float* Setting_GetFloat();};
 extern Setting32 DAT_00f62054,DAT_00f62060,DAT_00f6206c,DAT_00f62078,DAT_00f62084,DAT_00f62090,DAT_00f6209c;
 inline float LoadVol32(const volatile float& r){return r;}
 inline float AttenVol32(const volatile float& r,const volatile float& d){return FUN_00583800(r,d);}
@@ -29752,10 +29751,10 @@ void Projectile32::Explosion_ProcessTargets()
    Query32* source=(unkC0 && unkC0->IsActor())?unkC0:0;
    HitData_InitializeExplosionData(&hit,source,actor,this,dist);
    actor->Actor_HitMe_2(&hit);
-   if(actor==DAT_0107a104 && strength.value>*DAT_00f62054.CombatController_SetActualMoveMode()) {
-    Pair32 first; first.x=*DAT_00f62060.CombatController_SetActualMoveMode();first.y=*DAT_00f6206c.CombatController_SetActualMoveMode();
-    Pair32 second;second.x=*DAT_00f62078.CombatController_SetActualMoveMode();second.y=*DAT_00f62084.CombatController_SetActualMoveMode();
-    float x=*DAT_00f62090.CombatController_SetActualMoveMode();dist=*DAT_00f6209c.CombatController_SetActualMoveMode();
+   if(actor==DAT_0107a104 && strength.value>*DAT_00f62054.Setting_GetFloat()) {
+    Pair32 first; first.x=*DAT_00f62060.Setting_GetFloat();first.y=*DAT_00f6206c.Setting_GetFloat();
+    Pair32 second;second.x=*DAT_00f62078.Setting_GetFloat();second.y=*DAT_00f62084.Setting_GetFloat();
+    float x=*DAT_00f62090.Setting_GetFloat();dist=*DAT_00f6209c.Setting_GetFloat();
     Pair32 third;third.x=x;third.y=dist;
     Pair32 t1,t2;FUN_00619e70(FUN_004c3880(&t2,strength.value,&first),FUN_004c3880(&t1,strength.value,&second),&third)->FOHUDEffectManager_TriggerShudder_2();
    }
@@ -29874,11 +29873,11 @@ struct Input {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;un
 struct FUN_007a9a60 {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;FUN_007a9a60(unsigned,unsigned,ArrayA*,ArrayB*,void*);static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
 struct Node {float cost,weight;Input* input;};struct NodeQueue {unsigned unknown;void FUN_007aa190(Node*);};
 struct Owner;struct FUN_007ab140 {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;FUN_007ab140(Owner*,FUN_007a9a60*,ArrayA*);static void* operator new(unsigned n){return DAT_01090a78.MemoryManager_Allocate(n);}static void operator delete(void* p){DAT_01090a78.MemoryManager_Deallocate(p);}};
-struct Owner {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;unsigned unk110;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;unsigned unk194;unsigned unk198;unsigned unk19c;unsigned unk1a0;unsigned unk1a4;unsigned unk1a8;unsigned unk1ac;unsigned unk1b0;unsigned unk1b4;unsigned unk1b8;unsigned unk1bc;unsigned unk1c0;unsigned unk1c4;unsigned unk1c8;unsigned unk1cc;unsigned unk1d0;unsigned unk1d4;unsigned unk1d8;unsigned unk1dc;unsigned unk1e0;unsigned unk1e4;unsigned unk1e8;unsigned unk1ec;unsigned unk1f0;unsigned unk1f4;unsigned unk1f8;unsigned unk1fc;unsigned unk200;unsigned unk204;unsigned unk208;unsigned unk20c;unsigned unk210;unsigned unk214;unsigned unk218;unsigned unk21c;unsigned unk220;unsigned unk224;unsigned unk228;unsigned unk22c;unsigned unk230;unsigned unk234;unsigned unk238;unsigned unk23c;unsigned unk240;unsigned unk244;unsigned unk248;unsigned unk24c;unsigned unk250;unsigned unk254;unsigned unk258;unsigned unk25c;unsigned unk260;unsigned unk264;unsigned unk268;unsigned unk26c;unsigned unk270;unsigned unk274;unsigned unk278;unsigned unk27c;unsigned unk280;unsigned unk284;unsigned unk288;unsigned unk28c;unsigned unk290;unsigned unk294;unsigned unk298;unsigned unk29c;unsigned unk2a0;unsigned unk2a4;unsigned unk2a8;unsigned unk2ac;unsigned unk2b0;unsigned unk2b4;unsigned unk2b8;unsigned unk2bc;unsigned unk2c0;unsigned unk2c4;unsigned unk2c8;unsigned unk2cc;unsigned unk2d0;unsigned unk2d4;unsigned unk2d8;unsigned unk2dc;unsigned unk2e0;unsigned unk2e4;unsigned unk2e8;unsigned unk2ec;unsigned unk2f0;unsigned unk2f4;unsigned unk2f8;unsigned unk2fc;unsigned unk300;unsigned unk304;unsigned unk308;unsigned unk30c;unsigned unk310;unsigned unk314;unsigned unk318;unsigned unk31c;unsigned unk320;unsigned unk324;unsigned unk328;unsigned unk32c;unsigned unk330;unsigned unk334;unsigned unk338;unsigned unk33c;unsigned unk340;unsigned unk344;unsigned unk348;unsigned unk34c;unsigned unk350;unsigned unk354;unsigned unk358;unsigned unk35c;unsigned unk360;unsigned unk364;unsigned unk368;unsigned unk36c;unsigned unk370;unsigned unk374;unsigned unk378;unsigned unk37c;unsigned unk380;unsigned unk384;unsigned unk388;unsigned unk38c;unsigned unk390;unsigned unk394;unsigned unk398;unsigned unk39c;unsigned unk3a0;unsigned unk3a4;unsigned unk3a8;unsigned unk3ac;unsigned unk3b0;unsigned unk3b4;unsigned unk3b8;unsigned unk3bc;unsigned unk3c0;unsigned unk3c4;unsigned unk3c8;unsigned unk3cc;unsigned unk3d0;unsigned unk3d4;unsigned unk3d8;unsigned unk3dc;unsigned unk3e0;unsigned unk3e4;unsigned unk3e8;unsigned unk3ec;unsigned unk3f0;unsigned unk3f4;unsigned unk3f8;unsigned unk3fc;unsigned unk400;unsigned unk404;unsigned unk408;unsigned unk40c;unsigned unk410;unsigned unk414;unsigned unk418;unsigned unk41c;unsigned unk420;unsigned unk424;unsigned unk428;unsigned unk42c;unsigned unk430;unsigned unk434;unsigned unk438;unsigned unk43c;unsigned unk440;unsigned unk444;unsigned unk448;unsigned unk44c;unsigned unk450;unsigned unk454;unsigned unk458;unsigned unk45c;unsigned unk460;unsigned unk464;unsigned unk468;unsigned unk46c;unsigned unk470;unsigned unk474;unsigned unk478;unsigned unk47c;unsigned unk480;unsigned unk484;unsigned unk488;unsigned unk48c;unsigned unk490;unsigned unk494;unsigned unk498;unsigned unk49c;unsigned unk4a0;unsigned unk4a4;unsigned unk4a8;unsigned unk4ac;unsigned unk4b0;unsigned unk4b4;unsigned unk4b8;unsigned unk4bc;unsigned unk4c0;unsigned unk4c4;unsigned unk4c8;unsigned unk4cc;unsigned unk4d0;unsigned unk4d4;unsigned unk4d8;unsigned unk4dc;unsigned unk4e0;unsigned unk4e4;unsigned unk4e8;unsigned unk4ec;unsigned unk4f0;unsigned unk4f4;unsigned unk4f8;unsigned unk4fc;unsigned unk500;unsigned unk504;unsigned unk508;unsigned unk50c;unsigned unk510;unsigned unk514;unsigned unk518;unsigned unk51c;unsigned unk520;unsigned unk524;unsigned unk528;unsigned unk52c;unsigned unk530;unsigned unk534;unsigned unk538;unsigned unk53c;unsigned unk540;unsigned unk544;unsigned unk548;unsigned unk54c;unsigned unk550;unsigned unk554;unsigned unk558;unsigned unk55c;unsigned unk560;unsigned unk564;unsigned unk568;unsigned unk56c;unsigned unk570;unsigned unk574;unsigned unk578;unsigned unk57c;unsigned unk580;unsigned unk584;unsigned unk588;unsigned unk58c;unsigned unk590;unsigned unk594;unsigned unk598;unsigned unk59c;unsigned unk5a0;unsigned unk5a4;unsigned unk5a8;unsigned unk5ac;unsigned unk5b0;unsigned unk5b4;unsigned unk5b8;unsigned unk5bc;unsigned unk5c0;unsigned unk5c4;unsigned unk5c8;unsigned unk5cc;unsigned unk5d0;unsigned unk5d4;unsigned unk5d8;unsigned unk5dc;unsigned unk5e0;unsigned unk5e4;unsigned unk5e8;unsigned unk5ec;unsigned unk5f0;unsigned unk5f4;unsigned unk5f8;unsigned unk5fc;unsigned unk600;unsigned unk604;unsigned unk608;unsigned unk60c;unsigned unk610;unsigned unk614;unsigned unk618;unsigned unk61c;unsigned unk620;unsigned unk624;unsigned unk628;unsigned unk62c;unsigned unk630;unsigned unk634;unsigned unk638;unsigned unk63c;unsigned unk640;unsigned unk644;unsigned unk648;unsigned unk64c;unsigned unk650;unsigned unk654;unsigned unk658;unsigned unk65c;unsigned unk660;unsigned unk664;unsigned unk668;unsigned unk66c;unsigned unk670;unsigned unk674;unsigned unk678;unsigned unk67c;unsigned unk680;unsigned unk684;unsigned unk688;unsigned unk68c;unsigned unk690;unsigned unk694;unsigned unk698;unsigned unk69c;unsigned unk6a0;unsigned unk6a4;unsigned unk6a8;unsigned unk6ac;unsigned unk6b0;unsigned unk6b4;unsigned unk6b8;unsigned unk6bc;unsigned unk6c0;unsigned unk6c4;unsigned unk6c8;unsigned unk6cc;unsigned unk6d0;unsigned unk6d4;unsigned unk6d8;unsigned unk6dc;unsigned unk6e0;unsigned unk6e4;unsigned unk6e8;unsigned unk6ec;unsigned unk6f0;unsigned unk6f4;unsigned unk6f8;unsigned unk6fc;unsigned unk700;unsigned unk704;unsigned unk708;unsigned unk70c;unsigned unk710;unsigned unk714;unsigned unk718;unsigned unk71c;unsigned unk720;unsigned unk724;unsigned unk728;unsigned unk72c;unsigned unk730;unsigned unk734;unsigned unk738;unsigned unk73c;unsigned unk740;unsigned unk744;unsigned unk748;unsigned unk74c;unsigned unk750;unsigned unk754;unsigned unk758;unsigned unk75c;unsigned unk760;unsigned unk764;unsigned unk768;unsigned unk76c;unsigned unk770;unsigned unk774;unsigned unk778;unsigned unk77c;unsigned unk780;unsigned unk784;unsigned unk788;unsigned unk78c;unsigned unk790;unsigned unk794;unsigned unk798;unsigned unk79c;unsigned unk7a0;unsigned unk7a4;unsigned unk7a8;unsigned unk7ac;unsigned unk7b0;unsigned unk7b4;unsigned unk7b8;unsigned unk7bc;unsigned unk7c0;unsigned unk7c4;unsigned unk7c8;unsigned unk7cc;unsigned unk7d0;unsigned unk7d4;unsigned unk7d8;unsigned unk7dc;unsigned unk7e0;unsigned unk7e4;unsigned unk7e8;unsigned unk7ec;unsigned unk7f0;unsigned unk7f4;unsigned unk7f8;unsigned unk7fc;unsigned unk800;unsigned unk804;unsigned unk808;unsigned unk80c;unsigned unk810;unsigned unk814;unsigned unk818;unsigned unk81c;unsigned unk820;unsigned unk824;unsigned unk828;unsigned unk82c;unsigned unk830;unsigned unk834;unsigned unk838;unsigned unk83c;unsigned unk840;unsigned unk844;unsigned unk848;unsigned unk84c;unsigned unk850;unsigned unk854;unsigned unk858;unsigned unk85c;unsigned unk860;unsigned unk864;unsigned unk868;unsigned unk86c;unsigned unk870;unsigned unk874;unsigned unk878;unsigned unk87c;unsigned unk880;unsigned unk884;unsigned unk888;unsigned unk88c;unsigned unk890;unsigned unk894;unsigned unk898;unsigned unk89c;unsigned unk8a0;unsigned unk8a4;unsigned unk8a8;unsigned unk8ac;unsigned unk8b0;unsigned unk8b4;unsigned unk8b8;unsigned unk8bc;unsigned unk8c0;unsigned unk8c4;unsigned unk8c8;unsigned unk8cc;unsigned unk8d0;unsigned unk8d4;unsigned unk8d8;unsigned unk8dc;unsigned unk8e0;unsigned unk8e4;unsigned unk8e8;unsigned unk8ec;unsigned unk8f0;unsigned unk8f4;unsigned unk8f8;unsigned unk8fc;unsigned unk900;unsigned unk904;unsigned unk908;unsigned unk90c;unsigned unk910;unsigned unk914;unsigned unk918;unsigned unk91c;unsigned unk920;unsigned unk924;unsigned unk928;unsigned unk92c;unsigned unk930;unsigned unk934;unsigned unk938;unsigned unk93c;unsigned unk940;unsigned unk944;unsigned unk948;unsigned unk94c;unsigned unk950;unsigned unk954;unsigned unk958;unsigned unk95c;unsigned unk960;unsigned unk964;unsigned unk968;unsigned unk96c;unsigned unk970;unsigned unk974;unsigned unk978;unsigned unk97c;unsigned unk980;unsigned unk984;unsigned unk988;unsigned unk98c;unsigned unk990;unsigned unk994;unsigned unk998;unsigned unk99c;unsigned unk9a0;unsigned unk9a4;unsigned unk9a8;unsigned unk9ac;unsigned unk9b0;unsigned unk9b4;unsigned unk9b8;unsigned unk9bc;unsigned unk9c0;unsigned unk9c4;unsigned unk9c8;unsigned unk9cc;unsigned unk9d0;unsigned unk9d4;unsigned unk9d8;unsigned unk9dc;unsigned unk9e0;unsigned unk9e4;unsigned unk9e8;unsigned unk9ec;unsigned unk9f0;unsigned unk9f4;unsigned unk9f8;unsigned unk9fc;unsigned unka00;unsigned unka04;unsigned unka08;unsigned unka0c;unsigned unka10;unsigned unka14;unsigned unka18;unsigned unka1c;unsigned unka20;unsigned unka24;unsigned unka28;unsigned unka2c;unsigned unka30;unsigned unka34;unsigned unka38;unsigned unka3c;unsigned unka40;unsigned unka44;unsigned unka48;unsigned unka4c;unsigned unka50;unsigned unka54;unsigned unka58;unsigned unka5c;unsigned unka60;unsigned unka64;unsigned unka68;unsigned unka6c;unsigned unka70;unsigned unka74;unsigned unka78;unsigned unka7c;unsigned unka80;unsigned unka84;unsigned unka88;unsigned unka8c;unsigned unka90;unsigned unka94;unsigned unka98;unsigned unka9c;unsigned unkaa0;unsigned unkaa4;unsigned unkaa8;unsigned unkaac;unsigned unkab0;unsigned unkab4;unsigned unkab8;unsigned unkabc;unsigned unkac0;unsigned unkac4;unsigned unkac8;unsigned unkacc;unsigned unkad0;unsigned unkad4;unsigned unkad8;unsigned unkadc;unsigned unkae0;unsigned unkae4;unsigned unkae8;unsigned unkaec;unsigned unkaf0;unsigned unkaf4;unsigned unkaf8;unsigned unkafc;unsigned unkb00;unsigned unkb04;unsigned unkb08;unsigned unkb0c;unsigned unkb10;unsigned unkb14;unsigned unkb18;unsigned unkb1c;unsigned unkb20;unsigned unkb24;unsigned unkb28;unsigned unkb2c;unsigned unkb30;unsigned unkb34;unsigned unkb38;unsigned unkb3c;unsigned unkb40;unsigned unkb44;unsigned unkb48;unsigned unkb4c;unsigned unkb50;unsigned unkb54;unsigned unkb58;unsigned unkb5c;unsigned unkb60;unsigned unkb64;unsigned unkb68;unsigned unkb6c;unsigned unkb70;unsigned unkb74;unsigned unkb78;unsigned unkb7c;unsigned unkb80;unsigned unkb84;unsigned unkb88;unsigned unkb8c;unsigned unkb90;unsigned unkb94;unsigned unkb98;unsigned unkb9c;unsigned unkba0;unsigned unkba4;unsigned unkba8;unsigned unkbac;unsigned unkbb0;unsigned unkbb4;unsigned unkbb8;unsigned unkbbc;unsigned unkbc0;unsigned unkbc4;unsigned unkbc8;unsigned unkbcc;unsigned unkbd0;unsigned unkbd4;unsigned unkbd8;unsigned unkbdc;unsigned unkbe0;unsigned unkbe4;unsigned unkbe8;unsigned unkbec;unsigned unkbf0;unsigned unkbf4;unsigned unkbf8;unsigned unkbfc;unsigned unkc00;unsigned unkc04;unsigned unkc08;unsigned unkc0c;unsigned unkc10;unsigned unkc14;unsigned unkc18;unsigned unkc1c;unsigned unkc20;unsigned unkc24;unsigned unkc28;unsigned unkc2c;unsigned unkc30;unsigned unkc34;unsigned unkc38;unsigned unkc3c;unsigned unkc40;unsigned unkc44;unsigned unkc48;unsigned unkc4c;unsigned unkc50;unsigned unkc54;unsigned unkc58;unsigned unkc5c;unsigned unkc60;unsigned unkc64;unsigned unkc68;unsigned unkc6c;unsigned unkc70;unsigned unkc74;unsigned unkc78;unsigned unkc7c;unsigned unkc80;unsigned unkc84;unsigned unkc88;unsigned unkc8c;unsigned unkc90;unsigned unkc94;unsigned unkc98;unsigned unkc9c;unsigned unkca0;unsigned unkca4;unsigned unkca8;unsigned unkcac;unsigned unkcb0;unsigned unkcb4;unsigned unkcb8;unsigned unkcbc;unsigned unkcc0;unsigned unkcc4;unsigned unkcc8;unsigned unkccc;unsigned unkcd0;unsigned unkcd4;unsigned unkcd8;unsigned unkcdc;unsigned unkce0;unsigned unkce4;unsigned unkce8;unsigned unkcec;unsigned unkcf0;unsigned unkcf4;unsigned unkcf8;unsigned unkcfc;unsigned unkd00;unsigned unkd04;unsigned unkd08;unsigned unkd0c;unsigned unkd10;unsigned unkd14;unsigned unkd18;unsigned unkd1c;unsigned unkd20;unsigned unkd24;unsigned unkd28;unsigned unkd2c;unsigned unkd30;unsigned unkd34;unsigned unkd38;unsigned unkd3c;unsigned unkd40;unsigned unkd44;unsigned unkd48;unsigned unkd4c;unsigned unkd50;unsigned unkd54;unsigned unkd58;unsigned unkd5c;unsigned unkd60;unsigned unkd64;unsigned unkd68;unsigned unkd6c;unsigned unkd70;unsigned unkd74;unsigned unkd78;unsigned unkd7c;unsigned unkd80;unsigned unkd84;unsigned unkd88;unsigned unkd8c;unsigned unkd90;unsigned unkd94;unsigned unkd98;unsigned unkd9c;unsigned unkda0;unsigned unkda4;unsigned unkda8;unsigned unkdac;unsigned unkdb0;unsigned unkdb4;unsigned unkdb8;unsigned unkdbc;unsigned unkdc0;unsigned unkdc4;unsigned unkdc8;unsigned unkdcc;unsigned unkdd0;unsigned unkdd4;unsigned unkdd8;unsigned unkddc;unsigned unkde0;unsigned unkde4;unsigned unkde8;unsigned unkdec;unsigned unkdf0;unsigned unkdf4;unsigned unkdf8;unsigned unkdfc;unsigned unke00;unsigned unke04;unsigned unke08;unsigned unke0c;unsigned unke10;unsigned unke14;unsigned unke18;unsigned unke1c;unsigned unke20;unsigned unke24;unsigned unke28;unsigned unke2c;unsigned unke30;unsigned unke34;unsigned unke38;unsigned unke3c;unsigned unke40;unsigned unke44;unsigned unke48;unsigned unke4c;unsigned unke50;unsigned unke54;unsigned unke58;unsigned unke5c;unsigned unke60;unsigned unke64;unsigned unke68;unsigned unke6c;unsigned unke70;unsigned unke74;unsigned unke78;unsigned unke7c;unsigned unke80;unsigned unke84;unsigned unke88;unsigned unke8c;unsigned unke90;unsigned unke94;unsigned unke98;unsigned unke9c;unsigned unkea0;unsigned unkea4;unsigned unkea8;unsigned unkeac;unsigned unkeb0;unsigned unkeb4;unsigned unkeb8;unsigned unkebc;unsigned unkec0;unsigned unkec4;unsigned unkec8;unsigned unkecc;unsigned unked0;unsigned unked4;unsigned unked8;unsigned unkedc;unsigned unkee0;unsigned unkee4;unsigned unkee8;unsigned unkeec;unsigned unkef0;unsigned unkef4;unsigned unkef8;unsigned unkefc;unsigned unkf00;unsigned unkf04;unsigned unkf08;unsigned unkf0c;unsigned unkf10;unsigned unkf14;unsigned unkf18;unsigned unkf1c;unsigned unkf20;unsigned unkf24;unsigned unkf28;unsigned unkf2c;unsigned unkf30;unsigned unkf34;unsigned unkf38;unsigned unkf3c;unsigned unkf40;unsigned unkf44;unsigned unkf48;unsigned unkf4c;unsigned unkf50;unsigned unkf54;unsigned unkf58;unsigned unkf5c;unsigned unkf60;unsigned unkf64;unsigned unkf68;unsigned unkf6c;unsigned unkf70;unsigned unkf74;unsigned unkf78;unsigned unkf7c;unsigned unkf80;unsigned unkf84;unsigned unkf88;unsigned unkf8c;unsigned unkf90;unsigned unkf94;unsigned unkf98;unsigned unkf9c;unsigned unkfa0;unsigned unkfa4;unsigned unkfa8;unsigned unkfac;unsigned unkfb0;unsigned unkfb4;unsigned unkfb8;unsigned unkfbc;unsigned unkfc0;unsigned unkfc4;unsigned unkfc8;unsigned unkfcc;unsigned unkfd0;unsigned unkfd4;unsigned unkfd8;unsigned unkfdc;unsigned unkfe0;unsigned unkfe4;unsigned unkfe8;unsigned unkfec;unsigned unkff0;unsigned unkff4;unsigned unkff8;unsigned unkffc;unsigned unk1000;unsigned unk1004;unsigned unk1008;unsigned unk100c;unsigned unk1010;unsigned unk1014;unsigned unk1018;unsigned unk101c;unsigned unk1020;unsigned unk1024;unsigned unk1028;unsigned unk102c;unsigned unk1030;unsigned unk1034;unsigned unk1038;unsigned unk103c;unsigned unk1040;unsigned unk1044;unsigned unk1048;unsigned unk104c;unsigned unk1050;unsigned unk1054;unsigned unk1058;unsigned unk105c;unsigned unk1060;unsigned unk1064;unsigned unk1068;unsigned unk106c;unsigned unk1070;unsigned unk1074;unsigned unk1078;unsigned unk107c;unsigned unk1080;unsigned unk1084;unsigned unk1088;unsigned unk108c;unsigned unk1090;unsigned unk1094;unsigned unk1098;unsigned unk109c;unsigned unk10a0;unsigned unk10a4;unsigned unk10a8;unsigned unk10ac;unsigned unk10b0;unsigned unk10b4;unsigned unk10b8;unsigned unk10bc;unsigned unk10c0;unsigned unk10c4;unsigned unk10c8;unsigned unk10cc;unsigned unk10d0;unsigned unk10d4;unsigned unk10d8;unsigned unk10dc;unsigned unk10e0;unsigned unk10e4;unsigned unk10e8;unsigned unk10ec;unsigned unk10f0;unsigned unk10f4;unsigned unk10f8;unsigned unk10fc;unsigned unk1100;unsigned unk1104;unsigned unk1108;unsigned unk110c;unsigned unk1110;unsigned unk1114;unsigned unk1118;unsigned unk111c;unsigned unk1120;unsigned unk1124;unsigned unk1128;unsigned unk112c;unsigned unk1130;unsigned unk1134;unsigned unk1138;unsigned unk113c;unsigned unk1140;unsigned unk1144;unsigned unk1148;unsigned unk114c;unsigned unk1150;unsigned unk1154;unsigned unk1158;unsigned unk115c;unsigned unk1160;unsigned unk1164;unsigned unk1168;unsigned unk116c;unsigned unk1170;unsigned unk1174;unsigned unk1178;unsigned unk117c;unsigned unk1180;unsigned unk1184;unsigned unk1188;unsigned unk118c;unsigned unk1190;unsigned unk1194;unsigned unk1198;unsigned unk119c;unsigned unk11a0;unsigned unk11a4;unsigned unk11a8;unsigned unk11ac;unsigned unk11b0;unsigned unk11b4;unsigned unk11b8;unsigned unk11bc;unsigned unk11c0;unsigned unk11c4;unsigned unk11c8;unsigned unk11cc;unsigned unk11d0;unsigned unk11d4;unsigned unk11d8;unsigned unk11dc;unsigned unk11e0;unsigned unk11e4;unsigned unk11e8;unsigned unk11ec;unsigned unk11f0;unsigned unk11f4;unsigned unk11f8;unsigned unk11fc;unsigned unk1200;unsigned unk1204;unsigned unk1208;unsigned unk120c;unsigned unk1210;unsigned unk1214;unsigned unk1218;unsigned unk121c;unsigned unk1220;unsigned unk1224;unsigned unk1228;unsigned unk122c;unsigned unk1230;unsigned unk1234;unsigned unk1238;unsigned unk123c;unsigned unk1240;unsigned unk1244;unsigned unk1248;unsigned unk124c;unsigned unk1250;unsigned unk1254;unsigned unk1258;unsigned unk125c;unsigned unk1260;unsigned unk1264;unsigned unk1268;unsigned unk126c;unsigned unk1270;unsigned unk1274;unsigned unk1278;unsigned unk127c;unsigned unk1280;unsigned unk1284;unsigned unk1288;unsigned unk128c;unsigned unk1290;unsigned unk1294;unsigned unk1298;unsigned unk129c;unsigned unk12a0;unsigned unk12a4;unsigned unk12a8;unsigned unk12ac;unsigned unk12b0;unsigned unk12b4;unsigned unk12b8;unsigned unk12bc;unsigned unk12c0;unsigned unk12c4;unsigned unk12c8;unsigned unk12cc;unsigned unk12d0;unsigned unk12d4;unsigned unk12d8;unsigned unk12dc;unsigned unk12e0;unsigned unk12e4;unsigned unk12e8;unsigned unk12ec;unsigned unk12f0;unsigned unk12f4;unsigned unk12f8;unsigned unk12fc;unsigned unk1300;unsigned unk1304;unsigned unk1308;unsigned unk130c;unsigned unk1310;unsigned unk1314;unsigned unk1318;unsigned unk131c;unsigned unk1320;unsigned unk1324;unsigned unk1328;unsigned unk132c;unsigned unk1330;unsigned unk1334;unsigned unk1338;unsigned unk133c;unsigned unk1340;unsigned unk1344;unsigned unk1348;unsigned unk134c;unsigned unk1350;unsigned unk1354;unsigned unk1358;unsigned unk135c;unsigned unk1360;unsigned unk1364;unsigned unk1368;unsigned unk136c;unsigned unk1370;unsigned unk1374;unsigned unk1378;unsigned unk137c;unsigned unk1380;unsigned unk1384;unsigned unk1388;unsigned unk138c;unsigned unk1390;unsigned unk1394;unsigned unk1398;unsigned unk139c;unsigned unk13a0;unsigned unk13a4;unsigned unk13a8;unsigned unk13ac;unsigned unk13b0;unsigned unk13b4;unsigned unk13b8;unsigned unk13bc;unsigned unk13c0;unsigned unk13c4;unsigned unk13c8;unsigned unk13cc;unsigned unk13d0;unsigned unk13d4;unsigned unk13d8;unsigned unk13dc;unsigned unk13e0;unsigned unk13e4;unsigned unk13e8;unsigned unk13ec;unsigned unk13f0;unsigned unk13f4;unsigned unk13f8;unsigned unk13fc;unsigned unk1400;unsigned unk1404;unsigned unk1408;unsigned unk140c;unsigned unk1410;unsigned unk1414;unsigned unk1418;unsigned unk141c;unsigned unk1420;unsigned unk1424;unsigned unk1428;unsigned unk142c;unsigned unk1430;unsigned unk1434;unsigned unk1438;unsigned unk143c;unsigned unk1440;unsigned unk1444;unsigned unk1448;unsigned unk144c;unsigned unk1450;unsigned unk1454;unsigned unk1458;unsigned unk145c;unsigned unk1460;unsigned unk1464;unsigned unk1468;unsigned unk146c;unsigned unk1470;unsigned unk1474;unsigned unk1478;unsigned unk147c;unsigned unk1480;unsigned unk1484;unsigned unk1488;unsigned unk148c;unsigned unk1490;unsigned unk1494;unsigned unk1498;unsigned unk149c;unsigned unk14a0;unsigned unk14a4;unsigned unk14a8;unsigned unk14ac;unsigned unk14b0;unsigned unk14b4;unsigned unk14b8;unsigned unk14bc;unsigned unk14c0;unsigned unk14c4;unsigned unk14c8;unsigned unk14cc;unsigned unk14d0;unsigned unk14d4;unsigned unk14d8;unsigned unk14dc;unsigned unk14e0;unsigned unk14e4;unsigned unk14e8;unsigned unk14ec;unsigned unk14f0;unsigned unk14f4;unsigned unk14f8;unsigned unk14fc;unsigned unk1500;unsigned unk1504;unsigned unk1508;unsigned unk150c;unsigned unk1510;unsigned unk1514;unsigned unk1518;unsigned unk151c;unsigned unk1520;unsigned unk1524;unsigned unk1528;unsigned unk152c;unsigned unk1530;unsigned unk1534;unsigned unk1538;unsigned unk153c;unsigned unk1540;unsigned unk1544;unsigned unk1548;unsigned unk154c;unsigned unk1550;unsigned unk1554;unsigned unk1558;unsigned unk155c;unsigned unk1560;unsigned unk1564;unsigned unk1568;unsigned unk156c;unsigned unk1570;unsigned unk1574;unsigned unk1578;unsigned unk157c;unsigned unk1580;unsigned unk1584;unsigned unk1588;unsigned unk158c;unsigned unk1590;unsigned unk1594;unsigned unk1598;unsigned unk159c;unsigned unk15a0;unsigned unk15a4;unsigned unk15a8;unsigned unk15ac;unsigned unk15b0;unsigned unk15b4;unsigned unk15b8;unsigned unk15bc;unsigned unk15c0;unsigned unk15c4;unsigned unk15c8;unsigned unk15cc;unsigned unk15d0;unsigned unk15d4;unsigned unk15d8;unsigned unk15dc;unsigned unk15e0;unsigned unk15e4;unsigned unk15e8;unsigned unk15ec;unsigned unk15f0;unsigned unk15f4;unsigned unk15f8;unsigned unk15fc;unsigned unk1600;unsigned unk1604;unsigned unk1608;unsigned unk160c;unsigned unk1610;unsigned unk1614;unsigned unk1618;unsigned unk161c;unsigned unk1620;unsigned unk1624;unsigned unk1628;unsigned unk162c;unsigned unk1630;unsigned unk1634;unsigned unk1638;unsigned unk163c;unsigned unk1640;unsigned unk1644;unsigned unk1648;unsigned unk164c;unsigned unk1650;unsigned unk1654;unsigned unk1658;unsigned unk165c;unsigned unk1660;unsigned unk1664;unsigned unk1668;unsigned unk166c;unsigned unk1670;unsigned unk1674;unsigned unk1678;unsigned unk167c;unsigned unk1680;unsigned unk1684;unsigned unk1688;unsigned unk168c;unsigned unk1690;unsigned unk1694;unsigned unk1698;unsigned unk169c;unsigned unk16a0;unsigned unk16a4;unsigned unk16a8;unsigned unk16ac;unsigned unk16b0;unsigned unk16b4;unsigned unk16b8;unsigned unk16bc;unsigned unk16c0;unsigned unk16c4;unsigned unk16c8;unsigned unk16cc;unsigned unk16d0;unsigned unk16d4;unsigned unk16d8;unsigned unk16dc;unsigned unk16e0;unsigned unk16e4;unsigned unk16e8;unsigned unk16ec;unsigned unk16f0;unsigned unk16f4;unsigned unk16f8;unsigned unk16fc;unsigned unk1700;unsigned unk1704;unsigned unk1708;unsigned unk170c;unsigned unk1710;unsigned unk1714;unsigned unk1718;unsigned unk171c;unsigned unk1720;unsigned unk1724;unsigned unk1728;unsigned unk172c;unsigned unk1730;unsigned unk1734;unsigned unk1738;unsigned unk173c;unsigned unk1740;unsigned unk1744;unsigned unk1748;unsigned unk174c;unsigned unk1750;unsigned unk1754;unsigned unk1758;unsigned unk175c;unsigned unk1760;unsigned unk1764;unsigned unk1768;unsigned unk176c;unsigned unk1770;unsigned unk1774;unsigned unk1778;unsigned unk177c;unsigned unk1780;unsigned unk1784;unsigned unk1788;unsigned unk178c;unsigned unk1790;unsigned unk1794;unsigned unk1798;unsigned unk179c;unsigned unk17a0;unsigned unk17a4;unsigned unk17a8;unsigned unk17ac;unsigned unk17b0;unsigned unk17b4;unsigned unk17b8;unsigned unk17bc;unsigned unk17c0;unsigned unk17c4;unsigned unk17c8;unsigned unk17cc;unsigned unk17d0;unsigned unk17d4;unsigned unk17d8;unsigned unk17dc;unsigned unk17e0;unsigned unk17e4;unsigned unk17e8;unsigned unk17ec;unsigned unk17f0;unsigned unk17f4;unsigned unk17f8;unsigned unk17fc;unsigned unk1800;unsigned unk1804;unsigned unk1808;unsigned unk180c;unsigned unk1810;unsigned unk1814;unsigned unk1818;unsigned unk181c;unsigned unk1820;unsigned unk1824;unsigned unk1828;unsigned unk182c;unsigned unk1830;unsigned unk1834;unsigned unk1838;unsigned unk183c;unsigned unk1840;unsigned unk1844;unsigned unk1848;unsigned unk184c;unsigned unk1850;unsigned unk1854;unsigned unk1858;unsigned unk185c;unsigned unk1860;unsigned unk1864;unsigned unk1868;unsigned unk186c;unsigned unk1870;unsigned unk1874;unsigned unk1878;unsigned unk187c;unsigned unk1880;unsigned unk1884;unsigned unk1888;unsigned unk188c;unsigned unk1890;unsigned unk1894;unsigned unk1898;unsigned unk189c;unsigned unk18a0;unsigned unk18a4;unsigned unk18a8;unsigned unk18ac;unsigned unk18b0;unsigned unk18b4;unsigned unk18b8;unsigned unk18bc;unsigned unk18c0;unsigned unk18c4;unsigned unk18c8;unsigned unk18cc;unsigned unk18d0;unsigned unk18d4;unsigned unk18d8;unsigned unk18dc;unsigned unk18e0;unsigned unk18e4;unsigned unk18e8;unsigned unk18ec;unsigned unk18f0;unsigned unk18f4;unsigned unk18f8;unsigned unk18fc;unsigned unk1900;unsigned unk1904;unsigned unk1908;unsigned unk190c;unsigned unk1910;unsigned unk1914;unsigned unk1918;unsigned unk191c;unsigned unk1920;unsigned unk1924;unsigned unk1928;unsigned unk192c;unsigned unk1930;unsigned unk1934;unsigned unk1938;unsigned unk193c;unsigned unk1940;unsigned unk1944;unsigned unk1948;unsigned unk194c;unsigned unk1950;unsigned unk1954;unsigned unk1958;unsigned unk195c;unsigned unk1960;unsigned unk1964;unsigned unk1968;unsigned unk196c;unsigned unk1970;unsigned unk1974;unsigned unk1978;unsigned unk197c;unsigned unk1980;unsigned unk1984;unsigned unk1988;unsigned unk198c;unsigned unk1990;unsigned unk1994;unsigned unk1998;unsigned unk199c;unsigned unk19a0;unsigned unk19a4;unsigned unk19a8;unsigned unk19ac;unsigned unk19b0;unsigned unk19b4;unsigned unk19b8;unsigned unk19bc;unsigned unk19c0;unsigned unk19c4;unsigned unk19c8;unsigned unk19cc;unsigned unk19d0;unsigned unk19d4;unsigned unk19d8;unsigned unk19dc;unsigned unk19e0;unsigned unk19e4;unsigned unk19e8;unsigned unk19ec;unsigned unk19f0;unsigned unk19f4;unsigned unk19f8;unsigned unk19fc;unsigned unk1a00;unsigned unk1a04;unsigned unk1a08;unsigned unk1a0c;unsigned unk1a10;unsigned unk1a14;unsigned unk1a18;unsigned unk1a1c;unsigned unk1a20;unsigned unk1a24;unsigned unk1a28;unsigned unk1a2c;unsigned unk1a30;unsigned unk1a34;unsigned unk1a38;unsigned unk1a3c;unsigned unk1a40;unsigned unk1a44;unsigned unk1a48;unsigned unk1a4c;unsigned unk1a50;unsigned unk1a54;unsigned unk1a58;unsigned unk1a5c;unsigned unk1a60;unsigned unk1a64;unsigned unk1a68;unsigned unk1a6c;unsigned unk1a70;unsigned unk1a74;unsigned unk1a78;unsigned unk1a7c;unsigned unk1a80;unsigned unk1a84;unsigned unk1a88;unsigned unk1a8c;unsigned unk1a90;unsigned unk1a94;unsigned unk1a98;unsigned unk1a9c;unsigned unk1aa0;unsigned unk1aa4;unsigned unk1aa8;unsigned unk1aac;unsigned unk1ab0;unsigned unk1ab4;unsigned unk1ab8;unsigned unk1abc;unsigned unk1ac0;unsigned unk1ac4;unsigned unk1ac8;unsigned unk1acc;unsigned unk1ad0;unsigned unk1ad4;unsigned unk1ad8;unsigned unk1adc;unsigned unk1ae0;unsigned unk1ae4;unsigned unk1ae8;unsigned unk1aec;unsigned unk1af0;unsigned unk1af4;unsigned unk1af8;unsigned unk1afc;unsigned unk1b00;unsigned unk1b04;unsigned unk1b08;unsigned unk1b0c;unsigned unk1b10;unsigned unk1b14;unsigned unk1b18;unsigned unk1b1c;unsigned unk1b20;unsigned unk1b24;unsigned unk1b28;unsigned unk1b2c;unsigned unk1b30;unsigned unk1b34;unsigned unk1b38;unsigned unk1b3c;unsigned unk1b40;unsigned unk1b44;unsigned unk1b48;unsigned unk1b4c;unsigned unk1b50;unsigned unk1b54;unsigned unk1b58;unsigned unk1b5c;unsigned unk1b60;unsigned unk1b64;unsigned unk1b68;unsigned unk1b6c;unsigned unk1b70;unsigned unk1b74;unsigned unk1b78;unsigned unk1b7c;unsigned unk1b80;unsigned unk1b84;unsigned unk1b88;unsigned unk1b8c;unsigned unk1b90;unsigned unk1b94;unsigned unk1b98;unsigned unk1b9c;unsigned unk1ba0;unsigned unk1ba4;unsigned unk1ba8;unsigned unk1bac;unsigned unk1bb0;unsigned unk1bb4;unsigned unk1bb8;unsigned unk1bbc;unsigned unk1bc0;unsigned unk1bc4;unsigned unk1bc8;unsigned unk1bcc;unsigned unk1bd0;unsigned unk1bd4;unsigned unk1bd8;unsigned unk1bdc;unsigned unk1be0;unsigned unk1be4;unsigned unk1be8;unsigned unk1bec;unsigned unk1bf0;unsigned unk1bf4;unsigned unk1bf8;unsigned unk1bfc;unsigned unk1c00;unsigned unk1c04;unsigned unk1c08;unsigned unk1c0c;unsigned unk1c10;unsigned unk1c14;unsigned unk1c18;unsigned unk1c1c;unsigned unk1c20;unsigned unk1c24;unsigned unk1c28;unsigned unk1c2c;unsigned unk1c30;unsigned unk1c34;unsigned unk1c38;unsigned unk1c3c;unsigned unk1c40;unsigned unk1c44;unsigned unk1c48;unsigned unk1c4c;unsigned unk1c50;unsigned unk1c54;unsigned unk1c58;unsigned unk1c5c;unsigned unk1c60;unsigned unk1c64;unsigned unk1c68;unsigned unk1c6c;unsigned unk1c70;unsigned unk1c74;unsigned unk1c78;unsigned unk1c7c;unsigned unk1c80;unsigned unk1c84;unsigned unk1c88;unsigned unk1c8c;unsigned unk1c90;unsigned unk1c94;unsigned unk1c98;unsigned unk1c9c;unsigned unk1ca0;unsigned unk1ca4;unsigned unk1ca8;unsigned unk1cac;unsigned unk1cb0;unsigned unk1cb4;unsigned unk1cb8;unsigned unk1cbc;unsigned unk1cc0;unsigned unk1cc4;unsigned unk1cc8;unsigned unk1ccc;unsigned unk1cd0;unsigned unk1cd4;unsigned unk1cd8;unsigned unk1cdc;unsigned unk1ce0;unsigned unk1ce4;unsigned unk1ce8;unsigned unk1cec;unsigned unk1cf0;unsigned unk1cf4;unsigned unk1cf8;unsigned unk1cfc;unsigned unk1d00;unsigned unk1d04;unsigned unk1d08;unsigned unk1d0c;unsigned unk1d10;unsigned unk1d14;unsigned unk1d18;unsigned unk1d1c;unsigned unk1d20;unsigned unk1d24;unsigned unk1d28;unsigned unk1d2c;unsigned unk1d30;unsigned unk1d34;unsigned unk1d38;unsigned unk1d3c;unsigned unk1d40;unsigned unk1d44;unsigned unk1d48;unsigned unk1d4c;unsigned unk1d50;unsigned unk1d54;unsigned unk1d58;unsigned unk1d5c;unsigned unk1d60;unsigned unk1d64;unsigned unk1d68;unsigned unk1d6c;unsigned unk1d70;unsigned unk1d74;unsigned unk1d78;unsigned unk1d7c;unsigned unk1d80;unsigned unk1d84;unsigned unk1d88;unsigned unk1d8c;unsigned unk1d90;unsigned unk1d94;unsigned unk1d98;unsigned unk1d9c;unsigned unk1da0;unsigned unk1da4;unsigned unk1da8;unsigned unk1dac;unsigned unk1db0;unsigned unk1db4;unsigned unk1db8;unsigned unk1dbc;unsigned unk1dc0;unsigned unk1dc4;unsigned unk1dc8;unsigned unk1dcc;unsigned unk1dd0;unsigned unk1dd4;unsigned unk1dd8;unsigned unk1ddc;unsigned unk1de0;unsigned unk1de4;unsigned unk1de8;unsigned unk1dec;unsigned unk1df0;unsigned unk1df4;unsigned unk1df8;unsigned unk1dfc;unsigned unk1e00;unsigned unk1e04;unsigned unk1e08;unsigned unk1e0c;unsigned unk1e10;unsigned unk1e14;unsigned unk1e18;unsigned unk1e1c;unsigned unk1e20;unsigned unk1e24;unsigned unk1e28;unsigned unk1e2c;unsigned unk1e30;unsigned unk1e34;unsigned unk1e38;unsigned unk1e3c;unsigned unk1e40;unsigned unk1e44;unsigned unk1e48;unsigned unk1e4c;unsigned unk1e50;unsigned unk1e54;unsigned unk1e58;unsigned unk1e5c;unsigned unk1e60;unsigned unk1e64;unsigned unk1e68;unsigned unk1e6c;unsigned unk1e70;unsigned unk1e74;unsigned unk1e78;unsigned unk1e7c;unsigned unk1e80;unsigned unk1e84;unsigned unk1e88;unsigned unk1e8c;unsigned unk1e90;unsigned unk1e94;unsigned unk1e98;unsigned unk1e9c;unsigned unk1ea0;unsigned unk1ea4;unsigned unk1ea8;unsigned unk1eac;unsigned unk1eb0;unsigned unk1eb4;unsigned unk1eb8;unsigned unk1ebc;unsigned unk1ec0;unsigned unk1ec4;unsigned unk1ec8;unsigned unk1ecc;unsigned unk1ed0;unsigned unk1ed4;unsigned unk1ed8;unsigned unk1edc;unsigned unk1ee0;unsigned unk1ee4;unsigned unk1ee8;unsigned unk1eec;unsigned unk1ef0;unsigned unk1ef4;unsigned unk1ef8;unsigned unk1efc;unsigned unk1f00;unsigned unk1f04;unsigned unk1f08;unsigned unk1f0c;unsigned unk1f10;unsigned unk1f14;unsigned unk1f18;unsigned unk1f1c;unsigned unk1f20;unsigned unk1f24;unsigned unk1f28;unsigned unk1f2c;unsigned unk1f30;unsigned unk1f34;unsigned unk1f38;unsigned unk1f3c;unsigned unk1f40;unsigned unk1f44;unsigned unk1f48;unsigned unk1f4c;unsigned unk1f50;unsigned unk1f54;unsigned unk1f58;unsigned unk1f5c;unsigned unk1f60;unsigned unk1f64;unsigned unk1f68;unsigned unk1f6c;unsigned unk1f70;unsigned unk1f74;unsigned unk1f78;unsigned unk1f7c;unsigned unk1f80;unsigned unk1f84;unsigned unk1f88;unsigned unk1f8c;unsigned unk1f90;unsigned unk1f94;unsigned unk1f98;unsigned unk1f9c;unsigned unk1fa0;unsigned unk1fa4;unsigned unk1fa8;unsigned unk1fac;unsigned unk1fb0;unsigned unk1fb4;unsigned unk1fb8;unsigned unk1fbc;unsigned unk1fc0;unsigned unk1fc4;unsigned unk1fc8;unsigned unk1fcc;unsigned unk1fd0;unsigned unk1fd4;unsigned unk1fd8;unsigned unk1fdc;unsigned unk1fe0;unsigned unk1fe4;unsigned unk1fe8;unsigned unk1fec;unsigned unk1ff0;NodeQueue nodes;unsigned unk1ff8;unsigned unk1ffc;unsigned unk2000;unsigned unk2004;unsigned unk2008;unsigned unk200c;unsigned unk2010;unsigned unk2014;unsigned unk2018;unsigned unk201c;unsigned unk2020;unsigned unk2024;unsigned unk2028;unsigned unk202c;unsigned unk2030;unsigned unk2034;unsigned unk2038;unsigned unk203c;unsigned unk2040;unsigned unk2044;unsigned unk2048;unsigned unk204c;Node* last;bool thread;char u2055,u2056,u2057;unsigned u2058,u205c;void FUN_005cc3c0() throw();int AStarSearch_GetOrCreateAStarNode_2(unsigned,float,Node**);Node* FUN_005dbef0(unsigned,Input* const&,float);void* AStarSearch_ComputePath();void AStarSearch_GetPathToNode_2(void*,ArrayA*,ArrayB*);FUN_007a9a60* CombatPlanner_CreatePlan(unsigned,unsigned,Input*,bool);};
+struct Owner {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;unsigned unk110;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;unsigned unk194;unsigned unk198;unsigned unk19c;unsigned unk1a0;unsigned unk1a4;unsigned unk1a8;unsigned unk1ac;unsigned unk1b0;unsigned unk1b4;unsigned unk1b8;unsigned unk1bc;unsigned unk1c0;unsigned unk1c4;unsigned unk1c8;unsigned unk1cc;unsigned unk1d0;unsigned unk1d4;unsigned unk1d8;unsigned unk1dc;unsigned unk1e0;unsigned unk1e4;unsigned unk1e8;unsigned unk1ec;unsigned unk1f0;unsigned unk1f4;unsigned unk1f8;unsigned unk1fc;unsigned unk200;unsigned unk204;unsigned unk208;unsigned unk20c;unsigned unk210;unsigned unk214;unsigned unk218;unsigned unk21c;unsigned unk220;unsigned unk224;unsigned unk228;unsigned unk22c;unsigned unk230;unsigned unk234;unsigned unk238;unsigned unk23c;unsigned unk240;unsigned unk244;unsigned unk248;unsigned unk24c;unsigned unk250;unsigned unk254;unsigned unk258;unsigned unk25c;unsigned unk260;unsigned unk264;unsigned unk268;unsigned unk26c;unsigned unk270;unsigned unk274;unsigned unk278;unsigned unk27c;unsigned unk280;unsigned unk284;unsigned unk288;unsigned unk28c;unsigned unk290;unsigned unk294;unsigned unk298;unsigned unk29c;unsigned unk2a0;unsigned unk2a4;unsigned unk2a8;unsigned unk2ac;unsigned unk2b0;unsigned unk2b4;unsigned unk2b8;unsigned unk2bc;unsigned unk2c0;unsigned unk2c4;unsigned unk2c8;unsigned unk2cc;unsigned unk2d0;unsigned unk2d4;unsigned unk2d8;unsigned unk2dc;unsigned unk2e0;unsigned unk2e4;unsigned unk2e8;unsigned unk2ec;unsigned unk2f0;unsigned unk2f4;unsigned unk2f8;unsigned unk2fc;unsigned unk300;unsigned unk304;unsigned unk308;unsigned unk30c;unsigned unk310;unsigned unk314;unsigned unk318;unsigned unk31c;unsigned unk320;unsigned unk324;unsigned unk328;unsigned unk32c;unsigned unk330;unsigned unk334;unsigned unk338;unsigned unk33c;unsigned unk340;unsigned unk344;unsigned unk348;unsigned unk34c;unsigned unk350;unsigned unk354;unsigned unk358;unsigned unk35c;unsigned unk360;unsigned unk364;unsigned unk368;unsigned unk36c;unsigned unk370;unsigned unk374;unsigned unk378;unsigned unk37c;unsigned unk380;unsigned unk384;unsigned unk388;unsigned unk38c;unsigned unk390;unsigned unk394;unsigned unk398;unsigned unk39c;unsigned unk3a0;unsigned unk3a4;unsigned unk3a8;unsigned unk3ac;unsigned unk3b0;unsigned unk3b4;unsigned unk3b8;unsigned unk3bc;unsigned unk3c0;unsigned unk3c4;unsigned unk3c8;unsigned unk3cc;unsigned unk3d0;unsigned unk3d4;unsigned unk3d8;unsigned unk3dc;unsigned unk3e0;unsigned unk3e4;unsigned unk3e8;unsigned unk3ec;unsigned unk3f0;unsigned unk3f4;unsigned unk3f8;unsigned unk3fc;unsigned unk400;unsigned unk404;unsigned unk408;unsigned unk40c;unsigned unk410;unsigned unk414;unsigned unk418;unsigned unk41c;unsigned unk420;unsigned unk424;unsigned unk428;unsigned unk42c;unsigned unk430;unsigned unk434;unsigned unk438;unsigned unk43c;unsigned unk440;unsigned unk444;unsigned unk448;unsigned unk44c;unsigned unk450;unsigned unk454;unsigned unk458;unsigned unk45c;unsigned unk460;unsigned unk464;unsigned unk468;unsigned unk46c;unsigned unk470;unsigned unk474;unsigned unk478;unsigned unk47c;unsigned unk480;unsigned unk484;unsigned unk488;unsigned unk48c;unsigned unk490;unsigned unk494;unsigned unk498;unsigned unk49c;unsigned unk4a0;unsigned unk4a4;unsigned unk4a8;unsigned unk4ac;unsigned unk4b0;unsigned unk4b4;unsigned unk4b8;unsigned unk4bc;unsigned unk4c0;unsigned unk4c4;unsigned unk4c8;unsigned unk4cc;unsigned unk4d0;unsigned unk4d4;unsigned unk4d8;unsigned unk4dc;unsigned unk4e0;unsigned unk4e4;unsigned unk4e8;unsigned unk4ec;unsigned unk4f0;unsigned unk4f4;unsigned unk4f8;unsigned unk4fc;unsigned unk500;unsigned unk504;unsigned unk508;unsigned unk50c;unsigned unk510;unsigned unk514;unsigned unk518;unsigned unk51c;unsigned unk520;unsigned unk524;unsigned unk528;unsigned unk52c;unsigned unk530;unsigned unk534;unsigned unk538;unsigned unk53c;unsigned unk540;unsigned unk544;unsigned unk548;unsigned unk54c;unsigned unk550;unsigned unk554;unsigned unk558;unsigned unk55c;unsigned unk560;unsigned unk564;unsigned unk568;unsigned unk56c;unsigned unk570;unsigned unk574;unsigned unk578;unsigned unk57c;unsigned unk580;unsigned unk584;unsigned unk588;unsigned unk58c;unsigned unk590;unsigned unk594;unsigned unk598;unsigned unk59c;unsigned unk5a0;unsigned unk5a4;unsigned unk5a8;unsigned unk5ac;unsigned unk5b0;unsigned unk5b4;unsigned unk5b8;unsigned unk5bc;unsigned unk5c0;unsigned unk5c4;unsigned unk5c8;unsigned unk5cc;unsigned unk5d0;unsigned unk5d4;unsigned unk5d8;unsigned unk5dc;unsigned unk5e0;unsigned unk5e4;unsigned unk5e8;unsigned unk5ec;unsigned unk5f0;unsigned unk5f4;unsigned unk5f8;unsigned unk5fc;unsigned unk600;unsigned unk604;unsigned unk608;unsigned unk60c;unsigned unk610;unsigned unk614;unsigned unk618;unsigned unk61c;unsigned unk620;unsigned unk624;unsigned unk628;unsigned unk62c;unsigned unk630;unsigned unk634;unsigned unk638;unsigned unk63c;unsigned unk640;unsigned unk644;unsigned unk648;unsigned unk64c;unsigned unk650;unsigned unk654;unsigned unk658;unsigned unk65c;unsigned unk660;unsigned unk664;unsigned unk668;unsigned unk66c;unsigned unk670;unsigned unk674;unsigned unk678;unsigned unk67c;unsigned unk680;unsigned unk684;unsigned unk688;unsigned unk68c;unsigned unk690;unsigned unk694;unsigned unk698;unsigned unk69c;unsigned unk6a0;unsigned unk6a4;unsigned unk6a8;unsigned unk6ac;unsigned unk6b0;unsigned unk6b4;unsigned unk6b8;unsigned unk6bc;unsigned unk6c0;unsigned unk6c4;unsigned unk6c8;unsigned unk6cc;unsigned unk6d0;unsigned unk6d4;unsigned unk6d8;unsigned unk6dc;unsigned unk6e0;unsigned unk6e4;unsigned unk6e8;unsigned unk6ec;unsigned unk6f0;unsigned unk6f4;unsigned unk6f8;unsigned unk6fc;unsigned unk700;unsigned unk704;unsigned unk708;unsigned unk70c;unsigned unk710;unsigned unk714;unsigned unk718;unsigned unk71c;unsigned unk720;unsigned unk724;unsigned unk728;unsigned unk72c;unsigned unk730;unsigned unk734;unsigned unk738;unsigned unk73c;unsigned unk740;unsigned unk744;unsigned unk748;unsigned unk74c;unsigned unk750;unsigned unk754;unsigned unk758;unsigned unk75c;unsigned unk760;unsigned unk764;unsigned unk768;unsigned unk76c;unsigned unk770;unsigned unk774;unsigned unk778;unsigned unk77c;unsigned unk780;unsigned unk784;unsigned unk788;unsigned unk78c;unsigned unk790;unsigned unk794;unsigned unk798;unsigned unk79c;unsigned unk7a0;unsigned unk7a4;unsigned unk7a8;unsigned unk7ac;unsigned unk7b0;unsigned unk7b4;unsigned unk7b8;unsigned unk7bc;unsigned unk7c0;unsigned unk7c4;unsigned unk7c8;unsigned unk7cc;unsigned unk7d0;unsigned unk7d4;unsigned unk7d8;unsigned unk7dc;unsigned unk7e0;unsigned unk7e4;unsigned unk7e8;unsigned unk7ec;unsigned unk7f0;unsigned unk7f4;unsigned unk7f8;unsigned unk7fc;unsigned unk800;unsigned unk804;unsigned unk808;unsigned unk80c;unsigned unk810;unsigned unk814;unsigned unk818;unsigned unk81c;unsigned unk820;unsigned unk824;unsigned unk828;unsigned unk82c;unsigned unk830;unsigned unk834;unsigned unk838;unsigned unk83c;unsigned unk840;unsigned unk844;unsigned unk848;unsigned unk84c;unsigned unk850;unsigned unk854;unsigned unk858;unsigned unk85c;unsigned unk860;unsigned unk864;unsigned unk868;unsigned unk86c;unsigned unk870;unsigned unk874;unsigned unk878;unsigned unk87c;unsigned unk880;unsigned unk884;unsigned unk888;unsigned unk88c;unsigned unk890;unsigned unk894;unsigned unk898;unsigned unk89c;unsigned unk8a0;unsigned unk8a4;unsigned unk8a8;unsigned unk8ac;unsigned unk8b0;unsigned unk8b4;unsigned unk8b8;unsigned unk8bc;unsigned unk8c0;unsigned unk8c4;unsigned unk8c8;unsigned unk8cc;unsigned unk8d0;unsigned unk8d4;unsigned unk8d8;unsigned unk8dc;unsigned unk8e0;unsigned unk8e4;unsigned unk8e8;unsigned unk8ec;unsigned unk8f0;unsigned unk8f4;unsigned unk8f8;unsigned unk8fc;unsigned unk900;unsigned unk904;unsigned unk908;unsigned unk90c;unsigned unk910;unsigned unk914;unsigned unk918;unsigned unk91c;unsigned unk920;unsigned unk924;unsigned unk928;unsigned unk92c;unsigned unk930;unsigned unk934;unsigned unk938;unsigned unk93c;unsigned unk940;unsigned unk944;unsigned unk948;unsigned unk94c;unsigned unk950;unsigned unk954;unsigned unk958;unsigned unk95c;unsigned unk960;unsigned unk964;unsigned unk968;unsigned unk96c;unsigned unk970;unsigned unk974;unsigned unk978;unsigned unk97c;unsigned unk980;unsigned unk984;unsigned unk988;unsigned unk98c;unsigned unk990;unsigned unk994;unsigned unk998;unsigned unk99c;unsigned unk9a0;unsigned unk9a4;unsigned unk9a8;unsigned unk9ac;unsigned unk9b0;unsigned unk9b4;unsigned unk9b8;unsigned unk9bc;unsigned unk9c0;unsigned unk9c4;unsigned unk9c8;unsigned unk9cc;unsigned unk9d0;unsigned unk9d4;unsigned unk9d8;unsigned unk9dc;unsigned unk9e0;unsigned unk9e4;unsigned unk9e8;unsigned unk9ec;unsigned unk9f0;unsigned unk9f4;unsigned unk9f8;unsigned unk9fc;unsigned unka00;unsigned unka04;unsigned unka08;unsigned unka0c;unsigned unka10;unsigned unka14;unsigned unka18;unsigned unka1c;unsigned unka20;unsigned unka24;unsigned unka28;unsigned unka2c;unsigned unka30;unsigned unka34;unsigned unka38;unsigned unka3c;unsigned unka40;unsigned unka44;unsigned unka48;unsigned unka4c;unsigned unka50;unsigned unka54;unsigned unka58;unsigned unka5c;unsigned unka60;unsigned unka64;unsigned unka68;unsigned unka6c;unsigned unka70;unsigned unka74;unsigned unka78;unsigned unka7c;unsigned unka80;unsigned unka84;unsigned unka88;unsigned unka8c;unsigned unka90;unsigned unka94;unsigned unka98;unsigned unka9c;unsigned unkaa0;unsigned unkaa4;unsigned unkaa8;unsigned unkaac;unsigned unkab0;unsigned unkab4;unsigned unkab8;unsigned unkabc;unsigned unkac0;unsigned unkac4;unsigned unkac8;unsigned unkacc;unsigned unkad0;unsigned unkad4;unsigned unkad8;unsigned unkadc;unsigned unkae0;unsigned unkae4;unsigned unkae8;unsigned unkaec;unsigned unkaf0;unsigned unkaf4;unsigned unkaf8;unsigned unkafc;unsigned unkb00;unsigned unkb04;unsigned unkb08;unsigned unkb0c;unsigned unkb10;unsigned unkb14;unsigned unkb18;unsigned unkb1c;unsigned unkb20;unsigned unkb24;unsigned unkb28;unsigned unkb2c;unsigned unkb30;unsigned unkb34;unsigned unkb38;unsigned unkb3c;unsigned unkb40;unsigned unkb44;unsigned unkb48;unsigned unkb4c;unsigned unkb50;unsigned unkb54;unsigned unkb58;unsigned unkb5c;unsigned unkb60;unsigned unkb64;unsigned unkb68;unsigned unkb6c;unsigned unkb70;unsigned unkb74;unsigned unkb78;unsigned unkb7c;unsigned unkb80;unsigned unkb84;unsigned unkb88;unsigned unkb8c;unsigned unkb90;unsigned unkb94;unsigned unkb98;unsigned unkb9c;unsigned unkba0;unsigned unkba4;unsigned unkba8;unsigned unkbac;unsigned unkbb0;unsigned unkbb4;unsigned unkbb8;unsigned unkbbc;unsigned unkbc0;unsigned unkbc4;unsigned unkbc8;unsigned unkbcc;unsigned unkbd0;unsigned unkbd4;unsigned unkbd8;unsigned unkbdc;unsigned unkbe0;unsigned unkbe4;unsigned unkbe8;unsigned unkbec;unsigned unkbf0;unsigned unkbf4;unsigned unkbf8;unsigned unkbfc;unsigned unkc00;unsigned unkc04;unsigned unkc08;unsigned unkc0c;unsigned unkc10;unsigned unkc14;unsigned unkc18;unsigned unkc1c;unsigned unkc20;unsigned unkc24;unsigned unkc28;unsigned unkc2c;unsigned unkc30;unsigned unkc34;unsigned unkc38;unsigned unkc3c;unsigned unkc40;unsigned unkc44;unsigned unkc48;unsigned unkc4c;unsigned unkc50;unsigned unkc54;unsigned unkc58;unsigned unkc5c;unsigned unkc60;unsigned unkc64;unsigned unkc68;unsigned unkc6c;unsigned unkc70;unsigned unkc74;unsigned unkc78;unsigned unkc7c;unsigned unkc80;unsigned unkc84;unsigned unkc88;unsigned unkc8c;unsigned unkc90;unsigned unkc94;unsigned unkc98;unsigned unkc9c;unsigned unkca0;unsigned unkca4;unsigned unkca8;unsigned unkcac;unsigned unkcb0;unsigned unkcb4;unsigned unkcb8;unsigned unkcbc;unsigned unkcc0;unsigned unkcc4;unsigned unkcc8;unsigned unkccc;unsigned unkcd0;unsigned unkcd4;unsigned unkcd8;unsigned unkcdc;unsigned unkce0;unsigned unkce4;unsigned unkce8;unsigned unkcec;unsigned unkcf0;unsigned unkcf4;unsigned unkcf8;unsigned unkcfc;unsigned unkd00;unsigned unkd04;unsigned unkd08;unsigned unkd0c;unsigned unkd10;unsigned unkd14;unsigned unkd18;unsigned unkd1c;unsigned unkd20;unsigned unkd24;unsigned unkd28;unsigned unkd2c;unsigned unkd30;unsigned unkd34;unsigned unkd38;unsigned unkd3c;unsigned unkd40;unsigned unkd44;unsigned unkd48;unsigned unkd4c;unsigned unkd50;unsigned unkd54;unsigned unkd58;unsigned unkd5c;unsigned unkd60;unsigned unkd64;unsigned unkd68;unsigned unkd6c;unsigned unkd70;unsigned unkd74;unsigned unkd78;unsigned unkd7c;unsigned unkd80;unsigned unkd84;unsigned unkd88;unsigned unkd8c;unsigned unkd90;unsigned unkd94;unsigned unkd98;unsigned unkd9c;unsigned unkda0;unsigned unkda4;unsigned unkda8;unsigned unkdac;unsigned unkdb0;unsigned unkdb4;unsigned unkdb8;unsigned unkdbc;unsigned unkdc0;unsigned unkdc4;unsigned unkdc8;unsigned unkdcc;unsigned unkdd0;unsigned unkdd4;unsigned unkdd8;unsigned unkddc;unsigned unkde0;unsigned unkde4;unsigned unkde8;unsigned unkdec;unsigned unkdf0;unsigned unkdf4;unsigned unkdf8;unsigned unkdfc;unsigned unke00;unsigned unke04;unsigned unke08;unsigned unke0c;unsigned unke10;unsigned unke14;unsigned unke18;unsigned unke1c;unsigned unke20;unsigned unke24;unsigned unke28;unsigned unke2c;unsigned unke30;unsigned unke34;unsigned unke38;unsigned unke3c;unsigned unke40;unsigned unke44;unsigned unke48;unsigned unke4c;unsigned unke50;unsigned unke54;unsigned unke58;unsigned unke5c;unsigned unke60;unsigned unke64;unsigned unke68;unsigned unke6c;unsigned unke70;unsigned unke74;unsigned unke78;unsigned unke7c;unsigned unke80;unsigned unke84;unsigned unke88;unsigned unke8c;unsigned unke90;unsigned unke94;unsigned unke98;unsigned unke9c;unsigned unkea0;unsigned unkea4;unsigned unkea8;unsigned unkeac;unsigned unkeb0;unsigned unkeb4;unsigned unkeb8;unsigned unkebc;unsigned unkec0;unsigned unkec4;unsigned unkec8;unsigned unkecc;unsigned unked0;unsigned unked4;unsigned unked8;unsigned unkedc;unsigned unkee0;unsigned unkee4;unsigned unkee8;unsigned unkeec;unsigned unkef0;unsigned unkef4;unsigned unkef8;unsigned unkefc;unsigned unkf00;unsigned unkf04;unsigned unkf08;unsigned unkf0c;unsigned unkf10;unsigned unkf14;unsigned unkf18;unsigned unkf1c;unsigned unkf20;unsigned unkf24;unsigned unkf28;unsigned unkf2c;unsigned unkf30;unsigned unkf34;unsigned unkf38;unsigned unkf3c;unsigned unkf40;unsigned unkf44;unsigned unkf48;unsigned unkf4c;unsigned unkf50;unsigned unkf54;unsigned unkf58;unsigned unkf5c;unsigned unkf60;unsigned unkf64;unsigned unkf68;unsigned unkf6c;unsigned unkf70;unsigned unkf74;unsigned unkf78;unsigned unkf7c;unsigned unkf80;unsigned unkf84;unsigned unkf88;unsigned unkf8c;unsigned unkf90;unsigned unkf94;unsigned unkf98;unsigned unkf9c;unsigned unkfa0;unsigned unkfa4;unsigned unkfa8;unsigned unkfac;unsigned unkfb0;unsigned unkfb4;unsigned unkfb8;unsigned unkfbc;unsigned unkfc0;unsigned unkfc4;unsigned unkfc8;unsigned unkfcc;unsigned unkfd0;unsigned unkfd4;unsigned unkfd8;unsigned unkfdc;unsigned unkfe0;unsigned unkfe4;unsigned unkfe8;unsigned unkfec;unsigned unkff0;unsigned unkff4;unsigned unkff8;unsigned unkffc;unsigned unk1000;unsigned unk1004;unsigned unk1008;unsigned unk100c;unsigned unk1010;unsigned unk1014;unsigned unk1018;unsigned unk101c;unsigned unk1020;unsigned unk1024;unsigned unk1028;unsigned unk102c;unsigned unk1030;unsigned unk1034;unsigned unk1038;unsigned unk103c;unsigned unk1040;unsigned unk1044;unsigned unk1048;unsigned unk104c;unsigned unk1050;unsigned unk1054;unsigned unk1058;unsigned unk105c;unsigned unk1060;unsigned unk1064;unsigned unk1068;unsigned unk106c;unsigned unk1070;unsigned unk1074;unsigned unk1078;unsigned unk107c;unsigned unk1080;unsigned unk1084;unsigned unk1088;unsigned unk108c;unsigned unk1090;unsigned unk1094;unsigned unk1098;unsigned unk109c;unsigned unk10a0;unsigned unk10a4;unsigned unk10a8;unsigned unk10ac;unsigned unk10b0;unsigned unk10b4;unsigned unk10b8;unsigned unk10bc;unsigned unk10c0;unsigned unk10c4;unsigned unk10c8;unsigned unk10cc;unsigned unk10d0;unsigned unk10d4;unsigned unk10d8;unsigned unk10dc;unsigned unk10e0;unsigned unk10e4;unsigned unk10e8;unsigned unk10ec;unsigned unk10f0;unsigned unk10f4;unsigned unk10f8;unsigned unk10fc;unsigned unk1100;unsigned unk1104;unsigned unk1108;unsigned unk110c;unsigned unk1110;unsigned unk1114;unsigned unk1118;unsigned unk111c;unsigned unk1120;unsigned unk1124;unsigned unk1128;unsigned unk112c;unsigned unk1130;unsigned unk1134;unsigned unk1138;unsigned unk113c;unsigned unk1140;unsigned unk1144;unsigned unk1148;unsigned unk114c;unsigned unk1150;unsigned unk1154;unsigned unk1158;unsigned unk115c;unsigned unk1160;unsigned unk1164;unsigned unk1168;unsigned unk116c;unsigned unk1170;unsigned unk1174;unsigned unk1178;unsigned unk117c;unsigned unk1180;unsigned unk1184;unsigned unk1188;unsigned unk118c;unsigned unk1190;unsigned unk1194;unsigned unk1198;unsigned unk119c;unsigned unk11a0;unsigned unk11a4;unsigned unk11a8;unsigned unk11ac;unsigned unk11b0;unsigned unk11b4;unsigned unk11b8;unsigned unk11bc;unsigned unk11c0;unsigned unk11c4;unsigned unk11c8;unsigned unk11cc;unsigned unk11d0;unsigned unk11d4;unsigned unk11d8;unsigned unk11dc;unsigned unk11e0;unsigned unk11e4;unsigned unk11e8;unsigned unk11ec;unsigned unk11f0;unsigned unk11f4;unsigned unk11f8;unsigned unk11fc;unsigned unk1200;unsigned unk1204;unsigned unk1208;unsigned unk120c;unsigned unk1210;unsigned unk1214;unsigned unk1218;unsigned unk121c;unsigned unk1220;unsigned unk1224;unsigned unk1228;unsigned unk122c;unsigned unk1230;unsigned unk1234;unsigned unk1238;unsigned unk123c;unsigned unk1240;unsigned unk1244;unsigned unk1248;unsigned unk124c;unsigned unk1250;unsigned unk1254;unsigned unk1258;unsigned unk125c;unsigned unk1260;unsigned unk1264;unsigned unk1268;unsigned unk126c;unsigned unk1270;unsigned unk1274;unsigned unk1278;unsigned unk127c;unsigned unk1280;unsigned unk1284;unsigned unk1288;unsigned unk128c;unsigned unk1290;unsigned unk1294;unsigned unk1298;unsigned unk129c;unsigned unk12a0;unsigned unk12a4;unsigned unk12a8;unsigned unk12ac;unsigned unk12b0;unsigned unk12b4;unsigned unk12b8;unsigned unk12bc;unsigned unk12c0;unsigned unk12c4;unsigned unk12c8;unsigned unk12cc;unsigned unk12d0;unsigned unk12d4;unsigned unk12d8;unsigned unk12dc;unsigned unk12e0;unsigned unk12e4;unsigned unk12e8;unsigned unk12ec;unsigned unk12f0;unsigned unk12f4;unsigned unk12f8;unsigned unk12fc;unsigned unk1300;unsigned unk1304;unsigned unk1308;unsigned unk130c;unsigned unk1310;unsigned unk1314;unsigned unk1318;unsigned unk131c;unsigned unk1320;unsigned unk1324;unsigned unk1328;unsigned unk132c;unsigned unk1330;unsigned unk1334;unsigned unk1338;unsigned unk133c;unsigned unk1340;unsigned unk1344;unsigned unk1348;unsigned unk134c;unsigned unk1350;unsigned unk1354;unsigned unk1358;unsigned unk135c;unsigned unk1360;unsigned unk1364;unsigned unk1368;unsigned unk136c;unsigned unk1370;unsigned unk1374;unsigned unk1378;unsigned unk137c;unsigned unk1380;unsigned unk1384;unsigned unk1388;unsigned unk138c;unsigned unk1390;unsigned unk1394;unsigned unk1398;unsigned unk139c;unsigned unk13a0;unsigned unk13a4;unsigned unk13a8;unsigned unk13ac;unsigned unk13b0;unsigned unk13b4;unsigned unk13b8;unsigned unk13bc;unsigned unk13c0;unsigned unk13c4;unsigned unk13c8;unsigned unk13cc;unsigned unk13d0;unsigned unk13d4;unsigned unk13d8;unsigned unk13dc;unsigned unk13e0;unsigned unk13e4;unsigned unk13e8;unsigned unk13ec;unsigned unk13f0;unsigned unk13f4;unsigned unk13f8;unsigned unk13fc;unsigned unk1400;unsigned unk1404;unsigned unk1408;unsigned unk140c;unsigned unk1410;unsigned unk1414;unsigned unk1418;unsigned unk141c;unsigned unk1420;unsigned unk1424;unsigned unk1428;unsigned unk142c;unsigned unk1430;unsigned unk1434;unsigned unk1438;unsigned unk143c;unsigned unk1440;unsigned unk1444;unsigned unk1448;unsigned unk144c;unsigned unk1450;unsigned unk1454;unsigned unk1458;unsigned unk145c;unsigned unk1460;unsigned unk1464;unsigned unk1468;unsigned unk146c;unsigned unk1470;unsigned unk1474;unsigned unk1478;unsigned unk147c;unsigned unk1480;unsigned unk1484;unsigned unk1488;unsigned unk148c;unsigned unk1490;unsigned unk1494;unsigned unk1498;unsigned unk149c;unsigned unk14a0;unsigned unk14a4;unsigned unk14a8;unsigned unk14ac;unsigned unk14b0;unsigned unk14b4;unsigned unk14b8;unsigned unk14bc;unsigned unk14c0;unsigned unk14c4;unsigned unk14c8;unsigned unk14cc;unsigned unk14d0;unsigned unk14d4;unsigned unk14d8;unsigned unk14dc;unsigned unk14e0;unsigned unk14e4;unsigned unk14e8;unsigned unk14ec;unsigned unk14f0;unsigned unk14f4;unsigned unk14f8;unsigned unk14fc;unsigned unk1500;unsigned unk1504;unsigned unk1508;unsigned unk150c;unsigned unk1510;unsigned unk1514;unsigned unk1518;unsigned unk151c;unsigned unk1520;unsigned unk1524;unsigned unk1528;unsigned unk152c;unsigned unk1530;unsigned unk1534;unsigned unk1538;unsigned unk153c;unsigned unk1540;unsigned unk1544;unsigned unk1548;unsigned unk154c;unsigned unk1550;unsigned unk1554;unsigned unk1558;unsigned unk155c;unsigned unk1560;unsigned unk1564;unsigned unk1568;unsigned unk156c;unsigned unk1570;unsigned unk1574;unsigned unk1578;unsigned unk157c;unsigned unk1580;unsigned unk1584;unsigned unk1588;unsigned unk158c;unsigned unk1590;unsigned unk1594;unsigned unk1598;unsigned unk159c;unsigned unk15a0;unsigned unk15a4;unsigned unk15a8;unsigned unk15ac;unsigned unk15b0;unsigned unk15b4;unsigned unk15b8;unsigned unk15bc;unsigned unk15c0;unsigned unk15c4;unsigned unk15c8;unsigned unk15cc;unsigned unk15d0;unsigned unk15d4;unsigned unk15d8;unsigned unk15dc;unsigned unk15e0;unsigned unk15e4;unsigned unk15e8;unsigned unk15ec;unsigned unk15f0;unsigned unk15f4;unsigned unk15f8;unsigned unk15fc;unsigned unk1600;unsigned unk1604;unsigned unk1608;unsigned unk160c;unsigned unk1610;unsigned unk1614;unsigned unk1618;unsigned unk161c;unsigned unk1620;unsigned unk1624;unsigned unk1628;unsigned unk162c;unsigned unk1630;unsigned unk1634;unsigned unk1638;unsigned unk163c;unsigned unk1640;unsigned unk1644;unsigned unk1648;unsigned unk164c;unsigned unk1650;unsigned unk1654;unsigned unk1658;unsigned unk165c;unsigned unk1660;unsigned unk1664;unsigned unk1668;unsigned unk166c;unsigned unk1670;unsigned unk1674;unsigned unk1678;unsigned unk167c;unsigned unk1680;unsigned unk1684;unsigned unk1688;unsigned unk168c;unsigned unk1690;unsigned unk1694;unsigned unk1698;unsigned unk169c;unsigned unk16a0;unsigned unk16a4;unsigned unk16a8;unsigned unk16ac;unsigned unk16b0;unsigned unk16b4;unsigned unk16b8;unsigned unk16bc;unsigned unk16c0;unsigned unk16c4;unsigned unk16c8;unsigned unk16cc;unsigned unk16d0;unsigned unk16d4;unsigned unk16d8;unsigned unk16dc;unsigned unk16e0;unsigned unk16e4;unsigned unk16e8;unsigned unk16ec;unsigned unk16f0;unsigned unk16f4;unsigned unk16f8;unsigned unk16fc;unsigned unk1700;unsigned unk1704;unsigned unk1708;unsigned unk170c;unsigned unk1710;unsigned unk1714;unsigned unk1718;unsigned unk171c;unsigned unk1720;unsigned unk1724;unsigned unk1728;unsigned unk172c;unsigned unk1730;unsigned unk1734;unsigned unk1738;unsigned unk173c;unsigned unk1740;unsigned unk1744;unsigned unk1748;unsigned unk174c;unsigned unk1750;unsigned unk1754;unsigned unk1758;unsigned unk175c;unsigned unk1760;unsigned unk1764;unsigned unk1768;unsigned unk176c;unsigned unk1770;unsigned unk1774;unsigned unk1778;unsigned unk177c;unsigned unk1780;unsigned unk1784;unsigned unk1788;unsigned unk178c;unsigned unk1790;unsigned unk1794;unsigned unk1798;unsigned unk179c;unsigned unk17a0;unsigned unk17a4;unsigned unk17a8;unsigned unk17ac;unsigned unk17b0;unsigned unk17b4;unsigned unk17b8;unsigned unk17bc;unsigned unk17c0;unsigned unk17c4;unsigned unk17c8;unsigned unk17cc;unsigned unk17d0;unsigned unk17d4;unsigned unk17d8;unsigned unk17dc;unsigned unk17e0;unsigned unk17e4;unsigned unk17e8;unsigned unk17ec;unsigned unk17f0;unsigned unk17f4;unsigned unk17f8;unsigned unk17fc;unsigned unk1800;unsigned unk1804;unsigned unk1808;unsigned unk180c;unsigned unk1810;unsigned unk1814;unsigned unk1818;unsigned unk181c;unsigned unk1820;unsigned unk1824;unsigned unk1828;unsigned unk182c;unsigned unk1830;unsigned unk1834;unsigned unk1838;unsigned unk183c;unsigned unk1840;unsigned unk1844;unsigned unk1848;unsigned unk184c;unsigned unk1850;unsigned unk1854;unsigned unk1858;unsigned unk185c;unsigned unk1860;unsigned unk1864;unsigned unk1868;unsigned unk186c;unsigned unk1870;unsigned unk1874;unsigned unk1878;unsigned unk187c;unsigned unk1880;unsigned unk1884;unsigned unk1888;unsigned unk188c;unsigned unk1890;unsigned unk1894;unsigned unk1898;unsigned unk189c;unsigned unk18a0;unsigned unk18a4;unsigned unk18a8;unsigned unk18ac;unsigned unk18b0;unsigned unk18b4;unsigned unk18b8;unsigned unk18bc;unsigned unk18c0;unsigned unk18c4;unsigned unk18c8;unsigned unk18cc;unsigned unk18d0;unsigned unk18d4;unsigned unk18d8;unsigned unk18dc;unsigned unk18e0;unsigned unk18e4;unsigned unk18e8;unsigned unk18ec;unsigned unk18f0;unsigned unk18f4;unsigned unk18f8;unsigned unk18fc;unsigned unk1900;unsigned unk1904;unsigned unk1908;unsigned unk190c;unsigned unk1910;unsigned unk1914;unsigned unk1918;unsigned unk191c;unsigned unk1920;unsigned unk1924;unsigned unk1928;unsigned unk192c;unsigned unk1930;unsigned unk1934;unsigned unk1938;unsigned unk193c;unsigned unk1940;unsigned unk1944;unsigned unk1948;unsigned unk194c;unsigned unk1950;unsigned unk1954;unsigned unk1958;unsigned unk195c;unsigned unk1960;unsigned unk1964;unsigned unk1968;unsigned unk196c;unsigned unk1970;unsigned unk1974;unsigned unk1978;unsigned unk197c;unsigned unk1980;unsigned unk1984;unsigned unk1988;unsigned unk198c;unsigned unk1990;unsigned unk1994;unsigned unk1998;unsigned unk199c;unsigned unk19a0;unsigned unk19a4;unsigned unk19a8;unsigned unk19ac;unsigned unk19b0;unsigned unk19b4;unsigned unk19b8;unsigned unk19bc;unsigned unk19c0;unsigned unk19c4;unsigned unk19c8;unsigned unk19cc;unsigned unk19d0;unsigned unk19d4;unsigned unk19d8;unsigned unk19dc;unsigned unk19e0;unsigned unk19e4;unsigned unk19e8;unsigned unk19ec;unsigned unk19f0;unsigned unk19f4;unsigned unk19f8;unsigned unk19fc;unsigned unk1a00;unsigned unk1a04;unsigned unk1a08;unsigned unk1a0c;unsigned unk1a10;unsigned unk1a14;unsigned unk1a18;unsigned unk1a1c;unsigned unk1a20;unsigned unk1a24;unsigned unk1a28;unsigned unk1a2c;unsigned unk1a30;unsigned unk1a34;unsigned unk1a38;unsigned unk1a3c;unsigned unk1a40;unsigned unk1a44;unsigned unk1a48;unsigned unk1a4c;unsigned unk1a50;unsigned unk1a54;unsigned unk1a58;unsigned unk1a5c;unsigned unk1a60;unsigned unk1a64;unsigned unk1a68;unsigned unk1a6c;unsigned unk1a70;unsigned unk1a74;unsigned unk1a78;unsigned unk1a7c;unsigned unk1a80;unsigned unk1a84;unsigned unk1a88;unsigned unk1a8c;unsigned unk1a90;unsigned unk1a94;unsigned unk1a98;unsigned unk1a9c;unsigned unk1aa0;unsigned unk1aa4;unsigned unk1aa8;unsigned unk1aac;unsigned unk1ab0;unsigned unk1ab4;unsigned unk1ab8;unsigned unk1abc;unsigned unk1ac0;unsigned unk1ac4;unsigned unk1ac8;unsigned unk1acc;unsigned unk1ad0;unsigned unk1ad4;unsigned unk1ad8;unsigned unk1adc;unsigned unk1ae0;unsigned unk1ae4;unsigned unk1ae8;unsigned unk1aec;unsigned unk1af0;unsigned unk1af4;unsigned unk1af8;unsigned unk1afc;unsigned unk1b00;unsigned unk1b04;unsigned unk1b08;unsigned unk1b0c;unsigned unk1b10;unsigned unk1b14;unsigned unk1b18;unsigned unk1b1c;unsigned unk1b20;unsigned unk1b24;unsigned unk1b28;unsigned unk1b2c;unsigned unk1b30;unsigned unk1b34;unsigned unk1b38;unsigned unk1b3c;unsigned unk1b40;unsigned unk1b44;unsigned unk1b48;unsigned unk1b4c;unsigned unk1b50;unsigned unk1b54;unsigned unk1b58;unsigned unk1b5c;unsigned unk1b60;unsigned unk1b64;unsigned unk1b68;unsigned unk1b6c;unsigned unk1b70;unsigned unk1b74;unsigned unk1b78;unsigned unk1b7c;unsigned unk1b80;unsigned unk1b84;unsigned unk1b88;unsigned unk1b8c;unsigned unk1b90;unsigned unk1b94;unsigned unk1b98;unsigned unk1b9c;unsigned unk1ba0;unsigned unk1ba4;unsigned unk1ba8;unsigned unk1bac;unsigned unk1bb0;unsigned unk1bb4;unsigned unk1bb8;unsigned unk1bbc;unsigned unk1bc0;unsigned unk1bc4;unsigned unk1bc8;unsigned unk1bcc;unsigned unk1bd0;unsigned unk1bd4;unsigned unk1bd8;unsigned unk1bdc;unsigned unk1be0;unsigned unk1be4;unsigned unk1be8;unsigned unk1bec;unsigned unk1bf0;unsigned unk1bf4;unsigned unk1bf8;unsigned unk1bfc;unsigned unk1c00;unsigned unk1c04;unsigned unk1c08;unsigned unk1c0c;unsigned unk1c10;unsigned unk1c14;unsigned unk1c18;unsigned unk1c1c;unsigned unk1c20;unsigned unk1c24;unsigned unk1c28;unsigned unk1c2c;unsigned unk1c30;unsigned unk1c34;unsigned unk1c38;unsigned unk1c3c;unsigned unk1c40;unsigned unk1c44;unsigned unk1c48;unsigned unk1c4c;unsigned unk1c50;unsigned unk1c54;unsigned unk1c58;unsigned unk1c5c;unsigned unk1c60;unsigned unk1c64;unsigned unk1c68;unsigned unk1c6c;unsigned unk1c70;unsigned unk1c74;unsigned unk1c78;unsigned unk1c7c;unsigned unk1c80;unsigned unk1c84;unsigned unk1c88;unsigned unk1c8c;unsigned unk1c90;unsigned unk1c94;unsigned unk1c98;unsigned unk1c9c;unsigned unk1ca0;unsigned unk1ca4;unsigned unk1ca8;unsigned unk1cac;unsigned unk1cb0;unsigned unk1cb4;unsigned unk1cb8;unsigned unk1cbc;unsigned unk1cc0;unsigned unk1cc4;unsigned unk1cc8;unsigned unk1ccc;unsigned unk1cd0;unsigned unk1cd4;unsigned unk1cd8;unsigned unk1cdc;unsigned unk1ce0;unsigned unk1ce4;unsigned unk1ce8;unsigned unk1cec;unsigned unk1cf0;unsigned unk1cf4;unsigned unk1cf8;unsigned unk1cfc;unsigned unk1d00;unsigned unk1d04;unsigned unk1d08;unsigned unk1d0c;unsigned unk1d10;unsigned unk1d14;unsigned unk1d18;unsigned unk1d1c;unsigned unk1d20;unsigned unk1d24;unsigned unk1d28;unsigned unk1d2c;unsigned unk1d30;unsigned unk1d34;unsigned unk1d38;unsigned unk1d3c;unsigned unk1d40;unsigned unk1d44;unsigned unk1d48;unsigned unk1d4c;unsigned unk1d50;unsigned unk1d54;unsigned unk1d58;unsigned unk1d5c;unsigned unk1d60;unsigned unk1d64;unsigned unk1d68;unsigned unk1d6c;unsigned unk1d70;unsigned unk1d74;unsigned unk1d78;unsigned unk1d7c;unsigned unk1d80;unsigned unk1d84;unsigned unk1d88;unsigned unk1d8c;unsigned unk1d90;unsigned unk1d94;unsigned unk1d98;unsigned unk1d9c;unsigned unk1da0;unsigned unk1da4;unsigned unk1da8;unsigned unk1dac;unsigned unk1db0;unsigned unk1db4;unsigned unk1db8;unsigned unk1dbc;unsigned unk1dc0;unsigned unk1dc4;unsigned unk1dc8;unsigned unk1dcc;unsigned unk1dd0;unsigned unk1dd4;unsigned unk1dd8;unsigned unk1ddc;unsigned unk1de0;unsigned unk1de4;unsigned unk1de8;unsigned unk1dec;unsigned unk1df0;unsigned unk1df4;unsigned unk1df8;unsigned unk1dfc;unsigned unk1e00;unsigned unk1e04;unsigned unk1e08;unsigned unk1e0c;unsigned unk1e10;unsigned unk1e14;unsigned unk1e18;unsigned unk1e1c;unsigned unk1e20;unsigned unk1e24;unsigned unk1e28;unsigned unk1e2c;unsigned unk1e30;unsigned unk1e34;unsigned unk1e38;unsigned unk1e3c;unsigned unk1e40;unsigned unk1e44;unsigned unk1e48;unsigned unk1e4c;unsigned unk1e50;unsigned unk1e54;unsigned unk1e58;unsigned unk1e5c;unsigned unk1e60;unsigned unk1e64;unsigned unk1e68;unsigned unk1e6c;unsigned unk1e70;unsigned unk1e74;unsigned unk1e78;unsigned unk1e7c;unsigned unk1e80;unsigned unk1e84;unsigned unk1e88;unsigned unk1e8c;unsigned unk1e90;unsigned unk1e94;unsigned unk1e98;unsigned unk1e9c;unsigned unk1ea0;unsigned unk1ea4;unsigned unk1ea8;unsigned unk1eac;unsigned unk1eb0;unsigned unk1eb4;unsigned unk1eb8;unsigned unk1ebc;unsigned unk1ec0;unsigned unk1ec4;unsigned unk1ec8;unsigned unk1ecc;unsigned unk1ed0;unsigned unk1ed4;unsigned unk1ed8;unsigned unk1edc;unsigned unk1ee0;unsigned unk1ee4;unsigned unk1ee8;unsigned unk1eec;unsigned unk1ef0;unsigned unk1ef4;unsigned unk1ef8;unsigned unk1efc;unsigned unk1f00;unsigned unk1f04;unsigned unk1f08;unsigned unk1f0c;unsigned unk1f10;unsigned unk1f14;unsigned unk1f18;unsigned unk1f1c;unsigned unk1f20;unsigned unk1f24;unsigned unk1f28;unsigned unk1f2c;unsigned unk1f30;unsigned unk1f34;unsigned unk1f38;unsigned unk1f3c;unsigned unk1f40;unsigned unk1f44;unsigned unk1f48;unsigned unk1f4c;unsigned unk1f50;unsigned unk1f54;unsigned unk1f58;unsigned unk1f5c;unsigned unk1f60;unsigned unk1f64;unsigned unk1f68;unsigned unk1f6c;unsigned unk1f70;unsigned unk1f74;unsigned unk1f78;unsigned unk1f7c;unsigned unk1f80;unsigned unk1f84;unsigned unk1f88;unsigned unk1f8c;unsigned unk1f90;unsigned unk1f94;unsigned unk1f98;unsigned unk1f9c;unsigned unk1fa0;unsigned unk1fa4;unsigned unk1fa8;unsigned unk1fac;unsigned unk1fb0;unsigned unk1fb4;unsigned unk1fb8;unsigned unk1fbc;unsigned unk1fc0;unsigned unk1fc4;unsigned unk1fc8;unsigned unk1fcc;unsigned unk1fd0;unsigned unk1fd4;unsigned unk1fd8;unsigned unk1fdc;unsigned unk1fe0;unsigned unk1fe4;unsigned unk1fe8;unsigned unk1fec;unsigned unk1ff0;NodeQueue nodes;unsigned unk1ff8;unsigned unk1ffc;unsigned unk2000;unsigned unk2004;unsigned unk2008;unsigned unk200c;unsigned unk2010;unsigned unk2014;unsigned unk2018;unsigned unk201c;unsigned unk2020;unsigned unk2024;unsigned unk2028;unsigned unk202c;unsigned unk2030;unsigned unk2034;unsigned unk2038;unsigned unk203c;unsigned unk2040;unsigned unk2044;unsigned unk2048;unsigned unk204c;Node* last;bool thread;char u2055,u2056,u2057;unsigned u2058,u205c;void FUN_005cc3c0() throw();int AStarSearch_GetOrCreateAStarNode_2(unsigned,float,Node**);Node* FUN_005dbef0(unsigned,Input* const&,float);void* AStarSearch_ComputePath_2();void AStarSearch_GetPathToNode_2(void*,ArrayA*,ArrayB*);FUN_007a9a60* CombatPlanner_CreatePlan(unsigned,unsigned,Input*,bool);};
 Node* Owner::FUN_005dbef0(unsigned hash,Input* const& value,float weight){Node* node;switch(AStarSearch_GetOrCreateAStarNode_2(hash,0.0f,&node)){case 0:node->weight=weight;node->input=value;nodes.FUN_007aa190(node);last=node;return node;case 1:return node;default:return 0;}}
 // pdb: CombatPlanner::CreatePlan | CombatPlanner.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCombatController, apGoal, apStartNode, abDebugPlan
-FUN_007a9a60* Owner::CombatPlanner_CreatePlan(unsigned a,unsigned b,Input* input,bool start){Input* source=input;if(!source->count)return 0;FUN_005cc3c0();FUN_005dbef0(source->FUN_007a9b80(),input,0.0f);ArrayA first;ArrayB second;Manager* mgr=BSTaskletManager_QInstance();unsigned threadId=GetCurrentThreadId();thread=mgr->IsThread(threadId);void* current=AStarSearch_ComputePath();if(current)AStarSearch_GetPathToNode_2(current,&first,&second);FUN_007a9a60* result=0;if(second.count>0)result=new FUN_007a9a60(a,b,&first,&second,&u205c);if(start)new FUN_007ab140(this,result,&first);FUN_005cc3c0();return result;}
+FUN_007a9a60* Owner::CombatPlanner_CreatePlan(unsigned a,unsigned b,Input* input,bool start){Input* source=input;if(!source->count)return 0;FUN_005cc3c0();FUN_005dbef0(source->FUN_007a9b80(),input,0.0f);ArrayA first;ArrayB second;Manager* mgr=BSTaskletManager_QInstance();unsigned threadId=GetCurrentThreadId();thread=mgr->IsThread(threadId);void* current=AStarSearch_ComputePath_2();if(current)AStarSearch_GetPathToNode_2(current,&first,&second);FUN_007a9a60* result=0;if(second.count>0)result=new FUN_007a9a60(a,b,&first,&second,&u205c);if(start)new FUN_007ab140(this,result,&first);FUN_005cc3c0();return result;}
 }
 }   // namespace f3m_007ab1d0
 
@@ -32275,7 +32274,7 @@ bool GroupTracker7a::FUN_007a8580()
                 if (sum > 0.0f)
                 {
                     float ratio = rnd / sum;
-                    if (ratio < *DAT_00f5fa98.CombatController_SetActualMoveMode())
+                    if (ratio < *DAT_00f5fa98.Setting_GetFloat())
                     {
                         found = true;
                         break;
@@ -32288,7 +32287,7 @@ bool GroupTracker7a::FUN_007a8580()
                     continue;
                 if (wasActive)
                 {
-                    if (m->FUN_0079f1f0(g_pPlayer7a, *DAT_00f5fa8c.CombatController_SetActualMoveMode()))
+                    if (m->FUN_0079f1f0(g_pPlayer7a, *DAT_00f5fa8c.Setting_GetFloat()))
                     {
                         found = true;
                         break;
@@ -32296,7 +32295,7 @@ bool GroupTracker7a::FUN_007a8580()
                 }
                 else
                 {
-                    if (!m->FUN_0079f1f0(g_pPlayer7a, *DAT_00f5fa80.CombatController_SetActualMoveMode()))
+                    if (!m->FUN_0079f1f0(g_pPlayer7a, *DAT_00f5fa80.Setting_GetFloat()))
                         continue;
                     if (!listHit)
                     {
@@ -32314,7 +32313,7 @@ bool GroupTracker7a::FUN_007a8580()
                     total += m->FUN_007a0910(0);
                     if (listHit)
                     {
-                        float* lim = DAT_00f5fac8.CombatController_SetActualMoveMode();
+                        float* lim = DAT_00f5fac8.Setting_GetFloat();
                         if (total > *lim * rnd)
                         {
                             found = true;
@@ -33516,7 +33515,7 @@ struct Timer {
 };
 struct Hh { float CombatThreatMap_ComputeThreatScore(V3 v, Ref* r, float a, float b, void* c, float d); };
 struct Gg { int unk00; int unk04; int unk08; int unk0c; int unk10; Hh* h14; };
-struct Sset { float* CombatController_SetActualMoveMode(); };
+struct Sset { float* Setting_GetFloat(); };
 struct Lst { void MemoryManager_Deallocate(P* p); };
 extern const float DAT_00f5f6a0;
 extern const float DAT_00f5fa48;
@@ -33829,8 +33828,8 @@ void Cls::CombatState_UpdateImmediateData()
             break;
         case 1:
             if (own->bd4 && bc->r4 && bc->r4->IsActor()) {
-                double a=*DAT_00f5f6c0.CombatController_SetActualMoveMode();
-                if (dist < *DAT_00f5f6c0.CombatController_SetActualMoveMode()*a) {
+                double a=*DAT_00f5f6c0.Setting_GetFloat();
+                if (dist < *DAT_00f5f6c0.Setting_GetFloat()*a) {
                     Ref* q=bc->r4;
                     unsigned char stance=q->FUN_0045c200();
                     if (stance != ref2->FUN_0045c200()) {
@@ -35530,7 +35529,7 @@ struct S007a33a0_Arr8 {
     S007a33a0_Elem68* data;
     unsigned int size;
     unsigned int capacity;
-    void BSSimpleArray_SetSize(unsigned int n, bool trim);
+    void BSSimpleArray_SetSize_18(unsigned int n, bool trim);
 };
 
 struct S007a33a0_Elem14b {
@@ -35592,7 +35591,7 @@ struct S007a33a0_Arr110 {
     S007a33a0_Elem1C* data;
     unsigned int size;
     unsigned int capacity;
-    void BSSimpleArray_SetSize_2(unsigned int n, bool trim);
+    void BSSimpleArray_SetSize_19(unsigned int n, bool trim);
 };
 
 struct S007a33a0_ElemC {
@@ -35757,7 +35756,7 @@ void S007a33a0_Owner::CombatGroup_LoadGame(Reader* r)
     }
 
     n = r->BGSLoadGameBuffer_LoadVariableSizedValue();
-    unk08.BSSimpleArray_SetSize(n, true);
+    unk08.BSSimpleArray_SetSize_18(n, true);
     for (unsigned int i = 0; i < n; i++)
     {
         S007a33a0_Elem68& elem = unk08.data[i];
@@ -35798,7 +35797,7 @@ void S007a33a0_Owner::CombatGroup_LoadGame(Reader* r)
         r->FUN_006e0750(&unk10C, 4);
 
         n = r->BGSLoadGameBuffer_LoadVariableSizedValue();
-        unk110.BSSimpleArray_SetSize_2(n, true);
+        unk110.BSSimpleArray_SetSize_19(n, true);
         for (unsigned int i = 0; i < n; i++) {
             S007a33a0_Elem1C* elem = &unk110.data[i];
             elem->unk00.BGSWorldLocation_LoadGame(r);
@@ -35943,7 +35942,7 @@ void Own::CombatGroup_ClearSearch()
 namespace f3m_007a7070 {
 namespace batch14_05 {
 struct Details {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;float a,b;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;unsigned unk110;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;unsigned unk194;unsigned unk198;unsigned unk19c;unsigned unk1a0;unsigned unk1a4;unsigned unk1a8;unsigned unk1ac;unsigned unk1b0;unsigned unk1b4;unsigned unk1b8;unsigned unk1bc;bool excluded;};struct Info {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;Details* details;};struct Object {virtual void m0();virtual void m1();virtual void m2();virtual void m3();virtual void m4();virtual void m5();virtual void m6();virtual void m7();virtual void m8();virtual void m9();virtual void m10();virtual void m11();virtual void m12();virtual void m13();virtual void m14();virtual void m15();virtual void m16();virtual void m17();virtual void m18();virtual void m19();virtual void m20();virtual void m21();virtual void m22();virtual void m23();virtual void m24();virtual void m25();virtual void m26();virtual void m27();virtual void m28();virtual void m29();virtual void m30();virtual void m31();virtual void m32();virtual void m33();virtual void m34();virtual void m35();virtual void m36();virtual void m37();virtual void m38();virtual void m39();virtual void m40();virtual void m41();virtual void m42();virtual void m43();virtual void m44();virtual void m45();virtual void m46();virtual void m47();virtual void m48();virtual void m49();virtual void m50();virtual void m51();virtual void m52();virtual void m53();virtual void m54();virtual void m55();virtual void m56();virtual void m57();virtual void m58();virtual void m59();virtual void m60();virtual void m61();virtual void m62();virtual void m63();virtual void m64();virtual void m65();virtual void m66();virtual void m67();virtual void m68();virtual void m69();virtual void m70();virtual void m71();virtual void m72();virtual void m73();virtual void m74();virtual void m75();virtual void m76();virtual void m77();virtual void m78();virtual void m79();virtual void m80();virtual void m81();virtual void m82();virtual void m83();virtual void m84();virtual void m85();virtual void m86();virtual void m87();virtual void m88();virtual void m89();virtual void m90();virtual void m91();virtual void m92();virtual void m93();virtual void m94();virtual void m95();virtual void m96();virtual void m97();virtual void m98();virtual void m99();virtual void m100();virtual void m101();virtual void m102();virtual void m103();virtual void m104();virtual void m105();virtual void m106();virtual void m107();virtual void m108();virtual void m109();virtual void m110();virtual void m111();virtual void m112();virtual void m113();virtual void m114();virtual void m115();virtual void m116();virtual void m117();virtual void m118();virtual void m119();virtual void m120();virtual void m121();virtual void m122();virtual void m123();virtual void m124();virtual void m125();virtual void m126();virtual void m127();virtual void m128();virtual void m129();virtual void m130();virtual void m131();virtual void m132();virtual void m133();virtual void m134();virtual void m135();virtual void m136();virtual void m137();virtual void m138();virtual void m139();virtual void m140();virtual void m141();virtual void m142();virtual void m143();virtual void m144();virtual void m145();virtual void m146();virtual void m147();virtual void m148();virtual void m149();virtual void m150();virtual void m151();virtual void m152();virtual void m153();virtual void m154();virtual void m155();virtual void m156();virtual void m157();virtual void m158();virtual void m159();virtual void m160();virtual void m161();virtual void m162();virtual void m163();virtual void m164();virtual void m165();virtual void m166();virtual void m167();virtual void m168();virtual void m169();virtual void m170();virtual void m171();virtual void m172();virtual void m173();virtual void m174();virtual void m175();virtual void m176();virtual void m177();virtual void m178();virtual void m179();virtual void m180();virtual void m181();virtual void m182();virtual void m183();virtual void m184();virtual void m185();virtual void m186();virtual void m187();virtual void m188();virtual void m189();virtual void m190();virtual void m191();virtual void m192();virtual void m193();virtual void m194();virtual void m195();virtual void m196();virtual void m197();virtual void m198();virtual void m199();virtual void m200();virtual void m201();virtual void m202();virtual void m203();virtual void m204();virtual void m205();virtual void m206();virtual void m207();virtual void m208();virtual void m209();virtual void m210();virtual void m211();virtual void m212();virtual void m213();virtual void m214();virtual void m215();virtual void m216();virtual void m217();virtual void m218();virtual void m219();virtual void m220();virtual void m221();virtual void m222();virtual void m223();virtual void m224();virtual void m225();virtual void m226();virtual void m227();virtual void m228();virtual void m229();virtual void m230();virtual void m231();virtual void m232();virtual void m233();virtual void m234();virtual void m235();virtual void m236();virtual void m237();virtual void m238();virtual void m239();virtual void m240();virtual void m241();virtual void m242();virtual void m243();virtual void m244();virtual void m245();virtual void m246();virtual void m247();virtual void m248();virtual void m249();virtual void m250();virtual void m251();virtual void m252();virtual void m253();virtual void m254();virtual void m255();virtual void m256();virtual void m257();virtual void m258();virtual void m259();virtual void m260();virtual void m261();virtual void m262();virtual Info* GetInfo();};struct Record {Object* object;unsigned u04,u08,u0c,u10;};struct Input {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;Record* records;unsigned count;};struct Entry {Object* object;unsigned index;};
-extern unsigned DAT_00e1a6b0;struct Array {unsigned* table;Entry* data;unsigned count,capacity;Array():table(&DAT_00e1a6b0),data(0),count(0),capacity(0){}~Array();unsigned BSSimpleArray_AddUninitialized();Entry* Alloc(unsigned& index){index=BSSimpleArray_AddUninitialized();return data;}};
+extern unsigned DAT_00e1a6b0;struct Array {unsigned* table;Entry* data;unsigned count,capacity;Array():table(&DAT_00e1a6b0),data(0),count(0),capacity(0){}~Array();unsigned BSSimpleArray_AddUninitialized_3();Entry* Alloc(unsigned& index){index=BSSimpleArray_AddUninitialized_3();return data;}};
 struct FUN_007a7070 {Input* input;unsigned count;int lowest,highest;unsigned mask;float weight;Array first,second;FUN_007a7070(Input*);};
 // pdb: CombatGroupData::CombatGroupData | CombatGroupStrategy.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apCombatGroup
@@ -36193,9 +36192,9 @@ template<class T> inline T MinVal(T a,T b){return a<b?a:b;}
 struct ClusterGroups {
  virtual void slot0();virtual ClusterGroup** Allocate(unsigned);virtual void slot8();virtual ClusterGroup** Reallocate(ClusterGroup**,unsigned);
  ClusterGroup** data;unsigned count,capacity;
- void BSSimpleArray__MoveItems_7(ClusterGroup**,ClusterGroup**,unsigned);
- __forceinline void Remove(unsigned i){unsigned size=count;unsigned n=size-i-1;if(n>=1)n=1;BSSimpleArray__MoveItems_7(data+i,data+size-n,n);--count;}
- __forceinline void RemoveX(unsigned i){unsigned size=count;unsigned n=MinVal(size-i-1,1u);BSSimpleArray__MoveItems_7(data+i,data+size-n,n);--count;}
+ void FUN_005e30b0(ClusterGroup**,ClusterGroup**,unsigned);
+ __forceinline void Remove(unsigned i){unsigned size=count;unsigned n=size-i-1;if(n>=1)n=1;FUN_005e30b0(data+i,data+size-n,n);--count;}
+ __forceinline void RemoveX(unsigned i){unsigned size=count;unsigned n=MinVal(size-i-1,1u);FUN_005e30b0(data+i,data+size-n,n);--count;}
  __forceinline void Add(ClusterGroup* p){
   if(count==capacity){
    ClusterGroup** items;
@@ -37785,7 +37784,7 @@ struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Map {
  unsigned unk00,count;void** buckets;
  void* First(){for(unsigned i=0;i<count;++i)if(buckets[i])return buckets[i];return 0;}
- void NiTMapBase_GetNext_2(void**,unsigned*,Item**);
+ void NiTMapBase_GetNext_7(void**,unsigned*,Item**);
  void FUN_00899cf0(unsigned);
  void CombatThreatMap_InitLoadGame(unsigned);
 };
@@ -37795,7 +37794,7 @@ void Map::CombatThreatMap_InitLoadGame(unsigned unused){
  void* position=First();
  while(position){
   unsigned key;Item* found=0;
-  NiTMapBase_GetNext_2(&position,&key,&found);
+  NiTMapBase_GetNext_7(&position,&key,&found);
   Item* item=found; _ReadWriteBarrier();
   if(item){
    unsigned id=(unsigned)item->reference;
@@ -38129,7 +38128,7 @@ struct Owner {
  unsigned unk00,unk04,unk08,unk0c;
  Lock lock;
  bool FUN_00bea7b0(unsigned,Entry*&);
- void NiTMapBase_SetAt_4(unsigned,Entry*);
+ void NiTMapBase_SetAt_11(unsigned,Entry*);
  void CombatThreatMap_AddThreat(Projectile*,float,float,float,float);
 };
 // pdb: CombatThreatMap::AddThreat | CombatThreatMap.obj | fnv360_0822_retail, objrun, medium
@@ -38150,7 +38149,7 @@ void Owner::CombatThreatMap_AddThreat(Projectile* projectile,float length,float 
   return;
  }
  }
- NiTMapBase_SetAt_4(projectile->GetID(),new Entry(projectile,length,elapsed,duration,radius));
+ NiTMapBase_SetAt_11(projectile->GetID(),new Entry(projectile,length,elapsed,duration,radius));
  lock.BSReadWriteLock_UnlockWrite();
 }
 }
@@ -38384,8 +38383,8 @@ float Owner::Explosion_GetDamage()
 namespace f3m_007a7680 {
 namespace n7a7680 {
 struct Store {
-    __declspec(noalias) bool NiTMapBase_GetAt(int key, unsigned __int64* value);
-    void NiTMapBase_SetAt_3(int key, unsigned __int64 value);
+    __declspec(noalias) bool NiTMapBase_GetAt_4(int key, unsigned __int64* value);
+    void NiTMapBase_SetAt_8(int key, unsigned __int64 value);
 };
 struct Owner {
     int unk00, unk04, unk08, unk0c;
@@ -38397,12 +38396,12 @@ struct Owner {
 void Owner::CombatManager_TargetLocalActor(int key, const int* bit)
 {
     unsigned __int64 flags = 0;
-    if (!unk10->NiTMapBase_GetAt(key, &flags))
+    if (!unk10->NiTMapBase_GetAt_4(key, &flags))
         flags = 0;
     unsigned __int64 mask = 1 << *bit;
     if (!(flags & mask)) {
         flags |= mask;
-        unk10->NiTMapBase_SetAt_3(key, flags);
+        unk10->NiTMapBase_SetAt_8(key, flags);
     }
 }
 }
@@ -38412,8 +38411,8 @@ void Owner::CombatManager_TargetLocalActor(int key, const int* bit)
 namespace f3m_007a76f0 {
 namespace n7a76f0 {
 struct Store {
-    __declspec(noalias) bool NiTMapBase_GetAt(int key, unsigned __int64* value);
-    void NiTMapBase_SetAt_3(int key, unsigned __int64 value);
+    __declspec(noalias) bool NiTMapBase_GetAt_4(int key, unsigned __int64* value);
+    void NiTMapBase_SetAt_8(int key, unsigned __int64 value);
 };
 struct Owner {
     int unk00, unk04, unk08, unk0c;
@@ -38425,11 +38424,11 @@ struct Owner {
 void Owner::FUN_007a76f0(int key, const int* bit)
 {
     unsigned __int64 flags = 0;
-    if (unk10->NiTMapBase_GetAt(key, &flags)) {
+    if (unk10->NiTMapBase_GetAt_4(key, &flags)) {
         unsigned __int64 mask = 1 << *bit;
         if (flags & mask) {
             flags &= ~mask;
-            unk10->NiTMapBase_SetAt_3(key, flags);
+            unk10->NiTMapBase_SetAt_8(key, flags);
         }
     }
 }
@@ -39534,9 +39533,9 @@ public:
         }
         return 0;
     }
-    void NiTMapBase_GetNext(NiTMapItem<K, V>*& pos, K* key, V* value);
+    void NiTMapBase_GetNext_6(NiTMapItem<K, V>*& pos, K* key, V* value);
     void FUN_006bd950();
-    void NiTMapBase_SetAt_3(K key, V value);
+    void NiTMapBase_SetAt_8(K key, V value);
     unsigned int m_uiHashSize;
     NiTMapItem<K, V>** m_ppkHashTable;
     unsigned int m_uiCount;
@@ -39575,10 +39574,10 @@ void Owner::CombatManager_InitLoadGame(int arg)
     for (ActorItem* pos = old->GetFirstPos(); pos; ) {
         ::Actor* actor;
         __int64 value;
-        old->NiTMapBase_GetNext(pos, &actor, &value);
+        old->NiTMapBase_GetNext_6(pos, &actor, &value);
         actor = actor ? dynamic_cast<::Actor*>(TESForm_GetFormByNumericID((unsigned int)actor)) : 0;
         if (actor)
-            map->NiTMapBase_SetAt_3(actor, value);
+            map->NiTMapBase_SetAt_8(actor, value);
     }
     old->FUN_006bd950();
     delete old;
@@ -40486,7 +40485,7 @@ struct BaseData {
     float force;
 };
 
-struct SettingF { float* CombatController_SetActualMoveMode(); };
+struct SettingF { float* Setting_GetFloat(); };
 extern float DAT_00f61f74, DAT_00f61fc8, DAT_00f61f80, DAT_00f61f8c;
 extern SettingF DAT_00f61fe8;
 Extra* __cdecl FUN_004779d0(Node* node);
@@ -40700,7 +40699,7 @@ void Source::Explosion_PushRigidBody(Target* target)
                 if (other && other == GetOwner()) {
                     if (target->FUN_00424270().GetLayer() == 20)
                         target->Activate(true);
-                    force *= *DAT_00f61fe8.CombatController_SetActualMoveMode();
+                    force *= *DAT_00f61fe8.Setting_GetFloat();
                     matched = true;
                 }
             }
@@ -41220,7 +41219,7 @@ extern PickCollection* DAT_01070b34;
 // 0x401eb0: value pointer of a setting. Real body, defined once and used at all 15 sites; the compiler
 // expands it at 6 and calls it at 9 by itself.
 extern float DAT_0116d104;
-struct PickSetting {unsigned unk00; float value; unsigned unk08; float* CombatController_SetActualMoveMode(){ if (this) return &value; DAT_0116d104 = 0.0f; return &DAT_0116d104; }};
+struct PickSetting {unsigned unk00; float value; unsigned unk08; float* Setting_GetFloat(){ if (this) return &value; DAT_0116d104 = 0.0f; return &DAT_0116d104; }};
 extern PickSetting DAT_00f5f414;
 extern PickSetting DAT_00f5f468;
 extern PickSetting DAT_00f5f474;
@@ -41388,33 +41387,33 @@ bool WeaponSearch::CombatState_FindBetterWeapon()
     PickWeapon* currentWeapon = controller->GetWeapon();
     bool rangedMode = IsRangedMode();
     float baseDamage = rangedMode ? unk054 : unk050;
-    float threshold = baseDamage * (1.0f + *DAT_00f5f414.CombatController_SetActualMoveMode());
+    float threshold = baseDamage * (1.0f + *DAT_00f5f414.Setting_GetFloat());
     float rangeScale = 1.0f;
     if (unk05c > unk050)
     {
-        rangeScale = *DAT_00f5f468.CombatController_SetActualMoveMode();
+        rangeScale = *DAT_00f5f468.Setting_GetFloat();
         threshold = FUN_0090d870(threshold, unk05c);
     }
     if (rangedMode)
-        rangeScale = *DAT_00f5f474.CombatController_SetActualMoveMode();
+        rangeScale = *DAT_00f5f474.Setting_GetFloat();
     float nearRange = 0.0f;
     float farRange = 0.0f;
     if (rangedMode || (currentWeapon && currentWeapon->IsRangedKind()))
     {
-        nearRange = *DAT_00f5f450.CombatController_SetActualMoveMode();
-        farRange = *DAT_00f5f45c.CombatController_SetActualMoveMode();
+        nearRange = *DAT_00f5f450.Setting_GetFloat();
+        farRange = *DAT_00f5f45c.Setting_GetFloat();
     }
     else
     {
         if (!currentWeapon)
         {
-            nearRange = *DAT_00f5f420.CombatController_SetActualMoveMode();
-            farRange = *DAT_00f5f42c.CombatController_SetActualMoveMode();
+            nearRange = *DAT_00f5f420.Setting_GetFloat();
+            farRange = *DAT_00f5f42c.Setting_GetFloat();
         }
         else
         {
-            nearRange = *DAT_00f5f438.CombatController_SetActualMoveMode();
-            farRange = *DAT_00f5f444.CombatController_SetActualMoveMode();
+            nearRange = *DAT_00f5f438.Setting_GetFloat();
+            farRange = *DAT_00f5f444.Setting_GetFloat();
         }
         bool apX = false;
         if (targetRef)
@@ -41426,8 +41425,8 @@ bool WeaponSearch::CombatState_FindBetterWeapon()
         if (!apX && unk054 > 0.0 && unk050 > 0.0)
         {
             float cb2 = unk054 / unk050;
-            if (cb2 > *DAT_00f5f480.CombatController_SetActualMoveMode() && *DAT_00f5f45c.CombatController_SetActualMoveMode() > farRange)
-                farRange = farRange + cb2 * (*DAT_00f5f45c.CombatController_SetActualMoveMode() - farRange);
+            if (cb2 > *DAT_00f5f480.Setting_GetFloat() && *DAT_00f5f45c.Setting_GetFloat() > farRange)
+                farRange = farRange + cb2 * (*DAT_00f5f45c.Setting_GetFloat() - farRange);
         }
     }
     nearRange *= rangeScale;
@@ -41448,7 +41447,7 @@ bool WeaponSearch::CombatState_FindBetterWeapon()
             normalizedCondition = condition / FUN_00456720(weapon);
         float damage = FUN_00584210(actor, weapon, normalizedCondition, controller->GetDamageFlags());
         if (weapon->IsMeleeKind())
-            damage *= *DAT_00f5f498.CombatController_SetActualMoveMode();
+            damage *= *DAT_00f5f498.Setting_GetFloat();
         if (damage <= threshold)
             continue;
         if (rangedMode && !weapon->IsRangedKind())
@@ -41461,8 +41460,8 @@ bool WeaponSearch::CombatState_FindBetterWeapon()
         else
         {
             float c_2 = damage / threshold;
-            c_2 = FUN_0090d870(c_2, *DAT_00f5f48c.CombatController_SetActualMoveMode());
-            float d_2 = (c_2 - 1.0) / (*DAT_00f5f48c.CombatController_SetActualMoveMode() - 1.0);
+            c_2 = FUN_0090d870(c_2, *DAT_00f5f48c.Setting_GetFloat());
+            float d_2 = (c_2 - 1.0) / (*DAT_00f5f48c.Setting_GetFloat() - 1.0);
             float b10 = nearRange + d_2 * (farRange - nearRange);
             radiusSquared = b10 * b10;
         }
@@ -42753,14 +42752,14 @@ struct Value7b5d70 {
     unsigned int capacity;       // 0x0c
     int unk10;                   // 0x10
     void FUN_007b5c50();
-    void BSSimpleArray__MoveItems_7(Item7b5d70** src, Item7b5d70** dst, unsigned int n);
+    void FUN_005e30b0(Item7b5d70** src, Item7b5d70** dst, unsigned int n);
     __forceinline void Remove(unsigned int i)
     {
         unsigned int size = count;
         unsigned int n = size - i - 1;
         if (n >= 1)
             n = 1;
-        BSSimpleArray__MoveItems_7(data + i, data + size - n, n);
+        FUN_005e30b0(data + i, data + size - n, n);
         --count;
     }
 };
@@ -44415,7 +44414,7 @@ struct ItemMap : f3m_007b5e70::FUN_007b5b80 {
     unsigned int itemCount;
     Lock lock;
     // Fake match: noalias enables output-pointer/score stack-slot reuse and the original item-load scheduling.
-    __declspec(noalias) void NiTMapBase_GetNext_2(void*& pos, int& key, Item*& value);
+    __declspec(noalias) void NiTMapBase_GetNext_7(void*& pos, int& key, Item*& value);
     __forceinline void* FirstPosition() const {
         unsigned int index=0;
         if (count > index) return FindFirstBucket(count, entries, index);
@@ -44442,7 +44441,7 @@ void* S7b7300::ItemMap::CombatThreatMap_CreateAvoidNodeArray(void* p1, S7b7300::
         int key;
         Item* value; float score;
         value = 0;
-        NiTMapBase_GetNext_2(pos, key, value);
+        NiTMapBase_GetNext_7(pos, key, value);
         Item* item = value;
         score = item->CombatThreat_ComputeThreatScore(p1, target, time, ::DAT_00dbf408, 0.0f);
         if (score > best) {
@@ -45737,10 +45736,10 @@ struct RefArray {
         table = DAT_00dd8fd0;
         if (data) ((void (__thiscall*)(RefArray*, TESObjectREFR**))DAT_00dd8fd0[2])(this, data);
     }
-    void BSSimpleArray__MoveItems_7(TESObjectREFR**, TESObjectREFR**, unsigned int);
+    void FUN_005e30b0(TESObjectREFR**, TESObjectREFR**, unsigned int);
     void RemoveN(unsigned int start, unsigned int count) {
         if (count >= size) { if (data) size = 0; }
-        else { BSSimpleArray__MoveItems_7(&data[start], &data[start + count], size - start - count); size -= count; }
+        else { FUN_005e30b0(&data[start], &data[start + count], size - start - count); size -= count; }
     }
     TESObjectREFR* GetAt(unsigned int i) const { return data[i]; }
     unsigned int GetSize() const { return size; }
@@ -45911,7 +45910,7 @@ struct Map7b {
     Node7b** buckets;
     unsigned int itemCount;
     Lock7b lock;
-    void NiTMapBase_GetNext_2(Node7b*& pos, unsigned int& key, Item7b*& value);
+    void NiTMapBase_GetNext_7(Node7b*& pos, unsigned int& key, Item7b*& value);
     Node7b* GetFirstPos() const {
         for (unsigned int i = 0; i < count; i++)
             if (buckets[i]) return buckets[i];
@@ -45923,7 +45922,7 @@ struct Map7b {
 // The map's iterator step is a template member in the original, so its body is visible to the
 // compiler where CombatThreatMap_ComputeThreatScore is built. With the body visible the key and value locals are not
 // treated as escaped, and the copy of the item's time can reuse the value's stack slot.
-__declspec(noinline) void Map7b::NiTMapBase_GetNext_2(Node7b*& pos, unsigned int& key, Item7b*& value)
+__declspec(noinline) void Map7b::NiTMapBase_GetNext_7(Node7b*& pos, unsigned int& key, Item7b*& value)
 {
     Node7b* node = pos;
     key = node->key;
@@ -45955,7 +45954,7 @@ float n7b7110::Map7b::CombatThreatMap_ComputeThreatScore(V3 v, Ref* r, float a, 
     while (pos) {
         unsigned int key;
         Item7b* item = 0;
-        NiTMapBase_GetNext_2(pos, key, item);
+        NiTMapBase_GetNext_7(pos, key, item);
         if (!(item->GetTime().value <= c)) {
             total += item->CombatThreat_ComputeThreatScore(&v, r, scale, b, d);
             if (total > 1.0f) {
@@ -46327,7 +46326,7 @@ int FUN_007a7760_Owner::FUN_007a7760(NearbyPoint3 center, float radius, float a5
     while (cur != 0) {
         unsigned key = 0;
         unsigned __int64 bits = 0;
-        self->list->NiTMapBase_GetNext(cur, &key, &bits);
+        self->list->NiTMapBase_GetNext_6(cur, &key, &bits);
         NearbyActor* obj=reinterpret_cast<NearbyActor*>(key);
 
         if (obj->IsDead(false))
@@ -46381,7 +46380,7 @@ struct S7a3f10_Setting {
     void* vtbl;
     float value;
     const char* name;
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 extern S7a3f10_Setting DAT_00f5e340;
 
@@ -47369,7 +47368,7 @@ void S7a3f10_Owner::FUN_007a3f10(S7a3f10_Actor* other, S7a3f10_Actor* target, in
                         float ratio = fv / 20.0;
                         val = FUN_0090d870(ratio, 5.0f) + DAT_00e1a718;
                     } else {
-                        int diff = maxRaw - (int)*DAT_00f5e340.CombatController_SetActualMoveMode();
+                        int diff = maxRaw - (int)*DAT_00f5e340.Setting_GetFloat();
                         val = diff * 0.5 + DAT_00dd2898;
                     }
                     S7a3f10_Info info;
@@ -49266,7 +49265,7 @@ struct Map {
         }
         return 0;
     }
-    void NiTMapBase_GetNext_2(MapItem*& pos, unsigned int& key, Actor*& val);
+    void NiTMapBase_GetNext_7(MapItem*& pos, unsigned int& key, Actor*& val);
 };
 struct Lists {
     int field00;
@@ -49309,7 +49308,7 @@ struct FUN_0053a0b0 {
     FUN_0053a0b0() : data(0), count(0), capacity(0) {}
     virtual ~FUN_0053a0b0();
 };
-struct Setting { float* CombatController_SetActualMoveMode(); };
+struct Setting { float* Setting_GetFloat(); };
 struct BoolSetting { char* FUN_00405070(); };
 struct Obj80 { int CombatGroup_FindTargetNearLocation(Location* loc, float value, int flag); };
 struct Sensor {
@@ -49507,7 +49506,7 @@ float Vec::FUN_0046c090() const
 {
     return x * x + y * y + z * z;
 }
-void Map::NiTMapBase_GetNext_2(MapItem*& pos, unsigned int& key, Actor*& val)
+void Map::NiTMapBase_GetNext_7(MapItem*& pos, unsigned int& key, Actor*& val)
 {
     MapItem* item = pos;
     key = item->key;
@@ -49542,7 +49541,7 @@ bool Owner::CombatState_FindBestFleeLocation(void* cache, Result* out, int mode)
         while (pos) {
             unsigned int key;
             Actor* value = 0;
-            map->NiTMapBase_GetNext_2(pos, key, value);
+            map->NiTMapBase_GetNext_7(pos, key, value);
             if (value->field08 & 0x820) continue;
             if (!value->IsActor()) continue;
             if (value->IsDead(0)) continue;
@@ -49603,7 +49602,7 @@ bool Owner::CombatState_FindBestFleeLocation(void* cache, Result* out, int mode)
                         if (p->BGSWorldLocation_GetDistanceSquared(&fieldBC->loc) > r * r) continue;
                     }
                     if (CombatState_IsLocationUnreachable(p, -1.0f)) continue;
-                    if (field1BC->GetObj80()->CombatGroup_FindTargetNearLocation(&itemPos, *((Setting*)&DAT_00f5f840)->CombatController_SetActualMoveMode(), 0)) continue;
+                    if (field1BC->GetObj80()->CombatGroup_FindTargetNearLocation(&itemPos, *((Setting*)&DAT_00f5f840)->Setting_GetFloat(), 0)) continue;
                     Vec itemCenter = *item->GetLocationOnReference();
                     Vec diff = itemCenter - origin;
                     float d = diff.FUN_0046c090();
@@ -49625,7 +49624,7 @@ bool Owner::CombatState_FindBestFleeLocation(void* cache, Result* out, int mode)
         if (src->field04) {
             out->CombatLocation_SetRef(src->field04);
             if (fieldBC->field04->IsActor())
-                out->radius = fieldBC->field04->FUN_006f9ec0() + first->FUN_006f9ec0() + *((Setting*)&DAT_00f5f780)->CombatController_SetActualMoveMode();
+                out->radius = fieldBC->field04->FUN_006f9ec0() + first->FUN_006f9ec0() + *((Setting*)&DAT_00f5f780)->Setting_GetFloat();
         } else out->loc = src->loc;
         return true;
     }

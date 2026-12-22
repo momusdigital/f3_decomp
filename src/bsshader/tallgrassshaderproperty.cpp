@@ -146,7 +146,7 @@ struct FUN_00b58570_Class
 {
     TallGrassGroup_Node* m_pkHead;
     TallGrassGroup_Node* m_pkTail;
-    void* NiTPointerListBase_AddTail_2(void* element);
+    void* NiTPointerListBase_AddTail(void* element);
     struct FUN_00bd8f90* GetNext(void*& piter) const
     {
         struct FUN_00bd8f90* const& element = ((TallGrassGroup_Node*)piter)->m_element;
@@ -333,7 +333,7 @@ unsigned short __cdecl GetOrCreateGrassGroup(IntegerDataBlock* apGrassParam, int
         *apGrassGroup = new FUN_00bd8ae0(pcachedGeom, aiCellX, aiCellY, 0);
         ++DAT_011f9ef4;
         (*apGrassGroup)->CopySettings(apGrassParam);
-        pCurrentElementNext->NiTPointerListBase_AddTail_2(apGrassGroup);
+        pCurrentElementNext->NiTPointerListBase_AddTail(apGrassGroup);
         apGrassNode->AttachChildInAvailableSlot((*apGrassGroup)->m_pSecondObject, true);
     }
     return (*apGrassGroup)->GetRemaining();
@@ -455,12 +455,12 @@ struct PointerMap
     MapEntry** buckets;
     MapPool allocator;
     bool preserveKey;
-    void NiTStringTemplateMap_SetAt(const char* key, MapPointer value);
+    void NiTStringTemplateMap_SetAt_4(const char* key, MapPointer value);
 };
 // @fnv 0x00b61010
 // pdb: NiTStringTemplateMap<NiTPointerMap<char const *,NiPointer<NiShaderLibrary> >,NiPointer<NiShaderLibrary> >::SetAt | NiD3DShaderFactory.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: pcKey, val
-void PointerMap::NiTStringTemplateMap_SetAt(const char* key, MapPointer value)
+void PointerMap::NiTStringTemplateMap_SetAt_4(const char* key, MapPointer value)
 {
     unsigned int hash = Hash(key);
     MapEntry* entry = buckets[hash];

@@ -869,7 +869,7 @@ struct DummyCache {
     void hkpSimpleContactConstraintData_Constructor(ContactData* data, const unsigned char* first, const unsigned char* second);
 };
 struct DummyData {
-    void hkpConstraintInstance_Constructor(int enabled);
+    void hkpConstraintInstance_Constructor_2(int enabled);
 };
 
 // pdb: hkpSimpleConstraintContactMgr::hkpSimpleConstraintContactMgr | hkpSimpleConstraintContactMgr.obj | fnv360_0822_retail, call_seq, high
@@ -883,7 +883,7 @@ ContactManager* ContactManager::InitContact(const unsigned char* first,
     vtable = &DAT_010cc984;
 
     ((DummyCache*)&cache)->hkpSimpleContactConstraintData_Constructor(&data, second, third);
-    ((DummyData*)&data)->hkpConstraintInstance_Constructor(1);
+    ((DummyData*)&data)->hkpConstraintInstance_Constructor_2(1);
 
     data.first14 = second;
     data.cache0C = &cache;

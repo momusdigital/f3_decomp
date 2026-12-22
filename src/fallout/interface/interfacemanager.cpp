@@ -2655,7 +2655,7 @@ struct PlayerCharacter
 extern PlayerCharacter* g_thePlayer;
 struct TESAnimGroup
 {
-    float BSSimpleArray_Destructor_9(int);
+    float BSSimpleArray_Destructor_53(int);
 };
 struct BSAnimGroupSequence
 {
@@ -4294,7 +4294,7 @@ struct Refr
     ExtraObj* FUN_005d43c0();
     FormObj* FUN_00567790();
     unsigned char FUN_00568680();
-    int NiTMap_DeleteItem();
+    int NiTMap_DeleteItem_3();
     unsigned char FUN_00568500(int, Obj50*);
     unsigned char FUN_00567f80(int, int);
     LockObj* FUN_00569160();

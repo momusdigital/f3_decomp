@@ -76,10 +76,10 @@ extern char DAT_00e895e0;
 extern char DAT_00ea83e4;
 extern char DAT_00ea84bc;
 
-struct C_004272e0 { void* vt; void* LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor(unsigned char f); };
+struct C_004272e0 { void* vt; void* LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_2(unsigned char f); };
 // pdb: LockFreeMap<char const *,Model *>::LockFreeMapIterator::`scalar deleting destructor' | ModelLoader.obj | fnv360_0822_retail, vtable, low, conflict (skyrim: std::_String_val<char,class std::allocator<char> >::_String_val<char,class std::allocator<char> >)
 // name: medium confidence, the symbol link and a separate reading agree
-void* C_004272e0::LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor(unsigned char f)
+void* C_004272e0::LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_2(unsigned char f)
 {
     vt = &DAT_00db7874;
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -124,9 +124,9 @@ void* C_004a1770::TESRegionGrassObject_ScalarDeletingDestructor(unsigned char f)
     return this;
 }
 
-struct C_004c10f0 { void* vt; void* LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_2(unsigned char f); };
+struct C_004c10f0 { void* vt; void* LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_4(unsigned char f); };
 // pdb: LockFreeMap<unsigned int,NiPointer<ExteriorCellLoaderTask> >::LockFreeMapIterator::`scalar deleting destructor' | ExteriorCellLoader.obj | fnv360_0822_retail, vtable, medium
-void* C_004c10f0::LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_2(unsigned char f)
+void* C_004c10f0::LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_4(unsigned char f)
 {
     vt = &DAT_00dcb9fc;
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -322,9 +322,9 @@ void* C_00606f20::BSTMessageQueue_ScalarDeletingDestructor_2(unsigned char f)
     return this;
 }
 
-struct C_00606f50 { void* vt; void* LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_3(unsigned char f); };
+struct C_00606f50 { void* vt; void* LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_5(unsigned char f); };
 // pdb: LockFreeMap<PathingRequest *,PathingTaskData *>::LockFreeMapIterator::`scalar deleting destructor' | PathManager.obj | fnv360_0822_retail, vtable, medium
-void* C_00606f50::LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_3(unsigned char f)
+void* C_00606f50::LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_5(unsigned char f)
 {
     vt = &DAT_00e027a4;
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);
@@ -404,9 +404,9 @@ void* C_007319d0::BSTMessageQueue_ScalarDeletingDestructor_5(unsigned char f)
     return this;
 }
 
-struct C_00748e40 { void* vt; void* LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_4(unsigned char f); };
+struct C_00748e40 { void* vt; void* LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_6(unsigned char f); };
 // pdb: LockFreeMap<MobileObject *,NiPointer<LipTask> >::LockFreeMapIterator::`scalar deleting destructor' | LipSyncBackgroundManager.obj | fnv360_0822_retail, vtable, medium
-void* C_00748e40::LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_4(unsigned char f)
+void* C_00748e40::LockFreeMap_LockFreeMapIterator_ScalarDeletingDestructor_6(unsigned char f)
 {
     vt = &DAT_00e15ca8;
     if (f & 1) DAT_01090a78.MemoryManager_Deallocate(this);

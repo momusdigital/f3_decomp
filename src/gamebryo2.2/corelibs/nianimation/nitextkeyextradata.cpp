@@ -204,21 +204,21 @@ struct StrArray
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    void NiTArray_SetSize_3(unsigned int uiMaxSize);
-    void NiTArray_SetAt(unsigned int uiIndex, char* const& element);
+    void NiTArray_SetSize(unsigned int uiMaxSize);
+    void NiTArray_SetAt_4(unsigned int uiIndex, char* const& element);
     unsigned int Add(char* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_3(uiIndex + m_usGrowBy);
-        NiTArray_SetAt(uiIndex, element);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
+        NiTArray_SetAt_4(uiIndex, element);
         return uiIndex;
     }
     __forceinline unsigned int AddInline(char* const& element)
     {
         unsigned int uiIndex = m_usSize;
         if (uiIndex >= m_usMaxSize)
-            NiTArray_SetSize_3(uiIndex + m_usGrowBy);
+            NiTArray_SetSize(uiIndex + m_usGrowBy);
         if (uiIndex >= m_usSize)
         {
             m_usSize = (unsigned short)(uiIndex + 1);
@@ -244,9 +244,9 @@ struct StrArray
 };
 
 char* NiGetViewerString_2(const char* s);
-char* NiGetViewerString_7(const char* s, unsigned int v);
-char* NiGetViewerString_8(const char* s, float v);
-char* FUN_00a7d5e0(const char* s, const char* v);
+char* NiGetViewerString_9(const char* s, unsigned int v);
+char* NiGetViewerString_10(const char* s, float v);
+char* NiGetViewerString_12(const char* s, const char* v);
 void* NiMalloc(unsigned int size);
 void NiFree(void* p);
 int NiSprintf(char* buf, unsigned int size, const char* fmt, ...);
@@ -290,16 +290,16 @@ void TextKeyExtraData::WriteToStrings(StrArray* pkStrings)
 {
     NiExtraData_GetViewerStrings(pkStrings);
     pkStrings->Add(NiGetViewerString_2((const char*)g_011f3f28));
-    pkStrings->Add(NiGetViewerString_7("m_uiNumKeys", m_uiNumKeys));
+    pkStrings->Add(NiGetViewerString_9("m_uiNumKeys", m_uiNumKeys));
 
     for (unsigned int i = 0; i < m_uiNumKeys; i++)
     {
-        char* pcTimeString = NiGetViewerString_8("Time", m_pKeys[i].GetTime());
-        char* pcTextString = FUN_00a7d5e0("Text", m_pKeys[i].GetText());
+        char* pcTimeString = NiGetViewerString_10("Time", m_pKeys[i].GetTime());
+        char* pcTextString = NiGetViewerString_12("Text", m_pKeys[i].GetText());
         unsigned int uiBufferSize = strlen(pcTimeString) + strlen(pcTextString) + 4;
         char* pcString = (char*)NiMalloc(uiBufferSize);
         NiSprintf(pcString, uiBufferSize, "%s : %s", pcTimeString, pcTextString);
-        char* pcEntryString = FUN_00a7d5e0("TextKey", pcString);
+        char* pcEntryString = NiGetViewerString_12("TextKey", pcString);
         pkStrings->AddInline(pcEntryString);
         NiFree(pcTimeString);
         NiFree(pcTextString);

@@ -87,7 +87,7 @@ struct S_00b5a4a0_Param : S_00b5a4a0_EffectParam
 
 struct S_00b5a4a0_ParamArray
 {
-    void NiTArray_SetAt(unsigned int idx, S_00b5a4a0_EffectParam* const& p);
+    void NiTArray_SetAt_4(unsigned int idx, S_00b5a4a0_EffectParam* const& p);
 };
 
 struct S_00b5a4a0_Tex;
@@ -185,7 +185,7 @@ void S_00b5a4a0::ImageSpaceEffectRadialBlur_Setup(S_00b5a4a0_Src* src, int unuse
     param->ImageSpaceShaderParam_InitConstantMap(0, 2);
     param->ImageSpaceShaderParam_SetPixelConstant(0, 0.1f, 0.0f, 0.0f, 0.0f);
     ImageSpaceEffect_SetEffect(0, src->unk8->unkD8[g_00b5a4a0_index], param, 0);
-    m_params.NiTArray_SetAt(0, param);
+    m_params.NiTArray_SetAt_4(0, param);
     SetEffectParamAt(0, 1, 0);
 }
 
@@ -346,7 +346,7 @@ void FUN_00b5a720_cls::ImageSpaceEffectDepthRadialBlur_Setup(S_00b5a4a0_Src* src
     S_00b5a4a0_Tex* tex = src->unk8->unkD8[g_00b5a4a0_index];
     ImageSpaceEffect_SetEffect(0, tex, p, 2);
 
-    m_params.NiTArray_SetAt(0, p);
+    m_params.NiTArray_SetAt_4(0, p);
     SetEffectParamAt(0, 1, 1);
 
     p = new S_00b5a4a0_Param();
@@ -354,11 +354,11 @@ void FUN_00b5a720_cls::ImageSpaceEffectDepthRadialBlur_Setup(S_00b5a4a0_Src* src
     p->ImageSpaceShaderParam_SetPixelConstant(0, 1.0f, DAT_01013974, DAT_01013d84, DAT_012023e0);
 
     ((ParamAccessor*)p)->byte56 = 0;
-    m_params.NiTArray_SetAt(1, p);
+    m_params.NiTArray_SetAt_4(1, p);
 
     ImageSpaceEffect_SetEffectInputs(1, 1, 2, 3, 0, 1, 0);
 
     ImageSpaceEffect_SetEffect(1, reinterpret_cast<S_00b5a4a0_Tex*>(src->unk8->unkCC), p, 0);
     if (0)
-        m_params.NiTArray_SetAt(0, p);
+        m_params.NiTArray_SetAt_4(0, p);
 }

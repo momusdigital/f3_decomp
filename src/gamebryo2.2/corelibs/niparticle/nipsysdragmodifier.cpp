@@ -284,14 +284,14 @@ struct StreamArray
     unsigned short size;
     unsigned short activeSize;
     unsigned short growBy;
-    void NiTArray_SetSize_3(unsigned int newCapacity);
-    void NiTArray_SetAt(unsigned int index, void* const* value);
+    void NiTArray_SetSize(unsigned int newCapacity);
+    void NiTArray_SetAt_4(unsigned int index, void* const* value);
     __forceinline void Append(void* value)
     {
         unsigned int index = size;
         if (index >= capacity)
-            NiTArray_SetSize_3(index + growBy);
-        NiTArray_SetAt(index, &value);
+            NiTArray_SetSize(index + growBy);
+        NiTArray_SetAt_4(index, &value);
     }
 };
 struct NiPSysDragShell : NiPSysModifier
@@ -310,8 +310,8 @@ extern char DAT_010bff00;
 extern char DAT_01062600;
 extern char DAT_010bfef0;
 void* __cdecl NiGetViewerString_2(void* object);
-void* __cdecl FUN_00a7d5e0(const void* typeName, const void* value);
-void* __cdecl NiGetViewerString_8(const void* typeName, float value);
+void* __cdecl NiGetViewerString_12(const void* typeName, const void* value);
+void* __cdecl NiGetViewerString_10(const void* typeName, float value);
 // Saves the modifier via NiPSysModifier::SaveBinary, then appends the drag object name, drag axis, percentage, range and falloff to the stream array.
 // @f3 0x00accab0
 // pdb: NiPSysDragModifier::GetViewerStrings | NiPSysDragModifier.obj | fnv360_0822_retail, ustr, medium
@@ -322,10 +322,10 @@ void NiPSysDragShell::NiPSysDragModifier_GetViewerStrings(NiStream& stream)
 
     ((StreamArray*)&stream)->Append(NiGetViewerString_2(*(void**)&g_01202768));
     ((StreamArray*)&stream)->Append(
-        FUN_00a7d5e0(&DAT_010bff18, dragObject ? dragObject->objectName : &DAT_0102909c));
+        NiGetViewerString_12(&DAT_010bff18, dragObject ? dragObject->objectName : &DAT_0102909c));
     ((StreamArray*)&stream)->Append(dragAxis.NiPoint3_GetViewerString(&DAT_010bff0c));
-    ((StreamArray*)&stream)->Append(NiGetViewerString_8(&DAT_010bff00, percentage));
-    ((StreamArray*)&stream)->Append(NiGetViewerString_8(&DAT_01062600, range));
-    ((StreamArray*)&stream)->Append(NiGetViewerString_8(&DAT_010bfef0, falloff));
+    ((StreamArray*)&stream)->Append(NiGetViewerString_10(&DAT_010bff00, percentage));
+    ((StreamArray*)&stream)->Append(NiGetViewerString_10(&DAT_01062600, range));
+    ((StreamArray*)&stream)->Append(NiGetViewerString_10(&DAT_010bfef0, falloff));
 }
 

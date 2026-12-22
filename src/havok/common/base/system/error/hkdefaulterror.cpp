@@ -180,7 +180,7 @@ struct D3Stream
     int unk08;
     void FUN_00943a00(D3Out* out);
     D3Stream* hkOstream_OperatorShiftLeft_3(const void* s);
-    D3Stream* hkOstream_OperatorShiftLeft(char c);
+    D3Stream* hkOstream_OperatorShiftLeft_2(char c);
     D3Stream* hkOstream_OperatorShiftLeft_4(int v);
     void FUN_00943a60();
 };
@@ -200,7 +200,7 @@ void S_00d2b3e0::hkDefaultError_showMessage(const char* kind, int code, const ch
     hkString_sprintf(&num, "0x%x", code);
     out.hkBufferedStreamWriter_Constructor((char*)output, 512, D3Flag(true));
     st.FUN_00943a00(&out);
-    st.hkOstream_OperatorShiftLeft_3(file)->hkOstream_OperatorShiftLeft('(')->hkOstream_OperatorShiftLeft_4(line)->hkOstream_OperatorShiftLeft_3("): [")->hkOstream_OperatorShiftLeft_3(&num)->hkOstream_OperatorShiftLeft_3("] ")->hkOstream_OperatorShiftLeft_3(kind)->hkOstream_OperatorShiftLeft_3(" : '")->hkOstream_OperatorShiftLeft_3(msg)->hkOstream_OperatorShiftLeft_3("'\n");
+    st.hkOstream_OperatorShiftLeft_3(file)->hkOstream_OperatorShiftLeft_2('(')->hkOstream_OperatorShiftLeft_4(line)->hkOstream_OperatorShiftLeft_3("): [")->hkOstream_OperatorShiftLeft_3(&num)->hkOstream_OperatorShiftLeft_3("] ")->hkOstream_OperatorShiftLeft_3(kind)->hkOstream_OperatorShiftLeft_3(" : '")->hkOstream_OperatorShiftLeft_3(msg)->hkOstream_OperatorShiftLeft_3("'\n");
     m_callback((char*)output, m_user);
     if (trace)
     {

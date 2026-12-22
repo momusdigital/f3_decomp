@@ -261,7 +261,7 @@ struct Base380
     void AppendCameraPathEntries(StrArr*);
 };
 char* NiGetViewerString_2(const char*);
-char* __cdecl NiGetViewerString_5(const char*, unsigned short);
+char* __cdecl NiGetViewerString_7(const char*, unsigned short);
 extern const char* g_011f3fbc;
 
 // @fnv 0x00a4e990
@@ -272,9 +272,9 @@ void FUN_00a4e990_shell::AppendTransformKeyCounts(void* pStrArr)
     StrArr* apViewerStrings = (StrArr*)pStrArr;
     ((Base380*)this)->AppendCameraPathEntries(apViewerStrings);
     apViewerStrings->Add(NiGetViewerString_2(g_011f3fbc));
-    apViewerStrings->Add(NiGetViewerString_5("m_usNumRotKeys", *(unsigned short*)((char*)this + 8)));
-    apViewerStrings->Add(NiGetViewerString_5("m_usNumPosKeys", *(unsigned short*)((char*)this + 0xa)));
-    apViewerStrings->Add(NiGetViewerString_5("m_usNumScaleKeys", *(unsigned short*)((char*)this + 0xc)));
+    apViewerStrings->Add(NiGetViewerString_7("m_usNumRotKeys", *(unsigned short*)((char*)this + 8)));
+    apViewerStrings->Add(NiGetViewerString_7("m_usNumPosKeys", *(unsigned short*)((char*)this + 0xa)));
+    apViewerStrings->Add(NiGetViewerString_7("m_usNumScaleKeys", *(unsigned short*)((char*)this + 0xc)));
 }
 }  // namespace fnv_00a4e990
 

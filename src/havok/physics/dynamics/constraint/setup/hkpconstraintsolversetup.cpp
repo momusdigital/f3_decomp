@@ -599,14 +599,14 @@ template <typename T> inline T S88_min2(T x, T y)
 }
 
 void __cdecl DestroySetting_sRSMFacialHair(S88_ConstraintData* data, const S88_QueryIn* in, S88_Atom* atom, int type);
-void __cdecl hkSimpleContactConstraintDataBuildJacobian(S88_Atom* atom, const S88_QueryIn& in, D88310Bool writeHeader, S88_QueryOut& out);
+void __cdecl FUN_00d72190(S88_Atom* atom, const S88_QueryIn& in, D88310Bool writeHeader, S88_QueryOut& out);
 void __cdecl FUN_00d6f460(const S88_Atom* atoms, int atomsSize, const S88_QueryIn& in, S88_QueryOut& out);
 
 inline void S88_buildJacobianFromAtoms(S88_Atom* atoms, int atomsSize, const S88_QueryIn& in, S88_QueryOut& out)
 {
     if (atoms->m_type == 0x16)
     {
-        hkSimpleContactConstraintDataBuildJacobian(atoms, in, D88310Bool(true), out);
+        FUN_00d72190(atoms, in, D88310Bool(true), out);
     }
     else
     {
@@ -873,7 +873,7 @@ struct NC88_Array {
 
 
 void __cdecl DestroySetting_sRSMFacialHair(NC88_ConstraintData* data, const NC88_QueryIn* in, S88_Atom* atom, int type);
-void __cdecl hkSimpleContactConstraintDataBuildJacobian(S88_Atom* atom, const NC88_QueryIn& in, D88310Bool writeHeader, Native_S88_QueryOut_a0ac60& out);
+void __cdecl FUN_00d72190(S88_Atom* atom, const NC88_QueryIn& in, D88310Bool writeHeader, Native_S88_QueryOut_a0ac60& out);
 void __cdecl FUN_00d6f460(const S88_Atom* atoms, int atomsSize, const NC88_QueryIn& in, Native_S88_QueryOut_a0ac60& out);
 void __cdecl hkSimpleContactConstraintData_fireCallbacks(NC88_ConstraintData*,const NC88_QueryIn*,S88_Atom*);
 void __cdecl hkSimpleContactConstraintDataBuildJacobian_2(S88_Atom*,const NC88_QueryIn&,D88310Bool,Native_S88_QueryOut_a0ac60&);

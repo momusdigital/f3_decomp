@@ -1639,7 +1639,7 @@ struct LoadedPtr
 struct LoadedArray
 {
     void FUN_00a5a310(const LoadedPtr&) throw();
-    void NiTPointerListBase_AddHead(const LoadedPtr&) throw();
+    void NiTPointerListBase_AddHead_2(const LoadedPtr&) throw();
 };
 struct LoadedStream
 {
@@ -1743,7 +1743,7 @@ void LoadedNode::ReadFromStream(LoadedStream* stream)
             count--;
             LoadedRef* raw = stream->FUN_00a63430();
             LoadedPtr child = raw;
-            children.NiTPointerListBase_AddHead(child);
+            children.NiTPointerListBase_AddHead_2(child);
             if (raw && !InterlockedDecrement(&raw->count))
                 raw->DeleteThis();
         }
@@ -1765,14 +1765,14 @@ struct Stream
     unsigned short length;
     unsigned short active;
     unsigned short growth;
-    void NiTArray_SetSize_3(unsigned int required);
-    void NiTArray_SetAt(unsigned int index, unsigned int* value);
+    void NiTArray_SetSize(unsigned int required);
+    void NiTArray_SetAt_4(unsigned int index, unsigned int* value);
     __forceinline void Add(unsigned int value)
     {
         unsigned int index = length;
         if (index >= capacity)
-            NiTArray_SetSize_3(index + growth);
-        NiTArray_SetAt(index, &value);
+            NiTArray_SetSize(index + growth);
+        NiTArray_SetAt_4(index, &value);
     }
 };
 struct SerializedField
@@ -1817,9 +1817,9 @@ inline IndexedElement* const& GetNextIndexed(IndexedNode*& pos)
 }
 void __stdcall NiObjectNET_GetViewerStrings(Stream* stream);
 unsigned int __cdecl NiGetViewerString_2(unsigned int source);
-unsigned int __cdecl NiGetViewerString(const char* name, unsigned int value);
-unsigned int __cdecl NiGetViewerString_8(const char* name, float value);
-unsigned int __cdecl NiGetViewerString_3(unsigned int value, IndexedElement* element);
+unsigned int __cdecl NiGetViewerString_3(const char* name, unsigned int value);
+unsigned int __cdecl NiGetViewerString_10(const char* name, float value);
+unsigned int __cdecl NiGetViewerString_11(unsigned int value, IndexedElement* element);
 struct TextSource
 {
     unsigned int NiBound_GetViewerString(const char* name);
@@ -1859,7 +1859,7 @@ void FUN_00a5ad00_shell::NiAVObject_GetViewerStrings(Stream* stream)
         unsigned char byte;
     } firstFlag;
     firstFlag.byte = static_cast<unsigned char>(flags) & 1;
-    stream->Add(NiGetViewerString(&DAT_0109b204, firstFlag.word));
+    stream->Add(NiGetViewerString_3(&DAT_0109b204, firstFlag.word));
     unsigned char bFlag11 = static_cast<unsigned char>(flags >> 11) & 1;
     if (bFlag11)
     {
@@ -1869,14 +1869,14 @@ void FUN_00a5ad00_shell::NiAVObject_GetViewerStrings(Stream* stream)
             unsigned char byte;
         } flag11;
         flag11.byte = bFlag11;
-        stream->Add(NiGetViewerString(&DAT_0109b1f8, flag11.word));
+        stream->Add(NiGetViewerString_3(&DAT_0109b1f8, flag11.word));
     }
     stream->Add(field58.NiPoint3_GetViewerString(&DAT_0109b1e4));
     stream->Add(field34.ToString(&DAT_0109b1d4));
-    stream->Add(NiGetViewerString_8(&DAT_0109b1c4, field64));
+    stream->Add(NiGetViewerString_10(&DAT_0109b1c4, field64));
     stream->Add(field8C.NiPoint3_GetViewerString(&DAT_0109b1b0));
     stream->Add(field68.ToString(&DAT_0109b1a0));
-    stream->Add(NiGetViewerString_8(&DAT_0109b190, field98));
+    stream->Add(NiGetViewerString_10(&DAT_0109b190, field98));
     stream->Add((textSource ? textSource : reinterpret_cast<TextSource*>(&DAT_011f4288))->NiBound_GetViewerString(&DAT_0109b184));
     union FlagWord1
     {
@@ -1884,28 +1884,28 @@ void FUN_00a5ad00_shell::NiAVObject_GetViewerStrings(Stream* stream)
         unsigned char byte;
     } flag1;
     flag1.byte = static_cast<unsigned char>(flags >> 1) & 1;
-    stream->Add(NiGetViewerString(&DAT_0109b178, flag1.word));
+    stream->Add(NiGetViewerString_3(&DAT_0109b178, flag1.word));
     union FlagWord2
     {
         unsigned int word;
         unsigned char byte;
     } flag2;
     flag2.byte = static_cast<unsigned char>(flags >> 2) & 1;
-    stream->Add(NiGetViewerString(&DAT_0109b164, flag2.word));
+    stream->Add(NiGetViewerString_3(&DAT_0109b164, flag2.word));
     union FlagWord4
     {
         unsigned int word;
         unsigned char byte;
     } flag4;
     flag4.byte = static_cast<unsigned char>(flags >> 4) & 1;
-    stream->Add(NiGetViewerString(&DAT_0109b154, flag4.word));
+    stream->Add(NiGetViewerString_3(&DAT_0109b154, flag4.word));
     union FlagWord3
     {
         unsigned int word;
         unsigned char byte;
     } flag3;
     flag3.byte = static_cast<unsigned char>(flags >> 3) & 1;
-    stream->Add(NiGetViewerString(&DAT_0109b138, flag3.word));
+    stream->Add(NiGetViewerString_3(&DAT_0109b138, flag3.word));
     if (elementCount)
     {
         IndexedNode* node = elements;
@@ -1913,10 +1913,10 @@ void FUN_00a5ad00_shell::NiAVObject_GetViewerStrings(Stream* stream)
         {
             IndexedElement* element = GetNextIndexed(node);
             unsigned int key = *element->GetValue();
-            unsigned int next = NiGetViewerString_3(key, element);
+            unsigned int next = NiGetViewerString_11(key, element);
             unsigned int index = stream->length;
             if (index >= stream->capacity)
-                stream->NiTArray_SetSize_3(index + stream->growth);
+                stream->NiTArray_SetSize(index + stream->growth);
             if (index >= stream->length)
             {
                 stream->length = index + 1;
@@ -1936,7 +1936,7 @@ void FUN_00a5ad00_shell::NiAVObject_GetViewerStrings(Stream* stream)
         }
     }
     if (propertyObject)
-        stream->Add(NiGetViewerString_3((unsigned int)&DAT_0109b124, reinterpret_cast<IndexedElement*>(propertyObject)));
+        stream->Add(NiGetViewerString_11((unsigned int)&DAT_0109b124, reinterpret_cast<IndexedElement*>(propertyObject)));
     unsigned char bFlag10 = static_cast<unsigned char>(flags >> 10) & 1;
     if (bFlag10)
     {
@@ -1946,7 +1946,7 @@ void FUN_00a5ad00_shell::NiAVObject_GetViewerStrings(Stream* stream)
             unsigned char byte;
         } flag10;
         flag10.byte = bFlag10;
-        stream->Add(NiGetViewerString(&DAT_0109b118, flag10.word));
+        stream->Add(NiGetViewerString_3(&DAT_0109b118, flag10.word));
     }
     unsigned char bit13 = static_cast<unsigned char>(flags >> 13) & 1;
     if (bit13)
@@ -1957,7 +1957,7 @@ void FUN_00a5ad00_shell::NiAVObject_GetViewerStrings(Stream* stream)
             unsigned char byte;
         } flag13;
         flag13.byte = bit13;
-        stream->Add(NiGetViewerString(&DAT_0109b10c, flag13.word));
+        stream->Add(NiGetViewerString_3(&DAT_0109b10c, flag13.word));
     }
 }
 

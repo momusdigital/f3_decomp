@@ -272,9 +272,9 @@ struct PassCls
     {
         --m_uiRefCount;
         if (!m_uiRefCount)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void FUN_00e802b0(int a, StageReturn* pStage);
     MapCls* GetMap()
     {

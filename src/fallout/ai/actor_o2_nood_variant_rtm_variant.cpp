@@ -289,7 +289,7 @@ __forceinline void ReleaseString(char* text) {
     if (text != DAT_0109b220) InterlockedDecrement(&((InternedHeader*)text - 1)->references);
 }
 struct MatrixTransform;
-void __cdecl NI2HK(void*, const MatrixTransform*);
+void __cdecl NI2HK_4(void*, const MatrixTransform*);
 struct BoneTransformData;
 struct FUN_00a5d3a0 {
     virtual void Reserved();
@@ -444,9 +444,9 @@ struct BoneTransformData {
     __forceinline BoneName& GetBone(int i) { BoneName* p = &bones[i]; return *p; }
     __forceinline MatrixTransform& GetLocalTransform() { return localTransform; }
 };
-__forceinline void CachedScene::ApplyTransform(const MatrixTransform& value) { NI2HK(skeleton->transform, &value); }
-__forceinline void CachedScene::ApplyTransformPointer(const MatrixTransform* value) { NI2HK(skeleton->transform, value); }
-__forceinline void CachedScene::ApplyFinalTransform(const MatrixTransform& value) { NI2HK(GetSkeleton()->GetTransform(), &value); }
+__forceinline void CachedScene::ApplyTransform(const MatrixTransform& value) { NI2HK_4(skeleton->transform, &value); }
+__forceinline void CachedScene::ApplyTransformPointer(const MatrixTransform* value) { NI2HK_4(skeleton->transform, value); }
+__forceinline void CachedScene::ApplyFinalTransform(const MatrixTransform& value) { NI2HK_4(GetSkeleton()->GetTransform(), &value); }
 struct InputScene {
     int reserved0, FunctionAtSlot4;
     BoneTransformData* skeleton;
@@ -472,7 +472,7 @@ struct FUN_00cdb400 {
     static void operator delete(void*);
 };
 typedef FUN_00cdb400 SkinState;
-void __cdecl NI2HK(void*, const MatrixTransform*);
+void __cdecl NI2HK_4(void*, const MatrixTransform*);
 InputScene* __cdecl FUN_00c802d0(Argument*);
 extern float DAT_01267c7c, DAT_01267c88, DAT_01267c94, DAT_01267ca0;
 extern float DAT_01267cac, DAT_01267cb8, DAT_01267cc4, DAT_01267cd0;
@@ -1039,7 +1039,7 @@ extern "C" __m128 _mm_setr_ps(float, float, float, float);
 struct Heap { virtual void Unused(); virtual void* Allocate(unsigned); };
 struct Context { int unk00, unk04, unk08, unk0c; Heap* heap; };
 extern void* __cdecl FUN_00c74ea0(unsigned);
-extern void __cdecl NI2HK(void*, void*);
+extern void __cdecl NI2HK_4(void*, void*);
 extern float DAT_01050c98, DAT_01050c48, DAT_01011d78, DAT_01012068;
 static __forceinline void* AllocateBuffer(unsigned n) { Context* context=(Context*)(void*)FUN_00c85750(); Heap* heap=context->heap; return (heap->Allocate)(n); }
 static __forceinline int Maximum(int first,int second) { return first >= second ? first : second; }
@@ -1307,7 +1307,7 @@ struct C74QsTransform {
     C74Vector4 m_vScale;
 };
 extern float DAT_01267c20;
-C74QsTransform* NI2HK(C74QsTransform* out, const C74Transform* in);
+C74QsTransform* NI2HK_4(C74QsTransform* out, const C74Transform* in);
 namespace EntryHardware {
 union __declspec(intrin_type) __declspec(align(16)) __m128 {
     PackedVector storage;
@@ -2749,7 +2749,7 @@ struct NiTransform { MatrixNine rotation; float x,y,z,scale; };
 struct MatrixQuaternion { float w,x,y,z; void NiQuaternion_FromRotation(const MatrixNine*); };
 struct NormalizeView { void FUN_005611c0(); };
 extern "C" float DAT_01267c20;
-PoseTransform* NI2HK(void* ptr,NiTransform* source) {
+PoseTransform* NI2HK_4(void* ptr,NiTransform* source) {
  PoseTransform* output=static_cast<PoseTransform*>(ptr);
  MatrixQuaternion matrixQ; matrixQ.NiQuaternion_FromRotation(&source->rotation);
  Quat q;
@@ -2856,7 +2856,7 @@ struct ReviewedRecord {
         return allocation;
     }
 };
-void __cdecl NI2HK(void*, const void*);
+void __cdecl NI2HK_4(void*, const void*);
 ReviewedNode* __cdecl FUN_00c802d0(ReviewedNode*);
 struct ReviewedArray {
     unsigned int unk00;
@@ -2962,12 +2962,12 @@ struct ReviewedContext {
 // name: medium confidence, the symbol link and a separate reading agree
 namespace Task2996Heap { struct Heap {void* MemoryManager_Allocate(unsigned int);}; extern Heap DAT_01090a78; }
 extern ReviewedNode* __cdecl FUN_008f1d20(ReviewedNode*);
-struct F8e_ReviewedAttachX {void NiTMapBase_SetAt(ReviewedNode*, unsigned int);};
+struct F8e_ReviewedAttachX {void NiTMapBase_SetAt_3(ReviewedNode*, unsigned int);};
 struct F8e_ReviewedArraySlotX {unsigned int FUN_005e5350();};
 struct __declspec(align(16)) F8e_ReviewFloat4 {float x,y,z,w; __forceinline void Scale(float f){x*=f;y*=f;z*=f;w*=f;}};
 struct F8e_QNodeArr { unsigned int unk00; ReviewedNode** data; unsigned int FUN_005e5350(); __forceinline void Add(ReviewedNode* n){ data[FUN_005e5350()]=n; } };
 extern void __cdecl FUN_008db970(void*,const void*);
-struct F8e_ReviewedLookupX { void NiTMapBase_GetAt(unsigned int,unsigned int*); };
+struct F8e_ReviewedLookupX { void NiTMapBase_GetAt_6(unsigned int,unsigned int*); };
 extern ReviewedRTTI DAT_010f31e4;
 __forceinline F8e_ReviewFloat4& F8e_QLoad(F8e_ReviewFloat4& t, const float* v){ t.x=v[0];t.y=v[1];t.z=v[2];t.w=v[3]; return t; }
 __forceinline void F8e_QStore(float* v, const F8e_ReviewFloat4& t){ v[0]=t.x;v[1]=t.y;v[2]=t.z;v[3]=t.w; }
@@ -2985,7 +2985,7 @@ void ReviewedContext::bhkRagdollController_CreateSGSkeletonRec(ReviewedNode* nod
     FUN_008db970(&rec->transform0,&node->transform00);
     {
         unsigned int index = 0xffffffff;
-        ((F8e_ReviewedLookupX*)receiver)->NiTMapBase_GetAt(node->key,&index);
+        ((F8e_ReviewedLookupX*)receiver)->NiTMapBase_GetAt_6(node->key,&index);
         unsigned int value = index;
         rec->index=(unsigned short)value;
         if((short)value!=-1)
@@ -2996,7 +2996,7 @@ void ReviewedContext::bhkRagdollController_CreateSGSkeletonRec(ReviewedNode* nod
             F8e_QStore(v, values);
         }
     }
-    ((F8e_ReviewedAttachX*)receiver)->NiTMapBase_SetAt(node,out->count);
+    ((F8e_ReviewedAttachX*)receiver)->NiTMapBase_SetAt_3(node,out->count);
     out->data[((F8e_ReviewedArraySlotX*)out)->FUN_005e5350()]=rec;
     ((F8e_QNodeArr*)&nodes)->Add(node);
     ReviewedNode* parent=node->GetChildrenNode();

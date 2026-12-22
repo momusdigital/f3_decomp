@@ -4,7 +4,7 @@
 // that unit declares it this way.
 
 // src/havok/common/serialize/util/hkserializeutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkserializeutil.cpp)
-void __cdecl BSUtilities_GetObjectByName(int a, int b, int c);
+void __cdecl FUN_00d48620(int a, int b, int c);
 void __cdecl FUN_00d48640(int a, int b);
 extern "C" int __cdecl hkSerializeUtil_saveTagfile(int, int, int, int, int);
 void __cdecl FUN_00d48660(int a, int b, int c);
@@ -93,7 +93,7 @@ struct GlobalDispatch
 };
 extern GlobalDispatch* DAT_01269b74;
 int __cdecl FUN_00d484a0(int a1, int a2, int a3, int a4, int useLocal, int a6);
-extern void* InitHkClass_hkAngConstraintAtom_2(void* obj_b, int a2, int a3);
+extern void* InitHkClass_hkAngConstraintAtom_8(void* obj_b, int a2, int a3);
 struct CtorBox
 {
     CtorBox* InitFromValue(void* arg);
@@ -117,8 +117,8 @@ struct S_00d49310_Result
     S_00d49310_Result(int v) : m_uiFilterValue(v)
     {}
 };
-void InitHkClass_hkBridgeConstraintAtom_2(void* stream, int* out) throw();
-S_00d49310_Result InitHkClass_hkLinearParametricCurve_2(void* stream);
+void InitHkClass_hkBridgeConstraintAtom_8(void* stream, int* out) throw();
+S_00d49310_Result InitHkClass_hkLinearParametricCurve_8(void* stream);
 int FUN_00cb0fa0(const char* a, const char* b);
 static inline int S_00d49350_Compare(const char* a, const char* b)
 {

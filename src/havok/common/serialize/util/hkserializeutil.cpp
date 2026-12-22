@@ -1,12 +1,12 @@
 #include "f3_common.h"
 // src/havok/common/serialize/util/hkserializeutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkserializeutil.cpp)
 
-void __cdecl BSUtilities_GetObjectByName(int a, int b, int c);
+void __cdecl FUN_00d48620(int a, int b, int c);
 
 // @fnv 0x00d48640
 void __cdecl FUN_00d48640(int a, int b)
 {
-    BSUtilities_GetObjectByName(a, b, 1);
+    FUN_00d48620(a, b, 1);
 }
 
 struct hkReferencedObject
@@ -23,7 +23,7 @@ struct GlobalDispatch
 };
 extern GlobalDispatch* DAT_01269b74;
 
-extern void* InitHkClass_hkAngConstraintAtom_2(void* obj_b, int a2, int a3);
+extern void* InitHkClass_hkAngConstraintAtom_8(void* obj_b, int a2, int a3);
 
 namespace fnv_00d48f00 {
 void* __cdecl FUN_00cb1280(void* destination, int value, int size);
@@ -31,7 +31,7 @@ int __cdecl std_char_traits_compare(const void* left, const void* right, int siz
 int __cdecl FUN_00cb0fa0(const char* left, const char* right);
 const char* __cdecl FUN_00dc0fb0();
 int __cdecl CreateResourceFromArray(void* input, int arg2, int flags);
-int __cdecl InitHkClass_hkAngConstraintAtom_2(void* input, int arg2, int arg3);
+int __cdecl InitHkClass_hkAngConstraintAtom_8(void* input, int arg2, int arg3);
 extern int DAT_011b7b88;
 struct Header180
 {
@@ -67,7 +67,7 @@ struct S_00d49310_Result
     S_00d49310_Result(int v) : m_uiFilterValue(v)
     {}
 };
-void InitHkClass_hkBridgeConstraintAtom_2(void* stream, int* out) throw();
+void InitHkClass_hkBridgeConstraintAtom_8(void* stream, int* out) throw();
 
 int FUN_00cb0fa0(const char* a, const char* b);
 int FUN_00c009eb(const char* a, const char* b);
@@ -145,7 +145,7 @@ struct S00d48d30_Format
     int attach(struct S00d48d30_Stream* s, struct S00d48d30_Result* out);
 };
 
-void InitHkClass_hkBridgeConstraintAtom_2(void* stream, int* out) throw();
+void InitHkClass_hkBridgeConstraintAtom_8(void* stream, int* out) throw();
 
 struct S00d48680_Arr
 {
@@ -420,7 +420,7 @@ struct DeprecatedLoader
     virtual void v4();
     virtual Resource* load(LoadStream&, const LoadFormat&, LoadError*) throw();
 };
-static __declspec(nothrow) Resource* InitHkClass_hkPlaneShape_2(LoadStream& input, const LoadFormat& format,
+static __declspec(nothrow) Resource* InitHkClass_hkPlaneShape_8(LoadStream& input, const LoadFormat& format,
                                                                        LoadError* error,
                                                                        const TypeRegistry& types) throw()
 {
@@ -456,7 +456,7 @@ static __declspec(nothrow) Resource* InitHkClass_hkPlaneShape_2(LoadStream& inpu
     return ((DeprecatedLoader*)DAT_01269b74)->load(input, format, error);
 }
 
-// Loads a resource via InitHkClass_hkPlaneShape_2, resolves its class in classes, and constructs an ObjectResource from the parsed data.
+// Loads a resource via InitHkClass_hkPlaneShape_8, resolves its class in classes, and constructs an ObjectResource from the parsed data.
 // @fnv 0x00d48840
 LoadStream* volatile inputSource;
 LoadFormat* volatile formatSource;

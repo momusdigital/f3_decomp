@@ -959,7 +959,7 @@ struct CharBuffer {
     char* destination;
     unsigned capacity, length;
     void FUN_00cb1600(char*, unsigned);
-    CharBuffer* hkOstream_OperatorShiftLeft_2(const char*);
+    CharBuffer* hkOstream_OperatorShiftLeft_3(const char*);
     CharBuffer* WriteName(const void*);
     void FUN_00cc00e0();
 };
@@ -996,7 +996,7 @@ int ConfigTable::GetUnsignedValue(const char* name, bool reportMissing, unsigned
         CharBuffer buffer;
         unsigned text[128];
         buffer.FUN_00cb1600(reinterpret_cast<char*>(text), 512);
-        buffer.hkOstream_OperatorShiftLeft_2(str_010ecd20)->hkOstream_OperatorShiftLeft_2(name)->hkOstream_OperatorShiftLeft_2(str_010eccfc)->WriteName(this)->hkOstream_OperatorShiftLeft_2(str_010ecd0c);
+        buffer.hkOstream_OperatorShiftLeft_3(str_010ecd20)->hkOstream_OperatorShiftLeft_3(name)->hkOstream_OperatorShiftLeft_3(str_010eccfc)->WriteName(this)->hkOstream_OperatorShiftLeft_3(str_010ecd0c);
         DAT_01268360->report(1, 0xabbaab81u, reinterpret_cast<char*>(text), str_010eccc8, 90);
         buffer.FUN_00cc00e0();
     }
@@ -2666,7 +2666,7 @@ Se5b160_Instance* __cdecl hkpConstraintUtils_convertToPowered(const Se5b160_Inst
             int buf[128];
             CharBuffer ostr;
             ostr.FUN_00cb1600(reinterpret_cast<char*>(buf), sizeof(buf));
-            ostr.hkOstream_OperatorShiftLeft_2("Cannot convert constraint \"")->hkOstream_OperatorShiftLeft_2(originalConstraint->getName())->hkOstream_OperatorShiftLeft_2("\" to a powered constraint.");
+            ostr.hkOstream_OperatorShiftLeft_3("Cannot convert constraint \"")->hkOstream_OperatorShiftLeft_3(originalConstraint->getName())->hkOstream_OperatorShiftLeft_3("\" to a powered constraint.");
             DAT_01268360->report(1, 0xabba1b34, reinterpret_cast<char*>(buf), ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 87);
             ostr.FUN_00cc00e0();
         }
@@ -2674,7 +2674,7 @@ Se5b160_Instance* __cdecl hkpConstraintUtils_convertToPowered(const Se5b160_Inst
             int buf[128];
             CharBuffer ostr;
             ostr.FUN_00cb1600(reinterpret_cast<char*>(buf), sizeof(buf));
-            ostr.hkOstream_OperatorShiftLeft_2("Only limited hinges and ragdoll constraints can be powered.");
+            ostr.hkOstream_OperatorShiftLeft_3("Only limited hinges and ragdoll constraints can be powered.");
             DAT_01268360->report(1, 0xabba1b34, reinterpret_cast<char*>(buf), ".\\Constraint\\Bilateral\\hkpConstraintUtils.cpp", 88);
             ostr.FUN_00cc00e0();
         }

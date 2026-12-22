@@ -787,16 +787,16 @@ struct ItemList
     unsigned short count;
     unsigned short unk0c;
     unsigned short growBy;
-    void NiTArray_SetSize_3(unsigned int newCapacity);
+    void NiTArray_SetSize(unsigned int newCapacity);
 
-    void NiTArray_SetAt(unsigned int index, void** item);
+    void NiTArray_SetAt_4(unsigned int index, void** item);
     inline unsigned int SetAtGrow(unsigned int index, void* item)
     {
         if (index >= this->capacity)
         {
-            this->NiTArray_SetSize_3(index + this->growBy);
+            this->NiTArray_SetSize(index + this->growBy);
         }
-        this->NiTArray_SetAt(index, &item);
+        this->NiTArray_SetAt_4(index, &item);
         return index;
     }
     inline unsigned int Add(void* item)
@@ -811,7 +811,7 @@ extern "C" const char DAT_0109e94c[];
 extern "C" const char DAT_0109e95c[];
 extern "C" void* g_011f5b40;
 void* __cdecl NiGetViewerString_2(void* value);
-void* __cdecl NiGetViewerString_7(const char* fmt, unsigned int value);
+void* __cdecl NiGetViewerString_9(const char* fmt, unsigned int value);
 
 struct S00a87620_Obj
 {
@@ -878,7 +878,7 @@ void S00a87620_Obj::AddToItemList(ItemList* apItemList)
 {
     this->NiTriShape_GetViewerStrings(apItemList);
     apItemList->Add(NiGetViewerString_2(g_011f5b40));
-    apItemList->Add(NiGetViewerString_7(DAT_0109e95c, this->count));
+    apItemList->Add(NiGetViewerString_9(DAT_0109e95c, this->count));
 
     if (this->entries != 0)
     {
@@ -889,12 +889,12 @@ void S00a87620_Obj::AddToItemList(ItemList* apItemList)
             {
                 if (this->entries[i].enabled)
                 {
-                    void* item = NiGetViewerString_7(DAT_0109e94c, i);
+                    void* item = NiGetViewerString_9(DAT_0109e94c, i);
                     apItemList->Add(item);
                 }
                 else
                 {
-                    void* item = NiGetViewerString_7(DAT_0109e938, i);
+                    void* item = NiGetViewerString_9(DAT_0109e938, i);
                     apItemList->Add(item);
                 }
             }
@@ -903,7 +903,7 @@ void S00a87620_Obj::AddToItemList(ItemList* apItemList)
                 nullCount++;
             }
         }
-        apItemList->Add(NiGetViewerString_7(DAT_0109e928, nullCount));
+        apItemList->Add(NiGetViewerString_9(DAT_0109e928, nullCount));
     }
 }
 

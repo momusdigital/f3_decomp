@@ -816,7 +816,7 @@ typedef S_00dd7d00_Bool(__cdecl* S_00dd7d00_Less)(S_00dd7d00_Item* a, S_00dd7d00
 // @fnv 0x00dd7d00
 // pdb: hkAlgorithm::quickSortRecursive<hkpSimulationIsland *,hkBool (__cdecl*)(hkpSimulationIsland const *,hkpSimulationIsland const *)> | hkpWorldOperationUtil.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: pArr, d, h, cmpLess
-void hkAlgorithm_quickSortRecursive(S_00dd7d00_Item** apItems, int aiLow, int aiHigh, S_00dd7d00_Less apfnLess)
+void hkAlgorithm_quickSortRecursive_4(S_00dd7d00_Item** apItems, int aiLow, int aiHigh, S_00dd7d00_Less apfnLess)
 {
     int i, j;
     __declspec(align(16)) S_00dd7d00_Item* pPivot;
@@ -843,7 +843,7 @@ begin:
         }
     } while (j <= i);
     if (aiLow < i)
-        hkAlgorithm_quickSortRecursive(apItems, aiLow, i, apfnLess);
+        hkAlgorithm_quickSortRecursive_4(apItems, aiLow, i, apfnLess);
     if (j < aiHigh)
     {
         aiLow = j;

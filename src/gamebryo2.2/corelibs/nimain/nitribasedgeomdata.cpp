@@ -131,8 +131,8 @@ struct FUN_00a8aab0_shell
 };
 
 extern char const* const g_011f4a70_arg1;
-char* __cdecl NiGetViewerString_4(char const* pString);
-char* __cdecl NiGetViewerString_5(char const* pString, unsigned short usValue);
+char* __cdecl _FUN_00a7d330(char const* pString);
+char* __cdecl NiGetViewerString_7(char const* pString, unsigned short usValue);
 
 // Calls RegisterFields, then appends a string from g_011f4a70_arg1 and a formatted m_usTriangles entry to pkStrings, growing it when full.
 // @fnv 0x00a8aab0
@@ -140,7 +140,7 @@ void FUN_00a8aab0_shell::AppendTrianglesInfo(NiTPrimitiveArray<char*>* pkStrings
 {
     RegisterFields(pkStrings);
 
-    char* pString = NiGetViewerString_4(g_011f4a70_arg1);
+    char* pString = _FUN_00a7d330(g_011f4a70_arg1);
 
     unsigned int uiSize = pkStrings->m_uiSize;
     unsigned int uiCapacity = pkStrings->m_uiCapacity;
@@ -152,7 +152,7 @@ void FUN_00a8aab0_shell::AppendTrianglesInfo(NiTPrimitiveArray<char*>* pkStrings
 
     pkStrings->SetAt(uiSize, pString);
 
-    pString = NiGetViewerString_5("m_usTriangles", m_usTriangles);
+    pString = NiGetViewerString_7("m_usTriangles", m_usTriangles);
 
     uiSize = pkStrings->m_uiSize;
     uiCapacity = pkStrings->m_uiCapacity;

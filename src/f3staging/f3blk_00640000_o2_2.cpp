@@ -49,7 +49,7 @@ struct MenuList { int count; MenuNode* first;
     }
 };
 extern int __cdecl FUN_00bea9e0(const char*);
-struct RepeatSetting { float* CombatController_SetActualMoveMode(); };
+struct RepeatSetting { float* Setting_GetFloat(); };
 extern RepeatSetting DAT_01075c04;
 extern unsigned int DAT_01076c98, DAT_01090bb0;
 extern void* DAT_01076b98;
@@ -226,7 +226,7 @@ bool MapMenu::DoGamepad(int event,void* extra) {
                 if (!step) break;
                 unsigned int last=DAT_01076c98;
                 if (last) {
-                    float* delay=DAT_01075c04.CombatController_SetActualMoveMode();
+                    float* delay=DAT_01075c04.Setting_GetFloat();
                     if (!((float)(DAT_01090bb0-last)>*delay)) break;
                 }
                 int trait=FUN_00bea9e0(DAT_00e04748);

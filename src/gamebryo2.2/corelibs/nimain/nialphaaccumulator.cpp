@@ -256,7 +256,7 @@ extern int DAT_011f4748;
 
 struct FUN_00b58570_Class
 {
-    void* __thiscall NiTPointerListBase_AddTail_2(void* arg);
+    void* __thiscall NiTPointerListBase_AddTail(void* arg);
 };
 
 struct FUN_00a9b850_Prop
@@ -388,7 +388,7 @@ bool FUN_00a9b850_shell::FUN_00a9b850(FUN_00a9b850_Obj* pObject)
     if ((p->unk18 & 1) && (!m_bSkipObjectsWithFlag13 || !((unsigned char)(p->unk18w >> 13) & 1)) &&
         ((unsigned char)~(pObject->unk30 >> 6) & 1))
     {
-        reinterpret_cast<FUN_00b58570_Class*>(&m_kUnsortedGeometryList)->NiTPointerListBase_AddTail_2(&pObject);
+        reinterpret_cast<FUN_00b58570_Class*>(&m_kUnsortedGeometryList)->NiTPointerListBase_AddTail(&pObject);
         return true;
     }
     pObject->vfn_0DC(g);

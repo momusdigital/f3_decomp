@@ -422,7 +422,7 @@ extern void __stdcall ClearStrings(Strings*);
 extern char* globalName;
 char* CopyName(char*);
 char* Label(const char*, const char*);
-char* NiGetViewerString_7(const char*, unsigned int);
+char* NiGetViewerString_9(const char*, unsigned int);
 void* NiMalloc(unsigned int);
 void NiFree(void*);
 int FUN_00a86280(const void*, const void*);
@@ -466,9 +466,9 @@ void Skin::NiSkinInstance_GetViewerStrings(Strings* apStrings)
         unsigned int partitions = (unsigned int)partition;
         if (partitions)
             partitions = (unsigned int)partition->name;
-        apStrings->Add(NiGetViewerString_7("Hardware partitions", partitions));
+        apStrings->Add(NiGetViewerString_9("Hardware partitions", partitions));
         unsigned int uiBoneCount = pPartition->bones;
-        apStrings->Add(NiGetViewerString_7("Bone Count", uiBoneCount));
+        apStrings->Add(NiGetViewerString_9("Bone Count", uiBoneCount));
         char** ppBoneNames = (char**)NiMalloc(uiBoneCount * sizeof(char*));
         char szBoneName[1000];
         for (unsigned int index = 0; index < uiBoneCount; ++index)

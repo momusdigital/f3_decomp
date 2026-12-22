@@ -64,10 +64,10 @@ namespace f3m_00bb1730 {
 typedef std::vector<unsigned int> Elem;
 
 struct Vec : std::vector<Elem> {
-    void std_vector__Insert_n_6(iterator _Where, size_type _Count, const Elem& _Val);
+    void std_vector__Insert_n_7(iterator _Where, size_type _Count, const Elem& _Val);
 };
 
-void Vec::std_vector__Insert_n_6(iterator _Where, size_type _Count, const Elem& _Val)
+void Vec::std_vector__Insert_n_7(iterator _Where, size_type _Count, const Elem& _Val)
 {
     Elem _Tmp = _Val;
     size_type _Capacity = capacity();

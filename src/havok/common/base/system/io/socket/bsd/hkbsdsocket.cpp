@@ -406,7 +406,7 @@ class hkStringBufDA30
 
     void InitBuffer() throw();
     void FUN_00cbbd40() throw();
-    void InitHkClass_hkPlaneShape(const char* pcString) throw();
+    void InitHkClass_hkPlaneShape_14(const char* pcString) throw();
 
     hkStringBufDA30()
     {
@@ -418,7 +418,7 @@ class hkStringBufDA30
     }
     void operator=(const char* pcString)
     {
-        InitHkClass_hkPlaneShape(pcString);
+        InitHkClass_hkPlaneShape_14(pcString);
     }
 };
 
@@ -431,7 +431,7 @@ class hkOstreamDA30
 
     void FUN_00cb1600(void* pvBuffer, int iSize) throw();
     void FUN_00cc00e0() throw();
-    hkOstreamDA30& hkOstream_OperatorShiftLeft_2(const char* pcString) throw();
+    hkOstreamDA30& hkOstream_OperatorShiftLeft_3(const char* pcString) throw();
     hkOstreamDA30& GridCellArray_MoveItem(const hkStringBufDA30& kString) throw();
     hkOstreamDA30& WriteInt(int i) throw();
 

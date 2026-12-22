@@ -34,8 +34,8 @@ struct StringList
     unsigned short count;
     unsigned short unk0C;
     unsigned short growth;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, void*);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, void*);
 };
 struct Owner
 {
@@ -57,8 +57,8 @@ struct Owner
 extern "C" const char* g_011f4aac;
 extern const char str_0109deec[];
 extern char* __cdecl NiGetViewerString_2(const char*);
-extern char* __cdecl NiGetViewerString_7(const char*, const char*);
-// Calls NiBSplineInterpolator_GetViewerStrings on list, then appends the strings from NiGetViewerString_2(g_011f4aac) and NiGetViewerString_7(str_0109deec, name), growing the list as needed.
+extern char* __cdecl NiGetViewerString_9(const char*, const char*);
+// Calls NiBSplineInterpolator_GetViewerStrings on list, then appends the strings from NiGetViewerString_2(g_011f4aac) and NiGetViewerString_9(str_0109deec, name), growing the list as needed.
 // @fnv 0x00a7f780
 // pdb: NiBSplineColorInterpolator::GetViewerStrings | NiBSplineColorInterpolator.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
@@ -70,13 +70,13 @@ void Owner::AppendNameStrings(StringList* list)
     text = NiGetViewerString_2(g_011f4aac);
     index = list->count;
     if (index >= list->capacity)
-        list->NiTArray_SetSize_3(list->growth + index);
-    list->NiTArray_SetAt(index, &text);
-    text = NiGetViewerString_7(str_0109deec, name);
+        list->NiTArray_SetSize(list->growth + index);
+    list->NiTArray_SetAt_4(index, &text);
+    text = NiGetViewerString_9(str_0109deec, name);
     index = list->count;
     if (index >= list->capacity)
-        list->NiTArray_SetSize_3(list->growth + index);
-    list->NiTArray_SetAt(index, &text);
+        list->NiTArray_SetSize(list->growth + index);
+    list->NiTArray_SetAt_4(index, &text);
 }
 
 struct S_00a7f680_Base

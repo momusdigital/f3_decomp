@@ -293,13 +293,13 @@ struct Array444 {
     unsigned int unk00;
     unsigned int* data;
     unsigned short capacity, count, unk0C, growth;
-    void NiTArray_SetSize_4(unsigned int count);
-    void NiTArray_SetAt_5(unsigned int index, const unsigned int* value);
+    void NiTArray_SetSize(unsigned int count);
+    void NiTArray_SetAt_4(unsigned int index, const unsigned int* value);
     __forceinline void Append(unsigned int value) {
         unsigned int index = count;
         if (index >= capacity)
-            NiTArray_SetSize_4(growth + index);
-        NiTArray_SetAt_5(index,&value);
+            NiTArray_SetSize(growth + index);
+        NiTArray_SetAt_4(index,&value);
     }
 };
 struct Visitor444 {
@@ -339,7 +339,7 @@ struct Node444 {
     virtual void* GetData();
 };
 extern unsigned int DAT_010f32c4;
-unsigned int __cdecl NiGetViewerString_3(unsigned int value);
+unsigned int __cdecl FUN_00847b50(unsigned int value);
 union Parameter444 { Array444* array; unsigned int value; };
 struct Owner444 {
     unsigned int unk00, unk04;
@@ -351,7 +351,7 @@ struct Owner444 {
 // pdb params: apStrings
 void Owner444::bhkBvTreeShape_GetViewerStrings(Array444* array) {
     bhkShape_GetViewerStrings(array);
-    array->Append(NiGetViewerString_3(DAT_010f32c4));
+    array->Append(FUN_00847b50(DAT_010f32c4));
     if (this) {
         Node444* current = node;
         if (current) {
@@ -603,7 +603,7 @@ struct Point915 {
     Point915();
 };
 struct PointArray915 {
-    void NiTLargeArray_SetSize_2(unsigned int);
+    void NiTLargeArray_SetSize_5(unsigned int);
 };
 struct Controller915 {
     virtual void slot00();
@@ -761,7 +761,7 @@ void bhkBlendController_DoGetUpRecursive(Scene915* object, float time)
                 points[1].y = first;
                 points[1].z = second;
                 points[1].x = scale;
-                controller->points.NiTLargeArray_SetSize_2(2);
+                controller->points.NiTLargeArray_SetSize_5(2);
                 for (unsigned int i = 0; i != 2; ++i)
                     controller->bhkBlendController_AddKey(&points[i]);
                 controller->flags &= 0xfef5;
@@ -860,12 +860,12 @@ struct Vec3Range914b20 {
     int unk08;
     unsigned int m_uiSize;
     int m_iCount;
-    void NiTLargeArray_SetAt(unsigned int index, Vec3Elem* apElem);
+    void NiTLargeArray_SetAt_5(unsigned int index, Vec3Elem* apElem);
 };
 
 // pdb: NiTLargeArray<BLENDKEY,NiTMallocInterface<BLENDKEY> >::SetAt | bhkBlendController.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: uiIndex, element
-void Vec3Range914b20::NiTLargeArray_SetAt(unsigned int index, Vec3Elem* apElem)
+void Vec3Range914b20::NiTLargeArray_SetAt_5(unsigned int index, Vec3Elem* apElem)
 {
     Vec3Elem dir;
     dir.x = DAT_01012054;
@@ -2508,13 +2508,13 @@ struct PointArray {
     int count;
     int unk10;
     int growth;
-    void NiTLargeArray_SetSize_2(unsigned int newSize);
-    void NiTLargeArray_SetAt(unsigned int index, const SerializedPoint* value);
+    void NiTLargeArray_SetSize_5(unsigned int newSize);
+    void NiTLargeArray_SetAt_5(unsigned int index, const SerializedPoint* value);
     __forceinline void Append(const SerializedPoint& value) {
         unsigned int index = count;
         if (index >= (unsigned int)capacity)
-            NiTLargeArray_SetSize_2(growth + index);
-        NiTLargeArray_SetAt(index, &value);
+            NiTLargeArray_SetSize_5(growth + index);
+        NiTLargeArray_SetAt_5(index, &value);
     }
 };
 
@@ -2538,7 +2538,7 @@ void Loader::bhkBlendController_LoadBinary(LoadStream* stream)
         StreamReader* reader = stream->reader;
         reader->ReadCount(count);
     }
-    points.NiTLargeArray_SetSize_2(count);
+    points.NiTLargeArray_SetSize_5(count);
     for (unsigned int i=0;i<count;++i) {
         SerializedPoint point;
         StreamReader* ireader = stream->reader;
@@ -2823,7 +2823,7 @@ struct Link91bd20 {
 struct Owner91bd20 {
     void* unk00;
     Link91bd20* link;
-    void hkConstraintCinfo_LoadBinary(void* arg0, void* local);
+    void hkConstraintCinfo_LoadBinary_2(void* arg0, void* local);
     void hkMalleableConstraintCinfo_LoadBinary_2(Arg91bd20* arg0, int arg1);
 };
 
@@ -2854,7 +2854,7 @@ void Owner91bd20::hkMalleableConstraintCinfo_LoadBinary_2(Arg91bd20* arg0, int a
     local.i3 = n;
     local.i4 = n;
     if (arg1 == n)
-        hkConstraintCinfo_LoadBinary(a, &local);
+        hkConstraintCinfo_LoadBinary_2(a, &local);
 
     Link91bd20* link = this->link;
     RefObj91bd20* obj = (RefObj91bd20*)bhkConstraintManager_LoadBinary(a);
@@ -3175,13 +3175,13 @@ NiObject* Filter::FUN_0090a700(Holder* h)
 // @f3 0x00908f90
 namespace f3m_00908f90 {
 namespace batch14_19 {
-struct Array {unsigned table;void* data;unsigned short capacity,count,u0c,grow;unsigned Count()const{return count;}unsigned Capacity()const{return capacity;}unsigned Grow()const{return grow;}void NiTArray_SetSize_4(unsigned);void NiTArray_SetAt_5(unsigned,void**);void Append(void* value){unsigned n=Count();if(n>=Capacity())NiTArray_SetSize_4(n+Grow());NiTArray_SetAt_5(n,&value);}};
-extern const double DAT_00db88e8;extern unsigned DAT_00e3512c,DAT_00e35120;extern void* DAT_010f3234;void* NiGetViewerString_3(void*);
+struct Array {unsigned table;void* data;unsigned short capacity,count,u0c,grow;unsigned Count()const{return count;}unsigned Capacity()const{return capacity;}unsigned Grow()const{return grow;}void NiTArray_SetSize(unsigned);void NiTArray_SetAt_4(unsigned,void**);void Append(void* value){unsigned n=Count();if(n>=Capacity())NiTArray_SetSize(n+Grow());NiTArray_SetAt_4(n,&value);}};
+extern const double DAT_00db88e8;extern unsigned DAT_00e3512c,DAT_00e35120;extern void* DAT_010f3234;void* FUN_00847b50(void*);
 struct Vector {float x,y,z;void* FUN_00823dc0(unsigned*);Vector Scaled()const{Vector v;v.x=(float)(x*DAT_00db88e8);v.y=(float)(y*DAT_00db88e8);v.z=(float)(z*DAT_00db88e8);return v;}};
 struct Owner {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;Vector first;unsigned uac;Vector second;void bhkWorld_GetViewerStrings(Array*);void bhkWorldM_GetViewerStrings(Array*);};
 // pdb: bhkWorldM::GetViewerStrings | bhkWorldM.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
-void Owner::bhkWorldM_GetViewerStrings(Array* array){bhkWorld_GetViewerStrings(array);array->Append(NiGetViewerString_3(DAT_010f3234));array->Append(first.Scaled().FUN_00823dc0(&DAT_00e3512c));array->Append(second.Scaled().FUN_00823dc0(&DAT_00e35120));}
+void Owner::bhkWorldM_GetViewerStrings(Array* array){bhkWorld_GetViewerStrings(array);array->Append(FUN_00847b50(DAT_010f3234));array->Append(first.Scaled().FUN_00823dc0(&DAT_00e3512c));array->Append(second.Scaled().FUN_00823dc0(&DAT_00e35120));}
 }
 }   // namespace f3m_00908f90
 
@@ -5007,15 +5007,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void bhkConvexShape_GetViewerStrings(NameArray*);
     void FUN_0091db80(NameArray*);
@@ -5024,7 +5024,7 @@ struct Object {
 // pdb params: apStrings
 void Object::FUN_0091db80(NameArray* names) {
     bhkConvexShape_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_010f3350);
+    void* value=FUN_00847b50(DAT_010f3350);
     names->Append(value);
 }
 }
@@ -5043,22 +5043,22 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void bhkAabbPhantom_GetViewerStrings(NameArray*);
     void bhkAvoidBox_GetViewerStrings(NameArray*);
 };
 void Object::bhkAvoidBox_GetViewerStrings(NameArray* names) {
     bhkAabbPhantom_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_010f332c);
+    void* value=FUN_00847b50(DAT_010f332c);
     names->Append(value);
 }
 }
@@ -5076,15 +5076,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void bhkShapePhantom_GetViewerStrings(NameArray*);
     void FUN_0090e750(NameArray*);
@@ -5093,7 +5093,7 @@ struct Object {
 // pdb params: apStrings
 void Object::FUN_0090e750(NameArray* names) {
     bhkShapePhantom_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_010f32a4);
+    void* value=FUN_00847b50(DAT_010f32a4);
     names->Append(value);
 }
 }
@@ -5154,15 +5154,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void bhkConvexShape_GetViewerStrings(NameArray*);
     void FUN_0090ed60(NameArray*);
@@ -5171,7 +5171,7 @@ struct Object {
 // pdb params: apStrings
 void Object::FUN_0090ed60(NameArray* names) {
     bhkConvexShape_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_010f32b0);
+    void* value=FUN_00847b50(DAT_010f32b0);
     names->Append(value);
 }
 }
@@ -5189,15 +5189,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void bhkShape_GetViewerStrings(NameArray*);
     void FUN_0090c3e0(NameArray*);
@@ -5206,7 +5206,7 @@ struct Object {
 // pdb params: apStrings
 void Object::FUN_0090c3e0(NameArray* names) {
     bhkShape_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_010f325c);
+    void* value=FUN_00847b50(DAT_010f325c);
     names->Append(value);
 }
 }
@@ -5413,15 +5413,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct String { char* data; unsigned short length,capacity; void* NiMatrix3_GetViewerString(const char*); };
 struct Object {
     unsigned int unk00;
@@ -5443,7 +5443,7 @@ struct Object {
 // pdb params: apStrings
 void Object::bhkBlendCollisionObjectAddRotation_AddViewerStrings(NameArray* names) {
     bhkBlendCollisionObject_AddViewerStrings(names);
-    void* handle=NiGetViewerString_3(DAT_010f3228);
+    void* handle=FUN_00847b50(DAT_010f3228);
     names->Append(handle);
     handle=value.NiMatrix3_GetViewerString(DAT_00e34a24);
     names->Append(handle);
@@ -6472,8 +6472,8 @@ struct NameArray {
     void* vtable;
     void** data;
     unsigned short capacity,count,liveCount,growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int index,void* const& value) {
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int index,void* const& value) {
         if(index>=count) {
             count=static_cast<unsigned short>(index+1);
             if(value) ++liveCount;
@@ -6484,8 +6484,8 @@ struct NameArray {
     }
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
 struct ShapeInfo {
@@ -6504,10 +6504,10 @@ struct MaterialName { const char* text; __forceinline operator const char*() con
 extern const MaterialName DAT_00f79fb0[32];
 extern const char* DAT_010f32dc;
 extern const char DAT_00e361ac[],DAT_00e361a4[],DAT_00e34128[],DAT_00e34120[],DAT_00e34114[];
-void* NiGetViewerString_3(const char*);
-void* NiGetViewerString_9(const char*,unsigned int);
-void* NiGetViewerString_7(const char*,const char*);
-void* NiGetViewerString(const char*,bool);
+void* FUN_00847b50(const char*);
+void* FUN_00847d80(const char*,unsigned int);
+void* FUN_00847e70(const char*,const char*);
+void* NiGetViewerString_3(const char*,bool);
 struct FilterValue {
     unsigned int value;
     void CFilter_GetViewerStrings(NameArray*);
@@ -6571,28 +6571,28 @@ __forceinline const Part& GetPart(const ListObject* object,unsigned int index) {
     return DAT_010f32e4;
 }
 __forceinline void DescribePart(const ListObject* object,NameArray* names,unsigned int index) {
-    names->Append(NiGetViewerString_9(DAT_00e361a4,index));
+    names->Append(FUN_00847d80(DAT_00e361a4,index));
     const Part& part=GetPart(object,index);
     unsigned int material=part.shape ? part.shape->material : 0;
-    names->Append(NiGetViewerString_7(DAT_00e34128,DAT_00f79fb0[material]));
+    names->Append(FUN_00847e70(DAT_00e34128,DAT_00f79fb0[material]));
     FilterValue filter={part.filterInfo};
     filter.CFilter_GetViewerStrings(names);
     bool stairs=false;
     if(part.shape) stairs=part.shape->stairs;
     bool platform=false;
     if(part.shape) platform=part.shape->platform;
-    names->Append(NiGetViewerString(DAT_00e34120,stairs));
-    names->Append(NiGetViewerString(DAT_00e34114,platform));
+    names->Append(NiGetViewerString_3(DAT_00e34120,stairs));
+    names->Append(NiGetViewerString_3(DAT_00e34114,platform));
 }
 // pdb: bhkPackedNiTriStripsShape::GetViewerStrings | bhkPackedNiTriStripsShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: apStrings
 void ListObject::bhkPackedNiTriStripsShape_GetViewerStrings(NameArray* names) {
     FUN_0096ad10(names);
-    void* handle=NiGetViewerString_3(DAT_010f32dc);
+    void* handle=FUN_00847b50(DAT_010f32dc);
     names->Append(handle);
     unsigned int front=GetPartCount(this);
     unsigned int total=front;
-    handle=NiGetViewerString_9(DAT_00e361ac,front);
+    handle=FUN_00847d80(DAT_00e361ac,front);
     names->Append(handle);
     unsigned int tail=0;
     if(front>5) {
@@ -6705,15 +6705,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Matrix3 { float m00,m01,m02,m10,m11,m12,m20,m21,m22; void* NiMatrix3_GetViewerString(const char*); };
 struct Point3 { float x,y,z; void* FUN_00823dc0(const char*); };
 struct Transform { Matrix3 rotation; Point3 translation; float scale; };
@@ -6727,7 +6727,7 @@ struct Object {
 // pdb params: apStrings
 void Object::bhkShapePhantom_GetViewerStrings(NameArray* names) {
     bhkPhantom_GetViewerStrings(names);
-    void* handle=NiGetViewerString_3(DAT_010f3274);
+    void* handle=FUN_00847b50(DAT_010f3274);
     names->Append(handle);
     Transform transform;
     bhkShapePhantom_GetTransform(&transform);
@@ -9281,7 +9281,7 @@ namespace f3m_0091bd20 {
 struct This91bbf0 {
     void* unk00;
     Link91bd20* link;
-    void hkConstraintCinfo_LoadBinary_2(Arg91bd20* arg0);
+    void hkConstraintCinfo_LoadBinary(Arg91bd20* arg0);
     void hkMalleableConstraintCinfo_LoadBinary(Arg91bd20* arg0);
 };
 
@@ -9289,7 +9289,7 @@ struct This91bbf0 {
 // pdb params: arStream
 void This91bbf0::hkMalleableConstraintCinfo_LoadBinary(Arg91bd20* arg0)
 {
-    hkConstraintCinfo_LoadBinary_2(arg0);
+    hkConstraintCinfo_LoadBinary(arg0);
 
     Link91bd20* link = this->link;
     RefObj91bd20* obj = (RefObj91bd20*)bhkConstraintManager_LoadBinary(arg0);
@@ -10007,15 +10007,15 @@ struct List {
     List* next;
     static void* operator new(unsigned int n) {return DAT_01090a78.MemoryManager_Allocate(n);}
     List(Obj_b5d270* obj) : head(obj), next(0) {}
-    ObjPtr_b5d270& NiPointer_OperatorAssign_4(const ObjPtr_b5d270& item) {return head=item;}
-    void BSSimpleList_AddHead(const ObjPtr_b5d270& item) {
+    ObjPtr_b5d270& NiPointer_OperatorAssign_9(const ObjPtr_b5d270& item) {return head=item;}
+    void BSSimpleList_AddHead_3(const ObjPtr_b5d270& item) {
         if (item.m_pObject) {
             if (head.m_pObject) {
                 List* node=new List(head.m_pObject);
                 node->next=next;
                 next=node;
             }
-            NiPointer_OperatorAssign_4(item);
+            NiPointer_OperatorAssign_9(item);
         }
     }
 };
@@ -10027,7 +10027,7 @@ struct Shell {
 // pdb: bhkEntityListener::AddEntity | bhkEntityListener.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: apEntity
 void Shell::FUN_0090a800(Obj_b5d270* obj) {
-    if (obj) list.BSSimpleList_AddHead(obj);
+    if (obj) list.BSSimpleList_AddHead_3(obj);
 }
 }
 
@@ -10346,8 +10346,8 @@ namespace f3m_00915b70 {
 struct C915Entry {int a,b,c;};
 struct C915Array {
     void* table;C915Entry* data;unsigned capacity;unsigned current;unsigned size;unsigned growth;
-    void NiTLargeArray_SetSize_2(unsigned);void NiTLargeArray_SetAt(unsigned,const C915Entry*);
-    __forceinline void Append(const C915Entry* entry) {unsigned index=current;if(index>=capacity)NiTLargeArray_SetSize_2(index+growth);NiTLargeArray_SetAt(index,entry);}
+    void NiTLargeArray_SetSize_5(unsigned);void NiTLargeArray_SetAt_5(unsigned,const C915Entry*);
+    __forceinline void Append(const C915Entry* entry) {unsigned index=current;if(index>=capacity)NiTLargeArray_SetSize_5(index+growth);NiTLargeArray_SetAt_5(index,entry);}
 };
 struct C915Owner {
     int unk00;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;
@@ -10360,7 +10360,7 @@ void C915Owner::bhkBlendController_CopyMembers(C915Owner* dest,void* map) {
     NiTimeController_CopyMembers(dest,map);
     dest->marker=marker;
     C915Array* array=&dest->entries;
-    array->NiTLargeArray_SetSize_2(entries.size);
+    array->NiTLargeArray_SetSize_5(entries.size);
     for(unsigned i=0;i<entries.size;++i) {
         array->Append(&entries.data[i]);
         dest->marker=0;
@@ -11250,13 +11250,13 @@ struct Entries915470 {
     unsigned int count;
     unsigned int unk10;
     unsigned int growBy;
-    void NiTLargeArray_SetSize_2(unsigned int);
-    void NiTLargeArray_SetAt(unsigned int, void*);
+    void NiTLargeArray_SetSize_5(unsigned int);
+    void NiTLargeArray_SetAt_5(unsigned int, void*);
     __forceinline void Append(void* value) {
         unsigned int index = count;
         if (index >= capacity)
-            NiTLargeArray_SetSize_2(growBy + index);
-        NiTLargeArray_SetAt(index, value);
+            NiTLargeArray_SetSize_5(growBy + index);
+        NiTLargeArray_SetAt_5(index, value);
     }
 };
 struct Owner915470 {
@@ -13646,7 +13646,7 @@ __forceinline void V4::setRotatedDir(const Quat& quat, const V4& direction)
 struct QsTransform { V4 m_translation; Quat m_rotation; };
 struct __declspec(align(16)) Tr {
     float m[4];
-    void hkVector4_setTransformedPos_2(const QsTransform* q, const float* s) throw();
+    void hkVector4_setTransformedPos_3(const QsTransform* q, const float* s) throw();
 };
 struct Owner {
     void FUN_00909560(Tr* tr, V4* dir, void* a4, void* a5) throw();
@@ -13656,7 +13656,7 @@ struct Owner {
 void Owner::hkDebugDisplay_displayRayModelSpace(const QsTransform* q, const float* s, const V4* dir, void* a4, void* a5) throw()
 {
     Tr tr;
-    tr.hkVector4_setTransformedPos_2(q, s);
+    tr.hkVector4_setTransformedPos_3(q, s);
     V4 rotated;
     rotated.setRotatedDir(q->m_rotation, *dir);
     FUN_00909560(&tr, &rotated, a4, a5);
@@ -14171,10 +14171,10 @@ struct Base { Base(); virtual ~Base(); int a,b,c,d; };
 struct L1:Base { L1():Base(){c=0; d=0; ++DAT_010f3174;} virtual ~L1(); };
 struct L2:L1 { L2():L1(){++DAT_010f3258;} virtual ~L2(); };
 struct L3:L2 { L3():L2(){++DAT_010f3264;} virtual ~L3(); };
-struct Obj:L3 { Obj(const Vec&,const Vec&,float); virtual ~Obj(); void bhkCapsuleShape_Init_2(align16*,align16*,float); };
+struct Obj:L3 { Obj(const Vec&,const Vec&,float); virtual ~Obj(); void bhkCapsuleShape_Init(align16*,align16*,float); };
 // pdb: bhkCapsuleShape::bhkCapsuleShape | bhkCapsuleShape.obj | fnv360_0721_beta, objrun, medium
 // pdb params: arVA, arVB, afRad
-Obj::Obj(const Vec& a,const Vec& b,float r) { align16 aa,bb; aa.x=a.x*DAT_00dbe7c0;aa.y=a.y*DAT_00dbe7c0;aa.z=a.z*DAT_00dbe7c0;bb.x=b.x*DAT_00dbe7c0;bb.y=b.y*DAT_00dbe7c0;bb.z=b.z*DAT_00dbe7c0;bhkCapsuleShape_Init_2(&aa,&bb,r*DAT_00dbe7c0); }
+Obj::Obj(const Vec& a,const Vec& b,float r) { align16 aa,bb; aa.x=a.x*DAT_00dbe7c0;aa.y=a.y*DAT_00dbe7c0;aa.z=a.z*DAT_00dbe7c0;bb.x=b.x*DAT_00dbe7c0;bb.y=b.y*DAT_00dbe7c0;bb.z=b.z*DAT_00dbe7c0;bhkCapsuleShape_Init(&aa,&bb,r*DAT_00dbe7c0); }
 }
 }   // namespace f3m_0091da10
 
@@ -15076,7 +15076,7 @@ struct S00ca5da0_Arr
     unsigned short m_usSize;
     unsigned short m_usESize;
     unsigned short m_usGrowBy;
-    __declspec(noalias) void NiTArray_SetSize(unsigned int size);
+    __declspec(noalias) void NiTArray_SetSize_4(unsigned int size);
     __forceinline S00ca5da0_Arr(unsigned int maxSize = 0, unsigned int growBy = 1)
     {
 
@@ -15117,7 +15117,7 @@ struct S00ca5da0_Arr
     __forceinline unsigned int SetAtGrow(unsigned int idx, const unsigned short& v)
     {
         if (idx >= m_usMaxSize)
-            NiTArray_SetSize(idx + m_usGrowBy);
+            NiTArray_SetSize_4(idx + m_usGrowBy);
         SetAt(idx, v);
         return idx;
     }
@@ -16318,11 +16318,11 @@ namespace f3m_00914680 {
 namespace f3m_00914680 {
 struct Array {
  unsigned table;void** data;unsigned short capacity,count,liveCount,growBy;
- void NiTArray_SetSize_4(unsigned);
- void NiTArray_SetAt_5(unsigned,void* const&);
- void Append(void* value){unsigned n=count;if(n>=capacity)NiTArray_SetSize_4(n+growBy);NiTArray_SetAt_5(n,value);}
+ void NiTArray_SetSize(unsigned);
+ void NiTArray_SetAt_4(unsigned,void* const&);
+ void Append(void* value){unsigned n=count;if(n>=capacity)NiTArray_SetSize(n+growBy);NiTArray_SetAt_4(n,value);}
 };
-void* __cdecl NiGetViewerString_3(const char*);
+void* __cdecl FUN_00847b50(const char*);
 struct Vector {float x,y,z;void* FUN_00823dc0();};
 struct Owner {
  void bhkConvexShape_GetViewerStrings(Array*);
@@ -16333,7 +16333,7 @@ struct Owner {
 // pdb params: apStrings
 void Owner::bhkBoxShape_GetViewerStrings(Array* array){
  bhkConvexShape_GetViewerStrings(array);
- array->Append(NiGetViewerString_3(DAT_010f32f0));
+ array->Append(FUN_00847b50(DAT_010f32f0));
  array->Append(bhkBoxShape_GetHalfExtents(DAT_00e36308).FUN_00823dc0());
 }
 }
@@ -16344,9 +16344,9 @@ extern const char DAT_00dfdc14[];
 namespace f3m_0091bfd0 {
 struct List522 {
     unsigned int unk00,unk04;unsigned short capacity,count,unk0c,grow;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void**);
-    void Append(void* text) { unsigned int index=count; if(index>=capacity) NiTArray_SetSize_4(index+grow); NiTArray_SetAt_5(index,&text); }
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void**);
+    void Append(void* text) { unsigned int index=count; if(index>=capacity) NiTArray_SetSize(index+grow); NiTArray_SetAt_4(index,&text); }
 };
 struct Node522 {virtual void slot00();virtual void slot04();virtual void slot08();virtual void slot0c();virtual unsigned int Type();};
 struct Payload522 {unsigned int unk00,unk04,unk08;Node522* node;unsigned int unk10,unk14,unk18;float value; Node522* GetNode() { if (this) return node; return 0; }};
@@ -17510,7 +17510,7 @@ struct Data {
 struct Loader {
     void* vtbl;
     Data* unk04;
-    void hkConstraintCinfo_LoadBinary(Stream* stream, Record* rec);
+    void hkConstraintCinfo_LoadBinary_2(Stream* stream, Record* rec);
     void hkLimitedHingeConstraintCinfo_LoadBinary(Stream* stream, Record* rec);
 };
 void Loader::hkLimitedHingeConstraintCinfo_LoadBinary(Stream* stream, Record* rec)
@@ -17518,7 +17518,7 @@ void Loader::hkLimitedHingeConstraintCinfo_LoadBinary(Stream* stream, Record* re
     Record local;
     if (!rec) {
         rec = &local;
-        hkConstraintCinfo_LoadBinary(stream, rec);
+        hkConstraintCinfo_LoadBinary_2(stream, rec);
     }
     Data* data = unk04;
     stream->GetReader()->Read(&rec->unk10, 16);
@@ -21971,8 +21971,8 @@ struct RefLoad {
 
 struct RefArrayLoad {
  void* unk00;RefLoad* entries;unsigned capacity,size,end,grow;
- void NiTLargeArray_SetSize(unsigned);void NiTLargeArray_SetAt_2(unsigned,RefLoad*);
- void Add(RefLoad& value){unsigned i=size;if(i>=capacity)NiTLargeArray_SetSize(i+grow);NiTLargeArray_SetAt_2(i,&value);}
+ void NiTLargeArray_SetSize_4(unsigned);void NiTLargeArray_SetAt_4(unsigned,RefLoad*);
+ void Add(RefLoad& value){unsigned i=size;if(i>=capacity)NiTLargeArray_SetSize_4(i+grow);NiTLargeArray_SetAt_4(i,&value);}
 };
 
 struct ResultLoad {unsigned type;float value;RefArrayLoad values;};
@@ -25386,9 +25386,9 @@ struct SimpleArray {
     void* data;
     unsigned size;
     unsigned capacity;
-    void BSSimpleArray_Destructor();
+    void BSSimpleArray_Destructor_90();
 };
-void SimpleArray::BSSimpleArray_Destructor() {
+void SimpleArray::BSSimpleArray_Destructor_90() {
     vtable = &DAT_00e3655c;
     if (data) {
         DAT_00e36564(data);

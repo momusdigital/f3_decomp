@@ -43,14 +43,14 @@ struct Task1939List : Task1939Base, Task1939Node
     Task1939Tile* scrollbar;
     const char* templateName;
     unsigned short count;
-    bool ListBox_IsEnabled_5();
-    Task1939Tile* ListBox_GetHighlightTarget_4(unsigned int action);
+    bool ListBox_IsEnabled_14();
+    Task1939Tile* ListBox_GetHighlightTarget_14(unsigned int action);
 };
 float __cdecl BSRoundToNearest(float value, float step);
 // @fnv 0x007214b0
 // pdb: ListBox<StartMenu::Option *>::GetHighlightTarget | StartMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-Task1939Tile* Task1939List::ListBox_GetHighlightTarget_4(unsigned int action)
+Task1939Tile* Task1939List::ListBox_GetHighlightTarget_14(unsigned int action)
 {
     Task1939Tile* result = 0;
     int delta = 0;
@@ -75,7 +75,7 @@ Task1939Tile* Task1939List::ListBox_GetHighlightTarget_4(unsigned int action)
                     : 0;
         break;
     }
-    if (ListBox_IsEnabled_5() && delta && count)
+    if (ListBox_IsEnabled_14() && delta && count)
     {
         int last = count - 1;
         int current;
@@ -162,13 +162,13 @@ struct FUN_00660dc0_cls {
     virtual void v3();
     virtual void v4();
     virtual Obj* v5(int, int);
-    bool ListBox_IsEnabled_2();
-    Obj* ListBox_GetHighlightTarget(int code);
+    bool ListBox_IsEnabled_11();
+    Obj* ListBox_GetHighlightTarget_11(int code);
 };
 
 // pdb: ListBox<BGSNote *>::GetHighlightTarget | MapMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-Obj* FUN_00660dc0_cls::ListBox_GetHighlightTarget(int code)
+Obj* FUN_00660dc0_cls::ListBox_GetHighlightTarget_11(int code)
 {
     Obj* found = 0;
     int v = 0;
@@ -192,7 +192,7 @@ Obj* FUN_00660dc0_cls::ListBox_GetHighlightTarget(int code)
         }
         break;
     }
-    if (ListBox_IsEnabled_2() && v != 0 && unk1c != 0) {
+    if (ListBox_IsEnabled_11() && v != 0 && unk1c != 0) {
         int last = unk1c - 1;
         int cur;
         if (unk10) {

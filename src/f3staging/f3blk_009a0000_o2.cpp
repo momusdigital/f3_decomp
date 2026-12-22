@@ -70,7 +70,7 @@ namespace f3m_009b6e20 {
 void __cdecl hkpBvTreeStreamAgent_createBvTreeShapeAgent();
 void __cdecl FUN_009b59a0();
 void __cdecl FUN_009b70d0();
-void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast();
+void __cdecl hkpSymmetricAgentLinearCast_staticLinearCast_2();
 void __cdecl hkpBvTreeStreamAgent_createShapeBvAgent();
 void __cdecl hkpBvTreeAgent_staticGetPenetrations_2();
 void __cdecl FUN_009ba1b0();
@@ -102,7 +102,7 @@ void __cdecl hkpBvTreeStreamAgent_registerAgent(CollisionDispatcher* dispatcher)
     af.m_createFunc = hkpBvTreeStreamAgent_createBvTreeShapeAgent;
     af.m_getPenetrationsFunc = FUN_009b59a0;
     af.m_getClosestPointsFunc = FUN_009b70d0;
-    af.m_linearCastFunc = hkpSymmetricAgentLinearCast_staticLinearCast;
+    af.m_linearCastFunc = hkpSymmetricAgentLinearCast_staticLinearCast_2;
     af.m_isFlipped = true;
     af.m_isPredictive = true;
     dispatcher->hkpCollisionDispatcher_registerCollisionAgent(af, 9, 1);
@@ -1129,7 +1129,7 @@ void* __cdecl hkpListAgent_createListBAgent(int a, int b, int c, int d) { f3m_00
 // @f3 0x009b6eb0
 namespace f3m_009b6eb0 {
 namespace task0798 {
-void hkpBvTreeStreamAgent_createBvTreeShapeAgent(); void FUN_009b59a0(); void FUN_009b70d0(); void hkpSymmetricAgentLinearCast_staticLinearCast();
+void hkpBvTreeStreamAgent_createBvTreeShapeAgent(); void FUN_009b59a0(); void FUN_009b70d0(); void hkpSymmetricAgentLinearCast_staticLinearCast_2();
 void hkpBvTreeStreamAgent_createShapeBvAgent(); void hkpBvTreeAgent_staticGetPenetrations_2(); void FUN_009ba1b0(); void hkpBvTreeAgent_staticLinearCast();
 struct AgentFunctions {
  void (*create)(); void (*getPenetrations)(); void (*getClosestPoints)(); void (*linearCast)();
@@ -1143,7 +1143,7 @@ void hkpBvTreeStreamAgent_registerMultiRayAgent(Registry* registry) {
  entry.create=hkpBvTreeStreamAgent_createBvTreeShapeAgent;
  entry.getPenetrations=FUN_009b59a0;
  entry.getClosestPoints=FUN_009b70d0;
- entry.linearCast=hkpSymmetricAgentLinearCast_staticLinearCast;
+ entry.linearCast=hkpSymmetricAgentLinearCast_staticLinearCast_2;
  entry.flipped=true;
  entry.predictive=true;
  registry->hkpCollisionDispatcher_registerCollisionAgent(&entry,9,23);
@@ -1165,7 +1165,7 @@ namespace Task0797 {
 void hkpBvTreeStreamAgent_dispatchBvTreeConvexList();
 void FUN_009b59a0();
 void FUN_009b70d0();
-void hkpSymmetricAgentLinearCast_staticLinearCast();
+void hkpSymmetricAgentLinearCast_staticLinearCast_2();
 void hkpBvTreeStreamAgent_dispatchConvexListBvTree();
 void hkpBvTreeAgent_staticGetPenetrations_2();
 void FUN_009ba1b0();
@@ -1184,7 +1184,7 @@ void hkpBvTreeStreamAgent_registerConvexListAgent(Registry* registry)
     conversionEntry.convert = hkpBvTreeStreamAgent_dispatchBvTreeConvexList;
     conversionEntry.create = FUN_009b59a0;
     conversionEntry.copy = FUN_009b70d0;
-    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast;
+    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_2;
     conversionEntry.enabled = true;
     conversionEntry.supported = true;
     registry->hkpCollisionDispatcher_registerCollisionAgent(&conversionEntry, 9, 21);
@@ -1221,9 +1221,9 @@ namespace f3m_009bbcc0 {
 namespace task0796 {
 void hkpHeightFieldAgent_staticGetPenetrations();
 void hkpHeightFieldAgent_createHeightFieldAAgent();
-void hkpSymmetricAgentLinearCast_staticGetPenetrations();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints();
-void hkpSymmetricAgentLinearCast_staticLinearCast_2();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_2();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_2();
+void hkpSymmetricAgentLinearCast_staticLinearCast_3();
 void hkpHeightFieldAgent_createHeightFieldBAgent();
 
 void hkpHeightFieldAgent_staticGetClosestPoints();
@@ -1248,9 +1248,9 @@ void hkpHeightFieldAgent_registerAgent(Registry* registry)
 {
     Conversion conversionEntry;
     conversionEntry.convert = hkpHeightFieldAgent_createHeightFieldAAgent;
-    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations;
-    conversionEntry.copy = hkpSymmetricAgentLinearCast_staticGetClosestPoints;
-    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_2;
+    conversionEntry.create = hkpSymmetricAgentLinearCast_staticGetPenetrations_2;
+    conversionEntry.copy = hkpSymmetricAgentLinearCast_staticGetClosestPoints_2;
+    conversionEntry.destroy = hkpSymmetricAgentLinearCast_staticLinearCast_3;
     conversionEntry.enabled = true;
     conversionEntry.supported = true;
     registry->hkpCollisionDispatcher_registerCollisionAgent(&conversionEntry, 24, 25);
@@ -1411,7 +1411,7 @@ FUN_009b08a0::FUN_009b08a0(unsigned int a1,unsigned int a2,unsigned int a3,unsig
 namespace f3m_009b5b80 {
 namespace collision_agent_registration_009b5b80 {
 void FUN_009b59a0();
-void hkpSymmetricAgentLinearCast_staticLinearCast_3();
+void FUN_009b59e0();
 void hkpBvTreeStreamAgent_createShapeBvAgent();
 void hkpBvTreeStreamAgent_createBvTreeShapeAgent();
 void FUN_009b70d0();
@@ -1435,7 +1435,7 @@ void hkpMoppBvTreeStreamAgent_registerAgent(Dispatcher* dispatcher) {
     functions.create=hkpBvTreeStreamAgent_createBvTreeShapeAgent;
     functions.penetrations=FUN_009b59a0;
     functions.closestPoints=FUN_009b70d0;
-    functions.linearCast=hkpSymmetricAgentLinearCast_staticLinearCast_3;
+    functions.linearCast=FUN_009b59e0;
     functions.flipped=true;functions.predictive=true;
     dispatcher->hkpCollisionDispatcher_registerCollisionAgent(functions,11,1);
     functions.create=hkpBvTreeStreamAgent_createShapeBvAgent;
@@ -1463,9 +1463,9 @@ void hkpConvexListAgent_staticLinearCast();
 void hkpConvexListAgent_createConvexListConvexAgent();
 void hkpConvexListAgent_createConvexConvexListAgent();
 void hkpConvexListAgent_createConvexListConvexListAgent();
-void hkpSymmetricAgentLinearCast_staticGetPenetrations_2();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints_2();
-void hkpSymmetricAgentLinearCast_staticLinearCast_4();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_4();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_3();
+void hkpSymmetricAgentLinearCast_staticLinearCast_5();
 struct AgentFunctions {
     void (*create)();
     void (*penetrations)();
@@ -1479,9 +1479,9 @@ struct Dispatcher { void hkpCollisionDispatcher_registerCollisionAgent(const Age
 void hkpConvexListAgent_registerAgent(Dispatcher* dispatcher) {
     AgentFunctions functions;
     functions.create=hkpConvexListAgent_createConvexListConvexAgent;
-    functions.penetrations=hkpSymmetricAgentLinearCast_staticGetPenetrations_2;
-    functions.closestPoints=hkpSymmetricAgentLinearCast_staticGetClosestPoints_2;
-    functions.linearCast=hkpSymmetricAgentLinearCast_staticLinearCast_4;
+    functions.penetrations=hkpSymmetricAgentLinearCast_staticGetPenetrations_4;
+    functions.closestPoints=hkpSymmetricAgentLinearCast_staticGetClosestPoints_3;
+    functions.linearCast=hkpSymmetricAgentLinearCast_staticLinearCast_5;
     functions.flipped=true;functions.predictive=true;
     dispatcher->hkpCollisionDispatcher_registerCollisionAgent(functions,21,1);
     functions.create=hkpConvexListAgent_createConvexConvexListAgent;
@@ -3229,7 +3229,7 @@ struct Member {unsigned unk00;void* type;Node* FUN_0093d890();};
 struct Node {Node* hkClass_getParent_2();int FUN_009b06a0();Member* FUN_009b06b0(int);};
 struct Map {unsigned hkMapBase_getWithDefault(Node*,unsigned);void hkMapBase_insert(Node*,unsigned);};
 struct Meta {unsigned unk00,unk04,unk08,unk0c;unsigned short unk10,offset;};
-struct Registry {Meta* hkClass_getMemberByName(const char*);};
+struct Registry {Meta* hkClass_getMemberByName_2(const char*);};
 extern Registry DAT_0116c25c;
 extern const char DAT_00e73dc8[],DAT_00e3c0f0[];
 // pdb: `anonymous namespace'::updateClassVersion1Inplace | hkClassUpdate.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
@@ -3237,14 +3237,14 @@ void updateClassVersion1Inplace(Node* node,Map* visited){
  unsigned flags=visited->hkMapBase_getWithDefault(node,0);
  if(!(flags&1)){
   visited->hkMapBase_insert(node,flags|1);
-  unsigned offset=DAT_0116c25c.hkClass_getMemberByName(DAT_00e73dc8)->offset;
+  unsigned offset=DAT_0116c25c.hkClass_getMemberByName_2(DAT_00e73dc8)->offset;
   Node* ancestor=node;
   while(ancestor->hkClass_getParent_2()){
    *reinterpret_cast<int*>(reinterpret_cast<char*>(ancestor)+offset)=0;
    ancestor=ancestor->hkClass_getParent_2();
   }
   if(*reinterpret_cast<unsigned char*>(reinterpret_cast<char*>(ancestor)+offset)){
-   unsigned countOffset=DAT_0116c25c.hkClass_getMemberByName(DAT_00e3c0f0)->offset;
+   unsigned countOffset=DAT_0116c25c.hkClass_getMemberByName_2(DAT_00e3c0f0)->offset;
    ++*reinterpret_cast<int*>(reinterpret_cast<char*>(ancestor)+countOffset);
   }
   *reinterpret_cast<int*>(reinterpret_cast<char*>(ancestor)+offset)=0;
@@ -4387,10 +4387,10 @@ namespace f3m_009a90b0 {
 namespace Init9a90b0 {
 struct Item {int unk00;unsigned short managed,refs;};struct Allocator {virtual void* allocate(int,unsigned,int);};
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);extern unsigned long DAT_010f3170;extern char DAT_00e7e028;
-struct Object {void* volatile vtable;unsigned short unk04,refs;Item* item;void* data;int count;unsigned capacity;volatile bool flag;Object* hkBufferedStreamWriter_Constructor(Item*,unsigned);};
+struct Object {void* volatile vtable;unsigned short unk04,refs;Item* item;void* data;int count;unsigned capacity;volatile bool flag;Object* hkBufferedStreamWriter_Constructor_2(Item*,unsigned);};
 // pdb: hkBufferedStreamWriter::hkBufferedStreamWriter | hkBufferedStreamWriter.obj | fnv360_0822_retail, call_gap, high
 // pdb params: s, bufSize
-Object* Object::hkBufferedStreamWriter_Constructor(Item* value,unsigned size){refs=1;item=value;vtable=&DAT_00e7e028;flag=true;Item* current=*reinterpret_cast<Item* volatile*>(&item);if(current&&current->managed)++current->refs;Allocator* allocator=(Allocator*)DAT_00d9b080(DAT_010f3170);data=allocator->allocate(0x40,size,0x1a);capacity=size;count=0;return this;}
+Object* Object::hkBufferedStreamWriter_Constructor_2(Item* value,unsigned size){refs=1;item=value;vtable=&DAT_00e7e028;flag=true;Item* current=*reinterpret_cast<Item* volatile*>(&item);if(current&&current->managed)++current->refs;Allocator* allocator=(Allocator*)DAT_00d9b080(DAT_010f3170);data=allocator->allocate(0x40,size,0x1a);capacity=size;count=0;return this;}
 }
 
 
@@ -4853,7 +4853,7 @@ struct StreamObj {
     void hkOArchive_write8(int a);
     void hkOArchive_writeArrayGeneric_2(const void* data, unsigned int size, unsigned int count);
     void hkOArchive_writeRaw(const void* data, unsigned int size);
-    StreamObj* hkClass_getMemberByName(int v);
+    StreamObj* hkClass_getMemberByName_2(int v);
     void* FUN_00d46d40();
 };
 struct DescriptorList {
@@ -4871,7 +4871,7 @@ struct Host {
     int f04; int f08;
     unsigned char f0c; unsigned char f0d; unsigned char f0e; unsigned char f0f;
     int f10;
-    StreamObj* hkClass_getMemberByName(int v);
+    StreamObj* hkClass_getMemberByName_2(int v);
     void hkObjectCopier_writeZero(StreamObj* a, Item* it);
     int hkObjectCopier_saveBody(StreamObj* p0, StreamObj* p1, StreamObj* p2, DescriptorList* p3);
 };
@@ -4977,7 +4977,7 @@ int Host::hkObjectCopier_saveBody(StreamObj* apSourceStream, StreamObj* apLookup
             }
         }
         {
-            Item* nb = (Item*)apLookupStream->hkClass_getMemberByName(pItem->getName());
+            Item* nb = (Item*)apLookupStream->hkClass_getMemberByName_2(pItem->getName());
             if (nb && (nb->type == pItem->type && (nb->f0d == pItem->f0d || nb->type == 0x18))) {
             const char* iSourceOffset = (const char*)AddOffset(apSourceStream,nb->f12);
             switch (pItem->type - 1) {

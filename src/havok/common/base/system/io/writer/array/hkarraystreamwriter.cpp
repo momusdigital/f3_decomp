@@ -553,7 +553,7 @@ struct V46a50Elem
 struct V46a50Owner
 {
     void doElem(V46a50Elem* e, int n);
-    void InitHkClass_hkbRigidBodyRagdollControlsModifier_2(struct V46a50List* l);
+    void InitHkClass_hkbRigidBodyRagdollControlsModifier_13(struct V46a50List* l);
 };
 struct V46a50List
 {

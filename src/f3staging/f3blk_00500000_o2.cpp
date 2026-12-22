@@ -374,7 +374,7 @@ virtual void v32();
 virtual void v33();
 virtual void v34();
 };
-struct WorldMap { int unk00; unsigned int count; void** buckets; void NiTMapBase_GetNext_2(void*&,unsigned int&,Child*&); void* first() { for(unsigned int i=0; i<count; ++i) if(buckets[i]) return buckets[i]; return 0; } };
+struct WorldMap { int unk00; unsigned int count; void** buckets; void NiTMapBase_GetNext_7(void*&,unsigned int&,Child*&); void* first() { for(unsigned int i=0; i<count; ++i) if(buckets[i]) return buckets[i]; return 0; } };
 struct WorldLink { void ImpactSwap_InitItem(TESWorldSpace*); };
 struct Heap501730 { void* MemoryManager_Allocate(unsigned int); }; extern Heap501730 DAT_01090a78;
 struct FUN_006155c0 {
@@ -469,7 +469,7 @@ unk9c=resolved;}}
 if (!resolved) { if (TESForm_GetFormEditorIDLength()) FUN_00887da0("MASTERFILE: Unable to find landscape world (%08X) on owner worldspace \"%s\".",(unsigned int)value,GetName()); else FUN_00887da0("MASTERFILE: Unable to find landscape world (%08X) on owner worldspace (%08X).",(unsigned int)value,GetFormID()); }
 unk70=resolved;if (!resolved) *reinterpret_cast<unsigned short*>((char*)&unk4c+2) = 0;}}
 if(unk48) unk48->ImpactSwap_InitItem(this); TESForm_SetInitialized(1); }
-void* pos=unk30->first(); while(pos) {value=0; unsigned int key; unk30->NiTMapBase_GetNext_2(pos,key,value); if(value) value->v34();} if(unk34) unk34->v34(); unk3c=new FUN_006155c0(this); }
+void* pos=unk30->first(); while(pos) {value=0; unsigned int key; unk30->NiTMapBase_GetNext_7(pos,key,value); if(value) value->v34();} if(unk34) unk34->v34(); unk3c=new FUN_006155c0(this); }
 
 // @f3 0x0050cf30
 namespace f3m_0050cf30 {
@@ -977,14 +977,14 @@ void* WorldSpace1339::FUN_00501cc0(){WorldSpace1339* node=this;while(node->Paren
 namespace f3m_00501e90 {
 // pdb: TESWorldSpace::ReleaseCell | TESWorldSpace.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apCell
-struct Cell1344{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4(int);virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual const char* Name();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned char flags24;unsigned char unk25,unk26,unk27;int TESObjectCELL_GetDataX();int TESObjectCELL_GetDataY();bool TESObjectREFR_GetPersistFlagValue();void TESObjectCELL_SetWorldSpace(void*);void TESObjectCELL_AddReference(void*,int);};struct Map1344{void* vtable;unsigned int count04;void** buckets08;bool FUN_00bea7b0(unsigned int,Cell1344**);void NiTMapBase_SetAt_4(unsigned int,Cell1344*);void FUN_00899cf0(unsigned int);void NiTMapBase_GetNext_2(void*&,unsigned int&,Cell1344*&);void FUN_006bd950();void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1344{unsigned int unk00,unk04,flags08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1344* map30;Cell1344* cell34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;Map1344* map68;void FUN_00501e90(Cell1344*);};void World1344::FUN_00501e90(Cell1344* cell){if(cell && !(cell->flags24&1)){unsigned short y=(unsigned short)cell->TESObjectCELL_GetDataY();short x=(short)cell->TESObjectCELL_GetDataX();unsigned int key=(x<<16)|y;Cell1344* previous;if(map30->FUN_00bea7b0(key,&previous) && cell==previous){map30->FUN_00899cf0(key);cell->TESObjectCELL_SetWorldSpace(0);}}}
+struct Cell1344{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4(int);virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual const char* Name();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned char flags24;unsigned char unk25,unk26,unk27;int TESObjectCELL_GetDataX();int TESObjectCELL_GetDataY();bool TESObjectREFR_GetPersistFlagValue();void TESObjectCELL_SetWorldSpace(void*);void TESObjectCELL_AddReference(void*,int);};struct Map1344{void* vtable;unsigned int count04;void** buckets08;bool FUN_00bea7b0(unsigned int,Cell1344**);void NiTMapBase_SetAt_11(unsigned int,Cell1344*);void FUN_00899cf0(unsigned int);void NiTMapBase_GetNext_7(void*&,unsigned int&,Cell1344*&);void FUN_006bd950();void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1344{unsigned int unk00,unk04,flags08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1344* map30;Cell1344* cell34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;Map1344* map68;void FUN_00501e90(Cell1344*);};void World1344::FUN_00501e90(Cell1344* cell){if(cell && !(cell->flags24&1)){unsigned short y=(unsigned short)cell->TESObjectCELL_GetDataY();short x=(short)cell->TESObjectCELL_GetDataX();unsigned int key=(x<<16)|y;Cell1344* previous;if(map30->FUN_00bea7b0(key,&previous) && cell==previous){map30->FUN_00899cf0(key);cell->TESObjectCELL_SetWorldSpace(0);}}}
 }   // namespace f3m_00501e90
 
 // @f3 0x00501fe0
 namespace f3m_00501fe0 {
 // pdb: TESWorldSpace::AddPersistentRef | TESWorldSpace.obj | fnv360_0822_retail, call_dedup, low, conflict (skyrim: TESWorldSpace::AddMapMarkersToList)
 // pdb params: apRef
-struct Reference1347{unsigned int unk00,unk04,flags08;};struct Cell1347{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4(int);virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual const char* Name();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned char flags24;unsigned char unk25,unk26,unk27;int TESObjectCELL_GetDataX();int TESObjectCELL_GetDataY();bool TESObjectREFR_GetPersistFlagValue();void TESObjectCELL_SetWorldSpace(void*);void TESObjectCELL_AddReference(void*,int);};struct Map1347{void* vtable;unsigned int count04;void** buckets08;bool FUN_00bea7b0(unsigned int,Cell1347**);void NiTMapBase_SetAt_4(unsigned int,Cell1347*);void FUN_00899cf0(unsigned int);void NiTMapBase_GetNext_2(void*&,unsigned int&,Cell1347*&);void FUN_006bd950();void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1347{unsigned int unk00,unk04,flags08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1347* map30;Cell1347* cell34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;Map1347* map68;Cell1347* TESWorldSpace_CreatePersistentCell();void FUN_00501fe0(Reference1347*);};void World1347::FUN_00501fe0(Reference1347* reference){if(reference){unsigned char state=(unsigned char)(reference->flags08>>14);state&=1;if(!state){Cell1347* cell=TESWorldSpace_CreatePersistentCell();cell->TESObjectCELL_AddReference(reference,0);}}}
+struct Reference1347{unsigned int unk00,unk04,flags08;};struct Cell1347{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4(int);virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual const char* Name();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned char flags24;unsigned char unk25,unk26,unk27;int TESObjectCELL_GetDataX();int TESObjectCELL_GetDataY();bool TESObjectREFR_GetPersistFlagValue();void TESObjectCELL_SetWorldSpace(void*);void TESObjectCELL_AddReference(void*,int);};struct Map1347{void* vtable;unsigned int count04;void** buckets08;bool FUN_00bea7b0(unsigned int,Cell1347**);void NiTMapBase_SetAt_11(unsigned int,Cell1347*);void FUN_00899cf0(unsigned int);void NiTMapBase_GetNext_7(void*&,unsigned int&,Cell1347*&);void FUN_006bd950();void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1347{unsigned int unk00,unk04,flags08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1347* map30;Cell1347* cell34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;Map1347* map68;Cell1347* TESWorldSpace_CreatePersistentCell();void FUN_00501fe0(Reference1347*);};void World1347::FUN_00501fe0(Reference1347* reference){if(reference){unsigned char state=(unsigned char)(reference->flags08>>14);state&=1;if(!state){Cell1347* cell=TESWorldSpace_CreatePersistentCell();cell->TESObjectCELL_AddReference(reference,0);}}}
 }   // namespace f3m_00501fe0
 
 // @f3 0x005028b0
@@ -1075,7 +1075,7 @@ struct Source1352{Source1352* TESFile_GetThreadSafeParent();};struct Map1352{boo
 // @f3 0x005029f0
 namespace f3m_005029f0 {
 // pdb: TESWorldSpace::FreeOffsetData | TESWorldSpace.obj | fnv360_0721_beta, objrun, low
-struct Heap1354{void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};struct Bounds1354{void* data00;float minX04,minY08,maxX0C,maxY10;void* data14;};struct Source1354{Source1354* TESFile_GetThreadSafeParent();};struct Map1354{void* vtable;unsigned int count04;void** buckets08;unsigned int items0C;bool FUN_00bea7b0(Source1354*,Bounds1354**);void NiTMapBase_SetAt_4(Source1354*,Bounds1354*);void NiTMapBase_GetNext_2(void*&,unsigned int&,Bounds1354*&);void FUN_006bd950();void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1354{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;unsigned int unk30;unsigned int unk34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;unsigned int unk68;unsigned int unk6C;unsigned int unk70;unsigned int unk74;unsigned int unk78;unsigned int unk7C;unsigned int unk80;unsigned int unk84;unsigned int unk88;unsigned int unk8C;unsigned int unk90;unsigned int unk94;unsigned int unk98;unsigned int unk9C;unsigned int unkA0;unsigned int unkA4;unsigned int unkA8;unsigned int unkAC;Map1354 mapB0;void FUN_005029f0();};void World1354::FUN_005029f0(){{void* position=mapB0.First();while(position){Bounds1354* record=0;unsigned int key;mapB0.NiTMapBase_GetNext_2(position,key,record);Bounds1354* current=*reinterpret_cast<Bounds1354* volatile*>(&record);reinterpret_cast<Heap1354&>(DAT_01090a78).MemoryManager_Deallocate(current->data00);reinterpret_cast<Heap1354&>(DAT_01090a78).MemoryManager_Deallocate(current);}}mapB0.FUN_006bd950();}
+struct Heap1354{void* MemoryManager_Allocate(unsigned int);void MemoryManager_Deallocate(void*);};struct Bounds1354{void* data00;float minX04,minY08,maxX0C,maxY10;void* data14;};struct Source1354{Source1354* TESFile_GetThreadSafeParent();};struct Map1354{void* vtable;unsigned int count04;void** buckets08;unsigned int items0C;bool FUN_00bea7b0(Source1354*,Bounds1354**);void NiTMapBase_SetAt_11(Source1354*,Bounds1354*);void NiTMapBase_GetNext_7(void*&,unsigned int&,Bounds1354*&);void FUN_006bd950();void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1354{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;unsigned int unk30;unsigned int unk34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;unsigned int unk68;unsigned int unk6C;unsigned int unk70;unsigned int unk74;unsigned int unk78;unsigned int unk7C;unsigned int unk80;unsigned int unk84;unsigned int unk88;unsigned int unk8C;unsigned int unk90;unsigned int unk94;unsigned int unk98;unsigned int unk9C;unsigned int unkA0;unsigned int unkA4;unsigned int unkA8;unsigned int unkAC;Map1354 mapB0;void FUN_005029f0();};void World1354::FUN_005029f0(){{void* position=mapB0.First();while(position){Bounds1354* record=0;unsigned int key;mapB0.NiTMapBase_GetNext_7(position,key,record);Bounds1354* current=*reinterpret_cast<Bounds1354* volatile*>(&record);reinterpret_cast<Heap1354&>(DAT_01090a78).MemoryManager_Deallocate(current->data00);reinterpret_cast<Heap1354&>(DAT_01090a78).MemoryManager_Deallocate(current);}}mapB0.FUN_006bd950();}
 }   // namespace f3m_005029f0
 
 // @f3 0x00503ba0
@@ -1095,7 +1095,7 @@ namespace G1359{extern unsigned char DAT_00f4aa54;}struct Source1359{unsigned in
 // name: medium confidence, the symbol link and a separate reading agree
 namespace f3m_00501f00 {
 // pdb: TESWorldSpace::ClearCellMap | TESWorldSpace.obj | fnv360_0721_beta, objrun, low
-struct Cell1345{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4(int);virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual const char* Name();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned char flags24;unsigned char unk25,unk26,unk27;int TESObjectCELL_GetDataX();int TESObjectCELL_GetDataY();bool TESObjectREFR_GetPersistFlagValue();void TESObjectCELL_SetWorldSpace(void*);void TESObjectCELL_AddReference(void*,int);};struct Map1345{void* vtable;unsigned int count04;void** buckets08;bool FUN_00bea7b0(unsigned int,Cell1345**);void NiTMapBase_SetAt_4(unsigned int,Cell1345*);void FUN_00899cf0(unsigned int);void NiTMapBase_GetNext_2(void*&,unsigned int&,Cell1345*&);void FUN_006bd950();void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1345{unsigned int unk00,unk04,flags08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1345* map30;Cell1345* cell34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;Map1345* map68;void TESWorldSpace_ClearCellMap();};void World1345::TESWorldSpace_ClearCellMap(){unsigned char state=(unsigned char)(flags08>>14);state&=1;if(!state){void* position=map30->First();while(position){Cell1345* cell=0;unsigned int key;map30->NiTMapBase_GetNext_2(position,key,cell);if(cell)cell->v4(1);}}map30->FUN_006bd950();}
+struct Cell1345{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4(int);virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual const char* Name();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned char flags24;unsigned char unk25,unk26,unk27;int TESObjectCELL_GetDataX();int TESObjectCELL_GetDataY();bool TESObjectREFR_GetPersistFlagValue();void TESObjectCELL_SetWorldSpace(void*);void TESObjectCELL_AddReference(void*,int);};struct Map1345{void* vtable;unsigned int count04;void** buckets08;bool FUN_00bea7b0(unsigned int,Cell1345**);void NiTMapBase_SetAt_11(unsigned int,Cell1345*);void FUN_00899cf0(unsigned int);void NiTMapBase_GetNext_7(void*&,unsigned int&,Cell1345*&);void FUN_006bd950();void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1345{unsigned int unk00,unk04,flags08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1345* map30;Cell1345* cell34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;Map1345* map68;void TESWorldSpace_ClearCellMap();};void World1345::TESWorldSpace_ClearCellMap(){unsigned char state=(unsigned char)(flags08>>14);state&=1;if(!state){void* position=map30->First();while(position){Cell1345* cell=0;unsigned int key;map30->NiTMapBase_GetNext_7(position,key,cell);if(cell)cell->v4(1);}}map30->FUN_006bd950();}
 }   // namespace f3m_00501f00
 
 // @f3 0x00505ff0
@@ -1115,7 +1115,7 @@ class BGSAcousticSpace:public TESForm{public:unsigned int unk10;unsigned int unk
 namespace f3m_005021e0 {
 // pdb: TESWorldSpace::GetCellByEditorID | TESWorldSpace.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apEditorID
-struct Heap1350{void* MemoryManager_Allocate(unsigned int);};int __cdecl FUN_00c009eb(const char*,const char*);struct Cell1350{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual const char* Name();};struct Node1350{void* item;Node1350* next;bool Empty()const{return !next&&!item;}Node1350():item(0),next(0){}static void* operator new(unsigned int size){return reinterpret_cast<Heap1350&>(DAT_01090a78).MemoryManager_Allocate(size);}};struct Map1350{void* vtable;unsigned int count04;void** buckets08;unsigned int items0C;bool FUN_00bea7b0(unsigned int,Node1350**);void NiTMapBase_GetNext_2(void*&,unsigned int&,Cell1350*&);void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1350{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1350* map30;Cell1350* TESWorldSpace_GetCellByEditorID(const char*);};Cell1350* World1350::TESWorldSpace_GetCellByEditorID(const char* name){Cell1350* result=0;if(name){void* position=map30->First();while(position && !result){Cell1350* cell=0;unsigned int key;map30->NiTMapBase_GetNext_2(position,key,cell);Cell1350* current=*reinterpret_cast<Cell1350* volatile*>(&cell);if(current){const char* cellName=current->Name();if(!FUN_00c009eb(cellName,*reinterpret_cast<const char* volatile*>(&name)))result=current;}}}return result;}
+struct Heap1350{void* MemoryManager_Allocate(unsigned int);};int __cdecl FUN_00c009eb(const char*,const char*);struct Cell1350{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4();virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual const char* Name();};struct Node1350{void* item;Node1350* next;bool Empty()const{return !next&&!item;}Node1350():item(0),next(0){}static void* operator new(unsigned int size){return reinterpret_cast<Heap1350&>(DAT_01090a78).MemoryManager_Allocate(size);}};struct Map1350{void* vtable;unsigned int count04;void** buckets08;unsigned int items0C;bool FUN_00bea7b0(unsigned int,Node1350**);void NiTMapBase_GetNext_7(void*&,unsigned int&,Cell1350*&);void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1350{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1350* map30;Cell1350* TESWorldSpace_GetCellByEditorID(const char*);};Cell1350* World1350::TESWorldSpace_GetCellByEditorID(const char* name){Cell1350* result=0;if(name){void* position=map30->First();while(position && !result){Cell1350* cell=0;unsigned int key;map30->NiTMapBase_GetNext_7(position,key,cell);Cell1350* current=*reinterpret_cast<Cell1350* volatile*>(&cell);if(current){const char* cellName=current->Name();if(!FUN_00c009eb(cellName,*reinterpret_cast<const char* volatile*>(&name)))result=current;}}}return result;}
 }   // namespace f3m_005021e0
 
 // @f3 0x005062c0
@@ -1180,10 +1180,10 @@ struct Component1377{unsigned int unk00,unk04;bool TESCondition_Compare(const Co
 
 // @f3 0x0051db50
 namespace f3m_0051db50 {
-extern int __cdecl ScriptCompiler_MessageBoxCompile_3(int a1, int a2, int a3, int a4, int a5, int a6);
+extern int __cdecl ScriptCompiler_MessageBoxCompile_2(int a1, int a2, int a3, int a4, int a5, int a6);
 // pdb: ScriptCompiler::MessageBoxCompile | TESScriptCompiler.obj | fnv360_0822_retail, objrun, medium
 // pdb params: asParamCount, apParameters, apScriptLine, apCompileData
-int __cdecl ScriptCompiler_MessageBoxCompile_2(int a1, int a2, int a3, int a4) { return ScriptCompiler_MessageBoxCompile_3(a1, a2, a3, a4, 1, 0); }
+int __cdecl ScriptCompiler_MessageBoxCompile_3(int a1, int a2, int a3, int a4) { return ScriptCompiler_MessageBoxCompile_2(a1, a2, a3, a4, 1, 0); }
 }   // namespace f3m_0051db50
 
 // @f3 0x00508dc0
@@ -2046,10 +2046,10 @@ bool Script_GetIdleDoneOnceConditionFunction(Owner512950* object,void* a,void* b
 // @f3 0x00508b90
 namespace f3m_00508b90 {
 struct Entry8B90 { int unk00; int unk04; int unk08; int value; };
-extern void __cdecl TESForm_AddChunkArray(unsigned, int*, int);
+extern void __cdecl TESForm_AddChunkArray_2(unsigned, int*, int);
 struct Obj8B90 { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; Entry8B90* entries[21]; void TESForm_StartForm(); void TESForm_CloseForm(); void BGSDefaultObjectManager_Save(); };
 // pdb: BGSDefaultObjectManager::Save | BGSDefaultObjectManager.obj | fnv360_0822_retail, vtable, medium
-void Obj8B90::BGSDefaultObjectManager_Save() { int values[21]; TESForm_StartForm(); for(int i=0;i<21;++i) { if(entries[i]) values[i]=entries[i]->value; else values[i]=0; } TESForm_AddChunkArray('ATAD',values,21); TESForm_CloseForm(); }
+void Obj8B90::BGSDefaultObjectManager_Save() { int values[21]; TESForm_StartForm(); for(int i=0;i<21;++i) { if(entries[i]) values[i]=entries[i]->value; else values[i]=0; } TESForm_AddChunkArray_2('ATAD',values,21); TESForm_CloseForm(); }
 }   // namespace f3m_00508b90
 
 // @f3 0x00507a70
@@ -2190,9 +2190,9 @@ const char* Owner1451::FUN_00515fc0(unsigned int unused1,unsigned int unused2)
 namespace f3m_0050d130 {
 namespace match50d130 {
 void FUN_0089ec10(void*,unsigned);
-struct Object50d130 {void FUN_0050cfe0();Object50d130* BGSTextureSet_ScalarDeletingDestructor(unsigned);};
+struct Object50d130 {void FUN_0050cfe0();Object50d130* BGSTextureSet_ScalarDeletingDestructor_2(unsigned);};
 // pdb: BGSTextureSet::`scalar deleting destructor' | BGSTextureSet.obj | fnv360_0822_retail, vtable, high
-Object50d130* Object50d130::BGSTextureSet_ScalarDeletingDestructor(unsigned flags) {
+Object50d130* Object50d130::BGSTextureSet_ScalarDeletingDestructor_2(unsigned flags) {
  FUN_0050cfe0();
  if(flags&1) FUN_0089ec10(this,0xa0);
  return this;
@@ -3802,7 +3802,7 @@ struct VTable5074f0 {
 };
 struct Item5074f0 {VTable5074f0* vtable;int unk04;unsigned flags;bool Disabled(){return (flags>>3)&1;}bool BGSCameraPath_InitParents();};
 struct Array5074f0 {int unk00;Item5074f0** data;unsigned short capacity,length,count,grow;
- void NiTArray_SetAt_5(unsigned,Item5074f0**);void NiTArray_Compact();
+ void NiTArray_SetAt_4(unsigned,Item5074f0**);void NiTArray_Compact_2();
  void Clear(unsigned i){if(i>=length) length=(unsigned short)(i+1);else if(data[i])--count;data[i]=0;}
 };
 struct Owner5074f0 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;Array5074f0 array;void FUN_005074f0();};
@@ -3810,10 +3810,10 @@ void Owner5074f0::FUN_005074f0() {
  unsigned count=array.length;
  for(unsigned i=0;i<count;++i) {
   Item5074f0* item=array.data[i];
-  if(item && !item->Disabled()) {item->vtable->update(item);if(item->BGSCameraPath_InitParents()) {Item5074f0* removed=0;array.NiTArray_SetAt_5(i,&removed);}}
+  if(item && !item->Disabled()) {item->vtable->update(item);if(item->BGSCameraPath_InitParents()) {Item5074f0* removed=0;array.NiTArray_SetAt_4(i,&removed);}}
   else array.Clear(i);
  }
- array.NiTArray_Compact();
+ array.NiTArray_Compact_2();
 }
 }
 }   // namespace f3m_005074f0
@@ -5220,8 +5220,8 @@ struct Array {
     unsigned short count;   // +0xa
     unsigned short unk0c;   // +0xc
     unsigned short growBy;  // +0xe
-    void NiTArray_SetSize_4(unsigned int size);
-    void NiTArray_SetAt_5(unsigned int index, void** value);
+    void NiTArray_SetSize(unsigned int size);
+    void NiTArray_SetAt_4(unsigned int index, void** value);
 };
 
 struct Owner {
@@ -5237,8 +5237,8 @@ void Owner::FUN_00507600(void* value)
     if (!value) return;
     Array* a = &arr;
     unsigned int index = a->count;
-    if (index >= a->maxSize) a->NiTArray_SetSize_4(index + a->growBy);
-    a->NiTArray_SetAt_5(index, &value);
+    if (index >= a->maxSize) a->NiTArray_SetSize(index + a->growBy);
+    a->NiTArray_SetAt_4(index, &value);
 }
 }   // namespace f3m_00507600
 
@@ -5601,11 +5601,11 @@ struct FUN_00509be0_Obj {
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    unsigned int* __thiscall BSMapBase_ScalarDeletingDestructor(unsigned char flag);
+    unsigned int* __thiscall BSMapBase_ScalarDeletingDestructor_4(unsigned char flag);
 };
 
 // pdb: BSMapBase<BGSImpactData *,BGSImpactData *>::`scalar deleting destructor' | BGSImpactDataSet.obj | fnv360_0822_retail, vtable, medium
-unsigned int* FUN_00509be0_Obj::BSMapBase_ScalarDeletingDestructor(unsigned char flag) {
+unsigned int* FUN_00509be0_Obj::BSMapBase_ScalarDeletingDestructor_4(unsigned char flag) {
     this->unk00 = 0xdd1338;
     if (this->unk08 != 0) {
         Heap358::DAT_01090a78.MemoryManager_Deallocate(reinterpret_cast<void*>(this->unk08));
@@ -9156,7 +9156,7 @@ struct Ref501dc0 {
 
 struct Map501dc0 {
     bool FUN_00bea7b0(int key, Ref501dc0** out);
-    void NiTMapBase_SetAt_4(int key, Ref501dc0* ref);
+    void NiTMapBase_SetAt_11(int key, Ref501dc0* ref);
 };
 
 struct Cell501dc0 {
@@ -9186,7 +9186,7 @@ bool Cell501dc0::TESWorldSpace_AddCell(Ref501dc0* ref)
             unsigned int id = f->formID;
             FUN_00887da0("CELLS: Cell (%08X) %s already exists at coord (%i, %i ).", id, f->GetName(), ref->TESObjectCELL_GetDataX(), ref->TESObjectCELL_GetDataY());
         } else {
-            map->NiTMapBase_SetAt_4(key, ref);
+            map->NiTMapBase_SetAt_11(key, ref);
             ref->TESObjectCELL_SetWorldSpace(this);
             return true;
         }
@@ -9565,7 +9565,7 @@ struct Shader447 {
     void BGSImpactDataSet_Save();
 };
 
-extern "C" void __cdecl TESForm_AddChunkArray(unsigned tag, void* buf, int count);
+extern "C" void __cdecl TESForm_AddChunkArray_2(unsigned tag, void* buf, int count);
 
 // pdb: BGSImpactDataSet::Save | BGSImpactDataSet.obj | fnv360_0822_retail, vtable, medium
 void Shader447::BGSImpactDataSet_Save() {
@@ -9576,7 +9576,7 @@ void Shader447::BGSImpactDataSet_Save() {
         if (p) arr[i] = p->unk0C;
         else arr[i] = 0;
     }
-    TESForm_AddChunkArray(0x41544144, arr, 0xc);
+    TESForm_AddChunkArray_2(0x41544144, arr, 0xc);
     InitPasses();
 }
 }   // namespace f3m_00509a50
@@ -12147,7 +12147,7 @@ struct Target_514e80 {
 };
 
 extern int dword_106E7D4;
-void* __cdecl BSUtilities_GetObjectByName(void* host, int spine, int flag);
+void* __cdecl FUN_00d48620(void* host, int spine, int flag);
 bool __cdecl bhkNiCollisionObject_GetLeftUp(void* obj, void* src);
 void __cdecl FUN_006195D0(const char* fmt, ...);
 
@@ -12163,7 +12163,7 @@ char __cdecl Script_IsLeftUpConditionFunction(Target_514e80* a1, int a2, int a3,
             Sub_514e80* sub = a1->sub5C;
             host = sub ? sub->host : 0;
         }
-        void* v9 = BSUtilities_GetObjectByName(host, dword_106E7D4, 1);
+        void* v9 = FUN_00d48620(host, dword_106E7D4, 1);
         if (!v9 || bhkNiCollisionObject_GetLeftUp(v9, 0)) {
             *a4 = 1.0;
         }
@@ -31030,7 +31030,7 @@ void FUN_0051ce00::ScriptCompileData_ClearAllVariables()
 namespace f3m_00501f90 {
 // pdb: TESWorldSpace::GetOverlappedMultiBoundRefs | TESWorldSpace.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apCell
-struct Cell1346{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4(int);virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual const char* Name();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned char flags24;unsigned char unk25,unk26,unk27;int TESObjectCELL_GetDataX();int TESObjectCELL_GetDataY();bool TESObjectREFR_GetPersistFlagValue();void TESObjectCELL_SetWorldSpace(void*);void TESObjectCELL_AddReference(void*,int);};struct Map1346{void* vtable;unsigned int count04;void** buckets08;bool FUN_00bea7b0(unsigned int,Cell1346**);void NiTMapBase_SetAt_4(unsigned int,Cell1346*);void FUN_00899cf0(unsigned int);void NiTMapBase_GetNext_2(void*&,unsigned int&,Cell1346*&);void FUN_006bd950();void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1346{unsigned int unk00,unk04,flags08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1346* map30;Cell1346* cell34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;Map1346* map68;Cell1346* TESWorldSpace_GetOverlappedMultiBoundRefs(Cell1346*);};Cell1346* World1346::TESWorldSpace_GetOverlappedMultiBoundRefs(Cell1346* cell){Cell1346* result=0;if(map68){unsigned short y=(unsigned short)cell->TESObjectCELL_GetDataY();int x=(short)cell->TESObjectCELL_GetDataX()<<16;map68->FUN_00bea7b0(x|y,&result);}return result;}
+struct Cell1346{virtual void v0();virtual void v1();virtual void v2();virtual void v3();virtual void v4(int);virtual void v5();virtual void v6();virtual void v7();virtual void v8();virtual void v9();virtual void v10();virtual void v11();virtual void v12();virtual void v13();virtual void v14();virtual void v15();virtual void v16();virtual void v17();virtual void v18();virtual void v19();virtual void v20();virtual void v21();virtual void v22();virtual void v23();virtual void v24();virtual void v25();virtual void v26();virtual void v27();virtual void v28();virtual void v29();virtual void v30();virtual void v31();virtual void v32();virtual void v33();virtual void v34();virtual void v35();virtual void v36();virtual void v37();virtual void v38();virtual void v39();virtual void v40();virtual void v41();virtual void v42();virtual void v43();virtual void v44();virtual void v45();virtual void v46();virtual void v47();virtual void v48();virtual void v49();virtual void v50();virtual void v51();virtual void v52();virtual void v53();virtual void v54();virtual void v55();virtual void v56();virtual void v57();virtual void v58();virtual void v59();virtual void v60();virtual void v61();virtual void v62();virtual void v63();virtual void v64();virtual void v65();virtual void v66();virtual void v67();virtual void v68();virtual void v69();virtual void v70();virtual void v71();virtual void v72();virtual void v73();virtual void v74();virtual void v75();virtual const char* Name();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned char flags24;unsigned char unk25,unk26,unk27;int TESObjectCELL_GetDataX();int TESObjectCELL_GetDataY();bool TESObjectREFR_GetPersistFlagValue();void TESObjectCELL_SetWorldSpace(void*);void TESObjectCELL_AddReference(void*,int);};struct Map1346{void* vtable;unsigned int count04;void** buckets08;bool FUN_00bea7b0(unsigned int,Cell1346**);void NiTMapBase_SetAt_11(unsigned int,Cell1346*);void FUN_00899cf0(unsigned int);void NiTMapBase_GetNext_7(void*&,unsigned int&,Cell1346*&);void FUN_006bd950();void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct World1346{unsigned int unk00,unk04,flags08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1346* map30;Cell1346* cell34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned int unk4C;unsigned int unk50;unsigned int unk54;unsigned int unk58;unsigned int unk5C;unsigned int unk60;unsigned int unk64;Map1346* map68;Cell1346* TESWorldSpace_GetOverlappedMultiBoundRefs(Cell1346*);};Cell1346* World1346::TESWorldSpace_GetOverlappedMultiBoundRefs(Cell1346* cell){Cell1346* result=0;if(map68){unsigned short y=(unsigned short)cell->TESObjectCELL_GetDataY();int x=(short)cell->TESObjectCELL_GetDataX()<<16;map68->FUN_00bea7b0(x|y,&result);}return result;}
 
 }   // namespace f3m_00501f90
 
@@ -32272,7 +32272,7 @@ CellOperations* WorldCellLoader::TESWorldSpace_LoadCell(int x, int y)
 namespace f3m_00502030 {
 struct CRITICAL_SECTION1348{void*DebugInfo;long LockCount;long RecursionCount;void*OwningThread;void*LockSemaphore;};typedef CRITICAL_SECTION1348 CRITICAL_SECTION;
 // pdb: TESWorldSpace::AssignPersistentRefsToCell | TESWorldSpace.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
-namespace G1348{extern RtlCriticalSection_5170c0 DAT_010718f8;}struct Heap1348{void* MemoryManager_Allocate(unsigned int);};struct Cell1348{int TESObjectCELL_GetDataX();int TESObjectCELL_GetDataY();void TESObjectCELL_AddReference(void*,int);bool FUN_004d3a10(void*);void FUN_004db230(void*);};struct Node1348{void* item;Node1348* next;bool Empty()const{return !next&&!item;}Node1348():item(0),next(0){}static void* operator new(unsigned int size){return reinterpret_cast<Heap1348&>(DAT_01090a78).MemoryManager_Allocate(size);}};struct Map1348{void* vtable;unsigned int count04;void** buckets08;unsigned int items0C;bool FUN_00bea7b0(unsigned int,Node1348**);void NiTMapBase_GetNext_2(void*&,unsigned int&,Cell1348*&);void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct Reference1348{virtual void* v0();virtual void* v1();virtual void* v2();virtual void* v3();virtual void* v4();virtual void* v5();virtual void* v6();virtual void* v7();virtual void* v8();virtual void* v9();virtual void* v10();virtual void* v11();virtual void* v12();virtual void* v13();virtual void* v14();virtual void* v15();virtual void* v16();virtual void* v17();virtual void* v18();virtual void* v19();virtual void* v20();virtual void* v21();virtual void* v22();virtual void* v23();virtual void* v24();virtual void* v25();virtual void* v26();virtual void* v27();virtual void* v28();virtual void* v29();virtual void* v30();virtual void* v31();virtual void* v32();virtual void* v33();virtual void* v34();virtual void* v35();virtual void* v36();virtual void* v37();virtual void* v38();virtual void* v39();virtual void* v40();virtual void* v41();virtual void* v42();virtual void* v43();virtual void* v44();virtual void* v45();virtual void* v46();virtual void* v47();virtual void* v48();virtual void* v49();virtual void* v50();virtual void* v51();virtual void* v52();virtual void* v53();virtual void* v54();virtual void* v55();virtual void* v56();virtual void* v57();virtual void* v58();virtual void* v59();virtual void* v60();virtual void* v61();virtual void* v62();virtual void* v63();virtual void* v64();virtual void* v65();virtual void* v66();virtual void* v67();virtual void* v68();virtual void* v69();virtual void* v70();virtual void* v71();virtual void* v72();virtual void* v73();virtual void* v74();virtual void* v75();virtual void* v76();virtual void* v77();virtual void* v78();virtual void* v79();virtual void* v80();virtual void* v81();virtual void* v82();virtual void* v83();virtual void* v84();virtual void* v85();virtual void* v86();virtual void* v87();virtual void* v88();virtual void* v89();virtual void* v90();virtual void* v91();virtual void* v92();virtual void* v93();virtual void* v94();virtual void* v95();virtual void* v96();virtual void* v97();virtual void* v98();virtual void* v99();virtual void* v100();virtual void* v101();virtual void* v102();virtual void* v103();virtual void* v104();virtual void* v105();virtual void* v106();virtual void* v107();virtual void* v108();virtual void* v109();virtual void* v110();virtual void* v111();virtual void* v112();virtual void* v113();virtual void* v114();virtual void* v115();virtual void* v116();virtual void* v117();virtual void* v118();virtual void* v119();virtual void* v120();virtual void* v121();virtual void* v122();virtual void* v123();virtual void* v124();virtual void* v125();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;unsigned int unk30;unsigned int unk34;unsigned int unk38;Cell1348* parent3C;};struct World1348{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1348* map30;Cell1348* cell34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned char flags4C,unk4D,parentFlags4E,unk4F;Map1348 objects50;Node1348 global60;void TESWorldSpace_AssignPersistentRefsToCell(Cell1348*);};void World1348::TESWorldSpace_AssignPersistentRefsToCell(Cell1348* cell){if(cell){EnterCriticalSection(&G1348::DAT_010718f8);{unsigned short y=(unsigned short)cell->TESObjectCELL_GetDataY();short x=(short)cell->TESObjectCELL_GetDataX();unsigned int upper=(unsigned int)x<<16;Node1348* head=0;objects50.FUN_00bea7b0(y|upper,&head);Node1348* node=head;while(node && !node->Empty()){cell->TESObjectCELL_AddReference(node->item,0);node=node->next;}for(node=&global60;node && !node->Empty();node=node->next){Reference1348* reference=(Reference1348*)node->item;if(reference->parent3C!=cell && cell->FUN_004d3a10(reference->v125()))cell->TESObjectCELL_AddReference(reference,0);}}LeaveCriticalSection(&G1348::DAT_010718f8);}}
+namespace G1348{extern RtlCriticalSection_5170c0 DAT_010718f8;}struct Heap1348{void* MemoryManager_Allocate(unsigned int);};struct Cell1348{int TESObjectCELL_GetDataX();int TESObjectCELL_GetDataY();void TESObjectCELL_AddReference(void*,int);bool FUN_004d3a10(void*);void FUN_004db230(void*);};struct Node1348{void* item;Node1348* next;bool Empty()const{return !next&&!item;}Node1348():item(0),next(0){}static void* operator new(unsigned int size){return reinterpret_cast<Heap1348&>(DAT_01090a78).MemoryManager_Allocate(size);}};struct Map1348{void* vtable;unsigned int count04;void** buckets08;unsigned int items0C;bool FUN_00bea7b0(unsigned int,Node1348**);void NiTMapBase_GetNext_7(void*&,unsigned int&,Cell1348*&);void* First(){for(unsigned int i=0;i<count04;++i)if(buckets08[i])return buckets08[i];return 0;}};struct Reference1348{virtual void* v0();virtual void* v1();virtual void* v2();virtual void* v3();virtual void* v4();virtual void* v5();virtual void* v6();virtual void* v7();virtual void* v8();virtual void* v9();virtual void* v10();virtual void* v11();virtual void* v12();virtual void* v13();virtual void* v14();virtual void* v15();virtual void* v16();virtual void* v17();virtual void* v18();virtual void* v19();virtual void* v20();virtual void* v21();virtual void* v22();virtual void* v23();virtual void* v24();virtual void* v25();virtual void* v26();virtual void* v27();virtual void* v28();virtual void* v29();virtual void* v30();virtual void* v31();virtual void* v32();virtual void* v33();virtual void* v34();virtual void* v35();virtual void* v36();virtual void* v37();virtual void* v38();virtual void* v39();virtual void* v40();virtual void* v41();virtual void* v42();virtual void* v43();virtual void* v44();virtual void* v45();virtual void* v46();virtual void* v47();virtual void* v48();virtual void* v49();virtual void* v50();virtual void* v51();virtual void* v52();virtual void* v53();virtual void* v54();virtual void* v55();virtual void* v56();virtual void* v57();virtual void* v58();virtual void* v59();virtual void* v60();virtual void* v61();virtual void* v62();virtual void* v63();virtual void* v64();virtual void* v65();virtual void* v66();virtual void* v67();virtual void* v68();virtual void* v69();virtual void* v70();virtual void* v71();virtual void* v72();virtual void* v73();virtual void* v74();virtual void* v75();virtual void* v76();virtual void* v77();virtual void* v78();virtual void* v79();virtual void* v80();virtual void* v81();virtual void* v82();virtual void* v83();virtual void* v84();virtual void* v85();virtual void* v86();virtual void* v87();virtual void* v88();virtual void* v89();virtual void* v90();virtual void* v91();virtual void* v92();virtual void* v93();virtual void* v94();virtual void* v95();virtual void* v96();virtual void* v97();virtual void* v98();virtual void* v99();virtual void* v100();virtual void* v101();virtual void* v102();virtual void* v103();virtual void* v104();virtual void* v105();virtual void* v106();virtual void* v107();virtual void* v108();virtual void* v109();virtual void* v110();virtual void* v111();virtual void* v112();virtual void* v113();virtual void* v114();virtual void* v115();virtual void* v116();virtual void* v117();virtual void* v118();virtual void* v119();virtual void* v120();virtual void* v121();virtual void* v122();virtual void* v123();virtual void* v124();virtual void* v125();unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;unsigned int unk30;unsigned int unk34;unsigned int unk38;Cell1348* parent3C;};struct World1348{unsigned int unk00;unsigned int unk04;unsigned int unk08;unsigned int unk0C;unsigned int unk10;unsigned int unk14;unsigned int unk18;unsigned int unk1C;unsigned int unk20;unsigned int unk24;unsigned int unk28;unsigned int unk2C;Map1348* map30;Cell1348* cell34;unsigned int unk38;unsigned int unk3C;unsigned int unk40;unsigned int unk44;unsigned int unk48;unsigned char flags4C,unk4D,parentFlags4E,unk4F;Map1348 objects50;Node1348 global60;void TESWorldSpace_AssignPersistentRefsToCell(Cell1348*);};void World1348::TESWorldSpace_AssignPersistentRefsToCell(Cell1348* cell){if(cell){EnterCriticalSection(&G1348::DAT_010718f8);{unsigned short y=(unsigned short)cell->TESObjectCELL_GetDataY();short x=(short)cell->TESObjectCELL_GetDataX();unsigned int upper=(unsigned int)x<<16;Node1348* head=0;objects50.FUN_00bea7b0(y|upper,&head);Node1348* node=head;while(node && !node->Empty()){cell->TESObjectCELL_AddReference(node->item,0);node=node->next;}for(node=&global60;node && !node->Empty();node=node->next){Reference1348* reference=(Reference1348*)node->item;if(reference->parent3C!=cell && cell->FUN_004d3a10(reference->v125()))cell->TESObjectCELL_AddReference(reference,0);}}LeaveCriticalSection(&G1348::DAT_010718f8);}}
 }   // namespace f3m_00502030
 
 // @f3 0x00507640
@@ -32395,15 +32395,14 @@ struct Node {
     unsigned char unk4f;
     char unk50[0x20];
     Node* parent;
-    // pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-    bool hkClassMember_isNotOwner(unsigned int type) const {
+    bool HasFlag(unsigned int type) const {
         if (type <= 5)
             return (flags & (unsigned char)(1 << type)) != 0;
         return true;
     }
     Node* GetParent(unsigned int type) const {
         Node* p = parent;
-        if (p && !hkClassMember_isNotOwner(type))
+        if (p && !HasFlag(type))
             p = 0;
         return p;
     }
@@ -32910,7 +32909,7 @@ struct Map {
  virtual ~Map();virtual unsigned int Hash(BGSImpactData*);unsigned int capacity;void** buckets;unsigned int count;
  unsigned int Count(){return count;}
  void* GetFirstPos(){for(unsigned int i=0;i<capacity;i++){if(buckets[i])return buckets[i];}return 0;}
- void NiTMapBase_GetNext_2(void*& pos,BGSImpactData*& oldValue,BGSImpactData*& newValue){
+ void NiTMapBase_GetNext_7(void*& pos,BGSImpactData*& oldValue,BGSImpactData*& newValue){
  MapEntry* entry=(MapEntry*)pos;oldValue=entry->oldImpact;newValue=entry->newImpact;
  if(entry->next){pos=entry->next;return;}
  for(unsigned int b=Hash(entry->oldImpact)+1;b<capacity;b++){if(buckets[b]){pos=buckets[b];return;}}
@@ -33028,7 +33027,7 @@ void SomeClass::ImpactSwap_InitItem(FormView* apForm)
             posVal = m_pData[i6]->GetFirstPos();
             while (posVal)
             {
-                m_pData[i6]->NiTMapBase_GetNext_2(posVal, entries3[j_].oldImpact, entries3[j_].newImpact);
+                m_pData[i6]->NiTMapBase_GetNext_7(posVal, entries3[j_].oldImpact, entries3[j_].newImpact);
                 j_++;
             }
             m_pData[i6]->FUN_006bd950();
@@ -35240,7 +35239,7 @@ struct Cell { void* next; unsigned key; void* value; };
 struct Map {
  void* vtable; unsigned count; Cell** buckets; unsigned items;
  Cell* first() { for (unsigned j=0; j<count; ++j) if (buckets[j]) return buckets[j]; return 0; }
- void NiTMapBase_GetNext_2(Cell*&, unsigned&, void*&);
+ void NiTMapBase_GetNext_7(Cell*&, unsigned&, void*&);
  bool FUN_00bea7b0(unsigned, void**);
 };
 struct Container {
@@ -35262,7 +35261,7 @@ char Container::ImpactSwap_Compare(Container* other) {
    Cell* pos=m->first();
    while (pos) {
     unsigned key=0; void* value=0;
-    (*a)->NiTMapBase_GetNext_2(pos,key,value);
+    (*a)->NiTMapBase_GetNext_7(pos,key,value);
     void* found=0;
     void* result;
     if (*(Map**)((char*)a+delta)) { (*(Map**)((char*)a+delta))->FUN_00bea7b0(key,&found); result=found; } else result=(void*)key;
@@ -36292,7 +36291,7 @@ struct Map {
     void* vtable;
     unsigned int count04;
     void** buckets08;
-    void NiTMapBase_GetNext_2(void*& pos, unsigned int& key, Cell*& value);
+    void NiTMapBase_GetNext_7(void*& pos, unsigned int& key, Cell*& value);
     void FUN_006bd950();
     void* First() { for (unsigned int i = 0; i < count04; ++i) if (buckets08[i]) return buckets08[i]; return 0; }
 };
@@ -36317,7 +36316,7 @@ World* World::TESWorldSpace_CreateDuplicateForm(int a, int b)
     while (position) {
         Cell* cell = 0;
         unsigned int key;
-        map30->NiTMapBase_GetNext_2(position, key, cell);
+        map30->NiTMapBase_GetNext_7(position, key, cell);
         if (cell) {
             Cell* copy = (Cell*)__RTDynamicCast_2(cell->CreateCopy(0, b), 0, DAT_00f46078, DAT_00f47a3c, 0);
             if (copy) {
@@ -43064,7 +43063,7 @@ void __cdecl TESForm___AddChunkData(unsigned int,const void*,unsigned int);
 
 void __cdecl FUN_004556a0(unsigned int,unsigned char);
 
-void __cdecl TESForm_AddChunkArray(unsigned int,const float*,unsigned int);
+void __cdecl TESForm_AddChunkArray_2(unsigned int,const float*,unsigned int);
 
 void __cdecl FUN_00455560(unsigned int,const char*,unsigned int);
 
@@ -43215,7 +43214,7 @@ void World::TESWorldSpace_Save() {
 
  FUN_004556a0(0x41544144,kind);
 
- TESForm_AddChunkArray(0x304d414e,first,2); TESForm_AddChunkArray(0x394d414e,second,2);
+ TESForm_AddChunkArray_2(0x304d414e,first,2); TESForm_AddChunkArray_2(0x394d414e,second,2);
 
  if(zform) TESForm_AddChunk(0x4d414e5a,zform->id);
 
@@ -43270,7 +43269,7 @@ struct S504d60_Texture {
 };
 
 struct S504d60_Member38 { int unk00; ~S504d60_Member38() { FUN_004fca10(); } void FUN_004fca10(); };
-struct S504d60_Member50 { int unk00, unk04, unk08, unk0c; ~S504d60_Member50() { NiTPointerMap_Destructor_6(); } void NiTPointerMap_Destructor_6(); };
+struct S504d60_Member50 { int unk00, unk04, unk08, unk0c; ~S504d60_Member50() { NiTPointerMap_Destructor_9(); } void NiTPointerMap_Destructor_9(); };
 struct S504d60_List60 { void* item; S504d60_List60* next; ~S504d60_List60() { FUN_006c8220(); } void FUN_006c8220(); };
 struct S504d60_MemberB0 { int unk00, unk04, unk08, unk0c; ~S504d60_MemberB0() { FUN_00502bf0(); } void FUN_00502bf0(); };
 
@@ -43774,8 +43773,7 @@ struct Ref {
 struct Entry {
     int unk00; int unk04; int unk08;
     unsigned int flags0c;
-    // pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-    bool hkClassMember_isNotOwner() const { return (flags0c >> 4) & 1; }
+    bool HasFlag() const { return (flags0c >> 4) & 1; }
 };
 
 Entry* __cdecl BSFaceGenMorphData_DynamicCast(int* table, void* key);
@@ -43790,7 +43788,7 @@ bool __cdecl Script_CanHaveFlamesConditionFunction(Ref* ref, void* arg1, void* a
         void* key = ref->vfn_1d0(arg)->FUN_00824a50();
         if (key) {
             Entry* entry = BSFaceGenMorphData_DynamicCast(&DAT_0116d6e4, key);
-            *result = entry->hkClassMember_isNotOwner() ? 1.0f : 0.0f;
+            *result = entry->HasFlag() ? 1.0f : 0.0f;
         }
     }
     if (DAT_0117c250)
@@ -43830,7 +43828,7 @@ struct Map504b80 {
     unsigned int count04;
     void** buckets08;
     unsigned int items0C;
-    void NiTMapBase_GetNext_2(void*& pos, unsigned int& key, Node504b80*& value);
+    void NiTMapBase_GetNext_7(void*& pos, unsigned int& key, Node504b80*& value);
     void FUN_006bd950();
     void* First() {
         for (unsigned int i = 0; i < count04; ++i)
@@ -43860,7 +43858,7 @@ void World504b80::TESWorldSpace_ClearPersistentRefData()
     while (pos) {
         Node504b80* val = 0;
         unsigned int key;
-        objects50.NiTMapBase_GetNext_2(pos, key, val);
+        objects50.NiTMapBase_GetNext_7(pos, key, val);
         Node504b80* p = *(Node504b80* volatile*)&val;
         if (p) {
             p->FUN_006c8220();
@@ -45269,7 +45267,7 @@ struct Map {
         }
         return false;
     }
-    void NiTMapBase_SetAt_4(unsigned key,List* value);
+    void NiTMapBase_SetAt_11(unsigned key,List* value);
 };
 extern ::RtlCriticalSection_5170c0 DAT_010718f8;
 bool __cdecl TESWorldSpace_IsFixedRef(Reference*);
@@ -45310,7 +45308,7 @@ void World::TESWorldSpace_AddToPersistentRefData(Reference* reference) {
         List* node=0;
         Map* map=&objects;
         map->FUN_00bea7b0(key,node);
-        if(!node) {node=new List;map->NiTMapBase_SetAt_4(key,node);}
+        if(!node) {node=new List;map->NiTMapBase_SetAt_11(key,node);}
         node->FUN_0049fac0(reference);
     }
     LeaveCriticalSection(&DAT_010718f8);
@@ -46800,7 +46798,7 @@ void FUN_00504d60::TESWorldSpace_ClearMultiBoundRefs()
     while (pos) {
         Node504b80* val = 0;
         unsigned int key;
-        ((Map504b80*)unk68)->NiTMapBase_GetNext_2(pos, key, val);
+        ((Map504b80*)unk68)->NiTMapBase_GetNext_7(pos, key, val);
         Node504b80* p = *(Node504b80* volatile*)&val;
         if (p) {
             p->FUN_006c8220();
@@ -48393,8 +48391,8 @@ struct CellMap {
     unsigned int count;
     void** buckets;
     void FUN_006bd950();
-    void NiTMapBase_GetNext_2(void*& position, unsigned int& key, unsigned int& value);
-    void NiTMapBase_SetAt_4(unsigned int key, unsigned int value);
+    void NiTMapBase_GetNext_7(void*& position, unsigned int& key, unsigned int& value);
+    void NiTMapBase_SetAt_11(unsigned int key, unsigned int value);
     void* GetFirstPos() { for (unsigned int i = 0; i < count; ++i) if (buckets[i]) return buckets[i]; return 0; }
 };
 
@@ -48483,8 +48481,8 @@ void WorldCopy::TESWorldSpace_Copy(void* form)
     while (position) {
         unsigned int value = 0;
         unsigned int key;
-        source->cells->NiTMapBase_GetNext_2(position, key, value);
-        cells->NiTMapBase_SetAt_4(key, value);
+        source->cells->NiTMapBase_GetNext_7(position, key, value);
+        cells->NiTMapBase_SetAt_11(key, value);
     }
     arrayD4.CopyFrom(&source->arrayD4);
     arrayE0.CopyFrom(&source->arrayE0);
@@ -48565,7 +48563,7 @@ struct Map
         }
         return false;
     }
-    void NiTMapBase_SetAt_4(File* key, OffsetData* value)
+    void NiTMapBase_SetAt_11(File* key, OffsetData* value)
     {
         unsigned int index = KeyToHashIndex(key);
         MapItem* item = hashTable08[index];
@@ -48654,7 +48652,7 @@ OffsetData* World::TESWorldSpace_CreateOffsetData(File* file)
         data->fileOffset14 = 0;
         data->minimum04 = NiPoint2(3.4028234663852886e+38f, 3.4028234663852886e+38f);
         data->maximum0C = NiPoint2(-3.4028234663852886e+38f, -3.4028234663852886e+38f);
-        mapB0.NiTMapBase_SetAt_4(file, data);
+        mapB0.NiTMapBase_SetAt_11(file, data);
     }
     return data;
 }
@@ -48742,7 +48740,7 @@ struct GridMap : GridMapBase
         return false;
     }
     Link* Find(unsigned int key) { Link* found = 0; FUN_00bea7b0(key, &found); return found; }
-    void NiTMapBase_SetAt_4(unsigned int key, Link* link);
+    void NiTMapBase_SetAt_11(unsigned int key, Link* link);
 };
 
 struct Cell
@@ -48818,7 +48816,7 @@ void World::TESWorldSpace_AddMultiBoundRef(Cell* cell)
                 if (!link)
                 {
                     link = new Link;
-                    map->NiTMapBase_SetAt_4(key, link);
+                    map->NiTMapBase_SetAt_11(key, link);
                 }
                 link->AddHead(cell);
             }

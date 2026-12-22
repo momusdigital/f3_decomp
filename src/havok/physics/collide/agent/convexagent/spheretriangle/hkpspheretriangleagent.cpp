@@ -52,7 +52,7 @@ void __cdecl FUN_00d3d8c0(int a, int b, int c, Functor_d3e110* f);
 // @fnv 0x00d3e110
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::staticGetClosestPoints | hkpSphereTriangleAgent.obj | fnv360_0822_retail, objrun, medium
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_3(int a, int b, int aiArg3, int d)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_8(int a, int b, int aiArg3, int d)
 {
     Functor_d3e110 f;
     f.m_fHitFraction = 3.40282e+38f;
@@ -200,14 +200,14 @@ struct D3DD10Object
 {
     void __thiscall hkpSphereTriangleAgent_getPenetrations(unsigned int a1, unsigned int a2, unsigned int a3, D3DD10Data* data);
 
-    void __thiscall hkpSymmetricAgentLinearCast_getPenetrations(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3);
+    void __thiscall hkpSymmetricAgentLinearCast_getPenetrations_9(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int p3);
 };
 
 // Builds a D3DD10Data with value p3, flag 0 and vt DAT_010ce81c, then calls hkpSphereTriangleAgent_getPenetrations with p1, p0, p2 and that data.
 // @fnv 0x00d3dd10
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::getPenetrations | hkpSphereTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void __thiscall D3DD10Object::hkpSymmetricAgentLinearCast_getPenetrations(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int uiValue)
+void __thiscall D3DD10Object::hkpSymmetricAgentLinearCast_getPenetrations_9(unsigned int p0, unsigned int p1, unsigned int p2, unsigned int uiValue)
 {
     D3DD10Data data;
 
@@ -534,13 +534,13 @@ extern unsigned char DAT_010ce7fc;
 struct CpuObject
 {
     void hkpSphereTriangleAgent_getClosestPoints(void*, void*, unsigned int, CpuCallData*);
-    void hkpSymmetricAgentLinearCast_getClosestPoints(void*, void*, unsigned int, unsigned int);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_8(void*, void*, unsigned int, unsigned int);
 };
 // Fills a CpuCallData with fourth, DAT_0104da48 and &DAT_010ce7fc, then calls hkpSphereTriangleAgent_getClosestPoints with second, first, third and the data pointer.
 // @fnv 0x00d3e0d0
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereTriangleAgent>::getClosestPoints | hkpSphereTriangleAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints(void* first, void* second, unsigned int third, unsigned int uiValue)
+void CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints_8(void* first, void* second, unsigned int third, unsigned int uiValue)
 {
     CpuCallData data;
     data.value = uiValue;

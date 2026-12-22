@@ -346,7 +346,7 @@ public:
 
 extern "C" void FUN_004556a0(int tag, unsigned char value);
 extern "C" void TESForm_AddChunk_3(int tag, float value);
-extern "C" void TESForm_AddChunkArray(int tag, int* arr, unsigned int count);
+extern "C" void TESForm_AddChunkArray_2(int tag, int* arr, unsigned int count);
 
 // pdb: BGSIdleCollection::Save | BGSIdleCollection.obj | fnv360_0822_retail, call_seq, medium
 void CThing::BGSIdleCollection_Save()
@@ -364,7 +364,7 @@ void CThing::BGSIdleCollection_Save()
         else
             tmp[i] = 0;
     }
-    TESForm_AddChunkArray(0x414c4449, tmp, field05);
+    TESForm_AddChunkArray_2(0x414c4449, tmp, field05);
 }
 }   // namespace f3m_0044d3b0
 

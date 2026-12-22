@@ -3,7 +3,7 @@
 #include "nidevimageconverter_decls.h"
 
 // @f3 0x00844be0
-struct ImagePaletteSetter { void NiPointer_OperatorAssign(NiPalette*); };
+struct ImagePaletteSetter { void NiPointer_OperatorAssign_7(NiPalette*); };
 struct PaletteAssigner { void FUN_00855ff0(const NiPalette&); };
 void __cdecl FUN_008439e0(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*, const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*, const NiDevImageConverter::PixelFormatBitLayout&);
 void __cdecl FUN_00844500(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*, const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*, const NiDevImageConverter::PixelFormatBitLayout&);
@@ -55,7 +55,7 @@ bool NiDevImageConverter::ConvertPixelDataFormat(NiPixelData& dst, const NiPixel
         if (src.m_spPalette)
         {
             if (!dst.m_spPalette)
-                ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign(new NiPalette(*src.m_spPalette));
+                ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign_7(new NiPalette(*src.m_spPalette));
             else
                 ((PaletteAssigner*)(NiPalette*)dst.m_spPalette)->FUN_00855ff0(*src.m_spPalette);
         }
@@ -95,7 +95,7 @@ bool NiDevImageConverter::ConvertPixelDataFormat(NiPixelData& dst, const NiPixel
             if (!src.m_spPalette)
                 return false;
             if (!dst.m_spPalette)
-                ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign(new NiPalette(*src.m_spPalette));
+                ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign_7(new NiPalette(*src.m_spPalette));
             else
                 ((PaletteAssigner*)(NiPalette*)dst.m_spPalette)->FUN_00855ff0(*src.m_spPalette);
             NiPalette* palette = dst.m_spPalette;
@@ -129,7 +129,7 @@ bool NiDevImageConverter::ConvertPixelDataFormat(NiPixelData& dst, const NiPixel
             if (!src.m_spPalette)
                 return false;
             unsigned paletteCount;
-            ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign(new NiPalette(false, 16, src.GetPalette()->GetEntries(paletteCount)));
+            ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign_7(new NiPalette(false, 16, src.GetPalette()->GetEntries(paletteCount)));
             return true;
         }
     }
@@ -158,7 +158,7 @@ bool NiDevImageConverter::ConvertPixelDataFormat(NiPixelData& dst, const NiPixel
             if (!src.m_spPalette)
                 return false;
             if (!dst.m_spPalette)
-                ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign(new NiPalette(*src.m_spPalette));
+                ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign_7(new NiPalette(*src.m_spPalette));
             else
                 ((PaletteAssigner*)(NiPalette*)dst.m_spPalette)->FUN_00855ff0(*src.m_spPalette);
             NiPalette* palette = dst.m_spPalette;
@@ -194,7 +194,7 @@ bool NiDevImageConverter::ConvertPixelDataFormat(NiPixelData& dst, const NiPixel
             if (!src.m_spPalette)
                 return false;
             unsigned paletteCount;
-            ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign(new NiPalette(false, 256, src.GetPalette()->GetEntries(paletteCount)));
+            ((ImagePaletteSetter*)&dst)->NiPointer_OperatorAssign_7(new NiPalette(false, 256, src.GetPalette()->GetEntries(paletteCount)));
             return true;
         }
     }

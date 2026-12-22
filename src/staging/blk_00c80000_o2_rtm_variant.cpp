@@ -1228,7 +1228,7 @@ struct S_00c89a30_Obj
     virtual void v53(S_00c89a30_Obj* o, int f);
     int unk04;
     S_00c89a30_Owner* unk08;
-    void bhkWorld_Add(S_00c89a30_Owner* owner);
+    void bhkWorld_Add_2(S_00c89a30_Owner* owner);
     bool bhkConstraint_Add(S_00c89a30_Obj* other);
 };
 extern __declspec(thread) int DAT_tls_field;
@@ -6859,7 +6859,7 @@ struct FUN_00424aa0
 
     operator ObjF3*() const { return m_pObject; }
     __forceinline FUN_00424aa0(const FUN_00424aa0& p):m_pObject(p.m_pObject) { if(m_pObject) InterlockedIncrement(&m_pObject->refs); }
-    FUN_00424aa0& NiPointer_OperatorAssign_4(const FUN_00424aa0& p) {
+    FUN_00424aa0& NiPointer_OperatorAssign_9(const FUN_00424aa0& p) {
       ObjF3* old=m_pObject;
       if(old != p.m_pObject) {
         if(old && !InterlockedDecrement(&old->refs)) old->v04();
@@ -6877,20 +6877,20 @@ struct ListNodeF3
     ListNodeF3* next;
     static void* operator new(unsigned n) { return DAT_01090a78.MemoryManager_Allocate(n); }
     ListNodeF3(const FUN_00424aa0& p):item(p),next(0) {}
-    void BSSimpleList_AddHead(const FUN_00424aa0& p) {
+    void BSSimpleList_AddHead_3(const FUN_00424aa0& p) {
       if(!p.m_pObject) return;
       if(item.m_pObject) {
         ListNodeF3* node=new ListNodeF3(item);
         node->next=next; next=node;
       }
-      item.NiPointer_OperatorAssign_4(p);
+      item.NiPointer_OperatorAssign_9(p);
     }
     void FUN_005b5fd0(const FUN_00424aa0& p) {
       if(!p.m_pObject) return;
       ListNodeF3* last=this;
       while(last->next) last=last->next;
       if(last->item.m_pObject) last->next=new ListNodeF3(p);
-      else last->item.NiPointer_OperatorAssign_4(p);
+      else last->item.NiPointer_OperatorAssign_9(p);
     }
 };
 
@@ -7018,7 +7018,7 @@ void __cdecl bhkUtilFunctions_ReplaceConstraints(SceneObjectLocal* owner, int no
             if (current->Gethk()->GetOwner())
                 hkpResponseModifier_disableConstraint(current->Gethk(),current->Gethk()->GetOwner());
             if (entries->next)
-                entries->next->BSSimpleList_AddHead(cast);
+                entries->next->BSSimpleList_AddHead_3(cast);
             else
                 entries->FUN_005b5fd0(cast);
             if (cast)

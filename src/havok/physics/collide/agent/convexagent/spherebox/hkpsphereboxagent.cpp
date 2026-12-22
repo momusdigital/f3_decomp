@@ -1,15 +1,15 @@
 #include "f3_common.h"
 // src/havok/physics/collide/agent/convexagent/spherebox/hkpsphereboxagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spherebox/hkpsphereboxagent.cpp)
 
-extern void __cdecl InitHkClass_hkbAttributeModifierAssignment_6(int a, int b, int c, int d);
+extern void __cdecl InitHkClass_hkbAttributeModifierAssignment_11(int a, int b, int c, int d);
 // @fnv 0x00d3c590
 void __stdcall ForwardToD3C440(int a, int b, int c, int d)
 {
-    InitHkClass_hkbAttributeModifierAssignment_6(a, b, c, d);
+    InitHkClass_hkbAttributeModifierAssignment_11(a, b, c, d);
 }
 
 void FlipAndDispatchCollector();
-void InitHkClass_hkbAttributeModifierAssignment_6();
+void InitHkClass_hkbAttributeModifierAssignment_11();
 void hkpSphereBoxAgent_staticGetClosestPoints();
 
 extern float DAT_0104da48;
@@ -96,7 +96,7 @@ void D3CF80Agent::CollectFilteredEvents(void* pkA, void* pkB, void* pkInput, int
     ForwardToD3C440(pkB, pkA, pkInput, &kCollector);
 }
 
-extern void __cdecl InitHkClass_hkbAttributeModifierAssignment_6(int a, int b, int c, int d);
+extern void __cdecl InitHkClass_hkbAttributeModifierAssignment_11(int a, int b, int c, int d);
 
 struct CpuCallData
 {
@@ -109,13 +109,13 @@ extern unsigned char DAT_010ce7fc;
 struct CpuObject
 {
     void hkpSphereBoxAgent_getClosestPoints(void*, void*, unsigned int, CpuCallData*);
-    void hkpSymmetricAgentLinearCast_getClosestPoints(void*, void*, unsigned int, unsigned int);
+    void hkpSymmetricAgentLinearCast_getClosestPoints_7(void*, void*, unsigned int, unsigned int);
 };
 // Builds a CpuCallData from fourth, DAT_0104da48 and DAT_010ce7fc, then forwards second, first, third and the data to hkpSphereBoxAgent_getClosestPoints.
 // @fnv 0x00d3d000
 // pdb: hkpSymmetricAgentLinearCast<hkpSphereBoxAgent>::getClosestPoints | hkpSphereBoxAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
-void CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints(void* first, void* second, unsigned int third, unsigned int fourth)
+void CpuObject::hkpSymmetricAgentLinearCast_getClosestPoints_7(void* first, void* second, unsigned int third, unsigned int fourth)
 {
     CpuCallData callData;
     callData.value = fourth;

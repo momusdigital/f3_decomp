@@ -396,7 +396,7 @@ static __forceinline hkResult buildJacobianFromConeLimitAtom(const hkpConeLimitC
 }
 
 // pdb: buildJacobianFromStabilizedConeLimitAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static hkResult buildJacobianFromStabilizedConeLimitAtom(const hkpConeLimitConstraintAtom& atom, const hkpConstraintQueryIn& in,
+static hkResult buildJacobianFromStabilizedConeLimitAtom_2(const hkpConeLimitConstraintAtom& atom, const hkpConstraintQueryIn& in,
                              const hkTransform& baseA, const hkTransform& baseB,
                              hkp1dAngularLimitInfo& info, hkpConstraintQueryOut& out)
 {
@@ -430,7 +430,7 @@ hkResult hkSolverBuildJacobianConeStandIn(const hkpConeLimitConstraintAtom& atom
                                           const hkTransform& baseA, const hkTransform& baseB,
                                           hkp1dAngularLimitInfo& info, hkpConstraintQueryOut& out)
 {
-    return buildJacobianFromStabilizedConeLimitAtom(atom, in, baseA, baseB, info, out);
+    return buildJacobianFromStabilizedConeLimitAtom_2(atom, in, baseA, baseB, info, out);
 }
 
 }
@@ -608,7 +608,7 @@ struct S009f9eb0_Info
 };
 
 // pdb: buildJacobianFromAngLimitAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static int buildJacobianFromAngLimitAtom(const S009f9eb0_Atom* pAtom, const S009f9eb0_QueryIn* pIn,
+static int buildJacobianFromAngLimitAtom_2(const S009f9eb0_Atom* pAtom, const S009f9eb0_QueryIn* pIn,
     const S009f9eb0_Rotation* pA, const S009f9eb0_Rotation* pB, S009f9eb0_Info* pInfo)
 {
     const S009f9eb0_Atom& atom = *pAtom;
@@ -650,7 +650,7 @@ S009f9eb0_Info* volatile g_info9eb0;
 int g_out9eb0;
 void S009f9eb0_caller()
 {
-    g_out9eb0 = buildJacobianFromAngLimitAtom(g_atom9eb0, g_in9eb0, g_rot9eb0, g_rot9eb0, g_info9eb0);
+    g_out9eb0 = buildJacobianFromAngLimitAtom_2(g_atom9eb0, g_in9eb0, g_rot9eb0, g_rot9eb0, g_info9eb0);
 }
 }
 }
@@ -796,7 +796,7 @@ struct hkLocalVecBuffer {
 };
 
 // pdb: getIsBoxGeometry | hkGeometryUtility.obj | tesv_win, uconst, low
-bool getIsBoxGeometry(const hkVecArray& points, hkVector4& halfExtents, hkTransform& out, float tolerance)
+bool getIsBoxGeometry_2(const hkVecArray& points, hkVector4& halfExtents, hkTransform& out, float tolerance)
 {
     hkVector4 sphere;
     {

@@ -389,11 +389,11 @@ struct S_00e6e8f0 {
     void* f00;
     int f04;
     void* f08;
-    S_00e6e8f0* __thiscall NiTMapBase_ScalarDeletingDestructor(unsigned int);
+    S_00e6e8f0* __thiscall NiTMapBase_ScalarDeletingDestructor_10(unsigned int);
 };
 extern int DAT_010edaf4;
 extern MemoryManager g_memoryManager;
-struct S00e72e20 { void *vf; void *ptr; void *__thiscall NiTArray_ScalarDeletingDestructor(unsigned int); };
+struct S00e72e20 { void *vf; void *ptr; void *__thiscall NiTArray_ScalarDeletingDestructor_21(unsigned int); };
 struct BSBatchRenderer__GeometryGroup;
 struct BSBatchRenderer__AlphaList {
     BSBatchRenderer__GeometryGroup* __thiscall Remove(BSBatchRenderer__GeometryGroup*&);
@@ -3820,7 +3820,7 @@ struct RenderResource : RefObject {
     unsigned int dataOffset;
     unsigned int unk54, unk58;
     unsigned char** dataBase;
-    RenderResource* NiPixelData_Constructor(int a, int b, ResourceDescriptor* d, int c, int e);
+    RenderResource* NiPixelData_Constructor_2(int a, int b, ResourceDescriptor* d, int c, int e);
 };
 struct ResourceParameters {
     unsigned int count;
@@ -3831,7 +3831,7 @@ extern const char DAT_010edbb8[];
 extern const char* DAT_0109b220;
 void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 const char* __cdecl FUN_00a5b690(const char* name);
-RefObject* __cdecl NiSourceTexture_Create_2(RenderResource* resource, const char* name, ResourceParameters* parameters);
+RefObject* __cdecl NiSourceTexture_Create_3(RenderResource* resource, const char* name, ResourceParameters* parameters);
 struct RendererBridge {
     RendererStateSlot* State(unsigned int idx) {
         return reinterpret_cast<RendererStateSlot*>(reinterpret_cast<char*>(this) + 0x700 + 0x58 * idx);
@@ -15557,7 +15557,7 @@ public:
     unsigned int unknown4_field;
     MapEntry** entries;
     unsigned int count;
-    void NiTMapBase_SetAt(unsigned int key, ReferencePtr value);
+    void NiTMapBase_SetAt_10(unsigned int key, ReferencePtr value);
 };
 struct S00e76450_Entry { int unk00; int unk04; int b; int c; int f; int d; int e; };
 struct S00e76450_Row { int unk00; int unk04; S00e76450_Entry* entries; int unk0c; };
@@ -21073,7 +21073,7 @@ struct InitState {
  virtual void SetDepth(void*);
 };
 struct InitSmartState { InitState* pointer; __forceinline InitSmartState(InitState* p) { FUN_00b6aed0(p); } InitSmartState(const InitSmartState&); void FUN_00b6aed0(InitState*); };
-struct InitStateMap { void NiTMapBase_SetAt(unsigned, InitSmartState); };
+struct InitStateMap { void NiTMapBase_SetAt_10(unsigned, InitSmartState); };
 struct InitDevice { void* table; };
 struct InitBuffer { unsigned field0, valid; static InitBuffer* Valid(InitBuffer* b) { return b->valid ? b : 0; } static InitBuffer* Valid2(InitBuffer* b) { if(b->valid) return b; return 0; } };
 struct InitAdapter {
@@ -26707,7 +26707,7 @@ bool ResetRenderer::NiDX9Renderer_Recreate()
   virtual void v0() {} virtual unsigned Hash(ResetGeometry*) { return 0; }
   unsigned size; ResetNode** buckets; unsigned count;
   void* First() { for(unsigned i=0;i<size;++i) if(buckets[i]) return buckets[i]; return 0; }
-  void NiTMapBase_GetNext_2(void*& pos,ResetGeometry*& key,ResetObject*& value) {
+  void NiTMapBase_GetNext_7(void*& pos,ResetGeometry*& key,ResetObject*& value) {
    ResetNode* node=(ResetNode*)pos; key=node->key; value=node->value;
    if(node->next) {pos=node->next;return;}
    unsigned index=Hash(node->key);
@@ -26746,13 +26746,13 @@ bool ResetRenderer::NiDX9Renderer_Recreate()
  } while(pos);
  ResetMapView& map1View=(ResetMapView&)map1;
  pos=map1View.First();
- if(pos) do {ResetGeometry* key;ResetObject* value;map1View.NiTMapBase_GetNext_2(pos,key,value);ReleaseGeometry(key);((NiVBSet*)&map1)->Create((unsigned)key,0);} while(pos);
+ if(pos) do {ResetGeometry* key;ResetObject* value;map1View.NiTMapBase_GetNext_7(pos,key,value);ReleaseGeometry(key);((NiVBSet*)&map1)->Create((unsigned)key,0);} while(pos);
  ResetMapView& map2View=(ResetMapView&)map2;
  pos=map2View.First();
- if(pos) do {ResetGeometry* key;ResetObject* value;map2View.NiTMapBase_GetNext_2(pos,key,value);ReleaseGeometry(key);((NiVBSet*)&map2)->Create((unsigned)key,0);} while(pos);
+ if(pos) do {ResetGeometry* key;ResetObject* value;map2View.NiTMapBase_GetNext_7(pos,key,value);ReleaseGeometry(key);((NiVBSet*)&map2)->Create((unsigned)key,0);} while(pos);
  ResetMapView& map3View=(ResetMapView&)map3;
  pos=map3View.First();
- if(pos) do {ResetGeometry* key;ResetObject* value;map3View.NiTMapBase_GetNext_2(pos,key,value);key->unk24=0;if(value)value->Delete(1);((NiVBSet*)&map3)->Create((unsigned)key,0);} while(pos);
+ if(pos) do {ResetGeometry* key;ResetObject* value;map3View.NiTMapBase_GetNext_7(pos,key,value);key->unk24=0;if(value)value->Delete(1);((NiVBSet*)&map3)->Create((unsigned)key,0);} while(pos);
  ResetGlobalLost();
  ResetResourceNode* node=resources;
  while(node) ResetResourceList::Next(node)->LostResource();
@@ -26776,11 +26776,11 @@ bool ResetRenderer::NiDX9Renderer_Recreate()
  } while(pos);
  if(!Rebuild()) {ResetLog(DAT_010ee298);return false;}
  pos=map1View.First();
- if(pos) do {ResetGeometry* key;ResetObject* value;map1View.NiTMapBase_GetNext_2(pos,key,value);RestoreGeometry(key,key->unk3c);} while(pos);
+ if(pos) do {ResetGeometry* key;ResetObject* value;map1View.NiTMapBase_GetNext_7(pos,key,value);RestoreGeometry(key,key->unk3c);} while(pos);
  pos=map2View.First();
- if(pos) do {ResetGeometry* key;ResetObject* value;map2View.NiTMapBase_GetNext_2(pos,key,value);RestoreOther(key);} while(pos);
+ if(pos) do {ResetGeometry* key;ResetObject* value;map2View.NiTMapBase_GetNext_7(pos,key,value);RestoreOther(key);} while(pos);
  pos=map3View.First();
- if(pos) do {ResetGeometry* key;ResetObject* value;map3View.NiTMapBase_GetNext_2(pos,key,value);RestoreThird(key);} while(pos);
+ if(pos) do {ResetGeometry* key;ResetObject* value;map3View.NiTMapBase_GetNext_7(pos,key,value);RestoreThird(key);} while(pos);
  ResetGlobalRestore(device);
  node=resources;
  while(node)ResetResourceList::Next(node)->RestoreResource();

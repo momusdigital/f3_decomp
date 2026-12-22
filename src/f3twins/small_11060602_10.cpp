@@ -4,7 +4,7 @@
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct R_00afcab0 { virtual void V0(); virtual void Release(); long refs; };
-struct T_00afcab0 { char pad[0x64]; int rc; void NiPointer_OperatorAssign(void); };
+struct T_00afcab0 { char pad[0x64]; int rc; void NiD3DPass_ReturnPassToPool(void); };
 void __cdecl BSShader_Initialize(void);
 void* __cdecl FUN_00c00610(void*, int, unsigned);
 extern R_00afcab0* DAT_01173b08[];
@@ -41,7 +41,7 @@ bool ShadowLightShader_Initialize()
         T_00afcab0* q = *p;
         if (q) {
             if (--q->rc == 0)
-                q->NiPointer_OperatorAssign();
+                q->NiD3DPass_ReturnPassToPool();
             *p = 0;
         }
     }

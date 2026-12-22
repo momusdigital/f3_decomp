@@ -281,7 +281,7 @@ struct hkOstreamDBB7
     char* m_pString;
     int m_uiLogicalSize;
     void FUN_00cc00e0() throw();
-    hkOstreamDBB7& hkOstream_OperatorShiftLeft_2(const char* pcString) throw();
+    hkOstreamDBB7& hkOstream_OperatorShiftLeft_3(const char* pcString) throw();
     hkOstreamDBB7& hkOstream_OperatorShiftLeft(const void* pvPointer) throw();
 };
 

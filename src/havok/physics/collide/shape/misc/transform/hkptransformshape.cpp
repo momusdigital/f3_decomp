@@ -85,7 +85,7 @@ struct PackedTransform
     Quaternion rotationColumn1;
     Quaternion rotationColumn2;
     Quaternion translation;
-    void hkTransform_setMul(int a, Quaternion* base);
+    void hkTransform_setMul_2(int a, Quaternion* base);
 };
 struct Dispatch
 {
@@ -122,7 +122,7 @@ struct FUN_00cf59e0_Class
 void FUN_00cf59e0_Class::hkpTransformShape_getAabbImpl(int a, float factor, int flags)
 {
     PackedTransform transformed;
-    transformed.hkTransform_setMul(a, &quaternion);
+    transformed.hkTransform_setMul_2(a, &quaternion);
     dispatch->vfn1c(&transformed, factor, flags);
 }
 

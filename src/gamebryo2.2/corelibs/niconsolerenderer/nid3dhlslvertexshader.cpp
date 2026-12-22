@@ -161,7 +161,7 @@ struct VS_00e972e0_Entry
     const void* m_pConstantData;
     bool m_bOwnsData;
     bool m_bFlag1;
-    void NiFixedString_OperatorAssign(VS_00e972e0_Str& kName);
+    void NiFixedString_OperatorAssign_2(VS_00e972e0_Str& kName);
 };
 struct VS_00e972e0_Renderer
 {
@@ -371,7 +371,7 @@ bool VS_00e972e0_Shader::NiD3DHLSLVertexShader_SetShaderConstant(VS_00e972e0_Ent
         if (temporary.kVariable.m_kHandle == DAT_0109b220)
         {
             temporary.kVariable.FUN_0043ba10(pkEntry->m_kName);
-            pkEntry->NiFixedString_OperatorAssign(temporary.kVariable);
+            pkEntry->NiFixedString_OperatorAssign_2(temporary.kVariable);
         }
         char* pcVariable = temporary.kVariable.m_kHandle;
         void* hConstant = m_pShaderConstantTable->FindConstantByName(0, pcVariable);
@@ -439,7 +439,7 @@ struct ArrayShader : VS_00e972e0_Shader
 // Resolves the constant by name, then uploads matrix, float, integer, or boolean data to shader registers, optionally using the supplied entry order.
 // @f3 0x00899490
 // name: inferred, medium confidence: NiD3DHLSLVertexShader::SetShaderConstantArray
-void VS_00e972e0_Entry::NiFixedString_OperatorAssign(VS_00e972e0_Str& other){
+void VS_00e972e0_Entry::NiFixedString_OperatorAssign_2(VS_00e972e0_Str& other){
  char* value=other.m_kHandle;
  if(m_kSecondaryString.m_kHandle!=value){
   if(value!=DAT_0109b220)InterlockedIncrement((volatile long*)(value-8));
@@ -485,7 +485,7 @@ bool ArrayShader::NiD3DHLSLVertexShader_SetShaderConstantArray(VS_00e972e0_Entry
         if (kVariableName.m_kHandle == DAT_0109b220)
         {
             kVariableName.FUN_0043ba10(pkEntry->m_kName);
-            pkEntry->NiFixedString_OperatorAssign(kVariableName);
+            pkEntry->NiFixedString_OperatorAssign_2(kVariableName);
         }
 
         char* pcVariable = kVariableName.m_kHandle;

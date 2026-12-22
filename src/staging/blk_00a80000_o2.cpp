@@ -527,14 +527,14 @@ void __cdecl FUN_00a9b8b0()
 }
 
 struct FUN_00a85520_class {
-    void NiMatrix3_OperatorMultiply(float* dst, float scale);
+    void NiMatrix3_OperatorMultiply_3(float* dst, float scale);
 };
 
 // Multiplies the nine floats starting at this by scale and writes the results to dst.
 // @fnv 0x00a85520
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiMatrix3::operator* | NiSkinInstance_Win32.obj | tesv_win, hash, low
-void FUN_00a85520_class::NiMatrix3_OperatorMultiply(float* afOut, float scale)
+void FUN_00a85520_class::NiMatrix3_OperatorMultiply_3(float* afOut, float scale)
 {
     *afOut = *(float*)this * scale;
     afOut[1] = ((float*)this)[1] * scale;
@@ -778,12 +778,12 @@ struct SdmDerived {
     void* m_vt;
     void* m_iWordAt04;
     void* m_8;
-    void* NiTPointerMap_ScalarDeletingDestructor(char flag);
+    void* NiTPointerMap_ScalarDeletingDestructor_28(char flag);
 };
 
 // @fnv 0x00a8fa10
 // name: inferred, medium confidence: NiTPointerMap::ScalarDeletingDestructor
-void* SdmDerived::NiTPointerMap_ScalarDeletingDestructor(char flag)
+void* SdmDerived::NiTPointerMap_ScalarDeletingDestructor_28(char flag)
 {
     m_vt = (void*)&vftable_SdmDerived;
     ((NiTFixedStringMap_NiAVObject___*)this)->RemoveAll();
@@ -805,12 +805,12 @@ struct FUN_00a90260_class
     void* m_vft;
     void* m_iWordAt04;
 
-    void* __thiscall NiTArray_ScalarDeletingDestructor(int flags);
+    void* __thiscall NiTArray_ScalarDeletingDestructor_8(int flags);
 };
 
 // @fnv 0x00a90260
 // pdb: NiTArray<char const *,NiTMallocInterface<char const *> >::`scalar deleting destructor' | TESScriptFunctions.obj | fnv360_0822_retail, vtable, medium
-void* __thiscall FUN_00a90260_class::NiTArray_ScalarDeletingDestructor(int flags)
+void* __thiscall FUN_00a90260_class::NiTArray_ScalarDeletingDestructor_8(int flags)
 {
     void* p = m_iWordAt04;
     m_vft = DAT_0109f9a4;
@@ -1686,7 +1686,7 @@ void __cdecl ReleaseObjectArray(void*);
 struct FUN_00a910f0_class {
     void* vft;
     void* buffer;
-    FUN_00a910f0_class* NiTArray_ScalarDeletingDestructor_2(unsigned char flags);
+    FUN_00a910f0_class* NiTArray_ScalarDeletingDestructor_10(unsigned char flags);
 };
 struct FUN_00aa4060_class {
     void MemoryManager_Deallocate(void* object);
@@ -1694,7 +1694,7 @@ struct FUN_00aa4060_class {
 extern FUN_00aa4060_class DAT_011f6238;
 // @fnv 0x00a910f0
 // pdb: NiTArray<TESIdleForm *,NiTMallocInterface<TESIdleForm *> >::`scalar deleting destructor' | TESIdleManager.obj | fnv360_0822_retail, vtable, medium
-FUN_00a910f0_class* FUN_00a910f0_class::NiTArray_ScalarDeletingDestructor_2(unsigned char flags) {
+FUN_00a910f0_class* FUN_00a910f0_class::NiTArray_ScalarDeletingDestructor_10(unsigned char flags) {
     vft = &DAT_0109f9bc;
     ReleaseObjectArray(buffer);
     if (flags & 1) DAT_011f6238.MemoryManager_Deallocate(this);
@@ -1704,7 +1704,7 @@ FUN_00a910f0_class* FUN_00a910f0_class::NiTArray_ScalarDeletingDestructor_2(unsi
 namespace fnv_00a91120 {
 struct S_a91120_Alloc { void* FUN_00aa3e40(unsigned int size); };
 extern S_a91120_Alloc DAT_011f6238;
-void* __cdecl NiTNewInterface_Allocate(unsigned int count);
+void* __cdecl NiTNewInterface_Allocate_4(unsigned int count);
 struct S_a91120_Blk {
     unsigned char* unk00;
     unsigned int unk04;
@@ -1713,7 +1713,7 @@ struct S_a91120_Blk {
     S_a91120_Blk(unsigned int n) throw() {
         unk04 = n;
         unk08 = 0;
-        if (n > 0) unk00 = (unsigned char*)NiTNewInterface_Allocate(n);
+        if (n > 0) unk00 = (unsigned char*)NiTNewInterface_Allocate_4(n);
         else unk00 = 0;
     }
     unsigned char* GetAt(unsigned int i) {
@@ -1875,7 +1875,7 @@ struct NiParticleBuffer {
     unsigned short used;
     unsigned short growth;
     unsigned short flags;
-    void __thiscall NiTArray_SetSize(int);
+    void __thiscall NiTArray_SetSize_2(int);
 };
 struct NiParticleSubobject {
     void* first;
@@ -1901,7 +1901,7 @@ NiParticleObject* __cdecl CreateNiParticleObject() {
         object->vtable = (void*)&DAT_010a1024;
         object->firstMember.FUN_00a69940();
         object->secondMember.FUN_00a69940();
-        object->buffer.NiTArray_SetSize(2);
+        object->buffer.NiTArray_SetSize_2(2);
         object->buffer.flags = 0;
         return object;
     }
@@ -2633,7 +2633,7 @@ public:
     __forceinline NiDepthStencilBufferA9F() throw() {}
     virtual ~NiDepthStencilBufferA9F() throw();
 
-    static NiDepthStencilBufferA9F* Ni2DBuffer_Create(unsigned int uiWidth, unsigned int uiHeight,
+    static NiDepthStencilBufferA9F* Ni2DBuffer_Create_2(unsigned int uiWidth, unsigned int uiHeight,
         RendererDataA9F* pkRendererData);
 };
 
@@ -2642,7 +2642,7 @@ public:
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: Ni2DBuffer::Create | Ni2DBuffer.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: NiDepthStencilBuffer::Create)
 // pdb params: uiWidth, uiHeight, pkData
-NiDepthStencilBufferA9F* NiDepthStencilBufferA9F::Ni2DBuffer_Create(unsigned int uiWidth, unsigned int uiHeight,
+NiDepthStencilBufferA9F* NiDepthStencilBufferA9F::Ni2DBuffer_Create_2(unsigned int uiWidth, unsigned int uiHeight,
     RendererDataA9F* pkRendererData)
 {
     NiDepthStencilBufferA9F* pkBuffer = new NiDepthStencilBufferA9F;
@@ -3308,14 +3308,14 @@ public:
     unsigned short unk08;
     unsigned short m_0a;
     unsigned short m_0c;
-    void NiTArray_SetAt(unsigned int idx, NiRefStubB5542** a2);
+    void NiTArray_SetAt_7(unsigned int idx, NiRefStubB5542** a2);
 };
 
 // Sets the NiRefStub at idx, updating m_0a/m_0c and swapping the reference with ref-counted destroy/increment.
 // @fnv 0x00a9ba90
 // pdb: NiTArray<NiPointer<NiScreenTexture>,NiTNewInterface<NiPointer<NiScreenTexture> > >::SetAt | NiOldScreenSpace.obj | fnv360_0822_retail, objrun_prop, medium
 // pdb params: uiIndex, element
-void FUN_00a9ba90_cls::NiTArray_SetAt(unsigned int idx, NiRefStubB5542** apRefStub) {
+void FUN_00a9ba90_cls::NiTArray_SetAt_7(unsigned int idx, NiRefStubB5542** apRefStub) {
     static StaticKeyB5542 key(0);
     if (idx >= m_0a) {
         m_0a = (unsigned short)(idx + 1);

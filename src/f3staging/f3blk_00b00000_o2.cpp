@@ -1139,7 +1139,7 @@ public:
     PoolEffect** data;
     unsigned short capacity, size, count, growBy;
     PoolEffect* const& GetAt(unsigned int index) const { return data[index]; }
-    __declspec(noinline) void NiTArray_SetAt_5(unsigned int index, PoolEffect* const& value) {
+    __declspec(noinline) void NiTArray_SetAt_4(unsigned int index, PoolEffect* const& value) {
         if (index >= size) {
             size = static_cast<unsigned short>(index + 1);
             if (value != 0) ++count;
@@ -1172,26 +1172,26 @@ public:
 
 // pdb: ImageSpaceManager::InitEffects | ImageSpaceManager.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 void EffectManager::ImageSpaceManager_InitEffects() {
-    { PoolEffect* effect = new FUN_00c05680; effects.NiTArray_SetAt_5(13, effect); }
-    { PoolEffect* effect = new RefractionImageSpaceEffect; effects.NiTArray_SetAt_5(2, effect); }
-    { PoolEffect* effect = new ImageSpaceEffectWithTwoTextures; effects.NiTArray_SetAt_5(8, effect); }
-    { PoolEffect* effect = new FUN_00bad500; effects.NiTArray_SetAt_5(1, effect); }
-    { PoolEffect* effect = new FUN_00c05420; effects.NiTArray_SetAt_5(0, effect); }
-    { PoolEffect* effect = new FUN_00c04d20_class; effects.NiTArray_SetAt_5(3, effect); }
-    { PoolEffect* effect = new FUN_00b3a3f0; effects.NiTArray_SetAt_5(10, effect); }
-    { PoolEffect* effect = new FUN_00bc0600; effects.NiTArray_SetAt_5(11, effect); }
-    { PoolEffect* effect = new FUN_00b855f0; effects.NiTArray_SetAt_5(4, effect); }
-    { PoolEffect* effect = new FUN_00c049c0; effects.NiTArray_SetAt_5(12, effect); }
-    { PoolEffect* effect = new FUN_00b23330; effects.NiTArray_SetAt_5(7, effect); }
-    { PoolEffect* effect = new FUN_00b5a590; effects.NiTArray_SetAt_5(5, effect); }
-    { PoolEffect* effect = new FUN_00b5a410; effects.NiTArray_SetAt_5(6, effect); }
-    { PoolEffect* effect = new FUN_00b2c330; effects.NiTArray_SetAt_5(14, effect); }
-    { PoolEffect* effect = new FUN_00c04600; effects.NiTArray_SetAt_5(15, effect); }
-    { PoolEffect* effect = new FUN_00ba15e0; effects.NiTArray_SetAt_5(31, effect); }
-    { PoolEffect* effect = new FUN_00ba02f0; effects.NiTArray_SetAt_5(32, effect); }
-    { PoolEffect* effect = new FUN_00b9b830; effects.NiTArray_SetAt_5(33, effect); }
-    { PoolEffect* effect = new FUN_00b85e70; effects.NiTArray_SetAt_5(9, effect); }
-    { PoolEffect* effect = new FUN_00bb9180_cls; effects.NiTArray_SetAt_5(30, effect); }
+    { PoolEffect* effect = new FUN_00c05680; effects.NiTArray_SetAt_4(13, effect); }
+    { PoolEffect* effect = new RefractionImageSpaceEffect; effects.NiTArray_SetAt_4(2, effect); }
+    { PoolEffect* effect = new ImageSpaceEffectWithTwoTextures; effects.NiTArray_SetAt_4(8, effect); }
+    { PoolEffect* effect = new FUN_00bad500; effects.NiTArray_SetAt_4(1, effect); }
+    { PoolEffect* effect = new FUN_00c05420; effects.NiTArray_SetAt_4(0, effect); }
+    { PoolEffect* effect = new FUN_00c04d20_class; effects.NiTArray_SetAt_4(3, effect); }
+    { PoolEffect* effect = new FUN_00b3a3f0; effects.NiTArray_SetAt_4(10, effect); }
+    { PoolEffect* effect = new FUN_00bc0600; effects.NiTArray_SetAt_4(11, effect); }
+    { PoolEffect* effect = new FUN_00b855f0; effects.NiTArray_SetAt_4(4, effect); }
+    { PoolEffect* effect = new FUN_00c049c0; effects.NiTArray_SetAt_4(12, effect); }
+    { PoolEffect* effect = new FUN_00b23330; effects.NiTArray_SetAt_4(7, effect); }
+    { PoolEffect* effect = new FUN_00b5a590; effects.NiTArray_SetAt_4(5, effect); }
+    { PoolEffect* effect = new FUN_00b5a410; effects.NiTArray_SetAt_4(6, effect); }
+    { PoolEffect* effect = new FUN_00b2c330; effects.NiTArray_SetAt_4(14, effect); }
+    { PoolEffect* effect = new FUN_00c04600; effects.NiTArray_SetAt_4(15, effect); }
+    { PoolEffect* effect = new FUN_00ba15e0; effects.NiTArray_SetAt_4(31, effect); }
+    { PoolEffect* effect = new FUN_00ba02f0; effects.NiTArray_SetAt_4(32, effect); }
+    { PoolEffect* effect = new FUN_00b9b830; effects.NiTArray_SetAt_4(33, effect); }
+    { PoolEffect* effect = new FUN_00b85e70; effects.NiTArray_SetAt_4(9, effect); }
+    { PoolEffect* effect = new FUN_00bb9180_cls; effects.NiTArray_SetAt_4(30, effect); }
     for (int pass = 0; pass < 7; ++pass) {
         FUN_00ba4640* first = new FUN_00ba4640;
         first->SetPass(pass + 1);
@@ -1279,9 +1279,9 @@ void EffectManager::ImageSpaceManager_InitEffects() {
     effects.SetAt(111, new FUN_00b17f30);
     effects.SetAt(112, new FUN_00b18080);
     effects.SetAt(113, new FUN_00b181d0);
-    { PoolEffect* effect = new FUN_00b16d40; effects.NiTArray_SetAt_5(114, effect); }
-    { PoolEffect* effect = new FUN_00b17080; effects.NiTArray_SetAt_5(115, effect); }
-    { PoolEffect* effect = new FUN_00b11950; effects.NiTArray_SetAt_5(77, effect); }
+    { PoolEffect* effect = new FUN_00b16d40; effects.NiTArray_SetAt_4(114, effect); }
+    { PoolEffect* effect = new FUN_00b17080; effects.NiTArray_SetAt_4(115, effect); }
+    { PoolEffect* effect = new FUN_00b11950; effects.NiTArray_SetAt_4(77, effect); }
     for (unsigned int index = 34; index < 116; ++index) {
         if (effects.GetAt(index) != 0)
             static_cast<ShaderEffect*>(effects.GetAt(index))->Initialize();
@@ -3098,10 +3098,10 @@ struct ActivePassList
 {
     void* head;
     void* next;
-    void BSSimpleList_RemoveAll_3();
+    void BSSimpleList_RemoveAll_4();
     ~ActivePassList()
     {
-        BSSimpleList_RemoveAll_3();
+        BSSimpleList_RemoveAll_4();
     }
 };
 
@@ -4075,7 +4075,7 @@ struct Sub2c_af60
 
 {
 
-    void BSSimpleList_RemoveAll_3();
+    void BSSimpleList_RemoveAll_4();
 
 };
 
@@ -4572,7 +4572,7 @@ void Renderer_af60::BSBatchRenderer_RenderNextAlpha(int idx, Cam_af60* cam, bool
 
             {
 
-                e->m_08->m_2c.BSSimpleList_RemoveAll_3();
+                e->m_08->m_2c.BSSimpleList_RemoveAll_4();
 
             }
 
@@ -5601,14 +5601,14 @@ struct ImageSpaceOwner
     int unk1f4;
     void* pGeom1f8;
     bool bUseAlt;
-    void ImageSpaceManager_RenderEffect(ISEffectShader* apShader, void* apArg2, NiTexture* apSource, BSRenderedTexture* apDest,
+    void ImageSpaceManager_RenderEffect_3(ISEffectShader* apShader, void* apArg2, NiTexture* apSource, BSRenderedTexture* apDest,
                       void* apArg5, void* apArg6);
 };
 
 // @fnv 0x00b8c980
 // pdb: ImageSpaceManager::RenderEffect | ImageSpaceManager.obj | fnv360_1110_retail, call_seq, medium
 // pdb params: apEffect, apRenderer, apSourceBuffer, apDestinationBuffer, apParam, abEndFrame
-void ImageSpaceOwner::ImageSpaceManager_RenderEffect(ISEffectShader* apShader, void* apArg2, NiTexture* apSource,
+void ImageSpaceOwner::ImageSpaceManager_RenderEffect_3(ISEffectShader* apShader, void* apArg2, NiTexture* apSource,
                                    BSRenderedTexture* apDest, void* apArg5, void* apArg6)
 {
     TLSTagGuard kGuard(0x27);
@@ -6212,7 +6212,7 @@ struct PassGroup99 {
 struct PassMap99
 {
     bool FUN_00bea7b0(unsigned int uiKey, unsigned int& uiValue) const;
-    void NiTMapBase_SetAt_4(unsigned int uiKey, unsigned int uiValue);
+    void NiTMapBase_SetAt_11(unsigned int uiKey, unsigned int uiValue);
     void* m_ppVirtualMethodTable;
     unsigned int m_uiHashSize;
     void* m_ppkHashTable;
@@ -6220,7 +6220,7 @@ struct PassMap99
 };
 struct PassList99
 {
-    void BSSimpleList_Insert(unsigned int uiPass, int(__cdecl* pfnCompare)(unsigned short, unsigned short));
+    void BSSimpleList_Insert_2(unsigned int uiPass, int(__cdecl* pfnCompare)(unsigned short, unsigned short));
 };
 int __cdecl FUN_00b0e4f0(unsigned short usA, unsigned short usB);
 struct S00b99c90_Shell
@@ -6275,14 +6275,14 @@ void S00b99c90_Shell::BSBatchRenderer_RegisterPass(RenderPass99* pkPass, unsigne
     if (!m_kGroupIndexMap.FUN_00bea7b0(uiPass, uiFound))
     {
         uiIndex = m_kGroupIndexMap.m_uiCount;
-        m_kGroupIndexMap.NiTMapBase_SetAt_4(uiPass, uiIndex);
+        m_kGroupIndexMap.NiTMapBase_SetAt_11(uiPass, uiIndex);
         m_pPassBucketEntries[uiIndex].BSBatchRenderer_PassGroup_Clear(false);
     }
     else
         uiIndex = uiFound;
     PassGroup99* const buckets = *reinterpret_cast<PassGroup99* const volatile*>(&m_pPassBucketEntries);
     if (buckets[uiIndex].IsEmpty())
-        m_kActivePassList.BSSimpleList_Insert(uiPass, FUN_00b0e4f0);
+        m_kActivePassList.BSSimpleList_Insert_2(uiPass, FUN_00b0e4f0);
     if (pkPass->m_bIsAlpha && (uiPass < 0x238 || uiPass > 0x23e))
         m_pPassBucketEntries[uiIndex].BSBatchRenderer_PassGroup_AddHead(iGroup, pkPass);
     else
@@ -6349,7 +6349,7 @@ struct Node {
     unsigned short unk00;
     unsigned short pad02;
     Node* next;
-    void BSSimpleList_RemoveAll_3();
+    void BSSimpleList_RemoveAll_4();
 };
 
 struct Container {
@@ -6368,7 +6368,7 @@ void Container::FUN_00b0f430()
         items = node->next;
         unk00 = node->unk00;
         node->next = 0;
-        node->BSSimpleList_RemoveAll_3();
+        node->BSSimpleList_RemoveAll_4();
         DAT_01090a78.MemoryManager_Deallocate(node);
     }
     else
@@ -6883,14 +6883,14 @@ struct AllocationTagGuardB1d900 {
 struct CallerB1d900 {
  unsigned unk00,unk04;
  void** entries;
- void ImageSpaceManager_RenderEffect(void*,int,int,int,int,int);
+ void ImageSpaceManager_RenderEffect_3(void*,int,int,int,int,int);
  void FUN_00b1d900(unsigned,int,int,int,int,int);
 };
 // pdb: ImageSpaceManager::RenderEffect | ImageSpaceManager.obj | fnv360_1110_retail, call_gap, low
 // pdb params: aiEffect, apRenderer, apSourceBuffer, apDestinationBuffer, apParam, abEndFrame
 void CallerB1d900::FUN_00b1d900(unsigned index,int b,int c,int d,int e,int f) {
  AllocationTagGuardB1d900 guard(0x27);
- ImageSpaceManager_RenderEffect(entries[index],b,c,d,e,f);
+ ImageSpaceManager_RenderEffect_3(entries[index],b,c,d,e,f);
 }
 }   // namespace f3m_00b1d900
 
@@ -6916,7 +6916,7 @@ struct Map
         }
         return 0;
     }
-    void NiTMapBase_GetNext_2(MapIterator& pos, unsigned int& key, unsigned int& value) const;
+    void NiTMapBase_GetNext_7(MapIterator& pos, unsigned int& key, unsigned int& value) const;
 };
 
 struct Slot
@@ -6937,7 +6937,7 @@ struct Record
 
 struct Cache
 {
-    void BSSimpleList_RemoveAll_3();
+    void BSSimpleList_RemoveAll_4();
 };
 }
 
@@ -6962,7 +6962,7 @@ void f3m_00b0f640_Owner::BSBatchRenderer_ClearRenderPasses(int unused)
     {
         unsigned int key;
         unsigned int index;
-        m_kMap.NiTMapBase_GetNext_2(pos, key, index);
+        m_kMap.NiTMapBase_GetNext_7(pos, key, index);
         f3m_00b0f640::Record* __restrict record = &m_pRecords[index];
         for (int i = 0; i < 5; i++)
         {
@@ -6978,7 +6978,7 @@ void f3m_00b0f640_Owner::BSBatchRenderer_ClearRenderPasses(int unused)
         }
         record->m_i64 = 0;
     }
-    m_kCache.BSSimpleList_RemoveAll_3();
+    m_kCache.BSSimpleList_RemoveAll_4();
 }
 }   // namespace f3m_00b0f640
 
@@ -7076,7 +7076,7 @@ void ListB0F::BSTPersistentList_AddTail(void** parameter) {
 // @f3 0x00b0fad0
 namespace f3m_00b0fad0 {
 namespace ActionB0fad0 {
-struct State { void BSSimpleList_RemoveAll_3(); };
+struct State { void BSSimpleList_RemoveAll_4(); };
 struct Target {
 virtual void slot0();
 virtual void slot1();
@@ -7135,7 +7135,7 @@ void Object::BSBatchRenderer_GeometryGroup_Render(void* value) {
  if((flags&1)>0u) BSBatchRenderer_RenderPersistentPassList(&payload,value);
  else { Target* object=target; if(object) object->action(1,0x2f1,value); }
  Target* object=target;
- if(object) object->state.BSSimpleList_RemoveAll_3();
+ if(object) object->state.BSSimpleList_RemoveAll_4();
  count=0;
 }
 }
@@ -7395,11 +7395,11 @@ struct Node {
  static void* operator new(unsigned size) throw() { return DAT_01090a78.MemoryManager_Allocate(size); }
  Node(unsigned short input) : value(input),next(0) {}
  void FUN_00b0eb60(unsigned*);
- void BSSimpleList_Insert(unsigned,int (__cdecl*)(unsigned short,unsigned short));
+ void BSSimpleList_Insert_2(unsigned,int (__cdecl*)(unsigned short,unsigned short));
 };
 // pdb: BSSimpleList<unsigned short>::Insert | BSBatchRenderer.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apNewItem, apCompareFn
-void Node::BSSimpleList_Insert(unsigned value,int (__cdecl* compare)(unsigned short,unsigned short)) {
+void Node::BSSimpleList_Insert_2(unsigned value,int (__cdecl* compare)(unsigned short,unsigned short)) {
  const unsigned input=*(volatile unsigned*)&value;
  if((unsigned short)input) {
   Node* previous=0;

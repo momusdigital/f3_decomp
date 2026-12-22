@@ -90,12 +90,12 @@ struct NiTFixedStringMap_NiAVObject___
 struct FUN_00ee9070_shell : NiTFixedStringMap_NiAVObject___
 {
     void* m_p;
-    FUN_00ee9070_shell* __thiscall NiTMapBase_ScalarDeletingDestructor(bool);
+    FUN_00ee9070_shell* __thiscall NiTMapBase_ScalarDeletingDestructor_24(bool);
 };
 // Sets the vtable, removes all entries, frees the object at offset 8, and optionally deallocates this instance.
 // @fnv 0x00ee9070
 // pdb: NiTMapBase<DFALL<NiTMapItem<TESFile *,TESWorldSpace::OFFSET_DATA *> >,TESFile *,TESWorldSpace::OFFSET_DATA *>::`scalar deleting destructor' | TESWorldSpace.obj | fnv360_0822_retail, vtable, high
-FUN_00ee9070_shell* __thiscall FUN_00ee9070_shell::NiTMapBase_ScalarDeletingDestructor(bool b)
+FUN_00ee9070_shell* __thiscall FUN_00ee9070_shell::NiTMapBase_ScalarDeletingDestructor_24(bool b)
 {
     *(void**)this = &DAT_01101378;
     RemoveAll();
@@ -1508,7 +1508,7 @@ struct CacheStringReader {
     bool FUN_00c22cf0(NiFileE93*, char*, unsigned int);
 };
 NiFileE93* __cdecl FUN_0089f1d0(const char*, int, unsigned int);
-void __cdecl NiStreamLoadBinary(NiFileE93*, unsigned int*);
+void __cdecl NiStreamLoadBinary_5(NiFileE93*, unsigned int*);
 extern bool DAT_0106c4de;
 // pdb: NiGPUProgramCache::Load | NiGPUProgramCache.obj | fnv360_0822_retail, call_gap_sim, low
 bool NiGPUProgramCacheE93::LoadCacheFile()
@@ -1537,7 +1537,7 @@ bool NiGPUProgramCacheE93::LoadCacheFile()
             bool bLittleEndian;
             InvokeAndAccumulate(pkFile, &bLittleEndian);
             unsigned int uiVersion;
-            NiStreamLoadBinary(pkFile, &uiVersion);
+            NiStreamLoadBinary_5(pkFile, &uiVersion);
             if (uiVersion < 5)
             {
                 delete pkFile;

@@ -173,14 +173,14 @@ struct NavigationList : NavigationBase, NavigationNode
     const char* templateName;
     unsigned short count;
     bool ListBox_IsEnabled_7();
-    NavigationTile* ListBox_GetHighlightTarget(unsigned int action);
+    NavigationTile* ListBox_GetHighlightTarget_7(unsigned int action);
 };
 float __cdecl BSRoundToNearest(float value, float step);
 int FUN_00bea9e0(const char*);int Tile_AddUserTrait(const char*,int);
 // @fnv 0x007214b0
 // pdb: ListBox<TERMINAL_MENU_ITEM *>::GetHighlightTarget | ComputersMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-NavigationTile* NavigationList::ListBox_GetHighlightTarget(unsigned int action)
+NavigationTile* NavigationList::ListBox_GetHighlightTarget_7(unsigned int action)
 {
     NavigationTile* result = 0;
     int delta = 0;

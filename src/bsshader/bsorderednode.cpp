@@ -266,8 +266,8 @@ struct S_00bc2f30_Arr
     unsigned short esize;
     unsigned short unk0c;
     unsigned short growBy;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
 };
 struct S_00bc2f30_Vec
 {
@@ -294,7 +294,7 @@ struct S_00bc2f30_Base
 };
 extern const char* DAT_01201f84;
 char* __cdecl NiGetViewerString_2(const char* s);
-char* __cdecl NiGetViewerString(const char* fmt, ...);
+char* __cdecl NiGetViewerString_3(const char* fmt, ...);
 struct S_00bc2f30_Cls : S_00bc2f30_Base
 {
     int unk00;
@@ -351,8 +351,8 @@ __forceinline void S_00bc2f30_Add(S_00bc2f30_Arr* a, char* s)
 {
     unsigned int i = a->esize;
     if (i >= a->size)
-        a->NiTArray_SetSize_3(i + a->growBy);
-    a->NiTArray_SetAt(i, s);
+        a->NiTArray_SetSize(i + a->growBy);
+    a->NiTArray_SetAt_4(i, s);
 }
 // @fnv 0x00bc2f30
 // pdb: BSOrderedNode::GetViewerStrings | BSOrderedNode.obj | fnv360_0822_retail, ustr, medium
@@ -361,7 +361,7 @@ void S_00bc2f30_Cls::AppendAlphaSortBound(S_00bc2f30_Arr* a)
 {
     NiNode_GetViewerStrings(a);
     S_00bc2f30_Add(a, NiGetViewerString_2(DAT_01201f84));
-    S_00bc2f30_Add(a, NiGetViewerString("bHasStaticBound", mBC));
+    S_00bc2f30_Add(a, NiGetViewerString_3("bHasStaticBound", mBC));
     S_00bc2f30_Vec sortVec;
     m68.NiTransform_OperatorMultiply(&sortVec, &unkAC);
     S_00bc2f30_Bound b;

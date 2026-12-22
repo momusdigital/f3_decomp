@@ -70,8 +70,8 @@ void __stdcall hkpHeightFieldAgent_getClosestPoints(void* apArg1, void* apArg2, 
 
 typedef void (*S_00d321e0_Func)();
 
-void hkpSymmetricAgentLinearCast_staticGetPenetrations();
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints();
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_2();
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_2();
 void hkpHeightFieldAgent_staticGetPenetrations();
 void hkpHeightFieldAgent_staticGetClosestPoints();
 void hkpHeightFieldAgent_staticLinearCast();
@@ -103,7 +103,7 @@ void __cdecl hkpHeightFieldAgent_staticGetClosestPoints(int a, int b, int c, D32
 // @fnv 0x00d323b0
 // pdb: hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::staticGetClosestPoints | hkpHeightFieldAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints(int aiArg1, int aiArg2, int aiArg3, int aiData)
+void __cdecl hkpSymmetricAgentLinearCast_staticGetClosestPoints_2(int aiArg1, int aiArg2, int aiArg3, int aiData)
 {
     D323B0Collector collector(aiData);
     hkpHeightFieldAgent_staticGetClosestPoints(aiArg2, aiArg1, aiArg3, &collector);
@@ -174,7 +174,7 @@ struct FUN_00d32370_cls {
 // @fnv 0x00d32370
 // pdb: hkpSymmetricAgentLinearCast<hkpHeightFieldAgent>::staticGetPenetrations | hkpHeightFieldAgent.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: bodyA, bodyB, input, collector
-void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations(int aiArg1, int aiArg2, int aiArg3, int a4) {
+void __cdecl hkpSymmetricAgentLinearCast_staticGetPenetrations_2(int aiArg1, int aiArg2, int aiArg3, int a4) {
     FUN_00d32370_cls local;
     local.flag = 0;
     local.d = a4;

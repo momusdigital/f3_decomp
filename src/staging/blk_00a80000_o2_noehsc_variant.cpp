@@ -394,7 +394,7 @@ template <class T> class S911d0_ArrayBase
         }
         m_pBase[uiIndex] = element;
     }
-    void NiTArray_SetSize_2(int iFlags);
+    void NiTArray_SetSize(int iFlags);
 
     T* m_pBase;
     unsigned short m_usMaxSize;
@@ -456,7 +456,7 @@ FUN_00a911d0::~FUN_00a911d0()
             DAT_011f5e50->FindOrAdd(&pkDelete);
         }
     }
-    m_kEntries.NiTArray_SetSize_2(0);
+    m_kEntries.NiTArray_SetSize(0);
 }
 
 extern void(__stdcall* DAT_00fdf05c)(void*);

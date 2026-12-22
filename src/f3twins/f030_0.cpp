@@ -11,7 +11,7 @@ void __fastcall FUN_004580f0(void*);
 extern char DAT_00e04614;
 void __fastcall FUN_00bfcfe0(void*);
 extern char DAT_00e24a5c;
-void __fastcall NiGeometry_Constructor(void*);
+void __fastcall NiGeometry_Constructor_2(void*);
 extern char DAT_00e31624;
 void __fastcall NiSingleInterpController_Constructor(void*);
 extern char DAT_00e31744;
@@ -75,7 +75,7 @@ struct C_008553b0 { void* vt; void* FUN_008553b0(); };
 // pdb params: kStream
 void* C_008553b0::FUN_008553b0()
 {
-    NiGeometry_Constructor(this);
+    NiGeometry_Constructor_2(this);
     vt = &DAT_00e24a5c;
     return this;
 }

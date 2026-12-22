@@ -2265,18 +2265,18 @@ class FUN_00ba94b0 : public MidLevel
 {
   public:
     int unk10;
-    void NiTArray_SetSize(unsigned int n);
+    void NiTArray_SetSize_3(unsigned int n);
     FUN_00ba94b0(unsigned int n);
 };
 
-// Constructs a FUN_00ba94b0 object by calling the MidLevel base constructor, zeroing unk10, and invoking NiTArray_SetSize.
+// Constructs a FUN_00ba94b0 object by calling the MidLevel base constructor, zeroing unk10, and invoking NiTArray_SetSize_3.
 // @fnv 0x00ba94b0
 // pdb: BSShaderProperty::RenderPassArray::RenderPassArray | BSShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aiCount
 FUN_00ba94b0::FUN_00ba94b0(unsigned int n) : MidLevel(n)
 {
     unk10 = 0;
-    NiTArray_SetSize(n);
+    NiTArray_SetSize_3(n);
 }
 
 }

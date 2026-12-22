@@ -21,7 +21,7 @@ struct FUN_00914ad0Array
     unsigned int m_uiSize;
     unsigned int m_uiGrowBy;
     unsigned int m_uiESize;
-    void NiTLargeArray_SetSize_2(unsigned int count);
+    void NiTLargeArray_SetSize_5(unsigned int count);
 };
 struct S9154_Controller
 {
@@ -134,7 +134,7 @@ void __cdecl bhkBlendController_DoHit(S9154_Object* object, float middle, bool a
                 keys[2].value1 = 1.0f;
                 keys[2].value2 = 1.0f;
                 keys[2].time = 0.5f;
-                blendController->keys.NiTLargeArray_SetSize_2(3);
+                blendController->keys.NiTLargeArray_SetSize_5(3);
                 for (unsigned i = 0; i < 3; ++i)
                     blendController->bhkBlendController_AddKey(&keys[i]);
                 blendController->start = 0.0f;

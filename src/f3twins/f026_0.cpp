@@ -152,9 +152,9 @@ void C_008cdec0::FUN_008cdec0()
     FUN_0089e890(f4);
 }
 
-struct C_00910360 { void* vt; void* f4; void NiTLargeArray_Destructor(); };
+struct C_00910360 { void* vt; void* f4; void NiTLargeArray_Destructor_2(); };
 // name: inferred, medium confidence: NiTLargeArray::~NiTLargeArray
-void C_00910360::NiTLargeArray_Destructor()
+void C_00910360::NiTLargeArray_Destructor_2()
 {
     vt = &DAT_00e36038;
     FUN_0089e890(f4);

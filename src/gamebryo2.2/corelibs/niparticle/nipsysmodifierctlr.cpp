@@ -305,8 +305,8 @@ struct FUN_00c315b0_arr
     unsigned short m_iArrayLength;
     unsigned short unk0C;
     unsigned short m_iGrowBy;
-    void NiTArray_SetSize_3(unsigned int newSize);
-    void NiTArray_SetAt(unsigned int index, void*& item);
+    void NiTArray_SetSize(unsigned int newSize);
+    void NiTArray_SetAt_4(unsigned int index, void*& item);
 };
 
 struct FUN_00c315b0_cls
@@ -331,7 +331,7 @@ struct FUN_00c315b0_cls
 
 extern void __stdcall NiSingleInterpController_GetViewerStrings(FUN_00c315b0_arr* arr);
 extern void* __cdecl NiGetViewerString_2(void* p);
-extern void* __cdecl FUN_00a7d5e0(const char* fmt, void* p);
+extern void* __cdecl NiGetViewerString_12(const char* fmt, void* p);
 extern void* DAT_012027c8;
 
 // @fnv 0x00c315b0
@@ -346,26 +346,26 @@ void FUN_00c315b0_cls::AppendModifierInfo(void* arg)
     if (count >= arr->m_iCap)
     {
         arg = v1;
-        arr->NiTArray_SetSize_3(count + arr->m_iGrowBy);
+        arr->NiTArray_SetSize(count + arr->m_iGrowBy);
     }
     else
     {
         arg = v1;
     }
-    arr->NiTArray_SetAt(count, arg);
+    arr->NiTArray_SetAt_4(count, arg);
     void* pModifierName = m_pModifierName;
-    void* pNameString = FUN_00a7d5e0("Modifier Name", pModifierName);
+    void* pNameString = NiGetViewerString_12("Modifier Name", pModifierName);
     count = arr->m_iArrayLength;
     if (count >= arr->m_iCap)
     {
         arg = pNameString;
-        arr->NiTArray_SetSize_3(count + arr->m_iGrowBy);
+        arr->NiTArray_SetSize(count + arr->m_iGrowBy);
     }
     else
     {
         arg = pNameString;
     }
-    arr->NiTArray_SetAt(count, arg);
+    arr->NiTArray_SetAt_4(count, arg);
 }
 
 struct BaseFake

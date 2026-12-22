@@ -1016,7 +1016,7 @@ extern int DAT_010f099c;
 // @fnv 0x00e916d0
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPersistentSrcTextureRendererData::CreateObject | NiPersistentSrcTextureRendererData.obj | fnv360_0822_retail, caller_sim, low
-void* NiPersistentSrcTextureRendererData_CreateObject()
+void* NiPersistentSrcTextureRendererData_CreateObject_2()
 {
     BSFadeNode* p = (BSFadeNode*)BSFadeNode::operator new(0x94);
     if (p)
@@ -1101,9 +1101,9 @@ struct StrArr
     void SetAt(unsigned int, char*&);
 };
 void __stdcall AppendToStrings(StrArr*);
-char* __cdecl NiGetViewerString_4(const char*);
+char* __cdecl _FUN_00a7d330(const char*);
 extern const char* g_0126f9f8;
-// Calls AppendToStrings, gets a string via NiGetViewerString_4, grows the array if full, then stores the string at the current size index.
+// Calls AppendToStrings, gets a string via _FUN_00a7d330, grows the array if full, then stores the string at the current size index.
 // @fnv 0x00e91a90
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPSysInitialRotAngleCtlr::GetViewerStrings | NiPSysInitialRotAngleCtlr.obj | fnv360_0822_retail, objrun_open, low
@@ -1111,7 +1111,7 @@ extern const char* g_0126f9f8;
 void __stdcall NiPSysInitialRotAngleCtlr_GetViewerStrings(StrArr* pkStrings)
 {
     AppendToStrings(pkStrings);
-    char* psz = NiGetViewerString_4(g_0126f9f8);
+    char* psz = _FUN_00a7d330(g_0126f9f8);
     unsigned int uiSize = pkStrings->m_usSize;
     unsigned int uiAlloc = pkStrings->m_usMaxSize;
     if (uiSize >= uiAlloc)

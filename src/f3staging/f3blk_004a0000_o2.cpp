@@ -14216,11 +14216,11 @@ class FloatList_4a7e
 public:
     float item;
     f3m_004a7e20::FloatNode* next;
-    void BSSimpleList_AddHead(const float* value);
+    void BSSimpleList_AddHead_2(const float* value);
 };
 // pdb: BSSimpleList<float>::AddHead | BGSTalkingActivator.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: item
-void FloatList_4a7e::BSSimpleList_AddHead(const float* value)
+void FloatList_4a7e::BSSimpleList_AddHead_2(const float* value)
 {
     if (*value != 0.0f)
     {
@@ -27052,7 +27052,7 @@ namespace f3m_004ba720 {
 namespace heapa720 { struct Heap { void* MemoryManager_Allocate(unsigned int); void MemoryManager_Deallocate(void*); }; extern Heap DAT_01090a78; }
 extern unsigned char DAT_0106dd0e;
 void* __cdecl FUN_00c00610(void* dst, int value, unsigned int size);
-void __cdecl TESForm_AddChunkArray(unsigned int tag, void* data, unsigned int size);
+void __cdecl TESForm_AddChunkArray_2(unsigned int tag, void* data, unsigned int size);
 void __cdecl TESForm___AddChunkData(unsigned int tag, void* data, unsigned int size);
 struct Id720
 {
@@ -27113,7 +27113,7 @@ void Form720::TESObjectTREE_Save()
             if (ids60[i] > 0)
                 buffer[i].value = ids60[i];
         }
-        TESForm_AddChunkArray(0x4d414e53, buffer, count);
+        TESForm_AddChunkArray_2(0x4d414e53, buffer, count);
     }
     if ((int)data6C.value14 < 0)
         data6C.value14 = 0x80;
@@ -27122,7 +27122,7 @@ void Form720::TESObjectTREE_Save()
     TESForm___AddChunkData(0x4d414e43, &data6C, sizeof(data6C));
     if (DAT_0106dd0e)
         data6C.Swap();
-    TESForm_AddChunkArray(0x4d414e42, &unk8C, 2);
+    TESForm_AddChunkArray_2(0x4d414e42, &unk8C, 2);
     TESForm_CloseForm();
 }
 }
@@ -30525,7 +30525,7 @@ struct FUN_00401b10 {char* data;unsigned short length,capacity;FUN_00401b10():da
 struct Sound {int id,state,flags;bool BSSoundHandle_Play(bool);};
 struct Audio {Sound BSAudio_GetSoundHandleByName(const char*,unsigned int);};extern Audio* DAT_011790c8;
 extern const char* DAT_00f4d9a0;extern const char* DAT_00f62e74;
-struct Setting {float* CombatController_SetActualMoveMode();};extern Setting DAT_00f5eeb0;
+struct Setting {float* Setting_GetFloat();};extern Setting DAT_00f5eeb0;
 const char* __cdecl ActorValue_GetActorValueName(int);int __cdecl FUN_00403a00(FUN_00401b10*,const char*,...);float __cdecl BSRoundToNearest(float,float);
 bool __cdecl Interface_ShowMessage(const char*,int,const char*,const char*,float);
 struct Activate {virtual void Run(Ref*,Ref*);};
@@ -30673,7 +30673,7 @@ bool Terminal::BGSTerminal_Activate(Ref* target,Ref* user,int arg3,int arg4,int 
    bool crime=false;Form* owner=target->TESObjectREFR_GetOwner();int unused=0;
    if(owner->type==8){Faction* faction=(Faction*)owner;if(!faction->Test())crime=true;}
    else{OwnerActor* pOwnerActor=(OwnerActor*)owner;unsigned int rank=TESActorBaseData_GetAlignmentForKarma(pOwnerActor->values.Get(23));if(rank!=2&&rank!=4)crime=true;}
-   if(crime)DAT_0107a104->PlayerCharacter_RewardKarma((int)*DAT_00f5eeb0.CombatController_SetActualMoveMode());
+   if(crime)DAT_0107a104->PlayerCharacter_RewardKarma((int)*DAT_00f5eeb0.Setting_GetFloat());
   }
   BGSOpenCloseForm_HandleActivate(target,user);
  }
@@ -37334,7 +37334,7 @@ void* TESObjectREFR_GetTeleport(); TeleportableReference* TESObjectREFR_AddTelep
 DoorRef* FUN_004e77f0(); NiPoint3* TESObjectREFR_GetDeltaForAngle(NiPoint3*,float);
 };
 struct TeleportableReference {void FUN_004237f0(DoorRef*);void FUN_00423800(const NiPoint3&);void FUN_00423820(const NiPoint3&);};
-struct Setting {float* CombatController_SetActualMoveMode();};
+struct Setting {float* Setting_GetFloat();};
 extern Setting DAT_00f4e9d0,DAT_00f4e9dc;
 float __cdecl FUN_00401e20(float,float);
 // @fnv 0x00519810
@@ -37354,8 +37354,8 @@ void __cdecl TESObjectDOOR_LinkRandomTeleportDoors(DoorRef* apDoorA, DoorRef* ap
                 TeleportableReference* pTeleportDataB = apDoorB->TESObjectREFR_AddTeleport();
                 if (pTeleportDataA && pTeleportDataB)
                 {
-                    float fDist = *DAT_00f4e9d0.CombatController_SetActualMoveMode();
-                    float afValueAfterThirdFloat = FUN_00401e20(fDist, *DAT_00f4e9dc.CombatController_SetActualMoveMode() + 100.0);
+                    float fDist = *DAT_00f4e9d0.Setting_GetFloat();
+                    float afValueAfterThirdFloat = FUN_00401e20(fDist, *DAT_00f4e9dc.Setting_GetFloat() + 100.0);
                     double fPi = 3.1415927410125732;
 
                     pTeleportDataA->FUN_004237f0(apDoorB);
@@ -40965,7 +40965,7 @@ unsigned int unka8;
 static void* operator new(size_t n) { return FUN_0089eb90(n); }
 float GetScale() const { return unk64; }
 void SetScale(float scale) { unk64=(float)fabs(scale); }
-FUN_0082ea60(unsigned int); FUN_0082ea60* NiObject_Clone(CloneContext*); void* FUN_00824a50(void*); void* FUN_00434470(int);
+FUN_0082ea60(unsigned int); FUN_0082ea60* NiObject_Clone_2(CloneContext*); void* FUN_00824a50(void*); void* FUN_00434470(int);
 };
 struct ContextOwned { virtual ~ContextOwned(); };
 struct CloneContext { ContextOwned* first; ContextOwned* second; unsigned int unk08; unsigned int unk0c; float x,y,z; void SetScale(float scale) {x=y=z=scale;} void FUN_00471430(unsigned int); void BSCloningProcess_Constructor(float); CloneContext(unsigned int value){FUN_00471430(value);} CloneContext(unsigned int value,float s){FUN_00471430(value); SetScale(s);} CloneContext(float value){BSCloningProcess_Constructor(value);} ~CloneContext() { if(first) delete first; if(second) delete second; } };
@@ -41075,8 +41075,7 @@ void FUN_00454010(bool); float TESObjectREFR_GetScale(); const char* TESObjectRE
 };
 struct ScaleValue {float value;ScaleValue(float x):value(x){}};
 __forceinline bool SameScale(float x, ModelReference* reference) {ScaleValue saved(x);return reference->TESObjectREFR_GetScale()==saved.value;}
-// pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-struct ExtraState { int unk00; int unk04; int unk08; unsigned int flags; unsigned char hkClassMember_isNotOwner(unsigned char bit) const { return (unsigned char)(flags>>bit)&1; } };
+struct ExtraState { int unk00; int unk04; int unk08; unsigned int flags; unsigned char HasFlag(unsigned char bit) const { return (unsigned char)(flags>>bit)&1; } };
 struct PathLookup { int FUN_0044dbf0(void*); };
 PathLookup* __cdecl BSFaceGenMorphData_DynamicCast(void*,const char*); bool __cdecl HasMorpherController_2(FUN_0082ea60*); bool __cdecl TESHavokUtilities_Should3DRagDoll(ModelReference*,FUN_0082ea60*); bool __cdecl TESModelTextureSwap_HasTextureSwap(ModelForm*,ModelReference*); bool __cdecl FindEmittanceProperty(FUN_0082ea60*); inline int __cdecl DebugPrint(const char*,...) { return 0; }
 inline bool NeedsClone(ModelReference* ref,FUN_0082ea60* node) { return !TESHavokUtilities_Should3DRagDoll(ref,node); }
@@ -41181,8 +41180,7 @@ virtual void unkV16c();
 virtual void unkV170();
 virtual FUN_0082ea60* Load(ModelReference*);
 unsigned char type; unsigned char unk05; unsigned short unk06; unsigned int flags;
-// pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-unsigned char hkClassMember_isNotOwner(unsigned char bit) const { return (unsigned char)(flags>>bit)&1; }
+unsigned char HasFlag(unsigned char bit) const { return (unsigned char)(flags>>bit)&1; }
 FUN_0082ea60* TESBoundObject_Clone3D_2(ModelReference*,bool); void TESObject_GetScaledModelFileName(ModelReference*,char*);
 };
 // pdb: TESBoundObject::Clone3D | TESObject.obj | fnv360_0822_retail, vtable, medium
@@ -41193,7 +41191,7 @@ if(this==DAT_01071644 || this==DAT_0107166c) reference=0;
 FUN_0082ea60* original=Load(reference);
 if(reference) { SceneForm* base=reference->GetBase(); if(base && base->IsActorLike() && reference->GetBase()->unk04!=0x1e) return original; }
 if(!original) goto finish;
-if(hkClassMember_isNotOwner(4) && reference) reference->FUN_00454010(true);
+if(HasFlag(4) && reference) reference->FUN_00454010(true);
 if(!force && original->unk04==1) {
 bool checkOriginal=true;
 switch(type) {
@@ -41214,17 +41212,17 @@ default: checkOriginal=!TESHavokUtilities_Should3DRagDoll(reference,original); b
 }
 if(checkOriginal) {
  ExtraState* state=(ExtraState*)original->FUN_00824a50(DAT_0116d6e0);
- if(!(state && state->hkClassMember_isNotOwner(4)) && !TESModelTextureSwap_HasTextureSwap(this,reference) && !FindEmittanceProperty(original)) {
+ if(!(state && state->HasFlag(4)) && !TESModelTextureSwap_HasTextureSwap(this,reference) && !FindEmittanceProperty(original)) {
   if(!reference || SameScale(original->unk64,reference)) {result=original;goto reset_result;}
  }
 }
 }
 { float scale=1.0f; if(reference) scale=reference->TESObjectREFR_GetScale(); float sourceScale=original->unk64; if(sourceScale==scale) scale=1.0f; else if(scale==0.0f) { DebugPrint(DAT_00dc8e08,reference->TESObjectREFR_GetFullName()); scale=1.0f; }
 CloneContext context((unsigned int)0x101,scale);
-if(force) { FUN_0082ea60* clone=DAT_0107a0d8->FUN_00435e70(original,&context); if(clone && clone->AsNode()) result=clone->AsNode(); else { FUN_0082ea60* node=new FUN_0082ea60(0); node->Attach(clone,true); result=node; } } else result=original->NiObject_Clone(&context);
+if(force) { FUN_0082ea60* clone=DAT_0107a0d8->FUN_00435e70(original,&context); if(clone && clone->AsNode()) result=clone->AsNode(); else { FUN_0082ea60* node=new FUN_0082ea60(0); node->Attach(clone,true); result=node; } } else result=original->NiObject_Clone_2(&context);
 if(scale!=1.0f && original->GetScale()==1.0f) {
 result->SetScale(scale); char key[260]; TESObject_GetScaledModelFileName(reference,key); NiPointer<FUN_004250d0> entry; DAT_0106ca70->ModelLoader_FindModel(key,&entry);
-FUN_004250d0* cached=entry.m_pObject; if(!cached) { entry=new FUN_004250d0(key,result); InterlockedIncrement(&entry->uses); if(!DAT_0106ca70->FUN_00424850(key,entry.m_pObject)) { FUN_004250d0* failed=entry.m_pObject; if(failed) { entry=(FUN_004250d0*)0; delete failed; } } else ++DAT_010707e0; CloneContext unitContext(1.0f); result=result->NiObject_Clone(&unitContext); }
+FUN_004250d0* cached=entry.m_pObject; if(!cached) { entry=new FUN_004250d0(key,result); InterlockedIncrement(&entry->uses); if(!DAT_0106ca70->FUN_00424850(key,entry.m_pObject)) { FUN_004250d0* failed=entry.m_pObject; if(failed) { entry=(FUN_004250d0*)0; delete failed; } } else ++DAT_010707e0; CloneContext unitContext(1.0f); result=result->NiObject_Clone_2(&unitContext); }
 else { if(cached->node) { volatile double cachedScale=cached->node->GetScale(); if(reference->TESObjectREFR_GetScale()==cachedScale) return LoadAgain(reference,force); }
 DebugPrint(DAT_00dc8dd0,key); }
 }
@@ -43307,7 +43305,7 @@ struct Node {
 
 }
 
-void __cdecl TESForm_AddChunkArray(unsigned int tag, const void* data, unsigned int count);
+void __cdecl TESForm_AddChunkArray_2(unsigned int tag, const void* data, unsigned int count);
 
 class List_004a2770 : public f3m_004a2770::Node {
 public:
@@ -43353,7 +43351,7 @@ void List_004a2770::TESRegionPointList_Save()
     }
 
     if (i)
-        TESForm_AddChunkArray(0x444c5052, buffer, i * 2);
+        TESForm_AddChunkArray_2(0x444c5052, buffer, i * 2);
 
     delete[] buffer;
 }
@@ -44250,7 +44248,7 @@ struct ModelNode {
     long refCount;
     void IncRefCount() { InterlockedIncrement(&refCount); }
     void DecRefCount() { if (!InterlockedDecrement(&refCount)) DeleteThis(); }
-    FUN_00ad2a40* NiObject_Clone(CloneContext*);
+    FUN_00ad2a40* NiObject_Clone_2(CloneContext*);
 };
 
 template <class T> class NiPointer {
@@ -44382,8 +44380,7 @@ struct LightForm {
     unsigned int unk3c;
     BSStringT name;
 
-    // pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-    bool hkClassMember_isNotOwner(unsigned char bit) const { return (unsigned char)(flags >> bit) & 1; }
+    bool HasFlag(unsigned char bit) const { return (unsigned char)(flags >> bit) & 1; }
     FUN_00ad2a40* TESObjectLIGH_GenDynamic(ModelRef*, FUN_00ad2a40*, bool);
     FUN_00ad2a40* TESObjectLIGH_Clone3D(ModelRef* reference);
 };
@@ -44405,7 +44402,7 @@ FUN_00ad2a40* LightForm::TESObjectLIGH_Clone3D(ModelRef* reference)
                 result->NiObjectNET_SetName(FixedString(Name()));
         }
 
-        if (hkClassMember_isNotOwner(4) && reference)
+        if (HasFlag(4) && reference)
             reference->FUN_00454010(true);
 
         float scale = 1.0f;
@@ -44415,7 +44412,7 @@ FUN_00ad2a40* LightForm::TESObjectLIGH_Clone3D(ModelRef* reference)
         CloneContext context(0x101, scale);
 
         if (this->name.Length() != 0) {
-            result = original->NiObject_Clone(&context);
+            result = original->NiObject_Clone_2(&context);
         } else if (!result) {
             result = new FUN_00ad2a40;
         }
@@ -45425,7 +45422,7 @@ FUN_004ba570::FUN_004ba570(int a, int b, int c, int d, unsigned int n, const Ele
 // @f3 0x004bcca0
 namespace f3m_4bcca0 {
 struct Setting {
-    float* CombatController_SetActualMoveMode();
+    float* Setting_GetFloat();
 };
 }
 extern f3m_4bcca0::Setting DAT_00f5f39c;
@@ -45489,9 +45486,9 @@ int Owner4bcca0::TESObjectWEAP_GetCombatWeaponType()
         Sub118* sub = m_118;
         if (sub && sub->m_84) {
             float v78 = sub->m_84->m_78;
-            if (v78 > *DAT_00f5f39c.CombatController_SetActualMoveMode()) {
+            if (v78 > *DAT_00f5f39c.Setting_GetFloat()) {
                 double vAf = sub->m_84->BGSExplosion_GetRadiusBSUnits();
-                if (vAf > *DAT_00f5f3a8.CombatController_SetActualMoveMode()) {
+                if (vAf > *DAT_00f5f3a8.Setting_GetFloat()) {
                     return 0;
                 }
             }
@@ -47566,7 +47563,7 @@ unsigned unk034;
 unsigned unk038;
 void* parentCell;void* ParentCell(){return parentCell;} void* MobileObject_GetCharController();void* PlayerCharacter_GetCurrent3D();};
 extern Param* DAT_0107a104;extern bool DAT_0107a0f2;
-struct Setting{float* CombatController_SetActualMoveMode();};extern Setting DAT_00f604e8,DAT_00f604d0,DAT_00f604b8,DAT_00f604dc,DAT_00f604ac,DAT_00f604c4;
+struct Setting{float* Setting_GetFloat();};extern Setting DAT_00f604e8,DAT_00f604d0,DAT_00f604b8,DAT_00f604dc,DAT_00f604ac,DAT_00f604c4;
 extern const char DAT_00dcb24c[];extern float DAT_00dcb248;extern P12 DAT_00f72598;
 void* __cdecl FUN_0089eb90(unsigned);
 
@@ -47615,7 +47612,7 @@ struct Node {
     P12 translation;
     float scale;
 
-    Node* NiObject_Clone(FUN_00471430& clone);
+    Node* NiObject_Clone_2(FUN_00471430& clone);
     void FUN_008268a0();
     void FUN_008264c0(UpdateOptions* options);
 };
@@ -47826,7 +47823,7 @@ void FUN_005aff50::FUN_005afa40(void* setup,const P12* translation,const Mat36* 
             model.Reset();
     } else {
         UnitCloneContext clone;
-        model.Assign(source->NiObject_Clone(clone));
+        model.Assign(source->NiObject_Clone_2(clone));
     }
 
     if (!model.object || !reference)
@@ -47988,7 +47985,7 @@ void ThisObj::TESObjectWEAP_ExpelShellCasing(Param* param) {
             bool visible=true;
             if(!PointInFrustum(node->Position(),Camera(),DAT_00dcb248)) visible=false;
             P12 distance=node->Position().FUN_004229a0(Camera()->Position());
-            float* maxDistance=DAT_00f604e8.CombatController_SetActualMoveMode();
+            float* maxDistance=DAT_00f604e8.Setting_GetFloat();
             if(distance.FUN_00432bd0()>*maxDistance) visible=false;
             if(visible) {
                 P12 rotatedOffset;
@@ -47998,11 +47995,11 @@ void ThisObj::TESObjectWEAP_ExpelShellCasing(Param* param) {
                 node->Rotation().Column(2,velocity);
                 Mat36 rotation=node->Rotation();
                 {
-                    float lowerJitter=-*DAT_00f604d0.CombatController_SetActualMoveMode();
-                    float upperJitter=*DAT_00f604d0.CombatController_SetActualMoveMode();
+                    float lowerJitter=-*DAT_00f604d0.Setting_GetFloat();
+                    float upperJitter=*DAT_00f604d0.Setting_GetFloat();
                     P12 jitter;
                     velocity.Add(*jitter.Set(FUN_0044a330(lowerJitter,upperJitter),FUN_0044a330(lowerJitter,upperJitter),FUN_0044a330(lowerJitter,upperJitter)));
-                    velocity.FUN_006b1f50(*DAT_00f604b8.CombatController_SetActualMoveMode());
+                    velocity.FUN_006b1f50(*DAT_00f604b8.Setting_GetFloat());
                     if(param->MobileObject_GetCharController()) {
                         P12 actorVelocity;
                         FUN_00432ce0(&actorVelocity,(const P12*)((char*)param->MobileObject_GetCharController()+0x390));
@@ -48014,14 +48011,14 @@ void ThisObj::TESObjectWEAP_ExpelShellCasing(Param* param) {
                     P12 force=DAT_00f72598;
                     P12 angle;
                     float upperDirection;
-                    lowerDirection=-*DAT_00f604dc.CombatController_SetActualMoveMode();
-                    upperDirection=*DAT_00f604dc.CombatController_SetActualMoveMode();
+                    lowerDirection=-*DAT_00f604dc.Setting_GetFloat();
+                    upperDirection=*DAT_00f604dc.Setting_GetFloat();
                     force.FUN_006b1f50(1.0f+FUN_0044a330(lowerDirection,upperDirection));
                     ::NiPoint3_UnitizeVector((PointBBC*)&force);
-                    angle.Set(*DAT_00f604ac.CombatController_SetActualMoveMode()*force.x,0.0f,*DAT_00f604ac.CombatController_SetActualMoveMode()*force.z);
+                    angle.Set(*DAT_00f604ac.Setting_GetFloat()*force.x,0.0f,*DAT_00f604ac.Setting_GetFloat()*force.z);
                     rotatedOffset=node->Rotation().NiMatrix3_OperatorMultiply_2(angle);
                 }
-                new FUN_005aff50(param->ParentCell(),*DAT_00f604c4.CombatController_SetActualMoveMode(),modelValue,param,&position,&rotation,&velocity,&rotatedOffset,1.0f,0,1);
+                new FUN_005aff50(param->ParentCell(),*DAT_00f604c4.Setting_GetFloat(),modelValue,param,&position,&rotation,&velocity,&rotatedOffset,1.0f,0,1);
             }
         }
     }
@@ -48076,8 +48073,8 @@ struct MapBase {
 
 struct FUN_004b8b30 : MapBase {
     FUN_004b8b30(unsigned int hashSize);
-    void NiTPointerMap_Destructor_4();
-    ~FUN_004b8b30() { NiTPointerMap_Destructor_4(); }
+    void NiTPointerMap_Destructor_7();
+    ~FUN_004b8b30() { NiTPointerMap_Destructor_7(); }
 };
 
 struct Player {
@@ -49653,7 +49650,7 @@ struct Class {
     unsigned int unk50;
     unsigned int unk54;
 
-    void TESForm_LoadForm(Rd* r);
+    void TESForm_LoadForm_2(Rd* r);
     void TESForm_LoadData_2(Rd* r, void* p, int n);
     bool BGSMovableStatic_Load(Rd* r);
 };
@@ -49663,7 +49660,7 @@ struct Class {
 bool Class::BGSMovableStatic_Load(Rd* r)
 {
     r->TESFile_GetTESForm();
-    TESForm_LoadForm(r);
+    TESForm_LoadForm_2(r);
     int type;
     while ((type = r->NextChunk()) != 0) {
         switch (type) {
@@ -52034,7 +52031,7 @@ void __cdecl AddNoLightingPropertyRecurse(W4Obj*);
 void __cdecl BSShaderManager_PrepareObject(W4Obj*, int, int);
 void __cdecl FUN_006c6250(W4Weap*, W4Ref*, W4Obj*, unsigned char);
 float __cdecl FUN_00475970(W4Vec*);
-float __cdecl NiASin(float);
+float __cdecl NiASin_2(float);
 W4Vec __cdecl CombatUtilities_GetProjectedPointForTarget_3(W4Ref*, W4Ref*, int, W4ProjForm*, float, bool);
 W4Vec __cdecl CombatUtilities_GetTargetFiringLocation(W4Ref*, bool);
 void __cdecl FUN_00409af0(float, float*, float*);
@@ -52136,7 +52133,7 @@ void W4Weap::TESObjectWEAP_Fire(W4Ref* firer) {
    }
    W4Vec delta = aimPt - origin;
    rz = FUN_00475970(&delta);
-   rx = -NiASin(delta.z / delta.FUN_00432bd0());
+   rx = -NiASin_2(delta.z / delta.FUN_00432bd0());
    if (*DAT_01070a58.FUN_00405070()) {
     W4Obj* cellRoot = mob->unk03c->FUN_004bc8e0();
     if (cellRoot) {
@@ -52172,7 +52169,7 @@ void W4Weap::TESObjectWEAP_Fire(W4Ref* firer) {
      aimPt = origin + delta;
     }
     rz = FUN_00475970(&delta);
-    rx = -NiASin(delta.z / delta.FUN_00432bd0());
+    rx = -NiASin_2(delta.z / delta.FUN_00432bd0());
    }
   }
   float wobble = mob->Actor_GetGunSkill(2);

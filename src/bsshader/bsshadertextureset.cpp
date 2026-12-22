@@ -95,14 +95,14 @@ void __cdecl BGSMoviePlayer_UnPauseMusic(int a)
     _MyHelper00a5d2f0(a);
 }
 
-void ActiveEffect_LoadGame();
+void ActiveEffect_LoadGame_2();
 
 // @fnv 0x00a724d0
 // pdb: ValueModifierEffect::LoadGame | AbsorbEffect.obj | fnv360_0721_retail, vtable, medium
 // pdb params: apActor
 void ValueModifierEffect_LoadGame()
 {
-    ActiveEffect_LoadGame();
+    ActiveEffect_LoadGame_2();
 }
 
 template <class T> inline void NiStreamSaveBinaryBA89(NiBinaryStream* pkStream, const T& value)

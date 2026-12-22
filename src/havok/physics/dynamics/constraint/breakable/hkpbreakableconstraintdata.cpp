@@ -64,9 +64,9 @@ struct FUN_00d21ce0_cls
     FUN_00d21ce0_cls(hkFinishLoadedObjectFlagD4DF flag)
     {
         if (flag.m_bFinishing)
-            hkpBridgeConstraintAtom_init(m_pConstraintData);
+            hkpBridgeConstraintAtom_init_2(m_pConstraintData);
     }
-    void hkpBridgeConstraintAtom_init(void* pvConstraintData) throw();
+    void hkpBridgeConstraintAtom_init_2(void* pvConstraintData) throw();
 };
 
 struct hkpBridgeAtomsD4DF
@@ -116,7 +116,7 @@ class hkListenerCDF7
     {
         m_type = 1;
     }
-    void hkpBridgeConstraintAtom_init(void* owner) throw();
+    void hkpBridgeConstraintAtom_init_2(void* owner) throw();
 
     short m_type;
     short unk02;
@@ -498,7 +498,7 @@ struct FUN_00d21ce0_cls
     {
         m_type = 1;
     }
-    void hkpBridgeConstraintAtom_init(void* constraintData) throw();
+    void hkpBridgeConstraintAtom_init_2(void* constraintData) throw();
 };
 
 }  // namespace fnv_00d4df30

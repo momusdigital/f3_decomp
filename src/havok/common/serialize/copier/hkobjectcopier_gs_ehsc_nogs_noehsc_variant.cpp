@@ -262,7 +262,7 @@ struct DiagnosticWriter {
     int unk04;                                             // +4
     void* p;                                               // +8
     void FUN_00cb1600(void* buf, int size);                // (this,buf,size), ret 8
-    void hkOstream_OperatorShiftLeft_2(const char* msg);                    // (this,msg), ret 4
+    void hkOstream_OperatorShiftLeft_3(const char* msg);                    // (this,msg), ret 4
     void FUN_00cc00e0();                                   // (this), ret
 };
 struct Target {
@@ -384,7 +384,7 @@ struct S00e03ea0_Ostream {
     int unk04;
     int unk08;
     void FUN_00cb1600(char* buf, int size);
-    void hkOstream_OperatorShiftLeft_2(const char* s);
+    void hkOstream_OperatorShiftLeft_3(const char* s);
     void FUN_00cc00e0();
 };
 
@@ -463,7 +463,7 @@ static void writePodArray(Target* w, unsigned int count, unsigned int stride, un
         char text[512];
         S00e03ea0_Ostream diagnostic;
         diagnostic.FUN_00cb1600(text, sizeof(text));
-        diagnostic.hkOstream_OperatorShiftLeft_2(str_010ea3e4);
+        diagnostic.hkOstream_OperatorShiftLeft_3(str_010ea3e4);
         if (DAT_01268360->v3(3, 0x747e1e03, text, DAT_010ea3c8, 0xfb))
             __debugbreak();
         diagnostic.FUN_00cc00e0();
@@ -577,7 +577,7 @@ struct CopierClassMember {
 struct S00e03ea0_Member;
 struct CandidateSchema {
  const char*hkClass_getName()const;int hkClass_getNumMembers_2()const;const CopierClassMember&hkClass_getMember_2(int)const;
- const CopierClassMember*hkClass_getMemberByName(const char*)const;int FUN_009b0760()const;
+ const CopierClassMember*hkClass_getMemberByName_2(const char*)const;int FUN_009b0760()const;
 };
 struct hkStreamWriter {
  virtual void v00();virtual void v04();virtual void v08();virtual void v0c();
@@ -656,7 +656,7 @@ void S00e03ea0_Ser::hkObjectCopier_saveExtras(char*source,S00e03ea0_Schema*sourc
  ++depth;
  for(int i=0;i<destinationView->hkClass_getNumMembers_2();i++) {
   const CopierClassMember&member=destinationView->hkClass_getMember_2(i);
-  const CopierClassMember*original=sourceView->hkClass_getMemberByName(member.name);
+  const CopierClassMember*original=sourceView->hkClass_getMemberByName_2(member.name);
   if(!original)continue;
   char*s=source+original->offset;
   if(original->type!=member.type || original->subtype!=member.subtype)continue;

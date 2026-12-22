@@ -42,14 +42,14 @@ struct NavigationList : NavigationBase, NavigationNode
     const char* templateName;
     unsigned short count;
     bool ListBox_IsEnabled_6();
-    NavigationTile* ListBox_GetHighlightTarget(unsigned int action);
+    NavigationTile* ListBox_GetHighlightTarget_6(unsigned int action);
 };
 float __cdecl BSRoundToNearest(float value, float step);
 
 // @fnv 0x007214b0
 // pdb: ListBox<ItemChange *>::GetHighlightTarget | BarterMenu.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aeButton
-NavigationTile* NavigationList::ListBox_GetHighlightTarget(unsigned int action)
+NavigationTile* NavigationList::ListBox_GetHighlightTarget_6(unsigned int action)
 {
     NavigationTile* result = 0;
     int delta = 0;

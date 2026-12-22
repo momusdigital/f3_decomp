@@ -364,8 +364,8 @@ void A89210IntsExtraData::NiFloatsExtraData_SaveBinary(A89210Stream& kStream)
 
 extern "C" void* g_011f5b60;
 char* __cdecl NiGetViewerString_2(const char* pcText);
-char* __cdecl NiGetViewerString_7(const char* pcPrefix, unsigned int uiValue);
-char* __cdecl NiGetViewerString_8(const char* pcPrefix, float fValue);
+char* __cdecl NiGetViewerString_9(const char* pcPrefix, unsigned int uiValue);
+char* __cdecl NiGetViewerString_10(const char* pcPrefix, float fValue);
 
 template <class T> struct NiTMallocInterface
 {
@@ -443,9 +443,9 @@ void NiFloatsExtraDataStub::NiFloatsExtraData_GetViewerStrings(NiViewerStringsAr
 {
     NiExtraDataStub::GetViewerStrings(pkStrings);
     pkStrings->Add(NiGetViewerString_2((const char*)g_011f5b60));
-    pkStrings->Add(NiGetViewerString_7("m_uiSize", m_uiSize));
+    pkStrings->Add(NiGetViewerString_9("m_uiSize", m_uiSize));
     for (unsigned int i = 0; i < m_uiSize; i++)
-        pkStrings->Add(NiGetViewerString_8("m_pfValue[i]", m_pfValue[i]));
+        pkStrings->Add(NiGetViewerString_10("m_pfValue[i]", m_pfValue[i]));
 }
 
 

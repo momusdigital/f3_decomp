@@ -59,7 +59,7 @@ extern float __cdecl NiSqrDistance_Compute_2(const Segment3*, const Triangle3*, 
 extern float __cdecl NiSqrDistance_Compute_3(const Segment3*, const Triangle3*, float*, float*, float*);
 // @fnv 0x00eb3230
 // name: inferred, medium confidence (two separate readings agree): NiSqrDistance::Compute
-float __cdecl NiSqrDistance_Compute(const Triangle3* aTriA, const Triangle3* aTriB,
+float __cdecl NiSqrDistance_Compute_4(const Triangle3* aTriA, const Triangle3* aTriB,
                             float* aU, float* aV, float* bU, float* bV)
 {
     Segment3 segEdge;

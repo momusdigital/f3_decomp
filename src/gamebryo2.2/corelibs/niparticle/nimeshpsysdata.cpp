@@ -1217,7 +1217,7 @@ template <class T> struct NiTObjectArray : NiTArray436<T>
     {
         return reinterpret_cast<Heap436*>(&DAT_011f6238)->FUN_00aa3e40(size);
     }
-    void NiTArray_SetSize(unsigned size);
+    void NiTArray_SetSize_2(unsigned size);
 };
 typedef NiTObjectArray<NiPointer<NiAVObject> > Array436;
 struct OuterArray436
@@ -1235,8 +1235,8 @@ struct OuterArray436
             --valid;
         return result;
     }
-    void NiTArray_SetSize_2(unsigned size);
-    void NiTArray_SetAt(unsigned index, Array436*& value);
+    void NiTArray_SetSize(unsigned size);
+    void NiTArray_SetAt_4(unsigned index, Array436*& value);
 };
 struct Owner436
 {
@@ -1291,12 +1291,12 @@ void Owner436::ResizeChildren(unsigned count)
     }
     else if (count > previous)
     {
-        children.NiTArray_SetSize_2(count);
+        children.NiTArray_SetSize(count);
         for (unsigned i = previous; i < count; ++i)
         {
             Array436* result = new Array436;
-            result->NiTArray_SetSize(arraySize);
-            children.NiTArray_SetAt(i, result);
+            result->NiTArray_SetSize_2(arraySize);
+            children.NiTArray_SetAt_4(i, result);
         }
     }
 }

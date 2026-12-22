@@ -37,12 +37,12 @@ struct Holder00ba37f0
     bool b0;
     bool b1;
     Tex00ba37f0* pTileTexture;
-    void __thiscall ImageSpaceTexture_SetTexture(Tex00ba37f0* apTex);
+    void __thiscall ImageSpaceTexture_SetTexture_2(Tex00ba37f0* apTex);
 };
 // @fnv 0x00ba37f0
 // pdb: ImageSpaceTexture::SetTexture | ImageSpaceTexture.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apTex
-void __thiscall Holder00ba37f0::ImageSpaceTexture_SetTexture(Tex00ba37f0* apTex)
+void __thiscall Holder00ba37f0::ImageSpaceTexture_SetTexture_2(Tex00ba37f0* apTex)
 {
     if (pTileTexture != apTex)
     {

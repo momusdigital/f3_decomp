@@ -381,7 +381,7 @@ extern unsigned char DAT_0106dd0e;
 void __cdecl TESForm_AddChunk_3(unsigned int,int);
 void __cdecl TESForm___AddChunkData(unsigned int,const void*,unsigned int);
 void __cdecl TESForm_AddChunk(unsigned int,unsigned int);
-void __cdecl TESForm_AddChunkArray_2(unsigned int,const void*,unsigned int);
+void __cdecl TESForm_AddChunkArray_3(unsigned int,const void*,unsigned int);
 void __cdecl FUN_00455560(unsigned int,const void*,unsigned int);
 struct Model { void TESModel_Save(unsigned int,unsigned int); int unk00; };
 struct Data { unsigned short a,b,c; unsigned short unk06; volatile unsigned int d,e,f,g; };
@@ -472,7 +472,7 @@ void Obj::BGSRagdoll_Save() {
  if(DAT_0106dd0e) radius.RagdollFeedbackData_RagdollFeedbackSystemData_Endian();
  TESForm___AddChunkData(0x44464152,&radius,60);
  if(DAT_0106dd0e) radius.RagdollFeedbackData_RagdollFeedbackSystemData_Endian();
- if(unk88>0) TESForm_AddChunkArray_2(0x42464152,(void*)unk84,unk88);
+ if(unk88>0) TESForm_AddChunkArray_3(0x42464152,(void*)unk84,unk88);
  if(DAT_0106dd0e) SwapData(data);
  TESForm___AddChunkData(0x53504152,&data,24);
  if(DAT_0106dd0e) SwapData(data);
@@ -1997,8 +1997,8 @@ struct Target
     unsigned short unk0A;
     unsigned short unk0C;
     unsigned short unk0E;
-    void NiTArray_SetSize(unsigned int index);
-    void NiTArray_SetAt(unsigned int index, void* object);
+    void NiTArray_SetSize_2(unsigned int index);
+    void NiTArray_SetAt_2(unsigned int index, void* object);
     int FUN_00559590(void* object);
 };
 
@@ -2008,8 +2008,8 @@ int Target::FUN_00559590(void* object)
 {
     unsigned int index = unk0A;
     if (index >= unk08)
-        NiTArray_SetSize(unk0E + index);
-    NiTArray_SetAt(index, object);
+        NiTArray_SetSize_2(unk0E + index);
+    NiTArray_SetAt_2(index, object);
     return index;
 }
 }   // namespace f3m_00559590
@@ -3778,9 +3778,9 @@ struct CodexBufferClear {
     void* data;
     unsigned size;
     unsigned capacity;
-    void BSSimpleArray_Destructor_2();
+    void BSSimpleArray_Destructor_10();
 };
-void CodexBufferClear::BSSimpleArray_Destructor_2() {
+void CodexBufferClear::BSSimpleArray_Destructor_10() {
     vtable = DAT_00de4a48;
     if (data) {
         DAT_00de4a50(data);
@@ -5429,10 +5429,10 @@ namespace Allocation1489
     struct Heap { void* MemoryManager_Allocate(unsigned int); };
     extern Heap DAT_01090a78;
 }
-struct Allocator1489 { void* BSSimpleArray__Allocate(unsigned int); };
+struct Allocator1489 { void* BSSimpleArray__Allocate_2(unsigned int); };
 // pdb: BSSimpleArray<unsigned short,1024>::_Allocate | NavMesh.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* Allocator1489::BSSimpleArray__Allocate(unsigned int count)
+void* Allocator1489::BSSimpleArray__Allocate_2(unsigned int count)
 {
     return Allocation1489::DAT_01090a78.MemoryManager_Allocate(count*2);
 }
@@ -8192,10 +8192,10 @@ struct FUN_00553f10 {
 __declspec(noinline) FUN_00553f10::~FUN_00553f10() {}
 struct Target : FUN_00553f10 {
     virtual ~Target() {}
-    Target* BSTCaseInsensitiveStringMap_ScalarDeletingDestructor(unsigned char flags);
+    Target* BSTCaseInsensitiveStringMap_ScalarDeletingDestructor_3(unsigned char flags);
 };
 // pdb: BSTCaseInsensitiveStringMap<IDLE_ANIM_ROOT *>::`scalar deleting destructor' | TESIdleManager.obj | fnv360_0822_retail, vtable, high
-Target* Target::BSTCaseInsensitiveStringMap_ScalarDeletingDestructor(unsigned char flags)
+Target* Target::BSTCaseInsensitiveStringMap_ScalarDeletingDestructor_3(unsigned char flags)
 {
     this->Target::~Target();
     if (*(unsigned char*)&flags & 1)
@@ -11662,10 +11662,10 @@ struct Pool138{void MemoryManager_Deallocate(void*);};
 namespace Heap138{extern Pool138 DAT_01090a78;}
 struct Owner138{
  void* vtable;void* data;unsigned int capacity,length;
- void* BSSimpleArray_ScalarDeletingDestructor(unsigned int flags);
+ void* BSSimpleArray_ScalarDeletingDestructor_11(unsigned int flags);
 };
 // pdb: BSSimpleArray<char const *,1024>::`scalar deleting destructor' | BGSRagdoll.obj | fnv360_0822_retail, vtable, medium
-void* Owner138::BSSimpleArray_ScalarDeletingDestructor(unsigned int flags){
+void* Owner138::BSSimpleArray_ScalarDeletingDestructor_11(unsigned int flags){
  vtable=&DAT_00de2158;
  if(data){DAT_00de2160(data);data=0;length=0;capacity=0;}
  if(flags&1)Heap138::DAT_01090a78.MemoryManager_Deallocate(this);
@@ -12192,9 +12192,9 @@ namespace f3m_005491a0 {
 namespace Match5491 {
 extern const char DAT_00de2194[];extern void (__stdcall *DAT_00de219c)(void*);
 struct Pool5491 {void MemoryManager_Deallocate(void*);};extern Pool5491 DAT_01090a78;
-struct Owner5491 {const void* unk00;void* unk04;int unk08,unk0C;Owner5491* BSSimpleArray_ScalarDeletingDestructor_3(unsigned);};
+struct Owner5491 {const void* unk00;void* unk04;int unk08,unk0C;Owner5491* BSSimpleArray_ScalarDeletingDestructor_13(unsigned);};
 // pdb: BSSimpleArray<LookIK_DATA::LookIK_Head_DATA,1024>::`scalar deleting destructor' | BGSRagdoll.obj | fnv360_0822_retail, vtable, medium
-Owner5491* Owner5491::BSSimpleArray_ScalarDeletingDestructor_3(unsigned flags){unk00=DAT_00de2194;if(unk04){DAT_00de219c(unk04);unk04=0;unk0C=0;unk08=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Owner5491* Owner5491::BSSimpleArray_ScalarDeletingDestructor_13(unsigned flags){unk00=DAT_00de2194;if(unk04){DAT_00de219c(unk04);unk04=0;unk0C=0;unk08=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 }   // namespace f3m_005491a0
 
@@ -12276,7 +12276,7 @@ void Owner55e1b0::TESQuest_UpdateCurrentTargetList(Target55e1b0* target,Node55e1
 namespace f3m_0054e9f0 {
 // pdb: TESCreature::SaveGame | TESCreature.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apSaveGameBuffer
-struct File54E9 {unsigned char unk00;unsigned char unk01;unsigned char unk02;unsigned char unk03;unsigned char unk04;unsigned char unk05;unsigned char unk06;unsigned char unk07;unsigned char unk08;unsigned char unk09;unsigned char unk0A;unsigned char unk0B;unsigned char unk0C;unsigned char unk0D;unsigned char unk0E;unsigned char unk0F;unsigned char unk10;unsigned char unk11;unsigned char unk12;unsigned char unk13;unsigned char unk14;unsigned char unk15;unsigned char unk16;unsigned char unk17;unsigned char unk18;unsigned char unk19;unsigned char unk1A;void FUN_006e1830(void*,unsigned,int);__forceinline unsigned Flags(){unsigned flags;memcpy(&flags,&unk17,4);return flags;}};struct Owner54E9{unsigned char unk000;unsigned char unk001;unsigned char unk002;unsigned char unk003;unsigned char unk004;unsigned char unk005;unsigned char unk006;unsigned char unk007;unsigned char unk008;unsigned char unk009;unsigned char unk00A;unsigned char unk00B;unsigned char unk00C;unsigned char unk00D;unsigned char unk00E;unsigned char unk00F;unsigned char unk010;unsigned char unk011;unsigned char unk012;unsigned char unk013;unsigned char unk014;unsigned char unk015;unsigned char unk016;unsigned char unk017;unsigned char unk018;unsigned char unk019;unsigned char unk01A;unsigned char unk01B;unsigned char unk01C;unsigned char unk01D;unsigned char unk01E;unsigned char unk01F;unsigned char unk020;unsigned char unk021;unsigned char unk022;unsigned char unk023;unsigned char unk024;unsigned char unk025;unsigned char unk026;unsigned char unk027;unsigned char unk028;unsigned char unk029;unsigned char unk02A;unsigned char unk02B;unsigned char unk02C;unsigned char unk02D;unsigned char unk02E;unsigned char unk02F;unsigned char unk030;unsigned char unk031;unsigned char unk032;unsigned char unk033;unsigned char unk034;unsigned char unk035;unsigned char unk036;unsigned char unk037;unsigned char unk038;unsigned char unk039;unsigned char unk03A;unsigned char unk03B;unsigned char unk03C;unsigned char unk03D;unsigned char unk03E;unsigned char unk03F;unsigned char unk040;unsigned char unk041;unsigned char unk042;unsigned char unk043;unsigned char unk044;unsigned char unk045;unsigned char unk046;unsigned char unk047;unsigned char unk048;unsigned char unk049;unsigned char unk04A;unsigned char unk04B;unsigned char unk04C;unsigned char unk04D;unsigned char unk04E;unsigned char unk04F;unsigned char unk050;unsigned char unk051;unsigned char unk052;unsigned char unk053;unsigned char unk054;unsigned char unk055;unsigned char unk056;unsigned char unk057;unsigned char unk058;unsigned char unk059;unsigned char unk05A;unsigned char unk05B;unsigned char unk05C;unsigned char unk05D;unsigned char unk05E;unsigned char unk05F;unsigned char unk060;unsigned char unk061;unsigned char unk062;unsigned char unk063;unsigned char unk064;unsigned char unk065;unsigned char unk066;unsigned char unk067;unsigned char unk068;unsigned char unk069;unsigned char unk06A;unsigned char unk06B;unsigned char unk06C;unsigned char unk06D;unsigned char unk06E;unsigned char unk06F;unsigned char unk070;unsigned char unk071;unsigned char unk072;unsigned char unk073;unsigned char unk074;unsigned char unk075;unsigned char unk076;unsigned char unk077;unsigned char unk078;unsigned char unk079;unsigned char unk07A;unsigned char unk07B;unsigned char unk07C;unsigned char unk07D;unsigned char unk07E;unsigned char unk07F;unsigned char unk080;unsigned char unk081;unsigned char unk082;unsigned char unk083;unsigned char unk084;unsigned char unk085;unsigned char unk086;unsigned char unk087;unsigned char unk088;unsigned char unk089;unsigned char unk08A;unsigned char unk08B;unsigned char unk08C;unsigned char unk08D;unsigned char unk08E;unsigned char unk08F;unsigned char unk090;unsigned char unk091;unsigned char unk092;unsigned char unk093;unsigned char unk094;unsigned char unk095;unsigned char unk096;unsigned char unk097;unsigned char unk098;unsigned char unk099;unsigned char unk09A;unsigned char unk09B;unsigned char unk09C;unsigned char unk09D;unsigned char unk09E;unsigned char unk09F;unsigned char unk0A0;unsigned char unk0A1;unsigned char unk0A2;unsigned char unk0A3;unsigned char unk0A4;unsigned char unk0A5;unsigned char unk0A6;unsigned char unk0A7;unsigned char unk0A8;unsigned char unk0A9;unsigned char unk0AA;unsigned char unk0AB;unsigned char unk0AC;unsigned char unk0AD;unsigned char unk0AE;unsigned char unk0AF;unsigned char unk0B0;unsigned char unk0B1;unsigned char unk0B2;unsigned char unk0B3;unsigned char unk0B4;unsigned char unk0B5;unsigned char unk0B6;unsigned char unk0B7;unsigned char unk0B8;unsigned char unk0B9;unsigned char unk0BA;unsigned char unk0BB;unsigned char unk0BC;unsigned char unk0BD;unsigned char unk0BE;unsigned char unk0BF;unsigned char unk0C0;unsigned char unk0C1;unsigned char unk0C2;unsigned char unk0C3;unsigned char unk0C4;unsigned char unk0C5;unsigned char unk0C6;unsigned char unk0C7;unsigned char unk0C8;unsigned char unk0C9;unsigned char unk0CA;unsigned char unk0CB;unsigned char unk0CC;unsigned char unk0CD;unsigned char unk0CE;unsigned char unk0CF;unsigned char unk0D0;unsigned char unk0D1;unsigned char unk0D2;unsigned char unk0D3;unsigned char unk0D4;unsigned char unk0D5;unsigned char unk0D6;unsigned char unk0D7;unsigned char unk0D8;unsigned char unk0D9;unsigned char unk0DA;unsigned char unk0DB;unsigned char unk0DC;unsigned char unk0DD;unsigned char unk0DE;unsigned char unk0DF;unsigned char unk0E0;unsigned char unk0E1;unsigned char unk0E2;unsigned char unk0E3;unsigned char unk0E4;unsigned char unk0E5;unsigned char unk0E6;unsigned char unk0E7;unsigned char unk0E8;unsigned char unk0E9;unsigned char unk0EA;unsigned char unk0EB;unsigned char unk0EC;unsigned char unk0ED;unsigned char unk0EE;unsigned char unk0EF;unsigned char unk0F0;unsigned char unk0F1;unsigned char unk0F2;unsigned char unk0F3;unsigned char unk0F4;unsigned char unk0F5;unsigned char unk0F6;unsigned char unk0F7;unsigned char unk0F8;unsigned char unk0F9;unsigned char unk0FA;unsigned char unk0FB;unsigned char unk0FC;unsigned char unk0FD;unsigned char unk0FE;unsigned char unk0FF;unsigned char unk100;unsigned char unk101;unsigned char unk102;unsigned char unk103;unsigned char unk104;unsigned char unk105;unsigned char unk106;unsigned char unk107;unsigned char unk108;unsigned char unk109;unsigned char unk10A;unsigned char unk10B;unsigned char unk10C;unsigned char unk10D;unsigned char unk10E;unsigned char unk10F;unsigned char unk110;unsigned char unk111;unsigned char unk112;unsigned char unk113;unsigned char unk114;unsigned char unk115;unsigned char unk116;unsigned char unk117;unsigned char unk118;unsigned char unk119;unsigned char unk11A;unsigned char unk11B;unsigned char unk11C;unsigned char unk11D;unsigned char unk11E;unsigned char unk11F;unsigned char unk120;unsigned char unk121;unsigned char unk122;unsigned char unk123;unsigned char unk124;unsigned char unk125;unsigned char unk126;unsigned char unk127;unsigned char unk128;unsigned char unk129;unsigned char unk12A;unsigned char unk12B;unsigned char unk12C;unsigned char first,second,third;void TESActorBase_SaveGame_2(File54E9*);void TESCreature_SaveGame(File54E9*);};void Owner54E9::TESCreature_SaveGame(File54E9* file){TESActorBase_SaveGame_2(file);if((unsigned char)(file->Flags()>>9)&1){file->FUN_006e1830(&first,1,0);file->FUN_006e1830(&second,1,0);file->FUN_006e1830(&third,1,0);}}
+struct File54E9 {unsigned char unk00;unsigned char unk01;unsigned char unk02;unsigned char unk03;unsigned char unk04;unsigned char unk05;unsigned char unk06;unsigned char unk07;unsigned char unk08;unsigned char unk09;unsigned char unk0A;unsigned char unk0B;unsigned char unk0C;unsigned char unk0D;unsigned char unk0E;unsigned char unk0F;unsigned char unk10;unsigned char unk11;unsigned char unk12;unsigned char unk13;unsigned char unk14;unsigned char unk15;unsigned char unk16;unsigned char unk17;unsigned char unk18;unsigned char unk19;unsigned char unk1A;void FUN_006e1830(void*,unsigned,int);__forceinline unsigned Flags(){unsigned flags;memcpy(&flags,&unk17,4);return flags;}};struct Owner54E9{unsigned char unk000;unsigned char unk001;unsigned char unk002;unsigned char unk003;unsigned char unk004;unsigned char unk005;unsigned char unk006;unsigned char unk007;unsigned char unk008;unsigned char unk009;unsigned char unk00A;unsigned char unk00B;unsigned char unk00C;unsigned char unk00D;unsigned char unk00E;unsigned char unk00F;unsigned char unk010;unsigned char unk011;unsigned char unk012;unsigned char unk013;unsigned char unk014;unsigned char unk015;unsigned char unk016;unsigned char unk017;unsigned char unk018;unsigned char unk019;unsigned char unk01A;unsigned char unk01B;unsigned char unk01C;unsigned char unk01D;unsigned char unk01E;unsigned char unk01F;unsigned char unk020;unsigned char unk021;unsigned char unk022;unsigned char unk023;unsigned char unk024;unsigned char unk025;unsigned char unk026;unsigned char unk027;unsigned char unk028;unsigned char unk029;unsigned char unk02A;unsigned char unk02B;unsigned char unk02C;unsigned char unk02D;unsigned char unk02E;unsigned char unk02F;unsigned char unk030;unsigned char unk031;unsigned char unk032;unsigned char unk033;unsigned char unk034;unsigned char unk035;unsigned char unk036;unsigned char unk037;unsigned char unk038;unsigned char unk039;unsigned char unk03A;unsigned char unk03B;unsigned char unk03C;unsigned char unk03D;unsigned char unk03E;unsigned char unk03F;unsigned char unk040;unsigned char unk041;unsigned char unk042;unsigned char unk043;unsigned char unk044;unsigned char unk045;unsigned char unk046;unsigned char unk047;unsigned char unk048;unsigned char unk049;unsigned char unk04A;unsigned char unk04B;unsigned char unk04C;unsigned char unk04D;unsigned char unk04E;unsigned char unk04F;unsigned char unk050;unsigned char unk051;unsigned char unk052;unsigned char unk053;unsigned char unk054;unsigned char unk055;unsigned char unk056;unsigned char unk057;unsigned char unk058;unsigned char unk059;unsigned char unk05A;unsigned char unk05B;unsigned char unk05C;unsigned char unk05D;unsigned char unk05E;unsigned char unk05F;unsigned char unk060;unsigned char unk061;unsigned char unk062;unsigned char unk063;unsigned char unk064;unsigned char unk065;unsigned char unk066;unsigned char unk067;unsigned char unk068;unsigned char unk069;unsigned char unk06A;unsigned char unk06B;unsigned char unk06C;unsigned char unk06D;unsigned char unk06E;unsigned char unk06F;unsigned char unk070;unsigned char unk071;unsigned char unk072;unsigned char unk073;unsigned char unk074;unsigned char unk075;unsigned char unk076;unsigned char unk077;unsigned char unk078;unsigned char unk079;unsigned char unk07A;unsigned char unk07B;unsigned char unk07C;unsigned char unk07D;unsigned char unk07E;unsigned char unk07F;unsigned char unk080;unsigned char unk081;unsigned char unk082;unsigned char unk083;unsigned char unk084;unsigned char unk085;unsigned char unk086;unsigned char unk087;unsigned char unk088;unsigned char unk089;unsigned char unk08A;unsigned char unk08B;unsigned char unk08C;unsigned char unk08D;unsigned char unk08E;unsigned char unk08F;unsigned char unk090;unsigned char unk091;unsigned char unk092;unsigned char unk093;unsigned char unk094;unsigned char unk095;unsigned char unk096;unsigned char unk097;unsigned char unk098;unsigned char unk099;unsigned char unk09A;unsigned char unk09B;unsigned char unk09C;unsigned char unk09D;unsigned char unk09E;unsigned char unk09F;unsigned char unk0A0;unsigned char unk0A1;unsigned char unk0A2;unsigned char unk0A3;unsigned char unk0A4;unsigned char unk0A5;unsigned char unk0A6;unsigned char unk0A7;unsigned char unk0A8;unsigned char unk0A9;unsigned char unk0AA;unsigned char unk0AB;unsigned char unk0AC;unsigned char unk0AD;unsigned char unk0AE;unsigned char unk0AF;unsigned char unk0B0;unsigned char unk0B1;unsigned char unk0B2;unsigned char unk0B3;unsigned char unk0B4;unsigned char unk0B5;unsigned char unk0B6;unsigned char unk0B7;unsigned char unk0B8;unsigned char unk0B9;unsigned char unk0BA;unsigned char unk0BB;unsigned char unk0BC;unsigned char unk0BD;unsigned char unk0BE;unsigned char unk0BF;unsigned char unk0C0;unsigned char unk0C1;unsigned char unk0C2;unsigned char unk0C3;unsigned char unk0C4;unsigned char unk0C5;unsigned char unk0C6;unsigned char unk0C7;unsigned char unk0C8;unsigned char unk0C9;unsigned char unk0CA;unsigned char unk0CB;unsigned char unk0CC;unsigned char unk0CD;unsigned char unk0CE;unsigned char unk0CF;unsigned char unk0D0;unsigned char unk0D1;unsigned char unk0D2;unsigned char unk0D3;unsigned char unk0D4;unsigned char unk0D5;unsigned char unk0D6;unsigned char unk0D7;unsigned char unk0D8;unsigned char unk0D9;unsigned char unk0DA;unsigned char unk0DB;unsigned char unk0DC;unsigned char unk0DD;unsigned char unk0DE;unsigned char unk0DF;unsigned char unk0E0;unsigned char unk0E1;unsigned char unk0E2;unsigned char unk0E3;unsigned char unk0E4;unsigned char unk0E5;unsigned char unk0E6;unsigned char unk0E7;unsigned char unk0E8;unsigned char unk0E9;unsigned char unk0EA;unsigned char unk0EB;unsigned char unk0EC;unsigned char unk0ED;unsigned char unk0EE;unsigned char unk0EF;unsigned char unk0F0;unsigned char unk0F1;unsigned char unk0F2;unsigned char unk0F3;unsigned char unk0F4;unsigned char unk0F5;unsigned char unk0F6;unsigned char unk0F7;unsigned char unk0F8;unsigned char unk0F9;unsigned char unk0FA;unsigned char unk0FB;unsigned char unk0FC;unsigned char unk0FD;unsigned char unk0FE;unsigned char unk0FF;unsigned char unk100;unsigned char unk101;unsigned char unk102;unsigned char unk103;unsigned char unk104;unsigned char unk105;unsigned char unk106;unsigned char unk107;unsigned char unk108;unsigned char unk109;unsigned char unk10A;unsigned char unk10B;unsigned char unk10C;unsigned char unk10D;unsigned char unk10E;unsigned char unk10F;unsigned char unk110;unsigned char unk111;unsigned char unk112;unsigned char unk113;unsigned char unk114;unsigned char unk115;unsigned char unk116;unsigned char unk117;unsigned char unk118;unsigned char unk119;unsigned char unk11A;unsigned char unk11B;unsigned char unk11C;unsigned char unk11D;unsigned char unk11E;unsigned char unk11F;unsigned char unk120;unsigned char unk121;unsigned char unk122;unsigned char unk123;unsigned char unk124;unsigned char unk125;unsigned char unk126;unsigned char unk127;unsigned char unk128;unsigned char unk129;unsigned char unk12A;unsigned char unk12B;unsigned char unk12C;unsigned char first,second,third;void TESActorBase_SaveGame_2(File54E9*);void TESCreature_SaveGame_2(File54E9*);};void Owner54E9::TESCreature_SaveGame_2(File54E9* file){TESActorBase_SaveGame_2(file);if((unsigned char)(file->Flags()>>9)&1){file->FUN_006e1830(&first,1,0);file->FUN_006e1830(&second,1,0);file->FUN_006e1830(&third,1,0);}}
 }   // namespace f3m_0054e9f0
 
 // @f3 0x00543860
@@ -12361,9 +12361,9 @@ namespace f3m_00549100 {
 namespace Match491 {
 struct Heap {void MemoryManager_Deallocate(void*);};extern Heap DAT_01090a78;
 struct Table {void* unk00;void* unk04;void (__stdcall* free)(void*);};extern Table DAT_00de216c;
-struct Owner {Table* table;void* data;unsigned count;unsigned capacity;Owner* BSSimpleArray_ScalarDeletingDestructor_2(unsigned);};
+struct Owner {Table* table;void* data;unsigned count;unsigned capacity;Owner* BSSimpleArray_ScalarDeletingDestructor_12(unsigned);};
 // pdb: BSSimpleArray<short,1024>::`scalar deleting destructor' | BGSRagdoll.obj | fnv360_0822_retail, vtable, medium
-Owner* Owner::BSSimpleArray_ScalarDeletingDestructor_2(unsigned flags){table=&DAT_00de216c;if(data){DAT_00de216c.free(data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
+Owner* Owner::BSSimpleArray_ScalarDeletingDestructor_12(unsigned flags){table=&DAT_00de216c;if(data){DAT_00de216c.free(data);data=0;capacity=0;count=0;}if(flags&1)DAT_01090a78.MemoryManager_Deallocate(this);return this;}
 }
 }   // namespace f3m_00549100
 
@@ -14626,9 +14626,9 @@ unsigned short QuantityObject::TESCreature_GetFatigue() { unsigned short n=quant
 // name: inferred, medium confidence (two separate readings agree): TESIdleManager::InitIdles
 namespace f3m_005542e0 {
 struct Object5542{void**table;int unk04;unsigned flags;__forceinline unsigned char GetFlags(){return (unsigned char)(flags>>3);}bool TESIdleForm_InitParents();};
-struct Array5542{void**table;Object5542**data;unsigned short capacity,size,effective,grow;__forceinline void ClearAt(unsigned index){if(index>=size)size=(unsigned short)(index+1);else if(data[index])--effective;data[index]=0;}void NiTArray_Compact();};
+struct Array5542{void**table;Object5542**data;unsigned short capacity,size,effective,grow;__forceinline void ClearAt(unsigned index){if(index>=size)size=(unsigned short)(index+1);else if(data[index])--effective;data[index]=0;}void NiTArray_Compact_2();};
 struct Owner5542{int unk00;int unk04;int unk08;int unk0C;int unk10;bool ready;Array5542 array;void TESIdleManager_InitIdles();};
-void Owner5542::TESIdleManager_InitIdles(){unsigned count=array.size;for(unsigned i=0;i<count;++i){Object5542*object=array.data[i];if(object&&!(object->GetFlags()&1))((void(__thiscall*)(Object5542*))object->table[34])(object);else array.ClearAt(i);}for(unsigned i=0;i<count;++i){Object5542*object=array.data[i];if(object&&object->TESIdleForm_InitParents())array.ClearAt(i);}array.NiTArray_Compact();ready=true;}
+void Owner5542::TESIdleManager_InitIdles(){unsigned count=array.size;for(unsigned i=0;i<count;++i){Object5542*object=array.data[i];if(object&&!(object->GetFlags()&1))((void(__thiscall*)(Object5542*))object->table[34])(object);else array.ClearAt(i);}for(unsigned i=0;i<count;++i){Object5542*object=array.data[i];if(object&&object->TESIdleForm_InitParents())array.ClearAt(i);}array.NiTArray_Compact_2();ready=true;}
 }   // namespace f3m_005542e0
 
 // @f3 0x0054df50
@@ -15568,7 +15568,7 @@ extern Heap DAT_01090a78;
 
 // pdb: BSSimpleArray<PathingLocation,1024>::_Allocate | NavMeshSearchMultipleGoals.obj | fnv360_0822_retail, vtable, medium
 // pdb params: aiSizeInItem
-void* __stdcall BSSimpleArray__Allocate_2(unsigned count)
+void* __stdcall BSSimpleArray__Allocate_3(unsigned count)
 {
     return AllocateEntries::DAT_01090a78.MemoryManager_Allocate(count * 40);
 }
@@ -17062,12 +17062,12 @@ struct ResizeArray {
     int unk00;
     FUN_00424aa0* data;
     unsigned short capacity, size, count, growth;
-    void NiTArray_SetSize(unsigned int newSize);
+    void NiTArray_SetSize_2(unsigned int newSize);
 };
 // @fnv 0x00c45b20
 // pdb: NiTArray<NiPointer<BSTempEffect>,NiTNewInterface<NiPointer<BSTempEffect> > >::SetSize | GarbageCollector.obj | fnv360_0822_retail, call_seq, high
 // pdb params: uiMaxSize
-void ResizeArray::NiTArray_SetSize(unsigned int newSize)
+void ResizeArray::NiTArray_SetSize_2(unsigned int newSize)
 {
     if (newSize == capacity)
         return;
@@ -17295,7 +17295,7 @@ struct ElementArray : ArrayBase {
         }
     }
 
-    void BSSimpleArray_SetSize_2(unsigned int newCount, bool shrink);
+    void BSSimpleArray_SetSize_4(unsigned int newCount, bool shrink);
 };
 
 struct StringArray : ArrayBase {
@@ -17363,7 +17363,7 @@ void LookIK_DATA::LookIK_DATA_Copy(const LookIK_DATA& other) {
 
     unk04.Clear();
 
-    unk14.BSSimpleArray_SetSize_2(other.unk14.count, true);
+    unk14.BSSimpleArray_SetSize_4(other.unk14.count, true);
     unk04.Resize(other.unk04.count, true);
 
     for (unsigned int i = 0; i < other.unk14.count; ++i) {
@@ -18906,10 +18906,10 @@ struct Array553fe0 {
  int unk00;void** buffer;unsigned short capacity;unsigned short size;unsigned short count;unsigned short unk0E;
  void*& GetAt(unsigned short i) {return buffer[i];}
  void SetAt(unsigned short i,void* value) {void** slot=&buffer[i];if(*slot!=value) *slot=value;}
- void NiTArray_Compact();
+ void NiTArray_Compact_2();
 };
 // pdb: NiTArray<Actor *,NiTMallocInterface<Actor *> >::Compact | DetailedActorPathHandler.obj | fnv360_0822_retail, call_seq, high
-void Array553fe0::NiTArray_Compact() {
+void Array553fe0::NiTArray_Compact_2() {
  if(count==size) return;
  if(count) {
  for(unsigned short i=0, out=0; i<size; i++) {
@@ -20651,8 +20651,8 @@ FUN_00549150::FUN_00549150() : data(0), capacity(0), count(0) {}
 namespace f3m_00548d60 {
 extern const void* DAT_00de2158;
 extern void (__stdcall* DAT_00de2160)(void*);
-struct Buffer8d60 { const void* table; void* data; unsigned size,capacity; void BSSimpleArray_Destructor(); };
-void Buffer8d60::BSSimpleArray_Destructor() { table=&DAT_00de2158; if(data) { DAT_00de2160(data); data=0; capacity=0; size=0; } }
+struct Buffer8d60 { const void* table; void* data; unsigned size,capacity; void BSSimpleArray_Destructor_9(); };
+void Buffer8d60::BSSimpleArray_Destructor_9() { table=&DAT_00de2158; if(data) { DAT_00de2160(data); data=0; capacity=0; size=0; } }
 }   // namespace f3m_00548d60
 
 // @f3 0x005438a0
@@ -21831,10 +21831,10 @@ TESHair::TESHair() { type=10; unk48=0; }
 // @f3 0x00549240
 extern int DAT_00de2158, DAT_00de2180;
 namespace f3m_00549240 {
-struct BSSimpleArray_Destructor {
+struct BSSimpleArray_Destructor_9 {
  void* vtbl; void* data; int unk08; int unk0C;
- BSSimpleArray_Destructor() : vtbl(&DAT_00de2158), data(0), unk08(0), unk0C(0) {}
- ~BSSimpleArray_Destructor();
+ BSSimpleArray_Destructor_9() : vtbl(&DAT_00de2158), data(0), unk08(0), unk0C(0) {}
+ ~BSSimpleArray_Destructor_9();
 };
 struct QArrB549 {
  void* vtbl; void* data; int unk08; int unk0C;
@@ -21846,7 +21846,7 @@ struct QF549 { float unk00, unk04, unk08, unk0C, unk10, unk14, unk18;
  QF549() : unk00(0),unk04(0),unk08(0),unk0C(0),unk10(0),unk14(0),unk18(0) {} };
 struct QState549 {
  unsigned char unk00; QF549 unk04;
- BSSimpleArray_Destructor unk20; QArrB549 unk30;
+ BSSimpleArray_Destructor_9 unk20; QArrB549 unk30;
  QState549();
 };
 QState549::QState549() : unk00(0), unk30(0) {}
@@ -26136,14 +26136,13 @@ struct FUN_005533f0: FUN_00455a70,FUN_00458160 {
  FUN_005ae1d0 counter;
  Group* children;Parent* parent;void* next;Buffer buffer;
  virtual ~FUN_005533f0();
- // pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
- bool hkClassMember_isNotOwner() const {return (flags>>3)&1;}
+ bool HasFlag() const {return (flags>>3)&1;}
  void FUN_00552d40();
 };
 }
 // pdb: TESIdleForm::~TESIdleForm | TESIdleForm.obj | fnv360_0822_retail, call_seq, medium
 IdleDtor::FUN_005533f0::~FUN_005533f0() {
- if(DAT_0106cdcc->Flag5a6() && !DAT_0106cdcc->Flag5a9() && DAT_010721b8->enabled && hkClassMember_isNotOwner()) FUN_00552d40();
+ if(DAT_0106cdcc->Flag5a6() && !DAT_0106cdcc->Flag5a9() && DAT_010721b8->enabled && HasFlag()) FUN_00552d40();
  counter.TESCondition_ClearAllConditionItems();
  if(!DAT_0106cdcc->Flag5a9()) {
   Parent* savedParent=parent;
@@ -26213,7 +26212,7 @@ struct Owner {
  unsigned int unk00,bucketCount;void** buckets;
  unsigned int unk0c,unk10,unk14,unk18;
  Element** elements;unsigned short unk20,count,grow;
- __declspec(noalias) void NiTMapBase_GetNext_2(void**,void**,Group**);
+ __declspec(noalias) void NiTMapBase_GetNext_7(void**,void**,Group**);
  void FUN_006bd950();
  void FUN_00554a50();
  void* First() const {unsigned int limit=bucketCount;unsigned int i=0;if(i<limit){void** table=buckets;void** current=table;do{if(*current)return table[i];++i;++current;}while(i<limit);}return 0;}
@@ -26224,7 +26223,7 @@ void Clear554::Owner::FUN_00554a50() {
  void* cursor=First();
  while(cursor) {
   Group* group=0;void* key;
-  NiTMapBase_GetNext_2(&cursor,&key,&group);
+  NiTMapBase_GetNext_7(&cursor,&key,&group);
   if(group) {
    unsigned int limit=group->first.count;
    for(unsigned int i=0;i<limit;++i){Element* e=group->first.FUN_0048c780(i);if(e)e->Slot10(true);}
@@ -26856,7 +26855,7 @@ struct ElementArray : ArrayBase {
         }
     }
 
-    void BSSimpleArray_SetSize_3(unsigned int newCount, bool shrink);
+    void BSSimpleArray_SetSize_5(unsigned int newCount, bool shrink);
 };
 
 struct StringArray : ArrayBase {
@@ -26924,7 +26923,7 @@ void GrabIK_DATA::GrabIK_DATA_Copy(const GrabIK_DATA& other) {
 
     unk04.Clear();
 
-    unk14.BSSimpleArray_SetSize_3(other.unk14.count, true);
+    unk14.BSSimpleArray_SetSize_5(other.unk14.count, true);
     unk04.Resize(other.unk04.count, true);
 
     for (unsigned int i = 0; i < other.unk14.count; ++i) {
@@ -28406,7 +28405,7 @@ struct ElementArray : ArrayBase {
         }
     }
 
-    void BSSimpleArray_SetSize(unsigned int newCount, bool shrink);
+    void BSSimpleArray_SetSize_3(unsigned int newCount, bool shrink);
 };
 
 struct StringArray : ArrayBase {
@@ -28481,7 +28480,7 @@ void FootIK_DATA::FootIK_DATA_Copy(const FootIK_DATA& other) {
 
     unk20.Clear();
 
-    unk30.BSSimpleArray_SetSize(other.unk30.count, true);
+    unk30.BSSimpleArray_SetSize_3(other.unk30.count, true);
     unk20.Resize(other.unk20.count, true);
 
     for (unsigned int i = 0; i < other.unk30.count; ++i) {
@@ -31729,7 +31728,7 @@ struct Map {
     void* vtable;
     unsigned int m_uiHashSize;
     MapItem** m_ppkHashTable;
-    void NiTMapBase_GetNext_2(MapItem*& pos, void*& key, Value*& value);
+    void NiTMapBase_GetNext_7(MapItem*& pos, void*& key, Value*& value);
     MapItem* GetFirstPos() {
         for (unsigned int i = 0; i < m_uiHashSize; i++) {
             if (m_ppkHashTable[i]) return m_ppkHashTable[i];
@@ -31745,7 +31744,7 @@ void Map::TESIdleManager_RebuildRootFilenameLists() {
     while (pos) {
         Value* value = 0;
         void* key = 0;
-        NiTMapBase_GetNext_2(pos, key, value);
+        NiTMapBase_GetNext_7(pos, key, value);
         if (value) {
             Value* v = value;
             for (int i = 0; i < 12; i++) {
@@ -39203,11 +39202,11 @@ struct FUN_00553a00_Map {
         }
         return 0;
     }
-    void NiTMapBase_GetNext_2(void*& pos, int& key, q96c::QValue*& val);
+    void NiTMapBase_GetNext_7(void*& pos, int& key, q96c::QValue*& val);
     void FUN_00553a00();
 };
 
-void FUN_00553a00_Map::NiTMapBase_GetNext_2(void*& pos,int& key,q96c::QValue*& val) {
+void FUN_00553a00_Map::NiTMapBase_GetNext_7(void*& pos,int& key,q96c::QValue*& val) {
     Entry* entry=static_cast<Entry*>(pos);
     key=entry->key;
     val=entry->value;
@@ -39225,7 +39224,7 @@ void FUN_00553a00_Map::FUN_00553a00()
     while (pos) {
         q96c::QValue* val = 0;
         int key;
-        NiTMapBase_GetNext_2(pos, key, val);
+        NiTMapBase_GetNext_7(pos, key, val);
         if (val) {
             unsigned int n = val->first.GetSize();
             for (unsigned int i = 0; i < n; i++) {
@@ -39261,7 +39260,7 @@ struct Pointer {
     void FUN_00424aa0();
     ~Pointer() {FUN_00424aa0();}
     Pointer& FUN_008e9650(Object*);
-    Pointer& NiPointer_OperatorAssign_4(const Pointer&);
+    Pointer& NiPointer_OperatorAssign_9(const Pointer&);
     __forceinline void Clear() {
         Object* old=object;
         if(old) {
@@ -39298,7 +39297,7 @@ void Actor::TESNPC_GetHeadPartModTexture(int part,Pointer& output) {
         }
         Pointer texture;
         DAT_0107a0d8->TES_CreateTextureImage(path,&texture,true,false);
-        output.NiPointer_OperatorAssign_4(texture);
+        output.NiPointer_OperatorAssign_9(texture);
         return;
     }
     output.Clear();
@@ -39315,7 +39314,7 @@ void __cdecl FUN_00c01e8b();                        // range check throw
 void* __cdecl FUN_00c00610(void* pvDest, int iValue, unsigned int uiSize);   // memset
 void __cdecl TESForm_AddChunk_4(unsigned int iTag, unsigned short usValue);
 void __cdecl TESForm_AddChunk_3(unsigned int iTag, float fValue);
-void __cdecl TESForm_AddChunkArray(unsigned int iTag, const void* pvData, unsigned int uiCount);
+void __cdecl TESForm_AddChunkArray_2(unsigned int iTag, const void* pvData, unsigned int uiCount);
 
 struct HeapX
 {
@@ -39653,7 +39652,7 @@ void MyThis::TESNPC_Save()
         FUN_00c00610(pfDest144, 0, uiCount144 * 4);
         for (unsigned int i = 0; i < uiCount144; i++)
             pfDest144[i] = (&m_kArr138[0])[m_unk148 * i];
-        TESForm_AddChunkArray(0x53474746, pfDest144, uiCount144);
+        TESForm_AddChunkArray_2(0x53474746, pfDest144, uiCount144);
         DAT_01090a78.MemoryManager_Deallocate(pfDest144);
     }
 
@@ -39664,7 +39663,7 @@ void MyThis::TESNPC_Save()
         FUN_00c00610(pfDest15C, 0, uiCount15C * 4);
         for (unsigned int i = 0; i < uiCount15C; i++)
             pfDest15C[i] = (&m_kArr150[0])[m_unk160 * i];
-        TESForm_AddChunkArray(0x41474746, pfDest15C, uiCount15C);
+        TESForm_AddChunkArray_2(0x41474746, pfDest15C, uiCount15C);
         DAT_01090a78.MemoryManager_Deallocate(pfDest15C);
     }
 
@@ -39675,7 +39674,7 @@ void MyThis::TESNPC_Save()
         FUN_00c00610(pfDest174, 0, uiCount174 * 4);
         for (unsigned int i = 0; i < uiCount174; i++)
             pfDest174[i] = (&m_kArr168[0])[m_unk178 * i];
-        TESForm_AddChunkArray(0x53544746, pfDest174, uiCount174);
+        TESForm_AddChunkArray_2(0x53544746, pfDest174, uiCount174);
         DAT_01090a78.MemoryManager_Deallocate(pfDest174);
     }
 
@@ -40477,12 +40476,12 @@ public:
 
     void FUN_008dd050(unsigned int newCap, unsigned int copyCount);
     void FUN_00548020(Elem548e30* elems, unsigned int count);
-    void BSSimpleArray_SetSize(unsigned int newSize, bool shrink);
+    void BSSimpleArray_SetSize_3(unsigned int newSize, bool shrink);
 };
 
 // pdb: BSSimpleArray<FootIK_DATA::FootIK_Leg_DATA,1024>::SetSize | BGSRagdoll.obj | fnv360_0822_retail, caller, medium
 // pdb params: aiNewSize, abFreeMemory
-void Array548e30::BSSimpleArray_SetSize(unsigned int newSize, bool shrink)
+void Array548e30::BSSimpleArray_SetSize_3(unsigned int newSize, bool shrink)
 {
     if (newSize == 0) {
         if (data) {
@@ -40624,8 +40623,7 @@ struct Idle {
     Idle* parent44;
     Idle* prev48;
 
-    // pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-    bool hkClassMember_isNotOwner() const { return (flags08 >> 3) & 1; }
+    bool HasFlag() const { return (flags08 >> 3) & 1; }
     void FUN_00552d40();
 };
 
@@ -40651,7 +40649,7 @@ void Idle::FUN_00552d40()
             parent44 = 0;
             Idle* nextIdle = list->data[idx];
             if (nextIdle) {
-                if (nextIdle->hkClassMember_isNotOwner())
+                if (nextIdle->HasFlag())
                     nextIdle->prev48 = prev48;
                 else
                     nextIdle->prev48 = prev48 ? (Idle*)prev48->formID0c : 0;
@@ -41037,11 +41035,11 @@ public:
     unsigned int capacity;
     void FUN_005eb0e0(unsigned int newCapacity, unsigned int preserve);
     void BSSimpleArray__ConstructItems(Item* items, unsigned int count);
-    void BSSimpleArray_SetSize_2(unsigned int newSize, bool shrink);
+    void BSSimpleArray_SetSize_4(unsigned int newSize, bool shrink);
 };
 // pdb: BSSimpleArray<LookIK_DATA::LookIK_Head_DATA,1024>::SetSize | BGSRagdoll.obj | fnv360_0822_retail, caller, medium
 // pdb params: aiNewSize, abFreeMemory
-void ItemArray::BSSimpleArray_SetSize_2(unsigned int newSize, bool shrink)
+void ItemArray::BSSimpleArray_SetSize_4(unsigned int newSize, bool shrink)
 {
     if (!newSize) {
         if (data) {
@@ -41093,11 +41091,11 @@ public:
     unsigned int capacity;
     void FUN_005c2f60(unsigned int newCapacity, unsigned int preserve);
     void BSSimpleArray__ConstructItems_2(Item* items, unsigned int count);
-    void BSSimpleArray_SetSize_3(unsigned int newSize, bool shrink);
+    void BSSimpleArray_SetSize_5(unsigned int newSize, bool shrink);
 };
 // pdb: BSSimpleArray<GrabIK_DATA::GrabIK_Arm_DATA,1024>::SetSize | BGSRagdoll.obj | fnv360_0822_retail, caller, medium
 // pdb params: aiNewSize, abFreeMemory
-void ItemArray::BSSimpleArray_SetSize_3(unsigned int newSize, bool shrink)
+void ItemArray::BSSimpleArray_SetSize_5(unsigned int newSize, bool shrink)
 {
     if (!newSize) {
         if (data) {
@@ -41503,7 +41501,7 @@ struct Owner
 
 // pdb: TESQuest::Revert | TESQuest.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-void __fastcall TESQuest_Revert(Owner* self, int, Input* input)
+void __fastcall TESQuest_Revert_2(Owner* self, int, Input* input)
 {
     self->FUN_0078c030(input);
     unsigned int flags = *(volatile unsigned int*)&input->flags;
@@ -42128,7 +42126,7 @@ class TESObject_d590 : public ObjectBase_d590, public FullNameBase_d590,
   public:
     DataRec_d590 m_data;
 
-    void TESForm_LoadForm(TESFile_d590* file);
+    void TESForm_LoadForm_2(TESFile_d590* file);
     int TESForm_GetDataSizeAdded();
     void TESForm_LoadData_2(TESFile_d590* file, void* dest, unsigned int size);
     bool TESClass_Load(TESFile_d590* file);
@@ -42172,7 +42170,7 @@ bool TESObject_d590::TESClass_Load(TESFile_d590* file)
 {
     if (file->TESFile_GetTESForm_2() != 7)
         return false;
-    TESForm_LoadForm(file);
+    TESForm_LoadForm_2(file);
     CHUNK_ID chunk = file->TESFile_GetTESChunk_2();
     while (chunk != 0)
     {
@@ -45384,14 +45382,14 @@ struct Map55870 {
     void* vtbl;
     Inner55870** data;
     unsigned short capacity, size, effective, grow;
-    void NiTArray_SetAt_5(unsigned int index, Inner55870* const& value) throw() {
+    void NiTArray_SetAt_4(unsigned int index, Inner55870* const& value) throw() {
         if(index>=size) {size=(unsigned short)(index+1); if(value) ++effective;}
         else if(value) {if(!data[index]) ++effective;}
         else if(data[index]) --effective;
         data[index]=value;
     }
     __forceinline void SetAt(unsigned int index, Inner55870* value) {
-        NiTArray_SetAt_5(index, value);
+        NiTArray_SetAt_4(index, value);
     }
 };
 
@@ -45408,7 +45406,7 @@ int Host55870::FUN_00555870(unsigned char arg)
     Inner55870* inner = map.data[0];
     if (!inner) {
         inner = new Inner55870;
-        map.NiTArray_SetAt_5(0, inner);
+        map.NiTArray_SetAt_4(0, inner);
     }
     int hi = arg << 8;
     inner->flags = (unsigned short)((inner->flags & 0xf0ff) | hi);
@@ -46222,8 +46220,8 @@ struct HeadObject {
  int unk4b4;
  unsigned short unk4b8,unk4ba;
  unsigned short FUN_00607350() const { return unk4b8; }
- HeadObject* CloneWith(CloneContext& context) {return NiObject_Clone(&context);}
- HeadObject* NiObject_Clone(CloneContext*);
+ HeadObject* CloneWith(CloneContext& context) {return NiObject_Clone_2(&context);}
+ HeadObject* NiObject_Clone_2(CloneContext*);
  void NiObject_CreateDeepCopy(RefHolder*);
  HeadObject* BSFaceGenAnimationData_CreateCopyBS();
  HeadObject* FUN_00555900();
@@ -46411,7 +46409,7 @@ struct LocalNodePtr {UpdateObject* root;LocalNodePtr(UpdateObject* p);~LocalNode
 // compiler that the address of the local smart pointer is not captured by them, as it knew in the original build
 // where both bodies are earlier in the same file. With that the smart pointer's ordinary destructor loads the
 // object straight into edi at the end of the block; without it the load goes to eax and is copied after the test.
-struct UpdateList { unsigned vtable;unsigned* base; unsigned short capacity,size,used,grow; void NiTArray_SetSize_4(unsigned);void NiTArray_SetAt_5(unsigned index,const unsigned& item){
+struct UpdateList { unsigned vtable;unsigned* base; unsigned short capacity,size,used,grow; void NiTArray_SetSize(unsigned);void NiTArray_SetAt_4(unsigned index,const unsigned& item){
     if(index>=size){
         size=(unsigned short)(index+1);
         if(item!=0)used++;
@@ -46421,7 +46419,7 @@ struct UpdateList { unsigned vtable;unsigned* base; unsigned short capacity,size
         if(base[index]!=0)used--;
     }
     base[index]=item;
-}__declspec(noalias) void FUN_00559590(const LocalNodePtr&);void Add(const unsigned& value){unsigned i=size;if(i>=capacity)NiTArray_SetSize_4(i+grow);NiTArray_SetAt_5(i,value);} };
+}__declspec(noalias) void FUN_00559590(const LocalNodePtr&);void Add(const unsigned& value){unsigned i=size;if(i>=capacity)NiTArray_SetSize(i+grow);NiTArray_SetAt_4(i,value);} };
 struct NodeRecord{unsigned first,second,third,fourth,fifth,sixth,seventh,eighth;};
 struct FUN_0053f390{NodeRecord records[3];unsigned identity,region;float weight;unsigned flags,sex;UpdateList primary,secondary,names,nodes;bool enabled,dirty;unsigned short unknownB6;unsigned unknownB8,unknownBC,unknownC0,tailC4,tailC8;FUN_0053f390();~FUN_0053f390();};
 struct FlagsData {unsigned value;FlagsData* next;bool BSSimpleList_IsEmpty(){ return !next && !value; }};
@@ -49685,7 +49683,7 @@ struct BSSimpleArray
     unsigned int m_uiSize;
     unsigned int m_uiAllocSize;
     void FUN_00799ae0(unsigned int uiNewSize, unsigned int uiOldSize);
-    void BSSimpleArray__MoveItems_7(T* pDest, T* pSource, unsigned int uiCount);
+    void FUN_005e30b0(T* pDest, T* pSource, unsigned int uiCount);
     unsigned int GetSize() const { return m_uiSize; }
     __forceinline void Add(const T& a_item)
     {
@@ -49721,7 +49719,7 @@ struct BSSimpleArray
         unsigned int uiMove = uiAfter < uiCount ? uiAfter : uiCount;
         for (unsigned int j = 0; j < uiCount; ++j)
             m_pBuffer[uiIndex + j].~T();
-        BSSimpleArray__MoveItems_7(&m_pBuffer[uiIndex], &m_pBuffer[m_uiSize - uiMove], uiMove);
+        FUN_005e30b0(&m_pBuffer[uiIndex], &m_pBuffer[m_uiSize - uiMove], uiMove);
         m_uiSize -= uiCount;
     }
 };
@@ -52071,7 +52069,7 @@ class NiGeometry : public NiAVObject
     NiPropertyState m_kState;
     NiPropertyState* GetPropertyState() { return &m_kState; }
     int FUN_00826590(int type);
-    void NiAVObject_RemoveProperty(int type);
+    void NiAVObject_RemoveProperty_2(int type);
     void NiAVObject_AttachProperty(NiTexturingProperty* property);
 };
 
@@ -52187,10 +52185,10 @@ void TESNPC::SwapEyes(TESEyes* apSwapToEyes)
                 ptexprop->NiTexturingProperty_SetBaseClampMode(3);
                 ptexprop->FUN_00555870(2);
                 if (spLeftEye->FUN_00826590(5))
-                    spLeftEye->NiAVObject_RemoveProperty(5);
+                    spLeftEye->NiAVObject_RemoveProperty_2(5);
                 spLeftEye->NiAVObject_AttachProperty(ptexprop);
                 if (spRightEye->FUN_00826590(5))
-                    spRightEye->NiAVObject_RemoveProperty(5);
+                    spRightEye->NiAVObject_RemoveProperty_2(5);
                 spRightEye->NiAVObject_AttachProperty(ptexprop);
             }
         }

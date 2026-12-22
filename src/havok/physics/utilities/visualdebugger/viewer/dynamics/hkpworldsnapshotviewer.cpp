@@ -213,23 +213,23 @@ struct FUN_00d63250_cls
 
 }  // namespace fnv_00d63250
 
-// Adjustor thunk for virtual InitHkClass_hkWorldObject (sub ecx,8; jmp to the Derived implementation).
+// Adjustor thunk for virtual InitHkClass_hkWorldObject_14 (sub ecx,8; jmp to the Derived implementation).
 struct PrimaryBase
 {
-    virtual void InitHkClass_hkWorldObject();
+    virtual void InitHkClass_hkWorldObject_14();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void InitHkClass_hkWorldObject();
+    virtual void InitHkClass_hkWorldObject_14();
 };
 
 struct ThunkOwner : PrimaryBase, SecondaryBase
 {
     ThunkOwner();
 // @fnv 0x00d63230
-    virtual void InitHkClass_hkWorldObject();
+    virtual void InitHkClass_hkWorldObject_14();
 };
 
 ThunkOwner::ThunkOwner()

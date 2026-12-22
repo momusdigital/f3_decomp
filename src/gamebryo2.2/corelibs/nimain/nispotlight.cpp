@@ -121,8 +121,8 @@ struct NiPointLightViewerStrings
     void __thiscall NiPointLight_GetViewerStrings(StrArr* strings);
 };
 
-char* __cdecl NiGetViewerString_4(void* object);
-char* __cdecl NiGetViewerString_8(char const* name, float value);
+char* __cdecl _FUN_00a7d330(void* object);
+char* __cdecl NiGetViewerString_10(char const* name, float value);
 
 struct FUN_00a94f70_shell : NiSpotLightShell
 {
@@ -142,7 +142,7 @@ void FUN_00a94f70_shell::AppendViewerStrings(StrArr* strings)
 
     reinterpret_cast<NiPointLightViewerStrings*>(this)->NiPointLight_GetViewerStrings(strings);
 
-    value = NiGetViewerString_4(*reinterpret_cast<void**>(&g_011f4884));
+    value = _FUN_00a7d330(*reinterpret_cast<void**>(&g_011f4884));
 
     index = strings->m_uiSize;
     if (index >= strings->m_uiCapacity)
@@ -156,21 +156,21 @@ void FUN_00a94f70_shell::AppendViewerStrings(StrArr* strings)
         strings->SetSize(index + strings->m_uiIncrement);
     strings->SetAt(index, value);
 
-    value = NiGetViewerString_8("m_fOuterSpotAngle", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x108));
+    value = NiGetViewerString_10("m_fOuterSpotAngle", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x108));
 
     index = strings->m_uiSize;
     if (index >= strings->m_uiCapacity)
         strings->SetSize(index + strings->m_uiIncrement);
     strings->SetAt(index, value);
 
-    value = NiGetViewerString_8("m_fInnerSpotAngle", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x10c));
+    value = NiGetViewerString_10("m_fInnerSpotAngle", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x10c));
 
     index = strings->m_uiSize;
     if (index >= strings->m_uiCapacity)
         strings->SetSize(index + strings->m_uiIncrement);
     strings->SetAt(index, value);
 
-    value = NiGetViewerString_8("m_fSpotExponent", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x110));
+    value = NiGetViewerString_10("m_fSpotExponent", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0x110));
 
     index = strings->m_uiSize;
     if (index >= strings->m_uiCapacity)

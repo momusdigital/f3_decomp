@@ -203,7 +203,7 @@ void S_00a94a50::LoadStringArray(S_00a94a50_Stream* s)
 extern "C" void* g_011f5ebc;
 
 char* __cdecl NiGetViewerString_2(const char* pcText);
-char* __cdecl NiGetViewerString_7(const char* pcPrefix, unsigned int uiValue);
+char* __cdecl NiGetViewerString_9(const char* pcPrefix, unsigned int uiValue);
 char* __cdecl ViewerStringStr(const char* pcPrefix, const char* pcValue);
 
 struct ViewerStringArray
@@ -252,7 +252,7 @@ void StringsExtraDataViewer::NiStringsExtraData_GetViewerStrings(ViewerStringArr
 {
     ExtraDataViewerBase::GetViewerStrings(pViewerStrings);
     pViewerStrings->Add(NiGetViewerString_2((const char*)g_011f5ebc));
-    pViewerStrings->Add(NiGetViewerString_7("m_uiSize", m_uiSize));
+    pViewerStrings->Add(NiGetViewerString_9("m_uiSize", m_uiSize));
     for (unsigned int i = 0; i < m_uiSize; i++)
     {
         char* pcValue = ViewerStringStr("m_ppcValue[i]", m_ppcValue[i]);

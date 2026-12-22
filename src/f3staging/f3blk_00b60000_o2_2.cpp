@@ -57,22 +57,22 @@ struct A {
     int unk60;
     int rc;
     void FUN_00888d30(int a, TmpObj* b);
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct APtr {
     A* p;
     APtr() : p(0) {}
-    ~APtr() { if (p && --p->rc == 0) p->NiPointer_OperatorAssign(); }
+    ~APtr() { if (p && --p->rc == 0) p->NiD3DPass_ReturnPassToPool(); }
     APtr& operator=(A* const& o) {
         if (p != o) {
-            if (p && --p->rc == 0) p->NiPointer_OperatorAssign();
+            if (p && --p->rc == 0) p->NiD3DPass_ReturnPassToPool();
             p = o;
             if (p) ++p->rc;
         }
         return *this;
     }
 };
-void NiPointer_OperatorAssign_2(TmpObj** out);
+void NiD3DTextureStage_CreateNewStage(TmpObj** out);
 void FUN_00b62c70(TmpObj* t, int a, int b, int c, int d);
 Cfg* FUN_00890750();
 extern A* DAT_011746b0;
@@ -99,10 +99,10 @@ void ShadowLightShader_PresetFogPasses_1x_2()
     a = DAT_011746b0;
     unsigned n0 = a.p->f18;
     if (n0 < 2) {
-        NiPointer_OperatorAssign_2(&tmp.p);
+        NiD3DTextureStage_CreateNewStage(&tmp.p);
         FUN_00b62c70(tmp.p, 0, 1, 2, 1);
         a.p->FUN_00888d30(a.p->f14, tmp.p);
-        NiPointer_OperatorAssign_2(&tmp.p);
+        NiD3DTextureStage_CreateNewStage(&tmp.p);
         FUN_00b62c70(tmp.p, 1, 1, 2, 1);
         a.p->FUN_00888d30(a.p->f14, tmp.p);
     }
@@ -114,10 +114,10 @@ void ShadowLightShader_PresetFogPasses_1x_2()
     DAT_01172758 = 0;
     a = DAT_011746b4;
     if (a.p->f18 < 2) {
-        NiPointer_OperatorAssign_2(&tmp.p);
+        NiD3DTextureStage_CreateNewStage(&tmp.p);
         FUN_00b62c70(tmp.p, 0, 1, 2, 1);
         a.p->FUN_00888d30(a.p->f14, tmp.p);
-        NiPointer_OperatorAssign_2(&tmp.p);
+        NiD3DTextureStage_CreateNewStage(&tmp.p);
         FUN_00b62c70(tmp.p, 1, 1, 2, 1);
         a.p->FUN_00888d30(a.p->f14, tmp.p);
     }
@@ -167,7 +167,7 @@ struct StateS {
 };
 
 struct LocalT { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int refs60; void Free(); };
-void NiPointer_OperatorAssign_2(LocalT** out);
+void NiD3DTextureStage_CreateNewStage(LocalT** out);
 void FUN_00b62c70(LocalT* a, int b, int c, int d, int e);
 
 extern StateS* g_s0; extern StateS* g_s1; extern StateS* g_s2; extern StateS* g_s3; extern StateS* g_s4;
@@ -219,7 +219,7 @@ void ShadowLightShader_PresetZOnlyPasses_1x()
     g_a0 = 0; g_b0 = 0;
     s = g_s1; p = s.p;
     SetT5c(p, g_tA); SetT44(p, g_tC);
-    NiPointer_OperatorAssign_2(&loc.p); FUN_00b62c70(loc.p, 0, 1, 2, 1); p->FUN_00888d30(p->unk14, loc.p);
+    NiD3DTextureStage_CreateNewStage(&loc.p); FUN_00b62c70(loc.p, 0, 1, 2, 1); p->FUN_00888d30(p->unk14, loc.p);
     Ops6(p, 1, 0);
     g_a1 = 0; g_b1 = 0;
     s = g_s2; p = s.p;
@@ -227,13 +227,13 @@ void ShadowLightShader_PresetZOnlyPasses_1x()
     Ops6(p, 0, 0);
     g_a2 = 0x800; g_b2 = 0;
     s = g_s3; p = s.p;
-    if (p->unk18 < 1) { NiPointer_OperatorAssign_2(&loc.p); FUN_00b62c70(loc.p, 0, 1, 2, 1); p->FUN_00888d30(p->unk14, loc.p); }
+    if (p->unk18 < 1) { NiD3DTextureStage_CreateNewStage(&loc.p); FUN_00b62c70(loc.p, 0, 1, 2, 1); p->FUN_00888d30(p->unk14, loc.p); }
     SetT5c(p, g_tA); SetT44(p, g_tC);
     Ops6(p, 1, 0);
     { float f = g_f; GetOps(p); p->unk30->NiD3DRenderStateGroup_SetRenderState(0xc3, *(int*)&f, 1); }
     g_a3 = 0; g_b3 = 0;
     s = g_s4; p = s.p;
-    if (p->unk18 < 1) { NiPointer_OperatorAssign_2(&loc.p); FUN_00b62c70(loc.p, 0, 1, 2, 1); p->FUN_00888d30(p->unk14, loc.p); }
+    if (p->unk18 < 1) { NiD3DTextureStage_CreateNewStage(&loc.p); FUN_00b62c70(loc.p, 0, 1, 2, 1); p->FUN_00888d30(p->unk14, loc.p); }
     SetT5c(p, g_tB); SetT44(p, g_tC);
     Ops6(p, 1, 0);
     { float f = g_f; GetOps(p); p->unk30->NiD3DRenderStateGroup_SetRenderState(0xc3, *(int*)&f, 1); }
@@ -351,7 +351,7 @@ struct StageReturn
             FUN_0088fe30();
     }
 };
-void __cdecl NiPointer_OperatorAssign_2(StageReturn*&);
+void __cdecl NiD3DTextureStage_CreateNewStage(StageReturn*&);
 typedef F3Task210Pointer<StageReturn> StagePtr;
 int __cdecl FUN_00b62c70(void* a, int b, int c, int d, int e);
 struct RendObj;
@@ -418,7 +418,7 @@ struct RendObj
                 InterlockedIncrement(&replacement->unk04);
         }
     }
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     __forceinline void IncRefCount()
     {
         ++refs;
@@ -426,7 +426,7 @@ struct RendObj
     __forceinline void DecRefCount()
     {
         if (--refs == 0)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
     __forceinline unsigned int GetStageCount() const
     {
@@ -443,7 +443,7 @@ struct RendObj
 struct RendObj2
 {
     void __thiscall FUN_00888d30(void* a, void* b);
-    void __thiscall NiPointer_OperatorAssign();
+    void __thiscall NiD3DPass_ReturnPassToPool();
     void __thiscall FUN_00b80600(RendObj* a);
     void __thiscall NiD3DPass_SetVertexShader(RendObj* a);
 };
@@ -454,7 +454,7 @@ struct PassObj : RendObj
     {
         int& r = refs;
         if (--r == 0)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
 };
 typedef F3Task210Pointer<PassObj> PassPtr;
@@ -484,7 +484,7 @@ void __cdecl ShadowLightShader_PresetFogPasses_1x()
     pRendObj = DAT_011746c0;
     if (pRendObj->GetStageCount() < 1)
     {
-        NiPointer_OperatorAssign_2(stage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(stage.m_pObject);
         FUN_00b62c70(stage.m_pObject, 0, 1, 2, 1);
         ((RendObj2*)pRendObj.m_pObject)->FUN_00888d30(pRendObj->f14, stage.m_pObject);
     }
@@ -504,7 +504,7 @@ void __cdecl ShadowLightShader_PresetFogPasses_1x()
     pRendObj = DAT_011746c4;
     if (pRendObj->GetStageCount() < 1)
     {
-        NiPointer_OperatorAssign_2(stage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(stage.m_pObject);
         FUN_00b62c70(stage.m_pObject, 0, 1, 2, 1);
         ((RendObj2*)pRendObj.m_pObject)->FUN_00888d30(pRendObj->f14, stage.m_pObject);
     }
@@ -524,7 +524,7 @@ void __cdecl ShadowLightShader_PresetFogPasses_1x()
     pRendObj = DAT_011746c8;
     if (pRendObj->GetStageCount() < 1)
     {
-        NiPointer_OperatorAssign_2(stage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(stage.m_pObject);
         FUN_00b62c70(stage.m_pObject, 0, 1, 2, 1);
         ((RendObj2*)pRendObj.m_pObject)->FUN_00888d30(pRendObj->f14, stage.m_pObject);
     }
@@ -544,7 +544,7 @@ void __cdecl ShadowLightShader_PresetFogPasses_1x()
     pRendObj = DAT_011746cc;
     if (pRendObj->GetStageCount() < 1)
     {
-        NiPointer_OperatorAssign_2(stage.m_pObject);
+        NiD3DTextureStage_CreateNewStage(stage.m_pObject);
         FUN_00b62c70(stage.m_pObject, 0, 1, 2, 1);
         ((RendObj2*)pRendObj.m_pObject)->FUN_00888d30(pRendObj->f14, stage.m_pObject);
     }
@@ -622,7 +622,7 @@ struct GraphicsSystem
     unsigned int unk60;
     unsigned int strongCount64;
     void FUN_00888d30(unsigned int device, unsigned int value);
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct TemporaryResource
 {
@@ -650,14 +650,14 @@ struct ScopedSystem
     ~ScopedSystem()
     {
         if (ptr && --ptr->strongCount64 == 0)
-            ptr->NiPointer_OperatorAssign();
+            ptr->NiD3DPass_ReturnPassToPool();
     }
     void reset(GraphicsSystem* p)
     {
         if (p != ptr)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->NiPointer_OperatorAssign();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -668,7 +668,7 @@ struct ScopedSystem
         if (ptr != p)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->NiPointer_OperatorAssign();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -691,7 +691,7 @@ struct ScopedTemporary
     }
 };
 
-void __cdecl NiPointer_OperatorAssign_2(ScopedTemporary*);
+void __cdecl NiD3DTextureStage_CreateNewStage(ScopedTemporary*);
 void __cdecl FUN_00b62c70(TemporaryResource*,unsigned int,unsigned int,unsigned int,unsigned int);
 GraphicsManager* __cdecl FUN_00890750();
 extern GraphicsSystem* DAT_01174688;
@@ -724,16 +724,16 @@ void __cdecl ShadowLightShader_PresetEnvMapPasses_1x()
     system.resetFromGlobal(DAT_01174688);
     if (system->GetVersion() < 4)
     {
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 3, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
     }
@@ -767,16 +767,16 @@ void __cdecl ShadowLightShader_PresetEnvMapPasses_1x()
     system.resetFromGlobal(DAT_0117468c);
     if (system->GetVersion() < 4)
     {
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 3, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
     }
@@ -810,16 +810,16 @@ void __cdecl ShadowLightShader_PresetEnvMapPasses_1x()
     system.resetFromGlobal(DAT_01174690);
     if (system->GetVersion() < 4)
     {
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 3, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
     }
@@ -853,16 +853,16 @@ void __cdecl ShadowLightShader_PresetEnvMapPasses_1x()
     system.resetFromGlobal(DAT_01174694);
     if (system->GetVersion() < 4)
     {
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 3, 1, 2, 1);
         system->FUN_00888d30(system->device14, reinterpret_cast<unsigned int>(temporary.ptr));
     }
@@ -954,7 +954,7 @@ struct GraphicsSystem
     unsigned int unk60;
     unsigned int strongCount64;
     void FUN_00888d30(unsigned int device, unsigned int value);
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
 };
 struct TemporaryResource
 {
@@ -982,14 +982,14 @@ struct ScopedSystem
     ~ScopedSystem()
     {
         if (ptr && --ptr->strongCount64 == 0)
-            ptr->NiPointer_OperatorAssign();
+            ptr->NiD3DPass_ReturnPassToPool();
     }
     void reset(GraphicsSystem* p)
     {
         if (p != ptr)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->NiPointer_OperatorAssign();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -1000,7 +1000,7 @@ struct ScopedSystem
         if (ptr != p)
         {
             if (ptr && --ptr->strongCount64 == 0)
-                ptr->NiPointer_OperatorAssign();
+                ptr->NiD3DPass_ReturnPassToPool();
             ptr = p;
             if (ptr)
                 ++ptr->strongCount64;
@@ -1023,7 +1023,7 @@ struct ScopedTemporary
     }
 };
 
-void __cdecl NiPointer_OperatorAssign_2(ScopedTemporary*);
+void __cdecl NiD3DTextureStage_CreateNewStage(ScopedTemporary*);
 void __cdecl FUN_00b62c70(TemporaryResource*,unsigned int,unsigned int,unsigned int,unsigned int);
 GraphicsManager* __cdecl FUN_00890750();
 extern GraphicsSystem* DAT_01173f68;
@@ -1047,21 +1047,21 @@ void __cdecl FUN_00b693a0()
 
     if (system->GetVersion() < 4)
     {
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
 
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 3, 2, 1);
         temporary.ptr->unk08 = DAT_0116f324;
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
 
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 3, 2, 1);
         temporary.ptr->unk08 = DAT_0116f328;
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
 
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 3, 1, 2, 1);
         temporary.ptr->unk08 = DAT_0116f2fc;
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
@@ -1089,18 +1089,18 @@ void __cdecl FUN_00b693a0()
     system.resetFromGlobal(DAT_01173f6c);
     if (system->GetVersion() < 4)
     {
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 0, 1, 2, 1);
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 1, 3, 2, 1);
         temporary.ptr->unk08 = DAT_0116f324;
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 2, 3, 2, 1);
         temporary.ptr->unk08 = DAT_0116f328;
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);
-        NiPointer_OperatorAssign_2(&temporary);
+        NiD3DTextureStage_CreateNewStage(&temporary);
         FUN_00b62c70(temporary.ptr, 3, 1, 2, 1);
         temporary.ptr->unk08 = DAT_0116f2fc;
         system->FUN_00888d30(system->device14, (unsigned int)temporary.ptr);

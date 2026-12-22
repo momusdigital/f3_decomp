@@ -1405,14 +1405,14 @@ struct OutputArray
     unsigned short length;
     unsigned short populated;
     unsigned short growth;
-    void NiTArray_SetSize_3(unsigned int capacity);
-    void NiTArray_SetAt(unsigned int index, void** value);
+    void NiTArray_SetSize(unsigned int capacity);
+    void NiTArray_SetAt_4(unsigned int index, void** value);
     void Append(void* value)
     {
         unsigned int index = length;
         if (index >= capacity)
-            NiTArray_SetSize_3(index + growth);
-        NiTArray_SetAt(index, &value);
+            NiTArray_SetSize(index + growth);
+        NiTArray_SetAt_4(index, &value);
     }
 };
 
@@ -1436,11 +1436,11 @@ struct TagItem
 
 void* __cdecl NiGetViewerString_2(void*);
 void* __cdecl FormatStringWithType(const char*, void*);
-void* __cdecl NiGetViewerString_7(const char*, unsigned int);
-void* __cdecl NiGetViewerString_8(const char*, float);
+void* __cdecl NiGetViewerString_9(const char*, unsigned int);
+void* __cdecl NiGetViewerString_10(const char*, float);
 void* __cdecl NiTimeController_GetViewerString(const char*, void*);
 int __cdecl FUN_00a305b0(char*, unsigned int, const char*, ...);
-void* __cdecl FUN_00a7d5e0(const char*, const char*);
+void* __cdecl NiGetViewerString_12(const char*, const char*);
 
 struct Position
 {
@@ -1483,18 +1483,18 @@ void Sequence::NiControllerSequence_GetViewerStrings(OutputArray* output)
     AppendCameraPathEntries(output);
     output->Append(NiGetViewerString_2(DAT_011f36dc));
     output->Append(FormatStringWithType(&DAT_01044a7c, name));
-    output->Append(NiGetViewerString_7(&DAT_01096678, itemCount));
-    output->Append(NiGetViewerString_8(&DAT_0105ac84, mainWeight));
+    output->Append(NiGetViewerString_9(&DAT_01096678, itemCount));
+    output->Append(NiGetViewerString_10(&DAT_0105ac84, mainWeight));
     output->Append(NiTimeController_GetViewerString(&DAT_0109666c, interp));
-    output->Append(NiGetViewerString_8(&DAT_01096664, fadeIn));
-    output->Append(NiGetViewerString_8(&DAT_01044c94, fadeOut));
-    output->Append(NiGetViewerString_8(&DAT_01044c90, duration));
-    output->Append(NiGetViewerString_8(&DAT_0109665c, offset));
-    output->Append(NiGetViewerString_8(&DAT_01096654, start));
-    output->Append(NiGetViewerString_8(&DAT_010477f4, end));
-    output->Append(NiGetViewerString_8(&DAT_01044c90, total));
-    output->Append(NiGetViewerString_8(&DAT_01096648, rate));
-    output->Append(NiGetViewerString_8(&DAT_0109663c, extra3c));
+    output->Append(NiGetViewerString_10(&DAT_01096664, fadeIn));
+    output->Append(NiGetViewerString_10(&DAT_01044c94, fadeOut));
+    output->Append(NiGetViewerString_10(&DAT_01044c90, duration));
+    output->Append(NiGetViewerString_10(&DAT_0109665c, offset));
+    output->Append(NiGetViewerString_10(&DAT_01096654, start));
+    output->Append(NiGetViewerString_10(&DAT_010477f4, end));
+    output->Append(NiGetViewerString_10(&DAT_01044c90, total));
+    output->Append(NiGetViewerString_10(&DAT_01096648, rate));
+    output->Append(NiGetViewerString_10(&DAT_0109663c, extra3c));
     Position pos;
     pos.i = 0;
     if (pos.i < itemCount)
@@ -1509,10 +1509,10 @@ void Sequence::NiControllerSequence_GetViewerStrings(OutputArray* output)
             ControlItem* ctrl = (ControlItem*)((char*)controls + controlOffset);
             FUN_00a305b0(key, sizeof(key), &DAT_01096630, pos.i);
             FUN_00a305b0(val, sizeof(val), &DAT_01096624, tag->first, tag->third, ctrl->priority);
-            void* entry = FUN_00a7d5e0(key, val);
+            void* entry = NiGetViewerString_12(key, val);
             unsigned int index = output->length;
             if (index >= output->capacity)
-                output->NiTArray_SetSize_3(index + output->growth);
+                output->NiTArray_SetSize(index + output->growth);
             if (index >= output->length)
             {
                 output->length = index + 1;
@@ -3690,7 +3690,7 @@ struct CloneItem
     void* blend;
     unsigned char index, priority, unk0e, unk0f;
     void FUN_00a5f860(void*);
-    void NiPointer_OperatorAssign_2(const CloneItem&);
+    void NiPointer_OperatorAssign_9(const CloneItem&);
 };
 struct CloneSequence
 {
@@ -3747,7 +3747,7 @@ void CloneSequence::NiControllerSequence_ProcessClone(CloneContext& context)
                 if (found)
                     dest.FUN_00a5f860(clone);
                 else
-                    dest.NiPointer_OperatorAssign_2(items[i]);
+                    dest.NiPointer_OperatorAssign_9(items[i]);
             }
             if (context.map->FUN_00a53c30(items[i].controller, clone))
             {
@@ -5341,7 +5341,7 @@ class S00a31880_FUN_00a31880_cls
     unsigned char m_0c;
     unsigned char m_0d;
 
-    S00a31880_FUN_00a31880_cls* NiPointer_OperatorAssign(S00a31880_FUN_00a31880_cls* src);
+    S00a31880_FUN_00a31880_cls* NiPointer_OperatorAssign_8(S00a31880_FUN_00a31880_cls* src);
 };
 
 // Copies reference-counted pointers and plain fields from src, managing ref counts for the two RefObj pointers.
@@ -5349,7 +5349,7 @@ class S00a31880_FUN_00a31880_cls
 // name: medium confidence, the symbol link and a separate reading agree
 // pdb: NiPointer<NiInterpolator>::operator= | NiControllerSequence.obj | fnv360_0721_beta, objrun_prop, low
 // pdb params: ptr
-S00a31880_FUN_00a31880_cls* S00a31880_FUN_00a31880_cls::NiPointer_OperatorAssign(S00a31880_FUN_00a31880_cls* src)
+S00a31880_FUN_00a31880_cls* S00a31880_FUN_00a31880_cls::NiPointer_OperatorAssign_8(S00a31880_FUN_00a31880_cls* src)
 {
     S00a31880_RefObj* pOldRef0 = m_00;
     if (pOldRef0 != src->m_00)

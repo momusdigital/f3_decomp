@@ -59,7 +59,7 @@ int FUN_00d74980_Class::FindMappedValue(int value)
 //
 // Builds a 12-byte context object on the stack, initializes it to
 // (0, 0, 0x80000000), runs its setup pass, resets it, then delegates to the
-// helper InitHkClass_hkBallSocketChainData_6 and stores its result through the caller's out pointer.
+// helper InitHkClass_hkBallSocketChainData_19 and stores its result through the caller's out pointer.
 // Finally the context's cleanup pass runs and the function returns 0.
 
 struct FUN_00d74420_Context
@@ -72,7 +72,7 @@ struct FUN_00d74420_Context
     void FUN_00d74aa0();
 };
 
-int InitHkClass_hkBallSocketChainData_6(int a1, int a2, FUN_00d74420_Context* ctx, int a3);
+int InitHkClass_hkBallSocketChainData_19(int a1, int a2, FUN_00d74420_Context* ctx, int a3);
 
 class hkMemoryAllocatorD748
 {
@@ -264,7 +264,7 @@ struct Cache_d74480
     int capacity;
     void SetEntryValue(Shp_d74480* source, Shp_d74480* replacement);
 };
-Shp_d74480* __cdecl InitHkClass_hkBallSocketChainData_6(Shp_d74480*, void*, Cache_d74480*, void*);
+Shp_d74480* __cdecl InitHkClass_hkBallSocketChainData_19(Shp_d74480*, void*, Cache_d74480*, void*);
 
 // Recursively processes a shape tree, replacing nodes with cached or newly allocated equivalents and storing results in the cache.
 // @f3 0x00a050e0

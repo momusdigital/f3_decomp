@@ -3,8 +3,8 @@
 
 // src/havok/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/multirayconvex/hkpmultirayconvexagent.cpp)
 void FUN_00d374f0(int a, int b, int c, int d);
-void hkpSymmetricAgentLinearCast_staticGetPenetrations(int a, int b, int c, int d);
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints(int a, int b, int c, int d);
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_5(int a, int b, int c, int d);
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_4(int a, int b, int c, int d);
 void hkpMultiRayConvexAgent_staticGetClosestPoints(int a, int b, int c, int d);
 struct S_00d37860_Base {
     virtual void f0();
@@ -19,10 +19,10 @@ struct S_00d37860_Collector : S_00d37860_Base {
     virtual void f1();
 };
 void FUN_00d374f0(void* b, void* a, void* c, S_00d37860_Collector* collector);
-void hkpSymmetricAgentLinearCast_staticGetPenetrations(void* a, void* b, void* c, int filter);
+void hkpSymmetricAgentLinearCast_staticGetPenetrations_5(void* a, void* b, void* c, int filter);
 struct Payload { const char* name; float value; int id; };
 void hkpMultiRayConvexAgent_staticGetClosestPoints(int, int, int, Payload*);
-void hkpSymmetricAgentLinearCast_staticGetClosestPoints(int a, int b, int c, int d);
+void hkpSymmetricAgentLinearCast_staticGetClosestPoints_4(int a, int b, int c, int d);
 struct D376B0Allocator;
 struct D376B0MemoryRouter {
     int unk00;
@@ -172,7 +172,7 @@ struct Contact378 {
     unsigned material;
     unsigned userData;
     unsigned other;
-    void __thiscall hkVector4_setTransformedPos_3(void*, void*);
+    void __thiscall hkVector4_setTransformedPos_2(void*, void*);
 };
 struct Normal378 { __m128 v; void __thiscall hkVector4_setRotatedDir_2(void*, void*); };
 struct ContactBuffer378 { Contact378* current; int context; };
@@ -265,7 +265,7 @@ void Agent378::hkpMultiRayConvexAgent_processCollision(Body378* a, Body378* b, v
             position.y = inv*ray.from.y + fraction*ray.to.y;
             position.z = inv*ray.from.z + fraction*ray.to.z;
             position.w = inv*ray.from.w + fraction*ray.to.w;
-            contact->hkVector4_setTransformedPos_3(b->transform, &position);
+            contact->hkVector4_setTransformedPos_2(b->transform, &position);
             ((Normal378*)&contact->normal)->hkVector4_setRotatedDir_2(b->transform, &hit.normal);
             contact->normal.w = (hit.fraction - 1.0) * current->from.w + source->radius;
             if (indices[i] == 0xffff) {

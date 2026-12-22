@@ -1030,7 +1030,7 @@ struct Hull {
 int __cdecl FUN_00a58a60(const void* a, const void* b);
 void __cdecl hkGeomConvexHullBuilder_convertToUnitCube(Vec4Array* pts, Vec4* center, Vec4* extent);
 void __cdecl hkGeomConvexHullBuilder_convertFromUnitCube(Vec4Array* pts, Vec4* center, Vec4* extent);
-void __cdecl hkAlgorithm_quickSortRecursive(Vec4* data, int lo, int hi, int (__cdecl* cmp)(const void*, const void*));
+void __cdecl hkAlgorithm_quickSortRecursive_10(Vec4* data, int lo, int hi, int (__cdecl* cmp)(const void*, const void*));
 void __cdecl hkGeomConvexHullBuilder_weldXsortedVertices(float tolerance, Vec4Array* pts, int* count);
 void __cdecl hkGeomConvexHullBuilder_removeCollinearVertices(Vec4Array* pts, float eps);
 void __cdecl hkGeomConvexHullBuilder_buildConvexSubHull(const Options* opts, Vec4Array* pts, int lo, int hi, Hull* hull);
@@ -1052,7 +1052,7 @@ void __cdecl hkGeomConvexHullBuilder_buildConvexHull(const f3m_00a5f950::Options
     if (opts->restore)
         hkGeomConvexHullBuilder_convertToUnitCube(pts, &center, &extent);
     if (pts->size > 1)
-        hkAlgorithm_quickSortRecursive(pts->data, 0, pts->size - 1, FUN_00a58a60);
+        hkAlgorithm_quickSortRecursive_10(pts->data, 0, pts->size - 1, FUN_00a58a60);
     int n;
     hkGeomConvexHullBuilder_weldXsortedVertices(opts->tolerance, pts, &n);
     if (opts->simplify && n < 300)
@@ -3668,7 +3668,7 @@ struct __declspec(align(16)) hkVector4
 };
 typedef hkBool (__cdecl *CompareFn)(const hkVector4&, const hkVector4&);
 // pdb: hkAlgorithm::quickSortRecursive<class hkVector4,class hkBool (__cdecl*)(class hkVector4 &,class hkVector4 &)> | hkGeomConvexHullBuilder.obj | tesv_win, call_gap_sim, low
-void __cdecl hkAlgorithm_quickSortRecursive(hkVector4* arr, int lo, int hi, CompareFn cmp)
+void __cdecl hkAlgorithm_quickSortRecursive_10(hkVector4* arr, int lo, int hi, CompareFn cmp)
 {
     hkVector4 pivot;
     int i;
@@ -3699,7 +3699,7 @@ void __cdecl hkAlgorithm_quickSortRecursive(hkVector4* arr, int lo, int hi, Comp
             }
         } while (i <= j);
         if (lo < j)
-            hkAlgorithm_quickSortRecursive(arr, lo, j, cmp);
+            hkAlgorithm_quickSortRecursive_10(arr, lo, j, cmp);
         if (i >= hi)
             return;
         lo = i;
@@ -4532,7 +4532,7 @@ struct Body
 
 float FUN_00a58460(Body* body, hkVector4* point, hkVector4* axis, hkVector4* from, hkVector4* to);
 int FUN_00a58ad0(const void* a, const void* b);
-void hkAlgorithm_quickSortRecursive_2(Entry* data, int first, int last, int (*compare)(const void*, const void*));
+void hkAlgorithm_quickSortRecursive_12(Entry* data, int first, int last, int (*compare)(const void*, const void*));
 
 // Builds a segment through one point of the set, perpendicular to the edge p0-p1 and to an axis chosen from the
 // angle, scores every entry against it and sorts the entries by that score.
@@ -4577,7 +4577,7 @@ void FUN_00a59e30(hkVector4* points, Body* body, float angle, hkVector4* dir, un
         e->value = FUN_00a58460(body, &points[*e->index], &axis, &from, &to);
     }
     if (entries->count > 1) {
-        hkAlgorithm_quickSortRecursive_2(entries->data, 0, entries->count - 1, FUN_00a58ad0);
+        hkAlgorithm_quickSortRecursive_12(entries->data, 0, entries->count - 1, FUN_00a58ad0);
     }
 }
 }   // namespace f3m_00a59e30

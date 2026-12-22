@@ -13228,11 +13228,11 @@ struct Tex
 {
     int unk00[0x19];
     int m_64;
-    void NiPointer_OperatorAssign();
+    void NiD3DPass_ReturnPassToPool();
     void DecRef()
     {
         if (--m_64 == 0)
-            NiPointer_OperatorAssign();
+            NiD3DPass_ReturnPassToPool();
     }
 };
 struct TPtr
@@ -13317,7 +13317,7 @@ struct FUN_00e80190_Class
     int unk5c;
     int unk60;
     int unk64;
-    void __thiscall NiPointer_OperatorAssign();
+    void __thiscall NiD3DPass_ReturnPassToPool();
 };
 
 struct Self_b89970
@@ -13354,7 +13354,7 @@ struct Self_b89970
     char FUN_00b89970();
 };
 
-// Calls BSShader_Initialize, then if unk6c is set decrements its unk64 (calling NiPointer_OperatorAssign at zero) and clears unk6c; returns the BSShader_Initialize result.
+// Calls BSShader_Initialize, then if unk6c is set decrements its unk64 (calling NiD3DPass_ReturnPassToPool at zero) and clears unk6c; returns the BSShader_Initialize result.
 // @fnv 0x00b89970
 // pdb: SkyShader::Initialize | SkyShader.obj | fnv360_0822_retail, objrun, medium
 char Self_b89970::FUN_00b89970()
@@ -13364,7 +13364,7 @@ char Self_b89970::FUN_00b89970()
     if (p)
     {
         if (--p->unk64 == 0)
-            p->NiPointer_OperatorAssign();
+            p->NiD3DPass_ReturnPassToPool();
         unk6c = 0;
     }
     return result;

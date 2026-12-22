@@ -163,7 +163,7 @@ D_00b489e0::~D_00b489e0()
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 
-struct A_00b48b10 { char pad[0x64]; int rc; void NiPointer_OperatorAssign(); };
+struct A_00b48b10 { char pad[0x64]; int rc; void NiD3DPass_ReturnPassToPool(); };
 struct R_00b48b10 { virtual void v0(); virtual void v1(); long rc; };
 struct C_00b48b10 { char pad[0x6c]; A_00b48b10* a[3]; R_00b48b10* b[2]; R_00b48b10* c[2]; bool BSShader_Initialize(); bool VolumetricFogShader_Initialize(); };
 // pdb: VolumetricFogShader::Initialize | VolumetricFogShader.obj | fnv360_0822_retail, objrun + bridge(hash|objrun), high
@@ -173,7 +173,7 @@ bool C_00b48b10::VolumetricFogShader_Initialize()
     for (int i = 0; i < 3; i++) {
         A_00b48b10* p = a[i];
         if (p) {
-            if (--p->rc == 0) p->NiPointer_OperatorAssign();
+            if (--p->rc == 0) p->NiD3DPass_ReturnPassToPool();
             a[i] = 0;
         }
     }

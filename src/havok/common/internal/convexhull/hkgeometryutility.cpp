@@ -298,7 +298,7 @@ struct HeapD5C0F3
     char* FUN_008f6f60(int size, int align);
     void FUN_008f6f90(void* p);
 };
-void miniSphereRecurseCall(S00d5c060_Result* out, char* data, int count, int flags, float scale);
+void miniSphereRecurseCall_2(S00d5c060_Result* out, char* data, int count, int flags, float scale);
 // pdb: hkGeometryUtility::createMinBoundingSphere | hkGeometryUtility.obj | tesv_win, call_gap_sim, low
 S00d5c060_Result hkGeometryUtility_createMinBoundingSphere(const S00d5c060_Src* src, float scale)
 {
@@ -314,7 +314,7 @@ S00d5c060_Result hkGeometryUtility_createMinBoundingSphere(const S00d5c060_Src* 
         d[i].m_uiY = ((const float*)src->m_pData)[i * quad + 1];
         d[i].m_uiZ = ((const float*)src->m_pData)[i * quad + 2];
     }
-    miniSphereRecurseCall(&result, data, src->m_uiItemCount, 0, scale);
+    miniSphereRecurseCall_2(&result, data, src->m_uiItemCount, 0, scale);
     HeapD5C0F3* heap2 = (HeapD5C0F3*)TlsGetValue(DAT_010f3170);
     heap2->FUN_008f6f90(data);
     return result;
@@ -429,7 +429,7 @@ struct ObbFlag
 void __cdecl InitSetting_iMaxArrowsInQuiver(void*, void*, int, int);
 bool __cdecl FUN_00d5c6d0(void* geom, void* halfExtents, void* transform, float tolerance);
 void __cdecl FUN_00d5c1a0(void*, int, int, void*, void*, ObbFlag);
-void __cdecl InitHkClass_hkStabilizedBoxMotion_6(void*, void*, void*, void*, void*);
+void __cdecl InitHkClass_hkStabilizedBoxMotion_12(void*, void*, void*, void*, void*);
 
 static void FUN_00d5ae60(const char* verts, const char* mat, int count, int stride, S4 extents,
                                               S4 center)
@@ -519,7 +519,7 @@ void FUN_00d5d270(const void* shape, ObbVec* outExt, ObbXf* outXf, int mode)
     flag.c = 0;
     FUN_00d5c1a0((void*)data, count, 16, &f.cov, &f.ctr1, flag);
     char ok;
-    InitHkClass_hkStabilizedBoxMotion_6(&ok, &f.cov, &f.rot1.c0, &f.rot1.c1, &f.rot1.c2);
+    InitHkClass_hkStabilizedBoxMotion_12(&ok, &f.cov, &f.rot1.c0, &f.rot1.c1, &f.rot1.c2);
     FUN_00d5ae60(data, (const char*)&f.rot1, count, 16, S4((int)&f.ext1), S4((int)&f.ctr1));
     float vol1 = f.ext1.y() * f.ext1.x() * f.ext1.z();
 
@@ -710,7 +710,7 @@ static float FUN_00d5b0c0(const float* verts, int count, int stride, const ObbAx
     FUN_00d5ae60(verts, count, stride, ObbWord((int)&extents), tmp, ObbWord((int)&position));
     return extents(1) * extents(0) * extents(2);
 }
-static void InitHkClass_hkSerializedDisplayMarkerList_7(const ObbAxis* axes, ObbAxis* direction, float step, ObbAxis* out)
+static void InitHkClass_hkSerializedDisplayMarkerList_12(const ObbAxis* axes, ObbAxis* direction, float step, ObbAxis* out)
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -1276,7 +1276,7 @@ static void FUN_00d5b2a0(const float* data, int count, int stride, const Axis* a
     }
 }
 
-static void InitHkClass_hkSerializedDisplayMarkerList_7(const Axis* input, Axis* direction, float step, Axis* output)
+static void InitHkClass_hkSerializedDisplayMarkerList_12(const Axis* input, Axis* direction, float step, Axis* output)
 {
     for (int axis = 0; axis < 2; ++axis)
     {
@@ -1298,7 +1298,7 @@ float FUN_00d5b640(const float* data, int count, int stride, const Axis* axes, f
     float a = 0;
     float fa = FUN_00d5b0c0(data, count, stride, axes);
     Axis changed[3];
-    InitHkClass_hkSerializedDisplayMarkerList_7(axes, direction, start, changed);
+    InitHkClass_hkSerializedDisplayMarkerList_12(axes, direction, start, changed);
     float trial = FUN_00d5b0c0(data, count, stride, changed);
     float b, c;
     if (fa > trial)
@@ -1309,7 +1309,7 @@ float FUN_00d5b640(const float* data, int count, int stride, const Axis* axes, f
         for (int iter = 0; iter < limit; ++iter)
         {
             c *= 1.2f;
-            InitHkClass_hkSerializedDisplayMarkerList_7(axes, direction, c, changed);
+            InitHkClass_hkSerializedDisplayMarkerList_12(axes, direction, c, changed);
             fc = FUN_00d5b0c0(data, count, stride, changed);
             if (fc > fb)
                 break;
@@ -1330,7 +1330,7 @@ float FUN_00d5b640(const float* data, int count, int stride, const Axis* axes, f
         for (int iter = 0; iter < limit; ++iter)
         {
             b = (a + b) * 0.5;
-            InitHkClass_hkSerializedDisplayMarkerList_7(axes, direction, b, changed);
+            InitHkClass_hkSerializedDisplayMarkerList_12(axes, direction, b, changed);
             fb = FUN_00d5b0c0(data, count, stride, changed);
             if (fa > fb && fc > fb)
                 break;
@@ -1349,7 +1349,7 @@ float FUN_00d5b640(const float* data, int count, int stride, const Axis* axes, f
         if (bc < ab)
         {
             x = b - golden * ab;
-            InitHkClass_hkSerializedDisplayMarkerList_7(axes, direction, x, changed);
+            InitHkClass_hkSerializedDisplayMarkerList_12(axes, direction, x, changed);
             fx = FUN_00d5b0c0(data, count, stride, changed);
             if (fb > fx)
             {
@@ -1367,7 +1367,7 @@ float FUN_00d5b640(const float* data, int count, int stride, const Axis* axes, f
         else
         {
             x = b + golden * bc;
-            InitHkClass_hkSerializedDisplayMarkerList_7(axes, direction, x, changed);
+            InitHkClass_hkSerializedDisplayMarkerList_12(axes, direction, x, changed);
             fx = FUN_00d5b0c0(data, count, stride, changed);
             if (fb > fx)
             {

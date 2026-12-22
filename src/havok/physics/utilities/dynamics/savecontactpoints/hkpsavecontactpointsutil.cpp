@@ -1911,7 +1911,7 @@ struct ListenerDCDDF3
 int __cdecl FUN_00a4cdf0(void* a, S_00dcdd80_Item* item, int c, ObjDCDDF3* obj);
 // pdb: hkpSaveContactPointsUtil::saveContactPoints | hkpSaveContactPointsUtil.obj | fnv360_0721_beta, objrun, medium
 // pdb params: input, entries, numEntries, sys
-void hkpSaveContactPointsUtil_saveContactPoints(void* a, S_00dcdd80_Item** items, int count, S_00dcdd80_Listener* listener)
+void hkpSaveContactPointsUtil_saveContactPoints_2(void* a, S_00dcdd80_Item** items, int count, S_00dcdd80_Listener* listener)
 {
     S_00dcdd80_World2* world = S_00dcdd80_getRigidBody(items[0]->unk10)->m_pOwningWorld;
     for (int i = 0; i < count; i++)

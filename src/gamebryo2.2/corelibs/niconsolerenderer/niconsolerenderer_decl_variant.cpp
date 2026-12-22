@@ -408,11 +408,11 @@ struct S_00e6e8f0 {
     void* f00;
     int f04;
     void* f08;
-    S_00e6e8f0* __thiscall NiTMapBase_ScalarDeletingDestructor(unsigned int);
+    S_00e6e8f0* __thiscall NiTMapBase_ScalarDeletingDestructor_10(unsigned int);
 };
 extern int DAT_010edaf4;
 extern MemoryManager g_memoryManager;
-struct S00e72e20 { void *vf; void *ptr; void *__thiscall NiTArray_ScalarDeletingDestructor(unsigned int); };
+struct S00e72e20 { void *vf; void *ptr; void *__thiscall NiTArray_ScalarDeletingDestructor_21(unsigned int); };
 struct BSBatchRenderer__GeometryGroup;
 struct BSBatchRenderer__AlphaList {
     BSBatchRenderer__GeometryGroup* __thiscall Remove(BSBatchRenderer__GeometryGroup*&);
@@ -3839,7 +3839,7 @@ struct RenderResource : RefObject {
     unsigned int dataOffset;
     unsigned int unk54, unk58;
     unsigned char** dataBase;
-    RenderResource* NiPixelData_Constructor(int a, int b, ResourceDescriptor* d, int c, int e);
+    RenderResource* NiPixelData_Constructor_2(int a, int b, ResourceDescriptor* d, int c, int e);
 };
 struct ResourceParameters {
     unsigned int count;
@@ -3850,7 +3850,7 @@ extern const char DAT_010edbb8[];
 extern const char* DAT_0109b220;
 void* __cdecl NiMemObject_OperatorNew(unsigned int size);
 const char* __cdecl FUN_00a5b690(const char* name);
-RefObject* __cdecl NiSourceTexture_Create_2(RenderResource* resource, const char* name, ResourceParameters* parameters);
+RefObject* __cdecl NiSourceTexture_Create_3(RenderResource* resource, const char* name, ResourceParameters* parameters);
 struct RendererBridge {
     RendererStateSlot* State(unsigned int idx) {
         return reinterpret_cast<RendererStateSlot*>(reinterpret_cast<char*>(this) + 0x700 + 0x58 * idx);
@@ -15576,7 +15576,7 @@ public:
     unsigned int unknown4_field;
     MapEntry** entries;
     unsigned int count;
-    void NiTMapBase_SetAt(unsigned int key, ReferencePtr value);
+    void NiTMapBase_SetAt_10(unsigned int key, ReferencePtr value);
 };
 struct S00e76450_Entry { int unk00; int unk04; int b; int c; int f; int d; int e; };
 struct S00e76450_Row { int unk00; int unk04; S00e76450_Entry* entries; int unk0c; };
@@ -15654,8 +15654,8 @@ struct FnvSlotTable {
     unsigned short u0a;
     unsigned short unk0c;
     unsigned short base;
-    void NiTArray_SetSize_2(unsigned int value);
-    void NiTArray_SetAt(unsigned int index, FnvSlotObj** out);
+    void NiTArray_SetSize(unsigned int value);
+    void NiTArray_SetAt_4(unsigned int index, FnvSlotObj** out);
 };
 
 struct FnvSlotObj {
@@ -15702,13 +15702,13 @@ bool NiD3DShaderDeclaration_InitializePackingFunctions() {
         FnvSlotObj* __restrict obj = p ? reinterpret_cast<FnvSlotRaw*>(p)->FUN_00e7a640() : 0;
         local = obj;
         obj->idx = i;
-        obj->sub.NiTArray_SetSize_2(0x26);
+        obj->sub.NiTArray_SetSize(0x26);
         FnvSlotTable* t = reinterpret_cast<FnvSlotTable*>(DAT_0126f550);
         unsigned short cnt = reinterpret_cast<FnvSlotTable*>(DAT_0126f550)->count;
         if (i >= cnt) {
-            reinterpret_cast<FnvSlotTable*>(DAT_0126f550)->NiTArray_SetSize_2(reinterpret_cast<FnvSlotTable*>(DAT_0126f550)->base + i);
+            reinterpret_cast<FnvSlotTable*>(DAT_0126f550)->NiTArray_SetSize(reinterpret_cast<FnvSlotTable*>(DAT_0126f550)->base + i);
         }
-        t->NiTArray_SetAt(i, &local);
+        t->NiTArray_SetAt_4(i, &local);
     }
 
     for (unsigned int a = 0; a < 0x12; ++a) {

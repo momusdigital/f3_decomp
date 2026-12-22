@@ -159,8 +159,8 @@ struct FUN_00a3d050_shell
 extern GlobalObjectO2_00a7b610* g_011f3748;
 
 void __stdcall AppendCameraPathEntries(StrArr* strings);
-char* __cdecl NiGetViewerString_4(GlobalObjectO2_00a7b610* object);
-char* __cdecl NiGetViewerString_7(char const* name, unsigned int value);
+char* __cdecl _FUN_00a7d330(GlobalObjectO2_00a7b610* object);
+char* __cdecl NiGetViewerString_9(char const* name, unsigned int value);
 
 // @fnv 0x00a3d050
 // pdb: NiFloatData::GetViewerStrings | NiFloatData.obj | fnv360_0822_retail, vtable, medium
@@ -169,7 +169,7 @@ void FUN_00a3d050_shell::NiFloatData_GetViewerStrings(StrArr* strings)
 {
     AppendCameraPathEntries(strings);
 
-    char* value = NiGetViewerString_4(g_011f3748);
+    char* value = _FUN_00a7d330(g_011f3748);
     unsigned int index = strings->m_uiNumSlots;
     unsigned int capacity = strings->m_uiCapacity;
 
@@ -178,7 +178,7 @@ void FUN_00a3d050_shell::NiFloatData_GetViewerStrings(StrArr* strings)
 
     strings->SetAt(index, value);
 
-    value = NiGetViewerString_7("m_uiNumKeys", m_uiNumKeys);
+    value = NiGetViewerString_9("m_uiNumKeys", m_uiNumKeys);
     index = strings->m_uiNumSlots;
     capacity = strings->m_uiCapacity;
 

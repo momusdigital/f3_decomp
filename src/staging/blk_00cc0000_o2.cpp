@@ -916,7 +916,7 @@ struct StrArr {
     void SetAt(unsigned int index, char*& value);
 };
 
-char* __cdecl NiGetViewerString_8(char const* name, float value);
+char* __cdecl NiGetViewerString_10(char const* name, float value);
 
 namespace fnv_00cc7500 {
 struct A51BF0Base {
@@ -6303,7 +6303,7 @@ FunObj_b9645* CreateFunObj() {
     return new FunObj_b9645();
 }
 
-// Decompilation candidate for bhkExtendedMeshShape_RegisterStreamables (0x00ccba30, 32 bytes).
+// Decompilation candidate for bhkExtendedMeshShape_RegisterStreamables_2 (0x00ccba30, 32 bytes).
 //
 // Shape: a member function that (1) forwards its single argument to a virtual
 // slot of an object held at offset 0x14 of itself and (2) hands the same
@@ -6354,12 +6354,12 @@ struct HC1Base
     int unk10;
     TargetObj* m_pEntryObject;
     bool __thiscall bhkShape_RegisterStreamables(NiStream* stream);
-    void __thiscall bhkExtendedMeshShape_RegisterStreamables(NiStream* stream);
+    void __thiscall bhkExtendedMeshShape_RegisterStreamables_2(NiStream* stream);
 };
 
 // @fnv 0x00ccba30
 // name: inferred, medium confidence: bhkExtendedMeshShape::RegisterStreamables
-void HC1Base::bhkExtendedMeshShape_RegisterStreamables(NiStream* stream)
+void HC1Base::bhkExtendedMeshShape_RegisterStreamables_2(NiStream* stream)
 {
     m_pEntryObject->v15(stream);
     bhkShape_RegisterStreamables(stream);
@@ -12307,13 +12307,13 @@ struct FUN_00cc04d0_Class {
     unsigned short m_iUnk;
     void* m_pSharedOwner;
 
-    FUN_00cc04d0_Class* __thiscall hkOstream_Constructor(void* owner);
+    FUN_00cc04d0_Class* __thiscall hkOstream_Constructor_2(void* owner);
 };
 
 // @fnv 0x00cc04d0
 // pdb: hkOstream::hkOstream | hkOStream.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: filename
-FUN_00cc04d0_Class* __thiscall FUN_00cc04d0_Class::hkOstream_Constructor(void* owner)
+FUN_00cc04d0_Class* __thiscall FUN_00cc04d0_Class::hkOstream_Constructor_2(void* owner)
 {
     m_iUnk = 1;
     m_pVtable = &DAT_010c9314;
@@ -13900,12 +13900,12 @@ struct ViewerStrings {
     void* vtable;
     char** values;
     unsigned short capacity, count, used, growth;
-    void NiTArray_SetSize_3(unsigned int);
-    void NiTArray_SetAt(unsigned int, char*&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int, char*&);
     void Append(char* value) {
         unsigned int index = count;
-        if (index >= capacity) NiTArray_SetSize_3(index + growth);
-        NiTArray_SetAt(index, value);
+        if (index >= capacity) NiTArray_SetSize(index + growth);
+        NiTArray_SetAt_4(index, value);
     }
 };
 struct ViewerConstraint {
@@ -13913,7 +13913,7 @@ struct ViewerConstraint {
     virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1C();
     virtual int type();
 };
-char* __cdecl NiGetViewerString_8(const char*, float);
+char* __cdecl NiGetViewerString_10(const char*, float);
 extern const char DAT_010c9a04[], DAT_010c99f8[];
 struct ViewerFlag { unsigned char value; operator bool() const { return value != 0; } };
 struct ViewerData {

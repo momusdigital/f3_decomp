@@ -340,11 +340,11 @@ struct Payload1148 { int unk00; unsigned short type04; unsigned short unk06; int
 extern void FUN_00e7a270();
 struct Object1148 {
  void* unk00; unsigned short unk04,unk06; int unk08;
- Object1148* hkOstream_Constructor(int value);
+ Object1148* hkOstream_Constructor_3(int value);
 };
 // pdb: hkOstream::hkOstream | hkOStream.obj | fnv360_0822_retail, call_dedup, high
 // pdb params: buf
-Object1148* Object1148::hkOstream_Constructor(int value) {
+Object1148* Object1148::hkOstream_Constructor_3(int value) {
  unk06=1;
  unk00=(void*)FUN_00e7a270;
  Alloc1148* allocator=(Alloc1148*)TlsGetValue(DAT_010f3170);

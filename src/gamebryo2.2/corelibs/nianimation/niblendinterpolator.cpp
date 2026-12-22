@@ -1243,7 +1243,7 @@ extern "C" char UNK_01096ab4, UNK_01096aa4;
 extern "C" char UNK_01095dbc, UNK_01096a98, UNK_01096a8c;
 extern "C" char UNK_01096a78, UNK_01096a68;
 extern "C" unsigned int __cdecl NiGetViewerString_2(void*);
-extern "C" unsigned int __cdecl NiGetViewerString_3(const void*, unsigned int);
+extern "C" unsigned int __cdecl NiGetViewerString_5(const void*, unsigned int);
 struct ViewerBool
 {
     bool flag;
@@ -1253,10 +1253,10 @@ union ViewerValue
     unsigned int value;
     ViewerBool boolean;
 };
-extern "C" unsigned int __cdecl NiGetViewerString(const void*, ViewerBool);
-extern "C" unsigned int __cdecl NiGetViewerString_6(const void*, int);
-extern "C" unsigned int __cdecl NiGetViewerString_8(const void*, float);
-extern "C" unsigned int __cdecl FUN_00a7d5e0(const void*, void*);
+extern "C" unsigned int __cdecl NiGetViewerString_3(const void*, ViewerBool);
+extern "C" unsigned int __cdecl NiGetViewerString_8(const void*, int);
+extern "C" unsigned int __cdecl NiGetViewerString_10(const void*, float);
+extern "C" unsigned int __cdecl NiGetViewerString_12(const void*, void*);
 struct InterpolatorRegistry
 {
     LinkedInterpolator* func_0x00a2e570(NiInterpolator*, unsigned int);
@@ -1278,29 +1278,29 @@ void BlendSerializer::NiBlendInterpolator_GetViewerStrings(NiStream* stream)
         ViewerValue temp;
         temp.value = NiGetViewerString_2(DAT_011f36fc);
         stream->AppendValue(temp.value);
-        temp.value = NiGetViewerString_3(&UNK_01096b68, this->m_ucArraySize);
+        temp.value = NiGetViewerString_5(&UNK_01096b68, this->m_ucArraySize);
         stream->AppendValue(temp.value);
-        temp.value = NiGetViewerString_3(&UNK_01096b54, DAT_011a83ff);
+        temp.value = NiGetViewerString_5(&UNK_01096b54, DAT_011a83ff);
         stream->AppendValue(temp.value);
         temp.boolean.flag = (this->m_uiObjectFlags & 1) != 0;
-        temp.value = NiGetViewerString(&UNK_01096b40, temp.boolean);
+        temp.value = NiGetViewerString_3(&UNK_01096b40, temp.boolean);
         stream->AppendValue(temp.value);
-        temp.value = NiGetViewerString_8(&UNK_01096b2c, this->m_fWeightThreshold);
+        temp.value = NiGetViewerString_10(&UNK_01096b2c, this->m_fWeightThreshold);
         stream->AppendValue(temp.value);
-        temp.value = NiGetViewerString_6(&UNK_01096b1c, this->m_cHighPriority);
+        temp.value = NiGetViewerString_8(&UNK_01096b1c, this->m_cHighPriority);
         stream->AppendValue(temp.value);
-        temp.value = NiGetViewerString_6(&UNK_01096b08, this->m_cNextHighPriority);
+        temp.value = NiGetViewerString_8(&UNK_01096b08, this->m_cNextHighPriority);
         stream->AppendValue(temp.value);
-        temp.value = NiGetViewerString_8(&UNK_01096af4, this->m_fHighSumOfWeights);
+        temp.value = NiGetViewerString_10(&UNK_01096af4, this->m_fHighSumOfWeights);
         stream->AppendValue(temp.value);
-        temp.value = NiGetViewerString_8(&UNK_01096adc, this->m_fNextHighSumOfWeights);
+        temp.value = NiGetViewerString_10(&UNK_01096adc, this->m_fNextHighSumOfWeights);
         stream->AppendValue(temp.value);
         temp.boolean.flag = ((this->m_uiObjectFlags >> 1) & 1) != 0;
-        temp.value = NiGetViewerString(&UNK_01096ac4, temp.boolean);
+        temp.value = NiGetViewerString_3(&UNK_01096ac4, temp.boolean);
         stream->AppendValue(temp.value);
-        temp.value = NiGetViewerString_3(&UNK_01096ab4, this->m_ucInterpCount);
+        temp.value = NiGetViewerString_5(&UNK_01096ab4, this->m_ucInterpCount);
         stream->AppendValue(temp.value);
-        temp.value = NiGetViewerString_3(&UNK_01096aa4, this->m_ucSingleIdx);
+        temp.value = NiGetViewerString_5(&UNK_01096aa4, this->m_ucSingleIdx);
         stream->AppendValue(temp.value);
     }
     for (unsigned int index = 0; index < this->m_ucArraySize; ++index)
@@ -1317,15 +1317,15 @@ void BlendSerializer::NiBlendInterpolator_GetViewerStrings(NiStream* stream)
             if (linked)
             {
                 void* linkedObject = linked->m_object;
-                uiValue = FUN_00a7d5e0(&UNK_01095dbc, linkedObject);
+                uiValue = NiGetViewerString_12(&UNK_01095dbc, linkedObject);
                 stream->AppendValue(uiValue);
-                uiValue = NiGetViewerString_3(&UNK_01096a98, (unsigned char)this->m_pInterpArray[index].m_cPriority);
+                uiValue = NiGetViewerString_5(&UNK_01096a98, (unsigned char)this->m_pInterpArray[index].m_cPriority);
                 stream->AppendValue(uiValue);
-                uiValue = NiGetViewerString_8(&UNK_01096a8c, this->m_pInterpArray[index].m_fWeight);
+                uiValue = NiGetViewerString_10(&UNK_01096a8c, this->m_pInterpArray[index].m_fWeight);
                 stream->AppendValue(uiValue);
-                uiValue = NiGetViewerString_8(&UNK_01096a78, this->m_pInterpArray[index].m_fNormalizedWeight);
+                uiValue = NiGetViewerString_10(&UNK_01096a78, this->m_pInterpArray[index].m_fNormalizedWeight);
                 stream->AppendValue(uiValue);
-                uiValue = NiGetViewerString_8(&UNK_01096a68, this->m_pInterpArray[index].m_fEaseSpinner);
+                uiValue = NiGetViewerString_10(&UNK_01096a68, this->m_pInterpArray[index].m_fEaseSpinner);
                 stream->AppendValue(uiValue);
                 NiInterpolator* finalInterpolator = this->m_pInterpArray[index].m_spControllerInterpolator.m_pObject;
                 finalInterpolator->GetViewerStrings((NiViewerStringsArray*)stream);

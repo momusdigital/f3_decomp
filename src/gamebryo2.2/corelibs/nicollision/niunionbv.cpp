@@ -93,7 +93,7 @@ typedef P03MM MemoryManager;
 extern MemoryManager g_memoryManager;
 struct S
 {
-    S* NiUnionBV_Constructor(void*);
+    S* NiUnionBV_Constructor_2(void*);
 };
 // @fnv 0x00e9efb0
 // pdb: NiHalfSpaceBV::`scalar deleting destructor' | NiHalfSpaceBV.obj | fnv360_0822_debug, objrun_open, low
@@ -101,7 +101,7 @@ S* __fastcall FUN_00e9efb0(void* self)
 {
     S* p = (S*)g_memoryManager.Allocate(0x18);
     if (p)
-        return p->NiUnionBV_Constructor(self);
+        return p->NiUnionBV_Constructor_2(self);
     return 0;
 }
 

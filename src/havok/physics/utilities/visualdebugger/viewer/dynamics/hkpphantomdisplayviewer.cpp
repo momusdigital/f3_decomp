@@ -1027,20 +1027,20 @@ namespace fnv_00d66b30 {
 // declare, so the second base's vtable gets a thunk that moves `this` back by the first base's size (8).
 struct PrimaryBase
 {
-    virtual void InitHkClass_hkSpatialRigidBodyDeactivator_2();
+    virtual void InitHkClass_hkSpatialRigidBodyDeactivator_15();
     int unk04;
 };
 
 struct SecondaryBase
 {
-    virtual void InitHkClass_hkSpatialRigidBodyDeactivator_2();
+    virtual void InitHkClass_hkSpatialRigidBodyDeactivator_15();
 };
 
 struct Derived : PrimaryBase, SecondaryBase
 {
     Derived();
 // @fnv 0x00d66b30
-    virtual void InitHkClass_hkSpatialRigidBodyDeactivator_2();
+    virtual void InitHkClass_hkSpatialRigidBodyDeactivator_15();
 };
 
 Derived::Derived()

@@ -282,8 +282,8 @@ struct NiPoint3ViewerProxy
 
 extern char const* const g_011f5e6c_arg1;
 
-char* __cdecl NiGetViewerString_4(char const* value);
-char* __cdecl NiGetViewerString_8(char const* name, float value);
+char* __cdecl _FUN_00a7d330(char const* value);
+char* __cdecl NiGetViewerString_10(char const* name, float value);
 
 struct FUN_00a71920_shell
 {
@@ -301,7 +301,7 @@ void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* strings)
     unsigned int index;
     unsigned int size;
 
-    value = NiGetViewerString_4(g_011f5e6c_arg1);
+    value = _FUN_00a7d330(g_011f5e6c_arg1);
     index = strings->m_uiBufferCapacity;
     size = strings->m_iElementCount;
     if (index >= size)
@@ -354,14 +354,14 @@ void FUN_00a71920_shell::NiCamera_GetViewerStrings(StrArr* strings)
         strings->SetSize(static_cast<unsigned int>(strings->m_growth) + index);
     strings->SetAt(index, value);
 
-    value = NiGetViewerString_8("m_fMinNearPlaneDist", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xf8));
+    value = NiGetViewerString_10("m_fMinNearPlaneDist", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xf8));
     index = strings->m_uiBufferCapacity;
     size = strings->m_iElementCount;
     if (index >= size)
         strings->SetSize(static_cast<unsigned int>(strings->m_growth) + index);
     strings->SetAt(index, value);
 
-    value = NiGetViewerString_8("m_fMaxFarNearRatio", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xfc));
+    value = NiGetViewerString_10("m_fMaxFarNearRatio", *reinterpret_cast<float*>(reinterpret_cast<char*>(this) + 0xfc));
     index = strings->m_uiBufferCapacity;
     size = strings->m_iElementCount;
     if (index >= size)

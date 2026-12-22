@@ -185,7 +185,7 @@ namespace f3m_0085e250 {
 extern "C" void* __cdecl FUN_0089eb90(unsigned int size);
 
 struct FUN_00840400_This {
-    void NiTriStripsData_Constructor();
+    void NiTriStripsData_Constructor_2();
 };
 
 
@@ -197,7 +197,7 @@ unsigned int* __cdecl NiTriStripsDynamicData_CreateObject() {
     if (esi_val != 0) {
 
         FUN_00840400_This* obj = reinterpret_cast<FUN_00840400_This*>(esi_val);
-        obj->NiTriStripsData_Constructor();
+        obj->NiTriStripsData_Constructor_2();
 
         esi_val[0] = reinterpret_cast<unsigned int>(&FUN_00e2562c);
 
@@ -240,15 +240,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void NiCamera_GetViewerStrings(NameArray*);
     void FUN_0085d6f0(NameArray*);
@@ -257,7 +257,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_0085d6f0(NameArray* names) {
     NiCamera_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_01090864);
+    void* value=FUN_00847b50(DAT_01090864);
     names->Append(value);
 }
 }
@@ -275,15 +275,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void NiTriShape_GetViewerStrings(NameArray*);
     void NiScreenGeometry_GetViewerStrings(NameArray*);
@@ -292,7 +292,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::NiScreenGeometry_GetViewerStrings(NameArray* names) {
     NiTriShape_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_01090854);
+    void* value=FUN_00847b50(DAT_01090854);
     names->Append(value);
 }
 }
@@ -310,15 +310,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void NiObject_GetViewerStrings(NameArray*);
     void FUN_0085a210(NameArray*);
@@ -327,7 +327,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_0085a210(NameArray* names) {
     NiObject_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_01090700);
+    void* value=FUN_00847b50(DAT_01090700);
     names->Append(value);
 }
 }
@@ -345,15 +345,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void NiObject_GetViewerStrings(NameArray*);
     void FUN_008562c0(NameArray*);
@@ -362,7 +362,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_008562c0(NameArray* names) {
     NiObject_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_01090608);
+    void* value=FUN_00847b50(DAT_01090608);
     names->Append(value);
 }
 }
@@ -380,15 +380,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     void NiGeometry_GetViewerStrings(NameArray*);
     void FUN_00855450(NameArray*);
@@ -397,7 +397,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::FUN_00855450(NameArray* names) {
     NiGeometry_GetViewerStrings(names);
-    void* value=NiGetViewerString_3(DAT_01090574);
+    void* value=FUN_00847b50(DAT_01090574);
     names->Append(value);
 }
 }
@@ -416,16 +416,16 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
-void* NiGetViewerString_9(const char*,unsigned int);
+void* FUN_00847b50(const char*);
+void* FUN_00847d80(const char*,unsigned int);
 struct Object {
     unsigned int unk00;
     unsigned int unk04;
@@ -484,9 +484,9 @@ struct Object {
 // pdb params: pkStrings
 void Object::BSResizableTriShape_GetViewerStrings(NameArray* names) {
     NiTriShape_GetViewerStrings(names);
-    void* handle=NiGetViewerString_3(DAT_01090528);
+    void* handle=FUN_00847b50(DAT_01090528);
     names->Append(handle);
-    handle=NiGetViewerString_9(DAT_00e24058,value);
+    handle=FUN_00847d80(DAT_00e24058,value);
     names->Append(handle);
 }
 }
@@ -504,16 +504,16 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
-void* NiGetViewerString_6(const char*,unsigned int);
+void* FUN_00847b50(const char*);
+void* NiGetViewerString_11(const char*,unsigned int);
 struct Object {
     unsigned int unk00;
     unsigned int unk04;
@@ -539,9 +539,9 @@ struct Object {
 // pdb params: pkStrings
 void Object::NiLinesData_GetViewerStrings(NameArray* names) {
     NiGeometryData_GetViewerStrings(names);
-    void* handle=NiGetViewerString_3(DAT_0109057c);
+    void* handle=FUN_00847b50(DAT_0109057c);
     names->Append(handle);
-    handle=NiGetViewerString_6(DAT_00e24c08,value);
+    handle=NiGetViewerString_11(DAT_00e24c08,value);
     names->Append(handle);
 }
 }
@@ -559,16 +559,16 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
-void* NiGetViewerString_9(const char*,unsigned int);
+void* FUN_00847b50(const char*);
+void* FUN_00847d80(const char*,unsigned int);
 struct Object {
     unsigned int unk00;
     unsigned int unk04;
@@ -589,9 +589,9 @@ struct Object {
 // pdb params: pkStrings
 void Object::BSPackedAdditionalGeometryData_GetViewerStrings(NameArray* names) {
     NiAdditionalGeometryData_GetViewerStrings(names);
-    void* handle=NiGetViewerString_3(DAT_0108f4b8);
+    void* handle=FUN_00847b50(DAT_0108f4b8);
     names->Append(handle);
-    handle=NiGetViewerString_9(DAT_00e23860,value);
+    handle=FUN_00847d80(DAT_00e23860,value);
     names->Append(handle);
 }
 }
@@ -615,15 +615,15 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
+void* FUN_00847b50(const char*);
 struct Object {
     virtual void Unknown00();
     virtual void Unknown04();
@@ -658,7 +658,7 @@ struct Object {
 // pdb params: pkStrings
 void Object::NiCollisionObject_GetViewerStrings(NameArray* names) {
     NiObject_GetViewerStrings(names);
-    void* handle=NiGetViewerString_3(DAT_0108f4cc);
+    void* handle=FUN_00847b50(DAT_0108f4cc);
     names->Append(handle);
     AppendSpecificInfo(names);
 }
@@ -677,16 +677,16 @@ struct NameArray {
     unsigned short count;
     unsigned short liveCount;
     unsigned short growBy;
-    void NiTArray_SetSize_4(unsigned int);
-    void NiTArray_SetAt_5(unsigned int,void* const&);
+    void NiTArray_SetSize(unsigned int);
+    void NiTArray_SetAt_4(unsigned int,void* const&);
     __forceinline void Append(void* const& value) {
         unsigned int index=count;
-        if(index>=capacity) NiTArray_SetSize_4(index+growBy);
-        NiTArray_SetAt_5(index,value);
+        if(index>=capacity) NiTArray_SetSize(index+growBy);
+        NiTArray_SetAt_4(index,value);
     }
 };
-void* NiGetViewerString_3(const char*);
-void* NiGetViewerString_4(const char*,unsigned short);
+void* FUN_00847b50(const char*);
+void* NiGetViewerString_7(const char*,unsigned short);
 struct Object {
     unsigned int unk00;
     unsigned int unk04;
@@ -712,9 +712,9 @@ struct Object {
 // pdb params: pkStrings
 void Object::NiTriBasedGeomData_GetViewerStrings(NameArray* names) {
     NiGeometryData_GetViewerStrings(names);
-    void* handle=NiGetViewerString_3(DAT_01090584);
+    void* handle=FUN_00847b50(DAT_01090584);
     names->Append(handle);
-    handle=NiGetViewerString_4(DAT_00e24cd0,value);
+    handle=NiGetViewerString_7(DAT_00e24cd0,value);
     names->Append(handle);
 }
 }

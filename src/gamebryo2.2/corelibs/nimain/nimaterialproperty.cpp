@@ -484,7 +484,7 @@ struct ViewerPropertyBase
 
 extern NiRTTI g_011f4a5c;
 char* __cdecl NiGetViewerString_2(const char* pcText);
-char* __cdecl NiGetViewerString_8(const char* pcPrefix, float fValue);
+char* __cdecl NiGetViewerString_10(const char* pcPrefix, float fValue);
 
 struct FUN_00a75a70_shell : public ViewerPropertyBase
 {
@@ -517,7 +517,7 @@ void FUN_00a75a70_shell::NiMaterialProperty_GetViewerStrings(NiViewerStringsArra
         pkStrings->Add(m_external_emit->FormatToBuffer("m_external_emit"));
     else
         pkStrings->Add(m_emit.FormatToBuffer("m_emit"));
-    pkStrings->Add(NiGetViewerString_8("m_fShine", m_fShine));
-    pkStrings->Add(NiGetViewerString_8("m_fAlpha", m_fAlpha));
-    pkStrings->Add(NiGetViewerString_8("m_fEmitMult", m_fEmitMult));
+    pkStrings->Add(NiGetViewerString_10("m_fShine", m_fShine));
+    pkStrings->Add(NiGetViewerString_10("m_fAlpha", m_fAlpha));
+    pkStrings->Add(NiGetViewerString_10("m_fEmitMult", m_fEmitMult));
 }

@@ -29,7 +29,7 @@ class NiStreamTopObjects : public NiTLargeObjectArray_NiPointer_NiObject___
   public:
     void RemoveAll();
     void NiTLargeArray_SetAt_3(unsigned int index, const NiPointer<NiObject>& object);
-    void NiTLargeArray_SetSize(unsigned int size);
+    void NiTLargeArray_SetSize_3(unsigned int size);
 };
 
 class NiStreamFixedStrings : public NiTLargeObjectArray_NiFixedString_
@@ -87,7 +87,7 @@ class NiStreamMemoryBuffer : public NiBinaryStream
     char* m_pString;
     unsigned int m_uiValue1;
     void FUN_00aa2fb0(char* buffer, int size);
-    void NiMemStream_Constructor();
+    void NiMemStream_Constructor_2();
     void NiMemStreamDestructor();
     char* NiMemStream_Str();
 };

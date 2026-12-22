@@ -62,7 +62,7 @@ struct B_00b3a3f0 { virtual void vf(); char f4; char pad[0x28 - 5]; B_00b3a3f0()
 struct G_00b3a3f0 { int a, b, c, d; };
 extern G_00b3a3f0 DAT_00f73220;
 extern G_00b3a3f0 DAT_01176580;
-struct S28_00b3a3f0 { void NiTArray_SetSize_4(int); };
+struct S28_00b3a3f0 { void NiTArray_SetSize(int); };
 struct D_00b3a3f0 : B_00b3a3f0
 {
     virtual void vf();
@@ -71,7 +71,7 @@ struct D_00b3a3f0 : B_00b3a3f0
 // pdb: ImageSpaceEffectInterface::ImageSpaceEffectInterface | ImageSpaceEffectInterface.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 D_00b3a3f0::D_00b3a3f0()
 {
-    ((S28_00b3a3f0*)((char*)this + 0x28))->NiTArray_SetSize_4(5);
+    ((S28_00b3a3f0*)((char*)this + 0x28))->NiTArray_SetSize(5);
     f4 = 0;
     DAT_01176580 = DAT_00f73220;
 }
