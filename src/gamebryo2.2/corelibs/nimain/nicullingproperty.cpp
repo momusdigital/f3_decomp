@@ -304,7 +304,7 @@ class BA8F690Property
     unsigned char m_ucFlags;
 };
 
-// Appends the class name and a "bCulled" string derived from bit 0 of m_ucFlags to the viewer string array.
+// Appends the class name and a "m_bSmooth" string derived from bit 0 of m_ucFlags to the viewer string array.
 // @fnv 0x00a8f690
 // pdb: NiShadeProperty::GetViewerStrings | NiShadeProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
@@ -312,8 +312,8 @@ void BA8F690Property::GetViewerStrings(BA8F690StringArray* pkStrings)
 {
     BaseGetViewerStrings(pkStrings);
     pkStrings->Add(FUN_00a7d330(g_pcA8F690Name));
-    bool bCulled = (m_ucFlags & 1) != 0;
-    pkStrings->Add(FUN_00a7d370("bCulled", bCulled));
+    bool bSmooth = (m_ucFlags & 1) != 0;
+    pkStrings->Add(FUN_00a7d370("m_bSmooth", bSmooth));
 }
 
 extern int DAT_0109f68c;

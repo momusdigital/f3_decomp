@@ -1748,7 +1748,7 @@ FUN_00cd1780::FUN_00cd1780(const hkArrayC17<hkProcessContextC17*>& kContexts,
     }
     hkVisualDebuggerInitFactoryC17();
     addDefaultProcess("Debug Display");
-    addDefaultProcess("Swept Transforms");
+    addDefaultProcess("Shapes");
     addDefaultProcess("MousePicking");
     if (pkSelf->m_pReferencedObject)
     {

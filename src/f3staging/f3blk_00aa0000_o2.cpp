@@ -9413,16 +9413,18 @@ bool FUN_00ab9c70_Obj::FUN_00ab9c70(FUN_00ab9c70_Arg* arg)
 }   // namespace f3m_00ab9c70
 
 // @f3 0x00aaa030 (community match, verified in this file)
-namespace f3m_00aaa030 {
-struct FUN_00aa9f80_Type {};
+namespace f3m_00aa9f80 {
+struct FUN_00aa9f80_Object;
+void __cdecl FUN_00aa9f80(FUN_00aa9f80_Object* object);
+}   // namespace f3m_00aa9f80
 
-void __stdcall FUN_00aa9fc0(FUN_00aa9f80_Type* a, unsigned int b);
+namespace f3m_00aaa030 {
+void __stdcall FUN_00aa9fc0(void (__cdecl* a)(f3m_00aa9f80::FUN_00aa9f80_Object*), unsigned int b);
 
 // pdb: BSParallelTaskManager::RunTask | BSParallelTaskManager.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apArrayTask
 void __stdcall FUN_00aaa030(unsigned int param_1) {
-    static FUN_00aa9f80_Type instance;
-    FUN_00aa9fc0(&instance, param_1);
+    FUN_00aa9fc0(f3m_00aa9f80::FUN_00aa9f80, param_1);
 }
 }   // namespace f3m_00aaa030
 

@@ -568,11 +568,12 @@ float __fastcall FUN_00ca6620(void* p, int)
     return v;
 }
 
+extern float DAT_00f46ddc;   // starts at 1.0
 // @fnv 0x00ca98e0
 // pdb: MagicSystem::GetChameleonMinRefraction | MagicSystem.obj | fnv360_0822_retail, call_seq, medium
 float __cdecl FUN_00ca98e0()
 {
-    return 3.402820018375656e+38;
+    return DAT_00f46ddc;
 }
 
 extern int DAT_0102e388;

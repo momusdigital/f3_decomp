@@ -342,7 +342,7 @@ void S_00a8a890_Obj::FUN_00a8a890(S_00a8a890_Arr* arr)
 {
     RegisterFields(arr);
     arr->Add(FUN_00a7d330(DAT_011f5b88));
-    arr->Add(FUN_00a7d5a0("m_pkFlags", unk40));
+    arr->Add(FUN_00a7d5a0("m_iFloatsExtraDataIndex", unk40));
 }
 
 class NiBinaryStreamA8A8

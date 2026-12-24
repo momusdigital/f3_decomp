@@ -12682,7 +12682,7 @@ struct StreamObj_00d93f50
     void __thiscall Ctor_00d93f50();
     int _u04;
 };
-static StreamObj_00d93f50 g_StreamObj_00d93f50;
+extern StreamObj_00d93f50 g_StreamObj_00d93f50;   // starts with a vtable pointer
 
 void __cdecl FUN_00d93f50()
 {

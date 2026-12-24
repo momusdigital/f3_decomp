@@ -1003,7 +1003,7 @@ struct FUN_00a81600_cls
     void AppendString(NiArr* a);
     void WriteToArray(NiArr* a);
 };
-// Appends the DAT_011f5ae0 value and a "m_bSmooth" bool built from bit 0 of m_18 to the NiArr after calling AppendString.
+// Appends the DAT_011f5ae0 value and a "m_bSpec" bool built from bit 0 of m_18 to the NiArr after calling AppendString.
 // @fnv 0x00a81600
 // pdb: NiSpecularProperty::GetViewerStrings | NiSpecularProperty.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
@@ -1012,5 +1012,5 @@ void FUN_00a81600_cls::WriteToArray(NiArr* a)
     AppendString(a);
     a->Add(FUN_00a7d330(DAT_011f5ae0));
     bool b = (m_18 & 1) != 0;
-    a->Add(FUN_00a7d370("m_bSmooth", b));
+    a->Add(FUN_00a7d370("m_bSpec", b));
 }
