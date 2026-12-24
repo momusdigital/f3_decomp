@@ -27605,9 +27605,9 @@ struct HoverState
     virtual ::Selection* FUN_0014c();
 };
 
-static float DAT_00f6acac;
-static float DAT_00f6aca8;
-static float DAT_00f6aca4;
+static float DAT_00f6acac = 1.175494351e-38F;   // FLT_MIN
+static float DAT_00f6aca8 = 1.175494351e-38F;
+static float DAT_00f6aca4 = 1.175494351e-38F;
 static ::Item* DAT_010765dc;
 extern char DAT_010764d8[];
 extern const char DAT_00e05550[];

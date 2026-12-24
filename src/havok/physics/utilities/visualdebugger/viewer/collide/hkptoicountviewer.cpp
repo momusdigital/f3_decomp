@@ -215,7 +215,7 @@ extern int g_00d67e10_toiCounterId;
 // pdb: hkpActiveContactPointViewer::registerViewer | hkpActiveContactPointViewer.obj | fnv360_0822_debug, udata, high (was: RegisterToiCounter)
 void hkpActiveContactPointViewer_registerViewer()
 {
-    g_00d67e10_toiCounterId = g_00d67e10_registry->Register("TOI counter", AllocateToiCountViewer);
+    g_00d67e10_toiCounterId = g_00d67e10_registry->Register("Contact Points (Active)", AllocateToiCountViewer);
 }
 
 struct BSAudio;

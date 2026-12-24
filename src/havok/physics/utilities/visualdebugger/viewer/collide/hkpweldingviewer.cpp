@@ -14,7 +14,7 @@ void* __cdecl FUN_00d62e20();
 // pdb: hkpVehicleViewer::registerViewer | hkpVehicleViewer.obj | fnv360_0822_debug, udata, high (was: RegisterWeldingViewer)
 void __cdecl hkpVehicleViewer_registerViewer()
 {
-    void* result = ((FUN_00dd9380_class*)DAT_01269cd0)->FUN_00dd9380("WeldingViewer", (void*)&FUN_00d62e20);
+    void* result = ((FUN_00dd9380_class*)DAT_01269cd0)->FUN_00dd9380("Vehicles", (void*)&FUN_00d62e20);
     DAT_01268fbc = (int)result;
 }
 

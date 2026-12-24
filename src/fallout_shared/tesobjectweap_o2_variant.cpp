@@ -42,7 +42,7 @@ Derived::Derived()
 {}
 
 #include <math.h>
-static float NI_HALF_PI;
+static float NI_HALF_PI = 1.5707964f;
 float NiFastATan2(float y, float x);
 
 inline float NiASin(float fValue)

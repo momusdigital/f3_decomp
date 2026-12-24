@@ -119,7 +119,7 @@ void FUN_00d699c0();
 // pdb: hkpBroadphaseViewer::registerViewer | hkpBroadphaseViewer.obj | fnv360_0822_retail, udata, high (was: RegisterConstraintsProcessFactory)
 void hkpBroadphaseViewer_registerViewer()
 {
-    DAT_0126901c = FUN_00dd9380->FUN_00dd9380("Constraints", (void*)&FUN_00d699c0);
+    DAT_0126901c = FUN_00dd9380->FUN_00dd9380("Broadphase", (void*)&FUN_00d699c0);
 }
 
 struct S_00d69a20_Base

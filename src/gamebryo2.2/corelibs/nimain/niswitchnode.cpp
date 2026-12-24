@@ -216,6 +216,7 @@ struct Unk_00a5e930
 {
     void __thiscall FUN_00a5e930();
 };
+extern void* DAT_00dbac98;   // the vtable of m_kChildRevID's base class
 struct FUN_00a94400_shell : NiSwitchNode
 {
     float m_fSavedTime;  // src: FNV360_PDB NiSwitchNode (X360 +0xD8, PC +0xB4)
@@ -223,14 +224,14 @@ struct FUN_00a94400_shell : NiSwitchNode
     NiTPrimitiveArray_unsigned_int_ m_kChildRevID;  // src: FNV360_PDB NiSwitchNode (X360 +0xE0, PC +0xBC)
     void* __thiscall DestroyWithFlags(unsigned int);
 };
-// Sets the string at offset 0xbc, frees the pointer at 0xc0, calls FUN_00a5e930, and deletes this with size 0xcc when flags has bit 0 set.
+// Sets the vtable pointer at offset 0xbc, frees the pointer at 0xc0, calls FUN_00a5e930, and deletes this with size 0xcc when flags has bit 0 set.
 // @fnv 0x00a94400
 // pdb: NiSwitchNode::CopyMembers | NiSwitchNode.obj | fnv360_0822_debug, objrun, low, conflict (skyrim: NiSwitchNode::`scalar deleting destructor')
 // pdb params: pkDest, kCloning
 void* __thiscall FUN_00a94400_shell::DestroyWithFlags(unsigned int flags)
 {
     void* tmp = m_kChildRevID.m_pBase;
-    m_kChildRevID.unk00 = (void*)" HG";
+    m_kChildRevID.unk00 = &DAT_00dbac98;
     _NiFreeAlias(tmp);
     ((Unk_00a5e930*)this)->FUN_00a5e930();
     if (flags & 1)

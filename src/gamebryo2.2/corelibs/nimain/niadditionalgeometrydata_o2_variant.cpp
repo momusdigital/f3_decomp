@@ -47,6 +47,7 @@ struct NiRefObject
     virtual ~NiRefObject();
 };
 extern int DAT_0102e274;
+extern void* DAT_00dcc5bc;   // a vtable
 struct MemoryManager
 {
     void Deallocate(void*);
@@ -69,7 +70,7 @@ void S::FUN_00a73080()
     if (p)
         g_memoryManager.Deallocate(p);
     void* q = *(void**)((char*)this + 0x20);
-    *(const char**)((char*)this + 0x1c) = "@\nT";
+    *(void**)((char*)this + 0x1c) = &DAT_00dcc5bc;
     _NiFreeAlias(q);
     ((NiRefObject*)this)->NiRefObject::~NiRefObject();
 }

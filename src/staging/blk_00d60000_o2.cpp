@@ -20,7 +20,7 @@ extern void* DAT_01269008;
 void hkpConstraintViewer_registerViewer()
 {
     Registry_00dd9380* reg = (Registry_00dd9380*)DAT_01269cd0;
-    DAT_01269008 = reg->Register("Contact Points (Inactive)", FUN_00d687c0);
+    DAT_01269008 = reg->Register("Constraints", FUN_00d687c0);
 }
 
 namespace fnv_00d688d0 {
@@ -36,7 +36,7 @@ extern Registry_00dd9380_StandIn* DAT_01269cd0;
 // pdb: hkpRigidBodyCentreOfMassViewer::registerViewer | hkpRigidBodyCentreOfMassViewer.obj | fnv360_0822_debug, udata, high (was: RegisterContactPointsActive)
 void* hkpRigidBodyCentreOfMassViewer_registerViewer()
 {
-    DAT_0126900c = (int)DAT_01269cd0->FUN_00dd9380("Contact Points (Active)", FUN_00d68890);
+    DAT_0126900c = (int)DAT_01269cd0->FUN_00dd9380("Center of Mass", FUN_00d68890);
     return (void*)DAT_0126900c;
 }
 }  // namespace fnv_00d688d0
@@ -1234,7 +1234,7 @@ extern void* DAT_01268fc8;
 void __cdecl InitWorldMemory()
 {
     DAT_01268fc8 =
-        reinterpret_cast<FUN_00dd9380_class*>(DAT_01269cd0)->FUN_00dd9380("World Memory", (void*)FUN_00d632c0);
+        reinterpret_cast<FUN_00dd9380_class*>(DAT_01269cd0)->FUN_00dd9380("Swept Transforms", (void*)FUN_00d632c0);
 }
 }  // namespace fnv_00d63400
 
@@ -1408,7 +1408,7 @@ void __cdecl FUN_00d645f0();
 void __cdecl RegisterSweptTransformsTask()
 {
     DAT_01268fd0 =
-        reinterpret_cast<FUN_00dd9380_class*>(DAT_01269cd0)->FUN_00dd9380("Swept Transforms", (void*)FUN_00d645f0);
+        reinterpret_cast<FUN_00dd9380_class*>(DAT_01269cd0)->FUN_00dd9380("Shapes", (void*)FUN_00d645f0);
 }
 }  // namespace fnv_00d64630
 
