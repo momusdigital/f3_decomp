@@ -1,8 +1,7 @@
 // staging/blk_00da0000_o2.cpp: Holder, MapHolder, SpawnedOuter, SearchObject and more (48 functions)
 #include "f3_common.h"
 #include <windows.h>
-// src/staging/blk_00da0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00da0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -1180,7 +1179,7 @@ __forceinline SweepPair* collideOneT<false>(const SweepBounds* bounds, const Swe
 
 // @fnv 0x00db09f0
 // pdb: getNormalSignFromFeatureBitSet | hkpBoxBoxCollisionDetection.obj | tesv_win, objrun_open, low
-static __declspec(noinline) float FUN_00db09f0(unsigned short arg)
+static float FUN_00db09f0(unsigned short arg)
 {
     union
     {
@@ -1270,12 +1269,12 @@ extern "C" __m128 _mm_setzero_ps();
 extern "C" __m128 _mm_cmplt_ps(__m128, __m128);
 extern "C" int _mm_movemask_ps(__m128);
 
-volatile unsigned int g_out;
+unsigned int g_out;
 }  // namespace fnv_00db0e50
 
 // Finds the index of the largest value among v[0], v[1], v[2], stores it in out, and returns a bitmask flag for the winning component.
 // @fnv 0x00db0e80
-volatile int g_a;
+int g_a;
 float* volatile g_v;
 int* volatile g_o;
 
@@ -1391,7 +1390,6 @@ extern unsigned long DAT_0126835c;
 extern char str_010d50b8[];
 extern char str_010c41f8[];
 
-extern "C" void _ReadWriteBarrier(void);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 void __cdecl FUN_00da4aa0(void* a, void* b, S00da6eb0_Sub* c, unsigned int* d, void* e);
@@ -1404,8 +1402,7 @@ inline void S00da6eb0_TimerMark(const char* pName)
     if (pCur < pBuf->m_pRecordEnd)
     {
         pCur->m_pName = pName;
-        _ReadWriteBarrier();
-        volatile unsigned int t = __rdtsc();
+        unsigned int t = __rdtsc();
         pCur->m_uiEventId = t;
         ++pCur;
         pBuf->m_pCur = pCur;
@@ -1544,11 +1541,10 @@ struct Output
 const Indices* volatile inputIndices;
 const char* volatile inputBase;
 Output* volatile inputOutput;
-volatile int g_iFunctionResult;
+int g_iFunctionResult;
 }
 
 namespace N {
-extern "C" void _ReadWriteBarrier();
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
     float m128_f32[4];
@@ -1662,7 +1658,7 @@ struct Out
 N::Rows* g_rows;
 N::Desc* g_desc;
 N::Out* g_output;
-volatile int g_sink;
+int g_sink;
 
 #include <xmmintrin.h>
 namespace fnv_00db47a0 {

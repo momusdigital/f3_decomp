@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nipsysdragfieldmodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysdragfieldmodifier.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nipsysdragfieldmodifier.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysdragfieldmodifier.cpp)
 
 extern "C"
 {
@@ -322,7 +321,7 @@ struct FNVObject195
     void __thiscall FUN_00c322b0(FNVArray195* storage);
     void __thiscall FUN_00c2cec0(FNVArray195* storage);
 };
-// @f3 0x00acd360 (community match, verified in this file)
+// @f3 0x00acd360
 // pdb: NiPSysDragFieldModifier::GetViewerStrings | NiPSysDragFieldModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void __thiscall FNVObject195::FUN_00c2cec0(FNVArray195* pArray)
@@ -453,7 +452,7 @@ struct FieldModStandIn
     void ApplyFieldModToParticles(float fTime, PSysDataStandIn* pkData);
 };
 
-// @f3 0x00accdf0 (community match, verified in this file)
+// @f3 0x00accdf0
 // pdb: NiPSysDragFieldModifier::UpdateNoAttenuationNoDir | NiPSysDragFieldModifier.obj | fnv360_0721_retail, objrun, medium
 // pdb params: fTime, pkData
 void FieldModStandIn::ApplyFieldModToParticles(float fTime, PSysDataStandIn* pkData)

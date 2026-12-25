@@ -1,9 +1,7 @@
-// src/gamebryo2.2/corelibs/nianimation/nicontrollersequence_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/gamebryo2.2/corelibs/nianimation/nicontrollersequence_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp)
 extern const char* const g_011c7d74_arg1;
 const char* const* __cdecl FUN_00a31730();
 struct BaseH
@@ -1216,7 +1214,7 @@ struct RefObject
 {
     virtual void Virtual0();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&referenceCount) == 0)
@@ -1347,7 +1345,7 @@ struct A33950RefObject
 {
     virtual void Unused();
     virtual void Release();
-    volatile long refCount;
+    long refCount;
 };
 struct A33950BinaryInput
 {
@@ -2778,7 +2776,6 @@ struct NewSequence : SeqRefObject
     int unk70;
 };
 void __cdecl ConvertOldSequence(OldSequence* pkOld, SeqPtr<NewSequence>& spOut) throw();
-extern "C" void _ReadWriteBarrier(void);
 struct S00a32fa0_Ctl
 {
     virtual void V00();
@@ -2875,7 +2872,6 @@ struct S00a32fa0_SP
     void Drop()
     {
         RefObj* old = m_p;
-        _ReadWriteBarrier();
         if (old && InterlockedDecrement(&old->m_iObjectReferenceCount) == 0)
             old->Release();
     }
@@ -3020,8 +3016,8 @@ struct LegacyController : RefObj
     unsigned short unk0a;
     float frequency;
     float phase;
-    volatile float begin;
-    volatile float end;
+    float begin;
+    float end;
 };
 struct LegacyItem
 {

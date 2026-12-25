@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 struct FUN_00cc05f0Target
 {
@@ -17,7 +16,7 @@ struct RequestReceiver
     RequestReceiver* GridCellArray_MoveItem(void* request);
     void GridCellArray_MoveItem(unsigned int sourceRow, unsigned int sourceColumn, unsigned int destinationRow, unsigned int destinationColumn);
 };
-// @f3 0x0047b400 (community match, verified in this file)
+// @f3 0x0047b400
 namespace rr_0047b400 {
 struct Grid
 {
@@ -66,7 +65,7 @@ static unsigned char* volatile g_out_slot;
 static unsigned int volatile g_val_slot;
 // @fnv 0x00da2eb0
 // pdb: hkIsDigit | hkBsdSocket.obj | fnv360_0822_debug, objrun, low, conflict (bridge: connect)
-static __declspec(noinline) unsigned char* FUN_00da2eb0(unsigned char* out, unsigned int c)
+static unsigned char* FUN_00da2eb0(unsigned char* out, unsigned int c)
 {
     *out = c >= 0x30u && c <= 0x39u;
     return out;

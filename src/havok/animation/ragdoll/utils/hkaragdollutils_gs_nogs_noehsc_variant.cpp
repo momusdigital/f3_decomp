@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/animation/ragdoll/utils/hkaragdollutils_gs_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /Gy (unit src/havok/animation/ragdoll/utils/hkaragdollutils.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/animation/ragdoll/utils/hkaragdollutils_gs_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/ragdoll/utils/hkaragdollutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/ragdoll/utils/hkaragdollutils.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp)
 extern "C"
 {
 }
@@ -66,7 +63,7 @@ struct ShapeOwner
     InnerShape* inner;
 };
 
-// @f3 0x0095e420 (community match, verified in this file)
+// @f3 0x0095e420
 struct Shape95e420
 {
     virtual void v00();
@@ -100,7 +97,7 @@ extern char str_00e7c1a8[];
 extern char str_00e7c1c4[];
 
 // pdb: _accessConstraintPivotA | hkaRagdollUtils.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(call_seq), high
-static __declspec(noinline) void* _accessConstraintPivotA(ShapeOwner* owner)
+static void* _accessConstraintPivotA(ShapeOwner* owner)
 {
     Shape95e420* shape = (Shape95e420*)owner->inner;
     switch (shape->getType())
@@ -133,8 +130,8 @@ void Emit95e420()
     g_a388Result95e420 = _accessConstraintPivotA(g_a388Owner95e420);
 }
 
-volatile int g_in9c40;
-volatile int g_out9c40;
+int g_in9c40;
+int g_out9c40;
 void CallTarget_ce9c40()
 {
     g_out9c40 = (int)_accessConstraintPivotA((ShapeOwner*)g_in9c40);

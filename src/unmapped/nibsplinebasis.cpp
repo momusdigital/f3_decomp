@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 class GlobalObjectO2_00a7b610;
 extern GlobalObjectO2_00a7b610 g_011f4034;

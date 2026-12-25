@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/constraintsolver/constraint/contact/hkpsimplecontactconstraintinfo.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/contact/hkpsimplecontactconstraintinfo.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/constraintsolver/constraint/contact/hkpsimplecontactconstraintinfo.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/contact/hkpsimplecontactconstraintinfo.cpp)
 
 struct StateD72090
 {
@@ -77,7 +76,7 @@ extern "C" void __cdecl FUN_00d6f460(Node*, unsigned short, Buffer*, int*);
 extern "C" Buffer* __cdecl GetSharedBuffer();
 
 // Copies source to a local buffer, follows unk14 links while unk00 >= 0x17, then calls FUN_00d72190 if that node's unk00 is 0x16, else FUN_00d6f460.
-// @f3 0x009f8780 (community match, verified in this file)
+// @f3 0x009f8780
 struct __declspec(align(16)) NativeBuffer2876 {
 int unk00;
 int unk04;

@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00bd2e40 (community match, verified in this file)
+// @f3 0x00bd2e40
 extern unsigned int DAT_0108ec68;
 namespace f3m_00bd2e40 {
 struct Ptr_bd2e40_Layout {

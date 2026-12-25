@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/visualize/process/hkinspectprocess.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/process/hkinspectprocess.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/visualize/process/hkinspectprocess.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/process/hkinspectprocess.cpp)
 
 // @fnv 0x00ddb2f0
 // pdb: hkInspectProcess::getConsumableCommands | hkInspectProcess.obj | fnv360_0822_retail, vtable, medium
@@ -80,7 +79,7 @@ class FUN_00ddb600 : public hkRefObjDDB6, public hkListenerDDB6
     virtual void onEvent();
 };
 
-// @f3 0x00a63380 (community match, verified in this file)
+// @f3 0x00a63380
 void __cdecl FUN_00a63350(void* userData);
 
 struct hkSourceStandInDDB6
@@ -354,7 +353,7 @@ class InspectProcessDDB3 : public ProcessBaseDDB3, public ListenerDDB3
 };
 
 // Writes layout rules and each tracked object entry to m_pDataStream via hkOArchive_write32u, hkOArchive_write8u, hkOArchive_write64u, and WriteObjectHeader.
-// @f3 0x00a63130 (community match, verified in this file)
+// @f3 0x00a63130
 namespace f3m_00a63130 {
 struct ProcessHeaderWriter
 {

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nicontrollersequence.cpp)
 
 extern const char* const g_011c7d74_arg1;
 
@@ -2492,7 +2491,7 @@ struct RefObject
 {
     virtual void Virtual0();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&referenceCount) == 0)
@@ -2673,7 +2672,7 @@ struct A33950RefObject
 {
     virtual void Unused();
     virtual void Release();
-    volatile long refCount;
+    long refCount;
 };
 
 struct A33950BinaryInput
@@ -3254,7 +3253,7 @@ static __forceinline unsigned short AddTarget31910(Controller31910* c, Node31910
         }
     return DAT_01096320;
 }
-// @f3 0x008ab870 (community match, verified in this file)
+// @f3 0x008ab870
 extern Rtti31910 DAT_01091f0c, DAT_01091f6c, DAT_0108f3f4;
 extern unsigned int DAT_01091f18, DAT_01091f20;
 extern const char* DAT_01091f14;
@@ -4065,7 +4064,7 @@ extern "C" void __cdecl GetGPUProgram(BinaryDataRecord*, unsigned int, LegacyPtr
 extern "C" void __cdecl ConvertOldSequence(DynCastHelper*, S00a35700_NodeRef*) throw();
 
 // Retrieves a NiNode by index from a BinaryDataRecord, using version-specific lookup, and assigns it to the output pointer with a reference count adjustment.
-// @f3 0x008af710 (community match, verified in this file)
+// @f3 0x008af710
 extern void* DAT_011f36dc;
 NiNode* __cdecl FUN_00424d50(void** type, DynCastHelper* value);
 // pdb: NiControllerSequence::CreateSequenceFromFile | NiControllerSequence.obj | fnv360_0822_retail, call_gap, low
@@ -4572,7 +4571,7 @@ struct BindSequence
     bool NiControllerSequence_StoreTargets(bool arg);
 };
 // Resolves interpolators, objects, and controllers for each BindItem, creating blends and updating the owner's target.
-// @f3 0x008acc40 (community match, verified in this file)
+// @f3 0x008acc40
 // pdb: NiControllerSequence::StoreTargets | NiControllerSequence.obj | fnv360_0822_retail, call_gap + bridge(call_seq|objrun) + skyrim(caller_sim), high
 bool BindSequence::NiControllerSequence_StoreTargets(bool abUpdate)
 {
@@ -5129,7 +5128,6 @@ void __cdecl ConvertOldSequence(OldSequence* pkOld, SeqPtr<NewSequence>& spOut) 
     spOut = spSeq;
 }
 
-extern "C" void _ReadWriteBarrier(void);
 struct S00a32fa0_Ctl
 {
     virtual void V00();
@@ -5226,7 +5224,6 @@ struct S00a32fa0_SP
     void Drop()
     {
         RefObj* old = m_p;
-        _ReadWriteBarrier();
         if (old && InterlockedDecrement(&old->m_iObjectReferenceCount) == 0)
             old->Release();
     }
@@ -5275,7 +5272,6 @@ void S00a32fa0_Seq::FUN_00a32fa0(S00a32fa0_Seq* destination, int, int, bool remo
             S00a32fa0_SP object = {0};
             ((S00a32fa0_Arr*)destination)->AssignInterpolatorRef(i, &object.m_p);
             object.Drop();
-            _ReadWriteBarrier();
         }
     }
     if (cycleType == 2 || cycleType == 0)

@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/common/serialize/version/hkversionutil_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/common/serialize/version/hkversionutil.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/serialize/version/hkversionutil_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/serialize/version/hkversionutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/version/hkversionutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/version/hkversionutil.cpp)
 struct Object
 {
     void FUN_00e03160();
@@ -119,7 +116,7 @@ struct S00dc15a0_Array
 namespace fnvc_adapt {
 extern "C" S00dc15a0_AudioSystem* __cdecl FUN_00c85750();
 }
-static __declspec(noinline) int FUN_00dc12c0(S00dc15a0_Params* params, int value, int flags, S00dc15a0_Array* arr)
+static int FUN_00dc12c0(S00dc15a0_Params* params, int value, int flags, S00dc15a0_Array* arr)
 {
     arr->m_iElementCount = (int)&params + (int)&value + (int)&flags;
     return arr->m_capFlags;
@@ -286,7 +283,7 @@ struct ListenerInput
     ListenerInput(CopyListener* q) : p(q)
     {}
 };
-// @f3 0x0093fdc0 (community match, verified in this file)
+// @f3 0x0093fdc0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 extern int DAT_01061524;
@@ -417,7 +414,7 @@ struct F3Writer
 extern "C" void __cdecl FUN_009234e0(char* dst, const char* src, int size);
 
 // pdb: `anonymous namespace'::copySomeObjects | hkVersionUtil.obj | fnv360_0822_retail, caller_sim, low
-static __declspec(noinline) char* FUN_00dc12c0(IndexArray* indices, ObjectInput objectInput, OffsetInput offsetInput,
+static char* FUN_00dc12c0(IndexArray* indices, ObjectInput objectInput, OffsetInput offsetInput,
                                                CopyListener* listener)
 {
     F3Buffer buffer;

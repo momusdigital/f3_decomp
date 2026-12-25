@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/deprecated/fastmesh/hkpfastmeshshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/fastmesh/hkpfastmeshshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/deprecated/fastmesh/hkpfastmeshshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/fastmesh/hkpfastmeshshape.cpp)
 
 #include "havok/hkpFastMeshShape.h"
 
@@ -174,7 +173,7 @@ class hkpMeshShapeE48C : public hkpShapeCollectionE48C
 };
 
 // Builds a FUN_00de10b0 triangle in pucBuffer from subpart 0 vertex data, scaling, and welding info for the given uiKey.
-// @f3 0x00a76c20 (community match, verified in this file)
+// @f3 0x00a76c20
 extern unsigned char DAT_00e35ff4;
 struct ShapeBaseE48C
 {

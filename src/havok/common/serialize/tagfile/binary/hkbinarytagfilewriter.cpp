@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/tagfile/binary/hkbinarytagfilewriter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/tagfile/binary/hkbinarytagfilewriter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/tagfile/binary/hkbinarytagfilewriter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/tagfile/binary/hkbinarytagfilewriter.cpp)
 
 struct BSAudio
 {
@@ -307,7 +306,7 @@ struct CallbackTarget
     virtual void Complete()
     {}
 };
-// @f3 0x00933ce0 (community match, verified in this file)
+// @f3 0x00933ce0
 extern const char DAT_00e77288[];
 extern const char DAT_00e77274[];
 namespace f3m_00933ce0 {
@@ -1129,7 +1128,7 @@ struct S00dbedb0_Callee : UnkHolder
     void __thiscall FUN_00dbec60(UnkRet*, int);
 };
 // @fnv 0x00dbedb0
-__declspec(noinline) void __thiscall UnkHolder::FUN_00dbedb0(UnkRet* value, int count)
+void __thiscall UnkHolder::FUN_00dbedb0(UnkRet* value, int count)
 {
     int needed = count + count;
     int capacity = 8;

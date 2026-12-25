@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/compound/collection/list/hkplistshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/list/hkplistshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/compound/collection/list/hkplistshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/list/hkplistshape.cpp)
 
 #include "havok/hkpListShape.h"
 
@@ -147,7 +146,7 @@ class hkObjCF54 : public hkpShapeCF54
     void AddChildObjectsToCollector(hkStatisticsCollectorCF54* pkCollector) const throw();
 };
 
-// @f3 0x0097da20 (community match, verified in this file)
+// @f3 0x0097da20
 namespace n97da20 {
 class Collector {
   public:
@@ -219,7 +218,7 @@ class hkLevel1CF56 : public hkLevel0CF56, public hkIfaceCF56
     }
 };
 
-// @f3 0x006139a0 (community match, verified in this file)
+// @f3 0x006139a0
 namespace Clear98 {
 struct Value {unsigned unk00,unk04;unsigned state;};
 struct Link {unsigned unk00,unk04,unk08;Value* value;};
@@ -637,7 +636,7 @@ struct S00cf5140_Obj : public hkpListShape
 };
 
 // Performs a ray cast against all enabled child shapes of this list shape, recording the hit child index in the output and returning whether any child was hit.
-// @f3 0x0097ae60 (community match, verified in this file)
+// @f3 0x0097ae60
 struct S00cf5140_ContainerVtbl
 {
     virtual void c00();

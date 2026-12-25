@@ -2,13 +2,12 @@
 #include <string.h>
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_00560000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00560000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0057e0a0 (community match, verified in this file)
+// @f3 0x0057e0a0
 namespace f3m_0057e0a0 {
 
 extern "C" unsigned long __readfsdword(unsigned long);
@@ -560,7 +559,7 @@ void Obj::Sky_Update(float dt) {
 }
 }   // namespace f3m_0057e0a0
 
-// @f3 0x00578210 (community match, verified in this file)
+// @f3 0x00578210
 namespace f3m_00578210 {
 struct State578210 {
     unsigned char kind;
@@ -577,7 +576,7 @@ State578210::State578210()
     : unk04(0), unk08(0), unk0C(0), unk10(0), unk14(0), unk18(0) { kind = 2; }
 }   // namespace f3m_00578210
 
-// @f3 0x0056fc20 (community match, verified in this file)
+// @f3 0x0056fc20
 extern const float DAT_00f62004,DAT_00f62010,DAT_00f6201c,DAT_00f62028,DAT_00f62034,DAT_00f62040,DAT_00f6204c;
 namespace f3m_0056fc20 {
 struct Properties56 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; unsigned unk1C;};
@@ -589,7 +588,7 @@ struct Input56 {int unk00,unk04;Body56* unk08;};
 float FUN_0056fc20(float scale,Input56* input,bool adjust){if(!input)return scale;Body56* body=input->unk08;unsigned type=body?body->Type():0;float value;switch(type&0x7f){case 14:value=DAT_00f62010;break;case 8:case 29:value=DAT_00f6201c;break;case 10:value=DAT_00f62028;break;case 20:value=DAT_00f6204c;break;default:value=DAT_00f62034;break;}if(adjust){float metric=body?body->unkD0.FUN_008f8410():0.0f;if(metric<DAT_00f62040)value=value*(metric/DAT_00f62040);}value=DAT_00f62004*value;value=value*scale;return value;}
 }   // namespace f3m_0056fc20
 
-// @f3 0x00573570 (community match, verified in this file)
+// @f3 0x00573570
 extern int DAT_0106e9cc;
 namespace f3m_00573570 {
 namespace waterAlloc573 {struct Heap {void* FUN_0086b930(unsigned int);};extern Heap DAT_01090a78;}
@@ -602,7 +601,7 @@ struct TESWaterListener:bhkWaterListener,BGSZoneTargetListener {float scale;Wate
 TESWaterListener::TESWaterListener():bhkWaterListener(),BGSZoneTargetListener(),scale(1.0f){side=DAT_0106e9cc;data=new WaterScalar573[side*side];}
 }   // namespace f3m_00573570
 
-// @f3 0x005688b0 (community match, verified in this file)
+// @f3 0x005688b0
 #include <new>
 #include <windows.h>
 extern unsigned int DAT_010f3170;
@@ -761,7 +760,7 @@ void C::FUN_005688b0(float f, int n)
 }
 }   // namespace f3m_005688b0
 
-// @f3 0x0056ec10 (community match, verified in this file)
+// @f3 0x0056ec10
 namespace f3m_0056ec10 {
 
 namespace f3m_0056ec10 {
@@ -947,8 +946,8 @@ struct Owner {
     int u00, u04;
     Child* children[6];
     Obj20* obj20;
-    __declspec(noinline) void FUN_0056d930(Box* box, ArrayView<CollisionNode*>* a, Target* t);
-    __declspec(noinline) void FUN_0056e770(Box* box, ArrayView<Group*>* a);
+    void FUN_0056d930(Box* box, ArrayView<CollisionNode*>* a, Target* t);
+    void FUN_0056e770(Box* box, ArrayView<Group*>* a);
     void FUN_0056d6f0(GameObject* object);
     void FUN_0056dba0(void* object, LocalArray<Body*>* output);
     void FUN_0056ec10();
@@ -974,7 +973,7 @@ __forceinline bool KeepsBounds(const Box& box, const Box& other) {
     return (intersects & 14) == 14;
 }
 
-__declspec(noinline) void Owner::FUN_0056d930(
+void Owner::FUN_0056d930(
     Box* box, ArrayView<CollisionNode*>* a, Target* t)
 {
     for (int i=0; i<a->size; ++i) {
@@ -989,7 +988,7 @@ __declspec(noinline) void Owner::FUN_0056d930(
     }
 }
 
-__declspec(noinline) void Owner::FUN_0056e770(Box* box, ArrayView<Group*>* a)
+void Owner::FUN_0056e770(Box* box, ArrayView<Group*>* a)
 {
     LocalArray<Body*> candidates;
     for (int i=0; i<a->size; ++i) {
@@ -1058,7 +1057,7 @@ void Owner::FUN_0056ec10()
 
 }   // namespace f3m_0056ec10
 
-// @f3 0x0056edf0 (community match, verified in this file)
+// @f3 0x0056edf0
 namespace f3m_0056edf0 {
 
 

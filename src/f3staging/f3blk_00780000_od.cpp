@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00780000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00780000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0078ed50 (community match, verified in this file)
+// @f3 0x0078ed50
 struct S78ed50_Ref;
 
 struct S78ed50_Form;
@@ -916,7 +915,7 @@ void S78ed50_Mgr::FUN_0078ed50()
         it->data->v0d8(1);
 }
 
-// @f3 0x007820f0 (community match, verified in this file)
+// @f3 0x007820f0
 #include <math.h>
 
 struct Vec3_78 {

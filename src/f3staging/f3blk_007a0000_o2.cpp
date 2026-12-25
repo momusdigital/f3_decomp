@@ -4,13 +4,12 @@
 #include <math.h>
 #include <math.h>
 #include <intrin.h>
-// src/f3staging/f3blk_007a0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_007a0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x007b9440 (community match, verified in this file)
+// @f3 0x007b9440
 struct Vector7b { float x; float y; float z; };
 extern const float DAT_0108cba8;
 struct VectorSettings7b {
@@ -66,7 +65,7 @@ extern "C" Vector7b* __cdecl FUN_007b9440(Vector7b* out, int mode, Vector7b firs
     return out;
 }
 
-// @f3 0x007bc2f0 (community match, verified in this file)
+// @f3 0x007bc2f0
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* addend);
 
@@ -405,7 +404,7 @@ FUN_007bc2f0::FUN_007bc2f0(PrjArg0* a0, PrjQueryObj* a1, int a2, PrjPoint3 pos, 
     unkF8 = -1.0f;
 }
 
-// @f3 0x007bbb00 (community match, verified in this file)
+// @f3 0x007bbb00
 extern float DAT_01090bac;
 
 class FUN_007bbb00_Base
@@ -653,7 +652,7 @@ void FUN_007bbb00_Obj::FUN_007bbb00(int value)
     unk80 += amount;
 }
 
-// @f3 0x007af570 (community match, verified in this file)
+// @f3 0x007af570
 extern float DAT_00f5f40c;
 extern float DAT_0108cba0;
 class SettingPairOwner {
@@ -787,7 +786,7 @@ void SettingPairOwner::FUN_007af570() {
     FUN_007aec10();
 }
 
-// @f3 0x007a65f0 (community match, verified in this file)
+// @f3 0x007a65f0
 struct Allocator7b {
     void* FUN_0086b930(unsigned int size);
 };
@@ -850,7 +849,7 @@ extern "C" void* __cdecl FUN_007a65f0(int type)
     return 0;
 }
 
-// @f3 0x007a6790 (community match, verified in this file)
+// @f3 0x007a6790
 struct Provider306 {
     unsigned char FUN_0079f2d0();
 };
@@ -866,7 +865,7 @@ bool Owner306::FUN_007a6790() {
     return cached == 1 ? true : false;
 }
 
-// @f3 0x007a3a10 (community match, verified in this file)
+// @f3 0x007a3a10
 #include <new>
 struct FUN_0079ded0 {
     unsigned int unk00;
@@ -912,7 +911,7 @@ int Owner374::FUN_007a3a10(const FUN_0079ded0* value) {
     return index;
 }
 
-// @f3 0x007abd10 (community match, verified in this file)
+// @f3 0x007abd10
 struct Checker389 { bool FUN_007995e0(); };
 struct Form389 { unsigned int unk00; unsigned char type; };
 struct Input389 {
@@ -1049,7 +1048,7 @@ void Owner389::FUN_007abd10(Input389* input, unsigned int unused1, unsigned int 
     }
 }
 
-// @f3 0x007b7600 (community match, verified in this file)
+// @f3 0x007b7600
 extern const double DAT_00dc2d78;
 extern const double DAT_00db7268;
 extern float DAT_0108cba0;
@@ -1070,7 +1069,7 @@ void Values404::FUN_007b7600(Reader404* reader) {
         value += DAT_0108cba0;
 }
 
-// @f3 0x007a91f0 (community match, verified in this file)
+// @f3 0x007a91f0
 extern int DAT_00e1aa1c;
 extern float DAT_00db7260;
 struct Array450 {
@@ -1115,7 +1114,7 @@ FUN_007a91f0::FUN_007a91f0() : limit(DAT_00db7260) {
     FUN_007a8b50();
 }
 
-// @f3 0x007a31c0 (community match, verified in this file)
+// @f3 0x007a31c0
 struct Object465 { void* FUN_004237e0(); };
 struct Argument465 { Object465* TESObjectREFR_GetTeleport(); };
 struct Entry465 { Argument465* first; void* second; bool flag8,flag9,flagA; };
@@ -1151,7 +1150,7 @@ void FUN_007a31c0::Add(Argument465* argument) {
     }
 }
 
-// @f3 0x007b6ef0 (community match, verified in this file)
+// @f3 0x007b6ef0
 struct SettingF3
 {
     void* vtbl;
@@ -1356,7 +1355,7 @@ void ExplShell7b::FUN_007b6ef0(ExplProj7b* projectile)
     }
 }
 
-// @f3 0x007a2080 (community match, verified in this file)
+// @f3 0x007a2080
 namespace f3m_007a2080 {
 
 namespace f3m_007a2080 {
@@ -1735,7 +1734,7 @@ void Owner::FUN_007a2080(Arg* a)
 }
 }   // namespace f3m_007a2080
 
-// @f3 0x007aca20 (community match, verified in this file)
+// @f3 0x007aca20
 namespace f3m_007aca20 {
 struct Stream18 { void FUN_006e1830(void*, unsigned int, int); };
 struct Vec18 { float x,y,z; };
@@ -1786,7 +1785,7 @@ void Owner18::FUN_007aca20(Stream18* stream) {
 }
 }   // namespace f3m_007aca20
 
-// @f3 0x007b8c50 (community match, verified in this file)
+// @f3 0x007b8c50
 #include <float.h>
 #include <math.h>
 
@@ -2053,7 +2052,7 @@ float FUN_007b8c50(DistanceActor* first, DistanceActor* second, bool testVertica
 }
 }
 
-// @f3 0x007bcd10 (community match, verified in this file)
+// @f3 0x007bcd10
 class BGSLoadFormBuffer
 {
 public:
@@ -2188,7 +2187,7 @@ void Explosion::FUN_007bcd10(BGSLoadFormBuffer* buffer)
     }
 }
 
-// @f3 0x007b3320 (community match, verified in this file)
+// @f3 0x007b3320
 class BGSExplosion : public TESForm {};
 class TESBoundObject : public TESForm {};
 TESForm* __cdecl TESForm_GetFormByNumericID(unsigned int);
@@ -2410,7 +2409,7 @@ unk20C.FUN_007b7600(r);
 unk214.FUN_007b7600(r);
 }
 
-// @f3 0x007a0e40 (community match, verified in this file)
+// @f3 0x007a0e40
 namespace f3m_007a0e40 {
 struct Strm {
     void FUN_006e1830(const void* p, unsigned size, int f);
@@ -2549,7 +2548,7 @@ void Own::FUN_007a0e40(Strm* s)
 }
 }   // namespace f3m_007a0e40
 
-// @f3 0x007a4620 (community match, verified in this file)
+// @f3 0x007a4620
 #include <math.h>
 extern float DAT_00dbf408;
 extern float DAT_00dbf428;
@@ -2596,7 +2595,7 @@ void* __stdcall FUN_007a4620(int p1, int p2, int p3, FUN_006019c0* container)
 }
 }   // namespace f3m_007a4620
 
-// @f3 0x007ae5e0 (community match, verified in this file)
+// @f3 0x007ae5e0
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* count);
 
 struct PathPoint {
@@ -2862,7 +2861,7 @@ bool PathingTask::FUN_007ae5e0(int newMode)
     return true;
 }
 
-// @f3 0x007ad900 (community match, verified in this file)
+// @f3 0x007ad900
 namespace SaveD900 {
 struct Stream { void FUN_006e1830(const void*, unsigned int, int); void FUN_006e17e0(const void*, int); void BGSSaveGameBuffer_SaveFormID(int, int); void BGSSaveGameBuffer_SaveVariableSizedValue(unsigned int); };
 struct Scalar { int value; void FUN_007b7650(Stream*); };
@@ -3049,7 +3048,7 @@ unk214.FUN_007b75a0(s);
 }
 }
 
-// @f3 0x007a6f60 (community match, verified in this file)
+// @f3 0x007a6f60
 extern float DAT_00e05de4;
 extern float DAT_00dbf428;
 namespace f3m_007a6f60 {
@@ -3358,7 +3357,7 @@ bool __stdcall FUN_007a6f60(QA7* a, QB7* b)
 }
 }   // namespace f3m_007a6f60
 
-// @f3 0x007bcb40 (community match, verified in this file)
+// @f3 0x007bcb40
 namespace f3m_007bcb40 {
 namespace f3m_007bcb40 {
 struct Strm {
@@ -3477,7 +3476,7 @@ void Q::FUN_007bcb40(Strm* s)
 }
 }   // namespace f3m_007bcb40
 
-// @f3 0x007a0ce0 (community match, verified in this file)
+// @f3 0x007a0ce0
 namespace f3m_007a0ce0 {
 // 0x007a0ce0 -- member of the class the pack declares as f3m_007a0e40::Own
 
@@ -3674,7 +3673,7 @@ void OwnX::FUN_007a0ce0()
 }
 }   // namespace f3m_007a0ce0
 
-// @f3 0x007a8b50 (community match, verified in this file)
+// @f3 0x007a8b50
 #include <string.h>
 namespace f3m_007a8b50 {
 namespace batch14_08 {
@@ -3687,7 +3686,7 @@ struct Owner {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;Ta
 }
 }   // namespace f3m_007a8b50
 
-// @f3 0x007acab0 (community match, verified in this file)
+// @f3 0x007acab0
 namespace f3m_007acab0 {
 namespace n7acab0 {
 struct Stream { void FUN_006e0750(void* dst, int size); };
@@ -3728,7 +3727,7 @@ void Obj::FUN_007acab0(Stream* s)
 }
 }   // namespace f3m_007acab0
 
-// @f3 0x007b8900 (community match, verified in this file)
+// @f3 0x007b8900
 extern int DAT_00f70588;
 namespace f3m_007b8900 {
 namespace n7b8900 {
@@ -3759,7 +3758,7 @@ char __cdecl FUN_007b8900(void* obj, char dir)
 }
 }   // namespace f3m_007b8900
 
-// @f3 0x007a8360 (community match, verified in this file)
+// @f3 0x007a8360
 namespace f3m_007a8360 {
 namespace n7a8360 {
 struct Value { int a, b; };
@@ -3783,7 +3782,7 @@ void Obj::FUN_007a8360(int unused, int key)
 }
 }   // namespace f3m_007a8360
 
-// @f3 0x007a7290 (community match, verified in this file)
+// @f3 0x007a7290
 namespace f3m_007a7290 {
 namespace n7a7290 {
 struct Val { int a, b; };
@@ -3822,7 +3821,7 @@ void Map::FUN_007a7290(int key, Val val)
 }
 }   // namespace f3m_007a7290
 
-// @f3 0x007a66b0 (community match, verified in this file)
+// @f3 0x007a66b0
 extern char DAT_0108c904[];
 extern Allocator7b DAT_01090a78;
 namespace f3m_007a66b0 {
@@ -3841,7 +3840,7 @@ void FUN_007a66b0()
 }
 }   // namespace f3m_007a66b0
 
-// @f3 0x007a8ae0 (community match, verified in this file)
+// @f3 0x007a8ae0
 namespace n7a8ae0 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -3856,7 +3855,7 @@ void __stdcall FUN_007a8ae0(Obj7a8ae0* p)
     n7a8ae0::DAT_01090a78.FUN_0086ba60(p);
 }
 
-// @f3 0x007a6d20 (community match, verified in this file)
+// @f3 0x007a6d20
 namespace f3m_007a6d20 {
 struct Obj7a6d20 {
     char pad00[0x20];
@@ -3876,7 +3875,7 @@ void __stdcall FUN_007a6d20(Obj7a6d20* o, int unused)
 }
 }   // namespace f3m_007a6d20
 
-// @f3 0x007ad430 (community match, verified in this file)
+// @f3 0x007ad430
 namespace f3m_007ad430 {
 inline void* operator new(unsigned int, void* p) { return p; }
 struct Elem7ad430 { int unk00; float value; Elem7ad430() { value = 0.0f; } };
@@ -3887,7 +3886,7 @@ void __stdcall FUN_007ad430(Elem7ad430* p, unsigned int n)
 }
 }   // namespace f3m_007ad430
 
-// @f3 0x007bbcb0 (community match, verified in this file)
+// @f3 0x007bbcb0
 namespace f3m_007bbcb0 {
 struct Data7bbcb0 { char pad[0x98]; float f98, f9c; };
 struct Sub7bbcb0 { void FUN_0040dc20(float v); };
@@ -3917,7 +3916,7 @@ void Obj7bbcb0::FUN_007bbcb0()
 }
 }   // namespace f3m_007bbcb0
 
-// @f3 0x007a6cf0 (community match, verified in this file)
+// @f3 0x007a6cf0
 namespace f3m_007a6cf0 {
 struct Obj7a6cf0 {
     char pad00[0x20];
@@ -3933,7 +3932,7 @@ void __stdcall FUN_007a6cf0(Obj7a6cf0* o, int unused)
 }
 }   // namespace f3m_007a6cf0
 
-// @f3 0x007a2e20 (community match, verified in this file)
+// @f3 0x007a2e20
 extern float DAT_0108cba0;
 namespace f3m_007a2e20 {
 struct S7a2e20 { int a, b, c, d; };
@@ -3962,7 +3961,7 @@ void Obj7a2e20::FUN_007a2e20(const S7a2e20& s, float f, int n)
 }
 }   // namespace f3m_007a2e20
 
-// @f3 0x007a9440 (community match, verified in this file)
+// @f3 0x007a9440
 namespace n7a9440 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -3980,7 +3979,7 @@ void Arr7a9440::FUN_007a9440()
     n7a9440::DAT_01090a78.FUN_0086ba60(data);
 }
 
-// @f3 0x007a1540 (community match, verified in this file)
+// @f3 0x007a1540
 namespace f3m_007a1540 {
 struct Elem7a1540 { unsigned long v[7]; };
 class Array7a1540 {
@@ -4029,7 +4028,7 @@ void Array7a1540::FUN_007a1540(unsigned int count, bool shrink)
 }
 }   // namespace f3m_007a1540
 
-// @f3 0x007ace20 (community match, verified in this file)
+// @f3 0x007ace20
 extern float DAT_0108cba0;
 extern float DAT_00f5f754;
 namespace f3m_007ace20 {
@@ -4068,7 +4067,7 @@ void Obj7ace20::FUN_007ace20(int key)
 }
 }   // namespace f3m_007ace20
 
-// @f3 0x007a1cc0 (community match, verified in this file)
+// @f3 0x007a1cc0
 namespace f3m_007a1cc0 {
 namespace n7a1cc0 {
 struct Entry { void* item; char pad[0x64]; };
@@ -4126,7 +4125,7 @@ void Obj7a1cc0::FUN_007a1cc0(n7a1cc0::PtrArray* out)
 }
 }   // namespace f3m_007a1cc0
 
-// @f3 0x007aeab0 (community match, verified in this file)
+// @f3 0x007aeab0
 namespace f3m_007aeab0 {
 namespace task0753 {
 struct CombatTarget {
@@ -4211,7 +4210,7 @@ void __thiscall Array::FUN_007aeab0(unsigned int auiCount, bool abShrink)
 }
 }   // namespace f3m_007aeab0
 
-// @f3 0x007aa020 (community match, verified in this file)
+// @f3 0x007aa020
 namespace f3m_007aa020 {
 struct S007aa020
 {
@@ -4233,7 +4232,7 @@ void S007aa020::FUN_007aa020()
 }
 }   // namespace f3m_007aa020
 
-// @f3 0x007ab530 (community match, verified in this file)
+// @f3 0x007ab530
 namespace f3m_007ab530 {
 struct In_7ab530 { int FUN_00799990(); };
 struct O_7ab530 { int u0; In_7ab530* p; int FUN_007ab530(); };
@@ -4242,7 +4241,7 @@ struct O_7ab530 { int u0; In_7ab530* p; int FUN_007ab530(); };
 int O_7ab530::FUN_007ab530() { return p->FUN_00799990(); }
 }   // namespace f3m_007ab530
 
-// @f3 0x007ab540 (community match, verified in this file)
+// @f3 0x007ab540
 namespace f3m_007ab540 {
 struct In_7ab540 { int FUN_00799340(); };
 struct O_7ab540 { int u0; In_7ab540* p; int FUN_007ab540(); };
@@ -4250,7 +4249,7 @@ struct O_7ab540 { int u0; In_7ab540* p; int FUN_007ab540(); };
 int O_7ab540::FUN_007ab540() { return p->FUN_00799340(); }
 }   // namespace f3m_007ab540
 
-// @f3 0x007ab510 (community match, verified in this file)
+// @f3 0x007ab510
 namespace f3m_007ab510 {
 struct In_7ab510 { char pad[0xbc]; int v; };
 struct O_7ab510 { int u0; In_7ab510* p; int FUN_007ab510(); };
@@ -4258,7 +4257,7 @@ struct O_7ab510 { int u0; In_7ab510* p; int FUN_007ab510(); };
 int O_7ab510::FUN_007ab510() { return p->v; }
 }   // namespace f3m_007ab510
 
-// @f3 0x007ab520 (community match, verified in this file)
+// @f3 0x007ab520
 namespace f3m_007ab520 {
 struct In_7ab520 { char pad[0xc0]; int v; };
 struct O_7ab520 { int u0; In_7ab520* p; int CombatProcedure_GetTarget(); };
@@ -4266,7 +4265,7 @@ struct O_7ab520 { int u0; In_7ab520* p; int CombatProcedure_GetTarget(); };
 int O_7ab520::CombatProcedure_GetTarget() { return p->v; }
 }   // namespace f3m_007ab520
 
-// @f3 0x007ace80 (community match, verified in this file)
+// @f3 0x007ace80
 namespace n7ace80 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -4292,7 +4291,7 @@ void Obj7ace80::FUN_007ace80(void* item, int type)
     }
 }
 
-// @f3 0x007bcf90 (community match, verified in this file)
+// @f3 0x007bcf90
 namespace f3m_007bcf90 {
 namespace n7bcf90 {
 struct Entry { void* target; short s4; bool done; };
@@ -4326,7 +4325,7 @@ void Obj7bcf90::FUN_007bcf90(void* x)
 }
 }   // namespace f3m_007bcf90
 
-// @f3 0x007abd50 (community match, verified in this file)
+// @f3 0x007abd50
 namespace f3m_007abd50 {
 namespace task0786 {
 struct Vector { float x,y,z; };
@@ -4358,7 +4357,7 @@ FUN_007abd50::FUN_007abd50(const FUN_007abd50& other) : FUN_005fc430(other) {
 }
 }   // namespace f3m_007abd50
 
-// @f3 0x007a65e0 (community match, verified in this file)
+// @f3 0x007a65e0
 extern int DAT_00f6fe2c[];
 namespace f3m_007a65e0 {
 struct O_7a65e0 { int u0; int idx; int FUN_007a65e0(); };
@@ -4366,7 +4365,7 @@ struct O_7a65e0 { int u0; int idx; int FUN_007a65e0(); };
 int O_7a65e0::FUN_007a65e0() { return DAT_00f6fe2c[idx]; }
 }   // namespace f3m_007a65e0
 
-// @f3 0x007b8880 (community match, verified in this file)
+// @f3 0x007b8880
 extern int DAT_00f70588;
 extern int DAT_00f7058c;
 namespace f3m_007b8880 {
@@ -4405,7 +4404,7 @@ char __cdecl FUN_007b8880(unsigned int auiMask, char aiBit)
 }
 }   // namespace f3m_007b8880
 
-// @f3 0x007a7320 (community match, verified in this file)
+// @f3 0x007a7320
 namespace f3m_007a7320 {
 struct MapEntry0816
 {
@@ -4448,7 +4447,7 @@ void Map0816::FUN_007a7320(MapEntry0816*& cursor, unsigned int* key, unsigned __
 }
 }   // namespace f3m_007a7320
 
-// @f3 0x007b89d0 (community match, verified in this file)
+// @f3 0x007b89d0
 extern int DAT_00f70588, DAT_00f7058c;
 namespace f3m_007b89d0 {
 namespace Task0815 {
@@ -4477,7 +4476,7 @@ int FUN_007b89d0(int flags, char index)
 }
 }   // namespace f3m_007b89d0
 
-// @f3 0x007ad4b0 (community match, verified in this file)
+// @f3 0x007ad4b0
 namespace f3m_007ad4b0 {
 namespace task0825 {
 struct Entry;
@@ -4511,7 +4510,7 @@ void Array::FUN_007ad4b0(unsigned int newCapacity,unsigned int preserveCount) {
 }
 }   // namespace f3m_007ad4b0
 
-// @f3 0x007acb30 (community match, verified in this file)
+// @f3 0x007acb30
 namespace f3m_007acb30 {
 namespace task0828 {
 void* __cdecl FUN_00c01530(void*,const void*,unsigned int);
@@ -4543,7 +4542,7 @@ void FUN_007acb30_shell::FUN_007acb30(void* pDest, void const* pSource, unsigned
 }
 }   // namespace f3m_007acb30
 
-// @f3 0x007a6840 (community match, verified in this file)
+// @f3 0x007a6840
 namespace f3m_007a6840 {
 namespace n7a6840 {
 struct Target { void* FUN_0079fcd0(int kind); };
@@ -4559,7 +4558,7 @@ bool Obj7a6840::FUN_007a6840(n7a6840::Target* t)
 }
 }   // namespace f3m_007a6840
 
-// @f3 0x007adff0 (community match, verified in this file)
+// @f3 0x007adff0
 namespace f3m_007adff0 {
 namespace n7adff0 {
 struct Elem {
@@ -4617,7 +4616,7 @@ void Arr7adff0::FUN_007adff0(unsigned int n, bool shrink)
 }
 }   // namespace f3m_007adff0
 
-// @f3 0x007a1800 (community match, verified in this file)
+// @f3 0x007a1800
 namespace f3m_007a1800 {
 
 extern void (__stdcall *DAT_00e1a6a4)(void*);
@@ -4663,7 +4662,7 @@ FUN_007a1800_Obj* __thiscall FUN_007a1800_Obj::FUN_007a1800(unsigned char flags)
 }
 }   // namespace f3m_007a1800
 
-// @f3 0x007aeba0 (community match, verified in this file)
+// @f3 0x007aeba0
 namespace f3m_007aeba0 {
 namespace Task0839 {
 struct Triple {int a,b,c;};
@@ -4695,7 +4694,7 @@ void State::FUN_007aeba0(const State* source) {
 }
 }   // namespace f3m_007aeba0
 
-// @f3 0x007a1e40 (community match, verified in this file)
+// @f3 0x007a1e40
 namespace f3a1e40 {
 struct Actor;
 struct Detector { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; float unk18; };
@@ -4850,7 +4849,7 @@ bool Perception::FUN_007a1e40(TargetEntry* target)
     return false;
 }
 
-// @f3 0x007bc2e0 (community match, verified in this file)
+// @f3 0x007bc2e0
 namespace f3m_007bc2e0 {
 class Sub007bc2f0
 {
@@ -4914,7 +4913,7 @@ public:
 void *Sub007bc2f0::FUN_007bc2e0() { return unkC8; }
 }   // namespace f3m_007bc2e0
 
-// @f3 0x007bca40 (community match, verified in this file)
+// @f3 0x007bca40
 namespace f3m_007bca40 {
 namespace Cache299{struct Owner299;struct Manager299{void* TESObjectLIGH_GenDynamic(Owner299*,void*,int);};struct Link299{
 unsigned int unk00;
@@ -5119,7 +5118,7 @@ void Owner299::FUN_007bca40(){if(Get()){Manager299*manager=link->manager;if(mana
 }
 }   // namespace f3m_007bca40
 
-// @f3 0x007a9da0 (community match, verified in this file)
+// @f3 0x007a9da0
 namespace f3m_007a9da0 {
 namespace f3m_007a9da0 {
 struct Array {
@@ -5141,7 +5140,7 @@ bool Array::FUN_007a9da0(const unsigned int& v) {
 }
 }   // namespace f3m_007a9da0
 
-// @f3 0x007ab9e0 (community match, verified in this file)
+// @f3 0x007ab9e0
 namespace f3m_007ab9e0 {
 namespace f3m_007ab9e0 {
 struct Data { int a, b, c, d; };
@@ -5160,7 +5159,7 @@ void Owner::FUN_007ab9e0(Source* s) {
 }
 }   // namespace f3m_007ab9e0
 
-// @f3 0x007a9c70 (community match, verified in this file)
+// @f3 0x007a9c70
 namespace f3m_007a9c70 {
 namespace f3m_007a9c70 {
 
@@ -5184,7 +5183,7 @@ char __stdcall FUN_007a9c70(Outer* o) {
 }
 }   // namespace f3m_007a9c70
 
-// @f3 0x007aa030 (community match, verified in this file)
+// @f3 0x007aa030
 extern int DAT_00e1ab44;
 namespace f3m_007aa030 {
 extern void (__stdcall *DAT_00e1ab4c)(void*);
@@ -5192,7 +5191,7 @@ struct Buffer308{void*vtable;void*data;unsigned int capacity,length;void FUN_007
 void Buffer308::FUN_007aa030(){vtable=&DAT_00e1ab44;if(data){DAT_00e1ab4c(data);data=0;length=0;capacity=0;}}
 }   // namespace f3m_007aa030
 
-// @f3 0x007bbc50 (community match, verified in this file)
+// @f3 0x007bbc50
 namespace f3m_007bbc50 {
 struct Handle309{unsigned int unk00,unk04,unk08;bool BSSoundHandle_IsValid();void BSSoundHandle_Stop();void BSSoundHandle_Release();void Clear(){if(BSSoundHandle_IsValid()){BSSoundHandle_Stop();if(BSSoundHandle_IsValid())BSSoundHandle_Release();}}};struct Owner309{
 unsigned int unk00;
@@ -5241,7 +5240,7 @@ Handle309 first,second;void Explosion_StopSounds();};
 void Owner309::Explosion_StopSounds(){first.Clear();second.Clear();}
 }   // namespace f3m_007bbc50
 
-// @f3 0x007b5500 (community match, verified in this file)
+// @f3 0x007b5500
 namespace f3m_007b5500 {
 namespace Choose324{struct Status324{int FUN_007650b0();};struct Link324{
 unsigned int unk00;
@@ -5409,14 +5408,14 @@ void Owner324::FUN_007b5500(){if(!link->status->FUN_007650b0()){CombatState_Upda
 }
 }   // namespace f3m_007b5500
 
-// @f3 0x007ac6f0 (community match, verified in this file)
+// @f3 0x007ac6f0
 namespace f3m_007ac6f0 {
 struct Sub_7ac6f0 { int v; void FUN_0047fd30(); };
 struct O_7ac6f0 { char pad[0x1c]; Sub_7ac6f0 sub; void FUN_007ac6f0(); };
 void O_7ac6f0::FUN_007ac6f0() { sub.v = 0; sub.FUN_0047fd30(); }
 }   // namespace f3m_007ac6f0
 
-// @f3 0x007a7c60 (community match, verified in this file)
+// @f3 0x007a7c60
 namespace f3m_007a7c60 {
 namespace n7a7c60 {
 extern long (__stdcall* const FUN_00d9b064)(long volatile* p);
@@ -5450,7 +5449,7 @@ FUN_007a7c60::~FUN_007a7c60()
 }
 }   // namespace f3m_007a7c60
 
-// @f3 0x007abcd0 (community match, verified in this file)
+// @f3 0x007abcd0
 extern float FUN_00db38b8;
 namespace f3m_007abcd0 {
 
@@ -5472,7 +5471,7 @@ void C7abcd0::FUN_007abcd0(int unused1, unsigned char value)
 }
 }   // namespace f3m_007abcd0
 
-// @f3 0x007ab580 (community match, verified in this file)
+// @f3 0x007ab580
 namespace f3m_007ab580 {
 struct S00799390 { int M1(void* a); int M2(int v); };
 
@@ -5491,7 +5490,7 @@ int C7ab580::FUN_007ab580()
 }
 }   // namespace f3m_007ab580
 
-// @f3 0x007ac700 (community match, verified in this file)
+// @f3 0x007ac700
 namespace n7ac700 {
 struct Item { char x0; bool b1; };
 struct Sub { void FUN_0079c9a0(void* key, Item* it); };
@@ -5511,7 +5510,7 @@ void Obj7ac700::FUN_007ac700(n7ac700::Item* it)
         n7ac700::DAT_0108c988->sub->FUN_0079c9a0(key, it);
 }
 
-// @f3 0x007bc280 (community match, verified in this file)
+// @f3 0x007bc280
 namespace f3m_007bc280 {
 struct In_7bc280 { int u0, u4, u8; int sub; };
 struct O_7bc280 { char pad[0xd4]; In_7bc280* p; int* FUN_007bc280(); };
@@ -5519,7 +5518,7 @@ struct O_7bc280 { char pad[0xd4]; In_7bc280* p; int* FUN_007bc280(); };
 int* O_7bc280::FUN_007bc280() { if (p) return &p->sub; return 0; }
 }   // namespace f3m_007bc280
 
-// @f3 0x007b2040 (community match, verified in this file)
+// @f3 0x007b2040
 namespace f3m_007b2040 {
 namespace n7b2040 {
 struct Entry { char a; char done; };
@@ -5541,7 +5540,7 @@ void FUN_007b2040_t::FUN_007b2040() {
 }
 }   // namespace f3m_007b2040
 
-// @f3 0x007bdac0 (community match, verified in this file)
+// @f3 0x007bdac0
 namespace f3m_007bdac0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace Free331{
@@ -5551,7 +5550,7 @@ void Array331::FUN_007bdac0(){if(!(capacityFlags&0x80000000)){unsigned int capac
 }
 }   // namespace f3m_007bdac0
 
-// @f3 0x007a6690 (community match, verified in this file)
+// @f3 0x007a6690
 namespace f3m_007a6690 {
 namespace Init347{
 extern void* DAT_0108c904[4];void* __cdecl FUN_007a65f0(unsigned int);
@@ -5559,7 +5558,7 @@ void __cdecl FUN_007a6690(){for(unsigned int i=0;i<4;++i)DAT_0108c904[i]=FUN_007
 }
 }   // namespace f3m_007a6690
 
-// @f3 0x007a8320 (community match, verified in this file)
+// @f3 0x007a8320
 namespace f3m_007a8320 {
 struct O_7a8320 { int FUN_007a7680(int a, int b); int FUN_007a8320(int a, int b); };
 // pdb: CombatManager::NotifyCombatGroupAddedTarget | CombatManager.obj | fnv360_0822_debug, call_gap_sim, low
@@ -5567,13 +5566,13 @@ struct O_7a8320 { int FUN_007a7680(int a, int b); int FUN_007a8320(int a, int b)
 int O_7a8320::FUN_007a8320(int a, int b) { return FUN_007a7680(b, a); }
 }   // namespace f3m_007a8320
 
-// @f3 0x007a8340 (community match, verified in this file)
+// @f3 0x007a8340
 namespace f3m_007a8340 {
 struct O_7a8340 { int FUN_007a76f0(int a, int b); int FUN_007a8340(int a, int b); };
 int O_7a8340::FUN_007a8340(int a, int b) { return FUN_007a76f0(b, a); }
 }   // namespace f3m_007a8340
 
-// @f3 0x007ab5c0 (community match, verified in this file)
+// @f3 0x007ab5c0
 namespace f3m_007ab5c0 {
 struct Tgt_7ab5c0 { int u; };
 struct Sub_7ab5c0 { int u; };
@@ -5584,7 +5583,7 @@ struct O_7ab5c0 { int u0, u4; Sub_7ab5c0 sub; void FUN_007ab5c0(X_7ab5c0* x); };
 void O_7ab5c0::FUN_007ab5c0(X_7ab5c0* x) { x->FUN_006e0750(&sub, 4); }
 }   // namespace f3m_007ab5c0
 
-// @f3 0x007bc040 (community match, verified in this file)
+// @f3 0x007bc040
 namespace f3m_007bc040 {
 extern void (__cdecl* DAT_010f341c)(int a, void* b);
 struct O_7bc040 { void hkpFixedBufferCdPointCollector_addCdPoint(int a); };
@@ -5592,7 +5591,7 @@ struct O_7bc040 { void hkpFixedBufferCdPointCollector_addCdPoint(int a); };
 void O_7bc040::hkpFixedBufferCdPointCollector_addCdPoint(int a) { DAT_010f341c(a, this); }
 }   // namespace f3m_007bc040
 
-// @f3 0x007ad380 (community match, verified in this file)
+// @f3 0x007ad380
 namespace f3m_007ad380 {
 namespace n7ad380 {
 struct Stream {
@@ -5645,7 +5644,7 @@ void FUN_007ad380_t::FUN_007ad380(n7ad380::Stream* s) {
 }
 }   // namespace f3m_007ad380
 
-// @f3 0x007a45e0 (community match, verified in this file)
+// @f3 0x007a45e0
 namespace f3m_007a45e0 {
 namespace n7a45e0 {
 struct Actor { char pad[0xbc]; void* key; };
@@ -5669,7 +5668,7 @@ void FUN_007a45e0_t::FUN_007a45e0(n7a45e0::Actor* actor, n7a45e0::Event* ev) {
 }
 }   // namespace f3m_007a45e0
 
-// @f3 0x007a1ca0 (community match, verified in this file)
+// @f3 0x007a1ca0
 namespace f3m_007a1ca0 {
 struct Sub_7a1ca0 { int u; void FUN_007a1710(Sub_7a1ca0* o); };
 struct O_7a1ca0 { int u0, u4; Sub_7a1ca0 sub; void FUN_007a1ca0(O_7a1ca0* o); };
@@ -5678,7 +5677,7 @@ struct O_7a1ca0 { int u0, u4; Sub_7a1ca0 sub; void FUN_007a1ca0(O_7a1ca0* o); };
 void O_7a1ca0::FUN_007a1ca0(O_7a1ca0* o) { o->sub.FUN_007a1710(&sub); }
 }   // namespace f3m_007a1ca0
 
-// @f3 0x007a6820 (community match, verified in this file)
+// @f3 0x007a6820
 namespace f3m_007a6820 {
 struct T_007a6820 { int FUN_0079fcd0(int k); };
 struct O_007a6820 { char FUN_007a6820(T_007a6820* t); };
@@ -5687,7 +5686,7 @@ struct O_007a6820 { char FUN_007a6820(T_007a6820* t); };
 char O_007a6820::FUN_007a6820(T_007a6820* t) { return t->FUN_0079fcd0(2) != 0; }
 }   // namespace f3m_007a6820
 
-// @f3 0x007a6860 (community match, verified in this file)
+// @f3 0x007a6860
 namespace f3m_007a6860 {
 struct T_007a6860 { int FUN_0079fcd0(int k); };
 struct O_007a6860 { char FUN_007a6860(T_007a6860* t); };
@@ -5696,7 +5695,7 @@ struct O_007a6860 { char FUN_007a6860(T_007a6860* t); };
 char O_007a6860::FUN_007a6860(T_007a6860* t) { return t->FUN_0079fcd0(4) != 0; }
 }   // namespace f3m_007a6860
 
-// @f3 0x007a6bf0 (community match, verified in this file)
+// @f3 0x007a6bf0
 namespace f3m_007a6bf0 {
 namespace n7a6bf0 {
 struct Pair { int key; void* value; };
@@ -5733,7 +5732,7 @@ void __stdcall FUN_007a6bf0(n7a6bf0::Mgr* mgr, n7a6bf0::Cache* cache) {
 }
 }   // namespace f3m_007a6bf0
 
-// @f3 0x007aa0d0 (community match, verified in this file)
+// @f3 0x007aa0d0
 namespace f3m_007aa0d0 {
 namespace Cleanup357{
 extern int DAT_00e1ab80;extern void(__stdcall*DAT_00e1ab88)(void*);
@@ -5745,7 +5744,7 @@ Owner*Owner::FUN_007aa0d0(unsigned int flags){vtable=&DAT_00e1ab80;if(data){DAT_
 
 }   // namespace f3m_007aa0d0
 
-// @f3 0x007b7d20 (community match, verified in this file)
+// @f3 0x007b7d20
 namespace f3m_007b7d20 {
 namespace n7b7d20 {
 struct Vec3 { float x, y, z; };
@@ -5888,7 +5887,7 @@ n7b7d20::Vec3 __cdecl FUN_007b7d20(n7b7d20::Actor* actor) {
 }
 }   // namespace f3m_007b7d20
 
-// @f3 0x007a9d30 (community match, verified in this file)
+// @f3 0x007a9d30
 namespace f3m_007a9d30 {
 struct P_7a9d30 { int v; };
 struct O_7a9d30 { int u0; P_7a9d30* p; char pad[0x58]; int arr[8]; void FUN_007a9d30(int a, int b); };
@@ -5897,7 +5896,7 @@ struct O_7a9d30 { int u0; P_7a9d30* p; char pad[0x58]; int arr[8]; void FUN_007a
 void O_7a9d30::FUN_007a9d30(int a, int b) { arr[a] = b; p->v = a; }
 }   // namespace f3m_007a9d30
 
-// @f3 0x007ab5a0 (community match, verified in this file)
+// @f3 0x007ab5a0
 namespace f3m_007ab5a0 {
 struct Sub_7ab5a0 { int u; };
 struct X_7ab5a0 { void FUN_006e1830(Sub_7ab5a0* s, int n, int z); };
@@ -5907,7 +5906,7 @@ struct O_7ab5a0 { int u0, u4; Sub_7ab5a0 sub; void FUN_007ab5a0(X_7ab5a0* x); };
 void O_7ab5a0::FUN_007ab5a0(X_7ab5a0* x) { x->FUN_006e1830(&sub, 4, 0); }
 }   // namespace f3m_007ab5a0
 
-// @f3 0x007a9190 (community match, verified in this file)
+// @f3 0x007a9190
 namespace f3m_007a9190 {
 struct O_7a9190 { void FUN_007a73a0(int a); void FUN_007a8b50(); void FUN_007a9190(int x); };
 // pdb: CombatManager::Revert | CombatManager.obj | fnv360_0822_retail, call_gap, medium
@@ -5915,7 +5914,7 @@ struct O_7a9190 { void FUN_007a73a0(int a); void FUN_007a8b50(); void FUN_007a91
 void O_7a9190::FUN_007a9190(int x) { FUN_007a73a0(1); FUN_007a8b50(); }
 }   // namespace f3m_007a9190
 
-// @f3 0x007aba60 (community match, verified in this file)
+// @f3 0x007aba60
 namespace f3m_007aba60 {
 namespace task0871 {
 struct S12 { int a,b,c; }; struct S6 { short a,b,c; };
@@ -5957,7 +5956,7 @@ void Obj::FUN_007aba60(const Obj* p) {
 }
 }   // namespace f3m_007aba60
 
-// @f3 0x007a1940 (community match, verified in this file)
+// @f3 0x007a1940
 namespace f3m_007a1940 {
 namespace task0878 {
 struct FUN_007a1940_cls {
@@ -6000,7 +5999,7 @@ unsigned int FUN_007a1940_cls::FUN_007a1940() {
 }
 }   // namespace f3m_007a1940
 
-// @f3 0x007ae1c0 (community match, verified in this file)
+// @f3 0x007ae1c0
 namespace f3m_007ae1c0 {
 struct Array0881 {
     virtual void* Slot0();
@@ -6037,7 +6036,7 @@ unsigned int Array0881::FUN_007ae1c0()
 }
 }   // namespace f3m_007ae1c0
 
-// @f3 0x007a1650 (community match, verified in this file)
+// @f3 0x007a1650
 namespace f3m_007a1650 {
 struct FUN_007a1650_cls {
     virtual void* Slot0();
@@ -6079,7 +6078,7 @@ unsigned int FUN_007a1650_cls::FUN_007a1650() {
 
 }   // namespace f3m_007a1650
 
-// @f3 0x007ae220 (community match, verified in this file)
+// @f3 0x007ae220
 namespace f3m_007ae220 {
 struct Heap_7ae220 { void FUN_0086bae0(void* p, unsigned int n); };
 // pdb: BSSimpleArray<UnreachableLocation,1024>::_Reallocate | CombatState.obj | fnv360_0822_retail, vtable, medium
@@ -6087,7 +6086,7 @@ struct Heap_7ae220 { void FUN_0086bae0(void* p, unsigned int n); };
 void __stdcall FUN_007ae220(void* p, int n) { ((Heap_7ae220*)&DAT_01090a78)->FUN_0086bae0(p, n * 20); }
 }   // namespace f3m_007ae220
 
-// @f3 0x007a9d50 (community match, verified in this file)
+// @f3 0x007a9d50
 namespace f3m_007a9d50 {
 namespace task0906 {
 struct Node {int field00,field04,field08,field0c,field10; int m_14,m_18;};
@@ -6123,7 +6122,7 @@ Node* Queue::FUN_007a9d50()
 }
 }   // namespace f3m_007a9d50
 
-// @f3 0x007ae2a0 (community match, verified in this file)
+// @f3 0x007ae2a0
 namespace task0937 {
 struct Object;
 struct Table {void* slot00;void* slot04;void (__thiscall *Free)(Object*,void*);};
@@ -6141,7 +6140,7 @@ Object* Object::FUN_007ae2a0(unsigned char flags) {
 }
 }
 
-// @f3 0x007ae340 (community match, verified in this file)
+// @f3 0x007ae340
 extern void (__stdcall* DAT_00e1aedc)(void*);
 namespace task0935 {
 struct Memory { void FUN_0086ba60(void*); };
@@ -6166,7 +6165,7 @@ SsArr* __fastcall FUN_007ae340(SsArr* p,int,unsigned flags) {
 }
 }
 
-// @f3 0x007a1850 (community match, verified in this file)
+// @f3 0x007a1850
 extern void (__stdcall* DAT_00e1a670)(void*);
 namespace task0940 {
 struct Memory { void FUN_0086ba60(void*); };
@@ -6191,7 +6190,7 @@ SsArr* __fastcall FUN_007a1850(SsArr* p,int,unsigned flags) {
 }
 }
 
-// @f3 0x007ae2f0 (community match, verified in this file)
+// @f3 0x007ae2f0
 namespace task0936 {
 extern int DAT_00e1aec0;
 extern void (__stdcall *DAT_00e1aec8)(void*);
@@ -6211,7 +6210,7 @@ SsArr* __fastcall FUN_007ae2f0(SsArr* p, int, unsigned flags) {
 }
 }
 
-// @f3 0x007aa060 (community match, verified in this file)
+// @f3 0x007aa060
 namespace Task0938 {
 extern int DAT_00e1ab58;
 extern void (__stdcall *DAT_00e1ab60)(void*);
@@ -6232,7 +6231,7 @@ Array* __fastcall FUN_007aa060(Array* array,int,unsigned int flags) {
 }
 }
 
-// @f3 0x007a18a0 (community match, verified in this file)
+// @f3 0x007a18a0
 namespace f3m_007a18a0 {
 extern void (__stdcall *DAT_00e1a684)(void*);
 struct Array939 {
@@ -6256,7 +6255,7 @@ Array939* __fastcall FUN_007a18a0(Array939* p, int, unsigned int flags)
 }
 }   // namespace f3m_007a18a0
 
-// @f3 0x007a1760 (community match, verified in this file)
+// @f3 0x007a1760
 extern void (__stdcall* DAT_00e1a648)(void*);
 namespace task0946 {
 struct Memory { void FUN_0086ba60(void*); };
@@ -6281,7 +6280,7 @@ SsArr* __fastcall FUN_007a1760(SsArr* p,int,unsigned flags) {
 }
 }
 
-// @f3 0x007a17b0 (community match, verified in this file)
+// @f3 0x007a17b0
 namespace task0941 {
 extern int DAT_00e1a654;
 extern void (__stdcall *DAT_00e1a65c)(void*);
@@ -6301,7 +6300,7 @@ SsArr* __fastcall FUN_007a17b0(SsArr* p, int, unsigned flags) {
 }
 }
 
-// @f3 0x007b5d20 (community match, verified in this file)
+// @f3 0x007b5d20
 extern void* DAT_00e1afd8; extern void* DAT_00e1b018;
 namespace f3m_007b5d20 {
 namespace task0958 {
@@ -6313,7 +6312,7 @@ Map* Map::FUN_007b5d20(){table=&DAT_00e1afd8;capacity=37;count=0;entries=FUN_008
 }
 }   // namespace f3m_007b5d20
 
-// @f3 0x007ae3e0 (community match, verified in this file)
+// @f3 0x007ae3e0
 namespace f3m_007ae3e0 {
 extern void (__stdcall *DAT_00e1aeac)(void*);
 namespace task0934 {
@@ -6342,7 +6341,7 @@ SsArr0934* __fastcall FUN_007ae3e0(SsArr0934* object, int, unsigned int flags) {
 
 }   // namespace f3m_007ae3e0
 
-// @f3 0x007a13d0 (community match, verified in this file)
+// @f3 0x007a13d0
 namespace task1006 {
 struct Object;struct Table{void* slot0;void* slot4;void (__thiscall *Free)(Object*,void*);};
 extern Table DAT_00e1a640;
@@ -6350,7 +6349,7 @@ struct Object{Table* table;void* data;int size,capacity;void FUN_007a13d0();};
 void Object::FUN_007a13d0(){void* old=data;table=&DAT_00e1a640;if(old){DAT_00e1a640.Free(this,old);data=0;capacity=0;size=0;}}
 }
 
-// @f3 0x007adfc0 (community match, verified in this file)
+// @f3 0x007adfc0
 namespace task1015 {
 struct Object;struct Table{void* slot0;void* slot4;void (__thiscall *Free)(Object*,void*);};
 extern Table DAT_00e1aec0;
@@ -6358,7 +6357,7 @@ struct Object{Table* table;void* data;int size,capacity;void FUN_007adfc0();};
 void Object::FUN_007adfc0(){void* old=data;table=&DAT_00e1aec0;if(old){DAT_00e1aec0.Free(this,old);data=0;capacity=0;size=0;}}
 }
 
-// @f3 0x007a3a50 (community match, verified in this file)
+// @f3 0x007a3a50
 namespace f3m_007a3a50 {
 namespace n7a3a50 {
 struct Item { int a, b, c, d, e; };
@@ -6377,7 +6376,7 @@ unsigned int FUN_007a3a50_c::FUN_007a3a50(const n7a3a50::Item& item)
 }
 }   // namespace f3m_007a3a50
 
-// @f3 0x007a9cd0 (community match, verified in this file)
+// @f3 0x007a9cd0
 namespace f3m_007a9cd0 {
 namespace Task0971 {
 void* __cdecl FUN_00c00610(void*,int,unsigned int);
@@ -6396,7 +6395,7 @@ Blocks* Blocks::FUN_007a9cd0() {
 }
 }   // namespace f3m_007a9cd0
 
-// @f3 0x007a4aa0 (community match, verified in this file)
+// @f3 0x007a4aa0
 namespace f3m_007a4aa0 {
 namespace n7a4aa0 {
 struct Vec3 { float x, y, z; };
@@ -6702,7 +6701,7 @@ bool FUN_007a4aa0_c::FUN_007a4aa0(n7a4aa0::Ref* skip, n7a4aa0::VecArray* out)
 }
 }   // namespace f3m_007a4aa0
 
-// @f3 0x007ae240 (community match, verified in this file)
+// @f3 0x007ae240
 namespace task1026 {
 struct Object;struct Table{void* slot0;void* slot4;void (__thiscall *Free)(Object*,void*);};
 extern Table DAT_00e1aee8;
@@ -6710,7 +6709,7 @@ struct Object{Table* table;void* data;int size,capacity;void FUN_007ae240();};
 void Object::FUN_007ae240(){void* old=data;table=&DAT_00e1aee8;if(old){DAT_00e1aee8.Free(this,old);data=0;capacity=0;size=0;}}
 }
 
-// @f3 0x007aba20 (community match, verified in this file)
+// @f3 0x007aba20
 namespace f3m_007aba20 {
 struct Location991 { unsigned int x, y, z, world; };
 struct Ref991 { Location991 TESObjectREFR_GetWorldLocation(); };
@@ -6726,7 +6725,7 @@ void Holder991::FUN_007aba20()
 }
 }   // namespace f3m_007aba20
 
-// @f3 0x007a14c0 (community match, verified in this file)
+// @f3 0x007a14c0
 namespace f3m_007a14c0 {
 struct FUN_007a14c0 {
  virtual void Slot0();
@@ -6747,7 +6746,7 @@ struct FUN_007a14c0 {
 FUN_007a14c0::~FUN_007a14c0() { Clear(true); }
 }   // namespace f3m_007a14c0
 
-// @f3 0x007ab9a0 (community match, verified in this file)
+// @f3 0x007ab9a0
 namespace f3m_007ab9a0 {
 namespace Task0977 {
 struct Words {int a,b,c,d;};
@@ -6765,7 +6764,7 @@ void Object::FUN_007ab9a0(const Object* source){
 }
 }   // namespace f3m_007ab9a0
 
-// @f3 0x007a1620 (community match, verified in this file)
+// @f3 0x007a1620
 namespace f3m_007a1620 {
 extern void (__stdcall* DAT_00e1a670)(void*);
 namespace task1003 {
@@ -6785,7 +6784,7 @@ FUN_007a1620::~FUN_007a1620() {
 }
 }   // namespace f3m_007a1620
 
-// @f3 0x007a6e90 (community match, verified in this file)
+// @f3 0x007a6e90
 namespace n7a6e90 {
 extern const float FUN_00db99c8;
 struct Actor { bool FUN_0079e440(int kind, float dist); };
@@ -6817,7 +6816,7 @@ bool __stdcall FUN_007a6e90(n7a6e90::Actor* a, n7a6e90::Path* p)
     return p->FUN_007a6790() ? false : true;
 }
 
-// @f3 0x007a9f60 (community match, verified in this file)
+// @f3 0x007a9f60
 namespace f3m_007a9f60 {
 struct FUN_007a9f60 {
  virtual void Slot0();
@@ -6841,7 +6840,7 @@ FUN_007a9f60::~FUN_007a9f60() { Clear(true); }
 
 }   // namespace f3m_007a9f60
 
-// @f3 0x007a16b0 (community match, verified in this file)
+// @f3 0x007a16b0
 namespace f3m_007a16b0 {
 extern void (__stdcall* DAT_00e1a684)(void*);
 namespace task1008 {
@@ -6861,7 +6860,7 @@ FUN_007a16b0::~FUN_007a16b0() {
 }
 }   // namespace f3m_007a16b0
 
-// @f3 0x007a16e0 (community match, verified in this file)
+// @f3 0x007a16e0
 extern int DAT_00e1a6b0;
 namespace f3m_007a16e0 {
 namespace task1005 {
@@ -6871,7 +6870,7 @@ void Owner::FUN_007a16e0() {vtable=&DAT_00e1a6b0; if(data) {DAT_00e1a6b8(data); 
 }
 }   // namespace f3m_007a16e0
 
-// @f3 0x007aa320 (community match, verified in this file)
+// @f3 0x007aa320
 namespace n7aa320 {
 struct Heap { int FUN_0086bcb0(); };
 extern Heap DAT_01090a78;
@@ -6895,7 +6894,7 @@ FUN_007aa320::FUN_007aa320()
     c = 0;
 }
 
-// @f3 0x007a9ea0 (community match, verified in this file)
+// @f3 0x007a9ea0
 namespace f3m_007a9ea0 {
 extern void (__stdcall *DAT_00e1ab60)(void*);
 struct FUN_007a9ea0 {
@@ -6920,7 +6919,7 @@ FUN_007a9ea0::~FUN_007a9ea0()
 
 }   // namespace f3m_007a9ea0
 
-// @f3 0x007ae0c0 (community match, verified in this file)
+// @f3 0x007ae0c0
 namespace f3m_007ae0c0 {
 struct FUN_007ae0c0 {
  virtual void Slot0();
@@ -6945,7 +6944,7 @@ FUN_007ae0c0::~FUN_007ae0c0() { Clear(true); }
 
 }   // namespace f3m_007ae0c0
 
-// @f3 0x007bb0b0 (community match, verified in this file)
+// @f3 0x007bb0b0
 struct Desc_7bb0b0 { int unk00; char isBits; };
 extern Desc_7bb0b0 DAT_00f705b8[];
 struct FUN_007bb0b0_T {
@@ -6959,7 +6958,7 @@ bool FUN_007bb0b0_T::FUN_007bb0b0(int idx, int v) {
     return values[idx] == (unsigned int)v;
 }
 
-// @f3 0x007ae270 (community match, verified in this file)
+// @f3 0x007ae270
 namespace f3m_007ae270 {
 extern void (__stdcall* DAT_00e1aeac)(void*);
 namespace task1025 {
@@ -6981,7 +6980,7 @@ FUN_007ae270::~FUN_007ae270() {
 }
 }   // namespace f3m_007ae270
 
-// @f3 0x007adf90 (community match, verified in this file)
+// @f3 0x007adf90
 namespace f3m_007adf90 {
 extern void (__stdcall *DAT_00e1ae98)(void*);
 struct FUN_007adf90 {
@@ -7005,7 +7004,7 @@ FUN_007adf90::~FUN_007adf90()
 
 }   // namespace f3m_007adf90
 
-// @f3 0x007ac790 (community match, verified in this file)
+// @f3 0x007ac790
 namespace f3m_007ac790 {
 namespace task1038 {
 struct Cover;
@@ -7024,7 +7023,7 @@ bool Object::FUN_007ac790(Cover* p) {
 }
 }   // namespace f3m_007ac790
 
-// @f3 0x007a1510 (community match, verified in this file)
+// @f3 0x007a1510
 namespace Task1002 {
 struct Array;
 struct Table {void* slot0;void* allocate;void (__thiscall *free)(Array*,void*);};
@@ -7039,7 +7038,7 @@ void Array::FUN_007a1510(){
 }
 }
 
-// @f3 0x007a14f0 (community match, verified in this file)
+// @f3 0x007a14f0
 namespace f3m_007a14f0 {
 struct Heap_7a14f0 { void* FUN_0086b930(unsigned int n); };
 // pdb: BSSimpleArray<CombatSearchLocation,1024>::_Allocate | CombatGroup.obj | fnv360_0822_retail, vtable, medium
@@ -7047,7 +7046,7 @@ struct Heap_7a14f0 { void* FUN_0086b930(unsigned int n); };
 void* __stdcall FUN_007a14f0(int n) { return ((Heap_7a14f0*)&DAT_01090a78)->FUN_0086b930(n * 28); }
 }   // namespace f3m_007a14f0
 
-// @f3 0x007b8840 (community match, verified in this file)
+// @f3 0x007b8840
 namespace f3m_007b8840 {
 struct Rec_7b8840 { char pad[0xf4]; unsigned char b; };
 struct X_7b8840 { Rec_7b8840* FUN_006f6c90(); };
@@ -7056,7 +7055,7 @@ struct X_7b8840 { Rec_7b8840* FUN_006f6c90(); };
 char __cdecl FUN_007b8840(X_7b8840* x) { Rec_7b8840* r = x->FUN_006f6c90(); if (r && (unsigned char)(r->b - 3) <= 9) return 1; return 0; }
 }   // namespace f3m_007b8840
 
-// @f3 0x007b8860 (community match, verified in this file)
+// @f3 0x007b8860
 namespace f3m_007b8860 {
 struct A_7b8860 { char FUN_004eb8f0(); };
 struct B_7b8860 { char FUN_004c0da0(); };
@@ -7065,7 +7064,7 @@ struct B_7b8860 { char FUN_004c0da0(); };
 char __cdecl FUN_007b8860(A_7b8860* a, B_7b8860* b) { if (a->FUN_004eb8f0()) return 1; return b->FUN_004c0da0() != 0; }
 }   // namespace f3m_007b8860
 
-// @f3 0x007a9d10 (community match, verified in this file)
+// @f3 0x007a9d10
 namespace f3m_007a9d10 {
 struct P_7a9d10 { int v; };
 struct O_7a9d10 { int u0; P_7a9d10* p; int arr[2]; char pad[0xa8]; float farr[4]; void FUN_007a9d10(int a, int b, float f); };
@@ -7074,7 +7073,7 @@ struct O_7a9d10 { int u0; P_7a9d10* p; int arr[2]; char pad[0xa8]; float farr[4]
 void O_7a9d10::FUN_007a9d10(int a, int b, float f) { farr[a] = f; arr[a] = b; p->v = a; }
 }   // namespace f3m_007a9d10
 
-// @f3 0x007ac860 (community match, verified in this file)
+// @f3 0x007ac860
 namespace f3m_007ac860 {
 struct S86ba60
 {
@@ -7097,7 +7096,7 @@ void Owner4ac860::FUN_007ac860()
 }
 }   // namespace f3m_007ac860
 
-// @f3 0x007a9420 (community match, verified in this file)
+// @f3 0x007a9420
 namespace f3m_007a9420 {
 struct Init1080 {
     int value00, value04, value08, value0c, value10, value14;
@@ -7117,7 +7116,7 @@ Init1080* Init1080::FUN_007a9420(int arg)
 }
 }   // namespace f3m_007a9420
 
-// @f3 0x007ac7c0 (community match, verified in this file)
+// @f3 0x007ac7c0
 namespace f3m_007ac7c0 {
 struct Heap_7ac7c0 { void FUN_0086ba60(void* p); };
 struct O_7ac7c0 { char pad[0x184]; void* p; void FUN_007ac7c0(); };
@@ -7125,7 +7124,7 @@ struct O_7ac7c0 { char pad[0x184]; void* p; void FUN_007ac7c0(); };
 void O_7ac7c0::FUN_007ac7c0() { ((Heap_7ac7c0*)&DAT_01090a78)->FUN_0086ba60(p); p = 0; }
 }   // namespace f3m_007ac7c0
 
-// @f3 0x007b5b30 (community match, verified in this file)
+// @f3 0x007b5b30
 namespace f3m_007b5b30 {
 namespace Task1071 {
 struct Actor;struct Targets;
@@ -7143,7 +7142,7 @@ Targets* Map::FUN_007b5b30(Actor* actor){
 }
 }   // namespace f3m_007b5b30
 
-// @f3 0x007ad0a0 (community match, verified in this file)
+// @f3 0x007ad0a0
 namespace f3m_007ad0a0 {
 struct Heap_7ad0a0 { void FUN_0086ba60(void* p); };
 struct O_7ad0a0 { char pad[0x184]; void* p; void FUN_007ad0a0(void* np); };
@@ -7152,7 +7151,7 @@ struct O_7ad0a0 { char pad[0x184]; void* p; void FUN_007ad0a0(void* np); };
 void O_7ad0a0::FUN_007ad0a0(void* np) { ((Heap_7ad0a0*)&DAT_01090a78)->FUN_0086ba60(p); p = np; }
 }   // namespace f3m_007ad0a0
 
-// @f3 0x007ab940 (community match, verified in this file)
+// @f3 0x007ab940
 namespace f3m_007ab940 {
 struct V3_7ab940 { int x, y, z; };
 struct O_7ab940 { V3_7ab940 v; int ac; int a10; void FUN_007ab940(const V3_7ab940* p, int w); };
@@ -7160,7 +7159,7 @@ struct O_7ab940 { V3_7ab940 v; int ac; int a10; void FUN_007ab940(const V3_7ab94
 void O_7ab940::FUN_007ab940(const V3_7ab940* p, int w) { v = *p; ac = w; a10 = 0; }
 }   // namespace f3m_007ab940
 
-// @f3 0x007b0d40 (community match, verified in this file)
+// @f3 0x007b0d40
 namespace f3m_007b0d40 {
 namespace n7b0d40 {
 struct Vec3 { float x, y, z; };
@@ -7181,7 +7180,7 @@ void Obj7b0d40::FUN_007b0d40(const n7b0d40::Vec3& pos, int arg, int a, int b)
 }
 }   // namespace f3m_007b0d40
 
-// @f3 0x007a6e00 (community match, verified in this file)
+// @f3 0x007a6e00
 extern float flt_00e1a9ac;
 namespace f3m_007a6e00 {
 namespace n7a6e00 {
@@ -7219,7 +7218,7 @@ bool __stdcall FUN_007a6e00(n7a6e00::Obj* o)
 }
 }   // namespace f3m_007a6e00
 
-// @f3 0x007af5b0 (community match, verified in this file)
+// @f3 0x007af5b0
 namespace n7af5b0 {
 struct Vec3 { float x, y, z; };
 struct Loc { int cell; Vec3 pos; };
@@ -7263,7 +7262,7 @@ void C7af5b0::FUN_007af5b0()
     FUN_007aec10();
 }
 
-// @f3 0x007ac760 (community match, verified in this file)
+// @f3 0x007ac760
 namespace f3m_007ac760 {
 struct Rec_7ac760 { char b0, b1; };
 struct Mgr_7ac760 { int FUN_0079c690(int a, Rec_7ac760* r); };
@@ -7273,7 +7272,7 @@ struct O_7ac760 { char pad[0x1bc]; int v; void FUN_007ac760(Rec_7ac760* r); };
 void O_7ac760::FUN_007ac760(Rec_7ac760* r) { if (r && r->b1) ((Mgr_7ac760*)DAT_0108c988->unk18)->FUN_0079c690(v, r); }
 }   // namespace f3m_007ac760
 
-// @f3 0x007a80d0 (community match, verified in this file)
+// @f3 0x007a80d0
 namespace Task1146 {
 struct Heap { void* FUN_0086b930(unsigned int); void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -7297,7 +7296,7 @@ Controller* Manager::FUN_007a80d0(void* arg1,void* arg2) {
 }
 }
 
-// @f3 0x007a82b0 (community match, verified in this file)
+// @f3 0x007a82b0
 namespace f3m_007a82b0 {
 namespace n7a82b0 {
 struct Entry { void* item; char p04[0x64]; };
@@ -7580,7 +7579,7 @@ bool C7a82b0::FUN_007a82b0(int a, n7a82b0::Actor* actor)
 }
 }   // namespace f3m_007a82b0
 
-// @f3 0x007bb0f0 (community match, verified in this file)
+// @f3 0x007bb0f0
 extern char DAT_00f705bc[];
 namespace f3m_007bb0f0 {
 struct O_7bb0f0 { int bits[1]; void FUN_007bb0f0(int idx, int bit); };
@@ -7589,7 +7588,7 @@ struct O_7bb0f0 { int bits[1]; void FUN_007bb0f0(int idx, int bit); };
 void O_7bb0f0::FUN_007bb0f0(int idx, int bit) { if (DAT_00f705bc[idx * 8]) bits[idx] |= 1 << bit; else bits[idx] = bit; }
 }   // namespace f3m_007bb0f0
 
-// @f3 0x007aa200 (community match, verified in this file)
+// @f3 0x007aa200
 namespace f3m_007aa200 {
 namespace scrap_array_default_ctor {
 struct CombatPlanNode;struct CombatPlanLink;template<class N,class L> struct AStarNode;
@@ -7609,7 +7608,7 @@ template<> FUN_007aa200<AStarNode<CombatPlanNode*,CombatPlanLink*>*,1024>::FUN_0
 
 }   // namespace f3m_007aa200
 
-// @f3 0x007aa390 (community match, verified in this file)
+// @f3 0x007aa390
 namespace f3m_007aa390 {
 namespace scrap_array_default_ctor {
 struct CombatPlanNode;struct CombatPlanLink;template<class N,class L> struct AStarNode;
@@ -7631,7 +7630,7 @@ template<> FUN_007aa390<CombatPlanLink*,1024>::FUN_007aa390() { allocator=DAT_01
 
 }   // namespace f3m_007aa390
 
-// @f3 0x007b9130 (community match, verified in this file)
+// @f3 0x007b9130
 namespace n7b9130 {
 extern float DAT_0108cba8;
 struct Obj {
@@ -7663,7 +7662,7 @@ float __cdecl FUN_007b9130(n7b9130::Obj* o, float v)
     return v * v / d;
 }
 
-// @f3 0x007a9ed0 (community match, verified in this file)
+// @f3 0x007a9ed0
 namespace f3m_007a9ed0 {
 namespace task7a9ed0 {
 struct Base { void* data; int unk08,unk0c; virtual void Slot0(); virtual void Slot1(); virtual void Release(void*); ~Base(); void Clear() {if(data){Release(data);data=0;unk0c=0;unk08=0;}} };
@@ -7674,7 +7673,7 @@ FUN_007a9ed0::~FUN_007a9ed0(){Clear();}
 }
 }   // namespace f3m_007a9ed0
 
-// @f3 0x007a3d70 (community match, verified in this file)
+// @f3 0x007a3d70
 namespace f3m_007a3d70 {
 namespace n7a3d70 {
 struct Form { char p00[0xc]; unsigned int refID; };
@@ -7707,7 +7706,7 @@ bool C7a3d70::FUN_007a3d70(n7a3d70::Form* f)
 }
 }   // namespace f3m_007a3d70
 
-// @f3 0x007ac730 (community match, verified in this file)
+// @f3 0x007ac730
 namespace f3m_007ac730 {
 struct Rec_7ac730 { char b0, b1; };
 struct Mgr_7ac730 { char FUN_0079ca80(int a, Rec_7ac730* r); };
@@ -7719,7 +7718,7 @@ struct O_7ac730 { char pad[0x1bc]; int v; char FUN_007ac730(Rec_7ac730* r); };
 char O_7ac730::FUN_007ac730(Rec_7ac730* r) { if (r && r->b1 == 0) { Mgr_7ac730* m = (Mgr_7ac730*)DAT_0108c988->unk18; int val = v; return m->FUN_0079ca80(val, r); } return 1; }
 }   // namespace f3m_007ac730
 
-// @f3 0x007a7560 (community match, verified in this file)
+// @f3 0x007a7560
 namespace f3m_007a7560 {
 struct It_7a7560 { int u0; int key; };
 struct O_7a7560 { int u0; It_7a7560** arr; char pad[2]; unsigned short n; It_7a7560* FUN_007a7560(int x); };
@@ -7728,7 +7727,7 @@ struct O_7a7560 { int u0; It_7a7560** arr; char pad[2]; unsigned short n; It_7a7
 It_7a7560* O_7a7560::FUN_007a7560(int x) { for (unsigned int i = 0; i < n; ++i) { It_7a7560* p = arr[i]; if (p && p->key == x) return p; } return 0; }
 }   // namespace f3m_007a7560
 
-// @f3 0x007ac8e0 (community match, verified in this file)
+// @f3 0x007ac8e0
 extern double DAT_00e012a0;
 namespace f3m_007ac8e0 {
 namespace task7ac8e0 {
@@ -7739,7 +7738,7 @@ float Owner::FUN_007ac8e0() { bool flag=FUN_007ac880(); if(flag) return unkbc->u
 }
 }   // namespace f3m_007ac8e0
 
-// @f3 0x007a1710 (community match, verified in this file)
+// @f3 0x007a1710
 namespace f3m_007a1710 {
 namespace task7a1710 {
 struct Item { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; };
@@ -7750,7 +7749,7 @@ void Array::FUN_007a1710(Array* dst) {dst->FUN_007a1400(count,1); for(unsigned i
 }
 }   // namespace f3m_007a1710
 
-// @f3 0x007a5120 (community match, verified in this file)
+// @f3 0x007a5120
 extern const char DAT_00e1a720[];
 namespace f3m_007a5120 {
 // FUN_007a5120 - 0x007a5120
@@ -7921,7 +7920,7 @@ bool CombatGroup::FUN_007a5120(CombatActor* actor)
 }
 }   // namespace f3m_007a5120
 
-// @f3 0x007b0e00 (community match, verified in this file)
+// @f3 0x007b0e00
 namespace f3m_007b0e00 {
 extern "C" void _ReadWriteBarrier(void);
 
@@ -8116,7 +8115,7 @@ void TargetB00::FUN_007b0e00(unsigned char flag)
 }
 }   // namespace f3m_007b0e00
 
-// @f3 0x007b5e20 (community match, verified in this file)
+// @f3 0x007b5e20
 extern unsigned int GU7b;
 namespace f3m_007b5e20 {
 struct Key7b;
@@ -8159,7 +8158,7 @@ void Map7b::FUN_007b5e20(Key7b* key)
 }
 }   // namespace f3m_007b5e20
 
-// @f3 0x007a0910 (community match, verified in this file)
+// @f3 0x007a0910
 namespace f3m_007a0910 {
 struct Elem389;
 struct Inner389;
@@ -8618,7 +8617,7 @@ float Owner389b::FUN_007a0910(Checker389* p)
 }
 }   // namespace f3m_007a0910
 
-// @f3 0x007a9480 (community match, verified in this file)
+// @f3 0x007a9480
 namespace f3m_007a9480 {
 struct Elem7a {
     void* p;
@@ -8643,7 +8642,7 @@ void __thiscall FUN_007a9480_cls::FUN_007a9480(unsigned int value)
 }
 }   // namespace f3m_007a9480
 
-// @f3 0x007a2de0 (community match, verified in this file)
+// @f3 0x007a2de0
 namespace f3m_007a2de0 {
 struct Obj7A2DE0
 {
@@ -8694,7 +8693,7 @@ void C7A2DE0::FUN_007a2de0(Obj7A2DE0* arg1, int arg2)
 }
 }   // namespace f3m_007a2de0
 
-// @f3 0x007b1490 (community match, verified in this file)
+// @f3 0x007b1490
 #include <string.h>
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
@@ -8974,7 +8973,7 @@ DtOwner::~DtOwner()
     }
 }
 
-// @f3 0x007bf770 (community match, verified in this file)
+// @f3 0x007bf770
 namespace f3m_007bf770 {
 
 
@@ -10108,7 +10107,7 @@ void Projectile7::FUN_007bf770()
 }
 }   // namespace f3m_007bf770
 
-// @f3 0x007b5530 (community match, verified in this file)
+// @f3 0x007b5530
 namespace f3m_007b5530 {
 // Placement-cache construction, with per-mode placement providers.
 struct Vec3 { float x,y,z; };
@@ -10648,7 +10647,7 @@ failure:
 }
 }   // namespace f3m_007b5530
 
-// @f3 0x007a18f0 (community match, verified in this file)
+// @f3 0x007a18f0
 namespace n7a18f0 {
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* memory); };
 extern Heap DAT_01090a78;
@@ -10672,7 +10671,7 @@ FUN_007a18f0::~FUN_007a18f0()
 }
 }
 
-// @f3 0x007ae390 (community match, verified in this file)
+// @f3 0x007ae390
 namespace f3m_007ae390 {
 struct Heap7ae390 { void FUN_0086ba60(void*); };
 extern Heap7ae390 DAT_01090a78;
@@ -10692,7 +10691,7 @@ FUN_007ae390::~FUN_007ae390() {
 }
 }
 
-// @f3 0x007aa140 (community match, verified in this file)
+// @f3 0x007aa140
 namespace n7aa140 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -10718,14 +10717,14 @@ FUN_007aa140::~FUN_007aa140()
 }
 void* Make7aa140() { return new FUN_007aa140; }
 
-// @f3 0x007ab970 (community match, verified in this file)
+// @f3 0x007ab970
 namespace f3m_007ab970 {
 extern float DAT_0108cba0; extern float DAT_00f5f6a0;
 struct O_007ab970 { char pad[0x90]; float t; int FUN_007ab970(); };
 int O_007ab970::FUN_007ab970() { float d = DAT_0108cba0 - t; return d < DAT_00f5f6a0; }
 }   // namespace f3m_007ab970
 
-// @f3 0x007bbe10 (community match, verified in this file)
+// @f3 0x007bbe10
 namespace f3m_007bbe10 {
 class TESObjectREFR:public TESForm {};
 namespace task1271 {
@@ -10998,7 +10997,7 @@ void Explosion::FUN_007bbe10(void* apBuffer)
 }
 }   // namespace f3m_007bbe10
 
-// @f3 0x007a9e50 (community match, verified in this file)
+// @f3 0x007a9e50
 extern char DAT_00dc4dc0;
 namespace f3m_007a9e50 {
 struct Heap_7a9e50 { void FUN_0086ba60(void* p); };
@@ -11017,7 +11016,7 @@ void O_7a9e50::FUN_007a9e50() {
 }
 }   // namespace f3m_007a9e50
 
-// @f3 0x007aeb50 (community match, verified in this file)
+// @f3 0x007aeb50
 namespace f3m_007aeb50 {
 struct El_7aeb50 { char b[0x54]; void FUN_00601fa0(const El_7aeb50* src); };
 struct Arr_7aeb50 { int u0; char* data; unsigned int count; void FUN_007aeab0(unsigned int n, int z); void FUN_007aeb50(Arr_7aeb50* dst); };
@@ -11036,7 +11035,7 @@ void Arr_7aeb50::FUN_007aeb50(Arr_7aeb50* dst) {
 }
 }   // namespace f3m_007aeb50
 
-// @f3 0x007a7cf0 (community match, verified in this file)
+// @f3 0x007a7cf0
 namespace f3m_007a7cf0 {
 struct Elem_7a7cf0 {
     virtual void t000();
@@ -11331,7 +11330,7 @@ void FUN_7a7cf0::CombatManager_UpdateCombatants() {
 }
 }   // namespace f3m_007a7cf0
 
-// @f3 0x007bb8c0 (community match, verified in this file)
+// @f3 0x007bb8c0
 namespace f3m_007bb8c0 {
 struct Heap_7bb8c0 { void FUN_0086ba60(void* p); };
 struct It_7bb8c0 { int key; };
@@ -11357,7 +11356,7 @@ void Node_7bb8c0::FUN_007bb8c0(int key) {
 }
 }   // namespace f3m_007bb8c0
 
-// @f3 0x007bca90 (community match, verified in this file)
+// @f3 0x007bca90
 namespace f3m_007bca90 {
 struct Thing7bca90 {
     int i00, i04, i08, i0c, i10, i14, i18, i1c;
@@ -11410,7 +11409,7 @@ void Owner7bca90::FUN_007bca90()
 }
 }   // namespace f3m_007bca90
 
-// @f3 0x007bb870 (community match, verified in this file)
+// @f3 0x007bb870
 namespace f3m_007bb870 {
 namespace f3m_007bb870 {
 struct Pair_007bb870 {
@@ -11438,7 +11437,7 @@ void Cls_007bb870::FUN_007bb870(int a, int b)
 }
 }   // namespace f3m_007bb870
 
-// @f3 0x007ac960 (community match, verified in this file)
+// @f3 0x007ac960
 extern float DAT_00f5f73c;
 namespace f3m_007ac960 {
 namespace f3m_007ac960 {
@@ -11458,7 +11457,7 @@ float O::FUN_007ac960() {
 }
 }   // namespace f3m_007ac960
 
-// @f3 0x007abc90 (community match, verified in this file)
+// @f3 0x007abc90
 namespace f3m_007abc90 {
 namespace timec90 {extern float DAT_0108cba0;extern double DAT_00db7268;union FloatBits {float value;unsigned bits;};struct Timer {
 int unk00;
@@ -11505,7 +11504,7 @@ void Timer::FUN_007abc90(int){FloatBits t;t.value=DAT_0108cba0;unk94=t.bits;if(u
 }
 }   // namespace f3m_007abc90
 
-// @f3 0x007ac920 (community match, verified in this file)
+// @f3 0x007ac920
 extern float DAT_00f5f73c;
 namespace f3m_007ac920 {
 struct BlendData { unsigned char unk00,flag; unsigned short unk02; int unk04,unk08,unk0C,unk10,unk14; float low,high; };
@@ -11514,7 +11513,7 @@ struct BlendOwner { int unk00; int unk04; int unk08; int unk0C; int unk10; int u
 float BlendOwner::FUN_007ac920() { if(data->flag) return data->high+DAT_00f5f73c; return (data->high-data->low)*0.75+data->low; }
 }   // namespace f3m_007ac920
 
-// @f3 0x007a0bf0 (community match, verified in this file)
+// @f3 0x007a0bf0
 namespace f3m_007a0bf0 {
 struct Q7aItem { int unk00; int unk04; unsigned flags; bool FUN_007995e0(); bool Active() { return (flags >> 3) & 1; } };
 struct Q7aRef;
@@ -11872,7 +11871,7 @@ unsigned active; unsigned yes; unsigned no; void FUN_007a0bf0(); };
 void Q7aOwner::FUN_007a0bf0() { unsigned n=count; active=0; yes=0; no=0; for(unsigned i=0;i<n;++i) { Q7aRef* r=records[i].ref; Q7aItem* p=r->table->get(r); if(p) { if(p->Active()) ++active; if(p->FUN_007995e0()) ++yes; else ++no; } } }
 }   // namespace f3m_007a0bf0
 
-// @f3 0x007b8030 (community match, verified in this file)
+// @f3 0x007b8030
 namespace f3m_007b8030 {
 namespace vector030 {struct Vec {float x;float y;float z;};struct Object {
 int unk00;
@@ -11890,7 +11889,7 @@ int unk28;
 Vec position;};float __cdecl FUN_007b7eb0(Object*,int,int);Vec __cdecl CombatUtilities_GetTargetFiringLocation(Object* obj,int arg){Vec result=obj->position;result.z+=FUN_007b7eb0(obj,arg,0);return result;}}
 }   // namespace f3m_007b8030
 
-// @f3 0x007baf20 (community match, verified in this file)
+// @f3 0x007baf20
 namespace f3m_007baf20 {
 namespace workerB7baf20 {
 struct Vec {float x,y,z;};
@@ -11903,7 +11902,7 @@ bool __cdecl FUN_007baf20(void* mode,Object* object,void* third,Vec* direction,i
 }
 }   // namespace f3m_007baf20
 
-// @f3 0x007a1d60 (community match, verified in this file)
+// @f3 0x007a1d60
 namespace f3m_007a1d60 {
 namespace record_form_membership {
 struct Form {unsigned int unk00,unk04,unk08,formId;};
@@ -11918,7 +11917,7 @@ unsigned char Owner::FUN_007a1d60(Form* target){return Find(target)!=0;}
 }
 }   // namespace f3m_007a1d60
 
-// @f3 0x007ad810 (community match, verified in this file)
+// @f3 0x007ad810
 namespace f3m_007ad810 {
 extern const float FUN_00e02248;
 extern float DAT_0108cba0;
@@ -11976,7 +11975,7 @@ bool Cls_d810::CombatState_IsLocationUnreachable(const Point_d810* pos, float ra
 }
 }   // namespace f3m_007ad810
 
-// @f3 0x007bbb40 (community match, verified in this file)
+// @f3 0x007bbb40
 extern const float FUN_00f61f68;
 namespace f3m_007bbb40 {
 namespace workerA7bbb {
@@ -12002,7 +12001,7 @@ void Owner::FUN_007bbb40(Obj*obj,float t) {
 }
 }   // namespace f3m_007bbb40
 
-// @f3 0x007bb250 (community match, verified in this file)
+// @f3 0x007bb250
 namespace f3m_007bb250 {
 namespace w7bb250 {
 struct Entry { const char* name; int unk04; }; extern Entry DAT_00f705b8[]; extern char DAT_00db3dd8[];
@@ -12017,7 +12016,7 @@ int Owner::FUN_007bb250(char* output,unsigned size,int value) {
 }
 }   // namespace f3m_007bb250
 
-// @f3 0x007acdf0 (community match, verified in this file)
+// @f3 0x007acdf0
 namespace f3m_007acdf0 {
 struct Q7acdEntry {void* value;}; struct Q7acdSub {void FUN_00799260();}; struct Q7acdOwner {
 int unk000;
@@ -12138,7 +12137,7 @@ void FUN_007accf0(void*,int); void FUN_007acdf0(void*); };
 void Q7acdOwner::FUN_007acdf0(void* p) { if(entry && entry->value==p) sub->FUN_00799260(); FUN_007accf0(p,1); }
 }   // namespace f3m_007acdf0
 
-// @f3 0x007a66d0 (community match, verified in this file)
+// @f3 0x007a66d0
 namespace f3m_007a66d0 {
 extern "C" void __cdecl FUN_00c007fc(char*, unsigned int, const char*);
 extern "C" int __cdecl FUN_00c048fb(int);
@@ -12158,7 +12157,7 @@ int FUN_007a66d0(const char* input) {
 }
 }   // namespace f3m_007a66d0
 
-// @f3 0x007ba000 (community match, verified in this file)
+// @f3 0x007ba000
 namespace f3m_007ba000 {
 struct Componenta000 {float FUN_006f9ec0();};
 struct Ownera000 {int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; int unk24; int unk28; int unk2c; int unk30; int unk34; int unk38; int unk3c; int unk40; int unk44; int unk48; int unk4c; int unk50; int unk54; int unk58; int unk5c; int unk60; int unk64; int unk68; int unk6c; int unk70; int unk74; int unk78; int unk7c; int unk80; int unk84; int unk88; int unk8c; int unk90; int unk94; int unk98; int unk9c; int unka0; int unka4; int unka8; int unkac; int unkb0; int unkb4; int unkb8; Componenta000* component;};
@@ -12168,13 +12167,13 @@ void __cdecl FUN_007b8510(float,void*,void*,int,int);
 void __cdecl CombatUtilities_CalculateCoverPositions(Ownera000* owner,Objecta000* object,int first,int second){float scale=owner->component->FUN_006f9ec0();FUN_007b8510(scale,&object->unk14,&object->unk70,first,second);}
 }   // namespace f3m_007ba000
 
-// @f3 0x007a91b0 (community match, verified in this file)
+// @f3 0x007a91b0
 namespace f3m_007a91b0 {
 // pdb: CombatManager::Destroy | CombatManager.obj | fnv360_0822_retail, call_gap, low
 namespace Shutdown7a91 { extern void __cdecl FUN_00796470(); extern void __cdecl FUN_0079dea0(); extern void __cdecl FUN_007a66b0(); extern void __cdecl FUN_0079cba0(); struct Heap {void FUN_0086ba60(void*);}; extern Heap DAT_01090a78; struct Object {void FUN_007a7c60(); ~Object(){FUN_007a7c60();} static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);} }; extern Object* DAT_0108c988; void __cdecl FUN_007a91b0(){FUN_00796470();FUN_0079dea0();FUN_007a66b0();FUN_0079cba0();delete DAT_0108c988;DAT_0108c988=0;} }
 }   // namespace f3m_007a91b0
 
-// @f3 0x007bc2a0 (community match, verified in this file)
+// @f3 0x007bc2a0
 namespace f3m_007bc2a0 {
 namespace setter2a0 {struct Ref {
 int unk00;
@@ -12238,7 +12237,7 @@ int unkc4;
 Ref* value;void FUN_007bc2a0(Ref*);};void Owner::FUN_007bc2a0(Ref* incoming){if(value!=incoming){if(value)value->FUN_005a22f0();value=incoming;if(incoming)InterlockedIncrement(&incoming->count);}}}
 }   // namespace f3m_007bc2a0
 
-// @f3 0x007bcb00 (community match, verified in this file)
+// @f3 0x007bcb00
 namespace f3m_007bcb00 {
 namespace workerA7bcb {
 struct Item {void*key;int unk04;int value;};
@@ -12263,7 +12262,7 @@ void* Owner::FUN_007bcb00(void*key) {
 }
 }   // namespace f3m_007bcb00
 
-// @f3 0x007a95c0 (community match, verified in this file)
+// @f3 0x007a95c0
 namespace f3m_007a95c0 {
 namespace object_value_membership {
 struct Object {unsigned int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,value;};
@@ -12275,7 +12274,7 @@ bool Collection::FUN_007a95c0(unsigned int value){for(unsigned int i=0;i<size;++
 }
 }   // namespace f3m_007a95c0
 
-// @f3 0x007a1da0 (community match, verified in this file)
+// @f3 0x007a1da0
 namespace f3m_007a1da0 {
 namespace task1357 {
 class Array
@@ -12346,7 +12345,7 @@ void Owner::FUN_007a1da0(Array& dest) const {
 }
 }   // namespace f3m_007a1da0
 
-// @f3 0x007a7ba0 (community match, verified in this file)
+// @f3 0x007a7ba0
 namespace f3m_007a7ba0 {
 namespace apply7a {
 struct Item {void FUN_007a1370(void*);};struct Other {void FUN_007b6970(void*);};
@@ -12357,14 +12356,14 @@ void Owner::FUN_007a7ba0(void* value){for(unsigned int i=0;i<count;++i){Item* it
 }
 }   // namespace f3m_007a7ba0
 
-// @f3 0x007bb2d0 (community match, verified in this file)
+// @f3 0x007bb2d0
 namespace f3m_007bb2d0 {
 // pdb: CombatWorldStateList::GetWorldStateActionValue | CombatWorldState.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: aeState, ariActionValue
 namespace Task7bb2{struct Data{int key;int value;};struct Node{Data*data;Node*next;bool FUN_007bb2d0(int,int*);};bool Node::FUN_007bb2d0(int key,int*out){Node*node=this;while(node){Data*data=node->data;if(data&&data->key==key){*out=data->value;return true;}node=node->next;}return false;}}
 }   // namespace f3m_007bb2d0
 
-// @f3 0x007b7070 (community match, verified in this file)
+// @f3 0x007b7070
 extern float DAT_00f5f3a0,DAT_00f61008;
 namespace f3m_007b7070 {
 namespace w7b7070 {
@@ -12386,7 +12385,7 @@ void Owner::FUN_007b7070(int first,Object* object,float third) {
 }
 }   // namespace f3m_007b7070
 
-// @f3 0x007abbe0 (community match, verified in this file)
+// @f3 0x007abbe0
 namespace f3m_007abbe0 {
 struct FUN_007abbe0_Target {
     int unk00;
@@ -12547,7 +12546,7 @@ void FUN_007abbe0_Obj::FUN_007abbe0()
 }
 }   // namespace f3m_007abbe0
 
-// @f3 0x007b7b40 (community match, verified in this file)
+// @f3 0x007b7b40
 extern double DAT_00dbe5e0,DAT_00db7de8;
 namespace f3m_007b7b40 {
 namespace task1368 {
@@ -12689,7 +12688,7 @@ float __cdecl FUN_007b7b40(Ref* object,int flag) {
 }
 }   // namespace f3m_007b7b40
 
-// @f3 0x007bda20 (community match, verified in this file)
+// @f3 0x007bda20
 extern int DAT_010f3170;
 namespace f3m_007bda20 {
 namespace f3m_007bda20 {
@@ -12745,7 +12744,7 @@ FUN_007bda20::~FUN_007bda20()
 }
 }   // namespace f3m_007bda20
 
-// @f3 0x007b7a70 (community match, verified in this file)
+// @f3 0x007b7a70
 namespace f3m_007b7a70 {
 float __cdecl FUN_007b7a70(float x, float y, float v, float g, bool high)
 {
@@ -12766,7 +12765,7 @@ float __cdecl FUN_007b7a70(float x, float y, float v, float g, bool high)
 }
 }   // namespace f3m_007b7a70
 
-// @f3 0x007b7810 (community match, verified in this file)
+// @f3 0x007b7810
 namespace f3m_007b7810 {
 namespace f3m_007b7810 {
 class Actor_7810 {
@@ -13021,7 +13020,7 @@ float __cdecl FUN_007b7810(Actor_7810* actor, Weapon_7810* weapon)
 }
 }   // namespace f3m_007b7810
 
-// @f3 0x007a45a0 (community match, verified in this file)
+// @f3 0x007a45a0
 namespace f3m_007a45a0 {
 namespace queried_result_wrapper {
 struct Owner {void FUN_007a3f10(int,unsigned int,int*,unsigned int*,bool*,unsigned int*);int FUN_007a45a0(unsigned int);};
@@ -13031,7 +13030,7 @@ int Owner::FUN_007a45a0(unsigned int value){int result=-100;unsigned int other;b
 }
 }   // namespace f3m_007a45a0
 
-// @f3 0x007a8160 (community match, verified in this file)
+// @f3 0x007a8160
 namespace f3m_007a8160 {
 typedef void* (__thiscall *Fn7a228)(void*);
 struct M7a8160 {
@@ -13462,7 +13461,7 @@ void C7a8160::FUN_007a8160(void* a, void* b)
 }
 }   // namespace f3m_007a8160
 
-// @f3 0x007ad2f0 (community match, verified in this file)
+// @f3 0x007ad2f0
 extern const float FUN_00f5f778;
 namespace f3m_007ad2f0 {
 struct Holder7b { char pad00[0x4c]; float value; };
@@ -13503,7 +13502,7 @@ void Self7b::FUN_007ad2f0(bool flag)
 }
 }   // namespace f3m_007ad2f0
 
-// @f3 0x007a8500 (community match, verified in this file)
+// @f3 0x007a8500
 using namespace f3m_007a2080;
 
 struct Glob7a85 { char pad[0x244]; unsigned int unk244; };
@@ -13554,7 +13553,7 @@ void OwnerA7a85::FUN_007a8500(Arg* arg)
     }
 }
 
-// @f3 0x007a2000 (community match, verified in this file)
+// @f3 0x007a2000
 namespace f3m_007a2000 {
 namespace target_record_lookup {
 struct Form {unsigned int unk00,unk04,unk08,id;};
@@ -13594,7 +13593,7 @@ void Owner::CombatGroup_IncrementAttackerCount(Form* target){Record* found=Find(
 }
 }   // namespace f3m_007a2000
 
-// @f3 0x007a2b40 (community match, verified in this file)
+// @f3 0x007a2b40
 namespace f3m_007a2b40 {
 namespace target_record_lookup {
 struct Form {unsigned int unk00,unk04,unk08,id;};
@@ -13635,7 +13634,7 @@ unsigned char Owner::FUN_007a2b40(Form* target){Record* found=Find(target);if(fo
 }
 }   // namespace f3m_007a2b40
 
-// @f3 0x007a2040 (community match, verified in this file)
+// @f3 0x007a2040
 namespace f3m_007a2040 {
 namespace target_record_lookup {
 struct Form {unsigned int unk00,unk04,unk08,id;};
@@ -13676,7 +13675,7 @@ void Owner::FUN_007a2040(Form* target){Record* found=Find(target);if(found)--fou
 }
 }   // namespace f3m_007a2040
 
-// @f3 0x007a2da0 (community match, verified in this file)
+// @f3 0x007a2da0
 namespace f3m_007a2da0 {
 namespace lookup_record_word {
 struct Form {unsigned int unk00,unk04,unk08,id;};
@@ -13691,7 +13690,7 @@ unsigned int Owner::FUN_007a2da0(Form* target){Record* found=Find(target);if(fou
 }
 }   // namespace f3m_007a2da0
 
-// @f3 0x007a3360 (community match, verified in this file)
+// @f3 0x007a3360
 namespace f3m_007a3360 {
 namespace lookup_record_word {
 struct Form {unsigned int unk00,unk04,unk08,id;};
@@ -13706,7 +13705,7 @@ unsigned int Owner::FUN_007a3360(Form* target){Record* found=Find(target);if(fou
 }
 }   // namespace f3m_007a3360
 
-// @f3 0x007a2ae0 (community match, verified in this file)
+// @f3 0x007a2ae0
 namespace f3m_007a2ae0 {
 namespace target_record_lookup {
 struct Form {unsigned int unk00,unk04,unk08,id;};
@@ -13745,7 +13744,7 @@ bool Owner::FUN_007a2ae0(Form* target,Record::Output* out){Record* found=Find(ta
 }
 }   // namespace f3m_007a2ae0
 
-// @f3 0x007bb290 (community match, verified in this file)
+// @f3 0x007bb290
 namespace f3m_007bb290 {
 namespace wildcard_pair_list {
 struct Record {unsigned int key;int value;};
@@ -13756,7 +13755,7 @@ bool List::FUN_007bb290(unsigned int key,int value){for(List* item=this;item;ite
 }
 }   // namespace f3m_007bb290
 
-// @f3 0x007ae0f0 (community match, verified in this file)
+// @f3 0x007ae0f0
 struct Arr14Virtual {
     virtual void vf00();
     virtual void* vf04(unsigned int count);
@@ -13823,7 +13822,7 @@ void Arr14::FUN_007ae0f0(unsigned int count, int flag)
     }
 }
 
-// @f3 0x007a9690 (community match, verified in this file)
+// @f3 0x007a9690
 extern int DAT_0108c590[];
 extern int DAT_0108c818[];
 namespace f3m_007a9690 {
@@ -13885,7 +13884,7 @@ void __thiscall FUN_007a9690_Obj::FUN_007a9690(FUN_007a9690_Serializer* serializ
 }
 }   // namespace f3m_007a9690
 
-// @f3 0x007b1ff0 (community match, verified in this file)
+// @f3 0x007b1ff0
 namespace f3m_007b1ff0 {
 extern float DAT_0108cba0;
 
@@ -13962,7 +13961,7 @@ void Obj7b1ff0::FUN_007b1ff0(float arg0, float arg1)
 }
 }   // namespace f3m_007b1ff0
 
-// @f3 0x007a3270 (community match, verified in this file)
+// @f3 0x007a3270
 namespace f3m_007a3270 {
 // FUN_007a3270 -- PathOwner::FUN_007a3270, __thiscall
 
@@ -14035,7 +14034,7 @@ void PathOwner::FUN_007a3270()
 }
 }   // namespace f3m_007a3270
 
-// @f3 0x007aab10 (community match, verified in this file)
+// @f3 0x007aab10
 namespace f3m_007aab10 {
 struct Entry {
     int unk00; int unk04; int unk08; int unk0c;
@@ -14100,7 +14099,7 @@ void OwnerZ::FUN_007aab10(int key, Array* array)
 }
 }   // namespace f3m_007aab10
 
-// @f3 0x007a1400 (community match, verified in this file)
+// @f3 0x007a1400
 namespace f3m_007a1400 {
 struct Array7a14 {
     virtual void vf00();
@@ -14153,7 +14152,7 @@ void Array7a14::FUN_007a1400(unsigned int n, bool bTrim)
 }
 }   // namespace f3m_007a1400
 
-// @f3 0x007b5c50 (community match, verified in this file)
+// @f3 0x007b5c50
 namespace f3m_007b5c50 {
 class Actor;
 
@@ -14290,7 +14289,7 @@ FUN_007b5c50::~FUN_007b5c50()
 }
 }   // namespace f3m_007b5c50
 
-// @f3 0x007a9600 (community match, verified in this file)
+// @f3 0x007a9600
 namespace f3m_007a9600 {
 struct Stream96 {
     void FUN_006e1830(const void* p, unsigned int size, int flag);
@@ -14350,7 +14349,7 @@ void Owner96::FUN_007a9600(Stream96* stream)
 }
 }   // namespace f3m_007a9600
 
-// @f3 0x007abde0 (community match, verified in this file)
+// @f3 0x007abde0
 namespace f3m_007abde0 {
 // candidate for FUN_007abde0 (0x007abde0), 86 bytes, __thiscall, one stack parameter
 
@@ -14539,7 +14538,7 @@ bool Owner7abde0::FUN_007abde0(Vector7abde0* out) {
 }
 }   // namespace f3m_007abde0
 
-// @f3 0x007ab140 (community match, verified in this file)
+// @f3 0x007ab140
 namespace f3m_007ab140 {
 namespace Init373{extern char DAT_00e1ac00;struct System{unsigned int unk00,unk04;void*first;void*second;void*First(){return first;}void*Second(){return second;}};extern System*DAT_0107a0d4;struct FUN_0048ea50{
 unsigned int unk00;
@@ -14562,7 +14561,7 @@ Owner::Owner(void*a,void*b,void*c):FUN_0048ea50(DAT_0107a0d4->Second(),DAT_0107a
 
 }   // namespace f3m_007ab140
 
-// @f3 0x007b8e70 (community match, verified in this file)
+// @f3 0x007b8e70
 namespace f3m_007b8e70 {
 // pdb: CombatUtilities::ComputeFaceTargetDistance | CombatUtilities.obj | fnv360_0822_retail, call_seq + bridge(call_gap|caller_sim), high
 namespace Metric380{extern float DAT_00db38b8;extern double DAT_00db7de8;struct Actor{void*FUN_006f6c90();};float __cdecl FUN_007b7760(Actor*,void*);float __cdecl FUN_007b7810(Actor*,void*);float __cdecl CombatUtilities_ComputeFaceTargetDistance(Actor*actor,void*item,float amount){float base=FUN_007b7760(actor,item);if(amount==-1.0)amount=FUN_007b7810(actor,actor->FUN_006f6c90());amount=(float)(amount*DAT_00db7de8);amount+=base;if(!(amount>0.0f))amount=0.0f;return amount;}}
@@ -14570,7 +14569,7 @@ namespace Metric380{extern float DAT_00db38b8;extern double DAT_00db7de8;struct 
 
 }   // namespace f3m_007b8e70
 
-// @f3 0x007abb90 (community match, verified in this file)
+// @f3 0x007abb90
 namespace f3m_007abb90 {
 namespace Allowed383{struct Actor{
 virtual void v00();
@@ -14739,7 +14738,7 @@ bool Owner::FUN_007abb90(void*unused,void*value){if(value!=key)return true;bool 
 }
 }   // namespace f3m_007abb90
 
-// @f3 0x007bc9b0 (community match, verified in this file)
+// @f3 0x007bc9b0
 namespace f3m_007bc9b0 {
 struct LookupRef7b
 {
@@ -14802,7 +14801,7 @@ void FUN_007bc9b0_Obj::FUN_007bc9b0()
 }
 }   // namespace f3m_007bc9b0
 
-// @f3 0x007a9b80 (community match, verified in this file)
+// @f3 0x007a9b80
 namespace f3m_007a9b80 {
 struct A9B80Key
 {
@@ -14852,7 +14851,7 @@ unsigned int FUN_007a9b80_Owner::FUN_007a9b80()
 }
 }   // namespace f3m_007a9b80
 
-// @f3 0x007a2c00 (community match, verified in this file)
+// @f3 0x007a2c00
 namespace f3m_007a2c00 {
 namespace Bounds390{struct Vector{float x,y,z;Vector operator+(const Vector&b)const{Vector v;v.x=x+b.x;v.y=y+b.y;v.z=z+b.z;return v;}Vector operator-(const Vector&b)const{Vector v;v.x=x-b.x;v.y=y-b.y;v.z=z-b.z;return v;}Vector operator*(double scale)const{Vector v;v.x=(float)(x*scale);v.y=(float)(y*scale);v.z=(float)(z*scale);return v;}float LengthSquared()const{return x*x+y*y+z*z;}};struct Bounds{Vector first;
 unsigned int unk0c;
@@ -14880,7 +14879,7 @@ Vector second;};struct Owner{void FUN_0079f9a0(Bounds*,int);float FUN_007a2c00(V
 
 }   // namespace f3m_007a2c00
 
-// @f3 0x007b67d0 (community match, verified in this file)
+// @f3 0x007b67d0
 namespace f3m_007b67d0 {
 // pdb: CombatThreatMap::LoadGame | CombatThreatMap.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apLoadGameBuffer
@@ -14889,14 +14888,14 @@ namespace Deserialize419{struct Stream{unsigned int BGSLoadGameBuffer_LoadVariab
 
 }   // namespace f3m_007b67d0
 
-// @f3 0x007a74a0 (community match, verified in this file)
+// @f3 0x007a74a0
 namespace f3m_007a74a0 {
 // pdb: CombatManager::Update | CombatManager.obj | fnv360_0822_retail, call_gap, low
 // pdb params: abTimeStopped
 namespace Update421{extern __declspec(thread) int DAT_0117c298;extern float DAT_01090bac,DAT_0108cba0;struct Tag{int previous;Tag(){previous=DAT_0117c298;DAT_0117c298=43;}~Tag(){DAT_0117c298=previous;}};struct Item{bool FUN_0079e6f0();void FUN_007a6470();};struct Manager{void FUN_007b6e20();};struct Owner{unsigned int unk00;Item**data;unsigned short capacity,count;unsigned int unk0c,unk10;Manager*manager;void FUN_007a74a0(bool);};void Owner::FUN_007a74a0(bool skip){Tag tag;if(!skip){DAT_0108cba0+=DAT_01090bac;for(unsigned int i=0;i<count;++i){Item*item=data[i];if(item&&!item->FUN_0079e6f0())item->FUN_007a6470();}manager->FUN_007b6e20();}}}
 }   // namespace f3m_007a74a0
 
-// @f3 0x007acba0 (community match, verified in this file)
+// @f3 0x007acba0
 extern float g8_val;
 extern const double g8_scale;
 extern const double g8_hundred;
@@ -14949,7 +14948,7 @@ void Obj8::FUN_007acba0()
 
 }   // namespace f3m_007acba0
 
-// @f3 0x007abe40 (community match, verified in this file)
+// @f3 0x007abe40
 namespace f3m_007abe40 {
 namespace Native1525 {
 struct Point {float x,y,z;};
@@ -15134,7 +15133,7 @@ bool Owner::FUN_007abe40(Point& point) {
 }
 }   // namespace f3m_007abe40
 
-// @f3 0x007ba460 (community match, verified in this file)
+// @f3 0x007ba460
 #include <math.h>
 extern double DAT_00dc0760,DAT_00db7de8;
 namespace f3m_007ba460 {
@@ -15172,7 +15171,7 @@ bool FUN_007ba460(Actor* actor, Point* target, float afMaxHeadingDiff, float afM
 }
 }   // namespace f3m_007ba460
 
-// @f3 0x007a7190 (community match, verified in this file)
+// @f3 0x007a7190
 namespace task1576 {
 struct Actor;
 struct Context {
@@ -15211,7 +15210,7 @@ Handler* __cdecl FUN_007a7190(Actor* actor) {
 }
 }
 
-// @f3 0x007ae540 (community match, verified in this file)
+// @f3 0x007ae540
 namespace timed_entry_append {
 extern float DAT_0108cba0;
 struct Scalar {float value;Scalar(float v):value(v){}};
@@ -15223,7 +15222,7 @@ struct Owner {unsigned int unk000;unsigned int unk004;unsigned int unk008;unsign
 void Owner::FUN_007ae540(void* value){if(value){int index=entries.FUN_006cb090();entries.data[index].object=value;entries.data[index].time=Scalar(DAT_0108cba0);}}
 }
 
-// @f3 0x007b1060 (community match, verified in this file)
+// @f3 0x007b1060
 struct Reader;
 struct CoverView { virtual ~CoverView(); virtual void Read(Reader*); int unk04; int unk08,unk0c,unk10,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40,unk44,unk48,unk4c,unk50; };
 struct CoversView { virtual void vf0(); CoverView* data; unsigned int size, capacity; void FUN_007aeab0(unsigned int,int); };
@@ -15244,7 +15243,7 @@ void Block3C::FUN_007b1060(Reader* r) {
     for (unsigned int i=0;i<count;i++) { CoverView* p = &v->unk20.data[i]; p->Read(r); }
 }
 
-// @f3 0x007ac9b0 (community match, verified in this file)
+// @f3 0x007ac9b0
 namespace f3m_007ac9b0 {
 
 extern "C" float __cdecl FUN_00450a30(unsigned char value);
@@ -15432,7 +15431,7 @@ bool Obj::FUN_007ac9b0()
 }
 }   // namespace f3m_007ac9b0
 
-// @f3 0x007a9de0 (community match, verified in this file)
+// @f3 0x007a9de0
 namespace f3m_007a9de0 {
 
 struct Node7a {
@@ -15475,7 +15474,7 @@ bool Table7a::FUN_007a9de0(Node7a** node, unsigned int* key, Node7a** out)
 }
 }   // namespace f3m_007a9de0
 
-// @f3 0x007a2cd0 (community match, verified in this file)
+// @f3 0x007a2cd0
 namespace f3m_007a2cd0 {
 struct V3 { float x, y, z; };
 struct Box8 { V3 v[8]; };          // 96 bytes; v[0] at 0, v[7] at 0x54
@@ -15505,7 +15504,7 @@ extern "C" float __stdcall FUN_007a2cd0(f3m_007a4620::Tmp4620* out)
 }
 }   // namespace f3m_007a2cd0
 
-// @f3 0x007b9730 (community match, verified in this file)
+// @f3 0x007b9730
 namespace f3m_007b9730 {
 // pdb: CombatUtilities::IsDangerousExplosion | CombatUtilities.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
 bool CombatUtilities_IsDangerousExplosion(ExplSource7b* source)
@@ -15523,7 +15522,7 @@ bool CombatUtilities_IsDangerousExplosion(ExplSource7b* source)
 }
 }   // namespace f3m_007b9730
 
-// @f3 0x007a1b90 (community match, verified in this file)
+// @f3 0x007a1b90
 namespace f3m_007a1b90 {
 class B {
 public:
@@ -15550,7 +15549,7 @@ private:
 FUN_007a1b90::~FUN_007a1b90() {}
 }   // namespace f3m_007a1b90
 
-// @f3 0x007b65a0 (community match, verified in this file)
+// @f3 0x007b65a0
 namespace f3m_007b65a0 {
 class Item8F6D0;
 class Entry8F6D0;
@@ -15617,7 +15616,7 @@ void Map8F6D0::FUN_007b65a0()
 }
 }   // namespace f3m_007b65a0
 
-// @f3 0x007ae430 (community match, verified in this file)
+// @f3 0x007ae430
 namespace f3m_007ae430 {
 struct Elem7ae430 {
     virtual ~Elem7ae430() {}
@@ -15654,7 +15653,7 @@ void Owner7ae430::FUN_007ae430()
 }
 }   // namespace f3m_007ae430
 
-// @f3 0x007a1370 (community match, verified in this file)
+// @f3 0x007a1370
 extern void* DAT_0107a104;
 namespace f3m_007a1370 {
 struct Ret7a { char pad[0x80]; void* unk80; };
@@ -15948,7 +15947,7 @@ void Self7a::FUN_007a1370(void* arg) {
 }
 }   // namespace f3m_007a1370
 
-// @f3 0x007a5d80 (community match, verified in this file)
+// @f3 0x007a5d80
 namespace f3m_007a5d80 {
 namespace n7a {
 struct Vec4 { int x, y, z, w; };
@@ -15988,7 +15987,7 @@ bool Owner::FUN_007a5d80()
 }
 }   // namespace f3m_007a5d80
 
-// @f3 0x007ac880 (community match, verified in this file)
+// @f3 0x007ac880
 extern const float DAT_00f5f6ac;
 namespace f3m_007ac880 {
 // FUN_007ac880 -- 0x007ac880, __thiscall bool
@@ -16046,7 +16045,7 @@ char PathTask7a::FUN_007ac880()
 }
 }   // namespace f3m_007ac880
 
-// @f3 0x007b87e0 (community match, verified in this file)
+// @f3 0x007b87e0
 namespace f3m_007b87e0 {
 namespace n7b87e0 {
 struct Obj {
@@ -16080,7 +16079,7 @@ bool FUN_007b87e0(n7b87e0::Arg* arg)
 }
 }   // namespace f3m_007b87e0
 
-// @f3 0x007a6ef0 (community match, verified in this file)
+// @f3 0x007a6ef0
 namespace f3m_007a6ef0 {
 // pdb: CombatGroupStrategyAmbush::CanExecute | CombatGroupStrategy.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apGroup, apGroupData
@@ -16095,7 +16094,7 @@ bool __stdcall FUN_007a6ef0(f3m_007a6f60::f3m_007a6f60::QA7* a, f3m_007a6f60::f3
 }
 }   // namespace f3m_007a6ef0
 
-// @f3 0x007bbf30 (community match, verified in this file)
+// @f3 0x007bbf30
 namespace f3m_007bbf30 {
 struct S_7bbf30 : public ExplSource7b
 {
@@ -16118,7 +16117,7 @@ float S_7bbf30::FUN_007bbf30()
 }
 }   // namespace f3m_007bbf30
 
-// @f3 0x007abcf0 (community match, verified in this file)
+// @f3 0x007abcf0
 namespace f3m_007abcf0 {
 namespace S7abcf0_data_0108cba0
 {
@@ -16139,7 +16138,7 @@ void S7abcf0::FUN_007abcf0(int unused)
 }
 }   // namespace f3m_007abcf0
 
-// @f3 0x007b96f0 (community match, verified in this file)
+// @f3 0x007b96f0
 namespace f3m_007b96f0 {
 namespace BoundsForward2037 {
 struct Point3 {float x,y,z;};
@@ -16166,7 +16165,7 @@ void __cdecl FUN_007b96f0(Context* context,const Point3* position,const PackedBo
 }
 }   // namespace f3m_007b96f0
 
-// @f3 0x007bb9c0 (community match, verified in this file)
+// @f3 0x007bb9c0
 namespace f3m_007bb9c0 {
 namespace Transform2038 {
 struct Input {
@@ -16190,7 +16189,7 @@ Transform::Transform(const Input* input):MatrixBase(input) {
 }
 }   // namespace f3m_007bb9c0
 
-// @f3 0x007bc0b0 (community match, verified in this file)
+// @f3 0x007bc0b0
 namespace ExplosionConstruction2041 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
@@ -16267,7 +16266,7 @@ Explosion::Explosion() {
 }
 }
 
-// @f3 0x007b8c10 (community match, verified in this file)
+// @f3 0x007b8c10
 namespace WorldValue2043 {
 struct Vector3 {float x,y,z;};
 struct Node {unsigned int unk00,unk04,unk08,unk0C;Vector3 value;};
@@ -16328,7 +16327,7 @@ void FUN_007b8c10() {
 }
 }
 
-// @f3 0x007a9c90 (community match, verified in this file)
+// @f3 0x007a9c90
 namespace global_queue_drain {
 struct Queue {bool FUN_0086ce10();void FUN_0086cde0();};
 struct Context {
@@ -16343,7 +16342,7 @@ extern Global* DAT_0108c988;
 void __cdecl FUN_007a9c90(){while(DAT_0108c988->context->HasNext())DAT_0108c988->context->PopNext();}
 }
 
-// @f3 0x007a0c60 (community match, verified in this file)
+// @f3 0x007a0c60
 namespace task7a0c60 {
 struct Actor { virtual void Slot0(); virtual void Slot1(); virtual void Slot2(); virtual void Slot3(); virtual void Slot4(); virtual void Slot5(); virtual void Slot6(); virtual void Slot7(); virtual void Slot8(); virtual void Slot9(); virtual void Slot10(); virtual void Slot11(); virtual void Slot12(); virtual void Slot13(); virtual void Slot14(); virtual void Slot15(); virtual void Slot16(); virtual void Slot17(); virtual void Slot18(); virtual void Slot19(); virtual void Slot20(); virtual void Slot21(); virtual void Slot22(); virtual void Slot23(); virtual void Slot24(); virtual void Slot25(); virtual void Slot26(); virtual void Slot27(); virtual void Slot28(); virtual void Slot29(); virtual void Slot30(); virtual void Slot31(); virtual void Slot32(); virtual void Slot33(); virtual void Slot34(); virtual void Slot35(); virtual void Slot36(); virtual void Slot37(); virtual void Slot38(); virtual void Slot39(); virtual void Slot40(); virtual void Slot41(); virtual void Slot42(); virtual void Slot43(); virtual void Slot44(); virtual void Slot45(); virtual void Slot46(); virtual void Slot47(); virtual void Slot48(); virtual void Slot49(); virtual void Slot50(); virtual void Slot51(); virtual void Slot52(); virtual void Slot53(); virtual void Slot54(); virtual void Slot55(); virtual void Slot56(); virtual void Slot57(); virtual void Slot58(); virtual void Slot59(); virtual void Slot60(); virtual void Slot61(); virtual void Slot62(); virtual void Slot63(); virtual void Slot64(); virtual void Slot65(); virtual void Slot66(); virtual void Slot67(); virtual void Slot68(); virtual void Slot69(); virtual void Slot70(); virtual void Slot71(); virtual void Slot72(); virtual void Slot73(); virtual void Slot74(); virtual void Slot75(); virtual void Slot76(); virtual void Slot77(); virtual void Slot78(); virtual void Slot79(); virtual void Slot80(); virtual void Slot81(); virtual void Slot82(); virtual void Slot83(); virtual void Slot84(); virtual void Slot85(); virtual void Slot86(); virtual void Slot87(); virtual void Slot88(); virtual void Slot89(); virtual void Slot90(); virtual void Slot91(); virtual void Slot92(); virtual void Slot93(); virtual void Slot94(); virtual void Slot95(); virtual void Slot96(); virtual void Slot97(); virtual void Slot98(); virtual void Slot99(); virtual void Slot100(); virtual void Slot101(); virtual void Slot102(); virtual void Slot103(); virtual void Slot104(); virtual void Slot105(); virtual void Slot106(); virtual void Slot107(); virtual void Slot108(); virtual void Slot109(); virtual void Slot110(); virtual void Slot111(); virtual void Slot112(); virtual void Slot113(); virtual void Slot114(); virtual void Slot115(); virtual void Slot116(); virtual void Slot117(); virtual void Slot118(); virtual void Slot119(); virtual void Slot120(); virtual void Slot121(); virtual void Slot122(); virtual void Slot123(); virtual void Slot124(); virtual void Slot125(); virtual void Slot126(); virtual void Slot127(); virtual void Slot128(); virtual void Slot129(); virtual void Slot130(); virtual void Slot131(); virtual void Slot132(); virtual void Slot133(); virtual void Slot134(); virtual void Slot135(); virtual void Slot136(); virtual void Slot137(); virtual void Slot138(); virtual void Slot139(); virtual void Slot140(); virtual void Slot141(); virtual void Slot142(); virtual void Slot143(); virtual void Slot144(); virtual void Slot145(); virtual void Slot146(); virtual void Slot147(); virtual void Slot148(); virtual void Slot149(); virtual void Slot150(); virtual void Slot151(); virtual void Slot152(); virtual void Slot153(); virtual void Slot154(); virtual void Slot155(); virtual void Slot156(); virtual void Slot157(); virtual void Slot158(); virtual void Slot159(); virtual void Slot160(); virtual void Slot161(); virtual void Slot162(); virtual void Slot163(); virtual void Slot164(); virtual void Slot165(); virtual void Slot166(); virtual void Slot167(); virtual void Slot168(); virtual void Slot169(); virtual void Slot170(); virtual void Slot171(); virtual void Slot172(); virtual void Slot173(); virtual void Slot174(); virtual void Slot175(); virtual void Slot176(); virtual void Slot177(); virtual void Slot178(); virtual void Slot179(); virtual void Slot180(); virtual void Slot181(); virtual void Slot182(); virtual void Slot183(); virtual void Slot184(); virtual void Slot185(); virtual void Slot186(); virtual void Slot187(); virtual void Slot188(); virtual void Slot189(); virtual void Slot190(); virtual void Slot191(); virtual void Slot192(); virtual void Slot193(); virtual void Slot194(); virtual void Slot195(); virtual void Slot196(); virtual void Slot197(); virtual void Slot198(); virtual void Slot199(); virtual void Slot200(); virtual void Slot201(); virtual void Slot202(); virtual void Slot203(); virtual void Slot204(); virtual void Slot205(); virtual void Slot206(); virtual void Slot207(); virtual void Slot208(); virtual void Slot209(); virtual void Slot210(); virtual void Slot211(); virtual void Slot212(); virtual void Slot213(); virtual void Slot214(); virtual void Slot215(); virtual void Slot216(); virtual void Slot217(); virtual void Slot218(); virtual void Slot219(); virtual void Slot220(); virtual void Slot221(); virtual void Slot222(); virtual void Slot223(); virtual void Slot224(); virtual void Slot225(); virtual void Slot226(); virtual void Slot227(); virtual void Slot228(); virtual void Slot229(); virtual void Slot230(); virtual void Slot231(); virtual void Slot232(); virtual void Slot233(); virtual void Slot234(); virtual void Slot235(); virtual void Slot236(); virtual void Slot237(); virtual void Slot238(); virtual void Slot239(); virtual void Slot240(); virtual void Slot241(); virtual void Slot242(); virtual void Slot243(); virtual void Slot244(); virtual void Slot245(); virtual void Slot246(); virtual void Slot247(); virtual void Slot248(); virtual void Slot249(); virtual void Slot250(); virtual void Slot251(); virtual void Slot252(); virtual void Slot253(); virtual void Slot254(); virtual void Slot255(); virtual void Slot256(); virtual void Slot257(); virtual void Slot258(); virtual void Slot259(); virtual void Slot260(); virtual void Slot261(); virtual void Slot262(); virtual void Slot263(); virtual int GetValue(); };
 extern Actor* DAT_0107a104;
@@ -16362,7 +16361,7 @@ void Owner::FUN_007a0c60() {
 }
 }
 
-// @f3 0x007bba00 (community match, verified in this file)
+// @f3 0x007bba00
 namespace n7bba00 {
 extern int DAT_00dc050c;
 extern int DAT_00dc05d4;
@@ -16425,7 +16424,7 @@ n7bba00::FUN_007bba00::FUN_007bba00(int value)
     DAT_010f340c += 1;
 }
 
-// @f3 0x007a9280 (community match, verified in this file)
+// @f3 0x007a9280
 namespace f3m_007a9280 {
 struct Obj7984d0 {
     void FUN_007984d0();
@@ -16775,7 +16774,7 @@ void Obj7a9280::FUN_007a9280(bool a1)
 }
 }   // namespace f3m_007a9280
 
-// @f3 0x007aa190 (community match, verified in this file)
+// @f3 0x007aa190
 namespace f3m_007aa190 {
 struct FUN_007aa190_Node;
 
@@ -16830,7 +16829,7 @@ void __thiscall FUN_007aa190_Table::FUN_007aa190(FUN_007aa190_Node* node)
 }
 }   // namespace f3m_007aa190
 
-// @f3 0x007b6970 (community match, verified in this file)
+// @f3 0x007b6970
 namespace f3m_007b6970 {
 struct MapItem7b69 {
     MapItem7b69* next;
@@ -16867,7 +16866,7 @@ void Map7b69::FUN_007b6970(void* arg)
 }
 }   // namespace f3m_007b6970
 
-// @f3 0x007b6060 (community match, verified in this file)
+// @f3 0x007b6060
 namespace f3m_007b6060 {
 struct FUN_007b6060 {
     int a;
@@ -16893,7 +16892,7 @@ FUN_007b6060::FUN_007b6060(int pa, float pb, float pc, float pd, float pe)
 }
 }   // namespace f3m_007b6060
 
-// @f3 0x007b8070 (community match, verified in this file)
+// @f3 0x007b8070
 extern double DAT_00db88e8;
 namespace f3m_007b8070 {
 namespace f3m_007b8070 {
@@ -16944,7 +16943,7 @@ Point __cdecl FUN_007b8070(Obj8070* object)
 }
 }   // namespace f3m_007b8070
 
-// @f3 0x007aabd0 (community match, verified in this file)
+// @f3 0x007aabd0
 extern int DAT_00e1ab44;
 namespace f3m_007aabd0 {
 namespace f3m_007aabd0 {
@@ -16995,7 +16994,7 @@ int Node7aabd0::FUN_007aabd0(void* item)
 }
 }   // namespace f3m_007aabd0
 
-// @f3 0x007b2790 (community match, verified in this file)
+// @f3 0x007b2790
 extern float FUN_00f5f6ac;
 namespace f3m_007b2790 {
 namespace mine79 { extern float DAT_0108cba0; }
@@ -17108,7 +17107,7 @@ void Task79::FUN_007b2790(Out79* out)
 }
 }   // namespace f3m_007b2790
 
-// @f3 0x007ad680 (community match, verified in this file)
+// @f3 0x007ad680
 extern const float DAT_00e1a780 = 4194304.0f;
 namespace f3m_007ad680 {
 struct Vec7ad {
@@ -17141,7 +17140,7 @@ extern "C" bool __cdecl FUN_007ad680(Obj7ad* obj, Arr7ad* arr)
 }
 }   // namespace f3m_007ad680
 
-// @f3 0x007a3db0 (community match, verified in this file)
+// @f3 0x007a3db0
 namespace f3m_007a3db0 {
 struct NiPoint3_3db0 { float x, y, z; NiPoint3_3db0() {} NiPoint3_3db0(float ax, float ay, float az) : x(ax), y(ay), z(az) {} };
 struct Vec4_3db0 { float x, y, z, w; };
@@ -17341,7 +17340,7 @@ bool CombatGroup3db0::FUN_007a3db0(Actor3db0* actor)
 }
 }
 
-// @f3 0x007bc5b0 (community match, verified in this file)
+// @f3 0x007bc5b0
 namespace f3m_007bc5b0 {
 struct Heap5b0 {
     void* FUN_0086b930(unsigned int a_uiSize);
@@ -17991,7 +17990,7 @@ Created5b0* __cdecl FUN_007bc5b0(Form5b0* a_pBase, Ref5b0* a_pRef, Parent5b0* a_
 
 }
 
-// @f3 0x007a6470 (community match, verified in this file)
+// @f3 0x007a6470
 namespace Timer511
 {
 extern float DAT_0108cba0;
@@ -18076,7 +18075,7 @@ void Owner::FUN_007a6470()
 }
 }
 
-// @f3 0x007ae580 (community match, verified in this file)
+// @f3 0x007ae580
 extern float DAT_0108cba0;
 namespace f3m_007ae580 {
 namespace CombatCopy2126 {
@@ -18193,7 +18192,7 @@ void ZFUN::FUN_007ae580(Bits* value) {
 }
 }   // namespace f3m_007ae580
 
-// @f3 0x007b97b0 (community match, verified in this file)
+// @f3 0x007b97b0
 namespace task1992 {
 struct Actor;
 struct TargetHolder {
@@ -18627,7 +18626,7 @@ Actor* FUN_007b97b0(Actor* actor, float maxDist)
 
 }
 
-// @f3 0x007bbdb0 (community match, verified in this file)
+// @f3 0x007bbdb0
 extern float DAT_0106caf8;
 namespace f3m_007bbdb0 {
 extern "C" void Sink7bb(float, int);
@@ -18640,7 +18639,7 @@ struct Owner7bb { Table7bb* table; int unk04; int unk08; int unk0c; int unk10; i
 void Owner7bb::FUN_007bbdb0(int unused){if(!unk3c && Get()){Options7bb options(DAT_0106caf8);Get()->FUN_008264c0(&options);}}
 }   // namespace f3m_007bbdb0
 
-// @f3 0x007b5e70 (community match, verified in this file)
+// @f3 0x007b5e70
 namespace f3m_007b5e70 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -18705,7 +18704,7 @@ ItemMap::~ItemMap()
 }
 }
 
-// @f3 0x007ad460 (community match, verified in this file)
+// @f3 0x007ad460
 namespace RecordRange2150 {
 struct Position { float x, y, z; };
 extern Position DAT_0108ec68;
@@ -18738,7 +18737,7 @@ void __stdcall FUN_007ad460(RecordRange2150::Record* current, unsigned count)
     }
 }
 
-// @f3 0x007a2a90 (community match, verified in this file)
+// @f3 0x007a2a90
 namespace Lookup356{
 extern float DAT_00db7260;struct Result{float value;};struct Key{unsigned int unk00,unk04,unk08;unsigned int value;};struct Record{Key*key;
 unsigned int unk04;
@@ -18789,7 +18788,7 @@ unsigned int unk64;
 Result Owner::FUN_007a2a90(Key*key){Record*record=Find(key);Result result;if(record)result=record->value;else result.value=DAT_00db7260;return result;}
 }
 
-// @f3 0x007bc060 (community match, verified in this file)
+// @f3 0x007bc060
 namespace f3m_007bc060 {
 extern unsigned long DAT_010f3170;
 struct Alloc {
@@ -18812,7 +18811,7 @@ public:
 FUN_007bc060::~FUN_007bc060() {}
 }
 
-// @f3 0x007a7d70 (community match, verified in this file)
+// @f3 0x007a7d70
 namespace CombatGroup2196 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};
 extern Heap DAT_01090a78;
@@ -18843,7 +18842,7 @@ FUN_007a19a0* Owner::CombatManager_CreateCombatGroup() {
 }
 }
 
-// @f3 0x007a8900 (community match, verified in this file)
+// @f3 0x007a8900
 namespace n7a8900 {
 struct Heap { void* FUN_0086b930(unsigned int size); };
 extern Heap DAT_01090a78;
@@ -18947,7 +18946,7 @@ void Mgr::FUN_007a8900(Buffer* buf)
 }
 }
 
-// @f3 0x007ad1e0 (community match, verified in this file)
+// @f3 0x007ad1e0
 namespace Location2227 {
 struct Point {float x,y,z;};
 extern const Point DAT_0108ec68;
@@ -18982,7 +18981,7 @@ void Owner::FUN_007ad1e0(const Location& target,unsigned char kind,float a,float
 }
 }
 
-// @f3 0x007ad0d0 (community match, verified in this file)
+// @f3 0x007ad0d0
 namespace ReferenceRequest2266 {
 struct Point {float x,y,z;};
 extern const Point DAT_0108ec68;
@@ -19026,7 +19025,7 @@ void Owner::FUN_007ad0d0(ReferenceOrRange input,unsigned char kind,float a,float
 }
 }
 
-// @f3 0x007b3110 (community match, verified in this file)
+// @f3 0x007b3110
 extern Allocator7b DAT_01090a78;
 namespace f3m_007b3110 {
 struct FUN_007b3110_Node {
@@ -19196,7 +19195,7 @@ void FUN_007b3110_Obj::FUN_007b3110(FUN_007b3110_Node* node)
 }
 }   // namespace f3m_007b3110
 
-// @f3 0x007bd1e0 (community match, verified in this file)
+// @f3 0x007bd1e0
 namespace f3m_007bd1e0 {
 
 struct N7b { int key; float value; };
@@ -19257,7 +19256,7 @@ void __stdcall FUN_007bd1e0(T7b* tree, int key, float value)
 }
 }   // namespace f3m_007bd1e0
 
-// @f3 0x007b7250 (community match, verified in this file)
+// @f3 0x007b7250
 extern int DAT_00e1b064, DAT_00e1b0a4;
 namespace f3m_007b7250 {
 extern void* __cdecl FUN_0089e810(unsigned);
@@ -19286,7 +19285,7 @@ FUN_007b7250::FUN_007b7250()
 }
 }   // namespace f3m_007b7250
 
-// @f3 0x007a5620 (community match, verified in this file)
+// @f3 0x007a5620
 extern const char DAT_00e1a7cc[];
 extern const char DAT_00e1a790[];
 namespace f3m_007a5620 {
@@ -19770,7 +19769,7 @@ bool CombatGroup::FUN_007a5620(CombatGroup* other)
 }
 }   // namespace f3m_007a5620
 
-// @f3 0x007b3180 (community match, verified in this file)
+// @f3 0x007b3180
 namespace T2155 {
 extern const double DAT_00e070d8=120.0;extern const float DAT_00db886c=3.0f;
 struct Vec3 {float x,y,z;void* cellOrWorld;};
@@ -20123,7 +20122,7 @@ if(mode==2 && count<4){if(item->CombatGroup_FindTargetNearLocation(actor->TESObj
 }
 }
 
-// @f3 0x007bb120 (community match, verified in this file)
+// @f3 0x007bb120
 #include <string.h>
 
 namespace f3m_007bb120 {
@@ -20193,7 +20192,7 @@ void DebugTextFlags::FUN_007bb120(char* pBuffer, unsigned int size, int type)
 
 }
 
-// @f3 0x007bac40 (community match, verified in this file)
+// @f3 0x007bac40
 extern float DAT_00f5f58c;
 extern float DAT_00f5f4b4;
 namespace f3m_007bac40 {
@@ -20235,7 +20234,7 @@ extern "C" bool __cdecl FUN_007bac40(void* from, void* target, VectorSettings7b*
 }
 }   // namespace f3m_007bac40
 
-// @f3 0x007b6300 (community match, verified in this file)
+// @f3 0x007b6300
 extern float DAT_00f5fa00;
 extern float DAT_00f5fa0c;
 extern float DAT_00f5fa54;
@@ -20525,7 +20524,7 @@ Projection State::FUN_007b6300(ActorInput* actor)
 
 }   // namespace f3m_007b6300
 
-// @f3 0x007bcff0 (community match, verified in this file)
+// @f3 0x007bcff0
 namespace f3m_007bcff0 {
 
 namespace N7bcff0
@@ -20915,7 +20914,7 @@ void Explosion7bcff0::FUN_007bcff0()
 }
 }   // namespace f3m_007bcff0
 
-// @f3 0x007a9f90 (community match, verified in this file)
+// @f3 0x007a9f90
 namespace f3m_007a9f90 {
 namespace f3m_007a9f90 {
 struct Base {
@@ -20943,7 +20942,7 @@ FUN_007a9f90::~FUN_007a9f90() { Clear(); }
 }
 }   // namespace f3m_007a9f90
 
-// @f3 0x007aa270 (community match, verified in this file)
+// @f3 0x007aa270
 namespace f3m_007aa270 {
 namespace f3m_007aa270 {
 struct Base {
@@ -20971,7 +20970,7 @@ FUN_007aa270::~FUN_007aa270() { Clear(); }
 }
 }   // namespace f3m_007aa270
 
-// @f3 0x007a20e0 (community match, verified in this file)
+// @f3 0x007a20e0
 namespace f3m_007a20e0 {
 extern const double DAT_00de8060,DAT_00de73d0; extern const float DAT_00dcf5d0,DAT_00dbe7b4,DAT_00dbeb38,DAT_00dc2e08;
 extern "C" void _ReadWriteBarrier();
@@ -21699,7 +21698,7 @@ void DebugManager70::FUN_007a20e0(bool skip) {
 
 }
 
-// @f3 0x007bb300 (community match, verified in this file)
+// @f3 0x007bb300
 #include <string.h>
 namespace f3m_007bb300 {
 namespace n7bb300 {
@@ -21724,7 +21723,7 @@ FUN_007bb300::FUN_007bb300()
 }
 }   // namespace f3m_007bb300
 
-// @f3 0x007a2ea0 (community match, verified in this file)
+// @f3 0x007a2ea0
 extern float DAT_0108cba0;
 extern const float DAT_00f5f6b8;
 namespace f3m_007a2ea0 {
@@ -21873,7 +21872,7 @@ void CombatGroup::FUN_007a2ea0()
 }
 }   // namespace f3m_007a2ea0
 
-// @f3 0x007a94d0 (community match, verified in this file)
+// @f3 0x007a94d0
 namespace f3m_007a94d0 {
 // FUN_007a94d0 (0x007a94d0) — List::FUN_007a94d0, __thiscall, returns bool.
 // Walks data[index..count) while each element's object has bit 1 of the flags
@@ -21955,7 +21954,7 @@ bool List::FUN_007a94d0(Host* host)
 }
 }   // namespace f3m_007a94d0
 
-// @f3 0x007a7590 (community match, verified in this file)
+// @f3 0x007a7590
 namespace n7a7590 {
 extern __declspec(thread) int DAT_0117c298;
 struct Tag {
@@ -22264,7 +22263,7 @@ Controller* __stdcall FUN_007a7590(Owner* owner, Group* group)
 }
 }
 
-// @f3 0x007aaf60 (community match, verified in this file)
+// @f3 0x007aaf60
 namespace f3m_007aaf60 {
 struct HWND__;
 typedef HWND__* HWND;
@@ -22362,7 +22361,7 @@ void QDlg7a::FUN_007aaf60() {
 
 }   // namespace f3m_007aaf60
 
-// @f3 0x007a7fa0 (community match, verified in this file)
+// @f3 0x007a7fa0
 namespace Create558
 {
 extern __declspec(thread) int DAT_0117c298;
@@ -22434,7 +22433,7 @@ Object* Owner::FUN_007a7fa0(Actor* actor, int request, int, int)
 }
 }
 
-// @f3 0x007b9c70 (community match, verified in this file)
+// @f3 0x007b9c70
 namespace f3m_007b9c70 {
 struct Owner9c {
     unsigned unk00, unk04, unk08, unk0C, unk10, unk14, unk18, unk1C;
@@ -22462,7 +22461,7 @@ Vector7b* __cdecl FUN_007b9c70(Vector7b* output, Owner9c* actor, int mode, float
 }
 }   // namespace f3m_007b9c70
 
-// @f3 0x007bd280 (community match, verified in this file)
+// @f3 0x007bd280
 namespace q7bd280 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -22539,7 +22538,7 @@ void FUN_007bd280_Owner::FUN_007bd280(int p)
 }
 }
 
-// @f3 0x007aec10 (community match, verified in this file)
+// @f3 0x007aec10
 #include <string.h>
 
 namespace N7aec10 {
@@ -23519,7 +23518,7 @@ void Manager::FUN_007aec10()
 
 }
 
-// @f3 0x007a5e40 (community match, verified in this file)
+// @f3 0x007a5e40
 // FO3 combat group update (FNV twin: Group::FUN_0098a580, combatgroup.cpp)
 struct FUN_00aa5140
 {
@@ -24201,7 +24200,7 @@ void Group::FUN_007a5e40()
 
 }
 
-// @f3 0x007b3c70 (community match, verified in this file)
+// @f3 0x007b3c70
 namespace Z7b3c70 {
 namespace TaskAPI {extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);}
 namespace ResultAPI {extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);}
@@ -24527,8 +24526,7 @@ int unk214;
 int unk218;
 Task* task;
 int state;
-// pdb: hkClassMember::isNotOwner | hkClassMember.obj | fnv360_0822_retail, objrun, high (was: HasFlag)
-bool hkClassMember_isNotOwner(int bit){return (*(volatile unsigned*)&flags>>bit)&1;}void FUN_007b3c70();void FUN_007aec10();void FUN_007b0540();void FUN_007b3180();bool FUN_007ae5e0(bool);void FUN_007acba0();bool FUN_007ac9b0();};
+bool HasFlag(int bit){return (*(volatile unsigned*)&flags>>bit)&1;}void FUN_007b3c70();void FUN_007aec10();void FUN_007b0540();void FUN_007b3180();bool FUN_007ae5e0(bool);void FUN_007acba0();bool FUN_007ac9b0();};
 // pdb: CombatState::UpdatePeriodicData | CombatState.obj | fnv360_0822_retail, caller_sim, low
 void State::FUN_007b3c70(){
 Actor* actor=owner->GetActor();Actor* target=owner->GetTarget();
@@ -24566,7 +24564,7 @@ if(state==-1 && task){task->ref14.Release();task=0;}
 else if((flags&3)&&target){
 if(t1.duration==0.0f){t1.start=DAT_0108cba0;t1.duration=DAT_00db954c;}
 if(t1.Expired()){
-if(!hkClassMember_isNotOwner(1)||!FUN_007ae5e0(true))FUN_007ae5e0(false);
+if(!HasFlag(1)||!FUN_007ae5e0(true))FUN_007ae5e0(false);
 t1.start=DAT_0108cba0;t1.duration=DAT_00db954c;
 }}
 else t1.duration=0.0f;
@@ -24579,7 +24577,7 @@ if(!(*(Owner* volatile*)&owner)->FUN_00599900() || owner->FUN_00599900()->kind!=
 }
 }
 
-// @f3 0x007a11c0 (community match, verified in this file)
+// @f3 0x007a11c0
 class Actor : public ::TESForm {};
 namespace n7a11c0 {
 struct Ref;
@@ -24676,7 +24674,7 @@ int Ref::FUN_007a11c0(int unused)
 }
 }
 
-// @f3 0x007ac200 (community match, verified in this file)
+// @f3 0x007ac200
 namespace f3m_007ac200 {
 namespace n7ac200 {
 struct P3 { float x, y, z; };
@@ -24718,7 +24716,7 @@ bool Obj7ac200::FUN_007ac200(n7ac200::Seg* seg, n7ac200::P3* from, n7ac200::P3* 
 }
 }   // namespace f3m_007ac200
 
-// @f3 0x007bdcd0 (community match, verified in this file)
+// @f3 0x007bdcd0
 #include <math.h>
 namespace n7bdcd0 {
 struct Point3 { float x, y, z;
@@ -24977,7 +24975,7 @@ void Owner::FUN_007bdcd0()
 }
 }
 
-// @f3 0x007b9e10 (community match, verified in this file)
+// @f3 0x007b9e10
 namespace n7b9e10 {
 struct Combat { int FUN_007995b0(); };
 struct ActorA { virtual void v0(); virtual void v4(); virtual void v8(); virtual void vc(); virtual void v10(); virtual void v14(); virtual void v18(); virtual void v1c(); virtual void v20(); virtual void v24(); virtual void v28(); virtual void v2c(); virtual void v30(); virtual void v34(); virtual void v38(); virtual void v3c(); virtual void v40(); virtual void v44(); virtual void v48(); virtual void v4c(); virtual void v50(); virtual void v54(); virtual void v58(); virtual void v5c(); virtual void v60(); virtual void v64(); virtual void v68(); virtual void v6c(); virtual void v70(); virtual void v74(); virtual void v78(); virtual void v7c(); virtual void v80(); virtual void v84(); virtual void v88(); virtual void v8c(); virtual void v90(); virtual void v94(); virtual void v98(); virtual void v9c(); virtual void va0(); virtual void va4(); virtual void va8(); virtual void vac(); virtual void vb0(); virtual void vb4(); virtual void vb8(); virtual void vbc(); virtual void vc0(); virtual void vc4(); virtual void vc8(); virtual void vcc(); virtual void vd0(); virtual void vd4(); virtual void vd8(); virtual void vdc(); virtual void ve0(); virtual void ve4(); virtual void ve8(); virtual void vec(); virtual void vf0(); virtual void vf4(); virtual void vf8(); virtual void vfc(); /* pdb: TESForm::IsActor (slot 64; F3 TESForm vtable 78 slots = FNV360_PDB TESForm 78, Actor's slot 64 returns true) */ virtual bool IsActor(); virtual void v104(); virtual void v108(); virtual void v10c(); virtual void v110(); virtual void v114(); virtual void v118(); virtual void v11c(); virtual void v120(); virtual void v124(); virtual void v128(); virtual void v12c(); virtual void v130(); virtual void v134(); virtual void v138(); virtual void v13c(); virtual void v140(); virtual void v144(); virtual void v148(); virtual void v14c(); virtual void v150(); virtual void v154(); virtual void v158(); virtual void v15c(); virtual void v160(); virtual void v164(); virtual void v168(); virtual void v16c(); virtual void v170(); virtual void v174(); virtual void v178(); virtual void v17c(); virtual void v180(); virtual void v184(); virtual void v188(); virtual void v18c(); virtual void v190(); virtual void v194(); virtual void v198(); virtual void v19c(); virtual void v1a0(); virtual void v1a4(); virtual void v1a8(); virtual void v1ac(); virtual void v1b0(); virtual void v1b4(); virtual void v1b8(); virtual void v1bc(); virtual void v1c0(); virtual void v1c4(); virtual void v1c8(); virtual void v1cc(); virtual void v1d0(); virtual void v1d4(); virtual void v1d8(); virtual void v1dc(); virtual void v1e0(); virtual void v1e4(); virtual void v1e8(); virtual void v1ec(); virtual void v1f0(); virtual void v1f4(); virtual void v1f8(); virtual void v1fc(); virtual void v200(); virtual void v204(); virtual void v208(); virtual void v20c(); virtual void v210(); virtual void v214(); virtual void v218(); virtual void v21c(); virtual void v220(); virtual void v224(); virtual void v228(); virtual void v22c(); virtual void v230(); virtual void v234(); virtual void v238(); virtual void v23c(); virtual void v240(); virtual void v244(); virtual void v248(); virtual void v24c(); virtual void v250(); virtual void v254(); virtual void v258(); virtual void v25c(); virtual void v260(); virtual void v264(); virtual void v268(); virtual void v26c(); virtual void v270(); virtual void v274(); virtual void v278(); virtual void v27c(); virtual void v280(); virtual void v284(); virtual void v288(); virtual void v28c(); virtual void v290(); virtual void v294(); virtual void v298(); virtual void v29c(); virtual void v2a0(); virtual void v2a4(); virtual void v2a8(); virtual void v2ac(); virtual void v2b0(); virtual void v2b4(); virtual void v2b8(); virtual void v2bc(); virtual void v2c0(); virtual void v2c4(); virtual void v2c8(); virtual void v2cc(); virtual void v2d0(); virtual void v2d4(); virtual void v2d8(); virtual void v2dc(); virtual void v2e0(); virtual void v2e4(); virtual void v2e8(); virtual void v2ec(); virtual void v2f0(); virtual void v2f4(); virtual void v2f8(); virtual void v2fc(); virtual void v300(); virtual void v304(); virtual void v308(); virtual void v30c(); virtual void v310(); virtual void v314(); virtual void v318(); virtual void v31c(); virtual void v320(); virtual void v324(); virtual void v328(); virtual void v32c(); virtual void v330(); virtual void v334(); virtual void v338(); virtual void v33c(); virtual void v340(); virtual void v344(); virtual void v348(); virtual void v34c(); virtual void v350(); virtual void v354(); virtual void v358(); virtual void v35c(); virtual void v360(); virtual void v364(); virtual void v368(); virtual void v36c(); virtual void v370(); virtual void v374(); virtual void v378(); virtual void v37c(); virtual void v380(); virtual void v384(); virtual void v388(); virtual void v38c(); virtual void v390(); virtual void v394(); virtual void v398(); virtual void v39c(); virtual void v3a0(); virtual void v3a4(); virtual void v3a8(); virtual void v3ac(); virtual void v3b0(); virtual void v3b4(); virtual void v3b8(); virtual void v3bc(); virtual void v3c0(); virtual void v3c4(); virtual void v3c8(); virtual void v3cc(); virtual void v3d0(); virtual void v3d4(); virtual void v3d8(); virtual void v3dc(); virtual void v3e0(); virtual void v3e4(); virtual void v3e8(); virtual void v3ec(); virtual void v3f0(); virtual void v3f4(); virtual void v3f8(); virtual void v3fc(); virtual void v400(); virtual void v404(); virtual void v408(); virtual void v40c(); virtual void v410(); virtual void v414(); virtual void v418(); virtual Combat* vf41c(); };
@@ -25033,7 +25031,7 @@ extern "C" Vector7b* __cdecl FUN_007b9e10(Vector7b* out, ActorA* actor, Target* 
 }
 }
 
-// @f3 0x007b8a50 (community match, verified in this file)
+// @f3 0x007b8a50
 extern float DAT_0108cbc8;
 namespace f3m_007b8a50 {
 namespace n7b8a50 {
@@ -25080,7 +25078,7 @@ void __cdecl FUN_007b8a50(const Pt* from, const Pt* to, int arrow, float t, cons
 }
 }   // namespace f3m_007b8a50
 
-// @f3 0x007a1c20 (community match, verified in this file)
+// @f3 0x007a1c20
 namespace f3m_007a1c20 {
 struct Arg7a1c20;
 struct El68 {
@@ -25125,7 +25123,7 @@ void OwnerList::FUN_007a1c20(Arg7a1c20* a)
 }
 }
 
-// @f3 0x007a83a0 (community match, verified in this file)
+// @f3 0x007a83a0
 extern float flt_00f61008;
 extern float flt_00f5f3a0;
 extern float flt_00f5f3ac;
@@ -25184,7 +25182,7 @@ bool Self::FUN_007a83a0(Actor* a, Ref* ref, NiPoint3* p, float f)
 }
 }   // namespace f3m_007a83a0
 
-// @f3 0x007b0e80 (community match, verified in this file)
+// @f3 0x007b0e80
 namespace f3m_007b0e80 {
 extern float DAT_0108cba0;
 class PtrArray {
@@ -25259,7 +25257,7 @@ void Owner::FUN_007b0e80(PtrArray* out)
 }
 }
 
-// @f3 0x007b7890 (community match, verified in this file)
+// @f3 0x007b7890
 #include <math.h>
 namespace f3m_007b7890 {
 struct NiPoint3 {
@@ -25336,7 +25334,7 @@ bool __cdecl CombatUtilities_IsTargetWithinStrikeAngle(Actor* a, Actor* b, float
 }
 }
 
-// @f3 0x007a9a60 (community match, verified in this file)
+// @f3 0x007a9a60
 namespace f3m_007a9a60 {
 namespace f3m_7a9a60w {
 struct Hashed {
@@ -25414,7 +25412,7 @@ Tree* Tree::FUN_007a9a60(int a1, int a2, HashList* hashes, SrcList* src, int arg
 }
 }   // namespace f3m_007a9a60
 
-// @f3 0x007a0ac0 (community match, verified in this file)
+// @f3 0x007a0ac0
 namespace f3m_007a0ac0 {
 namespace n7a0ac0 {
 struct Pt { float x, y, z; };
@@ -25733,7 +25731,7 @@ Ref* Group::FUN_007a0ac0(Ref* origin, Ref* favored, float radius)
 }
 }   // namespace f3m_007a0ac0
 
-// @f3 0x007a6db0 (community match, verified in this file)
+// @f3 0x007a6db0
 namespace f3m_007a6db0 {
 namespace M = ::f3m_007a2080::f3m_007a2080;
 struct TargetValueView {
@@ -25838,7 +25836,7 @@ void FUN_007a6db0_cls::FUN_007a6db0()
 }
 }   // namespace f3m_007a6db0
 
-// @f3 0x007b0fa0 (community match, verified in this file)
+// @f3 0x007b0fa0
 extern const double DAT_00dba730;
 extern const float DAT_00db8d7c, DAT_00db38b8;
 namespace f3m_007b0fa0 {
@@ -26056,7 +26054,7 @@ void Owner::FUN_007b0fa0(bool flag)
 }
 }   // namespace f3m_007b0fa0
 
-// @f3 0x007a3ca0 (community match, verified in this file)
+// @f3 0x007a3ca0
 namespace f3m_007a3ca0 {
 namespace resetca0 {struct Owner;struct Local {
 int unk00;
@@ -26087,7 +26085,7 @@ Entry* entries;unsigned count;int unk24;Callback* callback;bool active;unsigned 
 
 }   // namespace f3m_007a3ca0
 
-// @f3 0x007a81f0 (community match, verified in this file)
+// @f3 0x007a81f0
 namespace f3m_007a81f0 {
 namespace f3m_007a81f0 {
 struct Obj;
@@ -26399,7 +26397,7 @@ bool __stdcall FUN_007a81f0(Obj* self, Obj* other)
 
 }   // namespace f3m_007a81f0
 
-// @f3 0x007af650 (community match, verified in this file)
+// @f3 0x007af650
 namespace f3rw_007af650 {
 
 struct Vector3
@@ -26514,7 +26512,7 @@ void f3m_007b2790::Task79::FUN_007af650(void* argument)
     }
 }
 
-// @f3 0x007ac7e0 (community match, verified in this file)
+// @f3 0x007ac7e0
 namespace f3m_007ac7e0 {
 // FUN_007ac7e0 -- Target-style setter that replaces the Extra8 slot at 0x188.
 
@@ -26550,7 +26548,7 @@ void Target7ac::FUN_007ac7e0(int index, Form7ac* form, int value)
 }
 }   // namespace f3m_007ac7e0
 
-// @f3 0x007b1730 (community match, verified in this file)
+// @f3 0x007b1730
 namespace f3m_007b1730 {
 // 0x007b1730 -- reset/clear path.
 struct Sub7b : Block3C {
@@ -26577,7 +26575,7 @@ void Obj7b::FUN_007b1730(int a, int b)
 }
 }   // namespace f3m_007b1730
 
-// @f3 0x007a2b80 (community match, verified in this file)
+// @f3 0x007a2b80
 namespace f3m_007a2b80 {
 namespace Track7a2b80 {
 struct Ref {
@@ -26633,7 +26631,7 @@ void Owner::FUN_007a2b80(int unused, Ref* ref)
 }
 }   // namespace f3m_007a2b80
 
-// @f3 0x007accf0 (community match, verified in this file)
+// @f3 0x007accf0
 namespace Task7accf0 {
 struct Heap { void* FUN_0086b930(unsigned); void FUN_0086ba60(void*); };
 extern Heap DAT_01090a78;
@@ -26761,7 +26759,7 @@ if(unk1b8==key)unk1b8=0;
 }
 }
 
-// @f3 0x007b76a0 (community match, verified in this file)
+// @f3 0x007b76a0
 extern double FUN_00dc2d78;
 extern double FUN_00db7268;
 namespace f3m_007b76a0 {
@@ -26785,7 +26783,7 @@ void Scalar76a0::FUN_007b76a0(Reader76a0* reader)
 }
 }   // namespace f3m_007b76a0
 
-// @f3 0x007b6e20 (community match, verified in this file)
+// @f3 0x007b6e20
 extern float DAT_0108cba0;
 namespace f3m_007b6e20 {
 namespace f3m_007b6e20 {
@@ -26850,7 +26848,7 @@ void Map6e20::FUN_007b6e20()
 
 }   // namespace f3m_007b6e20
 
-// @f3 0x007bd960 (community match, verified in this file)
+// @f3 0x007bd960
 namespace f3m_007bd960 {
 // FUN_007bd960 - 0x007bd960, 188 bytes
 // Query-set entry: the set at param1 holds a PrjQueryObj at +0 and an embedded
@@ -26924,7 +26922,7 @@ void PrjOwner7b::FUN_007bd960(PrjSet7b* set, PrjLookup7b* lookup, float value)
 }
 }   // namespace f3m_007bd960
 
-// @f3 0x007bbfd0 (community match, verified in this file)
+// @f3 0x007bbfd0
 extern const double DAT_00dbe7c0;
 namespace f3m_007bbfd0 {
 namespace w7bbfd0 {
@@ -26941,7 +26939,7 @@ void Owner::FUN_007bbfd0(const Input* input) {
 }
 }   // namespace f3m_007bbfd0
 
-// @f3 0x007bbf60 (community match, verified in this file)
+// @f3 0x007bbf60
 namespace f3m_007bbf60 {
 // FUN_007bbf60 -- __thiscall wrapper: scales a 3-float vector and hands it to a
 // virtual function of the object embedded at this->unk08 + 0xD0.
@@ -27068,7 +27066,7 @@ void Outer::FUN_007bbf60(float* v)
 }
 }   // namespace f3m_007bbf60
 
-// @f3 0x007b8200 (community match, verified in this file)
+// @f3 0x007b8200
 #include <math.h>
 extern int DAT_00f606d8;
 namespace f3m_007b8200 {
@@ -27142,7 +27140,7 @@ AimPoint __cdecl CombatUtilities_GetProjectedPointForTarget(AimPoint kTarget, Ai
 }
 }   // namespace f3m_007b8200
 
-// @f3 0x007aa400 (community match, verified in this file)
+// @f3 0x007aa400
 namespace f3m_007aa400 {
 namespace NativePathSearch5c5f90 {
 namespace PathSearch {
@@ -27264,7 +27262,7 @@ PathNode* Search::FUN_007aa400()
 }
 }   // namespace f3m_007aa400
 
-// @f3 0x007aced0 (community match, verified in this file)
+// @f3 0x007aced0
 #include <math.h>
 extern float flt_00e02248;
 extern double dbl_00dd8f60;
@@ -27513,7 +27511,7 @@ bool Combat::FUN_007aced0(Path* p, NiPoint3* to, Actor* a, bool facing)
 }
 }   // namespace f3m_007aced0
 
-// @f3 0x007ac160 (community match, verified in this file)
+// @f3 0x007ac160
 extern const float flt_00e1a780;
 namespace f3m_007ac160 {
 namespace n7ac160 {
@@ -27543,7 +27541,7 @@ bool __cdecl FUN_007ac160(n7ac160::Obj* a, n7ac160::Vec3* b, bool force)
 
 }   // namespace f3m_007ac160
 
-// @f3 0x007b66f0 (community match, verified in this file)
+// @f3 0x007b66f0
 namespace f3m_007b66f0 {
 namespace f3m_007b66f0 {
 
@@ -27615,7 +27613,7 @@ void Map::FUN_007b66f0(Buffer* output)
 
 }   // namespace f3m_007b66f0
 
-// @f3 0x007b9aa0 (community match, verified in this file)
+// @f3 0x007b9aa0
 namespace f3m_007b9aa0 {
 namespace TB7B {
 struct Vec3 {float x,y,z;}; struct Vec4 {float x,y,z,w;}; struct Filter {unsigned bits;}; struct Actor; struct FUN_007b76e0; struct Query;
@@ -27675,7 +27673,7 @@ bool __cdecl FUN_007b9aa0(Actor* a, Actor* b, Vec3* from, Vec3* to, int unused, 
 }
 }   // namespace f3m_007b9aa0
 
-// @f3 0x007a7e30 (community match, verified in this file)
+// @f3 0x007a7e30
 #include <string.h>
 extern "C" void __cdecl FUN_00887da0(const char* format, unsigned int id, const char* name);
 namespace w3_7a7e30 {
@@ -28000,7 +27998,7 @@ Group* Manager::FUN_007a7e30(Actor* actor)
 }
 }
 
-// @f3 0x007b5f40 (community match, verified in this file)
+// @f3 0x007b5f40
 namespace f3m_007b5f40 {
 namespace Append415{extern __declspec(thread) int DAT_0117c298;struct Tag{int previous;Tag(){previous=DAT_0117c298;DAT_0117c298=43;}~Tag(){DAT_0117c298=previous;}};struct Heap{void*FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;extern int DAT_00e12a7c;struct Array;extern void*(__thiscall*DAT_00e12a80)(Array*,unsigned int);struct Array{void*vtable;void**data;unsigned int count,capacity,unk10;Array(unsigned int size){vtable=&DAT_00e12a7c;data=0;count=0;capacity=0;data=(void**)DAT_00e12a80(this,size);capacity=size;unk10=0;}static void*operator new(unsigned int size){return DAT_01090a78.FUN_0086b930(size);}static void operator delete(void*p){DAT_01090a78.FUN_0086ba60(p);}unsigned int FUN_005e5350();};struct Owner {
     struct Entry {
@@ -28029,7 +28027,7 @@ namespace Append415{extern __declspec(thread) int DAT_0117c298;struct Tag{int pr
         return found;
     }
 };
-__declspec(noinline) bool Owner::FUN_00bea7b0(void* key, Array** out)
+bool Owner::FUN_00bea7b0(void* key, Array** out)
 {
     for (Entry* entry = buckets[HashKey(key)]; entry; entry = entry->next) {
         if (EqualKeys(key, entry->key)) {
@@ -28051,7 +28049,7 @@ void Owner::FUN_007b5f40(void* key,void* value)
 }
 }   // namespace f3m_007b5f40
 
-// @f3 0x007bdb20 (community match, verified in this file)
+// @f3 0x007bdb20
 namespace f3m_007bdb20 {
 // Explosion helper: creates the sphere shape and the simple shape phantom used to
 // collect everything inside the blast radius. Reconstructed under /MT /O2 /GS /EHsc /Gy.
@@ -28388,7 +28386,7 @@ void Explosion::FUN_007bdb20()
 }
 }   // namespace f3m_007bdb20
 
-// @f3 0x007ad760 (community match, verified in this file)
+// @f3 0x007ad760
 namespace f3m_007ad760 {
 namespace f3m_007ad760 {
 
@@ -28440,7 +28438,7 @@ bool Target::FUN_007ad760(int key)
 }
 }   // namespace f3m_007ad760
 
-// @f3 0x007ad520 (community match, verified in this file)
+// @f3 0x007ad520
 namespace w7ad520 {
 struct Pt { float x, y, z; Pt() {} Pt(float a, float b, float c) : x(a), y(b), z(c) {} float SqrLength() const { return x * x + y * y + z * z; } };
 extern Pt DAT_0108ec68;
@@ -28621,7 +28619,7 @@ bool Owner::FUN_007ad520(Obj* obj, Ref* skip)
 }
 }
 
-// @f3 0x007a7a50 (community match, verified in this file)
+// @f3 0x007a7a50
 namespace f3m_007a7a50 {
 namespace w7a7a50 {
 using f3m_007a7320::Map0816;
@@ -28703,7 +28701,7 @@ void Owner::FUN_007a7a50(Save* s)
 }
 }   // namespace f3m_007a7a50
 
-// @f3 0x007b80e0 (community match, verified in this file)
+// @f3 0x007b80e0
 #include <math.h>
 extern const float DAT_00f70590;
 namespace f3m_007b80e0 {
@@ -28745,7 +28743,7 @@ Pt __cdecl FUN_007b80e0(Pt a, Pt b)
 }
 }   // namespace f3m_007b80e0
 
-// @f3 0x007a51f0 (community match, verified in this file)
+// @f3 0x007a51f0
 extern float DAT_00db7260, DAT_00e01a6c, DAT_00f6fe24, DAT_00f6fe20, DAT_00f6fe1c;
 extern float DAT_0108cba0, DAT_00f6fe18, DAT_00f6fe14, DAT_00f6fe10;
 extern float DAT_00f6fe0c, DAT_0108c900, DAT_00dc2e08, DAT_00f6fe08, DAT_00f6fe04, DAT_00f6fe00, DAT_00f6fdfc;
@@ -29343,7 +29341,7 @@ Actor7a* List7a::FUN_007a51f0(Actor7a* who) {
 }
 }   // namespace f3m_007a51f0
 
-// @f3 0x007bf200 (community match, verified in this file)
+// @f3 0x007bf200
 namespace f3m_007bf200 {
 
 struct Vec32 {float x,y,z;};
@@ -29711,7 +29709,7 @@ void Projectile32::FUN_007bf200()
 }
 }   // namespace f3m_007bf200
 
-// @f3 0x007bb320 (community match, verified in this file)
+// @f3 0x007bb320
 namespace f3m_007bb320 {
 extern "C" void* __cdecl FUN_00bffa60(void*, const void*, unsigned);
 
@@ -29743,7 +29741,7 @@ FUN_007bb320_Class* FUN_007bb320_Class::FUN_007bb320(const Record672* source) {
 }
 }   // namespace f3m_007bb320
 
-// @f3 0x007b6530 (community match, verified in this file)
+// @f3 0x007b6530
 namespace f3m_007b6530 {
 struct Heap { void FUN_0086ba60(void* p); };
 extern Heap DAT_01090a78;
@@ -29767,7 +29765,7 @@ struct Map {
     void FUN_00899cf0(unsigned id);
     void FUN_007b6530(Key* key);
 };
-__declspec(noinline) bool Map::FUN_00bea7b0(unsigned id, Value** out)
+bool Map::FUN_00bea7b0(unsigned id, Value** out)
 {
     for (MapItem* item = buckets[Hash(id)]; item; item = item->next) {
         if (Equal(id, item->id)) {
@@ -29791,7 +29789,7 @@ void Map::FUN_007b6530(Key* key)
 }
 }
 
-// @f3 0x007ab1d0 (community match, verified in this file)
+// @f3 0x007ab1d0
 namespace f3m_007ab1d0 {
 namespace batch14_15 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -29804,15 +29802,15 @@ struct Input {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;un
 struct FUN_007a9a60 {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;FUN_007a9a60(unsigned,unsigned,ArrayA*,ArrayB*,void*);static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
 struct Node {float cost,weight;Input* input;};struct NodeQueue {unsigned unknown;void FUN_007aa190(Node*);};
 struct Owner;struct FUN_007ab140 {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;FUN_007ab140(Owner*,FUN_007a9a60*,ArrayA*);static void* operator new(unsigned n){return DAT_01090a78.FUN_0086b930(n);}static void operator delete(void* p){DAT_01090a78.FUN_0086ba60(p);}};
-struct Owner {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;unsigned unk110;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;unsigned unk194;unsigned unk198;unsigned unk19c;unsigned unk1a0;unsigned unk1a4;unsigned unk1a8;unsigned unk1ac;unsigned unk1b0;unsigned unk1b4;unsigned unk1b8;unsigned unk1bc;unsigned unk1c0;unsigned unk1c4;unsigned unk1c8;unsigned unk1cc;unsigned unk1d0;unsigned unk1d4;unsigned unk1d8;unsigned unk1dc;unsigned unk1e0;unsigned unk1e4;unsigned unk1e8;unsigned unk1ec;unsigned unk1f0;unsigned unk1f4;unsigned unk1f8;unsigned unk1fc;unsigned unk200;unsigned unk204;unsigned unk208;unsigned unk20c;unsigned unk210;unsigned unk214;unsigned unk218;unsigned unk21c;unsigned unk220;unsigned unk224;unsigned unk228;unsigned unk22c;unsigned unk230;unsigned unk234;unsigned unk238;unsigned unk23c;unsigned unk240;unsigned unk244;unsigned unk248;unsigned unk24c;unsigned unk250;unsigned unk254;unsigned unk258;unsigned unk25c;unsigned unk260;unsigned unk264;unsigned unk268;unsigned unk26c;unsigned unk270;unsigned unk274;unsigned unk278;unsigned unk27c;unsigned unk280;unsigned unk284;unsigned unk288;unsigned unk28c;unsigned unk290;unsigned unk294;unsigned unk298;unsigned unk29c;unsigned unk2a0;unsigned unk2a4;unsigned unk2a8;unsigned unk2ac;unsigned unk2b0;unsigned unk2b4;unsigned unk2b8;unsigned unk2bc;unsigned unk2c0;unsigned unk2c4;unsigned unk2c8;unsigned unk2cc;unsigned unk2d0;unsigned unk2d4;unsigned unk2d8;unsigned unk2dc;unsigned unk2e0;unsigned unk2e4;unsigned unk2e8;unsigned unk2ec;unsigned unk2f0;unsigned unk2f4;unsigned unk2f8;unsigned unk2fc;unsigned unk300;unsigned unk304;unsigned unk308;unsigned unk30c;unsigned unk310;unsigned unk314;unsigned unk318;unsigned unk31c;unsigned unk320;unsigned unk324;unsigned unk328;unsigned unk32c;unsigned unk330;unsigned unk334;unsigned unk338;unsigned unk33c;unsigned unk340;unsigned unk344;unsigned unk348;unsigned unk34c;unsigned unk350;unsigned unk354;unsigned unk358;unsigned unk35c;unsigned unk360;unsigned unk364;unsigned unk368;unsigned unk36c;unsigned unk370;unsigned unk374;unsigned unk378;unsigned unk37c;unsigned unk380;unsigned unk384;unsigned unk388;unsigned unk38c;unsigned unk390;unsigned unk394;unsigned unk398;unsigned unk39c;unsigned unk3a0;unsigned unk3a4;unsigned unk3a8;unsigned unk3ac;unsigned unk3b0;unsigned unk3b4;unsigned unk3b8;unsigned unk3bc;unsigned unk3c0;unsigned unk3c4;unsigned unk3c8;unsigned unk3cc;unsigned unk3d0;unsigned unk3d4;unsigned unk3d8;unsigned unk3dc;unsigned unk3e0;unsigned unk3e4;unsigned unk3e8;unsigned unk3ec;unsigned unk3f0;unsigned unk3f4;unsigned unk3f8;unsigned unk3fc;unsigned unk400;unsigned unk404;unsigned unk408;unsigned unk40c;unsigned unk410;unsigned unk414;unsigned unk418;unsigned unk41c;unsigned unk420;unsigned unk424;unsigned unk428;unsigned unk42c;unsigned unk430;unsigned unk434;unsigned unk438;unsigned unk43c;unsigned unk440;unsigned unk444;unsigned unk448;unsigned unk44c;unsigned unk450;unsigned unk454;unsigned unk458;unsigned unk45c;unsigned unk460;unsigned unk464;unsigned unk468;unsigned unk46c;unsigned unk470;unsigned unk474;unsigned unk478;unsigned unk47c;unsigned unk480;unsigned unk484;unsigned unk488;unsigned unk48c;unsigned unk490;unsigned unk494;unsigned unk498;unsigned unk49c;unsigned unk4a0;unsigned unk4a4;unsigned unk4a8;unsigned unk4ac;unsigned unk4b0;unsigned unk4b4;unsigned unk4b8;unsigned unk4bc;unsigned unk4c0;unsigned unk4c4;unsigned unk4c8;unsigned unk4cc;unsigned unk4d0;unsigned unk4d4;unsigned unk4d8;unsigned unk4dc;unsigned unk4e0;unsigned unk4e4;unsigned unk4e8;unsigned unk4ec;unsigned unk4f0;unsigned unk4f4;unsigned unk4f8;unsigned unk4fc;unsigned unk500;unsigned unk504;unsigned unk508;unsigned unk50c;unsigned unk510;unsigned unk514;unsigned unk518;unsigned unk51c;unsigned unk520;unsigned unk524;unsigned unk528;unsigned unk52c;unsigned unk530;unsigned unk534;unsigned unk538;unsigned unk53c;unsigned unk540;unsigned unk544;unsigned unk548;unsigned unk54c;unsigned unk550;unsigned unk554;unsigned unk558;unsigned unk55c;unsigned unk560;unsigned unk564;unsigned unk568;unsigned unk56c;unsigned unk570;unsigned unk574;unsigned unk578;unsigned unk57c;unsigned unk580;unsigned unk584;unsigned unk588;unsigned unk58c;unsigned unk590;unsigned unk594;unsigned unk598;unsigned unk59c;unsigned unk5a0;unsigned unk5a4;unsigned unk5a8;unsigned unk5ac;unsigned unk5b0;unsigned unk5b4;unsigned unk5b8;unsigned unk5bc;unsigned unk5c0;unsigned unk5c4;unsigned unk5c8;unsigned unk5cc;unsigned unk5d0;unsigned unk5d4;unsigned unk5d8;unsigned unk5dc;unsigned unk5e0;unsigned unk5e4;unsigned unk5e8;unsigned unk5ec;unsigned unk5f0;unsigned unk5f4;unsigned unk5f8;unsigned unk5fc;unsigned unk600;unsigned unk604;unsigned unk608;unsigned unk60c;unsigned unk610;unsigned unk614;unsigned unk618;unsigned unk61c;unsigned unk620;unsigned unk624;unsigned unk628;unsigned unk62c;unsigned unk630;unsigned unk634;unsigned unk638;unsigned unk63c;unsigned unk640;unsigned unk644;unsigned unk648;unsigned unk64c;unsigned unk650;unsigned unk654;unsigned unk658;unsigned unk65c;unsigned unk660;unsigned unk664;unsigned unk668;unsigned unk66c;unsigned unk670;unsigned unk674;unsigned unk678;unsigned unk67c;unsigned unk680;unsigned unk684;unsigned unk688;unsigned unk68c;unsigned unk690;unsigned unk694;unsigned unk698;unsigned unk69c;unsigned unk6a0;unsigned unk6a4;unsigned unk6a8;unsigned unk6ac;unsigned unk6b0;unsigned unk6b4;unsigned unk6b8;unsigned unk6bc;unsigned unk6c0;unsigned unk6c4;unsigned unk6c8;unsigned unk6cc;unsigned unk6d0;unsigned unk6d4;unsigned unk6d8;unsigned unk6dc;unsigned unk6e0;unsigned unk6e4;unsigned unk6e8;unsigned unk6ec;unsigned unk6f0;unsigned unk6f4;unsigned unk6f8;unsigned unk6fc;unsigned unk700;unsigned unk704;unsigned unk708;unsigned unk70c;unsigned unk710;unsigned unk714;unsigned unk718;unsigned unk71c;unsigned unk720;unsigned unk724;unsigned unk728;unsigned unk72c;unsigned unk730;unsigned unk734;unsigned unk738;unsigned unk73c;unsigned unk740;unsigned unk744;unsigned unk748;unsigned unk74c;unsigned unk750;unsigned unk754;unsigned unk758;unsigned unk75c;unsigned unk760;unsigned unk764;unsigned unk768;unsigned unk76c;unsigned unk770;unsigned unk774;unsigned unk778;unsigned unk77c;unsigned unk780;unsigned unk784;unsigned unk788;unsigned unk78c;unsigned unk790;unsigned unk794;unsigned unk798;unsigned unk79c;unsigned unk7a0;unsigned unk7a4;unsigned unk7a8;unsigned unk7ac;unsigned unk7b0;unsigned unk7b4;unsigned unk7b8;unsigned unk7bc;unsigned unk7c0;unsigned unk7c4;unsigned unk7c8;unsigned unk7cc;unsigned unk7d0;unsigned unk7d4;unsigned unk7d8;unsigned unk7dc;unsigned unk7e0;unsigned unk7e4;unsigned unk7e8;unsigned unk7ec;unsigned unk7f0;unsigned unk7f4;unsigned unk7f8;unsigned unk7fc;unsigned unk800;unsigned unk804;unsigned unk808;unsigned unk80c;unsigned unk810;unsigned unk814;unsigned unk818;unsigned unk81c;unsigned unk820;unsigned unk824;unsigned unk828;unsigned unk82c;unsigned unk830;unsigned unk834;unsigned unk838;unsigned unk83c;unsigned unk840;unsigned unk844;unsigned unk848;unsigned unk84c;unsigned unk850;unsigned unk854;unsigned unk858;unsigned unk85c;unsigned unk860;unsigned unk864;unsigned unk868;unsigned unk86c;unsigned unk870;unsigned unk874;unsigned unk878;unsigned unk87c;unsigned unk880;unsigned unk884;unsigned unk888;unsigned unk88c;unsigned unk890;unsigned unk894;unsigned unk898;unsigned unk89c;unsigned unk8a0;unsigned unk8a4;unsigned unk8a8;unsigned unk8ac;unsigned unk8b0;unsigned unk8b4;unsigned unk8b8;unsigned unk8bc;unsigned unk8c0;unsigned unk8c4;unsigned unk8c8;unsigned unk8cc;unsigned unk8d0;unsigned unk8d4;unsigned unk8d8;unsigned unk8dc;unsigned unk8e0;unsigned unk8e4;unsigned unk8e8;unsigned unk8ec;unsigned unk8f0;unsigned unk8f4;unsigned unk8f8;unsigned unk8fc;unsigned unk900;unsigned unk904;unsigned unk908;unsigned unk90c;unsigned unk910;unsigned unk914;unsigned unk918;unsigned unk91c;unsigned unk920;unsigned unk924;unsigned unk928;unsigned unk92c;unsigned unk930;unsigned unk934;unsigned unk938;unsigned unk93c;unsigned unk940;unsigned unk944;unsigned unk948;unsigned unk94c;unsigned unk950;unsigned unk954;unsigned unk958;unsigned unk95c;unsigned unk960;unsigned unk964;unsigned unk968;unsigned unk96c;unsigned unk970;unsigned unk974;unsigned unk978;unsigned unk97c;unsigned unk980;unsigned unk984;unsigned unk988;unsigned unk98c;unsigned unk990;unsigned unk994;unsigned unk998;unsigned unk99c;unsigned unk9a0;unsigned unk9a4;unsigned unk9a8;unsigned unk9ac;unsigned unk9b0;unsigned unk9b4;unsigned unk9b8;unsigned unk9bc;unsigned unk9c0;unsigned unk9c4;unsigned unk9c8;unsigned unk9cc;unsigned unk9d0;unsigned unk9d4;unsigned unk9d8;unsigned unk9dc;unsigned unk9e0;unsigned unk9e4;unsigned unk9e8;unsigned unk9ec;unsigned unk9f0;unsigned unk9f4;unsigned unk9f8;unsigned unk9fc;unsigned unka00;unsigned unka04;unsigned unka08;unsigned unka0c;unsigned unka10;unsigned unka14;unsigned unka18;unsigned unka1c;unsigned unka20;unsigned unka24;unsigned unka28;unsigned unka2c;unsigned unka30;unsigned unka34;unsigned unka38;unsigned unka3c;unsigned unka40;unsigned unka44;unsigned unka48;unsigned unka4c;unsigned unka50;unsigned unka54;unsigned unka58;unsigned unka5c;unsigned unka60;unsigned unka64;unsigned unka68;unsigned unka6c;unsigned unka70;unsigned unka74;unsigned unka78;unsigned unka7c;unsigned unka80;unsigned unka84;unsigned unka88;unsigned unka8c;unsigned unka90;unsigned unka94;unsigned unka98;unsigned unka9c;unsigned unkaa0;unsigned unkaa4;unsigned unkaa8;unsigned unkaac;unsigned unkab0;unsigned unkab4;unsigned unkab8;unsigned unkabc;unsigned unkac0;unsigned unkac4;unsigned unkac8;unsigned unkacc;unsigned unkad0;unsigned unkad4;unsigned unkad8;unsigned unkadc;unsigned unkae0;unsigned unkae4;unsigned unkae8;unsigned unkaec;unsigned unkaf0;unsigned unkaf4;unsigned unkaf8;unsigned unkafc;unsigned unkb00;unsigned unkb04;unsigned unkb08;unsigned unkb0c;unsigned unkb10;unsigned unkb14;unsigned unkb18;unsigned unkb1c;unsigned unkb20;unsigned unkb24;unsigned unkb28;unsigned unkb2c;unsigned unkb30;unsigned unkb34;unsigned unkb38;unsigned unkb3c;unsigned unkb40;unsigned unkb44;unsigned unkb48;unsigned unkb4c;unsigned unkb50;unsigned unkb54;unsigned unkb58;unsigned unkb5c;unsigned unkb60;unsigned unkb64;unsigned unkb68;unsigned unkb6c;unsigned unkb70;unsigned unkb74;unsigned unkb78;unsigned unkb7c;unsigned unkb80;unsigned unkb84;unsigned unkb88;unsigned unkb8c;unsigned unkb90;unsigned unkb94;unsigned unkb98;unsigned unkb9c;unsigned unkba0;unsigned unkba4;unsigned unkba8;unsigned unkbac;unsigned unkbb0;unsigned unkbb4;unsigned unkbb8;unsigned unkbbc;unsigned unkbc0;unsigned unkbc4;unsigned unkbc8;unsigned unkbcc;unsigned unkbd0;unsigned unkbd4;unsigned unkbd8;unsigned unkbdc;unsigned unkbe0;unsigned unkbe4;unsigned unkbe8;unsigned unkbec;unsigned unkbf0;unsigned unkbf4;unsigned unkbf8;unsigned unkbfc;unsigned unkc00;unsigned unkc04;unsigned unkc08;unsigned unkc0c;unsigned unkc10;unsigned unkc14;unsigned unkc18;unsigned unkc1c;unsigned unkc20;unsigned unkc24;unsigned unkc28;unsigned unkc2c;unsigned unkc30;unsigned unkc34;unsigned unkc38;unsigned unkc3c;unsigned unkc40;unsigned unkc44;unsigned unkc48;unsigned unkc4c;unsigned unkc50;unsigned unkc54;unsigned unkc58;unsigned unkc5c;unsigned unkc60;unsigned unkc64;unsigned unkc68;unsigned unkc6c;unsigned unkc70;unsigned unkc74;unsigned unkc78;unsigned unkc7c;unsigned unkc80;unsigned unkc84;unsigned unkc88;unsigned unkc8c;unsigned unkc90;unsigned unkc94;unsigned unkc98;unsigned unkc9c;unsigned unkca0;unsigned unkca4;unsigned unkca8;unsigned unkcac;unsigned unkcb0;unsigned unkcb4;unsigned unkcb8;unsigned unkcbc;unsigned unkcc0;unsigned unkcc4;unsigned unkcc8;unsigned unkccc;unsigned unkcd0;unsigned unkcd4;unsigned unkcd8;unsigned unkcdc;unsigned unkce0;unsigned unkce4;unsigned unkce8;unsigned unkcec;unsigned unkcf0;unsigned unkcf4;unsigned unkcf8;unsigned unkcfc;unsigned unkd00;unsigned unkd04;unsigned unkd08;unsigned unkd0c;unsigned unkd10;unsigned unkd14;unsigned unkd18;unsigned unkd1c;unsigned unkd20;unsigned unkd24;unsigned unkd28;unsigned unkd2c;unsigned unkd30;unsigned unkd34;unsigned unkd38;unsigned unkd3c;unsigned unkd40;unsigned unkd44;unsigned unkd48;unsigned unkd4c;unsigned unkd50;unsigned unkd54;unsigned unkd58;unsigned unkd5c;unsigned unkd60;unsigned unkd64;unsigned unkd68;unsigned unkd6c;unsigned unkd70;unsigned unkd74;unsigned unkd78;unsigned unkd7c;unsigned unkd80;unsigned unkd84;unsigned unkd88;unsigned unkd8c;unsigned unkd90;unsigned unkd94;unsigned unkd98;unsigned unkd9c;unsigned unkda0;unsigned unkda4;unsigned unkda8;unsigned unkdac;unsigned unkdb0;unsigned unkdb4;unsigned unkdb8;unsigned unkdbc;unsigned unkdc0;unsigned unkdc4;unsigned unkdc8;unsigned unkdcc;unsigned unkdd0;unsigned unkdd4;unsigned unkdd8;unsigned unkddc;unsigned unkde0;unsigned unkde4;unsigned unkde8;unsigned unkdec;unsigned unkdf0;unsigned unkdf4;unsigned unkdf8;unsigned unkdfc;unsigned unke00;unsigned unke04;unsigned unke08;unsigned unke0c;unsigned unke10;unsigned unke14;unsigned unke18;unsigned unke1c;unsigned unke20;unsigned unke24;unsigned unke28;unsigned unke2c;unsigned unke30;unsigned unke34;unsigned unke38;unsigned unke3c;unsigned unke40;unsigned unke44;unsigned unke48;unsigned unke4c;unsigned unke50;unsigned unke54;unsigned unke58;unsigned unke5c;unsigned unke60;unsigned unke64;unsigned unke68;unsigned unke6c;unsigned unke70;unsigned unke74;unsigned unke78;unsigned unke7c;unsigned unke80;unsigned unke84;unsigned unke88;unsigned unke8c;unsigned unke90;unsigned unke94;unsigned unke98;unsigned unke9c;unsigned unkea0;unsigned unkea4;unsigned unkea8;unsigned unkeac;unsigned unkeb0;unsigned unkeb4;unsigned unkeb8;unsigned unkebc;unsigned unkec0;unsigned unkec4;unsigned unkec8;unsigned unkecc;unsigned unked0;unsigned unked4;unsigned unked8;unsigned unkedc;unsigned unkee0;unsigned unkee4;unsigned unkee8;unsigned unkeec;unsigned unkef0;unsigned unkef4;unsigned unkef8;unsigned unkefc;unsigned unkf00;unsigned unkf04;unsigned unkf08;unsigned unkf0c;unsigned unkf10;unsigned unkf14;unsigned unkf18;unsigned unkf1c;unsigned unkf20;unsigned unkf24;unsigned unkf28;unsigned unkf2c;unsigned unkf30;unsigned unkf34;unsigned unkf38;unsigned unkf3c;unsigned unkf40;unsigned unkf44;unsigned unkf48;unsigned unkf4c;unsigned unkf50;unsigned unkf54;unsigned unkf58;unsigned unkf5c;unsigned unkf60;unsigned unkf64;unsigned unkf68;unsigned unkf6c;unsigned unkf70;unsigned unkf74;unsigned unkf78;unsigned unkf7c;unsigned unkf80;unsigned unkf84;unsigned unkf88;unsigned unkf8c;unsigned unkf90;unsigned unkf94;unsigned unkf98;unsigned unkf9c;unsigned unkfa0;unsigned unkfa4;unsigned unkfa8;unsigned unkfac;unsigned unkfb0;unsigned unkfb4;unsigned unkfb8;unsigned unkfbc;unsigned unkfc0;unsigned unkfc4;unsigned unkfc8;unsigned unkfcc;unsigned unkfd0;unsigned unkfd4;unsigned unkfd8;unsigned unkfdc;unsigned unkfe0;unsigned unkfe4;unsigned unkfe8;unsigned unkfec;unsigned unkff0;unsigned unkff4;unsigned unkff8;unsigned unkffc;unsigned unk1000;unsigned unk1004;unsigned unk1008;unsigned unk100c;unsigned unk1010;unsigned unk1014;unsigned unk1018;unsigned unk101c;unsigned unk1020;unsigned unk1024;unsigned unk1028;unsigned unk102c;unsigned unk1030;unsigned unk1034;unsigned unk1038;unsigned unk103c;unsigned unk1040;unsigned unk1044;unsigned unk1048;unsigned unk104c;unsigned unk1050;unsigned unk1054;unsigned unk1058;unsigned unk105c;unsigned unk1060;unsigned unk1064;unsigned unk1068;unsigned unk106c;unsigned unk1070;unsigned unk1074;unsigned unk1078;unsigned unk107c;unsigned unk1080;unsigned unk1084;unsigned unk1088;unsigned unk108c;unsigned unk1090;unsigned unk1094;unsigned unk1098;unsigned unk109c;unsigned unk10a0;unsigned unk10a4;unsigned unk10a8;unsigned unk10ac;unsigned unk10b0;unsigned unk10b4;unsigned unk10b8;unsigned unk10bc;unsigned unk10c0;unsigned unk10c4;unsigned unk10c8;unsigned unk10cc;unsigned unk10d0;unsigned unk10d4;unsigned unk10d8;unsigned unk10dc;unsigned unk10e0;unsigned unk10e4;unsigned unk10e8;unsigned unk10ec;unsigned unk10f0;unsigned unk10f4;unsigned unk10f8;unsigned unk10fc;unsigned unk1100;unsigned unk1104;unsigned unk1108;unsigned unk110c;unsigned unk1110;unsigned unk1114;unsigned unk1118;unsigned unk111c;unsigned unk1120;unsigned unk1124;unsigned unk1128;unsigned unk112c;unsigned unk1130;unsigned unk1134;unsigned unk1138;unsigned unk113c;unsigned unk1140;unsigned unk1144;unsigned unk1148;unsigned unk114c;unsigned unk1150;unsigned unk1154;unsigned unk1158;unsigned unk115c;unsigned unk1160;unsigned unk1164;unsigned unk1168;unsigned unk116c;unsigned unk1170;unsigned unk1174;unsigned unk1178;unsigned unk117c;unsigned unk1180;unsigned unk1184;unsigned unk1188;unsigned unk118c;unsigned unk1190;unsigned unk1194;unsigned unk1198;unsigned unk119c;unsigned unk11a0;unsigned unk11a4;unsigned unk11a8;unsigned unk11ac;unsigned unk11b0;unsigned unk11b4;unsigned unk11b8;unsigned unk11bc;unsigned unk11c0;unsigned unk11c4;unsigned unk11c8;unsigned unk11cc;unsigned unk11d0;unsigned unk11d4;unsigned unk11d8;unsigned unk11dc;unsigned unk11e0;unsigned unk11e4;unsigned unk11e8;unsigned unk11ec;unsigned unk11f0;unsigned unk11f4;unsigned unk11f8;unsigned unk11fc;unsigned unk1200;unsigned unk1204;unsigned unk1208;unsigned unk120c;unsigned unk1210;unsigned unk1214;unsigned unk1218;unsigned unk121c;unsigned unk1220;unsigned unk1224;unsigned unk1228;unsigned unk122c;unsigned unk1230;unsigned unk1234;unsigned unk1238;unsigned unk123c;unsigned unk1240;unsigned unk1244;unsigned unk1248;unsigned unk124c;unsigned unk1250;unsigned unk1254;unsigned unk1258;unsigned unk125c;unsigned unk1260;unsigned unk1264;unsigned unk1268;unsigned unk126c;unsigned unk1270;unsigned unk1274;unsigned unk1278;unsigned unk127c;unsigned unk1280;unsigned unk1284;unsigned unk1288;unsigned unk128c;unsigned unk1290;unsigned unk1294;unsigned unk1298;unsigned unk129c;unsigned unk12a0;unsigned unk12a4;unsigned unk12a8;unsigned unk12ac;unsigned unk12b0;unsigned unk12b4;unsigned unk12b8;unsigned unk12bc;unsigned unk12c0;unsigned unk12c4;unsigned unk12c8;unsigned unk12cc;unsigned unk12d0;unsigned unk12d4;unsigned unk12d8;unsigned unk12dc;unsigned unk12e0;unsigned unk12e4;unsigned unk12e8;unsigned unk12ec;unsigned unk12f0;unsigned unk12f4;unsigned unk12f8;unsigned unk12fc;unsigned unk1300;unsigned unk1304;unsigned unk1308;unsigned unk130c;unsigned unk1310;unsigned unk1314;unsigned unk1318;unsigned unk131c;unsigned unk1320;unsigned unk1324;unsigned unk1328;unsigned unk132c;unsigned unk1330;unsigned unk1334;unsigned unk1338;unsigned unk133c;unsigned unk1340;unsigned unk1344;unsigned unk1348;unsigned unk134c;unsigned unk1350;unsigned unk1354;unsigned unk1358;unsigned unk135c;unsigned unk1360;unsigned unk1364;unsigned unk1368;unsigned unk136c;unsigned unk1370;unsigned unk1374;unsigned unk1378;unsigned unk137c;unsigned unk1380;unsigned unk1384;unsigned unk1388;unsigned unk138c;unsigned unk1390;unsigned unk1394;unsigned unk1398;unsigned unk139c;unsigned unk13a0;unsigned unk13a4;unsigned unk13a8;unsigned unk13ac;unsigned unk13b0;unsigned unk13b4;unsigned unk13b8;unsigned unk13bc;unsigned unk13c0;unsigned unk13c4;unsigned unk13c8;unsigned unk13cc;unsigned unk13d0;unsigned unk13d4;unsigned unk13d8;unsigned unk13dc;unsigned unk13e0;unsigned unk13e4;unsigned unk13e8;unsigned unk13ec;unsigned unk13f0;unsigned unk13f4;unsigned unk13f8;unsigned unk13fc;unsigned unk1400;unsigned unk1404;unsigned unk1408;unsigned unk140c;unsigned unk1410;unsigned unk1414;unsigned unk1418;unsigned unk141c;unsigned unk1420;unsigned unk1424;unsigned unk1428;unsigned unk142c;unsigned unk1430;unsigned unk1434;unsigned unk1438;unsigned unk143c;unsigned unk1440;unsigned unk1444;unsigned unk1448;unsigned unk144c;unsigned unk1450;unsigned unk1454;unsigned unk1458;unsigned unk145c;unsigned unk1460;unsigned unk1464;unsigned unk1468;unsigned unk146c;unsigned unk1470;unsigned unk1474;unsigned unk1478;unsigned unk147c;unsigned unk1480;unsigned unk1484;unsigned unk1488;unsigned unk148c;unsigned unk1490;unsigned unk1494;unsigned unk1498;unsigned unk149c;unsigned unk14a0;unsigned unk14a4;unsigned unk14a8;unsigned unk14ac;unsigned unk14b0;unsigned unk14b4;unsigned unk14b8;unsigned unk14bc;unsigned unk14c0;unsigned unk14c4;unsigned unk14c8;unsigned unk14cc;unsigned unk14d0;unsigned unk14d4;unsigned unk14d8;unsigned unk14dc;unsigned unk14e0;unsigned unk14e4;unsigned unk14e8;unsigned unk14ec;unsigned unk14f0;unsigned unk14f4;unsigned unk14f8;unsigned unk14fc;unsigned unk1500;unsigned unk1504;unsigned unk1508;unsigned unk150c;unsigned unk1510;unsigned unk1514;unsigned unk1518;unsigned unk151c;unsigned unk1520;unsigned unk1524;unsigned unk1528;unsigned unk152c;unsigned unk1530;unsigned unk1534;unsigned unk1538;unsigned unk153c;unsigned unk1540;unsigned unk1544;unsigned unk1548;unsigned unk154c;unsigned unk1550;unsigned unk1554;unsigned unk1558;unsigned unk155c;unsigned unk1560;unsigned unk1564;unsigned unk1568;unsigned unk156c;unsigned unk1570;unsigned unk1574;unsigned unk1578;unsigned unk157c;unsigned unk1580;unsigned unk1584;unsigned unk1588;unsigned unk158c;unsigned unk1590;unsigned unk1594;unsigned unk1598;unsigned unk159c;unsigned unk15a0;unsigned unk15a4;unsigned unk15a8;unsigned unk15ac;unsigned unk15b0;unsigned unk15b4;unsigned unk15b8;unsigned unk15bc;unsigned unk15c0;unsigned unk15c4;unsigned unk15c8;unsigned unk15cc;unsigned unk15d0;unsigned unk15d4;unsigned unk15d8;unsigned unk15dc;unsigned unk15e0;unsigned unk15e4;unsigned unk15e8;unsigned unk15ec;unsigned unk15f0;unsigned unk15f4;unsigned unk15f8;unsigned unk15fc;unsigned unk1600;unsigned unk1604;unsigned unk1608;unsigned unk160c;unsigned unk1610;unsigned unk1614;unsigned unk1618;unsigned unk161c;unsigned unk1620;unsigned unk1624;unsigned unk1628;unsigned unk162c;unsigned unk1630;unsigned unk1634;unsigned unk1638;unsigned unk163c;unsigned unk1640;unsigned unk1644;unsigned unk1648;unsigned unk164c;unsigned unk1650;unsigned unk1654;unsigned unk1658;unsigned unk165c;unsigned unk1660;unsigned unk1664;unsigned unk1668;unsigned unk166c;unsigned unk1670;unsigned unk1674;unsigned unk1678;unsigned unk167c;unsigned unk1680;unsigned unk1684;unsigned unk1688;unsigned unk168c;unsigned unk1690;unsigned unk1694;unsigned unk1698;unsigned unk169c;unsigned unk16a0;unsigned unk16a4;unsigned unk16a8;unsigned unk16ac;unsigned unk16b0;unsigned unk16b4;unsigned unk16b8;unsigned unk16bc;unsigned unk16c0;unsigned unk16c4;unsigned unk16c8;unsigned unk16cc;unsigned unk16d0;unsigned unk16d4;unsigned unk16d8;unsigned unk16dc;unsigned unk16e0;unsigned unk16e4;unsigned unk16e8;unsigned unk16ec;unsigned unk16f0;unsigned unk16f4;unsigned unk16f8;unsigned unk16fc;unsigned unk1700;unsigned unk1704;unsigned unk1708;unsigned unk170c;unsigned unk1710;unsigned unk1714;unsigned unk1718;unsigned unk171c;unsigned unk1720;unsigned unk1724;unsigned unk1728;unsigned unk172c;unsigned unk1730;unsigned unk1734;unsigned unk1738;unsigned unk173c;unsigned unk1740;unsigned unk1744;unsigned unk1748;unsigned unk174c;unsigned unk1750;unsigned unk1754;unsigned unk1758;unsigned unk175c;unsigned unk1760;unsigned unk1764;unsigned unk1768;unsigned unk176c;unsigned unk1770;unsigned unk1774;unsigned unk1778;unsigned unk177c;unsigned unk1780;unsigned unk1784;unsigned unk1788;unsigned unk178c;unsigned unk1790;unsigned unk1794;unsigned unk1798;unsigned unk179c;unsigned unk17a0;unsigned unk17a4;unsigned unk17a8;unsigned unk17ac;unsigned unk17b0;unsigned unk17b4;unsigned unk17b8;unsigned unk17bc;unsigned unk17c0;unsigned unk17c4;unsigned unk17c8;unsigned unk17cc;unsigned unk17d0;unsigned unk17d4;unsigned unk17d8;unsigned unk17dc;unsigned unk17e0;unsigned unk17e4;unsigned unk17e8;unsigned unk17ec;unsigned unk17f0;unsigned unk17f4;unsigned unk17f8;unsigned unk17fc;unsigned unk1800;unsigned unk1804;unsigned unk1808;unsigned unk180c;unsigned unk1810;unsigned unk1814;unsigned unk1818;unsigned unk181c;unsigned unk1820;unsigned unk1824;unsigned unk1828;unsigned unk182c;unsigned unk1830;unsigned unk1834;unsigned unk1838;unsigned unk183c;unsigned unk1840;unsigned unk1844;unsigned unk1848;unsigned unk184c;unsigned unk1850;unsigned unk1854;unsigned unk1858;unsigned unk185c;unsigned unk1860;unsigned unk1864;unsigned unk1868;unsigned unk186c;unsigned unk1870;unsigned unk1874;unsigned unk1878;unsigned unk187c;unsigned unk1880;unsigned unk1884;unsigned unk1888;unsigned unk188c;unsigned unk1890;unsigned unk1894;unsigned unk1898;unsigned unk189c;unsigned unk18a0;unsigned unk18a4;unsigned unk18a8;unsigned unk18ac;unsigned unk18b0;unsigned unk18b4;unsigned unk18b8;unsigned unk18bc;unsigned unk18c0;unsigned unk18c4;unsigned unk18c8;unsigned unk18cc;unsigned unk18d0;unsigned unk18d4;unsigned unk18d8;unsigned unk18dc;unsigned unk18e0;unsigned unk18e4;unsigned unk18e8;unsigned unk18ec;unsigned unk18f0;unsigned unk18f4;unsigned unk18f8;unsigned unk18fc;unsigned unk1900;unsigned unk1904;unsigned unk1908;unsigned unk190c;unsigned unk1910;unsigned unk1914;unsigned unk1918;unsigned unk191c;unsigned unk1920;unsigned unk1924;unsigned unk1928;unsigned unk192c;unsigned unk1930;unsigned unk1934;unsigned unk1938;unsigned unk193c;unsigned unk1940;unsigned unk1944;unsigned unk1948;unsigned unk194c;unsigned unk1950;unsigned unk1954;unsigned unk1958;unsigned unk195c;unsigned unk1960;unsigned unk1964;unsigned unk1968;unsigned unk196c;unsigned unk1970;unsigned unk1974;unsigned unk1978;unsigned unk197c;unsigned unk1980;unsigned unk1984;unsigned unk1988;unsigned unk198c;unsigned unk1990;unsigned unk1994;unsigned unk1998;unsigned unk199c;unsigned unk19a0;unsigned unk19a4;unsigned unk19a8;unsigned unk19ac;unsigned unk19b0;unsigned unk19b4;unsigned unk19b8;unsigned unk19bc;unsigned unk19c0;unsigned unk19c4;unsigned unk19c8;unsigned unk19cc;unsigned unk19d0;unsigned unk19d4;unsigned unk19d8;unsigned unk19dc;unsigned unk19e0;unsigned unk19e4;unsigned unk19e8;unsigned unk19ec;unsigned unk19f0;unsigned unk19f4;unsigned unk19f8;unsigned unk19fc;unsigned unk1a00;unsigned unk1a04;unsigned unk1a08;unsigned unk1a0c;unsigned unk1a10;unsigned unk1a14;unsigned unk1a18;unsigned unk1a1c;unsigned unk1a20;unsigned unk1a24;unsigned unk1a28;unsigned unk1a2c;unsigned unk1a30;unsigned unk1a34;unsigned unk1a38;unsigned unk1a3c;unsigned unk1a40;unsigned unk1a44;unsigned unk1a48;unsigned unk1a4c;unsigned unk1a50;unsigned unk1a54;unsigned unk1a58;unsigned unk1a5c;unsigned unk1a60;unsigned unk1a64;unsigned unk1a68;unsigned unk1a6c;unsigned unk1a70;unsigned unk1a74;unsigned unk1a78;unsigned unk1a7c;unsigned unk1a80;unsigned unk1a84;unsigned unk1a88;unsigned unk1a8c;unsigned unk1a90;unsigned unk1a94;unsigned unk1a98;unsigned unk1a9c;unsigned unk1aa0;unsigned unk1aa4;unsigned unk1aa8;unsigned unk1aac;unsigned unk1ab0;unsigned unk1ab4;unsigned unk1ab8;unsigned unk1abc;unsigned unk1ac0;unsigned unk1ac4;unsigned unk1ac8;unsigned unk1acc;unsigned unk1ad0;unsigned unk1ad4;unsigned unk1ad8;unsigned unk1adc;unsigned unk1ae0;unsigned unk1ae4;unsigned unk1ae8;unsigned unk1aec;unsigned unk1af0;unsigned unk1af4;unsigned unk1af8;unsigned unk1afc;unsigned unk1b00;unsigned unk1b04;unsigned unk1b08;unsigned unk1b0c;unsigned unk1b10;unsigned unk1b14;unsigned unk1b18;unsigned unk1b1c;unsigned unk1b20;unsigned unk1b24;unsigned unk1b28;unsigned unk1b2c;unsigned unk1b30;unsigned unk1b34;unsigned unk1b38;unsigned unk1b3c;unsigned unk1b40;unsigned unk1b44;unsigned unk1b48;unsigned unk1b4c;unsigned unk1b50;unsigned unk1b54;unsigned unk1b58;unsigned unk1b5c;unsigned unk1b60;unsigned unk1b64;unsigned unk1b68;unsigned unk1b6c;unsigned unk1b70;unsigned unk1b74;unsigned unk1b78;unsigned unk1b7c;unsigned unk1b80;unsigned unk1b84;unsigned unk1b88;unsigned unk1b8c;unsigned unk1b90;unsigned unk1b94;unsigned unk1b98;unsigned unk1b9c;unsigned unk1ba0;unsigned unk1ba4;unsigned unk1ba8;unsigned unk1bac;unsigned unk1bb0;unsigned unk1bb4;unsigned unk1bb8;unsigned unk1bbc;unsigned unk1bc0;unsigned unk1bc4;unsigned unk1bc8;unsigned unk1bcc;unsigned unk1bd0;unsigned unk1bd4;unsigned unk1bd8;unsigned unk1bdc;unsigned unk1be0;unsigned unk1be4;unsigned unk1be8;unsigned unk1bec;unsigned unk1bf0;unsigned unk1bf4;unsigned unk1bf8;unsigned unk1bfc;unsigned unk1c00;unsigned unk1c04;unsigned unk1c08;unsigned unk1c0c;unsigned unk1c10;unsigned unk1c14;unsigned unk1c18;unsigned unk1c1c;unsigned unk1c20;unsigned unk1c24;unsigned unk1c28;unsigned unk1c2c;unsigned unk1c30;unsigned unk1c34;unsigned unk1c38;unsigned unk1c3c;unsigned unk1c40;unsigned unk1c44;unsigned unk1c48;unsigned unk1c4c;unsigned unk1c50;unsigned unk1c54;unsigned unk1c58;unsigned unk1c5c;unsigned unk1c60;unsigned unk1c64;unsigned unk1c68;unsigned unk1c6c;unsigned unk1c70;unsigned unk1c74;unsigned unk1c78;unsigned unk1c7c;unsigned unk1c80;unsigned unk1c84;unsigned unk1c88;unsigned unk1c8c;unsigned unk1c90;unsigned unk1c94;unsigned unk1c98;unsigned unk1c9c;unsigned unk1ca0;unsigned unk1ca4;unsigned unk1ca8;unsigned unk1cac;unsigned unk1cb0;unsigned unk1cb4;unsigned unk1cb8;unsigned unk1cbc;unsigned unk1cc0;unsigned unk1cc4;unsigned unk1cc8;unsigned unk1ccc;unsigned unk1cd0;unsigned unk1cd4;unsigned unk1cd8;unsigned unk1cdc;unsigned unk1ce0;unsigned unk1ce4;unsigned unk1ce8;unsigned unk1cec;unsigned unk1cf0;unsigned unk1cf4;unsigned unk1cf8;unsigned unk1cfc;unsigned unk1d00;unsigned unk1d04;unsigned unk1d08;unsigned unk1d0c;unsigned unk1d10;unsigned unk1d14;unsigned unk1d18;unsigned unk1d1c;unsigned unk1d20;unsigned unk1d24;unsigned unk1d28;unsigned unk1d2c;unsigned unk1d30;unsigned unk1d34;unsigned unk1d38;unsigned unk1d3c;unsigned unk1d40;unsigned unk1d44;unsigned unk1d48;unsigned unk1d4c;unsigned unk1d50;unsigned unk1d54;unsigned unk1d58;unsigned unk1d5c;unsigned unk1d60;unsigned unk1d64;unsigned unk1d68;unsigned unk1d6c;unsigned unk1d70;unsigned unk1d74;unsigned unk1d78;unsigned unk1d7c;unsigned unk1d80;unsigned unk1d84;unsigned unk1d88;unsigned unk1d8c;unsigned unk1d90;unsigned unk1d94;unsigned unk1d98;unsigned unk1d9c;unsigned unk1da0;unsigned unk1da4;unsigned unk1da8;unsigned unk1dac;unsigned unk1db0;unsigned unk1db4;unsigned unk1db8;unsigned unk1dbc;unsigned unk1dc0;unsigned unk1dc4;unsigned unk1dc8;unsigned unk1dcc;unsigned unk1dd0;unsigned unk1dd4;unsigned unk1dd8;unsigned unk1ddc;unsigned unk1de0;unsigned unk1de4;unsigned unk1de8;unsigned unk1dec;unsigned unk1df0;unsigned unk1df4;unsigned unk1df8;unsigned unk1dfc;unsigned unk1e00;unsigned unk1e04;unsigned unk1e08;unsigned unk1e0c;unsigned unk1e10;unsigned unk1e14;unsigned unk1e18;unsigned unk1e1c;unsigned unk1e20;unsigned unk1e24;unsigned unk1e28;unsigned unk1e2c;unsigned unk1e30;unsigned unk1e34;unsigned unk1e38;unsigned unk1e3c;unsigned unk1e40;unsigned unk1e44;unsigned unk1e48;unsigned unk1e4c;unsigned unk1e50;unsigned unk1e54;unsigned unk1e58;unsigned unk1e5c;unsigned unk1e60;unsigned unk1e64;unsigned unk1e68;unsigned unk1e6c;unsigned unk1e70;unsigned unk1e74;unsigned unk1e78;unsigned unk1e7c;unsigned unk1e80;unsigned unk1e84;unsigned unk1e88;unsigned unk1e8c;unsigned unk1e90;unsigned unk1e94;unsigned unk1e98;unsigned unk1e9c;unsigned unk1ea0;unsigned unk1ea4;unsigned unk1ea8;unsigned unk1eac;unsigned unk1eb0;unsigned unk1eb4;unsigned unk1eb8;unsigned unk1ebc;unsigned unk1ec0;unsigned unk1ec4;unsigned unk1ec8;unsigned unk1ecc;unsigned unk1ed0;unsigned unk1ed4;unsigned unk1ed8;unsigned unk1edc;unsigned unk1ee0;unsigned unk1ee4;unsigned unk1ee8;unsigned unk1eec;unsigned unk1ef0;unsigned unk1ef4;unsigned unk1ef8;unsigned unk1efc;unsigned unk1f00;unsigned unk1f04;unsigned unk1f08;unsigned unk1f0c;unsigned unk1f10;unsigned unk1f14;unsigned unk1f18;unsigned unk1f1c;unsigned unk1f20;unsigned unk1f24;unsigned unk1f28;unsigned unk1f2c;unsigned unk1f30;unsigned unk1f34;unsigned unk1f38;unsigned unk1f3c;unsigned unk1f40;unsigned unk1f44;unsigned unk1f48;unsigned unk1f4c;unsigned unk1f50;unsigned unk1f54;unsigned unk1f58;unsigned unk1f5c;unsigned unk1f60;unsigned unk1f64;unsigned unk1f68;unsigned unk1f6c;unsigned unk1f70;unsigned unk1f74;unsigned unk1f78;unsigned unk1f7c;unsigned unk1f80;unsigned unk1f84;unsigned unk1f88;unsigned unk1f8c;unsigned unk1f90;unsigned unk1f94;unsigned unk1f98;unsigned unk1f9c;unsigned unk1fa0;unsigned unk1fa4;unsigned unk1fa8;unsigned unk1fac;unsigned unk1fb0;unsigned unk1fb4;unsigned unk1fb8;unsigned unk1fbc;unsigned unk1fc0;unsigned unk1fc4;unsigned unk1fc8;unsigned unk1fcc;unsigned unk1fd0;unsigned unk1fd4;unsigned unk1fd8;unsigned unk1fdc;unsigned unk1fe0;unsigned unk1fe4;unsigned unk1fe8;unsigned unk1fec;unsigned unk1ff0;NodeQueue nodes;unsigned unk1ff8;unsigned unk1ffc;unsigned unk2000;unsigned unk2004;unsigned unk2008;unsigned unk200c;unsigned unk2010;unsigned unk2014;unsigned unk2018;unsigned unk201c;unsigned unk2020;unsigned unk2024;unsigned unk2028;unsigned unk202c;unsigned unk2030;unsigned unk2034;unsigned unk2038;unsigned unk203c;unsigned unk2040;unsigned unk2044;unsigned unk2048;unsigned unk204c;Node* last;bool thread;char u2055,u2056,u2057;unsigned u2058,u205c;void FUN_005cc3c0() throw();int FUN_005dbc20(unsigned,float,Node**);__declspec(noinline) Node* FUN_005dbef0(unsigned,Input* const&,float);void* FUN_007aa400();void FUN_005dc150(void*,ArrayA*,ArrayB*);FUN_007a9a60* FUN_007ab1d0(unsigned,unsigned,Input*,bool);};
-__declspec(noinline) Node* Owner::FUN_005dbef0(unsigned hash,Input* const& value,float weight){Node* node;switch(FUN_005dbc20(hash,0.0f,&node)){case 0:node->weight=weight;node->input=value;nodes.FUN_007aa190(node);last=node;return node;case 1:return node;default:return 0;}}
+struct Owner {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;unsigned unk110;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;unsigned unk194;unsigned unk198;unsigned unk19c;unsigned unk1a0;unsigned unk1a4;unsigned unk1a8;unsigned unk1ac;unsigned unk1b0;unsigned unk1b4;unsigned unk1b8;unsigned unk1bc;unsigned unk1c0;unsigned unk1c4;unsigned unk1c8;unsigned unk1cc;unsigned unk1d0;unsigned unk1d4;unsigned unk1d8;unsigned unk1dc;unsigned unk1e0;unsigned unk1e4;unsigned unk1e8;unsigned unk1ec;unsigned unk1f0;unsigned unk1f4;unsigned unk1f8;unsigned unk1fc;unsigned unk200;unsigned unk204;unsigned unk208;unsigned unk20c;unsigned unk210;unsigned unk214;unsigned unk218;unsigned unk21c;unsigned unk220;unsigned unk224;unsigned unk228;unsigned unk22c;unsigned unk230;unsigned unk234;unsigned unk238;unsigned unk23c;unsigned unk240;unsigned unk244;unsigned unk248;unsigned unk24c;unsigned unk250;unsigned unk254;unsigned unk258;unsigned unk25c;unsigned unk260;unsigned unk264;unsigned unk268;unsigned unk26c;unsigned unk270;unsigned unk274;unsigned unk278;unsigned unk27c;unsigned unk280;unsigned unk284;unsigned unk288;unsigned unk28c;unsigned unk290;unsigned unk294;unsigned unk298;unsigned unk29c;unsigned unk2a0;unsigned unk2a4;unsigned unk2a8;unsigned unk2ac;unsigned unk2b0;unsigned unk2b4;unsigned unk2b8;unsigned unk2bc;unsigned unk2c0;unsigned unk2c4;unsigned unk2c8;unsigned unk2cc;unsigned unk2d0;unsigned unk2d4;unsigned unk2d8;unsigned unk2dc;unsigned unk2e0;unsigned unk2e4;unsigned unk2e8;unsigned unk2ec;unsigned unk2f0;unsigned unk2f4;unsigned unk2f8;unsigned unk2fc;unsigned unk300;unsigned unk304;unsigned unk308;unsigned unk30c;unsigned unk310;unsigned unk314;unsigned unk318;unsigned unk31c;unsigned unk320;unsigned unk324;unsigned unk328;unsigned unk32c;unsigned unk330;unsigned unk334;unsigned unk338;unsigned unk33c;unsigned unk340;unsigned unk344;unsigned unk348;unsigned unk34c;unsigned unk350;unsigned unk354;unsigned unk358;unsigned unk35c;unsigned unk360;unsigned unk364;unsigned unk368;unsigned unk36c;unsigned unk370;unsigned unk374;unsigned unk378;unsigned unk37c;unsigned unk380;unsigned unk384;unsigned unk388;unsigned unk38c;unsigned unk390;unsigned unk394;unsigned unk398;unsigned unk39c;unsigned unk3a0;unsigned unk3a4;unsigned unk3a8;unsigned unk3ac;unsigned unk3b0;unsigned unk3b4;unsigned unk3b8;unsigned unk3bc;unsigned unk3c0;unsigned unk3c4;unsigned unk3c8;unsigned unk3cc;unsigned unk3d0;unsigned unk3d4;unsigned unk3d8;unsigned unk3dc;unsigned unk3e0;unsigned unk3e4;unsigned unk3e8;unsigned unk3ec;unsigned unk3f0;unsigned unk3f4;unsigned unk3f8;unsigned unk3fc;unsigned unk400;unsigned unk404;unsigned unk408;unsigned unk40c;unsigned unk410;unsigned unk414;unsigned unk418;unsigned unk41c;unsigned unk420;unsigned unk424;unsigned unk428;unsigned unk42c;unsigned unk430;unsigned unk434;unsigned unk438;unsigned unk43c;unsigned unk440;unsigned unk444;unsigned unk448;unsigned unk44c;unsigned unk450;unsigned unk454;unsigned unk458;unsigned unk45c;unsigned unk460;unsigned unk464;unsigned unk468;unsigned unk46c;unsigned unk470;unsigned unk474;unsigned unk478;unsigned unk47c;unsigned unk480;unsigned unk484;unsigned unk488;unsigned unk48c;unsigned unk490;unsigned unk494;unsigned unk498;unsigned unk49c;unsigned unk4a0;unsigned unk4a4;unsigned unk4a8;unsigned unk4ac;unsigned unk4b0;unsigned unk4b4;unsigned unk4b8;unsigned unk4bc;unsigned unk4c0;unsigned unk4c4;unsigned unk4c8;unsigned unk4cc;unsigned unk4d0;unsigned unk4d4;unsigned unk4d8;unsigned unk4dc;unsigned unk4e0;unsigned unk4e4;unsigned unk4e8;unsigned unk4ec;unsigned unk4f0;unsigned unk4f4;unsigned unk4f8;unsigned unk4fc;unsigned unk500;unsigned unk504;unsigned unk508;unsigned unk50c;unsigned unk510;unsigned unk514;unsigned unk518;unsigned unk51c;unsigned unk520;unsigned unk524;unsigned unk528;unsigned unk52c;unsigned unk530;unsigned unk534;unsigned unk538;unsigned unk53c;unsigned unk540;unsigned unk544;unsigned unk548;unsigned unk54c;unsigned unk550;unsigned unk554;unsigned unk558;unsigned unk55c;unsigned unk560;unsigned unk564;unsigned unk568;unsigned unk56c;unsigned unk570;unsigned unk574;unsigned unk578;unsigned unk57c;unsigned unk580;unsigned unk584;unsigned unk588;unsigned unk58c;unsigned unk590;unsigned unk594;unsigned unk598;unsigned unk59c;unsigned unk5a0;unsigned unk5a4;unsigned unk5a8;unsigned unk5ac;unsigned unk5b0;unsigned unk5b4;unsigned unk5b8;unsigned unk5bc;unsigned unk5c0;unsigned unk5c4;unsigned unk5c8;unsigned unk5cc;unsigned unk5d0;unsigned unk5d4;unsigned unk5d8;unsigned unk5dc;unsigned unk5e0;unsigned unk5e4;unsigned unk5e8;unsigned unk5ec;unsigned unk5f0;unsigned unk5f4;unsigned unk5f8;unsigned unk5fc;unsigned unk600;unsigned unk604;unsigned unk608;unsigned unk60c;unsigned unk610;unsigned unk614;unsigned unk618;unsigned unk61c;unsigned unk620;unsigned unk624;unsigned unk628;unsigned unk62c;unsigned unk630;unsigned unk634;unsigned unk638;unsigned unk63c;unsigned unk640;unsigned unk644;unsigned unk648;unsigned unk64c;unsigned unk650;unsigned unk654;unsigned unk658;unsigned unk65c;unsigned unk660;unsigned unk664;unsigned unk668;unsigned unk66c;unsigned unk670;unsigned unk674;unsigned unk678;unsigned unk67c;unsigned unk680;unsigned unk684;unsigned unk688;unsigned unk68c;unsigned unk690;unsigned unk694;unsigned unk698;unsigned unk69c;unsigned unk6a0;unsigned unk6a4;unsigned unk6a8;unsigned unk6ac;unsigned unk6b0;unsigned unk6b4;unsigned unk6b8;unsigned unk6bc;unsigned unk6c0;unsigned unk6c4;unsigned unk6c8;unsigned unk6cc;unsigned unk6d0;unsigned unk6d4;unsigned unk6d8;unsigned unk6dc;unsigned unk6e0;unsigned unk6e4;unsigned unk6e8;unsigned unk6ec;unsigned unk6f0;unsigned unk6f4;unsigned unk6f8;unsigned unk6fc;unsigned unk700;unsigned unk704;unsigned unk708;unsigned unk70c;unsigned unk710;unsigned unk714;unsigned unk718;unsigned unk71c;unsigned unk720;unsigned unk724;unsigned unk728;unsigned unk72c;unsigned unk730;unsigned unk734;unsigned unk738;unsigned unk73c;unsigned unk740;unsigned unk744;unsigned unk748;unsigned unk74c;unsigned unk750;unsigned unk754;unsigned unk758;unsigned unk75c;unsigned unk760;unsigned unk764;unsigned unk768;unsigned unk76c;unsigned unk770;unsigned unk774;unsigned unk778;unsigned unk77c;unsigned unk780;unsigned unk784;unsigned unk788;unsigned unk78c;unsigned unk790;unsigned unk794;unsigned unk798;unsigned unk79c;unsigned unk7a0;unsigned unk7a4;unsigned unk7a8;unsigned unk7ac;unsigned unk7b0;unsigned unk7b4;unsigned unk7b8;unsigned unk7bc;unsigned unk7c0;unsigned unk7c4;unsigned unk7c8;unsigned unk7cc;unsigned unk7d0;unsigned unk7d4;unsigned unk7d8;unsigned unk7dc;unsigned unk7e0;unsigned unk7e4;unsigned unk7e8;unsigned unk7ec;unsigned unk7f0;unsigned unk7f4;unsigned unk7f8;unsigned unk7fc;unsigned unk800;unsigned unk804;unsigned unk808;unsigned unk80c;unsigned unk810;unsigned unk814;unsigned unk818;unsigned unk81c;unsigned unk820;unsigned unk824;unsigned unk828;unsigned unk82c;unsigned unk830;unsigned unk834;unsigned unk838;unsigned unk83c;unsigned unk840;unsigned unk844;unsigned unk848;unsigned unk84c;unsigned unk850;unsigned unk854;unsigned unk858;unsigned unk85c;unsigned unk860;unsigned unk864;unsigned unk868;unsigned unk86c;unsigned unk870;unsigned unk874;unsigned unk878;unsigned unk87c;unsigned unk880;unsigned unk884;unsigned unk888;unsigned unk88c;unsigned unk890;unsigned unk894;unsigned unk898;unsigned unk89c;unsigned unk8a0;unsigned unk8a4;unsigned unk8a8;unsigned unk8ac;unsigned unk8b0;unsigned unk8b4;unsigned unk8b8;unsigned unk8bc;unsigned unk8c0;unsigned unk8c4;unsigned unk8c8;unsigned unk8cc;unsigned unk8d0;unsigned unk8d4;unsigned unk8d8;unsigned unk8dc;unsigned unk8e0;unsigned unk8e4;unsigned unk8e8;unsigned unk8ec;unsigned unk8f0;unsigned unk8f4;unsigned unk8f8;unsigned unk8fc;unsigned unk900;unsigned unk904;unsigned unk908;unsigned unk90c;unsigned unk910;unsigned unk914;unsigned unk918;unsigned unk91c;unsigned unk920;unsigned unk924;unsigned unk928;unsigned unk92c;unsigned unk930;unsigned unk934;unsigned unk938;unsigned unk93c;unsigned unk940;unsigned unk944;unsigned unk948;unsigned unk94c;unsigned unk950;unsigned unk954;unsigned unk958;unsigned unk95c;unsigned unk960;unsigned unk964;unsigned unk968;unsigned unk96c;unsigned unk970;unsigned unk974;unsigned unk978;unsigned unk97c;unsigned unk980;unsigned unk984;unsigned unk988;unsigned unk98c;unsigned unk990;unsigned unk994;unsigned unk998;unsigned unk99c;unsigned unk9a0;unsigned unk9a4;unsigned unk9a8;unsigned unk9ac;unsigned unk9b0;unsigned unk9b4;unsigned unk9b8;unsigned unk9bc;unsigned unk9c0;unsigned unk9c4;unsigned unk9c8;unsigned unk9cc;unsigned unk9d0;unsigned unk9d4;unsigned unk9d8;unsigned unk9dc;unsigned unk9e0;unsigned unk9e4;unsigned unk9e8;unsigned unk9ec;unsigned unk9f0;unsigned unk9f4;unsigned unk9f8;unsigned unk9fc;unsigned unka00;unsigned unka04;unsigned unka08;unsigned unka0c;unsigned unka10;unsigned unka14;unsigned unka18;unsigned unka1c;unsigned unka20;unsigned unka24;unsigned unka28;unsigned unka2c;unsigned unka30;unsigned unka34;unsigned unka38;unsigned unka3c;unsigned unka40;unsigned unka44;unsigned unka48;unsigned unka4c;unsigned unka50;unsigned unka54;unsigned unka58;unsigned unka5c;unsigned unka60;unsigned unka64;unsigned unka68;unsigned unka6c;unsigned unka70;unsigned unka74;unsigned unka78;unsigned unka7c;unsigned unka80;unsigned unka84;unsigned unka88;unsigned unka8c;unsigned unka90;unsigned unka94;unsigned unka98;unsigned unka9c;unsigned unkaa0;unsigned unkaa4;unsigned unkaa8;unsigned unkaac;unsigned unkab0;unsigned unkab4;unsigned unkab8;unsigned unkabc;unsigned unkac0;unsigned unkac4;unsigned unkac8;unsigned unkacc;unsigned unkad0;unsigned unkad4;unsigned unkad8;unsigned unkadc;unsigned unkae0;unsigned unkae4;unsigned unkae8;unsigned unkaec;unsigned unkaf0;unsigned unkaf4;unsigned unkaf8;unsigned unkafc;unsigned unkb00;unsigned unkb04;unsigned unkb08;unsigned unkb0c;unsigned unkb10;unsigned unkb14;unsigned unkb18;unsigned unkb1c;unsigned unkb20;unsigned unkb24;unsigned unkb28;unsigned unkb2c;unsigned unkb30;unsigned unkb34;unsigned unkb38;unsigned unkb3c;unsigned unkb40;unsigned unkb44;unsigned unkb48;unsigned unkb4c;unsigned unkb50;unsigned unkb54;unsigned unkb58;unsigned unkb5c;unsigned unkb60;unsigned unkb64;unsigned unkb68;unsigned unkb6c;unsigned unkb70;unsigned unkb74;unsigned unkb78;unsigned unkb7c;unsigned unkb80;unsigned unkb84;unsigned unkb88;unsigned unkb8c;unsigned unkb90;unsigned unkb94;unsigned unkb98;unsigned unkb9c;unsigned unkba0;unsigned unkba4;unsigned unkba8;unsigned unkbac;unsigned unkbb0;unsigned unkbb4;unsigned unkbb8;unsigned unkbbc;unsigned unkbc0;unsigned unkbc4;unsigned unkbc8;unsigned unkbcc;unsigned unkbd0;unsigned unkbd4;unsigned unkbd8;unsigned unkbdc;unsigned unkbe0;unsigned unkbe4;unsigned unkbe8;unsigned unkbec;unsigned unkbf0;unsigned unkbf4;unsigned unkbf8;unsigned unkbfc;unsigned unkc00;unsigned unkc04;unsigned unkc08;unsigned unkc0c;unsigned unkc10;unsigned unkc14;unsigned unkc18;unsigned unkc1c;unsigned unkc20;unsigned unkc24;unsigned unkc28;unsigned unkc2c;unsigned unkc30;unsigned unkc34;unsigned unkc38;unsigned unkc3c;unsigned unkc40;unsigned unkc44;unsigned unkc48;unsigned unkc4c;unsigned unkc50;unsigned unkc54;unsigned unkc58;unsigned unkc5c;unsigned unkc60;unsigned unkc64;unsigned unkc68;unsigned unkc6c;unsigned unkc70;unsigned unkc74;unsigned unkc78;unsigned unkc7c;unsigned unkc80;unsigned unkc84;unsigned unkc88;unsigned unkc8c;unsigned unkc90;unsigned unkc94;unsigned unkc98;unsigned unkc9c;unsigned unkca0;unsigned unkca4;unsigned unkca8;unsigned unkcac;unsigned unkcb0;unsigned unkcb4;unsigned unkcb8;unsigned unkcbc;unsigned unkcc0;unsigned unkcc4;unsigned unkcc8;unsigned unkccc;unsigned unkcd0;unsigned unkcd4;unsigned unkcd8;unsigned unkcdc;unsigned unkce0;unsigned unkce4;unsigned unkce8;unsigned unkcec;unsigned unkcf0;unsigned unkcf4;unsigned unkcf8;unsigned unkcfc;unsigned unkd00;unsigned unkd04;unsigned unkd08;unsigned unkd0c;unsigned unkd10;unsigned unkd14;unsigned unkd18;unsigned unkd1c;unsigned unkd20;unsigned unkd24;unsigned unkd28;unsigned unkd2c;unsigned unkd30;unsigned unkd34;unsigned unkd38;unsigned unkd3c;unsigned unkd40;unsigned unkd44;unsigned unkd48;unsigned unkd4c;unsigned unkd50;unsigned unkd54;unsigned unkd58;unsigned unkd5c;unsigned unkd60;unsigned unkd64;unsigned unkd68;unsigned unkd6c;unsigned unkd70;unsigned unkd74;unsigned unkd78;unsigned unkd7c;unsigned unkd80;unsigned unkd84;unsigned unkd88;unsigned unkd8c;unsigned unkd90;unsigned unkd94;unsigned unkd98;unsigned unkd9c;unsigned unkda0;unsigned unkda4;unsigned unkda8;unsigned unkdac;unsigned unkdb0;unsigned unkdb4;unsigned unkdb8;unsigned unkdbc;unsigned unkdc0;unsigned unkdc4;unsigned unkdc8;unsigned unkdcc;unsigned unkdd0;unsigned unkdd4;unsigned unkdd8;unsigned unkddc;unsigned unkde0;unsigned unkde4;unsigned unkde8;unsigned unkdec;unsigned unkdf0;unsigned unkdf4;unsigned unkdf8;unsigned unkdfc;unsigned unke00;unsigned unke04;unsigned unke08;unsigned unke0c;unsigned unke10;unsigned unke14;unsigned unke18;unsigned unke1c;unsigned unke20;unsigned unke24;unsigned unke28;unsigned unke2c;unsigned unke30;unsigned unke34;unsigned unke38;unsigned unke3c;unsigned unke40;unsigned unke44;unsigned unke48;unsigned unke4c;unsigned unke50;unsigned unke54;unsigned unke58;unsigned unke5c;unsigned unke60;unsigned unke64;unsigned unke68;unsigned unke6c;unsigned unke70;unsigned unke74;unsigned unke78;unsigned unke7c;unsigned unke80;unsigned unke84;unsigned unke88;unsigned unke8c;unsigned unke90;unsigned unke94;unsigned unke98;unsigned unke9c;unsigned unkea0;unsigned unkea4;unsigned unkea8;unsigned unkeac;unsigned unkeb0;unsigned unkeb4;unsigned unkeb8;unsigned unkebc;unsigned unkec0;unsigned unkec4;unsigned unkec8;unsigned unkecc;unsigned unked0;unsigned unked4;unsigned unked8;unsigned unkedc;unsigned unkee0;unsigned unkee4;unsigned unkee8;unsigned unkeec;unsigned unkef0;unsigned unkef4;unsigned unkef8;unsigned unkefc;unsigned unkf00;unsigned unkf04;unsigned unkf08;unsigned unkf0c;unsigned unkf10;unsigned unkf14;unsigned unkf18;unsigned unkf1c;unsigned unkf20;unsigned unkf24;unsigned unkf28;unsigned unkf2c;unsigned unkf30;unsigned unkf34;unsigned unkf38;unsigned unkf3c;unsigned unkf40;unsigned unkf44;unsigned unkf48;unsigned unkf4c;unsigned unkf50;unsigned unkf54;unsigned unkf58;unsigned unkf5c;unsigned unkf60;unsigned unkf64;unsigned unkf68;unsigned unkf6c;unsigned unkf70;unsigned unkf74;unsigned unkf78;unsigned unkf7c;unsigned unkf80;unsigned unkf84;unsigned unkf88;unsigned unkf8c;unsigned unkf90;unsigned unkf94;unsigned unkf98;unsigned unkf9c;unsigned unkfa0;unsigned unkfa4;unsigned unkfa8;unsigned unkfac;unsigned unkfb0;unsigned unkfb4;unsigned unkfb8;unsigned unkfbc;unsigned unkfc0;unsigned unkfc4;unsigned unkfc8;unsigned unkfcc;unsigned unkfd0;unsigned unkfd4;unsigned unkfd8;unsigned unkfdc;unsigned unkfe0;unsigned unkfe4;unsigned unkfe8;unsigned unkfec;unsigned unkff0;unsigned unkff4;unsigned unkff8;unsigned unkffc;unsigned unk1000;unsigned unk1004;unsigned unk1008;unsigned unk100c;unsigned unk1010;unsigned unk1014;unsigned unk1018;unsigned unk101c;unsigned unk1020;unsigned unk1024;unsigned unk1028;unsigned unk102c;unsigned unk1030;unsigned unk1034;unsigned unk1038;unsigned unk103c;unsigned unk1040;unsigned unk1044;unsigned unk1048;unsigned unk104c;unsigned unk1050;unsigned unk1054;unsigned unk1058;unsigned unk105c;unsigned unk1060;unsigned unk1064;unsigned unk1068;unsigned unk106c;unsigned unk1070;unsigned unk1074;unsigned unk1078;unsigned unk107c;unsigned unk1080;unsigned unk1084;unsigned unk1088;unsigned unk108c;unsigned unk1090;unsigned unk1094;unsigned unk1098;unsigned unk109c;unsigned unk10a0;unsigned unk10a4;unsigned unk10a8;unsigned unk10ac;unsigned unk10b0;unsigned unk10b4;unsigned unk10b8;unsigned unk10bc;unsigned unk10c0;unsigned unk10c4;unsigned unk10c8;unsigned unk10cc;unsigned unk10d0;unsigned unk10d4;unsigned unk10d8;unsigned unk10dc;unsigned unk10e0;unsigned unk10e4;unsigned unk10e8;unsigned unk10ec;unsigned unk10f0;unsigned unk10f4;unsigned unk10f8;unsigned unk10fc;unsigned unk1100;unsigned unk1104;unsigned unk1108;unsigned unk110c;unsigned unk1110;unsigned unk1114;unsigned unk1118;unsigned unk111c;unsigned unk1120;unsigned unk1124;unsigned unk1128;unsigned unk112c;unsigned unk1130;unsigned unk1134;unsigned unk1138;unsigned unk113c;unsigned unk1140;unsigned unk1144;unsigned unk1148;unsigned unk114c;unsigned unk1150;unsigned unk1154;unsigned unk1158;unsigned unk115c;unsigned unk1160;unsigned unk1164;unsigned unk1168;unsigned unk116c;unsigned unk1170;unsigned unk1174;unsigned unk1178;unsigned unk117c;unsigned unk1180;unsigned unk1184;unsigned unk1188;unsigned unk118c;unsigned unk1190;unsigned unk1194;unsigned unk1198;unsigned unk119c;unsigned unk11a0;unsigned unk11a4;unsigned unk11a8;unsigned unk11ac;unsigned unk11b0;unsigned unk11b4;unsigned unk11b8;unsigned unk11bc;unsigned unk11c0;unsigned unk11c4;unsigned unk11c8;unsigned unk11cc;unsigned unk11d0;unsigned unk11d4;unsigned unk11d8;unsigned unk11dc;unsigned unk11e0;unsigned unk11e4;unsigned unk11e8;unsigned unk11ec;unsigned unk11f0;unsigned unk11f4;unsigned unk11f8;unsigned unk11fc;unsigned unk1200;unsigned unk1204;unsigned unk1208;unsigned unk120c;unsigned unk1210;unsigned unk1214;unsigned unk1218;unsigned unk121c;unsigned unk1220;unsigned unk1224;unsigned unk1228;unsigned unk122c;unsigned unk1230;unsigned unk1234;unsigned unk1238;unsigned unk123c;unsigned unk1240;unsigned unk1244;unsigned unk1248;unsigned unk124c;unsigned unk1250;unsigned unk1254;unsigned unk1258;unsigned unk125c;unsigned unk1260;unsigned unk1264;unsigned unk1268;unsigned unk126c;unsigned unk1270;unsigned unk1274;unsigned unk1278;unsigned unk127c;unsigned unk1280;unsigned unk1284;unsigned unk1288;unsigned unk128c;unsigned unk1290;unsigned unk1294;unsigned unk1298;unsigned unk129c;unsigned unk12a0;unsigned unk12a4;unsigned unk12a8;unsigned unk12ac;unsigned unk12b0;unsigned unk12b4;unsigned unk12b8;unsigned unk12bc;unsigned unk12c0;unsigned unk12c4;unsigned unk12c8;unsigned unk12cc;unsigned unk12d0;unsigned unk12d4;unsigned unk12d8;unsigned unk12dc;unsigned unk12e0;unsigned unk12e4;unsigned unk12e8;unsigned unk12ec;unsigned unk12f0;unsigned unk12f4;unsigned unk12f8;unsigned unk12fc;unsigned unk1300;unsigned unk1304;unsigned unk1308;unsigned unk130c;unsigned unk1310;unsigned unk1314;unsigned unk1318;unsigned unk131c;unsigned unk1320;unsigned unk1324;unsigned unk1328;unsigned unk132c;unsigned unk1330;unsigned unk1334;unsigned unk1338;unsigned unk133c;unsigned unk1340;unsigned unk1344;unsigned unk1348;unsigned unk134c;unsigned unk1350;unsigned unk1354;unsigned unk1358;unsigned unk135c;unsigned unk1360;unsigned unk1364;unsigned unk1368;unsigned unk136c;unsigned unk1370;unsigned unk1374;unsigned unk1378;unsigned unk137c;unsigned unk1380;unsigned unk1384;unsigned unk1388;unsigned unk138c;unsigned unk1390;unsigned unk1394;unsigned unk1398;unsigned unk139c;unsigned unk13a0;unsigned unk13a4;unsigned unk13a8;unsigned unk13ac;unsigned unk13b0;unsigned unk13b4;unsigned unk13b8;unsigned unk13bc;unsigned unk13c0;unsigned unk13c4;unsigned unk13c8;unsigned unk13cc;unsigned unk13d0;unsigned unk13d4;unsigned unk13d8;unsigned unk13dc;unsigned unk13e0;unsigned unk13e4;unsigned unk13e8;unsigned unk13ec;unsigned unk13f0;unsigned unk13f4;unsigned unk13f8;unsigned unk13fc;unsigned unk1400;unsigned unk1404;unsigned unk1408;unsigned unk140c;unsigned unk1410;unsigned unk1414;unsigned unk1418;unsigned unk141c;unsigned unk1420;unsigned unk1424;unsigned unk1428;unsigned unk142c;unsigned unk1430;unsigned unk1434;unsigned unk1438;unsigned unk143c;unsigned unk1440;unsigned unk1444;unsigned unk1448;unsigned unk144c;unsigned unk1450;unsigned unk1454;unsigned unk1458;unsigned unk145c;unsigned unk1460;unsigned unk1464;unsigned unk1468;unsigned unk146c;unsigned unk1470;unsigned unk1474;unsigned unk1478;unsigned unk147c;unsigned unk1480;unsigned unk1484;unsigned unk1488;unsigned unk148c;unsigned unk1490;unsigned unk1494;unsigned unk1498;unsigned unk149c;unsigned unk14a0;unsigned unk14a4;unsigned unk14a8;unsigned unk14ac;unsigned unk14b0;unsigned unk14b4;unsigned unk14b8;unsigned unk14bc;unsigned unk14c0;unsigned unk14c4;unsigned unk14c8;unsigned unk14cc;unsigned unk14d0;unsigned unk14d4;unsigned unk14d8;unsigned unk14dc;unsigned unk14e0;unsigned unk14e4;unsigned unk14e8;unsigned unk14ec;unsigned unk14f0;unsigned unk14f4;unsigned unk14f8;unsigned unk14fc;unsigned unk1500;unsigned unk1504;unsigned unk1508;unsigned unk150c;unsigned unk1510;unsigned unk1514;unsigned unk1518;unsigned unk151c;unsigned unk1520;unsigned unk1524;unsigned unk1528;unsigned unk152c;unsigned unk1530;unsigned unk1534;unsigned unk1538;unsigned unk153c;unsigned unk1540;unsigned unk1544;unsigned unk1548;unsigned unk154c;unsigned unk1550;unsigned unk1554;unsigned unk1558;unsigned unk155c;unsigned unk1560;unsigned unk1564;unsigned unk1568;unsigned unk156c;unsigned unk1570;unsigned unk1574;unsigned unk1578;unsigned unk157c;unsigned unk1580;unsigned unk1584;unsigned unk1588;unsigned unk158c;unsigned unk1590;unsigned unk1594;unsigned unk1598;unsigned unk159c;unsigned unk15a0;unsigned unk15a4;unsigned unk15a8;unsigned unk15ac;unsigned unk15b0;unsigned unk15b4;unsigned unk15b8;unsigned unk15bc;unsigned unk15c0;unsigned unk15c4;unsigned unk15c8;unsigned unk15cc;unsigned unk15d0;unsigned unk15d4;unsigned unk15d8;unsigned unk15dc;unsigned unk15e0;unsigned unk15e4;unsigned unk15e8;unsigned unk15ec;unsigned unk15f0;unsigned unk15f4;unsigned unk15f8;unsigned unk15fc;unsigned unk1600;unsigned unk1604;unsigned unk1608;unsigned unk160c;unsigned unk1610;unsigned unk1614;unsigned unk1618;unsigned unk161c;unsigned unk1620;unsigned unk1624;unsigned unk1628;unsigned unk162c;unsigned unk1630;unsigned unk1634;unsigned unk1638;unsigned unk163c;unsigned unk1640;unsigned unk1644;unsigned unk1648;unsigned unk164c;unsigned unk1650;unsigned unk1654;unsigned unk1658;unsigned unk165c;unsigned unk1660;unsigned unk1664;unsigned unk1668;unsigned unk166c;unsigned unk1670;unsigned unk1674;unsigned unk1678;unsigned unk167c;unsigned unk1680;unsigned unk1684;unsigned unk1688;unsigned unk168c;unsigned unk1690;unsigned unk1694;unsigned unk1698;unsigned unk169c;unsigned unk16a0;unsigned unk16a4;unsigned unk16a8;unsigned unk16ac;unsigned unk16b0;unsigned unk16b4;unsigned unk16b8;unsigned unk16bc;unsigned unk16c0;unsigned unk16c4;unsigned unk16c8;unsigned unk16cc;unsigned unk16d0;unsigned unk16d4;unsigned unk16d8;unsigned unk16dc;unsigned unk16e0;unsigned unk16e4;unsigned unk16e8;unsigned unk16ec;unsigned unk16f0;unsigned unk16f4;unsigned unk16f8;unsigned unk16fc;unsigned unk1700;unsigned unk1704;unsigned unk1708;unsigned unk170c;unsigned unk1710;unsigned unk1714;unsigned unk1718;unsigned unk171c;unsigned unk1720;unsigned unk1724;unsigned unk1728;unsigned unk172c;unsigned unk1730;unsigned unk1734;unsigned unk1738;unsigned unk173c;unsigned unk1740;unsigned unk1744;unsigned unk1748;unsigned unk174c;unsigned unk1750;unsigned unk1754;unsigned unk1758;unsigned unk175c;unsigned unk1760;unsigned unk1764;unsigned unk1768;unsigned unk176c;unsigned unk1770;unsigned unk1774;unsigned unk1778;unsigned unk177c;unsigned unk1780;unsigned unk1784;unsigned unk1788;unsigned unk178c;unsigned unk1790;unsigned unk1794;unsigned unk1798;unsigned unk179c;unsigned unk17a0;unsigned unk17a4;unsigned unk17a8;unsigned unk17ac;unsigned unk17b0;unsigned unk17b4;unsigned unk17b8;unsigned unk17bc;unsigned unk17c0;unsigned unk17c4;unsigned unk17c8;unsigned unk17cc;unsigned unk17d0;unsigned unk17d4;unsigned unk17d8;unsigned unk17dc;unsigned unk17e0;unsigned unk17e4;unsigned unk17e8;unsigned unk17ec;unsigned unk17f0;unsigned unk17f4;unsigned unk17f8;unsigned unk17fc;unsigned unk1800;unsigned unk1804;unsigned unk1808;unsigned unk180c;unsigned unk1810;unsigned unk1814;unsigned unk1818;unsigned unk181c;unsigned unk1820;unsigned unk1824;unsigned unk1828;unsigned unk182c;unsigned unk1830;unsigned unk1834;unsigned unk1838;unsigned unk183c;unsigned unk1840;unsigned unk1844;unsigned unk1848;unsigned unk184c;unsigned unk1850;unsigned unk1854;unsigned unk1858;unsigned unk185c;unsigned unk1860;unsigned unk1864;unsigned unk1868;unsigned unk186c;unsigned unk1870;unsigned unk1874;unsigned unk1878;unsigned unk187c;unsigned unk1880;unsigned unk1884;unsigned unk1888;unsigned unk188c;unsigned unk1890;unsigned unk1894;unsigned unk1898;unsigned unk189c;unsigned unk18a0;unsigned unk18a4;unsigned unk18a8;unsigned unk18ac;unsigned unk18b0;unsigned unk18b4;unsigned unk18b8;unsigned unk18bc;unsigned unk18c0;unsigned unk18c4;unsigned unk18c8;unsigned unk18cc;unsigned unk18d0;unsigned unk18d4;unsigned unk18d8;unsigned unk18dc;unsigned unk18e0;unsigned unk18e4;unsigned unk18e8;unsigned unk18ec;unsigned unk18f0;unsigned unk18f4;unsigned unk18f8;unsigned unk18fc;unsigned unk1900;unsigned unk1904;unsigned unk1908;unsigned unk190c;unsigned unk1910;unsigned unk1914;unsigned unk1918;unsigned unk191c;unsigned unk1920;unsigned unk1924;unsigned unk1928;unsigned unk192c;unsigned unk1930;unsigned unk1934;unsigned unk1938;unsigned unk193c;unsigned unk1940;unsigned unk1944;unsigned unk1948;unsigned unk194c;unsigned unk1950;unsigned unk1954;unsigned unk1958;unsigned unk195c;unsigned unk1960;unsigned unk1964;unsigned unk1968;unsigned unk196c;unsigned unk1970;unsigned unk1974;unsigned unk1978;unsigned unk197c;unsigned unk1980;unsigned unk1984;unsigned unk1988;unsigned unk198c;unsigned unk1990;unsigned unk1994;unsigned unk1998;unsigned unk199c;unsigned unk19a0;unsigned unk19a4;unsigned unk19a8;unsigned unk19ac;unsigned unk19b0;unsigned unk19b4;unsigned unk19b8;unsigned unk19bc;unsigned unk19c0;unsigned unk19c4;unsigned unk19c8;unsigned unk19cc;unsigned unk19d0;unsigned unk19d4;unsigned unk19d8;unsigned unk19dc;unsigned unk19e0;unsigned unk19e4;unsigned unk19e8;unsigned unk19ec;unsigned unk19f0;unsigned unk19f4;unsigned unk19f8;unsigned unk19fc;unsigned unk1a00;unsigned unk1a04;unsigned unk1a08;unsigned unk1a0c;unsigned unk1a10;unsigned unk1a14;unsigned unk1a18;unsigned unk1a1c;unsigned unk1a20;unsigned unk1a24;unsigned unk1a28;unsigned unk1a2c;unsigned unk1a30;unsigned unk1a34;unsigned unk1a38;unsigned unk1a3c;unsigned unk1a40;unsigned unk1a44;unsigned unk1a48;unsigned unk1a4c;unsigned unk1a50;unsigned unk1a54;unsigned unk1a58;unsigned unk1a5c;unsigned unk1a60;unsigned unk1a64;unsigned unk1a68;unsigned unk1a6c;unsigned unk1a70;unsigned unk1a74;unsigned unk1a78;unsigned unk1a7c;unsigned unk1a80;unsigned unk1a84;unsigned unk1a88;unsigned unk1a8c;unsigned unk1a90;unsigned unk1a94;unsigned unk1a98;unsigned unk1a9c;unsigned unk1aa0;unsigned unk1aa4;unsigned unk1aa8;unsigned unk1aac;unsigned unk1ab0;unsigned unk1ab4;unsigned unk1ab8;unsigned unk1abc;unsigned unk1ac0;unsigned unk1ac4;unsigned unk1ac8;unsigned unk1acc;unsigned unk1ad0;unsigned unk1ad4;unsigned unk1ad8;unsigned unk1adc;unsigned unk1ae0;unsigned unk1ae4;unsigned unk1ae8;unsigned unk1aec;unsigned unk1af0;unsigned unk1af4;unsigned unk1af8;unsigned unk1afc;unsigned unk1b00;unsigned unk1b04;unsigned unk1b08;unsigned unk1b0c;unsigned unk1b10;unsigned unk1b14;unsigned unk1b18;unsigned unk1b1c;unsigned unk1b20;unsigned unk1b24;unsigned unk1b28;unsigned unk1b2c;unsigned unk1b30;unsigned unk1b34;unsigned unk1b38;unsigned unk1b3c;unsigned unk1b40;unsigned unk1b44;unsigned unk1b48;unsigned unk1b4c;unsigned unk1b50;unsigned unk1b54;unsigned unk1b58;unsigned unk1b5c;unsigned unk1b60;unsigned unk1b64;unsigned unk1b68;unsigned unk1b6c;unsigned unk1b70;unsigned unk1b74;unsigned unk1b78;unsigned unk1b7c;unsigned unk1b80;unsigned unk1b84;unsigned unk1b88;unsigned unk1b8c;unsigned unk1b90;unsigned unk1b94;unsigned unk1b98;unsigned unk1b9c;unsigned unk1ba0;unsigned unk1ba4;unsigned unk1ba8;unsigned unk1bac;unsigned unk1bb0;unsigned unk1bb4;unsigned unk1bb8;unsigned unk1bbc;unsigned unk1bc0;unsigned unk1bc4;unsigned unk1bc8;unsigned unk1bcc;unsigned unk1bd0;unsigned unk1bd4;unsigned unk1bd8;unsigned unk1bdc;unsigned unk1be0;unsigned unk1be4;unsigned unk1be8;unsigned unk1bec;unsigned unk1bf0;unsigned unk1bf4;unsigned unk1bf8;unsigned unk1bfc;unsigned unk1c00;unsigned unk1c04;unsigned unk1c08;unsigned unk1c0c;unsigned unk1c10;unsigned unk1c14;unsigned unk1c18;unsigned unk1c1c;unsigned unk1c20;unsigned unk1c24;unsigned unk1c28;unsigned unk1c2c;unsigned unk1c30;unsigned unk1c34;unsigned unk1c38;unsigned unk1c3c;unsigned unk1c40;unsigned unk1c44;unsigned unk1c48;unsigned unk1c4c;unsigned unk1c50;unsigned unk1c54;unsigned unk1c58;unsigned unk1c5c;unsigned unk1c60;unsigned unk1c64;unsigned unk1c68;unsigned unk1c6c;unsigned unk1c70;unsigned unk1c74;unsigned unk1c78;unsigned unk1c7c;unsigned unk1c80;unsigned unk1c84;unsigned unk1c88;unsigned unk1c8c;unsigned unk1c90;unsigned unk1c94;unsigned unk1c98;unsigned unk1c9c;unsigned unk1ca0;unsigned unk1ca4;unsigned unk1ca8;unsigned unk1cac;unsigned unk1cb0;unsigned unk1cb4;unsigned unk1cb8;unsigned unk1cbc;unsigned unk1cc0;unsigned unk1cc4;unsigned unk1cc8;unsigned unk1ccc;unsigned unk1cd0;unsigned unk1cd4;unsigned unk1cd8;unsigned unk1cdc;unsigned unk1ce0;unsigned unk1ce4;unsigned unk1ce8;unsigned unk1cec;unsigned unk1cf0;unsigned unk1cf4;unsigned unk1cf8;unsigned unk1cfc;unsigned unk1d00;unsigned unk1d04;unsigned unk1d08;unsigned unk1d0c;unsigned unk1d10;unsigned unk1d14;unsigned unk1d18;unsigned unk1d1c;unsigned unk1d20;unsigned unk1d24;unsigned unk1d28;unsigned unk1d2c;unsigned unk1d30;unsigned unk1d34;unsigned unk1d38;unsigned unk1d3c;unsigned unk1d40;unsigned unk1d44;unsigned unk1d48;unsigned unk1d4c;unsigned unk1d50;unsigned unk1d54;unsigned unk1d58;unsigned unk1d5c;unsigned unk1d60;unsigned unk1d64;unsigned unk1d68;unsigned unk1d6c;unsigned unk1d70;unsigned unk1d74;unsigned unk1d78;unsigned unk1d7c;unsigned unk1d80;unsigned unk1d84;unsigned unk1d88;unsigned unk1d8c;unsigned unk1d90;unsigned unk1d94;unsigned unk1d98;unsigned unk1d9c;unsigned unk1da0;unsigned unk1da4;unsigned unk1da8;unsigned unk1dac;unsigned unk1db0;unsigned unk1db4;unsigned unk1db8;unsigned unk1dbc;unsigned unk1dc0;unsigned unk1dc4;unsigned unk1dc8;unsigned unk1dcc;unsigned unk1dd0;unsigned unk1dd4;unsigned unk1dd8;unsigned unk1ddc;unsigned unk1de0;unsigned unk1de4;unsigned unk1de8;unsigned unk1dec;unsigned unk1df0;unsigned unk1df4;unsigned unk1df8;unsigned unk1dfc;unsigned unk1e00;unsigned unk1e04;unsigned unk1e08;unsigned unk1e0c;unsigned unk1e10;unsigned unk1e14;unsigned unk1e18;unsigned unk1e1c;unsigned unk1e20;unsigned unk1e24;unsigned unk1e28;unsigned unk1e2c;unsigned unk1e30;unsigned unk1e34;unsigned unk1e38;unsigned unk1e3c;unsigned unk1e40;unsigned unk1e44;unsigned unk1e48;unsigned unk1e4c;unsigned unk1e50;unsigned unk1e54;unsigned unk1e58;unsigned unk1e5c;unsigned unk1e60;unsigned unk1e64;unsigned unk1e68;unsigned unk1e6c;unsigned unk1e70;unsigned unk1e74;unsigned unk1e78;unsigned unk1e7c;unsigned unk1e80;unsigned unk1e84;unsigned unk1e88;unsigned unk1e8c;unsigned unk1e90;unsigned unk1e94;unsigned unk1e98;unsigned unk1e9c;unsigned unk1ea0;unsigned unk1ea4;unsigned unk1ea8;unsigned unk1eac;unsigned unk1eb0;unsigned unk1eb4;unsigned unk1eb8;unsigned unk1ebc;unsigned unk1ec0;unsigned unk1ec4;unsigned unk1ec8;unsigned unk1ecc;unsigned unk1ed0;unsigned unk1ed4;unsigned unk1ed8;unsigned unk1edc;unsigned unk1ee0;unsigned unk1ee4;unsigned unk1ee8;unsigned unk1eec;unsigned unk1ef0;unsigned unk1ef4;unsigned unk1ef8;unsigned unk1efc;unsigned unk1f00;unsigned unk1f04;unsigned unk1f08;unsigned unk1f0c;unsigned unk1f10;unsigned unk1f14;unsigned unk1f18;unsigned unk1f1c;unsigned unk1f20;unsigned unk1f24;unsigned unk1f28;unsigned unk1f2c;unsigned unk1f30;unsigned unk1f34;unsigned unk1f38;unsigned unk1f3c;unsigned unk1f40;unsigned unk1f44;unsigned unk1f48;unsigned unk1f4c;unsigned unk1f50;unsigned unk1f54;unsigned unk1f58;unsigned unk1f5c;unsigned unk1f60;unsigned unk1f64;unsigned unk1f68;unsigned unk1f6c;unsigned unk1f70;unsigned unk1f74;unsigned unk1f78;unsigned unk1f7c;unsigned unk1f80;unsigned unk1f84;unsigned unk1f88;unsigned unk1f8c;unsigned unk1f90;unsigned unk1f94;unsigned unk1f98;unsigned unk1f9c;unsigned unk1fa0;unsigned unk1fa4;unsigned unk1fa8;unsigned unk1fac;unsigned unk1fb0;unsigned unk1fb4;unsigned unk1fb8;unsigned unk1fbc;unsigned unk1fc0;unsigned unk1fc4;unsigned unk1fc8;unsigned unk1fcc;unsigned unk1fd0;unsigned unk1fd4;unsigned unk1fd8;unsigned unk1fdc;unsigned unk1fe0;unsigned unk1fe4;unsigned unk1fe8;unsigned unk1fec;unsigned unk1ff0;NodeQueue nodes;unsigned unk1ff8;unsigned unk1ffc;unsigned unk2000;unsigned unk2004;unsigned unk2008;unsigned unk200c;unsigned unk2010;unsigned unk2014;unsigned unk2018;unsigned unk201c;unsigned unk2020;unsigned unk2024;unsigned unk2028;unsigned unk202c;unsigned unk2030;unsigned unk2034;unsigned unk2038;unsigned unk203c;unsigned unk2040;unsigned unk2044;unsigned unk2048;unsigned unk204c;Node* last;bool thread;char u2055,u2056,u2057;unsigned u2058,u205c;void FUN_005cc3c0() throw();int FUN_005dbc20(unsigned,float,Node**);Node* FUN_005dbef0(unsigned,Input* const&,float);void* FUN_007aa400();void FUN_005dc150(void*,ArrayA*,ArrayB*);FUN_007a9a60* FUN_007ab1d0(unsigned,unsigned,Input*,bool);};
+Node* Owner::FUN_005dbef0(unsigned hash,Input* const& value,float weight){Node* node;switch(FUN_005dbc20(hash,0.0f,&node)){case 0:node->weight=weight;node->input=value;nodes.FUN_007aa190(node);last=node;return node;case 1:return node;default:return 0;}}
 // pdb: CombatPlanner::CreatePlan | CombatPlanner.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apCombatController, apGoal, apStartNode, abDebugPlan
 FUN_007a9a60* Owner::FUN_007ab1d0(unsigned a,unsigned b,Input* input,bool start){Input* source=input;if(!source->count)return 0;FUN_005cc3c0();FUN_005dbef0(source->FUN_007a9b80(),input,0.0f);ArrayA first;ArrayB second;Manager* mgr=FUN_00bce1f0();unsigned threadId=GetCurrentThreadId();thread=mgr->IsThread(threadId);void* current=FUN_007aa400();if(current)FUN_005dc150(current,&first,&second);FUN_007a9a60* result=0;if(second.count>0)result=new FUN_007a9a60(a,b,&first,&second,&u205c);if(start)new FUN_007ab140(this,result,&first);FUN_005cc3c0();return result;}
 }
 }   // namespace f3m_007ab1d0
 
-// @f3 0x007b2080 (community match, verified in this file)
+// @f3 0x007b2080
 namespace F3077 {
 struct Point {
  float x,y,z;
@@ -30209,7 +30207,7 @@ bool Search::FUN_007b2080(Segment* segment, Destination* destination, Options* o
 
 }
 
-// @f3 0x007ab350 (community match, verified in this file)
+// @f3 0x007ab350
 #include <new>
 extern unsigned int FUN_00e27ed4;
 namespace f3m_007ab350 {
@@ -30578,7 +30576,7 @@ int S_007ab350::FUN_007ab350(Target* arg, int arg2)
 }
 }
 
-// @f3 0x007b4c50 (community match, verified in this file)
+// @f3 0x007b4c50
 namespace f3m_007b4c50 {
 struct Heap7B {void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};
 namespace N7B {extern Heap7B DAT_01090a78;}
@@ -30759,7 +30757,7 @@ bool Owner7B::FUN_007b4c50(Destination7B* destination,void* first,void* second,f
 }
 }   // namespace f3m_007b4c50
 
-// @f3 0x007a8c90 (community match, verified in this file)
+// @f3 0x007a8c90
 namespace b1468 {
 
 extern "C" void* __cdecl FUN_0089eb90(unsigned int size);
@@ -31483,7 +31481,7 @@ void Mgr::FUN_007a8c90()
 
 }
 
-// @f3 0x007a8580 (community match, verified in this file)
+// @f3 0x007a8580
 extern float g_fTimer7a;
 
 struct ListForm;
@@ -32275,7 +32273,7 @@ bool GroupTracker7a::FUN_007a8580()
     return wasActive;
 }
 
-// @f3 0x007a0720 (community match, verified in this file)
+// @f3 0x007a0720
 namespace Avg7a0720
 {
 struct Stats
@@ -32819,7 +32817,7 @@ void Avg7a0720::Owner::FUN_007a0720()
         unkcc = unkc8 / (float)count2;
 }
 
-// @f3 0x007b1100 (community match, verified in this file)
+// @f3 0x007b1100
 #include <float.h>
 #include <new>
 
@@ -33112,7 +33110,7 @@ CombatPathingState::CombatPathingState(CombatController* controller, float) :
 
 } // namespace b1814ns
 
-// @f3 0x007b1790 (community match, verified in this file)
+// @f3 0x007b1790
 namespace Task2300 {
 extern float DAT_00f703e0,DAT_00f703dc,DAT_00f703d8;
 struct V3 { float x, y, z; };
@@ -33813,7 +33811,7 @@ void Cls::CombatState_UpdateImmediateData()
 
 }
 
-// @f3 0x007be5c0 (community match, verified in this file)
+// @f3 0x007be5c0
 extern "C" void _ReadWriteBarrier();
 extern "C" void* (__stdcall* DAT_00fdf044)(unsigned long);
 struct NiPoint3 { float x, y, z; };
@@ -34175,7 +34173,7 @@ bool Actor::FUN_007be5c0()
 }
 }
 
-// @f3 0x007b8ef0 (community match, verified in this file)
+// @f3 0x007b8ef0
 #include <math.h>
 namespace f3m_007b8ef0 {
 
@@ -34210,7 +34208,7 @@ float __cdecl FUN_007b8ef0(FUN_007b8ef0_Owner* object, Vector7b delta, float spe
 }
 }   // namespace f3m_007b8ef0
 
-// @f3 0x007b9d70 (community match, verified in this file)
+// @f3 0x007b9d70
 #include <string.h>
 namespace f3m_007b9d70 {
 
@@ -34384,7 +34382,7 @@ Vec3* __cdecl CombatUtilities_GetAngleToProjectedPoint(Vec3* out, Actor* actor, 
 }
 }   // namespace f3m_007b9d70
 
-// @f3 0x007a9740 (community match, verified in this file)
+// @f3 0x007a9740
 #include <stddef.h>
 namespace NativeCombatPlan {
 struct Heap {
@@ -34538,7 +34536,7 @@ insertStep:
 }
 }
 
-// @f3 0x007b8fc0 (community match, verified in this file)
+// @f3 0x007b8fc0
 #include <math.h>
 extern float DAT_00f5f4b4;
 namespace f3m_007b8fc0 {
@@ -34573,7 +34571,7 @@ extern "C" float __cdecl FUN_007b8fc0(const VectorSettings7b* settings, Vector7b
 }
 }   // namespace f3m_007b8fc0
 
-// @f3 0x007bd5f0 (community match, verified in this file)
+// @f3 0x007bd5f0
 struct S7bd5f0_Node
 {
     virtual void vf00();
@@ -35365,7 +35363,7 @@ FUN_007bd5f0::~FUN_007bd5f0()
     }
 }
 
-// @f3 0x007a33a0 (community match, verified in this file)
+// @f3 0x007a33a0
 class TESObjectREFR : public TESForm {};
 extern "C" void* __cdecl FUN_0089eb90(unsigned int size);
 extern "C" void __cdecl FUN_0089ec30(void* memory);
@@ -35764,7 +35762,7 @@ void S007a33a0_Owner::CombatGroup_LoadGame(Reader* r)
 
 }
 
-// @f3 0x007a0420 (community match, verified in this file)
+// @f3 0x007a0420
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
 
 namespace f3m_007a0420 {
@@ -35866,7 +35864,7 @@ void Own::FUN_007a0420()
     unk120.Clear();
 }
 
-// @f3 0x007a7070 (community match, verified in this file)
+// @f3 0x007a7070
 namespace f3m_007a7070 {
 namespace batch14_05 {
 struct Details {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;float a,b;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;unsigned unk09c;unsigned unk0a0;unsigned unk0a4;unsigned unk0a8;unsigned unk0ac;unsigned unk0b0;unsigned unk0b4;unsigned unk0b8;unsigned unk0bc;unsigned unk0c0;unsigned unk0c4;unsigned unk0c8;unsigned unk0cc;unsigned unk0d0;unsigned unk0d4;unsigned unk0d8;unsigned unk0dc;unsigned unk0e0;unsigned unk0e4;unsigned unk0e8;unsigned unk0ec;unsigned unk0f0;unsigned unk0f4;unsigned unk0f8;unsigned unk0fc;unsigned unk100;unsigned unk104;unsigned unk108;unsigned unk10c;unsigned unk110;unsigned unk114;unsigned unk118;unsigned unk11c;unsigned unk120;unsigned unk124;unsigned unk128;unsigned unk12c;unsigned unk130;unsigned unk134;unsigned unk138;unsigned unk13c;unsigned unk140;unsigned unk144;unsigned unk148;unsigned unk14c;unsigned unk150;unsigned unk154;unsigned unk158;unsigned unk15c;unsigned unk160;unsigned unk164;unsigned unk168;unsigned unk16c;unsigned unk170;unsigned unk174;unsigned unk178;unsigned unk17c;unsigned unk180;unsigned unk184;unsigned unk188;unsigned unk18c;unsigned unk190;unsigned unk194;unsigned unk198;unsigned unk19c;unsigned unk1a0;unsigned unk1a4;unsigned unk1a8;unsigned unk1ac;unsigned unk1b0;unsigned unk1b4;unsigned unk1b8;unsigned unk1bc;bool excluded;};struct Info {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;unsigned unk01c;unsigned unk020;unsigned unk024;unsigned unk028;unsigned unk02c;unsigned unk030;unsigned unk034;unsigned unk038;unsigned unk03c;unsigned unk040;unsigned unk044;unsigned unk048;unsigned unk04c;unsigned unk050;unsigned unk054;unsigned unk058;unsigned unk05c;unsigned unk060;unsigned unk064;unsigned unk068;unsigned unk06c;unsigned unk070;unsigned unk074;unsigned unk078;unsigned unk07c;unsigned unk080;unsigned unk084;unsigned unk088;unsigned unk08c;unsigned unk090;unsigned unk094;unsigned unk098;Details* details;};struct Object {virtual void m0();virtual void m1();virtual void m2();virtual void m3();virtual void m4();virtual void m5();virtual void m6();virtual void m7();virtual void m8();virtual void m9();virtual void m10();virtual void m11();virtual void m12();virtual void m13();virtual void m14();virtual void m15();virtual void m16();virtual void m17();virtual void m18();virtual void m19();virtual void m20();virtual void m21();virtual void m22();virtual void m23();virtual void m24();virtual void m25();virtual void m26();virtual void m27();virtual void m28();virtual void m29();virtual void m30();virtual void m31();virtual void m32();virtual void m33();virtual void m34();virtual void m35();virtual void m36();virtual void m37();virtual void m38();virtual void m39();virtual void m40();virtual void m41();virtual void m42();virtual void m43();virtual void m44();virtual void m45();virtual void m46();virtual void m47();virtual void m48();virtual void m49();virtual void m50();virtual void m51();virtual void m52();virtual void m53();virtual void m54();virtual void m55();virtual void m56();virtual void m57();virtual void m58();virtual void m59();virtual void m60();virtual void m61();virtual void m62();virtual void m63();virtual void m64();virtual void m65();virtual void m66();virtual void m67();virtual void m68();virtual void m69();virtual void m70();virtual void m71();virtual void m72();virtual void m73();virtual void m74();virtual void m75();virtual void m76();virtual void m77();virtual void m78();virtual void m79();virtual void m80();virtual void m81();virtual void m82();virtual void m83();virtual void m84();virtual void m85();virtual void m86();virtual void m87();virtual void m88();virtual void m89();virtual void m90();virtual void m91();virtual void m92();virtual void m93();virtual void m94();virtual void m95();virtual void m96();virtual void m97();virtual void m98();virtual void m99();virtual void m100();virtual void m101();virtual void m102();virtual void m103();virtual void m104();virtual void m105();virtual void m106();virtual void m107();virtual void m108();virtual void m109();virtual void m110();virtual void m111();virtual void m112();virtual void m113();virtual void m114();virtual void m115();virtual void m116();virtual void m117();virtual void m118();virtual void m119();virtual void m120();virtual void m121();virtual void m122();virtual void m123();virtual void m124();virtual void m125();virtual void m126();virtual void m127();virtual void m128();virtual void m129();virtual void m130();virtual void m131();virtual void m132();virtual void m133();virtual void m134();virtual void m135();virtual void m136();virtual void m137();virtual void m138();virtual void m139();virtual void m140();virtual void m141();virtual void m142();virtual void m143();virtual void m144();virtual void m145();virtual void m146();virtual void m147();virtual void m148();virtual void m149();virtual void m150();virtual void m151();virtual void m152();virtual void m153();virtual void m154();virtual void m155();virtual void m156();virtual void m157();virtual void m158();virtual void m159();virtual void m160();virtual void m161();virtual void m162();virtual void m163();virtual void m164();virtual void m165();virtual void m166();virtual void m167();virtual void m168();virtual void m169();virtual void m170();virtual void m171();virtual void m172();virtual void m173();virtual void m174();virtual void m175();virtual void m176();virtual void m177();virtual void m178();virtual void m179();virtual void m180();virtual void m181();virtual void m182();virtual void m183();virtual void m184();virtual void m185();virtual void m186();virtual void m187();virtual void m188();virtual void m189();virtual void m190();virtual void m191();virtual void m192();virtual void m193();virtual void m194();virtual void m195();virtual void m196();virtual void m197();virtual void m198();virtual void m199();virtual void m200();virtual void m201();virtual void m202();virtual void m203();virtual void m204();virtual void m205();virtual void m206();virtual void m207();virtual void m208();virtual void m209();virtual void m210();virtual void m211();virtual void m212();virtual void m213();virtual void m214();virtual void m215();virtual void m216();virtual void m217();virtual void m218();virtual void m219();virtual void m220();virtual void m221();virtual void m222();virtual void m223();virtual void m224();virtual void m225();virtual void m226();virtual void m227();virtual void m228();virtual void m229();virtual void m230();virtual void m231();virtual void m232();virtual void m233();virtual void m234();virtual void m235();virtual void m236();virtual void m237();virtual void m238();virtual void m239();virtual void m240();virtual void m241();virtual void m242();virtual void m243();virtual void m244();virtual void m245();virtual void m246();virtual void m247();virtual void m248();virtual void m249();virtual void m250();virtual void m251();virtual void m252();virtual void m253();virtual void m254();virtual void m255();virtual void m256();virtual void m257();virtual void m258();virtual void m259();virtual void m260();virtual void m261();virtual void m262();virtual Info* GetInfo();};struct Record {Object* object;unsigned u04,u08,u0c,u10;};struct Input {unsigned unk000;unsigned unk004;unsigned unk008;unsigned unk00c;unsigned unk010;unsigned unk014;unsigned unk018;Record* records;unsigned count;};struct Entry {Object* object;unsigned index;};
@@ -35879,7 +35877,7 @@ FUN_007a7070::FUN_007a7070(Input* p):input(p),count(0),lowest(-1),highest(0x7fff
 
 }   // namespace f3m_007a7070
 
-// @f3 0x007a3a90 (community match, verified in this file)
+// @f3 0x007a3a90
 namespace f3m_007a3a90 {
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
@@ -35972,7 +35970,7 @@ FUN_007a3a90::~FUN_007a3a90()
 
 }
 
-// @f3 0x007b92a0 (community match, verified in this file)
+// @f3 0x007b92a0
 #include <math.h>
 extern const float DAT_00f70598;
 namespace f3m_007b92a0 {
@@ -36007,7 +36005,7 @@ Pt __cdecl FUN_007b92a0(Pt a, Pt b, float unused, Pt c)
 }
 }   // namespace f3m_007b92a0
 
-// @f3 0x007a19a0 (community match, verified in this file)
+// @f3 0x007a19a0
 namespace S7a19a0 {
 extern char DAT_00e1a640, DAT_00e1a654, DAT_00e1a69c, DAT_00e1a668, DAT_00e1a67c;
 struct Point { float x, y, z; };
@@ -36084,7 +36082,7 @@ FUN_007a19a0::FUN_007a19a0(void* owner_) : unk00(0), owner(owner_), unk28(0), un
 }
 }
 
-// @f3 0x007a4b50 (community match, verified in this file)
+// @f3 0x007a4b50
 namespace f3m_007a4b50 {
 extern "C" void _ReadWriteBarrier();
 
@@ -36293,7 +36291,7 @@ void ClusterWork::FUN_007a4b50(){
 }
 }   // namespace f3m_007a4b50
 
-// @f3 0x007b75a0 (community match, verified in this file)
+// @f3 0x007b75a0
 namespace Write7b75a0 {
 extern double DAT_00dc2d78,DAT_00db7268;extern float DAT_0108cba0;
 struct Stream {void FUN_006e1830(void*,unsigned,int);};
@@ -36303,7 +36301,7 @@ struct Object {float first;unsigned second;void FUN_007b75a0(Stream*);};
 void Object::FUN_007b75a0(Stream* stream){float value=first;if(first<DAT_00dc2d78&&first>DAT_00db7268)value-=DAT_0108cba0;stream->FUN_006e1830(&value,4,0);stream->FUN_006e1830(&second,4,0);}
 }
 
-// @f3 0x007b5ab0 (community match, verified in this file)
+// @f3 0x007b5ab0
 namespace f3m_007b5ab0 {
 namespace Update7b5ab0 {
 struct Sub {virtual void a();virtual void b();virtual bool check(int);};struct Target {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; Sub sub;int FUN_007650b0();};struct Context {int unk000; int unk004; int unk008; int unk00c; int unk010; int unk014; int unk018; int unk01c; int unk020; int unk024; int unk028; int unk02c; int unk030; int unk034; int unk038; int unk03c; int unk040; int unk044; int unk048; int unk04c; int unk050; int unk054; int unk058; int unk05c; int unk060; int unk064; int unk068; int unk06c; int unk070; int unk074; int unk078; int unk07c; int unk080; int unk084; int unk088; int unk08c; int unk090; int unk094; int unk098; int unk09c; int unk0a0; int unk0a4; int unk0a8; int unk0ac; int unk0b0; int unk0b4; int unk0b8; Target* target;};bool FUN_00799680(Target*,int);
@@ -36314,7 +36312,7 @@ void Object::FUN_007b5ab0(){Target* t=context->target;flag=FUN_00799680(t,0);FUN
 }
 }   // namespace f3m_007b5ab0
 
-// @f3 0x007a67c0 (community match, verified in this file)
+// @f3 0x007a67c0
 namespace c7a67c0 {
 extern const float FUN_00db99c8;
 extern const float FUN_00dc5c98;
@@ -36344,7 +36342,7 @@ bool __stdcall FUN_007a67c0(c7a67c0::Actor* a, c7a67c0::Path* p)
     return true;
 }
 
-// @f3 0x007a73a0 (community match, verified in this file)
+// @f3 0x007a73a0
 namespace f3m_007a73a0 {
 
 extern long (__stdcall* const DAT_00d9b064)(long volatile* p);
@@ -36461,7 +36459,7 @@ void Owner7a73a0::FUN_007a73a0(bool flag)
 
 }
 
-// @f3 0x007b7760 (community match, verified in this file)
+// @f3 0x007b7760
 namespace f3m_007b7760 {
 namespace f3m_007b7760 {
 struct BoundSize
@@ -36512,7 +36510,7 @@ float __cdecl FUN_007b7760(DistanceRef* first, DistanceRef* second)
 }
 }   // namespace f3m_007b7760
 
-// @f3 0x007bb910 (community match, verified in this file)
+// @f3 0x007bb910
 namespace f3m_007bb910 {
 namespace f3m_007bb910 {
 struct NiPoint3
@@ -36562,7 +36560,7 @@ FUN_007bb910::FUN_007bb910(const NiMatrix3* input)
 }
 }   // namespace f3m_007bb910
 
-// @f3 0x007b41e0 (community match, verified in this file)
+// @f3 0x007b41e0
 namespace NS7b41e0 {
 extern float DAT_0108cba0;
 extern float DAT_00f5fb08;
@@ -36810,7 +36808,7 @@ void State::FUN_007b41e0()
 }
 using namespace NS7b41e0;
 
-// @f3 0x007a9360 (community match, verified in this file)
+// @f3 0x007a9360
 namespace f3m_007a9360 {
 
 struct Tls_7a9360 {
@@ -36868,7 +36866,7 @@ void __cdecl FUN_007a9360()
 }
 }
 
-// @f3 0x007a09d0 (community match, verified in this file)
+// @f3 0x007a09d0
 namespace f3m_007a09d0 {
 namespace c4_007a09d0 {
 
@@ -37349,7 +37347,7 @@ float Group::FUN_007a09d0(Actor* target)
 }
 }   // namespace f3m_007a09d0
 
-// @f3 0x007b9f90 (community match, verified in this file)
+// @f3 0x007b9f90
 namespace Small512 {
 struct Vector {float x,y,z;};
 struct Settings;
@@ -37360,7 +37358,7 @@ Vector* __cdecl FUN_007b9440(Vector*,int,Vector,Vector,Vector*,Settings*,float,u
 Vector* __cdecl FUN_007b9f90(Vector* out,int mode,const Vector* first,Vector* direction,Settings* settings,float amount,unsigned char flags){FUN_007b9440(out,mode,*first,DAT_0108ec68,direction,settings,amount,flags);return out;}
 }
 
-// @f3 0x007b30a0 (community match, verified in this file)
+// @f3 0x007b30a0
 namespace f3m_007b30a0 {
 
 extern struct Heap7B3 {                              
@@ -37422,7 +37420,7 @@ void Owner7B3::FUN_007b30a0(Extra7B3* value){
 }
 }
 
-// @f3 0x007b0d80 (community match, verified in this file)
+// @f3 0x007b0d80
 namespace ns_7b0d80 {
 struct MemoryManager { void FUN_0086ba60(void*); };
 extern MemoryManager DAT_01090a78;
@@ -37616,7 +37614,7 @@ void Owner::FUN_007b0d80(bool flag)
 }
 }
 
-// @f3 0x007b7650 (community match, verified in this file)
+// @f3 0x007b7650
 namespace f3m_007b7650 {
 extern const double DAT_00dc2d78,DAT_00db7268;
 extern float DAT_0108cba0;
@@ -37631,7 +37629,7 @@ void Value::FUN_007b7650(Stream* stream){
 }
 }
 
-// @f3 0x007bf140 (community match, verified in this file)
+// @f3 0x007bf140
 namespace F7bf140 {
 struct Item { int id; };
 struct Registry { void FUN_00634f80(void* owner, int id); };
@@ -37698,9 +37696,8 @@ void Process::FUN_007bf140(int unused)
 }
 }
 
-// @f3 0x007b68a0 (community match, verified in this file)
+// @f3 0x007b68a0
 #include <intrin.h>
-#pragma intrinsic(_ReadWriteBarrier)
 namespace f3m_007b68a0 {
 namespace f3m_007b68a0 {
 struct Ref {void FUN_004e6a90(int);};
@@ -37737,7 +37734,7 @@ void Map::FUN_007b68a0(unsigned unused){
 
 }   // namespace f3m_007b68a0
 
-// @f3 0x007a7970 (community match, verified in this file)
+// @f3 0x007a7970
 namespace match630 {
 struct Form;
 struct Item {
@@ -38029,7 +38026,7 @@ unsigned Owner::FUN_007a7970(Form* form,unsigned* older){
 }
 }
 
-// @f3 0x007b6620 (community match, verified in this file)
+// @f3 0x007b6620
 namespace Effect705 {
 struct Projectile {
  unsigned unk00,unk04,unk08,id;
@@ -38079,7 +38076,7 @@ void Owner::FUN_007b6620(Projectile* projectile,float length,float elapsed,float
 }
 }
 
-// @f3 0x007a0540 (community match, verified in this file)
+// @f3 0x007a0540
 namespace n7a0540 {
 extern float DAT_0108cba0;
 extern double FUN_00dbe1e8;
@@ -38219,7 +38216,7 @@ void Per::FUN_007a0540(V4* point)
     }
 }
 
-// @f3 0x007bd130 (community match, verified in this file)
+// @f3 0x007bd130
 namespace Find456 {
 template<class T> __forceinline T rval(T v){return v;}
 template<class T> __forceinline T cref(const T& v){return v;}
@@ -38271,7 +38268,7 @@ Entry* Owner::FUN_007bd130(void* wanted,unsigned char first,unsigned char second
 }
 }
 
-// @f3 0x007bbba0 (community match, verified in this file)
+// @f3 0x007bbba0
 extern double DAT_00dc8028;
 extern float DAT_00f5fbc8;
 extern float DAT_00f5fbbc;
@@ -38304,7 +38301,7 @@ float Owner::FUN_007bbba0()
 }
 }   // namespace f3m_007bbba0
 
-// @f3 0x007a7680 (community match, verified in this file)
+// @f3 0x007a7680
 namespace f3m_007a7680 {
 namespace n7a7680 {
 struct Store {
@@ -38332,7 +38329,7 @@ void Owner::FUN_007a7680(int key, const int* bit)
 }
 }   // namespace f3m_007a7680
 
-// @f3 0x007a76f0 (community match, verified in this file)
+// @f3 0x007a76f0
 namespace f3m_007a76f0 {
 namespace n7a76f0 {
 struct Store {
@@ -38360,7 +38357,7 @@ void Owner::FUN_007a76f0(int key, const int* bit)
 }
 }   // namespace f3m_007a76f0
 
-// @f3 0x007aaca0 (community match, verified in this file)
+// @f3 0x007aaca0
 extern int DAT_00e1ab44;
 namespace f3m_007aaca0 {
 extern "C" __declspec(dllimport) long __stdcall SendMessageA(void*, unsigned, unsigned, long);
@@ -38490,7 +38487,7 @@ void ZDlg::FUN_007aaca0(void* parent, ZItem* node)
 } // namespace f3m_007aaca0
 }   // namespace f3m_007aaca0
 
-// @f3 0x007b7bf0 (community match, verified in this file)
+// @f3 0x007b7bf0
 namespace b1775 {
 struct Point3 { float x, y, z; };
 struct ByteArg { unsigned char v; };
@@ -39424,7 +39421,7 @@ Point3 __cdecl FUN_007b7bf0(Actor* actor) {
 
 }
 
-// @f3 0x007a9000 (community match, verified in this file)
+// @f3 0x007a9000
 #include <string.h>
 namespace f3m_007a9000 {
 struct Heap {
@@ -39514,7 +39511,7 @@ void Owner::FUN_007a9000(int arg)
 }
 }
 
-// @f3 0x007bbd40 (community match, verified in this file)
+// @f3 0x007bbd40
 namespace f3m_007bbd40 {
 struct TESObjectREFR;
 struct TESObjectCELL;
@@ -39576,7 +39573,7 @@ bool Explosion::FUN_007bbd40()
 }
 }
 
-// @f3 0x007bd3e0 (community match, verified in this file)
+// @f3 0x007bd3e0
 namespace f3m_007bd3e0 {
 // Recursive quicksort of 64-byte root contact records, ordered by the contact distance
 // (the w component of the separating normal). FO3 counterpart of FNV 0x009b2ed0.
@@ -39676,7 +39673,7 @@ begin:
 }
 }   // namespace f3m_007bd3e0
 
-// @f3 0x007b02f0 (community match, verified in this file)
+// @f3 0x007b02f0
 namespace f3m_007b02f0 {
 namespace f3m_007b02f0 {
 
@@ -40138,7 +40135,7 @@ bool AllyPlanner::FUN_007b02f0(AllyRequest* request, int)
 }
 }   // namespace f3m_007b02f0
 
-// @f3 0x007bc740 (community match, verified in this file)
+// @f3 0x007bc740
 namespace f3m_007bc740 {
 
 namespace f3m_007bc740 {
@@ -40637,7 +40634,7 @@ void Source::FUN_007bc740(Target* target)
 }
 }   // namespace f3m_007bc740
 
-// @f3 0x007b0540 (community match, verified in this file)
+// @f3 0x007b0540
 #include <math.h>
 namespace f3m_007b0540 {
 struct PickWeapon; struct PickActor;
@@ -41463,7 +41460,7 @@ bool WeaponSearch::FUN_007b0540()
 }
 }
 
-// @f3 0x007ba590 (community match, verified in this file)
+// @f3 0x007ba590
 namespace f3m_007ba590 {
 
 namespace f3m_007ba590 {
@@ -41716,7 +41713,7 @@ bool __cdecl CombatUtilities_CalculateProjectileLOS(LosActor* actor, LosProjecti
 }
 }   // namespace f3m_007ba590
 
-// @f3 0x007bdea0 (community match, verified in this file)
+// @f3 0x007bdea0
 #include <math.h>
 #include <string.h>
 namespace f3m_007bdea0 {
@@ -42278,7 +42275,7 @@ bool ExExplosion::FUN_007bdea0(ExPoint3 location, ExRef* target)
     return !blocked;
 }
 
-// @f3 0x007b9530 (community match, verified in this file)
+// @f3 0x007b9530
 extern float DAT_00dc31b4;
 extern float DAT_00dbf408;
 extern float DAT_00f5f5c8;
@@ -42390,7 +42387,7 @@ void __cdecl FUN_007b9530(S7b9530_Controller* c, S7b9530_Weapon* w, float& nearR
 }
 }   // namespace f3m_007b9530
 
-// @f3 0x007ae4a0 (community match, verified in this file)
+// @f3 0x007ae4a0
 extern const float DAT_00db38b8;
 namespace f3m_007ae4a0 {
 struct Vec7ae {
@@ -42498,7 +42495,7 @@ bool Owner7ae::FUN_007ae4a0(Target7ae* target, bool allowRetry, bool flagB)
 
 }   // namespace f3m_007ae4a0
 
-// @f3 0x007b91a0 (community match, verified in this file)
+// @f3 0x007b91a0
 namespace f3m_007b91a0 {
 struct Pt91 { float x, y, z; Pt91() {} Pt91(float a, float b, float c) : x(a), y(b), z(c) {} };
 struct Target91 { int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20, unk24, unk28; Vector7b pos; };
@@ -42526,7 +42523,7 @@ Pt91 __cdecl FUN_007b91a0(Vector7b dir, Target91* target, float amount, float fa
 }
 }
 
-// @f3 0x007b8510 (community match, verified in this file)
+// @f3 0x007b8510
 namespace f3m_007b8510 {
 struct Pt_7b8510 {
     float x, y, z;
@@ -42597,7 +42594,7 @@ void __cdecl FUN_007b8510(float scale, const Obj_7b8510* obj, const Data_7b8510*
     }
 }
 
-// @f3 0x007b7d60 (community match, verified in this file)
+// @f3 0x007b7d60
 namespace f3m_007b7d60 {
 namespace n7b7d60 {
 struct P2 { float x, y; };
@@ -42658,7 +42655,7 @@ extern "C" Vector7b* __cdecl FUN_007b7d60(Vector7b* out, n7b7d60::Actor* actor)
 }
 }   // namespace f3m_007b7d60
 
-// @f3 0x007b5d70 (community match, verified in this file)
+// @f3 0x007b5d70
 namespace f3m_007b5d70 {
 // 0x007b5d70 (165 bytes): __thiscall, 2 stack args (ret 8).
 // Map lookup by key, then remove one item from the value's element array;
@@ -42728,12 +42725,12 @@ void Map7b5d70::FUN_007b5d70(void* key, Item7b5d70* item)
 }
 }   // namespace f3m_007b5d70
 
-// @f3 0x007a4730 (community match, verified in this file)
+// @f3 0x007a4730
 extern float DAT_00f5f808;
 extern float DAT_00f5f7fc;
 extern float DAT_00f5f814;
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
-static __declspec(noinline) void z7a4730_unreachable() { throw 0; }
+static void z7a4730_unreachable() { throw 0; }
 class NiRefObject {
 public:
  static unsigned int ms_lObjectCount;
@@ -42811,7 +42808,7 @@ PathingAvoidNodeArray* Avoider::FUN_007a4730(Ref* ref, PathingAvoidNodeArray* li
 }
 }
 
-// @f3 0x007a5910 (community match, verified in this file)
+// @f3 0x007a5910
 extern volatile long DAT_0108ed80;
 extern float DAT_00f5f508, DAT_00f5f514, DAT_00f5f520;
 namespace f3m_007a5910 {
@@ -43088,7 +43085,7 @@ PathingAvoidNodeArray* PathingCandidateSet::FUN_007a5910(TESObjectREFR* actor,
 
 }   // namespace f3m_007a5910
 
-// @f3 0x007ba040 (community match, verified in this file)
+// @f3 0x007ba040
 #include <string.h>
 extern int DAT_00f70588, DAT_00f7058c;
 namespace F_7BA040 {
@@ -43521,7 +43518,7 @@ bool __cdecl FUN_007ba040(S07ba040_Actor* target, S07ba040_Actor* actor)
 
 }
 
-// @f3 0x007b6160 (community match, verified in this file)
+// @f3 0x007b6160
 namespace rw7b6160 {
 typedef f3m_007b6300::ProjectileProjection::Point Vec7b6160;
 struct Special7b6160 { void FUN_0059fb50(Vec7b6160* out); };
@@ -43624,7 +43621,7 @@ f3m_007b6300::ProjectileProjection::Point f3m_007b6300::ProjectileProjection::St
     return rw7b6160::DAT_0108ec68;
 }
 
-// @f3 0x007b42e0 (community match, verified in this file)
+// @f3 0x007b42e0
 namespace z7b42 {
 struct Vec {float x,y,z; Vec(){} Vec(float a,float b,float c):x(a),y(b),z(c){}
  Vec operator-(const Vec& other) const {return Vec(x-other.x,y-other.y,z-other.z);}
@@ -44146,7 +44143,7 @@ bool Owner::FUN_007b42e0(int a2,Output* out,Cache* cache,int a4,int mode){
 }
 }
 
-// @f3 0x007a5b70 (community match, verified in this file)
+// @f3 0x007a5b70
 extern float DAT_0108cba0, DAT_00dbe1e0, DAT_00f5f85c, DAT_00db7260;
 extern float DAT_00f5f9e8, DAT_00f5f9f4;
 extern const double DAT_00dbb288;
@@ -44236,14 +44233,12 @@ void Group::FUN_007a5b70()
 }
 }   // namespace f3m_007a5b70
 
-// @f3 0x007b7300 (community match, verified in this file)
-#pragma intrinsic(_ReadBarrier)
+// @f3 0x007b7300
 extern float DAT_00f5fa48;
 extern char DAT_00e024e0, DAT_00db7764, DAT_00e02520, DAT_00e02514;
 namespace f3m_007b7300 {
 extern "C" void _ReadBarrier();
 // Fake match: a compiler barrier retains the shared null-exit block.
-
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* addend);
 extern "C" void* __cdecl FUN_0089eb90(unsigned int size);
@@ -44326,7 +44321,6 @@ __forceinline void* FindFirstBucket(unsigned int total, void** buckets, unsigned
         ++cursor;
     } while (index < total);
     // Fake match: retain the common null-exit block without emitting an instruction.
-    _ReadBarrier();
     return 0;
 }
 
@@ -44339,7 +44333,6 @@ struct ItemMap : f3m_007b5e70::FUN_007b5b80 {
         unsigned int index=0;
         if (count > index) return FindFirstBucket(count, entries, index);
         // Fake match: merge the empty-map path with the scan's common null exit.
-        _ReadBarrier();
         return 0;
     }
     void* FUN_007b7300(void* p1, Target* target, float time);
@@ -44385,7 +44378,7 @@ void* S7b7300::ItemMap::FUN_007b7300(void* p1, S7b7300::Target* target, float ti
 
 }   // namespace f3m_007b7300
 
-// @f3 0x007ae860 (community match, verified in this file)
+// @f3 0x007ae860
 namespace f3m_007ae860 {
 namespace f3m_007ae860 {
 struct Extra20B { unsigned char unk00, unk01; ::TESObjectREFR* unk04; };
@@ -44559,7 +44552,7 @@ void Target::FUN_007ae860(void*)
 }
 }   // namespace f3m_007ae860
 
-// @f3 0x007abe80 (community match, verified in this file)
+// @f3 0x007abe80
 namespace f3m_007abe80 {
 
 struct Vec_7abe80 {
@@ -44947,7 +44940,7 @@ bool Combat_7abe80::FUN_007abe80(Out_7abe80* out, Mode_7abe80* mode, Ammo_7abe80
 
 }
 
-// @f3 0x007aa5f0 (community match, verified in this file)
+// @f3 0x007aa5f0
 #include <new>
 extern unsigned int FUN_00e27ed4;
 namespace f3m_007aa5f0 {
@@ -45310,7 +45303,7 @@ bool Owner::FUN_007aa5f0(Input* input, PtrArray* output)
 }
 }
 
-// @f3 0x007b49e0 (community match, verified in this file)
+// @f3 0x007b49e0
 extern "C" void _ReadWriteBarrier(void);
 namespace f3m_007b49e0 {
 
@@ -45640,7 +45633,7 @@ bool f3m_007b49e0::Owner::FUN_007b49e0(Out* out, Request* request, Result* resul
 
 }
 
-// @f3 0x007a48d0 (community match, verified in this file)
+// @f3 0x007a48d0
 #include <stdlib.h>
 extern void* DAT_00dd8fd0[3];
 namespace f3m_007a48d0 {
@@ -45795,7 +45788,7 @@ void Owner::FUN_007a48d0()
 }
 }   // namespace f3m_007a48d0
 
-// @f3 0x007b7110 (community match, verified in this file)
+// @f3 0x007b7110
 namespace f3m_007b7110 {
 namespace n7b7110 {
 
@@ -45888,7 +45881,7 @@ float n7b7110::Map7b::FUN_007b7110(V3 v, Ref* r, float a, float b, float c, floa
 }
 }   // namespace f3m_007b7110
 
-// @f3 0x007a7760 (community match, verified in this file)
+// @f3 0x007a7760
 namespace f3m_007a7760 {
 struct NearbyActor;
 struct NearbyPoint3 { float x, y, z; };
@@ -46279,7 +46272,7 @@ int FUN_007a7760_Owner::FUN_007a7760(NearbyPoint3 center, float radius, float a5
 }
 }   // namespace f3m_007a7760
 
-// @f3 0x007a3f10 (community match, verified in this file)
+// @f3 0x007a3f10
 namespace f3m_007a3f10 {
 struct S7a3f10_Point { float x, y, z; };
 extern S7a3f10_Point DAT_0108ec68;
@@ -47310,7 +47303,7 @@ void S7a3f10_Owner::FUN_007a3f10(S7a3f10_Actor* other, S7a3f10_Actor* target, in
 }
 } // namespace
 
-// @f3 0x007ac3a0 (community match, verified in this file)
+// @f3 0x007ac3a0
 #include <math.h>
 namespace f3m_007ac3a0 {
 
@@ -47331,11 +47324,11 @@ struct Point_7ac3a0 {
 };
 
 // NiPoint3::Unitize (0x00432c00, from another file): normalise in place and return the length.
-// Its body is visible (noinline) so that the compiler sees dir's address does not escape through the
+// Its body is visible so that the compiler sees dir's address does not escape through the
 // call: then posA, dir and toPoint can share one stack home, and the copy of *actorA->V1F4() loads all
 // three lanes before storing them, as in the original.
 // pdb: NiPoint3::UnitizeGetLength | TES.obj | fnv360_0822_debug, call_seq + skyrim(caller), high
-__declspec(noinline) float Point_7ac3a0::NiPoint3_UnitizeGetLength()
+float Point_7ac3a0::NiPoint3_UnitizeGetLength()
 {
     float len = (float)sqrt(x * x + y * y + z * z);
     if (len > 1e-06f) {
@@ -47713,7 +47706,7 @@ bool Owner_7ac3a0::FUN_007ac3a0(float a, float b, float minDist, float maxDist, 
 }
 }   // namespace f3m_007ac3a0
 
-// @f3 0x007af7b0 (community match, verified in this file)
+// @f3 0x007af7b0
 #include <math.h>
 namespace S007af7b0_ns {
 struct Pt {
@@ -47728,11 +47721,11 @@ struct Pt {
     float NiPoint3_UnitizeGetLength();
     float FUN_0046c090() const;
 };
-// NiPoint3::Unitize (0x00432c00, another file): normalise in place, return the length. Visible (noinline)
+// NiPoint3::Unitize (0x00432c00, another file): normalise in place, return the length. Visible
 // so that delta's address does not escape through the call: delta then shares its stack home with the
 // copy of the start point and with the loop's candidate point, as in the original.
 // pdb: NiPoint3::UnitizeGetLength | TES.obj | fnv360_0822_debug, call_seq + skyrim(caller), high
-__declspec(noinline) float Pt::NiPoint3_UnitizeGetLength()
+float Pt::NiPoint3_UnitizeGetLength()
 {
     float len = (float)sqrt(x * x + y * y + z * z);
     if (len > 1e-06f) {
@@ -48048,7 +48041,7 @@ bool FUN_007af7b0(Owner* o, float r, bool locked)
 }
 }
 
-// @f3 0x007bb350 (community match, verified in this file)
+// @f3 0x007bb350
 #include <string.h>
 extern float DAT_0108cba0;
 namespace o55 {
@@ -48346,7 +48339,7 @@ void Out7b::FUN_007bb350(A7b* a)
 
 }
 
-// @f3 0x007b6aa0 (community match, verified in this file)
+// @f3 0x007b6aa0
 extern float DAT_00f5fa00;
 extern float DAT_00f5fa0c;
 extern float DAT_00e1b050;
@@ -48556,7 +48549,7 @@ float S7b6aa0_State::FUN_007b6aa0(const Point* target, ActorInput* actor, float 
 }
 }   // namespace f3m_007b6aa0
 
-// @f3 0x007ba310 (community match, verified in this file)
+// @f3 0x007ba310
 extern double DAT_00dc2df0;
 namespace f3m_007ba310 {
 struct Process7ba310 {
@@ -48660,7 +48653,7 @@ void CombatUtilities_ComputeFaceTargetLocation(PathPoint& result, PathActor* act
 }
 }   // namespace f3m_007ba310
 
-// @f3 0x007b28c0 (community match, verified in this file)
+// @f3 0x007b28c0
 #include <math.h>
 
 namespace f3m_007b28c0 {
@@ -48680,7 +48673,7 @@ struct PathPoint {
         return PathPoint(y * other.z - z * other.y, z * other.x - x * other.z, x * other.y - y * other.x);
     }
     float Length2D() const { return (float)sqrt(x * x + y * y); }
-    __declspec(noinline) void FUN_00468d00()
+    void FUN_00468d00()
     {
         float length = (float)sqrt(x * x + y * y + z * z);
         if (length > 1e-6f)
@@ -48956,7 +48949,7 @@ bool CombatState::FUN_007b28c0(PointTarget* out, unsigned int mask1, unsigned in
 
 }
 
-// @f3 0x007b4de0 (community match, verified in this file)
+// @f3 0x007b4de0
 namespace f3m_007b4de0 {
 struct Vec {
     float x, y, z;

@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a48420 (community match, verified in this file)
+// @f3 0x00a48420
 namespace f3m_00a48420 {
 namespace XmlClassFilter {
 int __cdecl hkString_strCmp(const char* a, const char* b);
@@ -24,7 +24,7 @@ struct XmlElement_9730 : XmlNode_9730 {
     const char* FUN_00a80eb0(const char* attribute, const char* defaultValue);
 };
 
-static __declspec(noinline) bool FUN_00a48420(const char* className)
+static bool FUN_00a48420(const char* className)
 {
     return className && hkString_strCmp(className, "hkClass")
         && hkString_strCmp(className, "hkClassMember")

@@ -1,8 +1,7 @@
 // havok/common/internal/collide/tree/aabbtree/hkaabbtree.cpp: ElemPool, Owner, RecordPool, MapD9 and more (2 functions)
 #include "f3_common.h"
 #include <xmmintrin.h>
-// src/havok/common/internal/collide/tree/aabbtree/hkaabbtree.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/collide/tree/aabbtree/hkaabbtree.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/internal/collide/tree/aabbtree/hkaabbtree.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/collide/tree/aabbtree/hkaabbtree.cpp)
 
 #ifndef _INCLUDED_MM2
 union __declspec(intrin_type) __declspec(align(16)) __m128 {

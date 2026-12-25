@@ -1,5 +1,4 @@
-// src/havok/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuintegratejob.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuintegratejob.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuintegratejob.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/cpu/hkpcpuintegratejob.cpp)
 
 struct Owner {
     unsigned int field00, field04, field08, field0c;
@@ -705,12 +704,11 @@ struct FinishPacket : DynamicsPacket {
 
 }  // namespace fnv_00d95cf0
 
-// @f3 0x00a240d0 (community match, verified in this file)
+// @f3 0x00a240d0
 // Havok 5.5.0 createBuildJacobianAndSolveJacobianTaskCollection (hkpDynamics, hkpCpuIntegrateJob.cpp) for game 0x00a240d0.
 // The hk* declarations and inline definitions below are the SDK's own, cut to what this function uses; the classes
 // marked "stand-in" keep only the members read here at their offsets.
 extern "C" unsigned __int64 __rdtsc(void);
-#pragma intrinsic(__rdtsc)
 enum hkResult { HK_SUCCESS = 0, HK_FAILURE = 1 };
 class hkOstream; class hkClass; class hkpJacobianSchema; class hkpWorld; class hkpEntity; class hkpSimulationIsland;
 class hkpConstraintQueryIn; struct hkpImpulseLimitBreachedHeader; class hkMemory; class hkFinishLoadedObjectFlag; class hkStreamWriter; class hkTrackerTypeTreeNode;
@@ -1917,13 +1915,13 @@ void hkCpuIntegrateJobCaller( SceneIsland* island, JobHeader* taskHeader, FlagBy
     header->m_solveTasks = outSolveCollection;
 }
 
-// @f3 0x00a23e70 (community match, verified in this file)
+// @f3 0x00a23e70
 namespace f3m_00a23e70 {
 namespace f3m_00a23e70
 {
 // 0x00a23e70 is Havok's createAndAppendNewTask compiled out of line (0x00a240d0 inlines it at both call sites).
 // pdb: createAndAppendNewTask | hkpCpuIntegrateJob.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00a23e70( const hkpBuildJacobianTaskHeader* taskHeader, hkpBuildJacobianTaskCollection* outBuildCollection, hkpSolveJacobiansTaskCollection* outSolveCollection,
+static void FUN_00a23e70( const hkpBuildJacobianTaskHeader* taskHeader, hkpBuildJacobianTaskCollection* outBuildCollection, hkpSolveJacobiansTaskCollection* outSolveCollection,
 	hkpBuildJacobianTask*& prevBuildTask, hkpSolveConstraintBatchTask*& prevSolveTask, hkpSolveConstraintBatchTask*& firstTaskOfPreviousBatch, hkpSolveConstraintBatchTask*& firstTaskOfCurrentBatch,
 	hkpJacobianSchema*& schemas, hkpSolverElemTemp*& elemTemp, hkLocalArray<hkConstraintInternalInfo>& constraintsForThisTask,
 	int& batchIndexOfLastTask, int currentBatchIndex, hkUint16*& ptrToBatchSize,

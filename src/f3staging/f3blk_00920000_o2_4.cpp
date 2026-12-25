@@ -1,9 +1,8 @@
-// src/f3staging/f3blk_00920000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00920000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x009366b0 (community match, verified in this file)
+// @f3 0x009366b0
 namespace f3m_009366b0 {
 namespace n9366b0 {
 struct TypeInfo {
@@ -40,7 +39,7 @@ struct Acc {
 };
 }
 
-static __declspec(noinline) short FUN_009366b0(n9366b0::Acc* acc)
+static short FUN_009366b0(n9366b0::Acc* acc)
 {
     n9366b0::Klass* klass = acc->FUN_0093d810().klass;
     n9366b0::Member* last = klass->FUN_009b0650(klass->FUN_009b0630() - 1);

@@ -1,9 +1,7 @@
-// src/staging/blk_00d40000_o2_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00d40000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00d40000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/staging/blk_00d40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d40000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 extern int DAT_010cf9a4;
 extern int DAT_010cfb34;
@@ -393,7 +391,7 @@ class ObjBaseA
     ObjBaseA(int flag)
     {
         if (flag)
-            *(volatile int*)&m_0c = 0;
+            *(int*)&m_0c = 0;
         m_0c = 0x12;
     }
 };
@@ -867,7 +865,7 @@ struct Hk48fc0_Data
 void* __cdecl FUN_00dc32c0(void* pData, void* pAllocator, void* pLoader);
 int __cdecl FUN_00d48950(void* pObj, void* pArg1, void* pArg2, void* pArg3);
 void __cdecl FUN_00dc5d50(void* pArg1, void* pArg2, void* pArg3);
-__declspec(noinline) static int Hk48fc0_ReadTagfile(Hk48fc0_Data* pObj, void* pError, void* pStream, void* pAllocator)
+static int Hk48fc0_ReadTagfile(Hk48fc0_Data* pObj, void* pError, void* pStream, void* pAllocator)
 {
     Hk48fc0_Contents kBuf;
     FUN_00dc5d50(&kBuf, &pStream, pObj);
@@ -881,7 +879,7 @@ __declspec(noinline) static int Hk48fc0_ReadTagfile(Hk48fc0_Data* pObj, void* pE
     kBuf.FUN_00dba0d0(pObj, pAllocator);
     return 0;
 }
-__declspec(noinline) static void* Hk48fc0_LoadPackfile(void* pAllocator, void* pStream, Hk48fc0_Format* pFormat,
+static void* Hk48fc0_LoadPackfile(void* pAllocator, void* pStream, Hk48fc0_Format* pFormat,
                                                        void* pError, void* pLoader)
 {
     if (pAllocator == 0)
@@ -904,11 +902,11 @@ d20base* volatile g_d20_self;
 //
 // The original keeps its operands in registers (base in ecx, type code in
 // eax): it is a helper VC9 gives a private register convention because its
-// callers are known at compile time. Defining it as a static noinline
+// callers are known at compile time. Defining it as a static
 // helper with its caller in this file reproduces that convention.
-volatile int g_base_d4b390;
-volatile int g_code_d4b390;
-volatile int g_sink_d4b390;
+int g_base_d4b390;
+int g_code_d4b390;
+int g_sink_d4b390;
 struct hkFinishLoadedObjectFlagD50
 {
     int m_bFinishing;
@@ -1912,8 +1910,8 @@ struct S
 };
 volatile S* g_dst;
 volatile S* g_src;
-volatile int g_b;
-volatile int g_c;
+int g_b;
+int g_c;
 class hkStringPtr
 {
   public:
@@ -2420,7 +2418,7 @@ __forceinline MyHkError& GetHkError()
     return *(MyHkError*)DAT_01268360;
 }
 
-// @f3 0x009e24a0 (community match, verified in this file)
+// @f3 0x009e24a0
 namespace f3m_009e24a0 {
 struct SettingsVector { float x, y, z, w; };
 struct Sub3 {

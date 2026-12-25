@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nilookatinterpolator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilookatinterpolator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nilookatinterpolator.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilookatinterpolator.cpp)
 
 extern "C" void* g_011f3f90;
 
@@ -474,11 +473,11 @@ bool FUN_00a4bae0_cls::FUN_00a4bae0()
             if (pNewHandle != g_0109b220)
                 (void)InterlockedIncrement((volatile long*)((char*)pNewHandle - 8));
             if (m_hCur != g_0109b220)
-                (void)pfnDecrement((volatile long*)((char*)m_hCur - 8));
+                (void)pfnDecrement((long*)((char*)m_hCur - 8));
             m_hCur = pNewHandle;
         }
         if (pNewHandle != g_0109b220)
-            (void)pfnDecrement((volatile long*)((char*)pNewHandle - 8));
+            (void)pfnDecrement((long*)((char*)pNewHandle - 8));
         m_pReg = 0;
         return true;
     }
@@ -681,7 +680,7 @@ struct FUN_00a4c780_cls
     void FUN_00a4c780(Arg_b9286* a);
 };
 
-// @f3 0x008c66c0 (community match, verified in this file)
+// @f3 0x008c66c0
 // pdb: NiLookAtInterpolator::GetViewerStrings | NiLookAtInterpolator.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void FUN_00a4c780_cls::FUN_00a4c780(Arg_b9286* a)

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkprigidbodycentreofmassviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkprigidbodycentreofmassviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkprigidbodycentreofmassviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkprigidbodycentreofmassviewer.cpp)
 
 struct Entries
 {
@@ -158,7 +157,7 @@ struct Manager
 extern Manager* __cdecl FUN_00c85750();
 struct Owner
 {
-    __declspec(noinline) virtual ~Owner();
+    virtual ~Owner();
     unsigned short unk04;
     unsigned short unk06;
     void* DestroyOwner(unsigned int flags);
@@ -369,7 +368,6 @@ struct GlobalHolder
 namespace fnvc_adapt {
 GlobalHolder* __cdecl FUN_00c85750();
 }
-extern "C" void _ReadWriteBarrier(void);
 
 namespace fnv_00d6a0a0 {
 struct Allocator
@@ -466,7 +464,6 @@ static __forceinline void monBegin(const char* tag, volatile unsigned int* stamp
     if (c < s->end)
     {
         c->name = tag;
-        _ReadWriteBarrier();
         *stamped = (unsigned int)__rdtsc();
         c->tsc = *stamped;
         s->cur = c + 1;
@@ -479,7 +476,6 @@ static __forceinline void monEnd(const char* tag, volatile unsigned int* stamped
     if (c < s->end)
     {
         c->name = tag;
-        _ReadWriteBarrier();
         *stamped = (unsigned int)__rdtsc();
         c->tsc = *stamped;
         s->cur = c + 1;
@@ -556,7 +552,7 @@ struct COMViewer : HandlerOwner, COMViewerPart
 };
 
 // For each body whose motion.hkpMotion_getMass() is nonzero, draws red, green and blue lines from its position along its three axes through the display handler.
-// @f3 0x009f65f0 (community match, verified in this file)
+// @f3 0x009f65f0
 namespace f3_center_axes {
 struct __declspec(align(16)) AxisPoint {
     float lane[4];
@@ -748,8 +744,8 @@ struct Vec4Clamp
 };
 
 // Clamps the vector in v to maxLen by scaling it down when its squared length exceeds maxLen squared.
-// @f3 0x00a02ab0 (community match, verified in this file)
-static __declspec(noinline) void __cdecl FUN_00d6b330(Vec4Clamp* apVec, float maxLen)
+// @f3 0x00a02ab0
+static void __cdecl FUN_00d6b330(Vec4Clamp* apVec, float maxLen)
 {
     float* c = (float*)&apVec->m_vComponents;
     float fLenSq = c[0] * c[0] + c[1] * c[1] + c[2] * c[2];
@@ -767,7 +763,7 @@ static __declspec(noinline) void __cdecl FUN_00d6b330(Vec4Clamp* apVec, float ma
 }
 
 
-volatile float g_clampLen;
+float g_clampLen;
 Vec4Clamp* volatile g_clampVec;
 void CallClamp_d6b330()
 {

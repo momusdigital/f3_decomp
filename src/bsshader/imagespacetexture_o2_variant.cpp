@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/imagespacetexture_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/bsshader/imagespacetexture.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/bsshader/imagespacetexture_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "imagespacetexture_decls.h"
 
@@ -347,7 +346,7 @@ struct FUN_00ba3940_cls
 // pdb params: aTex
 FUN_00ba3940_cls* FUN_00ba3940_cls::FUN_00ba3940(FUN_00ba3940_cls* src)
 {
-    *(volatile unsigned char*)&m_01 = src->m_01;
+    *(unsigned char*)&m_01 = src->m_01;
     *(volatile unsigned char*)&m_02 = src->m_02;
     RefObj3940* old = *(RefObj3940* volatile*)&m_04;
     if (old != src->m_04)
@@ -553,7 +552,7 @@ static __forceinline WorkObj* ToWork(WorkObj* p)
     return e ? &e->work_6c : 0;
 }
 
-// @f3 0x00b0c180 (community match, verified in this file)
+// @f3 0x00b0c180
 namespace f3m_00b0c180 { struct OwnerShim { void FUN_00b0c110(); }; }
 static __forceinline WorkObj* WorkRef(WorkObj* const& p)
 

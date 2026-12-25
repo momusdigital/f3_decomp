@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachineprocess.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/1n/hkpagent1nmachineprocess.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachineprocess.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/1n/hkpagent1nmachineprocess.cpp)
 
 struct Pair
 {
@@ -27,7 +26,7 @@ struct Updater
 // Copies src into dest, calling self->update and other->update for each changed component and storing results in out1 and out2.
 // @fnv 0x00da4a50
 // pdb: extractChildShapes | hkpAgent1nMachineProcess.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00da4a50(Updater* self, int flag, Pair* dest, Pair* src, Updater* other, int y,
+static void FUN_00da4a50(Updater* self, int flag, Pair* dest, Pair* src, Updater* other, int y,
                                               Out* out2, Out* out1)
 {
     Out** ppOut1 = &out1;
@@ -54,7 +53,7 @@ void S00da4a50_Wrap(Updater* self, int flag, Pair* dest, Pair* src, Updater* oth
 }
 
 // @fnv 0x00da4960
-static __declspec(noinline) int FUN_00da4960(int savedValue, Out* out, Updater* obj, int value)
+static int FUN_00da4960(int savedValue, Out* out, Updater* obj, int value)
 {
     int result = obj->update(savedValue, value);
     out->res = result;
@@ -71,7 +70,6 @@ void callProbe()
     probeSink = FUN_00da4960(probeSaved, probeOut, probeObj, probeValue);
 }
 
-extern "C" void _ReadWriteBarrier();
 struct DaPair
 {
     void* a;
@@ -136,7 +134,7 @@ struct DaNode
     DaSub* unk0c;
 };
 // Calls FUN_00cf1510 to fill dest+0x20 and dest+0x60, sets up dest, its node and result from source, then calls FUN_00cb22f0 on result+0x20.
-// @f3 0x00a2b820 (community match, verified in this file)
+// @f3 0x00a2b820
 namespace wa2b820 {
 struct Src {
     DaSub* unk00;
@@ -156,7 +154,7 @@ struct Recv {
 void* __cdecl hkSweptTransformUtil_lerp2(void*, float, void*);
 }
 // pdb: hkpProcessCollisionData::ToiInfo::flip | hkpBvTreeStreamAgent.obj | fnv360_0822_retail, call_gap, low, conflict (skyrim: hkAgent1nMachine_initInputAtTime)
-static __declspec(noinline) void FUN_00da49b0(DaDest* dest, DaSource* source_, void* p)
+static void FUN_00da49b0(DaDest* dest, DaSource* source_, void* p)
 {
     using namespace wa2b820;
     Src* source = (Src*)source_;
@@ -179,11 +177,9 @@ static __declspec(noinline) void FUN_00da49b0(DaDest* dest, DaSource* source_, v
     dest->unk08 = first;
     if (node)
     {
-        _ReadWriteBarrier();
         node->unk0c = source->unk04;
         node->unk08 = p;
     }
-    _ReadWriteBarrier();
     ((Recv*)((char*)result + 0x10))->FUN_00925300(first, p);
 }
 

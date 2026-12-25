@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nibonelodcontroller.cpp)
 
 extern "C" void __cdecl _NiFreeAlias(void*);
 
@@ -388,7 +387,7 @@ struct RefObject
 {
     virtual void UnknownVirtual();
     virtual void Destroy();
-    volatile long referenceCount;
+    long referenceCount;
 };
 struct LODNode
 {
@@ -550,7 +549,7 @@ struct RefCounter
 {
     virtual void Keep();
     virtual void Release();
-    volatile long count;
+    long count;
 };
 
 struct FirstEntry
@@ -607,7 +606,7 @@ struct FUN_00a55190_owner
 };
 
 // Frees every small and large entry, nulls the entry arrays, resets their counts and capacities, and clears current.
-// @f3 0x008cee00 (community match, verified in this file)
+// @f3 0x008cee00
 struct HeapFreeF3 { void FUN_0086ba60(void*); };
 extern HeapFreeF3 DAT_01090a78;
 template <class T> struct ArrayViewF3
@@ -1627,7 +1626,7 @@ struct A54440Hash
     virtual bool Equals(void* source, void* key);
     unsigned int reserved;
     A54440HashItem** buckets;
-    __declspec(noinline) bool FUN_00a53c30(A54440Manager* source, A54440Manager** out);
+    bool FUN_00a53c30(A54440Manager* source, A54440Manager** out);
 };
 struct A54440Remap
 {
@@ -1829,7 +1828,7 @@ static void A54440Finish(RefObject* ref, A54440Remap* ctx)
     ((A54440Clonable*)ref)->ProcessClone(ctx);
 }
 
-__declspec(noinline) bool A54440Hash::FUN_00a53c30(A54440Manager* source, A54440Manager** out)
+bool A54440Hash::FUN_00a53c30(A54440Manager* source, A54440Manager** out)
 {
     A54440HashItem* item = A54440Find(this, source);
     if (item)

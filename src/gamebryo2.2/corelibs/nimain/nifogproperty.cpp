@@ -1,12 +1,11 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nifogproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nifogproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nifogproperty.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nifogproperty.cpp)
 
 struct Obj00a9a120
 {
     virtual void f0();
     virtual void f1();
-    volatile long m_ref;
+    long m_ref;
 };
 extern Obj00a9a120* DAT_011f5f3c;
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
@@ -219,7 +218,7 @@ bool __thiscall A9a030Fog::FUN_00a9a030(FUN_00a99ed0* other)
 
     if (base->FUN_00a62140(reinterpret_cast<NiObject*>(other)))
     {
-        volatile unsigned char* ownFlags = reinterpret_cast<volatile unsigned char*>(&m_uiObjectFlags);
+        volatile unsigned char* ownFlags = reinterpret_cast<unsigned char*>(&m_uiObjectFlags);
         unsigned char* otherFlags = reinterpret_cast<unsigned char*>(&other->m_uiObjectFlags);
 
         if (((*ownFlags ^ *otherFlags) & 1) == 0)
@@ -292,7 +291,7 @@ struct NiPropertyData
     void LoadPropertyData(LoadStream*);
 };
 // Loads property flags and extra data from the stream based on version, then loads the sub-object at offset 0x20.
-// @f3 0x008643a0 (community match, verified in this file)
+// @f3 0x008643a0
 void __stdcall FUN_00825c70(LoadStream*);
 struct F3PropertySub {void FUN_00823eb0(LoadStream*);};
 static __forceinline void QStreamRead(Reader* pReader, void* value, unsigned int bytes, unsigned int uiSize)

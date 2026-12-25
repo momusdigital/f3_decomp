@@ -6,7 +6,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00934e80 (community match, verified in this file)
+// @f3 0x00934e80
 namespace f3m_00934e80 {
 namespace subpart_migration {
 struct Klass {

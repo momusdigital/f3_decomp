@@ -1,9 +1,8 @@
-// src/f3staging/f3blk_00a00000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a00000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x00a02bf0 (community match, verified in this file)
+// @f3 0x00a02bf0
 namespace f3m_00a02bf0 {
 // 0x00a02bf0: per body of a keyframed ragdoll hierarchy, the desired world transform from the parent's desired
 // transform and the local pose, blended toward the parent's actual rigid body by the control data's hierarchy gain,
@@ -191,7 +190,7 @@ extern hkVector4 DAT_01092a50;   // zero vector
 }
 using namespace f3m_00a02bf0;
 
-static __declspec(noinline) void FUN_00a02bf0(const hkQsTransform* desiredPoseLocalSpace, const BodyData& body,
+static void FUN_00a02bf0(const hkQsTransform* desiredPoseLocalSpace, const BodyData& body,
                                               const ControlData* controlPalette, const hkQsTransform& worldFromModel,
                                               WorkElem* work)
 {

@@ -916,7 +916,7 @@ extern const char* const g_011f5f1c_arg1;
 namespace fnv_00b5b410 { struct Obj; struct Light; bool __cdecl FUN_00b5b410(Obj*, void*, Light**, bool); }
 bool CheckBoundAndChildren(AV5* obj, void* a, void* b, bool c);
 
-// @f3 0x00ae2e10 (community match, verified in this file)
+// @f3 0x00ae2e10
 struct SW5x
 {
     AV5* FUN_007fbf10();
@@ -1132,7 +1132,7 @@ struct FUN_00b9dcb0_Class
     void __thiscall ShadowSceneLight_SetCastShadow(bool bEnable);
 };
 
-// @f3 0x00b20030 (community match, verified in this file)
+// @f3 0x00b20030
 struct TLSDataFixed
 {
     char pad[0x298];
@@ -1672,7 +1672,7 @@ struct ShadowProcessor
     void ProcessTargetIfEligible(SearchObject* source, ProcessArgs args, char* target);
 };
 typedef unsigned char(__thiscall* TestCallback)(void*, char*);
-// @f3 0x00ae2490 (community match, verified in this file)
+// @f3 0x00ae2490
 // pdb: ShadowSceneNode::UpdateMultiboundVisibility | ShadowSceneNode.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apMultibound, akViewPoint, akCuller
 void ShadowProcessor::ProcessTargetIfEligible(SearchObject* source, ProcessArgs args, char* target)
@@ -1853,7 +1853,7 @@ struct SSN_b5
     int FUN_00b5ca70(Node_b5* node, float time);
 };
 
-// @f3 0x00ae32a0 (community match, verified in this file)
+// @f3 0x00ae32a0
 // pdb: ShadowSceneNode::AddAllLightsFromNode_Recurse | ShadowSceneNode.obj | fnv360_0822_retail, call_gap, low
 // pdb params: apNode, afDefaultRadius
 int SSN_b5::FUN_00b5ca70(Node_b5* node, float time)
@@ -2667,7 +2667,7 @@ struct BoundOwner_t
 };
 
 // If pkBound has an object and m_b1FC is set, locks DAT_011f9ea0, appends pkBound to m_kBounds, then unlocks.
-// @f3 0x00ae3810 (community match, verified in this file)
+// @f3 0x00ae3810
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* Destination, long Exchange, long Comperand);
 struct GlobalLockF3
 {
@@ -2924,7 +2924,7 @@ class MultiBoundManagerB5D
     bool m_bDeferUpdates;
 };
 
-// @f3 0x00ae39b0 (community match, verified in this file)
+// @f3 0x00ae39b0
 typedef long (__stdcall * CompareExchangeFn)(long volatile*, long, long);
 extern void* DAT_00d9b06c;
 // pdb: ShadowSceneNode::RemoveAllLights | ShadowSceneNode.obj | fnv360_0822_retail, call_gap, low
@@ -3995,7 +3995,7 @@ class LightingElem
 };
 
 // Validates the prop's shader type and iterates its lighting elements, calling FUN_00ba01a0 on each with pv and 0.
-// @f3 0x00ae1940 (community match, verified in this file)
+// @f3 0x00ae1940
 struct DrainOwner;
 struct DrainEntry {void FUN_00b221a0(DrainOwner*,bool);};
 struct DrainCandidate {
@@ -5049,7 +5049,6 @@ bool __cdecl ShadowSceneNode_UpdateQueuedObjectLightingStart(Obj5* obj, S5_C* ap
 }
 
 namespace fnv_00b5ddf0 {
-extern "C" void _ReadWriteBarrier();
 struct ArrOps
 {
     void FUN_00cb9930(unsigned*, unsigned*, unsigned);
@@ -5109,7 +5108,6 @@ struct LocalArray
             if (n <= capacity / 4)
                 goto slow;
         }
-        _ReadWriteBarrier();
         ((ArrOps*)this)->FUN_00cb9930((unsigned*)(data + i), (unsigned*)(data + i + 1), n - i - 1);
     done:
         --count;
@@ -6281,7 +6279,7 @@ template <class T> class SSListItem
 template <class T> class SSPointerList
 {
   public:
-    __declspec(noinline) void FUN_00a5a310(const T& element)
+    void FUN_00a5a310(const T& element)
     {
         SSListItem<T>* pkNode = new SSListItem<T>;
         pkNode->m_element = element;
@@ -7043,7 +7041,7 @@ struct S00b5d9f0_Owner
 };
 
 // Adds obj to m_list108 or m_list114 based on flag, then decrements obj's reference count and deletes it if zero.
-// @f3 0x00ae4250 (community match, verified in this file)
+// @f3 0x00ae4250
 typedef LONG (WINAPI *CompareExchange2844)(volatile LONG*,LONG,LONG);
 namespace Import2844 { extern CompareExchange2844 DAT_00d9b06c; }
 struct NativeLock2844 { volatile long owner; long count; void FUN_00409a80(int); };
@@ -7059,7 +7057,7 @@ struct Node2844 {Node2844* next; Node2844* prev; S00b5d9f0_Obj* object;};
 struct Alloc2844 {unsigned count; Node2844* FUN_00423640();};
 struct List2844 {
  Node2844* head; Node2844* tail; Alloc2844 alloc;
- __declspec(noinline) void FUN_00827100(const Temp2844& item) {
+ void FUN_00827100(const Temp2844& item) {
   Node2844* node=alloc.FUN_00423640();
   S00b5d9f0_Obj* old=node->object;
   if(old!=item.object) {
@@ -7087,7 +7085,6 @@ void S00b5d9f0_Owner::FUN_00b5d9f0(S00b5d9f0_Obj* obj,unsigned char flag) {
 
 
 namespace fnv_00b5e870 {
-extern "C" void _ReadWriteBarrier();
 
 void* operator new(unsigned int, void* p)
 {
@@ -7293,7 +7290,6 @@ struct FirstOwner
     ~FirstOwner()
     {
         Item* p = m_pObject;
-        _ReadWriteBarrier();
         if (p)
             p->DecRefCount();
     }
@@ -7327,7 +7323,7 @@ class List_b9fcc0
 
     RefPtr_b9fcc0 FUN_00b9fcc0(const FirstOwner& r);
 
-    __declspec(noinline) RefPtr_b9fcc0 FUN_00b9efa0(void*& p);
+    RefPtr_b9fcc0 FUN_00b9efa0(void*& p);
     RefPtr_b9fcc0 PopFront();
     RefPtr_b9fcc0 PopBack();
     void ReleaseRefCountedNode(Node* node);
@@ -8217,7 +8213,7 @@ class Self
 
     int m_1e0;
 
-    __declspec(noinline) void RemoveLightFromNode(RefPtr_b9fcc0& a, void*& b);
+    void RemoveLightFromNode(RefPtr_b9fcc0& a, void*& b);
 
     void FUN_00b5d270(Item* item);
 
@@ -8226,7 +8222,7 @@ class Self
     unsigned int FUN_00b5e870(ParamObj* arg);
 };
 
-__declspec(noinline) RefPtr_b9fcc0 List_b9fcc0::FUN_00b9efa0(void*& p)
+RefPtr_b9fcc0 List_b9fcc0::FUN_00b9efa0(void*& p)
 {
     Node* node = static_cast<Node*>(p);
     if (node == m_pFirstNode)
@@ -8252,7 +8248,7 @@ __declspec(noinline) RefPtr_b9fcc0 List_b9fcc0::FUN_00b9efa0(void*& p)
     return item;
 }
 
-__declspec(noinline) void Self::RemoveLightFromNode(RefPtr_b9fcc0& value, void*& position)
+void Self::RemoveLightFromNode(RefPtr_b9fcc0& value, void*& position)
 {
     LightContext* context = reinterpret_cast<LightContext*>(m_1e0);
     Item* item = value;
@@ -8666,7 +8662,7 @@ struct S00b5eca0_Node : public ShadowSceneNode
 };
 
 // Adds pkLight to the lights list, assigning a shadow texture if it casts shadows, and returns an existing light with the same lightData or null.
-// @f3 0x00ae5ca0 (community match, verified in this file)
+// @f3 0x00ae5ca0
 extern void* DAT_0116ef98;
 extern void* DAT_0116f2f8;
 
@@ -9687,7 +9683,7 @@ inline int valid(Sub2* q)
     }
 }
 
-// @f3 0x00ae1c90 (community match, verified in this file)
+// @f3 0x00ae1c90
 namespace f3m_ae1c90
 {
     struct View;
@@ -10571,7 +10567,7 @@ struct BlendOwner
     int unkd8;
     int unkdc;
     BlendLight* mainLight;
-    __declspec(noinline) BlendLight* GetListItemAt(unsigned index);
+    BlendLight* GetListItemAt(unsigned index);
     unsigned FUN_00b5bca0(const NiPoint3& point, const NiPoint3& normal, NiPoint3& result);
 };
 __declspec(noinline) BlendLight* BlendOwner::GetListItemAt(unsigned index)

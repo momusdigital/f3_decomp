@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/hkpworld.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/hkpworld.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/hkpworld.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/hkpworld.cpp)
 
 #include "havok/hkpWorld.h"
 #include "havok/hkMonitorStream.h"
@@ -25,7 +24,7 @@ struct FUN_00c91250_Class {
     void FUN_00c91250();
 };
 
-// @f3 0x006f7750 (community match, verified in this file)
+// @f3 0x006f7750
 // pdb: Actor::QueueReload | Actor.obj | fnv360_0822_retail, call_gap, medium
 void FUN_00c91250_Class::FUN_00c91250() {
     if (*(void**)((char*)this + 0x60))
@@ -259,11 +258,11 @@ void FUN_00caa840_shell::WriteToStream(Ctx_00caa840* ctx)
 }
 
 // Calls the virtual at offset 0x18 with "hkpContactMgrFactory", then the virtual at offset 0x1c on self.
-// @f3 0x004241c0 (community match, verified in this file)
+// @f3 0x004241c0
 extern long (__stdcall* const DAT_00d9b068)(volatile long* value);
 struct Data788 {
     int unk00; int unk04; int unk08; int unk0c;
-    volatile long references;
+    long references;
 };
 struct Owner788 {
     virtual void slot00(); virtual void slot04(); virtual void slot08();
@@ -441,7 +440,7 @@ struct FUN_00c97f50_Class : hkpWorld
 {
     void hkpWorld_removeAction(void* p);
 };
-// @f3 0x009084b0 (community match, verified in this file)
+// @f3 0x009084b0
 // pdb: hkpWorld::removeAction | hkpWorld.obj | fnv360_0822_retail, call_gap, high
 // pdb params: action
 // pdb: hkpWorld::removeAction | hkpWorld.obj | fnv360_0822_retail, call_gap, high (was: DispatchOrQueue)
@@ -496,7 +495,7 @@ struct FUN_00c983e0_Class {
 };
 
 // Locks the critical section, calls the second virtual method of each object in the array with the five arguments, then unlocks.
-// @f3 0x00909470 (community match, verified in this file)
+// @f3 0x00909470
 
 void FUN_00c983e0_Class::ForEachCall(int aiArg1, int aiArg2, int aiArg3, int aiArg4, int aiArg5)
 {
@@ -529,7 +528,7 @@ struct FUN_00c984a0_Class {
 };
 
 // Locks the critical section, calls virtual method slot 3 on each of unk0C objects in the unk08 array with a1, a2, a3, then unlocks.
-// @f3 0x00909210 (community match, verified in this file)
+// @f3 0x00909210
 struct FUN_00908a00_Class
 {
     unsigned int unk00;
@@ -1056,7 +1055,7 @@ struct WorldQ
     void __thiscall DispatchOp(int a0, int a1, int a2);
 };
 
-// @f3 0x00902740 (community match, verified in this file)
+// @f3 0x00902740
 struct Sh00902570F3 { void FUN_00902570(QueuedOp* op); };
 // pdb: hkpWorld::reintegrateAndRecollideEntities | hkpWorld.obj | fnv360_0822_retail, objrun_sim, low
 // pdb params: entityBatch, numEntities, mode
@@ -1399,7 +1398,7 @@ public:
 void __cdecl NotifyEntityAdded(hkpWorldC914* pkWorld, hkpEntityC914* pkEntity) throw();
 void __cdecl FUN_00cffa00(hkpEntityC914* pkEntity) throw();
 
-// @f3 0x009027a0 (community match, verified in this file)
+// @f3 0x009027a0
 struct EntityShorts9027a0 {
     short state0;
     unsigned short fieldDa;
@@ -1657,7 +1656,7 @@ public:
     void FUN_00d06540(void* object);
 };
 
-// @f3 0x009033f0 (community match, verified in this file)
+// @f3 0x009033f0
 // pdb: enumerateAllConstraintsInIsland | hkpWorld.obj | fnv360_0822_retail, call_seq, medium, conflict (bridge: hkpPhysicsSystem::addPhantom)
 void __cdecl FUN_00c927f0(hkWorldC927* world, hkSetC927* set)
 {
@@ -1803,7 +1802,7 @@ struct FUN_00c936a0_World : hkpWorld {
     hkpPhantom* FUN_00c936a0(hkpPhantom* phantom);
 };
 
-// @f3 0x00903980 (community match, verified in this file)
+// @f3 0x00903980
 // stand-in layout of the world as this function sees it
 struct W29Array { hkpPhantom** data; int count; unsigned int capState; };
 struct W29Ref { void FUN_009316e0(); };
@@ -3125,7 +3124,7 @@ public:
     void FUN_00c98590(void* a, void* b, void* c, float x, float y, float z, void* d);
 };
 
-// @f3 0x00909330 (community match, verified in this file)
+// @f3 0x00909330
 struct MyLock {
     char pad[0x18];
     int unk18;
@@ -3173,7 +3172,7 @@ public:
     void FUN_00c98670(int a, int b, int c, int d);
 };
 
-// @f3 0x00909410 (community match, verified in this file)
+// @f3 0x00909410
 // hkCriticalSection: m_section (a CRITICAL_SECTION) and two words the Fallout 3 build resets on leave.
 struct ListenerLockStand
 {
@@ -3297,7 +3296,7 @@ public:
     void FUN_00ca8a80(const hkVector3CA8A& v);
 };
 
-// @f3 0x0090ce30 (community match, verified in this file)
+// @f3 0x0090ce30
 struct M4_Entity;
 struct M4_World
 {
@@ -3420,7 +3419,7 @@ struct FUN_00ca94c0_Class {
     int FUN_00ca94c0(unsigned int arg);
 };
 // Iterates the element array backwards, calling Visit on each non-null element with a context holding self and arg, and returns the accumulated result.
-// @f3 0x0091a520 (community match, verified in this file)
+// @f3 0x0091a520
 namespace Native1483 {struct Owner {
  int unk00;
  int unk04;
@@ -3565,7 +3564,7 @@ struct FUN_00d53200_class {
 };
 
 // Reads the object's data blocks and floats from the stream, byte-swaps them when needed, and loads a referenced object for stream versions above 0x1d.
-// @f3 0x0091c8f0 (community match, verified in this file)
+// @f3 0x0091c8f0
 struct Base1255 {void FUN_008fc580(NiStream&);hkReferencedObject* FUN_008fc6d0(NiStream&);};
 struct Data1255 {void FUN_0092b2e0(hkReferencedObject*);};
 void __cdecl FUN_008fe580(void*);
@@ -3843,7 +3842,7 @@ struct Owner {
  void FUN_00c8a560(Strings*);
  void AppendConstraintToStrings(Strings*);
 };
-// @f3 0x0091cbc0 (community match, verified in this file)
+// @f3 0x0091cbc0
 namespace Task2015 {
 struct NativeOwner {void FUN_008fc920(Strings*);};
 struct Point {float x,y,z;char* FUN_00823dc0(const char*);};
@@ -4039,7 +4038,7 @@ struct Guard676 {
 };
 
 // Caps the count at 200, then for each array element updates it via the v37 queue, calls g36, removes its reference, and finally zeroes the array and count.
-// @f3 0x008d5db0 (community match, verified in this file)
+// @f3 0x008d5db0
 // 0x008d5db0 -- This676::ClearIndexedValues, __thiscall, void.
 // Walks the indexed-value array: trims its count to 200, asks the lexical world
 // (virtual slot 0x98) for the owning object, hands it the array, clears the
@@ -4251,7 +4250,7 @@ struct WorldC68BF0 {
 };
 
 // While batching, queues pkEntity in the pending-adds array (flushing at 3000); otherwise calls ProcessTarget on the Havok world; true if skipped or added.
-// @f3 0x008d5fe0 (community match, verified in this file)
+// @f3 0x008d5fe0
 struct WorldFO3
 {
     virtual void v00();
@@ -4416,7 +4415,7 @@ void __cdecl FUN_00cffab0(FUN_00c91620_Target* target);
 void __cdecl hkpWorldOperationUtil_removeEntitySI(FUN_00c91620_Class* self, FUN_00c91620_Target* target);
 
 // If m_94 is nonzero, calls FUN_00c91160 with type 2 and writes 0 to *result; otherwise runs the helper calls on target and writes 1 to *result.
-// @f3 0x009037f0 (community match, verified in this file)
+// @f3 0x009037f0
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 struct FO3Target;
@@ -4550,7 +4549,7 @@ public:
 };
 
 // Sets the array slot containing the given entry to null by looking up its index in m_entries.
-// @f3 0x009029c0 (community match, verified in this file)
+// @f3 0x009029c0
 namespace Native1477 {
 struct World {
  int unk000;
@@ -5233,7 +5232,7 @@ struct zzVal_c92860 { void* v; };
 // Calls FUN_00c927f0 on each owner in m_owners1 and m_owners2 with the given value.
 // @fnv 0x00c92860
 // pdb: enumerateAllConstraintsInWorld | hkpWorld.obj | fnv360_0822_retail, call_dedup, low, conflict (bridge: enumerateAllPhantomsInWorld)
-static __declspec(noinline) void InvokeOnAllOwners(FUN_00c928c0_Context* ctx, zzVal_c92860 value)
+static void InvokeOnAllOwners(FUN_00c928c0_Context* ctx, zzVal_c92860 value)
 {
     void* v = value.v;
     FUN_00c928c0_ActionOwner** p = ctx->m_owners1;
@@ -5316,7 +5315,7 @@ public:
 void __cdecl hkpWorldOperationUtil_mergeIslands(ListenerC92B* pkThis, WorldC92B* pkWorld, int* pkCurrentObject);
 
 // Appends the action to the entity's m_actions; moves it to the fixed island if its island's storage index is 0xffff, else calls hkpWorldOperationUtil_mergeIslands if islands differ.
-// @f3 0x009038e0 (community match, verified in this file)
+// @f3 0x009038e0
 void __cdecl FUN_0098a9f0(void* array, int elementSize);
 
 // pdb: hkpWorld::attachActionToEntity | hkpWorld.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -5448,7 +5447,7 @@ public:
 };
 
 // Removes pkAction from the world's action list, either by queueing a deferred removal or by executing it immediately under a critical lock.
-// @f3 0x009028d0 (community match, verified in this file)
+// @f3 0x009028d0
 struct ActionVt92C {
     virtual void v00();
     virtual void v04();
@@ -6479,7 +6478,7 @@ public:
     int m_pendingOperationQueueCount;
 };
 
-// @f3 0x00907120 (community match, verified in this file)
+// @f3 0x00907120
 extern unsigned long DAT_010f3170;
 
 struct LocalThreadMemory {
@@ -6623,7 +6622,7 @@ public:
 };
 
 // Allocates a FUN_00cf3ea0 built from the arguments, copies a3->m_08 into its m_2c, passes it to FUN_00c97d30, and returns it.
-// @f3 0x009083a0 (community match, verified in this file)
+// @f3 0x009083a0
 namespace f3m_009083a0 {
 struct hkThreadMemoryAlloc {
     void* allocateChunk(int nbytes, int cl);
@@ -6705,7 +6704,7 @@ struct FUN_00c987e0_Cls {
     void FUN_00c987e0(int a1,int a2,int a3,int a4,int a5);
 };
 // Builds a pose via FUN_00ce52e0(a1) and passes its address with a2 through a6 to FUN_00c98780 on this.
-// @f3 0x00909520 (community match, verified in this file)
+// @f3 0x00909520
 struct FUN_009094d0_Obj {
     void FUN_009094d0(FUN_00c987e0_Pose* pose, int a2, int a3, int a4, int a5);
 };
@@ -6731,7 +6730,7 @@ struct EC98BE0Owner {
     void __thiscall FUN_00c98be0(int x, int y, float scalar, int a, int b);
 };
 // Constructs a position vector from x and y, then calls FUN_00c98b60 with that position, scalar, and the remaining arguments.
-// @f3 0x00909a60 (community match, verified in this file)
+// @f3 0x00909a60
 namespace task1611 {
 struct Helper1611 {
  void FUN_009099a0(EC98BE0Vector*,float,int,int);
@@ -6789,7 +6788,7 @@ public:
 };
 
 // Removes the given listener from m_kListeners under m_pWorldLock.
-// @f3 0x009090b0 (community match, verified in this file)
+// @f3 0x009090b0
 struct C995LockF3
 {
     int m_aiCriticalSection0;
@@ -6938,7 +6937,7 @@ public:
     void hkpMotion_setWorldSelectFlagsNeg(unsigned int a, unsigned int b, int code);
 };
 // Sets the top two bits of first from a and of second from b, inverting a if (code & 3) < (state & 3) and b if code < state.
-// @f3 0x00902180 (community match, verified in this file)
+// @f3 0x00902180
 // pdb: hkpMotion::setWorldSelectFlagsNeg | hkpWorld.obj | fnv360_0822_retail, call_seq, high
 // pdb params: worldFlag0, worldFlag1, worldDeactivationIntegrateCounter
 // pdb: hkpMotion::setWorldSelectFlagsNeg | hkpWorld.obj | fnv360_0822_retail, call_seq, high (was: SetFlagBits)
@@ -7000,7 +6999,7 @@ struct OverlapContext {
 // @fnv 0x00c90f40
 // pdb: hkWorld_updateFilterOnSinglePhantom | hkpWorld.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb: hkWorld_updateFilterOnSinglePhantom | hkpWorld.obj | fnv360_0822_retail, call_gap_sim, high (was: SyncOverlap)
-static __declspec(noinline) void hkWorld_updateFilterOnSinglePhantom(OverlapPhantom* phantom, OverlapCollidable* other, OverlapContext* context)
+static void hkWorld_updateFilterOnSinglePhantom(OverlapPhantom* phantom, OverlapCollidable* other, OverlapContext* context)
 {
     OverlapResult old = phantom->overlaps(other);
     if (context->filter.enabled(&phantom->collidable, other).value) {
@@ -7130,7 +7129,7 @@ struct PhantomSink {
     void FUN_00d064f0(hkpPhantom* p);
 };
 // Iterates the world's phantoms and sends each to out->FUN_00d064f0, skipping the six border phantoms when a BorderSet is present.
-// @f3 0x00903550 (community match, verified in this file)
+// @f3 0x00903550
 namespace phantom1437 {
 struct Border {int a,b,c,d,e;hkpPhantom* p18;hkpPhantom* p1c;hkpPhantom* p20;hkpPhantom* p24;hkpPhantom* p28;hkpPhantom* p2c;};
 struct World {
@@ -7196,7 +7195,7 @@ struct Sink {void FUN_00989fb0(hkpPhantom*);};
 }
 // @fnv 0x00c92950
 // pdb: enumerateAllPhantomsInWorld | hkpWorld.obj | fnv360_0822_retail, call_dedup, low, conflict (bridge: enumerateAllActiveEntitiesInWorld)
-static __declspec(noinline) void FUN_00c92950(PhantomWorld* worldInput, PhantomSink* sinkInput)
+static void FUN_00c92950(PhantomWorld* worldInput, PhantomSink* sinkInput)
 {
     phantom1437::World* world=(phantom1437::World*)worldInput; phantom1437::Sink* apSink=(phantom1437::Sink*)sinkInput;
     phantom1437::Border* border = world->FUN_00902500();
@@ -7236,8 +7235,7 @@ __forceinline void timer(const char* name, const char* first = 0) {
         volatile MonitorRecord* record = (volatile MonitorRecord*)current;
         record->name = name;
         if (first) *(const char* volatile*)(current + sizeof(MonitorRecord)) = first;
-        _ReadWriteBarrier();
-        volatile unsigned int stamp = (unsigned int)__rdtsc();
+        unsigned int stamp = (unsigned int)__rdtsc();
         record->time = stamp;
         stream->current = current + (first ? 16 : 12);
     }
@@ -7837,7 +7835,7 @@ struct MemoryRouter {
 };
 
 void ResizeAudioStream(void*, void*, int);
-static __declspec(noinline) void __cdecl hkWorld_updateFilterOnSinglePhantom(PhantomInterface* phantom, CollisionObject* other, CollisionFilter* filter) {
+static void __cdecl hkWorld_updateFilterOnSinglePhantom(PhantomInterface* phantom, CollisionObject* other, CollisionFilter* filter) {
     FilterBool overlapping = phantom->hasOverlap(other);
     CollisionObject* self = &phantom->collidable;
     if (filter->filter.enabled(self, other).value) {
@@ -7884,7 +7882,7 @@ constructPairs(pairs.data+pairs.size,1);
 return pairs.data[pairs.size++];
 }
 // Updates collision filter state for entity, syncing phantom overlaps and agent pairs, then dispatches new collision pairs.
-// @f3 0x009062d0 (community match, verified in this file)
+// @f3 0x009062d0
 namespace f3m_009062d0 {
 
 extern char DAT_00e34f34[];
@@ -8227,7 +8225,7 @@ struct BoolResult {
 // Adds rigid bodies of m_owner0 and of each owner in m_owners2 to a3; returns true if m_ownerCount2 > 0 or m_owner0 has bodies.
 // @fnv 0x00c926a0
 // pdb: enumerateAllInactiveEntitiesInWorld | hkpWorld.obj | fnv360_0822_retail, call_dedup, low
-static __declspec(noinline) BoolResult AddBodiesToSystem(Context_s* a2, ...) {
+static BoolResult AddBodiesToSystem(Context_s* a2, ...) {
     va_list args;
     va_start(args, a2);
     System_s* a3 = va_arg(args, System_s*);
@@ -8485,7 +8483,7 @@ struct MatchWorld {
 struct FUN_00d065e0;
 MatchStatus __cdecl AddBodiesToSystem(MatchWorld*, FUN_00d065e0*);
 MatchStatus __cdecl CollectShapes(MatchWorld*, FUN_00d065e0*);
-static __declspec(noinline) void FUN_00c92950(MatchWorld* world, FUN_00d065e0* system)
+static void FUN_00c92950(MatchWorld* world, FUN_00d065e0* system)
 {
     MatchPhantoms* excluded = world->FUN_00c91110();
     if (excluded) {
@@ -8501,7 +8499,7 @@ static __declspec(noinline) void FUN_00c92950(MatchWorld* world, FUN_00d065e0* s
     }
 }
 // Creates one or two FUN_00d065e0 objects, adds them to the systems array, then calls CollectShapes, FUN_00c92950, InvokeOnAllOwners and FUN_00c928c0 on the last.
-// @f3 0x00904470 (community match, verified in this file)
+// @f3 0x00904470
 namespace N904470 {
 struct ThreadMemory {
     void* allocateChunk(int nbytes, int cl);
@@ -8555,7 +8553,7 @@ struct PhantomWorldE4 {
     N904470::Border* FUN_00902500();
 };
 
-static __declspec(noinline) void CopyPhantoms904470(PhantomWorldE4* world, N904470::Sink* system)
+static void CopyPhantoms904470(PhantomWorldE4* world, N904470::Sink* system)
 {
     N904470::Border* excluded = world->FUN_00902500();
     if (excluded) {
@@ -8571,7 +8569,7 @@ static __declspec(noinline) void CopyPhantoms904470(PhantomWorldE4* world, N9044
     }
 }
 
-static __declspec(noinline) void InvokeOwners904470(FUN_00c928c0_Context* ctx, zzVal_c92860 value)
+static void InvokeOwners904470(FUN_00c928c0_Context* ctx, zzVal_c92860 value)
 {
     for (FUN_00c928c0_ActionOwner** p = ctx->m_owners1; p != ctx->m_owners1 + ctx->m_ownerCount1; ++p)
         FUN_00c927f0(*p, value.v);
@@ -8709,7 +8707,7 @@ struct hkpCollidableCollidableFilter {
     virtual FilterResult IsCollisionEnabled(const CollidableC944*,const CollidableC944*);
 };
 struct hkpCollisionFilter : hkReferencedObject, hkpCollidableCollidableFilter {};
-static __declspec(noinline) void hkWorld_updateFilterOnSinglePhantom(PhantomC944* phantom,CollidableC944* collidable,hkpCollisionFilter* filter)
+static void hkWorld_updateFilterOnSinglePhantom(PhantomC944* phantom,CollidableC944* collidable,hkpCollisionFilter* filter)
 {
     FilterResult added = phantom->GetFilterResult(collidable);
     if (filter->IsCollisionEnabled(&phantom->m_kCollidable,collidable).value) {
@@ -8731,7 +8729,7 @@ struct PhantomArgC944 { PhantomC944* p; PhantomArgC944(PhantomC944* q) : p(q) {}
 struct WorldC944 : hkpWorld { void hkpWorld_updateCollisionFilterOnPhantom(PhantomC944*, int); void FUN_00c91160(PendingOp*); void FUN_00c91120(); void FUN_00c91140(); };
 
 // Queries broad phase for overlaps with a phantom, applies collision filters, and optionally processes contact points.
-// @f3 0x00906090 (community match, verified in this file)
+// @f3 0x00906090
 namespace S906090 {
 
 
@@ -8912,7 +8910,6 @@ struct hkMonitorStream_00c951b0 {
         if ((char*)pos < m_pCommandBufferEnd) {
             pos->name = name;
             pos->firstSub = firstSub;
-            _ReadWriteBarrier();
             stamp = (unsigned int)__rdtsc();
             pos->time = stamp;
             m_commandPosition = (char*)(pos + 1);
@@ -8922,8 +8919,7 @@ struct hkMonitorStream_00c951b0 {
         MonitorCommand* pos = (MonitorCommand*)m_commandPosition;
         if ((char*)pos < m_pCommandBufferEnd) {
             pos->name = name;
-            _ReadWriteBarrier();
-            volatile unsigned int stamp = (unsigned int)__rdtsc();
+            unsigned int stamp = (unsigned int)__rdtsc();
             pos->time = stamp;
             m_commandPosition = (char*)(pos + 1);
         }
@@ -9011,7 +9007,7 @@ struct HostWorld_00c951b0 : hkpWorld {
 };
 
 // Removes a batch of entities from the simulation, dispatches broad-phase collision pairs, and invokes per-entity removal callbacks.
-// @f3 0x00906d80 (community match, verified in this file)
+// @f3 0x00906d80
 namespace f3m_00906d80 {
 struct Q6DRouter {
     virtual void s00() throw(); virtual void s04() throw(); virtual void s08() throw();
@@ -9436,7 +9432,7 @@ struct Mgr {
   void* FUN_00c97d30(Item* it);
 };
 // If m_94 is nonzero, queues an op of type 8 for it and returns 0; otherwise sets it up, calls hkpWorldOperationUtil_addConstraintImmediately and returns its result.
-// @f3 0x009082b0 (community match, verified in this file)
+// @f3 0x009082b0
 struct SubFix
 {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c(); virtual void v10();
@@ -9547,7 +9543,7 @@ void* Mgr::FUN_00c97d30(Item* item)
 // Calls AddBodiesToSystem, stores the result of CollectShapes into system->active, and returns that value.
 // @fnv 0x00c927c0
 // pdb: enumerateAllEntitiesInWorld | hkpWorld.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) unsigned char FUN_00c927c0(MatchWorld* world, FUN_00d065e0* system)
+static unsigned char FUN_00c927c0(MatchWorld* world, FUN_00d065e0* system)
 {
     AddBodiesToSystem(world, system);
     unsigned char active = CollectShapes(world, system).value;
@@ -9557,7 +9553,7 @@ static __declspec(noinline) unsigned char FUN_00c927c0(MatchWorld* world, FUN_00
 
 MatchWorld* volatile g_matchWorld;
 FUN_00d065e0* volatile g_matchSystem;
-volatile unsigned char g_matchResult;
+unsigned char g_matchResult;
 void CallMatchSystem() { g_matchResult = FUN_00c927c0(g_matchWorld, g_matchSystem); }
 
 namespace fnv_00c982c0 {
@@ -9928,7 +9924,7 @@ struct S96_WorldShell : hkpWorld {
  }
  void hkpWorld_updateCollisionFilterOnWorld(int mode,int update);
 };
-// @f3 0x00907f30 (community match, verified in this file)
+// @f3 0x00907f30
 struct TimingEntry1135 {
     const char* m_pCommandName;
     unsigned int m_uiStartTicks;
@@ -10266,8 +10262,6 @@ struct S97_World {
 };
 
 namespace fnv_00c91f70 {
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
 extern "C" unsigned __int64 __rdtsc();
 
 extern "C" void _ReadWriteBarrier();
@@ -11849,13 +11843,10 @@ public:
     bhkRefObject() {
         Initialize();
         m_vtbl = (const void*)&DAT_0108febc;
-        _ReadWriteBarrier();
         const int inc = 1;
         unk0c = 0;
         DAT_01268188 += inc;
-        _ReadWriteBarrier();
         m_vtbl = (const void*)0x10c5ce4;
-        _ReadWriteBarrier();
         DAT_01268318 += inc;
     }
 };
@@ -11925,7 +11916,7 @@ public:
 };
 
 // Allocates a bhkRefObject, calls FUN_00c89730, and if a table entry is set, invokes slot04 on the object from slotb4.
-// @f3 0x0091c220 (community match, verified in this file)
+// @f3 0x0091c220
 extern int DAT_010f3194;
 extern void (__stdcall* DAT_00d9b09c)(void*);
 extern void (__stdcall* DAT_00d9b0a0)(void*);
@@ -11949,13 +11940,10 @@ public:
     {
         Initialize();
         m_vtbl = (const void*)&DAT_0108febc;
-        _ReadWriteBarrier();
         const int inc = 1;
         unk0c = 0;
         DAT_010f31f8 += inc;
-        _ReadWriteBarrier();
         m_vtbl = (const void*)&FUN_00e3443c;
-        _ReadWriteBarrier();
         DAT_010f3340 += inc;
     }
 };
@@ -12188,7 +12176,7 @@ struct World_RemovePhantomBatch : hkpWorld {
 };
 
 // Removes a batch of phantoms from the world, updating broad-phase and phantom lists, and defers if a critical lock is held.
-// @f3 0x009078c0 (community match, verified in this file)
+// @f3 0x009078c0
 namespace f3m_009078c0 {
 struct Q78Router {
     virtual void s00() throw(); virtual void s04() throw(); virtual void s08() throw();
@@ -12341,7 +12329,7 @@ struct Cls_00c98780 {
 };
 
 // Builds two vectors from a and b with tr via FUN_00c7f7a0, then passes them with x, y and z to FUN_00c986c0.
-// @f3 0x009094d0 (community match, verified in this file)
+// @f3 0x009094d0
 struct __declspec(align(16)) Vec7 { __m128 q; void FUN_008d2b00(const hkTransform& tr, const hkVector4& v); };
 struct Cls7 { void FUN_00909410(Vec7* a, Vec7* b, int x, int y); };
 
@@ -12573,7 +12561,7 @@ struct WorldHelper : public hkpWorld {
 };
 
 // Adds a batch of phantoms to the world (queued as a pending op if locked), updates broad phase pairs, and passes them to FUN_00cf7080.
-// @f3 0x00907570 (community match, verified in this file)
+// @f3 0x00907570
 namespace f3m_00907570 {
 struct Q75Router {
     virtual void s00() throw(); virtual void s04() throw(); virtual void s08() throw();
@@ -12848,7 +12836,7 @@ struct hkpWorldDecomp : ::hkpWorld {
 
 
 // Removes an hkpAction from its owning world, detaches it from its entities and island, then flushes pending operations if the critical lock count reaches zero.
-// @f3 0x009072a0 (community match, verified in this file)
+// @f3 0x009072a0
 namespace n9072a0 {
 struct Alloc { void FUN_008f6d90(void* p, int size, int tag) throw(); };
 void __cdecl FUN_00901f10(void* arr, int elemSize) throw();

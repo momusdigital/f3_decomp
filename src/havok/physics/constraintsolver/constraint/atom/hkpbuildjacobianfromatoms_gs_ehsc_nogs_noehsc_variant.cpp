@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/atom/hkpbuildjacobianfromatoms.cpp)
 // The .rdata double added to the first matrix element (0.25) lives in the
 // original image, so it is only declared here.
 extern const double DAT_010c9300;
@@ -119,11 +116,11 @@ struct S00d6e280_Rec
     int i0c;
 };
 
-// @f3 0x009fb410 (community match, verified in this file)
+// @f3 0x009fb410
 extern "C" void FUN_00a4e900(S00d6e280_Call* p, S00d6e280_Other* o, S00d6e280_Rec** cursor);
 extern const double FUN_00e20408;
 // pdb: buildJacobianFromLinFrictionAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun, medium
-static __declspec(noinline) void FUN_00d6e280(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
+static void FUN_00d6e280(S00d6e280_Rec** cursor, __m128* table, S00d6e280_Obj* self,
                                               S00d6e280_Other* other, const S00d6e280_Arg* a1)
 {
     if (self->m_flag2 != 0)
@@ -158,7 +155,7 @@ static __declspec(noinline) void FUN_00d6e280(S00d6e280_Rec** cursor, __m128* ta
     *cursor = rec;
 }
 
-volatile int g_in2; volatile int g_out2;
+int g_in2; int g_out2;
 S00d6e280_Rec** g_c; __m128* g_t; S00d6e280_Obj* g_s; S00d6e280_Other* g_o; const S00d6e280_Arg* g_a;
 void caller_of_FUN_00d6e280()
 {
@@ -304,7 +301,7 @@ static float sum3(__m128 v)
 }
 
 // @fnv 0x00d6d2e0
-static __declspec(noinline) int FUN_00d6d2e0(Obj* self, Src* src, Mat* a2, Mat* a3, Out* out)
+static int FUN_00d6d2e0(Obj* self, Src* src, Mat* a2, Mat* a3, Out* out)
 {
     if (self->flag != 0)
     {
@@ -442,7 +439,7 @@ void FUN_00dcfff0(void* h, S00d6f300_Info* info, S00d6f300_Out* out);
 void FUN_00dd03c0(S00d6f300_Out* out, S00d6f300_O* o, S00d6f300_Cmd* cur, S00d6f300_Cmd** p);
 extern const double DAT_010c9300;
 
-// @f3 0x009fcb60 (community match, verified in this file)
+// @f3 0x009fcb60
 namespace f3m_009fcb60 {
 struct S00d6f300_OView
 {
@@ -489,7 +486,7 @@ struct S00d6f300_Vec
 
 
 // pdb: buildJacobianFromLinMotorAtom | hkpBuildJacobianFromAtoms.obj | tesv_win, caller_sim, low
-static __declspec(noinline) void FUN_00d6f300(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
+static void FUN_00d6f300(S00d6f300_A* s, S00d6f300_O* o, S00d6f300_B* a2, __m128* a3,
                                               S00d6f300_Cmd** p)
 {
     unsigned char* base = reinterpret_cast<f3m_009fcb60::S00d6f300_OView*>(o)->m_4c;

@@ -151,7 +151,7 @@ void S00e9e860_Obj::FUN_00e9e860()
         {
             do
             {
-                *(volatile unsigned int*)&m_ppItems[n++] = 0;
+                *(unsigned int*)&m_ppItems[n++] = 0;
             } while (n < m_uCount);
         }
     }

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nilightcolorcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilightcolorcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nilightcolorcontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilightcolorcontroller.cpp)
 
 extern "C" bool __stdcall FUN_00a57780(void*);
 
@@ -264,7 +263,7 @@ struct RefObject
     virtual void Unknown45();
     virtual void Unknown46();
     virtual void Activate();
-    volatile long referenceCount;
+    long referenceCount;
     unsigned int unk08;
     unsigned int unk0c;
     unsigned int unk10;
@@ -412,7 +411,7 @@ struct NiTimeController
 };
 
 // Evaluates the controller output into a clamped 0..1 vector and writes it to the output object, swapping vector/color when flags38 bit 0 is set.
-// @f3 0x008c7190 (community match, verified in this file)
+// @f3 0x008c7190
 struct TimeGate_008b0270
 {
     bool __thiscall FUN_008b0270(float value);

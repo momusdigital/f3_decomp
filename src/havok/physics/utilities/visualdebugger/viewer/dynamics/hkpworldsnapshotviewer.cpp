@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpworldsnapshotviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpworldsnapshotviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpworldsnapshotviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpworldsnapshotviewer.cpp)
 
 extern int DAT_010d16f0;
 extern int DAT_010d1700;
@@ -107,7 +106,7 @@ struct FUN_00c7be20_cls
 };
 
 // Grows the output array to hold m_48's element count, sets its size, then copies the elements from m_48->m_08 into it.
-// @f3 0x008e2fd0 (community match, verified in this file)
+// @f3 0x008e2fd0
 void __cdecl FUN_00901e90(FUN_00c7be20_arr* self, unsigned int newCap, int elemSize);
 
 // pdb: bhkRagdollController::GetRBForBones | bhkRagdollController.obj | fnv360_0822_retail, call_seq, medium
@@ -128,7 +127,7 @@ void FUN_00c7be20_cls::CopySourceArray(FUN_00c7be20_arr* out)
             }
             FUN_00901e90(out, (unsigned int)newCap, 4);
         }
-        *(volatile int*)&out->m_uiItemCount = iCount;
+        *(int*)&out->m_uiItemCount = iCount;
         int iRemaining = m_48->m_0c;
         int* pSrcData = m_48->m_08;
         int* pDstData = *(int* volatile*)&out->m_data;

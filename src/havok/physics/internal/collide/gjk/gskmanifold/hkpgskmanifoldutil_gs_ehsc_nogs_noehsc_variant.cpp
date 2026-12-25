@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/gskmanifold/hkpgskmanifoldutil.cpp)
 struct S_00dad640_Entry
 {
     unsigned short unk0;
@@ -79,10 +76,10 @@ struct __declspec(align(16)) S_00daee00_Vec
 };
 
 // @fnv 0x00dad720
-volatile int g_rec;
-volatile int g_vecs;
-volatile int g_out;
-volatile int g_res;
+int g_rec;
+int g_vecs;
+int g_out;
+int g_res;
 
 #include <xmmintrin.h>
 namespace fnv_00dad860 {
@@ -275,7 +272,7 @@ struct S_00dae220_Set
     S_00dae220_Entry entries[1];
 };
 
-// @f3 0x00a38060 (community match, verified in this file)
+// @f3 0x00a38060
 #include <intrin.h>
 
 void __fastcall FUN_00dae220(int unused, S_00dae220_Set* set)
@@ -396,8 +393,8 @@ static inline S_00dad4d0_Entry& ContactEntry(ContactManifold* set, unsigned inde
 
 static void __fastcall FUN_00dae220(int, ContactManifold* set);
 
-// @f3 0x00a3a420 (community match, verified in this file)
-static __declspec(noinline) void __fastcall FUN_00a38060(int, ContactManifold* set)
+// @f3 0x00a3a420
+static void __fastcall FUN_00a38060(int, ContactManifold* set)
 
 
 
@@ -866,7 +863,6 @@ int hkGskManifold_addPoint(ContactManifold* set, void* a, void* b, void* c, Cont
 
 
 
-    _ReadWriteBarrier();
 
 
 
@@ -958,7 +954,6 @@ int hkGskManifold_addPoint(ContactManifold* set, void* a, void* b, void* c, Cont
 
 
 
-            _ReadWriteBarrier();
 
 
 
@@ -1122,7 +1117,7 @@ int hkGskManifold_addPoint(ContactManifold* set, void* a, void* b, void* c, Cont
 
 
 // Compact the shared vertex table and re-encode every contact's offsets.
-static __declspec(noinline) void __fastcall FUN_00dae220(int, ContactManifold* set)
+static void __fastcall FUN_00dae220(int, ContactManifold* set)
 {
     __declspec(align(16)) unsigned int usedWords[4];
     _mm_store_ps(reinterpret_cast<float*>(usedWords), _mm_setzero_ps());

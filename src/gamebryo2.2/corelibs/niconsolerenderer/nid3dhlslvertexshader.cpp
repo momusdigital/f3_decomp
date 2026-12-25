@@ -435,8 +435,8 @@ struct ArrayShader : VS_00e972e0_Shader
 };
 
 // Resolves the constant by name, then uploads matrix, float, integer, or boolean data to shader registers, optionally using the supplied entry order.
-// @f3 0x00899490 (community match, verified in this file)
-__declspec(noinline) void VS_00e972e0_Entry::FUN_00e81c60(VS_00e972e0_Str& other){
+// @f3 0x00899490
+void VS_00e972e0_Entry::FUN_00e81c60(VS_00e972e0_Str& other){
  char* value=other.m_kHandle;
  if(m_kSecondaryString.m_kHandle!=value){
   if(value!=DAT_0109b220)InterlockedIncrement((volatile long*)(value-8));
@@ -444,7 +444,7 @@ __declspec(noinline) void VS_00e972e0_Entry::FUN_00e81c60(VS_00e972e0_Str& other
   m_kSecondaryString.m_kHandle=value;
  }
 }
-__declspec(noinline) VS_00e972e0_Str& VS_00e972e0_Str::FUN_0043ba10(const VS_00e972e0_Str& other){
+VS_00e972e0_Str& VS_00e972e0_Str::FUN_0043ba10(const VS_00e972e0_Str& other){
  char* value=other.m_kHandle;
  if(m_kHandle!=value){
   if(value!=DAT_0109b220)InterlockedIncrement((volatile long*)(value-8));

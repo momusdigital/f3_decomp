@@ -1,17 +1,16 @@
-// src/f3staging/f3blk_007e0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_007e0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x007f97c0 (community match, verified in this file)
+// @f3 0x007f97c0
 namespace f3m_007f97c0 {
 class FUN_007f97c0 { public: virtual void v0(); char b4; int a8; FUN_007f97c0(); };
 // pdb: BSCacheDriveSystemUtility::BSCacheDriveSystemUtility | BSCacheDriveSystemUtility.obj | fnv360_0822_retail, call_seq, medium
 FUN_007f97c0::FUN_007f97c0() { b4 = 0; a8 = 0; }
 }   // namespace f3m_007f97c0
 
-// @f3 0x007f9370 (community match, verified in this file)
+// @f3 0x007f9370
 namespace f3m_007f9370 {
 namespace n7f9370 {
 void* __cdecl FUN_00c00610(void* dst, int val, unsigned int size);
@@ -33,7 +32,7 @@ FUN_007f9370::FUN_007f9370() : m84(0), m88(0), m8c(0), m90(0), m94(0), m95(0) {
 }
 }   // namespace f3m_007f9370
 
-// @f3 0x007f9830 (community match, verified in this file)
+// @f3 0x007f9830
 namespace f3m_007f9830 {
 struct FUN_007f9830 {
     char m4;
@@ -50,7 +49,7 @@ FUN_007f9830::FUN_007f9830() : m4(0), m5(0), m8(0), m84c(0)
 }
 }   // namespace f3m_007f9830
 
-// @f3 0x007f1040 (community match, verified in this file)
+// @f3 0x007f1040
 extern float DAT_01032adc;
 namespace f3m_007f1040 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetTickCount(void);
@@ -491,10 +490,10 @@ void Cls_007f1040::FUN_007f1040()
 }
 }   // namespace f3m_007f1040
 
-// @f3 0x007f9990 (community match, verified in this file)
+// @f3 0x007f9990
 namespace f3m_007f9990 {
 namespace f3m_007f9990 {
-static __declspec(noinline) unsigned int FUN_007f9990(unsigned int value)
+static unsigned int FUN_007f9990(unsigned int value)
 {
     if (value > 16)
     {
@@ -544,7 +543,7 @@ unsigned int ForceCall_007f9990(unsigned int v) { return FUN_007f9990(v); }
 }
 }   // namespace f3m_007f9990
 
-// @f3 0x007e3ac0 (community match, verified in this file)
+// @f3 0x007e3ac0
 #include <math.h>
 namespace f3m_007e3ac0 {
 
@@ -879,7 +878,7 @@ struct UpdateNodeList
     void FUN_00604f70(float t, float distance, int flag, int* index, P3Update* out);
     UpdateNode* FUN_005d20a0();
 };
-__declspec(noinline) void FUN_00493030(float& value, float lo, float hi)
+void FUN_00493030(float& value, float lo, float hi)
 {
     if (!(lo > hi)) {
         if (value > hi)
@@ -1013,7 +1012,7 @@ struct S7e3_UpdateHandler
 };
 
 
-__declspec(noinline) void S7e3_UpdateHandler::FUN_007e3780(float& heading, float& toTarget)
+void S7e3_UpdateHandler::FUN_007e3780(float& heading, float& toTarget)
 {
     float turn;
     float look = 0.0f;

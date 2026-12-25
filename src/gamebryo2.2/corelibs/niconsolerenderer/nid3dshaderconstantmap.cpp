@@ -219,7 +219,7 @@ struct FUN_00e84b60_prog
 };
 const void* __stdcall GetConstantData(void*);
 // Looks up data for entry via GetConstantData and, if found, calls prog->SetConstant with it, returning 0 on success, 1 if no data, or 0x50 on failure.
-// @f3 0x008939a0 (community match, verified in this file)
+// @f3 0x008939a0
 const void* __stdcall FUN_008928d0(void*);
 
 // pdb: NiD3DShaderConstantMap::SetConstantConstant | NiD3DShaderConstantMap.obj | fnv360_0822_retail, caller_sim, low
@@ -3537,7 +3537,7 @@ struct ConstantMap
                               const void*, unsigned int);
 };
 // Writes a shader constant (matrix, vector, or scalar) to the program based on the entry type, applying optional inverse or transpose to renderer matrices.
-// @f3 0x00892bf0 (community match, verified in this file)
+// @f3 0x00892bf0
 S83_Matrix* __stdcall FUN_00c20844(S83_Matrix*, float*, const S83_Matrix*);
 S83_Matrix* __stdcall FUN_00c2083e(S83_Matrix*, const S83_Matrix*);
 S83_Matrix* __stdcall FUN_00c2082c(S83_Matrix*, const S83_Matrix*, const S83_Matrix*);
@@ -4264,7 +4264,6 @@ done:
 
 #include <math.h>
 namespace fnv_00e85d10 {
-extern "C" void _ReadWriteBarrier();
 struct __declspec(align(16)) MapMatrix
 {
     float m[4][4];
@@ -5632,7 +5631,6 @@ unsigned int ConstantMapView::FUN_00e85d10(unsigned int slot, Mapping* apMapping
                 }
             }
         }
-        _ReadWriteBarrier();
         return 7;
     }
     }

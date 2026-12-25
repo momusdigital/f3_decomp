@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00ba0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00ba0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00baea20 (community match, verified in this file)
+// @f3 0x00baea20
 #include <string.h>
 namespace f3m_00baea20 {
 namespace Lighting1804 {
@@ -55,7 +54,7 @@ void Light::FUN_00baea20(Parser* p) {
 }
 }   // namespace f3m_00baea20
 
-// @f3 0x00bb1730 (community match, verified in this file)
+// @f3 0x00bb1730
 #include <vector>
 #include <memory>
 namespace f3m_00bb1730 {

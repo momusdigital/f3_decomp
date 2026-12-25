@@ -42,182 +42,182 @@ extern void* DAT_01065bf0;
 extern void* DAT_01068f90;
 extern char DAT_00ea8054;
 
-__declspec(noinline) void FUN_00d98260()
+void FUN_00d98260()
 {
     DAT_0108ebf0 = &DAT_00e20294;
 }
 
 // pdb: `dynamic atexit destructor for 'sOnStartup'' | bhkWorld.obj | tesv_win, objrun_prop, low
-__declspec(noinline) void FUN_00d988c0()
+void FUN_00d988c0()
 {
     DAT_010f2adc = &DAT_00e31ff4;
 }
 
 // pdb: `dynamic atexit destructor for 'sOnExit'' | bhkWorld.obj | tesv_win, objrun_prop, low
-__declspec(noinline) void FUN_00d988d0()
+void FUN_00d988d0()
 {
     DAT_010f2bbc = &DAT_00e31ff4;
 }
 
 // pdb: hkHavokCurrentClasses::`dynamic atexit destructor for 'hkHavokDefaultClassRegistry'' | hkBuiltinTypeRegistry.obj | tesv_win, udata, high
-__declspec(noinline) void FUN_00d98d90()
+void FUN_00d98d90()
 {
     DAT_010f343c = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98da0()
+void FUN_00d98da0()
 {
     DAT_010f8f44 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98db0()
+void FUN_00d98db0()
 {
     DAT_010fea1c = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98dc0()
+void FUN_00d98dc0()
 {
     DAT_01104374 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98dd0()
+void FUN_00d98dd0()
 {
     DAT_01109c3c = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98de0()
+void FUN_00d98de0()
 {
     DAT_0110f504 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98df0()
+void FUN_00d98df0()
 {
     DAT_011147fc = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98e00()
+void FUN_00d98e00()
 {
     DAT_01119af4 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98e10()
+void FUN_00d98e10()
 {
     DAT_0111edec = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98e20()
+void FUN_00d98e20()
 {
     DAT_011240e4 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98e30()
+void FUN_00d98e30()
 {
     DAT_011291cc = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98e40()
+void FUN_00d98e40()
 {
     DAT_0112e344 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98e50()
+void FUN_00d98e50()
 {
     DAT_01132eec = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98e60()
+void FUN_00d98e60()
 {
     DAT_01137a94 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98e70()
+void FUN_00d98e70()
 {
     DAT_0113bcdc = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98e80()
+void FUN_00d98e80()
 {
     DAT_0113ff24 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98e90()
+void FUN_00d98e90()
 {
     DAT_0114401c = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98ea0()
+void FUN_00d98ea0()
 {
     DAT_01148114 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98eb0()
+void FUN_00d98eb0()
 {
     DAT_0114c0ec = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98ec0()
+void FUN_00d98ec0()
 {
     DAT_011500f4 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98ed0()
+void FUN_00d98ed0()
 {
     DAT_01153c7c = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98ee0()
+void FUN_00d98ee0()
 {
     DAT_01157024 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98ef0()
+void FUN_00d98ef0()
 {
     DAT_0115a3cc = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98f00()
+void FUN_00d98f00()
 {
     DAT_0115d744 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98f10()
+void FUN_00d98f10()
 {
     DAT_01160a8c = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98f20()
+void FUN_00d98f20()
 {
     DAT_01163a44 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98f30()
+void FUN_00d98f30()
 {
     DAT_011665dc = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98f40()
+void FUN_00d98f40()
 {
     DAT_011690e4 = &DAT_00dcc494;
 }
 
 // pdb: `dynamic atexit destructor for 'hkNullAgentInstance'' | hkpNullAgent.obj | tesv_win, objopen_prop, low
-__declspec(noinline) void FUN_00d98fe0()
+void FUN_00d98fe0()
 {
     DAT_01169320 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d98ff0()
+void FUN_00d98ff0()
 {
     DAT_0116c400 = &DAT_00dcc494;
 }
 
-__declspec(noinline) void FUN_00d99000()
+void FUN_00d99000()
 {
     DAT_01065bf0 = &DAT_00dcc494;
 }
 
 // pdb: `dynamic atexit destructor for 'SIdvRandomImpl::m_cUniform'' | IdvRandom.obj | fnv360_0822_retail, udata, high
-__declspec(noinline) void FUN_00d9a100()
+void FUN_00d9a100()
 {
     DAT_01068f90 = &DAT_00ea8054;
 }

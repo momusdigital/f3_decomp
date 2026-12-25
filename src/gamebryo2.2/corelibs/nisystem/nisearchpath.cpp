@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nisystem/nisearchpath.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nisystem/nisearchpath.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nisystem/nisearchpath.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nisystem/nisearchpath.cpp)
 
 struct NiSearchPath
 {
@@ -81,7 +80,7 @@ struct NiSearchPathS
     bool NiSearchPath_GetNextSearchPath(char* pcPath, unsigned int uiStringLen);
 };
 // Builds a full path from the stored path and search-path mode, writes it to pcPath, standardizes it, and advances the mode counter.
-// @f3 0x0089fd20 (community match, verified in this file)
+// @f3 0x0089fd20
 // pdb: NiSearchPath::GetNextSearchPath | NiSearchPath.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
 // pdb params: pcPath, uiStringLen
 // pdb: NiSearchPath::GetNextSearchPath | NiSearchPath.obj | fnv360_0822_retail, bridge_fnvpc, high (was: ResolveSearchPath)

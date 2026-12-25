@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nibsplinecolorinterpolator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nibsplinecolorinterpolator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nibsplinecolorinterpolator.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nibsplinecolorinterpolator.cpp)
 
 struct NiBSplineColorInterpolator
 {
@@ -31,12 +30,12 @@ struct BaseHolder
 extern int DAT_01099d3c;
 struct Obj34
 {
-    volatile int vtable;
+    int vtable;
     char _pad[0x18];
     volatile float f1;
-    volatile float f2;
-    volatile float f3;
-    volatile float f4;
+    float f2;
+    float f3;
+    float f4;
     volatile int unk2c;
     char _tail[0x4];
 };

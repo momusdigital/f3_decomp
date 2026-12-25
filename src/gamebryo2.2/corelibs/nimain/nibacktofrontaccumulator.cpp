@@ -5,7 +5,7 @@
 // @fnv 0x00aa0fc0
 NiBackToFrontAccumulator::NiBackToFrontAccumulator()
 {
-    *(volatile unsigned int*)this = 0x010a2304;
+    *(unsigned int*)this = 0x010a2304;
     m_pkAccumulationCamera = 0;
 }
 
@@ -225,7 +225,7 @@ struct S_00aa0d00_Base
 };
 
 // If a renderer is set, calls vfn_a4, releases each item via vfn_37, returns all nodes to the free list, then calls FUN_00aa0fe0.
-// @f3 0x0086b330 (community match, verified in this file)
+// @f3 0x0086b330
 #include <windows.h>
 namespace Release497
 {
@@ -395,7 +395,7 @@ struct C_00aa0dc0 : NiBackToFrontAccumulator
 };
 
 // Frees geometry arrays, moves unsorted list nodes to a global free list, updates the vtable, and calls FUN_00a5d3d0.
-// @f3 0x0086b510 (community match, verified in this file)
+// @f3 0x0086b510
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* Destination, long Exchange, long Comperand);
 struct PoolLockF3
 {

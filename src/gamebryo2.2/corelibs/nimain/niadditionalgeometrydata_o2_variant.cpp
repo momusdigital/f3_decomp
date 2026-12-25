@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/niadditionalgeometrydata_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/gamebryo2.2/corelibs/nimain/niadditionalgeometrydata.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/gamebryo2.2/corelibs/nimain/niadditionalgeometrydata_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "niadditionalgeometrydata_decls.h"
 
@@ -383,7 +382,7 @@ class DataBlockStub
     void FUN_00a72eb0(NiStreamStub& kStream, int a2, int a3, int a4, unsigned short m_usPassCountLocal);
 };
 
-// @f3 0x0083d2f0 (community match, verified in this file)
+// @f3 0x0083d2f0
 // pdb: NiTArray<NiAdditionalGeometryData::NiAGDDataBlock *,NiTMallocInterface<NiAdditionalGeometryData::NiAGDDataBlock *> >::SetAt | NiAdditionalGeometryData.obj | fnv360_0721_beta, call_seq, low, conflict (bridge: NiAdditionalGeometryData::NiAGDDataBlock::LoadBinary)
 // pdb params: uiIndex, element
 void DataBlockStub::FUN_00a72eb0(NiStreamStub& kStream, int a2, int a3, int a4, unsigned short m_usPassCountLocal)
@@ -621,7 +620,7 @@ class A2440Buffer
     bool FUN_00a72440(const A2440Buffer& kOther) const;
 };
 
-// @f3 0x0083c820 (community match, verified in this file)
+// @f3 0x0083c820
 // pdb: NiAdditionalGeometryData::NiAGDDataStream::IsEqual | NiAdditionalGeometryData.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: NiAdditionalGeometryData::NiAGDDataBlock::IsEqual)
 // pdb params: pkOther
 bool A2440Buffer::FUN_00a72440(const A2440Buffer& other) const {

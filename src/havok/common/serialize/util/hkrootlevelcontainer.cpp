@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/util/hkrootlevelcontainer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkrootlevelcontainer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/util/hkrootlevelcontainer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkrootlevelcontainer.cpp)
 
 #include "havok/hkRootLevelContainer.h"
 
@@ -64,7 +63,7 @@ struct Cls_d48150
     int FUN_00d48150(void* ctx, int key);
 };
 
-// @f3 0x009d71d0 (community match, verified in this file)
+// @f3 0x009d71d0
 struct D481D0Class
 {
     const char* getName() const;

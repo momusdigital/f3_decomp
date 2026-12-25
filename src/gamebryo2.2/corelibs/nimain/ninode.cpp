@@ -238,8 +238,6 @@ void NiNode::UpdateSelectedDownwardPass(NiUpdateData& aUpdateData, unsigned int 
     }
 }
 
-#pragma optimize("", off)
-#pragma optimize("", on)
 
 struct BSTempEffect;
 struct NiCullingProcess;
@@ -574,7 +572,7 @@ struct RefStub
 {
     virtual void V0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     __forceinline void DecRefCount()
     {
         if (!InterlockedDecrement(&m_uiRefCount))
@@ -663,7 +661,7 @@ struct RefStub
 {
     virtual void V0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     __forceinline void DecRefCount()
     {
         if (!InterlockedDecrement(&m_uiRefCount))
@@ -866,7 +864,7 @@ struct RefStub
 {
     virtual void V0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     __forceinline void DecRefCount()
     {
         if (!InterlockedDecrement(&m_uiRefCount))
@@ -906,7 +904,7 @@ struct RefStub
 {
     virtual void V0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     __forceinline void DecRefCount()
     {
         if (!InterlockedDecrement(&m_uiRefCount))
@@ -1168,7 +1166,7 @@ struct ChildObj
 {
     virtual void V00();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     int unk08;
     int unk0C;
     int unk10;
@@ -1372,7 +1370,7 @@ template <class T> class NiTArrayA5E
     unsigned short m_usGrowBy;
 
     void SetSize(unsigned int uiMaxSize) throw();
-    __declspec(noinline) void SetAt(unsigned int uiIndex, const T& element) throw()
+    void SetAt(unsigned int uiIndex, const T& element) throw()
     {
         if (uiIndex >= m_usSize)
         {
@@ -1507,7 +1505,7 @@ void FUN_00a5edc0_cls::NiNode_InsertChildAt(NiRefObject* apArg, NiRefObject* apR
     {
         long(__stdcall * pfnIncRef)(volatile long*) = InterlockedIncrement;
         long(__stdcall * pfnDecRef)(volatile long*) = InterlockedDecrement;
-        volatile long* rc = (volatile long*)&apRefObject->m_uiRefCount;
+        volatile long* rc = (long*)&apRefObject->m_uiRefCount;
         pfnIncRef(rc);
         apRefObject->NiAVObject_AttachParent(this);
         NiRefObject* pRefObject = apRefObject;
@@ -1714,7 +1712,7 @@ struct S_00a5eb20_Obj
 {
     virtual void unk_dtor() throw();
     virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() throw()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -2064,7 +2062,7 @@ struct NiRefA
 {
     virtual void V0();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     unsigned int m_unk08;
     unsigned int m_unk0C;
     unsigned int m_unk10;
@@ -2194,7 +2192,7 @@ struct RefObj
 {
     virtual void V00() throw();
     virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     unsigned int unk08;
     unsigned int unk0c;
     unsigned int unk10;
@@ -2549,7 +2547,7 @@ struct ChildObj
 {
     virtual void V00() throw();
     virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     int unk08;
     int unk0C;
     int unk10;
@@ -2656,7 +2654,7 @@ struct HeldChild
     }
 };
 
-__declspec(noinline) void ChildArray::FUN_004b0310(unsigned int uiIndex, const HeldChild& element) throw()
+void ChildArray::FUN_004b0310(unsigned int uiIndex, const HeldChild& element) throw()
 {
     if (uiIndex >= m_usSize)
     {
@@ -2681,7 +2679,7 @@ __declspec(noinline) void ChildArray::FUN_004b0310(unsigned int uiIndex, const H
             element.object->IncRefCount();
     }
 }
-__declspec(noinline) void ChildArray::FUN_00a5eb20(const HeldChild& element) throw()
+void ChildArray::FUN_00a5eb20(const HeldChild& element) throw()
 {
     if (!element.object)
         return;

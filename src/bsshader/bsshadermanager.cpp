@@ -171,7 +171,6 @@ extern void (*DAT_011f9f38)(), (*DAT_011f9f3c)();
 extern void (*DAT_011f9f40[16])(), (*DAT_011f9f80[16])();
 extern unsigned int (*DAT_011f91ec)(NiAVObject*);
 extern ShadowSceneNode* DAT_011f91c8[4];
-#pragma intrinsic(sin, cos)
 
 // Stores mode in DAT_011f91b8 and sets DAT_011f9f3c and DAT_011f9f38 from the per-mode tables, falling back to index 0 when an entry is null.
 // @fnv 0x00b4f450
@@ -265,7 +264,7 @@ void BSShaderManager::SetFogPropertyForIndex(int index, BSFogProperty* fog)
     DAT_011f91c8[index]->SetFogPropertyForIndex(fog);
 }
 
-// @f3 0x00adbc30 (community match, verified in this file)
+// @f3 0x00adbc30
 extern "C" bool __cdecl FUN_00829350(const char* pcName, NiPointer<NiTexture>& kTexture);
 extern NiTexture::TextureFormatPreferences DAT_00f72be0;
 NiSourceTexture* __cdecl FUN_00424d50(NiRTTI* pkRTTI, NiObject* pkObject);
@@ -326,8 +325,6 @@ void BSShaderManager::UpdateObjectTypeRecurse(NiAVObject* object, bool dynamic, 
 }
 
 // The shipped setter was built without optimization.
-#pragma optimize("", off)
-#pragma optimize("", on)
 
 // @fnv 0x00b4f2f0
 // pdb: BSShaderManager::SetShadowSceneNode | BSShaderManager.obj | fnv360_0822_retail, call_dedup, low
@@ -498,7 +495,7 @@ NiObject* __cdecl CreateSpawnedObj9441();
 NiObject* __cdecl CreateShaderAccumulator();
 
 // Registers a series of NiStream factory callbacks, each paired with a class-name string, including BSFadeNode::CreateObject.
-// @f3 0x00ad5680 (community match, verified in this file)
+// @f3 0x00ad5680
 extern const char DAT_00e90110[];
 extern const char DAT_00e900f4[];
 extern const char DAT_00e900d8[];
@@ -2288,7 +2285,7 @@ struct FUN_00b55b00_prop
     float m_fValue;
 };
 
-// @f3 0x00adbf10 (community match, verified in this file)
+// @f3 0x00adbf10
 // pdb: BSShaderManager::RecursiveSetForcedDarkness | BSShaderManager.obj | fnv360_0721_retail, call_seq, medium
 // pdb params: apObj, afForcedDarkness
 void __cdecl FUN_00b55b00(PropHelper* pPropHelper, float fValue)
@@ -3055,7 +3052,7 @@ struct FUN_00b7fe40_cls
 };
 
 // Reads a chunk into an allocated record, then calls a helper on each subobject.
-// @f3 0x00b02600 (community match, verified in this file)
+// @f3 0x00b02600
 class NiShader;
 template<class K, class V> class NiTPointerMap;
 template<class A, class B> class NiTStringTemplateMap
@@ -3556,7 +3553,7 @@ RefShader* __cdecl FUN_00b80e70();
 RefShader* __cdecl CreateTreeShader();
 
 // Returns the cached RefShader for the given index, lazily creating it via a switch on the index if it is not yet initialized.
-// @f3 0x00adb960 (community match, verified in this file)
+// @f3 0x00adb960
 // pdb: BSShaderManager::GetShader | BSShaderManager.obj | fnv360_0822_retail, call_dedup, medium
 // pdb params: aiShaderIndex
 Shader* __cdecl FUN_00b55560(void* aiIndex)
@@ -4198,7 +4195,7 @@ __forceinline void ClearCallbackTables()
     memset(DAT_011f9f80 + 14, 0, 8);
 }
 // Initializes the texture manager, shaders, image manager, and callback tables, then allocates and initializes the accumulator array.
-// @f3 0x00add8f0 (community match, verified in this file)
+// @f3 0x00add8f0
 extern TextureManagerInit* DAT_0116ef98;
 extern TextureLoaderInit* DAT_0116f288;
 extern ColorInit DAT_0116fe10;
@@ -4540,7 +4537,7 @@ struct NiBinaryExtraData : NiObject
 extern "C" void* memmove(void*, const void*, unsigned int);
 extern "C" void* FUN_00ec61c0(void*, int, unsigned int);
 // Copies tangent and binormal data from extra data when present; otherwise computes per-vertex vectors from UVs and normals and updates geometry data.
-// @f3 0x00adaf60 (community match, verified in this file)
+// @f3 0x00adaf60
 __forceinline void AddSecond(NiPoint3& d,const NiPoint3& s) { d.x+=s.x; d.y+=s.Y(); d.z+=s.z; }
 __forceinline void AddBasis(NiPoint3& d,const NiPoint3& s) { float dx=d.x; d.x=dx+s.x; float dy=d.y; d.y=dy+s.Y(); float sz=s.z; d.z=d.z+sz; }
 __forceinline NiPoint3 CrossAccess(const NiPoint3& a,const NiPoint3& b) { NiPoint3 r(a.y*b.z-a.z*b.y,a.z*b.x-a.X()*b.z,a.X()*b.y-a.y*b.x); return r; }

@@ -113,7 +113,7 @@ struct C { void* vt; void FUN_00855390(X*); C* FUN_0083c020(unsigned a0, unsigne
 extern char DAT_00e2260c;
 // pdb: NiTriStrips::NiTriStrips | NiTriStrips.obj | fnv360_0822_retail, call_gap, high
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod, usTriangles, usStrips, pusStripLengths, pusStripLists
-__declspec(noinline) n_0083c020::C* n_0083c020::C::FUN_0083c020(unsigned a0, unsigned a1, unsigned a2, unsigned a3, unsigned a4, unsigned a5, unsigned a6, unsigned a7, unsigned a8, unsigned a9, unsigned a10)
+n_0083c020::C* n_0083c020::C::FUN_0083c020(unsigned a0, unsigned a1, unsigned a2, unsigned a3, unsigned a4, unsigned a5, unsigned a6, unsigned a7, unsigned a8, unsigned a9, unsigned a10)
 {
     X* o = new X(a0, a1, a2, a3, a4, a5, a6, a7, a8, a9, a10);
     FUN_00855390(o);
@@ -132,7 +132,7 @@ struct C { void* vt; void FUN_00855390(X*); C* FUN_0083f490(unsigned a0, unsigne
 extern char DAT_00e22d8c;
 // pdb: NiTriShape::NiTriShape | NiTriShape.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: usVertices, pkVertex, pkNormal, pkColor, pkTexture, usNumTextureSets, eNBTMethod, usTriangles, pusTriList
-__declspec(noinline) n_0083f490::C* n_0083f490::C::FUN_0083f490(unsigned a0, unsigned a1, unsigned a2, unsigned a3, unsigned a4, unsigned a5, unsigned a6, unsigned a7, unsigned a8)
+n_0083f490::C* n_0083f490::C::FUN_0083f490(unsigned a0, unsigned a1, unsigned a2, unsigned a3, unsigned a4, unsigned a5, unsigned a6, unsigned a7, unsigned a8)
 {
     X* o = new X(a0, a1, a2, a3, a4, a5, a6, a7, a8);
     FUN_00855390(o);
@@ -229,7 +229,7 @@ bool __cdecl FUN_0086e610(int sel, int* out, unsigned* fl)
 
 
 // pdb: NiDX9Renderer::GetMultiSampleType | BSShaderAccumulator.obj | tesv_win, call_seq, medium
-__declspec(noinline) int FUN_0086ef20(int v)
+int FUN_0086ef20(int v)
 {
     if (v & 0x80000000)
         return 1;

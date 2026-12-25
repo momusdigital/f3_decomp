@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/scenedata/material/hkxmaterialeffectclass.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/scenedata/material/hkxmaterialeffectclass.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/scenedata/material/hkxmaterialeffectclass.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/scenedata/material/hkxmaterialeffectclass.cpp)
 
 struct AudioAllocator
 {
@@ -49,7 +48,7 @@ struct FUN_00e022d0_cls : SpawnedBase
 };
 
 // Frees the data array via the audio allocator, resets the members, destroys the base and optionally frees the object itself.
-// @f3 0x00775310 (community match, verified in this file)
+// @f3 0x00775310
 namespace f3m_00775310 {
 struct Base775310 {
     void MagicItem_Unload(int a);

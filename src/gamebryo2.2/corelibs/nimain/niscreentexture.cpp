@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/niscreentexture.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niscreentexture.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/niscreentexture.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niscreentexture.cpp)
 
 extern const void* g_011f5ee0;
 
@@ -68,7 +67,7 @@ struct NiRefObject
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
 struct ShadowObj
 {
-    volatile long m_ref;
+    long m_ref;
     virtual void f0();
     virtual void f1();
 };
@@ -432,7 +431,7 @@ struct RefProp
 {
     virtual void f00();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
 };
 struct RectCopy
 {
@@ -506,7 +505,7 @@ struct SpawnedObject
     void FUN_00a5d3a0();
 };
 
-// @f3 0x00860d40 (community match, verified in this file)
+// @f3 0x00860d40
 // pdb: NiScreenTexture::CreateObject | NiScreenTexture.obj | fnv360_0822_retail, objrun, medium
 SpawnedObject* __cdecl FUN_00a958b0()
 {
@@ -836,7 +835,7 @@ void FUN_00a958f0_Class::ReadScreenRects(ReadNiStream& stream)
 struct S_00a95660_Color
 {
     float r, g, b, a;
-    __declspec(noinline) bool FUN_004a4c90(const S_00a95660_Color* other);
+    bool FUN_004a4c90(const S_00a95660_Color* other);
 };
 struct S_00a95660_Prop
 {

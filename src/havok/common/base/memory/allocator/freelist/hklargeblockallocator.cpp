@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/memory/allocator/freelist/hklargeblockallocator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/freelist/hklargeblockallocator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/memory/allocator/freelist/hklargeblockallocator.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/freelist/hklargeblockallocator.cpp)
 
 int __cdecl FUN_00dd7e00(unsigned int size);
 
@@ -162,7 +161,7 @@ struct FUN_00dd8480_cls
 };
 
 // Looks the name up in this registry's map, then in the next registry of the chain.
-// @f3 0x00a7df80 (community match, verified in this file)
+// @f3 0x00a7df80
 int FUN_00dd8480_cls::Allocate(int aiSize)
 {
     int r = m_map.FUN_009b10f0(aiSize, 0);
@@ -240,7 +239,7 @@ struct FUN_00dd8750_cls
     void FUN_00dd8750(void* apBlock, unsigned int auiSize);
 };
 
-// @f3 0x00aae990 (community match, verified in this file)
+// @f3 0x00aae990
 namespace f3m_00aae990 {
 struct Emitter_e990 {
     int unk00;
@@ -411,7 +410,7 @@ namespace fnv_00dd7e00 {
 
 }  // namespace fnv_00dd7e00
 
-// @f3 0x00594fb0 (community match, verified in this file)
+// @f3 0x00594fb0
 namespace f3m_00594fb0 {
 // 0x00594fb0: the secure-SCL std::copy_backward over 64-byte records (random-access overload):
 // result = dest - (last - first) computed first, then the arbitrary-iterator loop is inlined.

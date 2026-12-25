@@ -1,8 +1,6 @@
-// src/havok/physics/collide/agent/util/linearcast/hkpiterativelinearcastagent_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/collide/agent/util/linearcast/hkpiterativelinearcastagent.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/collide/agent/util/linearcast/hkpiterativelinearcastagent_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/agent/util/linearcast/hkpiterativelinearcastagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/util/linearcast/hkpiterativelinearcastagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/util/linearcast/hkpiterativelinearcastagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/util/linearcast/hkpiterativelinearcastagent.cpp)
 
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
@@ -191,7 +189,7 @@ struct hkpIterativeLinearCastAgent
                       hkpCdPointCollector* castCollector, hkpCdPointCollector* startCollector);
 };
 
-// @f3 0x00a3a750 (community match, verified in this file)
+// @f3 0x00a3a750
 __forceinline bool AdvanceCastFraction(float speed, float oldFraction, float separation,
                                       const float& limit, float& next)
 {

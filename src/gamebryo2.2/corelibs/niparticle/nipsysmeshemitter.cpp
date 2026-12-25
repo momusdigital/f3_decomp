@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysmeshemitter.cpp)
 
 extern int g_01202500;
 
@@ -1629,7 +1628,7 @@ struct MeshEmitter
 };
 
 // Appends emitter object names, emission type, initial velocity type, and emission axis values to pkStrings.
-// @f3 0x00abeb10 (community match, verified in this file)
+// @f3 0x00abeb10
 struct EmitterViewerBase
 {
     void FUN_00ac21e0(NiViewerStringsArray* strings);
@@ -3025,7 +3024,7 @@ bool MeshReconstruction::FUN_00c1e080(NiSkinInstance* apSkinInstance, NiGeometry
     return true;
 }
 
-// @f3 0x00577f20 (community match, verified in this file)
+// @f3 0x00577f20
 #include <stdlib.h>
 // pdb: NiUnitRandom | BSPSysArrayEmitter.obj | tesv_win, call_gap, low
 float __cdecl FUN_00639780()

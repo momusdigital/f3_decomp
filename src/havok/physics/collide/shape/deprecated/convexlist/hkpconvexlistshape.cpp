@@ -1,7 +1,6 @@
 #include "f3_common.h"
 #include "havok/hkMonitorStream.h"
-// src/havok/physics/collide/shape/deprecated/convexlist/hkpconvexlistshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/convexlist/hkpconvexlistshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/deprecated/convexlist/hkpconvexlistshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/convexlist/hkpconvexlistshape.cpp)
 
 #include "havok/hkpConvexListShape.h"
 
@@ -27,7 +26,7 @@ int FUN_00d5e2e0_Class::GetNextKey(int key)
 }
 
 // Iterates the objects in the array at offset 0x44 up to the count at 0x48, calling each object's virtual method at vtable offset 0x2c and summing the results.
-// @f3 0x009edba0 (community match, verified in this file)
+// @f3 0x009edba0
 struct SumElement {
     virtual void v0();
     virtual void v1();
@@ -140,7 +139,7 @@ struct FUN_00d5e1c0_Collection
     void* __thiscall WriteToBuffer(void* destination);
 };
 // Writes each element's data into destination, advancing the cursor by each element's element count times 16 bytes.
-// @f3 0x009edbd0 (community match, verified in this file)
+// @f3 0x009edbd0
 struct StandInShape
 {
     virtual void slot00();
@@ -257,7 +256,7 @@ class ShapeListD5E
     hkpShapeD5E** m_kChildShapes;
     void GetChildData(const unsigned short* keys, int numKeys, ShapeOutD5E* out);
 };
-// @f3 0x009edb10 (community match, verified in this file)
+// @f3 0x009edb10
 struct ShapeChildSlotD5E
 {
     virtual void unkv00();
@@ -849,7 +848,7 @@ struct FUN_00d5e600_Class : hkpConvexShape, hkpShapeContainerV
 };
 
 // Iterates child shape keys, builds a child hkpCdBody for each, and calls castRayWithCollector on every child shape.
-// @f3 0x009ee2f0 (community match, verified in this file)
+// @f3 0x009ee2f0
 struct hkpShapeRayF3
 {
     virtual void v00();
@@ -965,7 +964,7 @@ struct ConvexListShapeQ : hkpConvexListShape
 };
 
 // Finds the child convex shape with the maximum dot product against direction, sets supportingVertex, and encodes the child index into the vertex's w component.
-// @f3 0x009ede70 (community match, verified in this file)
+// @f3 0x009ede70
 __declspec(align(16)) struct ScalarVector
 {
     float x, y, z;

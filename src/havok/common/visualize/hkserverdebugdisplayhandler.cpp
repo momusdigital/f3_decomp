@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/visualize/hkserverdebugdisplayhandler.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkserverdebugdisplayhandler.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/visualize/hkserverdebugdisplayhandler.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkserverdebugdisplayhandler.cpp)
 
 extern int DAT_010d7cfc;
 void __cdecl _Deallocate(void*);
@@ -38,7 +37,7 @@ struct FUN_00dd9ab0_cls
     bool FUN_00dd9ab0(unsigned int a1, unsigned int a2, int a3, unsigned int a4);
 };
 
-// @f3 0x00a61db0 (community match, verified in this file)
+// @f3 0x00a61db0
 struct WorldLockStub
 {
     int unk00;
@@ -103,7 +102,7 @@ struct FUN_00dd9be0_cls
     bool FUN_00dd9be0(unsigned int a, unsigned int b);
 };
 
-// @f3 0x00a62120 (community match, verified in this file)
+// @f3 0x00a62120
 // pdb: hkServerDebugDisplayHandler::sendMemStatsDump | hkServerDebugDisplayHandler.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: data, length
 bool FUN_00dd9be0_cls::FUN_00dd9be0(unsigned int value, unsigned int length)
@@ -144,7 +143,7 @@ struct S_00dd9c60
     void* unk08;
     bool FUN_00dd9c60();
 };
-// @f3 0x00a621a0 (community match, verified in this file)
+// @f3 0x00a621a0
 struct CS_w137
 {
     void FUN_00908a00();
@@ -198,7 +197,7 @@ struct DD9D70StringArray
 
 // @fnv 0x00dd9d70
 // pdb: _getGeometryByteSize | hkServerDebugDisplayHandler.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) int FUN_00dd9d70(const DD9D70StringArray& strings)
+static int FUN_00dd9d70(const DD9D70StringArray& strings)
 {
     int size = 4;
     for (int i = 0; i < strings.m_iElementCount; i++)
@@ -235,7 +234,7 @@ struct FUN_00dd9df0_cls
 };
 
 // Locks the critical section, applies the given values to config and parent, then returns whether the config's check fails.
-// @f3 0x00a61950 (community match, verified in this file)
+// @f3 0x00a61950
 struct Bool95{char value;operator bool()const{return value!=0;}};
 struct Stream95{
     void FUN_009ee8d0(int value);
@@ -335,7 +334,7 @@ struct FUN_00dda290_cls
     int WriteConfigValue(unsigned int a, int b, unsigned int c);
 };
 
-// @f3 0x00a61f80 (community match, verified in this file)
+// @f3 0x00a61f80
 #include <windows.h>
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(CRITICAL_SECTION*);
 struct FUN_00dda290_lock
@@ -442,7 +441,7 @@ struct DD97E0DisplayHandler
 };
 
 // Locks m_pSynchronizationLock, checks m_pDisplayStream and its IsStreamValid, then returns 0 if valid or 1 otherwise.
-// @f3 0x00a61900 (community match, verified in this file)
+// @f3 0x00a61900
 struct DD97E0LockF3
 {
     CRITICAL_SECTION m_kCriticalSection;
@@ -485,7 +484,7 @@ struct Output
     int WriteRecord(unsigned int, unsigned int, unsigned int);
 };
 // Under the lock, writes command 17, count 3, and the three arguments, then returns the negation of the forwarded value's first byte.
-// @f3 0x00a61a90 (community match, verified in this file)
+// @f3 0x00a61a90
 struct W56Lock
 {
     int unk00;
@@ -584,7 +583,7 @@ struct DD9950DisplayServer
     DD9950Result FUN_00dd9950(unsigned long id, int tag, unsigned long shapeIdHint);
 };
 
-// @f3 0x00a61bb0 (community match, verified in this file)
+// @f3 0x00a61bb0
 struct DD9950LockF3
 {
     CRITICAL_SECTION m_kCriticalSection;

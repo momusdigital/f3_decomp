@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/distantlodshaderproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/distantlodshaderproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/distantlodshaderproperty.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/distantlodshaderproperty.cpp)
 
 struct NiPoint3;
 struct RgbaColor;
@@ -342,7 +341,7 @@ struct S_B
     }
 };
 
-// @f3 0x00addd70 (community match, verified in this file)
+// @f3 0x00addd70
 namespace NativeDistantLodReset {
 struct NativeRenderPool {
     void* FUN_0086b930(unsigned int size);
@@ -1516,7 +1515,7 @@ struct Cache
 
     unsigned int size;
 
-    __declspec(noinline) bool FUN_00e92760(void*, Ref<Resource>*);
+    bool FUN_00e92760(void*, Ref<Resource>*);
 
     void InsertOrAssign(void*, Ref<Resource>);
 };
@@ -2370,7 +2369,7 @@ __forceinline bool IsKindOfType(NiObject* p, const NiRTTI* type)
 }
 
 // Loads a distant LOD NIF, clones its geometry into a multi-instance buffer with instance IDs, and caches the resulting Resource under the input key.
-// @f3 0x00ad4230 (community match, verified in this file)
+// @f3 0x00ad4230
 extern void* DAT_00db7764[];
 extern void* DAT_00e8feec[];
 struct LodResourceHeader {
@@ -2430,7 +2429,7 @@ struct MeshIndex {
 NiObject* __cdecl FUN_00424d50(const NiRTTI*, NiObject*);
 struct LocalStream : NiStream { bool FUN_00aa68a0(const char*, bool); };
 struct LocalCache : Cache {
-    __declspec(noinline) bool FUN_005c8b00(void*, Ref<Resource>*);
+    bool FUN_005c8b00(void*, Ref<Resource>*);
     void FUN_00ad3b80(void*, Ref<Resource>);
 };
 bool LocalCache::FUN_005c8b00(void* key, Ref<Resource>* out)

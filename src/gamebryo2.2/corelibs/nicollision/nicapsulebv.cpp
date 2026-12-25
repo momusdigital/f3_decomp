@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nicollision/nicapsulebv.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/nicapsulebv.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nicollision/nicapsulebv.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/nicapsulebv.cpp)
 
 // @fnv 0x00c1ba40
 // pdb: EscortActorPackageData::GetPackageType | EscortPackage.obj | fnv360_0822_retail, vtable, low
@@ -1483,7 +1482,7 @@ struct CapsuleTriangleQuery
     void FUN_00eae6d0();
 };
 __declspec(noalias) float __cdecl FUN_00eb1d20(const CapsuleSegment*, const CollisionTriangle*, float*, float*, float*);
-__declspec(noinline) Vec3 __cdecl FUN_004a3760(float s, const Vec3& v)
+Vec3 __cdecl FUN_004a3760(float s, const Vec3& v)
 {
     return Vec3(s * v.x, s * v.y, s * v.z);
 }

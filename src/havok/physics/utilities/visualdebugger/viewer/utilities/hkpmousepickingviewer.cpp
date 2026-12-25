@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/utilities/hkpmousepickingviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/utilities/hkpmousepickingviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/utilities/hkpmousepickingviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/utilities/hkpmousepickingviewer.cpp)
 
 extern "C" void* DAT_011b5ff0;
 
@@ -333,7 +332,7 @@ class FUN_00d66c10_cls
     void FUN_00d66c10();
 };
 
-// @f3 0x009f3ac0 (community match, verified in this file)
+// @f3 0x009f3ac0
 struct Node545 {void FUN_0090b500();};
 struct Child545 {virtual ~Child545();unsigned short size;short references;unsigned int active,unk0c,unk10,unk14;Node545* node;};
 struct Context545 {void FUN_009084b0(Child545*);};

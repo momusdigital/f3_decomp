@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-30 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpshapedisplayviewer.cpp)
 struct S_00c6d840_Pair
 {
     int m_kPointA;
@@ -320,8 +317,7 @@ static void __forceinline TtPushEvent(const char* name)
     if (rec < data->m_kRayEnd)
     {
         rec->m_name = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         rec->m_uiCommandId = t;
         data->m_cur = rec + 1;
     }
@@ -658,7 +654,7 @@ struct S65_Item
     S65_IntArr arr;
 };
 
-static __declspec(noinline) void* FUN_00d652c0(S65_Param* p, bool flag, unsigned char* out)
+static void* FUN_00d652c0(S65_Param* p, bool flag, unsigned char* out)
 {
     void* base = p->pointerProperty(0x1135);
     void* alt = p->pointerProperty(0x1235);
@@ -731,7 +727,7 @@ inline void* operator new(unsigned int, void* p)
     return p;
 }
 
-// @f3 0x009f29e0 (community match, verified in this file)
+// @f3 0x009f29e0
 struct DisplayValue
 {
     unsigned __int64 bits;

@@ -2,9 +2,7 @@
 #include "f3_common.h"
 #include "bsshaderutil_decls.h"
 
-#pragma optimize("", off)
 
-#pragma optimize("", on)
 
 // Allocates two BSShaderUtilTextureName objects and stores them in DAT_011fa050 and DAT_011fa054.
 // @fnv 0x00b6ba70

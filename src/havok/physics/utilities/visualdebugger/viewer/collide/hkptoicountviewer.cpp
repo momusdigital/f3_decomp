@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkptoicountviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkptoicountviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkptoicountviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkptoicountviewer.cpp)
 
 // @fnv 0x00d60b90
 // pdb: hkpWorldViewerBase::getConsumableCommands | hkpWeldingViewer.obj | fnv360_0822_retail, vtable, medium
@@ -494,7 +493,7 @@ struct FUN_00d67da0_cls
 };
 
 // Walks m_kStorage entries with a key other than -1, calls FUN_00c9c670 on each key with the address of m_i30, then calls m_kStorage.clear().
-// @f3 0x009b03a0 (community match, verified in this file)
+// @f3 0x009b03a0
 namespace f3m_009b03a0 {
 struct MapBool {
     char value;

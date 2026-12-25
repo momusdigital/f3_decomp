@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/simulation/hkpsimulation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/hkpsimulation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/simulation/hkpsimulation.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/hkpsimulation.cpp)
 
 #include "havok/hkpSimulation.h"
 #include "havok/hkMonitorStream.h"
@@ -37,7 +36,7 @@ public:
     hkUint32 __thiscall FUN_00cf8730(hkReal dt);
 };
 
-// @f3 0x0097f150 (community match, verified in this file)
+// @f3 0x0097f150
 hkUint32 SimulationDerived::FUN_00cf8730(hkReal afDeltaTime)
 {
     if (!m_uiSimulationType || m_uiSimulationType == 1)
@@ -100,7 +99,6 @@ struct StringCursor {
         char* pos = m_commandSlice;
         if (pos < m_pRayCursor) {
             *(const char**)pos = tag;
-            _ReadWriteBarrier();
             t = (hkUint32)__rdtsc();
             *(hkUint32*)(pos + 4) = t;
             pos += 12;
@@ -133,7 +131,7 @@ public:
     hkUint32 FUN_00cf8820();
 };
 
-// @f3 0x0097f210 (community match, verified in this file)
+// @f3 0x0097f210
 extern "C" int* DAT_010f3400;
 extern "C" const char str_00e32798[];
 extern "C" const char str_00e7d2c8[];
@@ -510,7 +508,7 @@ struct S00cf8a40_Obj {
     int FUN_00cf8a40();
 };
 
-// @f3 0x0097f430 (community match, verified in this file)
+// @f3 0x0097f430
 extern unsigned long DAT_0126835c;
 extern const char str_00e7d2d8[];
 extern const char str_010c41f8[];
@@ -753,7 +751,7 @@ struct hkpLinearCastInputCF9 {
 
 extern int DAT_01269200;
 
-// @f3 0x0097fc80 (community match, verified in this file)
+// @f3 0x0097fc80
 struct CastBool {char value; };struct CastManager;struct CastMethods {void* unk00; void* unk04; void* unk08; void* unk0C; void* unk10; void* unk14; void* unk18; void* unk1C; void* unk20; void* unk24; void* unk28; void* unk2C; void* unk30; void* unk34; void* unk38; void* unk3C; void* unk40; void* unk44; void* unk48; void* unk4C; void* unk50; void* unk54; void* unk58; void* unk5C; CastBool* (__thiscall* query)(CastManager*,CastBool*,int);};struct CastManager {CastMethods* table;int state;};
 namespace CastGlobals {extern CastManager* DAT_010f3400;}
 extern float DAT_00de6e60;void __cdecl FUN_00999610(hkpLinearCastInputCF9*,hkpCollisionInputCF9*,hkpCdPointCollectorCF9*,hkpAgentCF9*);
@@ -855,7 +853,7 @@ struct SimLocal : hkpSimulation {
     int hkpSimulation_integrate(float physicsDeltaTime);
 };
 
-// @f3 0x0097fd30 (community match, verified in this file)
+// @f3 0x0097fd30
 struct S_0097fd30_WorldCall
 {
     int FUN_00903760();
@@ -958,7 +956,7 @@ extern "C" __m128 _mm_load_ss(const float* p);
 struct FUN_00cfa7d0
 {
     int m_0000;
-    volatile int m_0004;
+    int m_0004;
     int m_0008;
     int m_000C;
     int m_0010;
@@ -1061,7 +1059,7 @@ struct S00cf8bc0_Sim : hkpSimulation_Derived {
     int FUN_00cf8bc0();
 };
 // If m_uiSimulationType is non-zero, returns FUN_00cf8820(); else calls step by m_fStepDeltaTime, returning 2 if DAT_01269200 is 1, otherwise 0.
-// @f3 0x0097f630 (community match, verified in this file)
+// @f3 0x0097f630
 // pdb: hkpSimulation::collide | hkpSimulation.obj | fnv360_0822_retail, vtable, medium
 int S00cf8bc0_Sim::FUN_00cf8bc0()
 {
@@ -1387,7 +1385,7 @@ struct Context {
  int count;
 };
 // Copies entity bounds to a stack buffer, runs a2->main->Proc to fill two arrays, then dispatches pairs through a2->ctx64 if the allocator check passes.
-// @f3 0x009808f0 (community match, verified in this file)
+// @f3 0x009808f0
 extern TlsFn FUN_00d9b080;
 static __forceinline void eventF3(const char* tag,TlsFn get) {
  Stream* s=(Stream*)get(DAT_0126835c); TimerEvent* p=(TimerEvent*)s->pos;
@@ -1728,7 +1726,6 @@ struct MonitorStream {
         if (end < limit) {
             CommandTimingEntry* cmd = (CommandTimingEntry*)end;
             cmd->name = name;
-            _ReadWriteBarrier();
             (volatile unsigned int&)ticks = (unsigned int)__rdtsc();
             cmd->time = ticks;
             end = (char*)(cmd + 1);
@@ -1739,7 +1736,6 @@ struct MonitorStream {
             TimerListCommand* cmd = (TimerListCommand*)end;
             cmd->name = name;
             cmd->first = first;
-            _ReadWriteBarrier();
             (volatile unsigned int&)ticks = (unsigned int)__rdtsc();
             cmd->time = ticks;
             end = (char*)(cmd + 1);
@@ -1969,7 +1965,7 @@ class WorldFull { public:
     unsigned int unk1cc;
     TimeInterval stepInfo;
     SolverInfo solver;
-    __declspec(noinline) void ComputeMemoryUsage(MemoryRequirements*);
+    void ComputeMemoryUsage(MemoryRequirements*);
     int FUN_00c93570();
     void FUN_00c91120();
     void FUN_00c91140();
@@ -2024,7 +2020,7 @@ struct Simulation {
     int FUN_00cf8da0(const TimeInterval* step);
 };
 // Advances the simulation by one time step, integrating island entities and invoking world and island callbacks.
-// @f3 0x0097f810 (community match, verified in this file)
+// @f3 0x0097f810
 // Integrates every active simulation island for one step: sets up the solver step values, applies actions,
 // steps or solves each island, and fires the post-integrate callbacks. Timer commands are written to the
 // per-thread monitor stream along the way.
@@ -2663,7 +2659,7 @@ __forceinline void done(W* w) {
   if(w->unk0a4 == 1 && w->unk090 != 0) w->FUN_00c91140();
  }
 }
-// @f3 0x00980db0 (community match, verified in this file)
+// @f3 0x00980db0
 extern char DAT_00e7d3e4[], DAT_00e7d2e4[], DAT_00e7d3cc[];
 
 struct NativeWorldCalls { void FUN_00902550(); };
@@ -3120,7 +3116,7 @@ void __thiscall SimulationContext::FUN_00cf9480(Body** bodies, int count, Collis
                         input->step->endTime=tolerance;
                         input->step->deltaTime=tolerance;
                         float newCosine=hkMaxF((projection-tolerance*DAT_01082cb0)/distance,0.0f);
-                        volatile float oldAngle=ClampAsin(cosine); double newAngle=ClampAsin(newCosine); float savedRotation=oldAngle-newAngle;
+                        float oldAngle=ClampAsin(cosine); double newAngle=ClampAsin(newCosine); float savedRotation=oldAngle-newAngle;
                         float inverseLength=1.0f/axisLength;
                         __m128 inverseScalar=_mm_load_ss(&inverseLength);
                         axis=_mm_mul_ps(_mm_shuffle_ps(inverseScalar,inverseScalar,0),axis);

@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_gs_nogs_variant.cpp - flag-variant unit created 2026-10-30 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp)
 struct hkp3AxisSweep {
     int FUN_00d11630();
 };
@@ -784,7 +781,7 @@ static void PushDynamic(ShortVec* v, unsigned short val)
     AllocHolderLocal* h = (AllocHolderLocal*)FUN_00c85750();
     if (v->m_04 == (v->m_08 & 0x3fffffff))
         ResizeAudioStream(h->m_10, v, 2);
-    U16* p = v->m_00 + *(volatile int*)&v->m_04;
+    U16* p = v->m_00 + *(int*)&v->m_04;
     p->v = val;
     v->m_04++;
 }
@@ -1308,7 +1305,7 @@ struct FUN_00d1a2d0 : S_00d1a2d0_Base {
 };
 #include <xmmintrin.h>
 extern "C" void _ReadWriteBarrier();
-// Havok axis sweep. Based on community near miss nm_5cdcf740ad53441b93a7.
+// Havok axis sweep. Based on another contributor's draft.
 //
 // The sweep shape keeps a block of 32 sixteen byte records; every block owns
 // a bit mask that marks the records which still overlap the reference record
@@ -1327,7 +1324,6 @@ struct AudioSink {
             int actualMasks = size / 4;
             buffer = result;
             // Preserve the buffer store before publishing its allocation flags.
-            _ReadWriteBarrier();
             masks = actualMasks;
             return;
         }
@@ -1431,7 +1427,7 @@ struct SweepGroupX {
  void remove(unsigned short value) {
   int i=find(value); removeAt(i);
  }
- void removeAt(int i) { --*(volatile int*)&size;
+ void removeAt(int i) { --*(int*)&size;
   if(size!=i) data[i]=data[size];
  }
 };
@@ -1662,7 +1658,7 @@ struct SweepSpace {
     void FUN_00d16300(const SweepScan& scan, SweepRayCast* rays, int rayStride) const;
 };
 
-// @f3 0x009949b0 (community match, verified in this file)
+// @f3 0x009949b0
 #include <string.h>
 struct __declspec(align(16)) ScalarRayVector {
     union { float v[4]; unsigned words[4]; };

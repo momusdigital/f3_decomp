@@ -6,7 +6,7 @@ extern "C" void __stdcall FUN_00c00799(void*, unsigned, unsigned, void*);
 extern char DAT_01173b08;
 void __fastcall FUN_00424aa0(void*);
 
-__declspec(noinline) void __cdecl FUN_00d99800()
+void __cdecl FUN_00d99800()
 {
     FUN_00c00799(&DAT_01173b08, 4, 156, (void*)FUN_00424aa0);
 }

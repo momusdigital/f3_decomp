@@ -11,4 +11,3 @@ FileNameComponents::FileNameComponents(const char* path)
     _splitpath_s(path, m_acDriveLetter, 3, m_acFolderPath, 256, m_acBaseName, 256, m_acExtension, 256);
 }
 
-#pragma optimize("", off)

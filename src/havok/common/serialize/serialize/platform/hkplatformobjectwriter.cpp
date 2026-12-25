@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/serialize/platform/hkplatformobjectwriter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/serialize/platform/hkplatformobjectwriter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/serialize/platform/hkplatformobjectwriter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/serialize/platform/hkplatformobjectwriter.cpp)
 
 struct E02A40StreamWriter
 {
@@ -65,7 +64,7 @@ struct FUN_00e02bb0_cls
 };
 
 // Sets the vtable and flag, allocates and initialises a blob from a key and a1, and conditionally allocates a small object whose Make result is stored in m_p0c.
-// @f3 0x00a4c8d0 (community match, verified in this file)
+// @f3 0x00a4c8d0
 namespace NativePlatformWriter
 {
 struct Cache;
@@ -249,7 +248,7 @@ class hkLoaderE02
 };
 
 // Looks up pcName via Get; if not found, creates the object, appends it to the array, tracks it with pkTracker, and returns it.
-// @f3 0x00a4ca40 (community match, verified in this file)
+// @f3 0x00a4ca40
 extern int DAT_0116a994;
 
 struct FUN_00922820_cls
@@ -328,7 +327,7 @@ struct E02DE0Array
 };
 
 // Initializes the two maps and the array member by running their default constructors.
-// @f3 0x004e0ca0 (community match, verified in this file)
+// @f3 0x004e0ca0
 namespace f3m_004e0ca0 {
 struct Obj004e0ca0_Target {
     virtual void v00();
@@ -459,7 +458,7 @@ FUN_00e02e40::FUN_00e02e40()
 
 struct E02A80LayoutView : OffsetView
 {
-    __declspec(noinline) char* FUN_00e02a70();
+    char* FUN_00e02a70();
 };
 
 __declspec(noinline) char* E02A80LayoutView::FUN_00e02a70()

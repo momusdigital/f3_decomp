@@ -1,9 +1,8 @@
-// src/f3staging/f3blk_00960000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00960000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x009604c0 (community match, verified in this file)
+// @f3 0x009604c0
 #include <math.h>
 namespace f3m_009604c0 {
 // hkRemoveTwist (Havok 5.5.0, hkaRagdoll hkaPoseMatchingUtility.cpp): a file-local function, so /O2 gives it

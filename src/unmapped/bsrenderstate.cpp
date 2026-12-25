@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern int DAT_011ad8a8[];
 extern void* DAT_011f9508;

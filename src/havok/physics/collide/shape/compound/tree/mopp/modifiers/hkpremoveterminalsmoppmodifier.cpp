@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/compound/tree/mopp/modifiers/hkpremoveterminalsmoppmodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/tree/mopp/modifiers/hkpremoveterminalsmoppmodifier.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/compound/tree/mopp/modifiers/hkpremoveterminalsmoppmodifier.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/tree/mopp/modifiers/hkpremoveterminalsmoppmodifier.cpp)
 
 #include "havok/hkpRemoveTerminalsMoppModifier.h"
 
@@ -108,7 +107,7 @@ struct FUN_00e48580_Obj
     void hkpRemoveTerminalsMoppModifier_addTerminalRemoveInfo(int value);
 };
 // Appends a packed entry to the array, growing it via the allocator when full, then stores 0 in the low 8 bits and value in the high 24 bits.
-// @f3 0x00a76540 (community match, verified in this file)
+// @f3 0x00a76540
 void __cdecl FUN_00901f10(void* array, int elementSize);
 
 // pdb: hkpRemoveTerminalsMoppModifier::addTerminalRemoveInfo | hkpRemoveTerminalsMoppModifier.obj | fnv360_0822_retail, vtable, high

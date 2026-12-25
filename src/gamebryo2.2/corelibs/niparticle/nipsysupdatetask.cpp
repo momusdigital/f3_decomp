@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nipsysupdatetask.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysupdatetask.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nipsysupdatetask.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysupdatetask.cpp)
 
 extern "C" void* g_01202580;
 
@@ -61,7 +60,7 @@ struct Ref_00c258e0
 {
     virtual void F0();
     virtual void F1();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -100,7 +99,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 struct FakeSys
 {
     void** vtbl;
-    volatile long ref;
+    long ref;
 };
 struct Task
 {

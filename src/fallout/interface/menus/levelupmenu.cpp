@@ -68,7 +68,7 @@ struct Holder
 extern int DAT_011d9fdc;
 extern int DAT_011d9fe0;
 // If the tile reports the state stored in DAT_011d9fe0, clears that state via Set and notifies the holder at DAT_011d9fdc.
-// @f3 0x0048bad0 (community match, verified in this file)
+// @f3 0x0048bad0
 struct A1450MemoryManager { void Deallocate(void*); };
 extern A1450MemoryManager DAT_011f6238;
 struct Cls_0048bad0 {
@@ -968,7 +968,7 @@ extern int DAT_011d9fec;
 extern int DAT_011d9ff0;
 
 // Finds the matching item, adjusts its stored value against tile bounds and overflow, then updates a tile trait.
-// @f3 0x00655570 (community match, verified in this file)
+// @f3 0x00655570
 struct F6AD50_Entry
 {
     int unk00;

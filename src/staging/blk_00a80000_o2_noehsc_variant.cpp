@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/staging/blk_00a80000_o2_noehsc_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /Gy (unit src/staging/blk_00a80000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00a80000_o2_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00a80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00a80000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 struct BSFadeNode
 {
@@ -809,7 +806,7 @@ struct Holder
     bool ContainsSortedSubset(const Holder* other);
 };
 
-__declspec(noinline) bool Holder::ContainsSortedSubset(const Holder* other)
+bool Holder::ContainsSortedSubset(const Holder* other)
 {
     unsigned int i = 0;
     for (unsigned int j = 0; j < other->count; ++j, ++i)
@@ -874,7 +871,7 @@ struct C082d30
 };
 
 // pdb: NiSkinPartition::TriangleSet::AddTriangles | NiSkinPartition.obj | fnv360_0822_retail, call_gap_sim, high (was: AppendMatchingIndices)
-__declspec(noinline) void C082d30::NiSkinPartition_TriangleSet_AddTriangles(int partition, void* assignments, unsigned int triangleTotal)
+void C082d30::NiSkinPartition_TriangleSet_AddTriangles(int partition, void* assignments, unsigned int triangleTotal)
 {
     const int* map = static_cast<const int*>(assignments);
     for (unsigned int triangle = 0; triangle < triangleTotal; ++triangle)
@@ -900,7 +897,7 @@ struct FUN_00a81ba0
     unsigned short unk1c;
     unsigned short triangleTotal;
     unsigned short unk20;
-    volatile unsigned short m_22;
+    unsigned short m_22;
     unsigned short influencesPerVertex;
     unsigned short unk26;
     unsigned int m_28;
@@ -936,7 +933,7 @@ struct GeometryBuilder
 };
 
 // pdb: NiSkinPartition::Partition::Create | NiSkinPartition.obj | fnv360_0822_retail, call_gap_sim, high (was: PopulateSkinData)
-__declspec(noinline) void FUN_00a81ba0::NiSkinPartition_Partition_Create(C082d30* triangles, Holder* bones, SourceGeometry* geometry,
+void FUN_00a81ba0::NiSkinPartition_Partition_Create(C082d30* triangles, Holder* bones, SourceGeometry* geometry,
                                                          TempRecord* interactions, bool padBones, bool makePalette,
                                                          unsigned char width, unsigned int totalBones)
 {

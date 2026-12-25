@@ -1,5 +1,4 @@
-// src/havok/physics/collide/agent/compoundagent/list/hkplistagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/list/hkplistagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/compoundagent/list/hkplistagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/list/hkplistagent.cpp)
 
 extern "C" void __cdecl hkAgent1nMachine_InvalidateTim(void*, void*);
 
@@ -106,7 +105,7 @@ struct S_00d368a0
     void hkpListAgent_calcContentStatistics(S_00d368a0_Arg* a);
 };
 
-// @f3 0x009bed10 (community match, verified in this file)
+// @f3 0x009bed10
 extern "C" void __cdecl FUN_00a26d90(void* a, int b, S_00d368a0_Arg* c);
 
 // pdb: hkpListAgent::calcContentStatistics | hkpListAgent.obj | fnv360_0721_beta, objrun + bridge(caller_sim|vtable) + skyrim(objrun), high
@@ -149,7 +148,7 @@ struct FUN_00d368c0_cls
     void hkpListAgent_updateShapeCollectionFilter(void* a1, void* a2, void* a3, void* a4);
 };
 // Builds a CallArgs from the four arguments and m_08, calls v10 on a2, then passes it to hkAgent1nMachine_UpdateShapeCollectionFilter with this+0x10.
-// @f3 0x009bed30 (community match, verified in this file)
+// @f3 0x009bed30
 extern "C" void __cdecl FUN_00a2b420(void* target, void* args);
 struct FUN_00d368c0_Virt
 {

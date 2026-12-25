@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/animation/ragdoll/utils/hkaragdollutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/ragdoll/utils/hkaragdollutils.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp)
 
 extern "C"
 {
@@ -63,10 +62,10 @@ struct hkError
 extern hkError* DAT_01268360;
 
 // Returns true if obj->inner->getSomething() is one of 0,1,2,6,7,8; otherwise optionally reports an unsupported-constraint error and returns false.
-// @f3 0x0095e380 (community match, verified in this file)
+// @f3 0x0095e380
 // pdb: _isConstraintSupported | hkaRagdollUtils.obj | fnv360_0822_retail, call_gap, high
 // pdb: _isConstraintSupported | hkaRagdollUtils.obj | fnv360_0822_retail, call_gap, high (was: IsSupportedRagdollConstraint)
-static __declspec(noinline) bool _isConstraintSupported(Obj* obj, bool reportError) throw()
+static bool _isConstraintSupported(Obj* obj, bool reportError) throw()
 {
     extern hkError* DAT_010f3364;
     int val = ((int (__thiscall*)(Inner*))(*(void***)obj->inner)[4])(obj->inner);
@@ -736,6 +735,6 @@ struct MemoryRouter : SpawnedGlobal
 };
 
 // @fnv 0x00ce9880
-volatile int g_inT;
-volatile int g_inBody;
-volatile int g_out;
+int g_inT;
+int g_inBody;
+int g_out;

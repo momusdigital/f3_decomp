@@ -1,12 +1,11 @@
 #include <math.h>
 #include <windows.h>
-// src/f3staging/f3blk_00a60000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a60000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a76580 (community match, verified in this file)
+// @f3 0x00a76580
 extern const char identity_transform;
 namespace f3m_00a76580 {
 struct Vec4 { float x,y,z,w; };
@@ -55,7 +54,7 @@ Result::Result(void* code, Container* container, const Keys& k) {
 }
 }   // namespace f3m_00a76580
 
-// @f3 0x00a7e460 (community match, verified in this file)
+// @f3 0x00a7e460
 struct __declspec(align(16)) V4
 {
     float x, y, z, w;
@@ -177,7 +176,7 @@ void This::FUN_00a7e460(Owner* owner, Node* node, Out* out)
     out->unk00.w = -node->unk00.w;
 }
 
-// @f3 0x00a7d850 (community match, verified in this file)
+// @f3 0x00a7d850
 namespace f3m_00a7d850 {
 namespace hk7d850 {
 struct hkQuadReal { float v[4]; };
@@ -313,7 +312,7 @@ void __cdecl FUN_00a7d850(const Frames* f, const Body* a, const Body* b, hkVecto
 }
 }   // namespace f3m_00a7d850
 
-// @f3 0x00a6c820 (community match, verified in this file)
+// @f3 0x00a6c820
 unsigned int __cdecl PackColorBigEndian(float, float, float, float);
 namespace ZA6C820 {
 struct TransformQ;
@@ -512,7 +511,7 @@ void HingeQ::FUN_00a6c820(ConstraintQ* constraint, HandlerQ* handler, int tag)
 }
 }
 
-// @f3 0x00a6ec10 (community match, verified in this file)
+// @f3 0x00a6ec10
 #include <math.h>
 extern unsigned long DAT_010f3170;
 namespace f3m_00a6ec10 {
@@ -734,7 +733,7 @@ void S00a6ec10_Viewer::FUN_00a6ec10(S00a6ec10_Input* input, S00a6ec10_Display* d
 }
 }   // namespace f3m_00a6ec10
 
-// @f3 0x00a6c270 (community match, verified in this file)
+// @f3 0x00a6c270
 #include <math.h>
 #include <windows.h>
 namespace ZA6C270 {
@@ -927,7 +926,7 @@ void This::FUN_00a6c270(P1* p1,Renderer* renderer,int tag) {
 
 }
 
-// @f3 0x00a65740 (community match, verified in this file)
+// @f3 0x00a65740
 #include <math.h>
 #include <new>
 #include <windows.h>
@@ -1611,7 +1610,7 @@ void Builder::FUN_00a65740(const Shape* shape,const Transform& parent,Array<Disp
 }
 }
 
-// @f3 0x00a7bcf0 (community match, verified in this file)
+// @f3 0x00a7bcf0
 namespace f3m_00a7bcf0 {
 // 0x00a7bcf0: hkPoweredChain_BuildConstraintMatrixAndLuDecomposition(int numConstraints, const hkpCfmParam& cfm,
 // hkp3dAngularMotorSolverInfo* motorsState, hkp1Lin2AngJacobian* j, hkp2AngJacobian* jAng,
@@ -2542,7 +2541,7 @@ void __cdecl FUN_00a7bcf0( int numConstraints, const hkpCfmParam& cfm, hkp3dAngu
 }  // namespace f3m_00a7bcf0
 }   // namespace f3m_00a7bcf0
 
-// @f3 0x00a72e90 (community match, verified in this file)
+// @f3 0x00a72e90
 // 0x00a72e90: hkpMultiRayShape::getAabbImpl(const hkTransform& localToWorld, hkReal tolerance, hkAabb& out) const
 // of Havok 5.5.0 (hkpCollide, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Transforms the start and end points of all rays into world space (into a local 16-ray inplace array) and returns
@@ -3581,7 +3580,7 @@ void hkpMultiRayShape::FUN_00a72e90( const hkTransform& localToWorld, hkReal tol
 
 }  // namespace f3m_00a72e90
 
-// @f3 0x00a73380 (community match, verified in this file)
+// @f3 0x00a73380
 // 0x00a73380: hkpReorientAction::applyAction(const hkStepInfo& stepInfo) of Havok 5.5.0 (hkpUtilities, compiled with
 // /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
 // Turns the body back upright about its rotation axis: the angle between the body's up axis and the up axis
@@ -5182,7 +5181,7 @@ void hkpReorientAction::hkpReorientAction_applyAction( const hkStepInfo& stepInf
 
 }  // namespace f3m_00a73380
 
-// @f3 0x00a694a0 (community match, verified in this file)
+// @f3 0x00a694a0
 // FUN_00a694a0 = the game's build of Havok 5.5.0 hkpConvexRadiusBuilder::buildShapeDisplay (hkpUtilities.lib,
 // hkpConvexRadiusBuilder.obj), written from the SDK library's debug records and the Havok 5.5.0 SDK headers
 // (preprocessed and cut by tools\hktrim.py; data members and virtual functions kept). The three file-static
@@ -6878,7 +6877,7 @@ void hkpConvexRadiusBuilder::FUN_00a694a0(		const hkpShape* shape,
 	}
 }
 
-// @f3 0x00a7ce70 (community match, verified in this file)
+// @f3 0x00a7ce70
 namespace f3m_00a7ce70 {
 // 0x00a7ce70: hkSimpleConstraintUtil_InitInfo(const hkpSimpleConstraintInfoInitInput& bodyA,
 // const hkpSimpleConstraintInfoInitInput& bodyB, const hkMatrix3& directions, hkpSimpleConstraintInfo& out)
@@ -7495,7 +7494,7 @@ void __cdecl FUN_00a7ce70( const hkpSimpleConstraintInfoInitInput& bodyA, const 
 }  // namespace f3m_00a7ce70
 }   // namespace f3m_00a7ce70
 
-// @f3 0x00a7b270 (community match, verified in this file)
+// @f3 0x00a7b270
 namespace f3m_00a7b270 {
 // 0x00a7b270: hkPoweredChain_ScanAndEnableMotors(const hkpChainSolverInfo& info, int& modifiedConstraintIndex,
 // int& modifiedCoordinateIndex, hkReal& impulse, hkp3dAngularMotorSolverInfo* motorsState) of Havok 5.5.0
@@ -8546,7 +8545,7 @@ void __cdecl FUN_00a7b270( const hkpChainSolverInfo& info, int& modifiedConstrai
 }  // namespace f3m_00a7b270
 }   // namespace f3m_00a7b270
 
-// @f3 0x00a7a4c0 (community match, verified in this file)
+// @f3 0x00a7a4c0
 namespace f3m_00a7a4c0 {
 // 0x00a7a4c0: hkPoweredChain_CalculateVelocities(const hkpChainSolverInfo& info, hkVector8* velocities) of Havok 5.5.0
 // (hkpConstraintSolver, hkpPoweredChainSolverUtil.cpp, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).

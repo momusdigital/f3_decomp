@@ -10,28 +10,28 @@ extern "C" __declspec(dllimport) void __stdcall IMP_00d9b07c(void*);
 extern void* DAT_0116913c;
 extern void* DAT_011692e0;
 
-__declspec(noinline) void __cdecl FUN_00d97740()
+void __cdecl FUN_00d97740()
 {
     IMP_00d9b0a4(DAT_0107aff8);
 }
 
-__declspec(noinline) void __cdecl FUN_00d98370()
+void __cdecl FUN_00d98370()
 {
     IMP_00d9b0a4(DAT_0108f118);
 }
 
 // pdb: `dynamic atexit destructor for 'bhkCharacterControllerCinfo::spDefaultConvexShape'' | bhkCharacterController.obj | tesv_win, objrun_open, low
-__declspec(noinline) void __cdecl FUN_00d98cf0()
+void __cdecl FUN_00d98cf0()
 {
     IMP_00d9b07c(DAT_010f3170);
 }
 
-__declspec(noinline) void __cdecl FUN_00d98f60()
+void __cdecl FUN_00d98f60()
 {
     IMP_00d9b07c(DAT_0116913c);
 }
 
-__declspec(noinline) void __cdecl FUN_00d98f70()
+void __cdecl FUN_00d98f70()
 {
     IMP_00d9b07c(DAT_011692e0);
 }

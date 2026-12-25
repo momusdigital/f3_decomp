@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/collide/shapeutils/collapsetransform/hkptransformcollapseutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/collide/shapeutils/collapsetransform/hkptransformcollapseutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/collide/shapeutils/collapsetransform/hkptransformcollapseutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/collide/shapeutils/collapsetransform/hkptransformcollapseutil.cpp)
 
 struct ShapeRefArray
 {
@@ -166,7 +165,7 @@ class D749Table
 };
 
 // Scans the table for an entry matching key in either key field, releases the old value, stores the new value, and returns 0 on success or 1 if not found.
-// @f3 0x00a05790 (community match, verified in this file)
+// @f3 0x00a05790
 struct ShpObjA057 {
     virtual ~ShpObjA057();
     unsigned short GetAllocationSize;   // [4]
@@ -268,7 +267,7 @@ struct Cache_d74480
 Shp_d74480* __cdecl FUN_00d739f0(Shp_d74480*, void*, Cache_d74480*, void*);
 
 // Recursively processes a shape tree, replacing nodes with cached or newly allocated equivalents and storing results in the cache.
-// @f3 0x00a050e0 (community match, verified in this file)
+// @f3 0x00a050e0
 // 0x00a050e0: hkpTransformCollapseUtil::collapseShapesRecursively(const hkpShape* shape, const Options& options,
 // _SharedShapeData& sharedShapeData, Results& resultsOut) of Havok 5.5.0 (hkpUtilities, compiled with
 // /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -722,7 +721,7 @@ hkReferencedObject* __cdecl ProcessShape(hkReferencedObject* shape, void* contex
                                          hkShapeOutputD748* out) throw();
 
 // Remaps each collision shape in refs via ProcessShape, storing results back into the entries and releasing the old references.
-// @f3 0x00a05580 (community match, verified in this file)
+// @f3 0x00a05580
 // pdb: hkpTransformCollapseUtil::collapseTransforms | hkpTransformCollapseUtil.obj | fnv360_0822_retail, callee_sim, low
 // pdb params: rigidBodies, options, resultsOut
 int __cdecl RemapCollisionShapes(hkShapeEntryArrayD748* refs, void* context, hkShapeOutputD748* out)
@@ -794,7 +793,7 @@ template <class T> static __forceinline void PushBackD737(hkArrayD748<T>* a, con
 }
 
 // Appends the child shapes of a shape to out: every list child for type 9, or the single child pointer for types 15, 12 and 11.
-// @f3 0x00a04270 (community match, verified in this file)
+// @f3 0x00a04270
 void __cdecl FUN_00901f10(void* arr, int elemSize);
 
 static __forceinline void PushBackShapeD737(hkArrayD748<const hkpShapeD737*>* a, const hkpShapeD737* t)
@@ -806,7 +805,7 @@ static __forceinline void PushBackShapeD737(hkArrayD748<const hkpShapeD737*>* a,
 }
 
 // pdb: _getShapeChildren | hkpTransformCollapseUtil.obj | fnv360_0721_beta, objrun_prop, low
-static __declspec(noinline) void FUN_00d737d0(const hkpShapeD737* shape, hkArrayD748<const hkpShapeD737*>* out)
+static void FUN_00d737d0(const hkpShapeD737* shape, hkArrayD748<const hkpShapeD737*>* out)
 {
     switch (shape->m_type)
     {
@@ -861,7 +860,7 @@ struct D74A20Array
     int m_iElementCount;
 };
 
-// @f3 0x00a056a0 (community match, verified in this file)
+// @f3 0x00a056a0
 static __forceinline void ReleaseRef(D74A20Ref* ref)
 {
     Shp_d74480* p = reinterpret_cast<Shp_d74480*>(ref);
@@ -1154,7 +1153,7 @@ class RefPairListD74
     void FUN_00d74aa0();
 };
 // Removes references from all pairs in m_pairs and then clears and releases the underlying array storage.
-// @f3 0x00a29d60 (community match, verified in this file)
+// @f3 0x00a29d60
 struct Member1302{int unk00,unk04,unk08;void FUN_00922cf0();};struct Pair1302{void* key;Member1302 member04;};
 struct Heap1302{void FUN_008f6d90(void*,unsigned int,int);};extern unsigned long DAT_010f3170;extern "C" __declspec(dllimport) Heap1302* __stdcall FUN_00d9b080(unsigned long);
 struct ArrayView1302{Pair1302* data;int count;union {int capacity;struct {unsigned int length:30;unsigned int flags:2;} bits;};unsigned int GetCapacity() const {return bits.length;}void FUN_00a29c30(void*,Member1302*);void Release(unsigned int n){unsigned int masked=n;Heap1302* heap=FUN_00d9b080(DAT_010f3170);heap->FUN_008f6d90(data,masked*sizeof(Pair1302),0x17);}};

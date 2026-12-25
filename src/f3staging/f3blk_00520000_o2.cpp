@@ -2,13 +2,12 @@
 #include <math.h>
 #include <intrin.h>
 #include <math.h>
-// src/f3staging/f3blk_00520000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00520000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0052ce20 (community match, verified in this file)
+// @f3 0x0052ce20
 class FUN_0052ce20_Other {
 public:
     void FUN_00799d30();
@@ -294,7 +293,7 @@ bool FUN_0052ce20(int unk04, int unk08, FUN_0052ce20_Obj* p) {
     return true;
 }
 
-// @f3 0x0052f920 (community match, verified in this file)
+// @f3 0x0052f920
 class FUN_0052f920_Obj;
 
 class FUN_0052f920_Mgr {
@@ -326,7 +325,7 @@ bool FUN_0052f920()
     return true;
 }
 
-// @f3 0x0052bb30 (community match, verified in this file)
+// @f3 0x0052bb30
 struct RunResult;
 class ResultOperation { public: void FUN_00be76f0(); };
 bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
@@ -345,7 +344,7 @@ bool FUN_0052bb30(unsigned int a1, unsigned int a2, unsigned int a3,
     return true;
 }
 
-// @f3 0x005231d0 (community match, verified in this file)
+// @f3 0x005231d0
 class CallbackProcessState {
 public:
     unsigned int unk000;
@@ -502,7 +501,7 @@ bool FUN_005231d0(unsigned int unusedFirst, unsigned int unusedSecond, CallbackA
     return true;
 }
 
-// @f3 0x0052bb00 (community match, verified in this file)
+// @f3 0x0052bb00
 namespace f3m_0052bb00 {
 struct List871 { void FUN_0040df20(); void FUN_0040e060(); };
 struct Ref871 {
@@ -538,7 +537,7 @@ bool __cdecl FUN_0052bb00(int unused1, int unused2, Ref871* object) {
 }
 }   // namespace f3m_0052bb00
 
-// @f3 0x00523b20 (community match, verified in this file)
+// @f3 0x00523b20
 namespace f3m_00523b20 {
 struct Data895 { int unk00, unk04, unk08, unk0C; const char* text10; };
 // pdb: Script::ScriptEffectStartFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -550,7 +549,7 @@ bool __cdecl FUN_00523b20(int a, int b, int c, int d, int e, Data895* data, doub
 }
 }   // namespace f3m_00523b20
 
-// @f3 0x0052fe90 (community match, verified in this file)
+// @f3 0x0052fe90
 namespace f3m_0052fe90 {
 namespace f3m_0052fe90 {
 struct ParamInfo;
@@ -646,7 +645,7 @@ bool __cdecl FUN_0052fe90(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 }   // namespace f3m_0052fe90
 
-// @f3 0x00528730 (community match, verified in this file)
+// @f3 0x00528730
 struct Vec3 { float x, y, z; };
 struct Mat9 { float m[9]; };
 struct ZeroArg { float f; bool b0, b1, b2, b3, b4; ZeroArg() : f(0.0f), b0(false), b1(false), b2(false), b3(false), b4(false) {} };
@@ -1353,7 +1352,7 @@ done:
     Player()->PlayerCharacter_CheckForQuestTargetUpdate(a);
 }
 
-// @f3 0x00525fa0 (community match, verified in this file)
+// @f3 0x00525fa0
 namespace f3m_00525fa0 {
 namespace f3m_00525fa0 {
 class Target
@@ -1460,7 +1459,7 @@ bool Script_RemoveFromAllFactionsFunction(int unk04, int unk08, Obj* p)
 }
 }   // namespace f3m_00525fa0
 
-// @f3 0x00522f80 (community match, verified in this file)
+// @f3 0x00522f80
 namespace f3m_00522f80 {
 struct Child1023 { void FUN_0045c3e0(int value); };
 struct Actor1023 {
@@ -1595,7 +1594,7 @@ bool __cdecl FUN_00522f80(unsigned int unusedFirst, unsigned int unusedSecond, A
 }
 }   // namespace f3m_00522f80
 
-// @f3 0x0053e240 (community match, verified in this file)
+// @f3 0x0053e240
 namespace f3m_0053e240 {
 struct MemoryManager_e240 {
     void* Allocate(unsigned int size);
@@ -1657,7 +1656,7 @@ bool FUN_0053e240()
     return true;
 }
 
-// @f3 0x0052afb0 (community match, verified in this file)
+// @f3 0x0052afb0
 namespace f3m_0052afb0 {
 class TESObjectREFR
 {
@@ -1727,7 +1726,7 @@ bool __cdecl FUN_0052afb0(void* paramInfo, void* scriptData, TESObjectREFR* this
 }
 }   // namespace f3m_0052afb0
 
-// @f3 0x0052ae10 (community match, verified in this file)
+// @f3 0x0052ae10
 namespace f3m_0052ae10 {
 
 void __cdecl Script_IsPS3ConditionFunction(int a, int b, int c, int d);
@@ -1740,7 +1739,7 @@ void __cdecl Script_IsPS3Function(int unused1, int unused2, int param3,
 }
 }   // namespace f3m_0052ae10
 
-// @f3 0x00526000 (community match, verified in this file)
+// @f3 0x00526000
 namespace f3m_00526000 {
 extern void __cdecl FUN_00514260(unsigned int a, unsigned int b, unsigned int c, unsigned int d);
 
@@ -1752,13 +1751,13 @@ void __cdecl Script_GetXPForNextLevelFunction(unsigned int p1, unsigned int p2, 
 }
 }   // namespace f3m_00526000
 
-// @f3 0x0053dd00 (community match, verified in this file)
+// @f3 0x0053dd00
 namespace f3m_0053dd00 {
 // pdb: TileMenu::GetType | TESScriptFunctions.obj | fnv360_0721_retail, objrun, low
 int __cdecl FUN_0053dd00(){return 905;}
 }   // namespace f3m_0053dd00
 
-// @f3 0x0052c240 (community match, verified in this file)
+// @f3 0x0052c240
 #include <intrin.h>
 extern unsigned int DAT_01179af4;
 extern char DAT_00dd60f0[];
@@ -1778,7 +1777,7 @@ bool __cdecl FUN_0052c240() {
 }
 }   // namespace f3m_0052c240
 
-// @f3 0x00525860 (community match, verified in this file)
+// @f3 0x00525860
 extern FUN_0052f920_Obj* DAT_0107a104;
 namespace f3m_00525860 {
 struct FUN_0052f920_Obj { };
@@ -1798,7 +1797,7 @@ bool __cdecl Script_GetPCIsSex(void* paramInfo, void* scriptData, void* thisObj,
 }
 }   // namespace f3m_00525860
 
-// @f3 0x0052b620 (community match, verified in this file)
+// @f3 0x0052b620
 struct RunResult { void TESObjectCELL_SetDetachTime(int, int); };
 // pdb: Script::ResetCellFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
 bool Script_ResetCellFunction(unsigned int a1, unsigned int a2, unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6, unsigned int unused, unsigned int a8)
@@ -1811,7 +1810,7 @@ bool Script_ResetCellFunction(unsigned int a1, unsigned int a2, unsigned int a3,
     return true;
 }
 
-// @f3 0x005293e0 (community match, verified in this file)
+// @f3 0x005293e0
 namespace f3m_005293e0 {
 bool __cdecl Script_GetAmountStolenSoldConditionFunction(void* thisObj, int unused1, int unused2, double* result);
 
@@ -1823,7 +1822,7 @@ bool __cdecl Script_GetAmountStolenSoldFunction(void* paramInfo, void* scriptDat
 }
 }   // namespace f3m_005293e0
 
-// @f3 0x00527570 (community match, verified in this file)
+// @f3 0x00527570
 struct RunResult;
 class EventList {
 public:
@@ -1844,7 +1843,7 @@ bool FUN_00527570(unsigned int a1, unsigned int a2, unsigned int a3,
     return true;
 }
 
-// @f3 0x005384d0 (community match, verified in this file)
+// @f3 0x005384d0
 class F3Obj_5384d0 {
 public:
     virtual void s000();
@@ -2065,7 +2064,7 @@ bool FUN_005384d0()
     return true;
 }
 
-// @f3 0x0052b380 (community match, verified in this file)
+// @f3 0x0052b380
 namespace f3m_0052b380 {
 
 namespace f3m_0052b380 {
@@ -2085,7 +2084,7 @@ bool __cdecl Script_IsSneakingFunction(int a1, int a2, Obj* object, int a4, int 
 }
 }   // namespace f3m_0052b380
 
-// @f3 0x00524f80 (community match, verified in this file)
+// @f3 0x00524f80
 namespace f3m_00524f80 {
 namespace m524f80 {
 
@@ -2120,7 +2119,7 @@ bool __cdecl FUN_00524f80(
 }
 }   // namespace f3m_00524f80
 
-// @f3 0x0052e4f0 (community match, verified in this file)
+// @f3 0x0052e4f0
 namespace f3m_0052e4f0 {
 struct RefMap0040
 {
@@ -2423,7 +2422,7 @@ void __stdcall FUN_0052e4f0(Ref0052e4f0* obj)
 }
 }   // namespace f3m_0052e4f0
 
-// @f3 0x0052c840 (community match, verified in this file)
+// @f3 0x0052c840
 #include <string.h>
 
 namespace f3m_0052c840 {
@@ -2498,7 +2497,7 @@ bool FUN_0052c840(void* paramInfo, void* scriptData, void* thisObj, void* contai
     return true;
 }
 
-// @f3 0x00525920 (community match, verified in this file)
+// @f3 0x00525920
 namespace f3m_00525920 {
 bool __cdecl Script_GetIsIDConditionFunction(unsigned int a1, RunResult* a2, int a3, unsigned int a4);
 
@@ -2513,7 +2512,7 @@ bool Script_GetIsID(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 }   // namespace f3m_00525920
 
-// @f3 0x0052efd0 (community match, verified in this file)
+// @f3 0x0052efd0
 namespace f3m_0052efd0 {
 bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
     unsigned int a3, unsigned int a4, unsigned int a5, unsigned int a6,
@@ -2531,7 +2530,7 @@ bool __cdecl Script_GetIsAlignmentFunction(unsigned int a1, unsigned int a2, uns
 }
 }   // namespace f3m_0052efd0
 
-// @f3 0x0052e990 (community match, verified in this file)
+// @f3 0x0052e990
 namespace f3m_0052e990 {
 struct ParamInfo;
 struct Script;
@@ -2550,7 +2549,7 @@ bool __cdecl FUN_0052e990(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 }   // namespace f3m_0052e990
 
-// @f3 0x00528590 (community match, verified in this file)
+// @f3 0x00528590
 namespace f3m_00528590 {
 namespace f3m_00528590 {
 bool Script_HasFlamesConditionFunction(void* unused, int a, int b, double* result);
@@ -2567,7 +2566,7 @@ bool __cdecl Script_HasFlamesFunction(void* paramInfo, void* scriptData, void* t
 }
 }   // namespace f3m_00528590
 
-// @f3 0x00528710 (community match, verified in this file)
+// @f3 0x00528710
 namespace f3m_00528710 {
 struct ParamInfo;
 struct Script;
@@ -2587,7 +2586,7 @@ bool __cdecl Script_GetOpenStateFunction(ParamInfo* paramInfo, void* scriptData,
 }
 }   // namespace f3m_00528710
 
-// @f3 0x00524710 (community match, verified in this file)
+// @f3 0x00524710
 namespace f3m_00524710 {
 struct Obj;
 
@@ -2602,7 +2601,7 @@ bool __cdecl FUN_00524710(int unused1, int unused2, Obj* object, int unused3,
 }
 }   // namespace f3m_00524710
 
-// @f3 0x00530a70 (community match, verified in this file)
+// @f3 0x00530a70
 namespace f3m_00530a70 {
 class TexTexture {
 public:
@@ -2671,7 +2670,7 @@ void TexProperty::FUN_00530a70(TexTexture* pkTexture)
 }
 }   // namespace f3m_00530a70
 
-// @f3 0x00524250 (community match, verified in this file)
+// @f3 0x00524250
 class FlagObj_524250 {
 public:
     bool FUN_00727170(int a);
@@ -2693,7 +2692,7 @@ bool FUN_00524250()
     return true;
 }
 
-// @f3 0x00539d20 (community match, verified in this file)
+// @f3 0x00539d20
 namespace f3m_00539d20 {
 namespace f3m_00539d20 {
 
@@ -2791,7 +2790,7 @@ bool __cdecl FUN_00539d20(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 }   // namespace f3m_00539d20
 
-// @f3 0x0052f100 (community match, verified in this file)
+// @f3 0x0052f100
 namespace f3m_0052f100 {
 struct ParamInfo;
 struct Script;
@@ -2809,7 +2808,7 @@ bool __cdecl Script_GetAggroRadiusViolatedFunction(ParamInfo* paramInfo, void* s
 }
 }   // namespace f3m_0052f100
 
-// @f3 0x0052d950 (community match, verified in this file)
+// @f3 0x0052d950
 namespace f3m_0052d950 {
 namespace f3m_0052d950 {
 
@@ -3120,7 +3119,7 @@ bool __cdecl Script_UseWeaponFunction(ParamInfo* paramInfo, void* scriptData, TE
 }
 }   // namespace f3m_0052d950
 
-// @f3 0x0053dbc0 (community match, verified in this file)
+// @f3 0x0053dbc0
 extern void* DAT_00dd8fb0[];
 namespace f3m_0053dbc0 {
 // Deleting destructor of the owner of a PixelDataRef array.  The array is a
@@ -3158,7 +3157,7 @@ void* Sub58_b9960::FUN_0053dbc0(int flags)
 }
 }   // namespace f3m_0053dbc0
 
-// @f3 0x00524730 (community match, verified in this file)
+// @f3 0x00524730
 namespace f3m_00524730 {
 int __cdecl Script_GetClothingValueConditionFunction(unsigned int object, int first, int second, unsigned int output);
 // pdb: Script::GetClothingValue | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -3169,7 +3168,7 @@ int __cdecl Script_GetClothingValue(unsigned int a1, unsigned int a2, unsigned i
 }
 }   // namespace f3m_00524730
 
-// @f3 0x0052e0e0 (community match, verified in this file)
+// @f3 0x0052e0e0
 namespace f3m_0052e0e0 {
 bool __cdecl FUN_006c41f0(int a1);
 
@@ -3182,7 +3181,7 @@ bool FUN_0052e0e0()
 }
 }   // namespace f3m_0052e0e0
 
-// @f3 0x0052e850 (community match, verified in this file)
+// @f3 0x0052e850
 namespace f3m_0052e850 {
 int __cdecl FUN_00619df0(int a1);
 
@@ -3195,7 +3194,7 @@ bool __cdecl FUN_0052e850()
 }
 }   // namespace f3m_0052e850
 
-// @f3 0x005253a0 (community match, verified in this file)
+// @f3 0x005253a0
 #include <string.h>
 namespace f3m_005253a0 {
 char __cdecl FUN_00517950(int a1, int a2, int* a3, int* a4, int a5, int a6, int a7, int* out1, int* out2);
@@ -3218,7 +3217,7 @@ char __cdecl Script_GetInCellParam(int a1, int a2, int* a3, int a4, int a5, int 
 }
 }   // namespace f3m_005253a0
 
-// @f3 0x0052a470 (community match, verified in this file)
+// @f3 0x0052a470
 namespace f3m_0052a470 {
 extern "C" void __cdecl Script_GetCannibalConditionFunction(int, int, int, int);
 
@@ -3228,7 +3227,7 @@ void __cdecl Script_GetCannibalFunction(int a0, int a1, int a2, int a3, int a4, 
 }
 }   // namespace f3m_0052a470
 
-// @f3 0x005248d0 (community match, verified in this file)
+// @f3 0x005248d0
 namespace f3m_005248d0 {
 struct ParamInfo;
 struct Script;
@@ -3254,7 +3253,7 @@ bool __cdecl Script_GetDetected(ParamInfo* paramInfo, void* scriptData, TESObjec
 }
 }   // namespace f3m_005248d0
 
-// @f3 0x0052f6e0 (community match, verified in this file)
+// @f3 0x0052f6e0
 namespace f3m_0052f6e0 {
 class TESObjectREFR;
 
@@ -3269,7 +3268,7 @@ bool __cdecl Script_GetMapMarkerVisibleFunction(void* paramInfo, void* scriptDat
 }
 }   // namespace f3m_0052f6e0
 
-// @f3 0x00524040 (community match, verified in this file)
+// @f3 0x00524040
 namespace f3m_00524040 {
 struct ParamInfo {};
 struct TESObjectREFR {};
@@ -3287,7 +3286,7 @@ bool __cdecl Script_GetIsVoiceTypeFunction(ParamInfo* a1, void* a2, TESObjectREF
 }
 }   // namespace f3m_00524040
 
-// @f3 0x00529540 (community match, verified in this file)
+// @f3 0x00529540
 namespace f3m_00529540 {
 namespace match529540 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
@@ -3302,7 +3301,7 @@ bool __cdecl Script_GetPCFactionMurderFunction(void* a,void* b,void* c,void* d,v
 }
 }   // namespace f3m_00529540
 
-// @f3 0x00526100 (community match, verified in this file)
+// @f3 0x00526100
 namespace f3m_00526100 {
 namespace match526100 {
 bool Script_GetLevelConditionFunction(void*,int,int,void*);
@@ -3311,7 +3310,7 @@ bool Script_GetLevel(void* a,void* b,void* c,void* d,void* e,void* f,void* g) { 
 }
 }   // namespace f3m_00526100
 
-// @f3 0x0052ca00 (community match, verified in this file)
+// @f3 0x0052ca00
 namespace f3m_0052ca00 {
 struct Obj52ca00;
 struct Vt52ca00 {
@@ -3391,7 +3390,7 @@ bool __cdecl FUN_0052ca00(int, int, Obj52ca00* object) {
 }
 }   // namespace f3m_0052ca00
 
-// @f3 0x005238c0 (community match, verified in this file)
+// @f3 0x005238c0
 extern unsigned char DAT_01071b70;
 namespace f3m_005238c0 {
 
@@ -3414,22 +3413,22 @@ bool __cdecl FUN_005238c0(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 }   // namespace f3m_005238c0
 
-// @f3 0x005224d0 (community match, verified in this file)
+// @f3 0x005224d0
 namespace f3m_005224d0 {
 void __cdecl FUN_00619ed0();bool __cdecl FUN_005224d0(){FUN_00619ed0();return true;}
 }   // namespace f3m_005224d0
 
-// @f3 0x0052e4e0 (community match, verified in this file)
+// @f3 0x0052e4e0
 namespace f3m_0052e4e0 {
 void __cdecl FUN_00491eb0();bool __cdecl FUN_0052e4e0(){FUN_00491eb0();return true;}
 }   // namespace f3m_0052e4e0
 
-// @f3 0x0052e620 (community match, verified in this file)
+// @f3 0x0052e620
 namespace f3m_0052e620 {
 void __cdecl FUN_006194f0();bool __cdecl FUN_0052e620(){FUN_006194f0();return true;}
 }   // namespace f3m_0052e620
 
-// @f3 0x00527d00 (community match, verified in this file)
+// @f3 0x00527d00
 namespace f3m_00527d00 {
 namespace match527d00 {
 bool FUN_00512350(void*,int,int,void*);
@@ -3442,7 +3441,7 @@ bool FUN_00527d00(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {
 }
 }   // namespace f3m_00527d00
 
-// @f3 0x00527d60 (community match, verified in this file)
+// @f3 0x00527d60
 namespace f3m_00527d60 {
 extern "C" bool __cdecl Script_GetKnockedStateConditionFunction(int, int, int, int);
 
@@ -3455,13 +3454,13 @@ bool __cdecl Script_GetKnockedStateFunction(int a1, int a2, int a3, int a4, int 
 }
 }   // namespace f3m_00527d60
 
-// @f3 0x0052fa30 (community match, verified in this file)
+// @f3 0x0052fa30
 namespace f3m_0052fa30 {
 // pdb: Script::ClearNoActivationSound | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 extern void* DAT_01079048;bool __cdecl Script_ClearNoActivationSound(){DAT_01079048=0;return true;}
 }   // namespace f3m_0052fa30
 
-// @f3 0x0052a760 (community match, verified in this file)
+// @f3 0x0052a760
 namespace f3m_0052a760 {
 int __cdecl Script_GetUnconsciousConditionFunction(void*, int, int, double*);
 // pdb: Script::GetUnconsciousFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -3470,19 +3469,19 @@ int __cdecl Script_GetUnconsciousFunction(int a, int b, void* object, int d, int
 }
 }   // namespace f3m_0052a760
 
-// @f3 0x00524510 (community match, verified in this file)
+// @f3 0x00524510
 namespace f3m_00524510 {
 void __cdecl FUN_006195d0(unsigned int);void __cdecl FUN_00524510(unsigned int value,unsigned int unused2,unsigned int unused3,unsigned int unused4,unsigned int unused5,unsigned int unused6,unsigned int unused7,unsigned int unused8){FUN_006195d0(value);}
 }   // namespace f3m_00524510
 
-// @f3 0x00530350 (community match, verified in this file)
+// @f3 0x00530350
 namespace f3m_00530350 {
 // pdb: Script::RadioShutOffFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 void __cdecl FUN_006c0d10(unsigned int);bool __cdecl FUN_00530350(){FUN_006c0d10(0);return true;}
 }   // namespace f3m_00530350
 
-// @f3 0x00523b80 (community match, verified in this file)
+// @f3 0x00523b80
 namespace f3m_00523b80 {
 struct State523b80 {
  int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14;
@@ -3497,7 +3496,7 @@ bool __cdecl FUN_00523b80(int a,int b,int c,int d,State523b80* state,int f,doubl
 }
 }   // namespace f3m_00523b80
 
-// @f3 0x00522a90 (community match, verified in this file)
+// @f3 0x00522a90
 namespace f3m_00522a90 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int, signed char*);
 extern bool __cdecl Script_GetAngleConditionFunction(int,int,int,int);
@@ -3505,7 +3504,7 @@ extern bool __cdecl Script_GetAngleConditionFunction(int,int,int,int);
 bool Script_GetAngleFunction(int a,int b,int c,int d,int e,int f,int g,int h){ signed char value; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return Script_GetAngleConditionFunction(c,value,0,g); }
 }   // namespace f3m_00522a90
 
-// @f3 0x00523bb0 (community match, verified in this file)
+// @f3 0x00523bb0
 namespace f3m_00523bb0 {
 struct Value523bb0 { int unk00; float unk04; };
 struct Context523bb0 { int unk00; int unk04; int unk08; int unk0C; Value523bb0* unk10; };
@@ -3518,7 +3517,7 @@ bool __cdecl FUN_00523bb0(int a,int b,int c,int d,int e,Context523bb0* context,d
 }
 }   // namespace f3m_00523bb0
 
-// @f3 0x00529450 (community match, verified in this file)
+// @f3 0x00529450
 namespace f3m_00529450 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 extern void __cdecl Script_GetPCExpelledConditionFunction(int,int,int,int);
@@ -3526,7 +3525,7 @@ extern void __cdecl Script_GetPCExpelledConditionFunction(int,int,int,int);
 bool Script_GetPCExpelledFunction(int a,int b,int c,int d,int e,int f,int g,int h){ int value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; Script_GetPCExpelledConditionFunction(c,value,0,g); return true; }
 }   // namespace f3m_00529450
 
-// @f3 0x00528d00 (community match, verified in this file)
+// @f3 0x00528d00
 namespace f3m_00528d00 {
 namespace match528d00 {
 bool Script_GetDayOfWeekConditionFunction(int,int,int,void*);
@@ -3535,7 +3534,7 @@ bool Script_GetDayOfWeekFunction(void* a,void* b,void* c,void* d,void* e,void* f
 }
 }   // namespace f3m_00528d00
 
-// @f3 0x00524950 (community match, verified in this file)
+// @f3 0x00524950
 namespace f3m_00524950 {
 namespace Script4950 {
 extern bool __cdecl FUN_00517950(unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned*);
@@ -3545,7 +3544,7 @@ bool Script_GetItemCount(unsigned a, unsigned b, unsigned c, unsigned d, unsigne
 }
 }   // namespace f3m_00524950
 
-// @f3 0x0052e540 (community match, verified in this file)
+// @f3 0x0052e540
 struct Setting52e540 {
  int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; float unk24;
 };
@@ -3558,7 +3557,7 @@ bool __cdecl Script_ExitGame() {
  FUN_00619660(); FUN_00679960(); return true;
 }
 
-// @f3 0x0052a2f0 (community match, verified in this file)
+// @f3 0x0052a2f0
 namespace f3m_0052a2f0 {
 
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
@@ -3570,7 +3569,7 @@ bool FUN_0052a2f0(int a,int b,int c,int d,int e,int f,int g,int h){if(DAT_0107a1
 
 }   // namespace f3m_0052a2f0
 
-// @f3 0x0052e1e0 (community match, verified in this file)
+// @f3 0x0052e1e0
 namespace f3m_0052e1e0 {
 struct Reference1447 { void FUN_004ed1e0(unsigned int); };
 // pdb: Script::RemoveMerchantContainer | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -3582,7 +3581,7 @@ bool __cdecl FUN_0052e1e0(unsigned int unused1,unsigned int unused2,Reference144
 }
 }   // namespace f3m_0052e1e0
 
-// @f3 0x0052e530 (community match, verified in this file)
+// @f3 0x0052e530
 namespace Command1448 {
     struct Player { void PlayerCharacter_DebugResetAllTerminals(); };
     extern Player* DAT_0107a104;
@@ -3595,7 +3594,7 @@ bool __cdecl FUN_0052e530()
     return true;
 }
 
-// @f3 0x0052fd00 (community match, verified in this file)
+// @f3 0x0052fd00
 extern bool DAT_010904e5;
 namespace f3m_0052fd00 {
 void __cdecl FUN_00619660();
@@ -3607,7 +3606,7 @@ bool __cdecl FUN_0052fd00()
 }
 }   // namespace f3m_0052fd00
 
-// @f3 0x00522380 (community match, verified in this file)
+// @f3 0x00522380
 namespace f3m_00522380 {
 class NiD3DShaderProgram {
 public:
@@ -3685,7 +3684,7 @@ bool __cdecl FUN_00522380(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 }   // namespace f3m_00522380
 
-// @f3 0x00531170 (community match, verified in this file)
+// @f3 0x00531170
 namespace f3m_00531170 {
 struct Target1453
 {
@@ -3702,14 +3701,14 @@ bool __cdecl FUN_00531170()
 }
 }   // namespace f3m_00531170
 
-// @f3 0x00525160 (community match, verified in this file)
+// @f3 0x00525160
 namespace f3m_00525160 {
 extern int __cdecl Script_GetAlarmedConditionFunction(int,int,int,int);
 // pdb: Script::GetAlarmed | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 int Script_GetAlarmed(int a,int b,int c,int d,int e,int f,int g){return Script_GetAlarmedConditionFunction(c,0,0,g);}
 }   // namespace f3m_00525160
 
-// @f3 0x00527e30 (community match, verified in this file)
+// @f3 0x00527e30
 namespace f3m_00527e30 {
 extern int Script_IsWaitingConditionFunction(int, int, int, int);
 // pdb: Script::IsWaitingFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -3719,7 +3718,7 @@ unsigned char __cdecl Script_IsWaitingFunction(int a1, int a2, int a3, int a4, i
 }
 }   // namespace f3m_00527e30
 
-// @f3 0x00526640 (community match, verified in this file)
+// @f3 0x00526640
 namespace f3m_00526640 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 struct Manager526640 { void FUN_00775c00(int,int,int); };
@@ -3735,7 +3734,7 @@ bool __cdecl FUN_00526640(int a,int b,int c,int d,int e,int f,int g,int h) {
 
 }   // namespace f3m_00526640
 
-// @f3 0x0052bae0 (community match, verified in this file)
+// @f3 0x0052bae0
 extern bool DAT_00f4cf80;
 extern bool DAT_0106fd54;
 namespace f3m_0052bae0 {
@@ -3748,7 +3747,7 @@ bool __cdecl FUN_0052bae0()
 }
 }   // namespace f3m_0052bae0
 
-// @f3 0x0052c2b0 (community match, verified in this file)
+// @f3 0x0052c2b0
 extern bool DAT_0116f20e;
 namespace f3m_0052c2b0 {
 void __cdecl FUN_00b2f5e0();
@@ -3761,7 +3760,7 @@ bool __cdecl FUN_0052c2b0()
 }
 }   // namespace f3m_0052c2b0
 
-// @f3 0x00523eb0 (community match, verified in this file)
+// @f3 0x00523eb0
 namespace f3m_00523eb0 {
 int __cdecl Script_GetDisabledConditionFunction(void*,int,int,double*);
 // pdb: Script::GetDisabledFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -3771,7 +3770,7 @@ int __cdecl FUN_00523eb0(int a,int b,void* object,int d,int e,int argument,doubl
 }
 }   // namespace f3m_00523eb0
 
-// @f3 0x005295a0 (community match, verified in this file)
+// @f3 0x005295a0
 namespace f3m_005295a0 {
 namespace Script95A0 {
 struct Target { void FUN_005512f0(int mask,int value); };
@@ -3781,7 +3780,7 @@ bool Script_SetPCFactionMurderFunction(unsigned a,unsigned b,unsigned c,unsigned
 }
 }   // namespace f3m_005295a0
 
-// @f3 0x0053e320 (community match, verified in this file)
+// @f3 0x0053e320
 namespace f3m_0053e320 {
 namespace Command1462 { extern void* DAT_0107a104; }
 bool __cdecl FUN_0053e240();
@@ -3794,7 +3793,7 @@ bool __cdecl FUN_0053e320()
 }
 }   // namespace f3m_0053e320
 
-// @f3 0x0052f3b0 (community match, verified in this file)
+// @f3 0x0052f3b0
 namespace f3m_0052f3b0 {
 struct Node52f3b0 {
  int unk00;
@@ -4350,7 +4349,7 @@ bool __cdecl FUN_0052f3b0(int a1,int a2,Obj52f3b0* actor,int a4,int a5,int a6,in
 
 }   // namespace f3m_0052f3b0
 
-// @f3 0x00520a00 (community match, verified in this file)
+// @f3 0x00520a00
 extern bool DAT_01067ef8;
 namespace f3m_00520a00 {
 // pdb: Script::ToggleEOFImageSpace | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(udata|objrun_open) + skyrim(objrun_open), high
@@ -4361,7 +4360,7 @@ bool __cdecl Script_ToggleEOFImageSpace()
 }
 }   // namespace f3m_00520a00
 
-// @f3 0x00522a30 (community match, verified in this file)
+// @f3 0x00522a30
 namespace f3m_00522a30 {
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,signed char*);
 bool __cdecl Script_GetStartingPosConditionFunction(void*,int,int,double*);
@@ -4373,7 +4372,7 @@ bool __cdecl Script_GetStartingPosFunction(int a,int b,void* object,int d,int e,
 }
 }   // namespace f3m_00522a30
 
-// @f3 0x0053a0e0 (community match, verified in this file)
+// @f3 0x0053a0e0
 extern void* DAT_00dd8fe4;
 namespace f3m_0053a0e0 {
 namespace match53a0e0 {
@@ -4388,7 +4387,7 @@ void Owner53a0e0::FUN_0053a0e0() {
 }
 }   // namespace f3m_0053a0e0
 
-// @f3 0x00522340 (community match, verified in this file)
+// @f3 0x00522340
 extern bool DAT_00f504b0;
 namespace f3m_00522340 {
 // pdb: Script::ToggleGrassUpdateFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -4400,7 +4399,7 @@ bool __cdecl FUN_00522340()
 }
 }   // namespace f3m_00522340
 
-// @f3 0x00522360 (community match, verified in this file)
+// @f3 0x00522360
 extern unsigned char DAT_0116efcc;
 namespace f3m_00522360 {
 // pdb: Script::ToggleShadowVolumesFunction | TESScriptFunctions.obj | fnv360_0822_retail, udata, high
@@ -4411,7 +4410,7 @@ bool __cdecl Script_ToggleShadowVolumesFunction()
 }
 }   // namespace f3m_00522360
 
-// @f3 0x0052ee90 (community match, verified in this file)
+// @f3 0x0052ee90
 namespace f3m_0052ee90 {
 int __cdecl Script_GetDestructionStageConditionFunction(void*,int,int,double*);
 // pdb: Script::GetDestructionStageFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -4420,7 +4419,7 @@ int __cdecl Script_GetDestructionStageFunction(int a,int b,void* object,int d,in
 }
 }   // namespace f3m_0052ee90
 
-// @f3 0x005305e0 (community match, verified in this file)
+// @f3 0x005305e0
 namespace Command1474
 {
 struct State
@@ -4571,7 +4570,7 @@ bool __cdecl FUN_005305e0()
     return true;
 }
 
-// @f3 0x0052a1f0 (community match, verified in this file)
+// @f3 0x0052a1f0
 namespace f3m_0052a1f0 {
 extern void __cdecl FUN_00619df0(int);
 // pdb: Script::ShowBarberMenu | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low
@@ -4579,7 +4578,7 @@ extern void __cdecl FUN_00619df0(int);
 bool FUN_0052a1f0() { if(DAT_0107a104) FUN_00619df0(2); return true; }
 }   // namespace f3m_0052a1f0
 
-// @f3 0x0052fb00 (community match, verified in this file)
+// @f3 0x0052fb00
 namespace f3m_0052fb00 {
 struct Object52fb00 {
  int unk00;
@@ -4685,7 +4684,7 @@ bool __cdecl FUN_0052fb00() {
 }
 }   // namespace f3m_0052fb00
 
-// @f3 0x00522e90 (community match, verified in this file)
+// @f3 0x00522e90
 namespace f3m_00522e90 {
 bool __cdecl Script_GetCurrentTimeConditionFunction(void*,void*,void*,double*);
 // pdb: Script::GetCurrentTimeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -4696,7 +4695,7 @@ bool __cdecl Script_GetCurrentTimeFunction(unsigned int unused1,unsigned int unu
 }
 }   // namespace f3m_00522e90
 
-// @f3 0x00528d20 (community match, verified in this file)
+// @f3 0x00528d20
 namespace f3m_00528d20 {
 bool __cdecl Script_IsPCSleepingConditionFunction(void*,void*,void*,double*);
 // pdb: Script::IsPCSleepingFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -4707,7 +4706,7 @@ bool __cdecl Script_IsPCSleepingFunction(unsigned int unused1,unsigned int unuse
 }
 }   // namespace f3m_00528d20
 
-// @f3 0x00528dc0 (community match, verified in this file)
+// @f3 0x00528dc0
 namespace f3m_00528dc0 {
 bool __cdecl Script_IsPCAMurdererConditionFunction(void*,void*,void*,double*);
 // pdb: Script::IsPCAMurdererFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -4718,7 +4717,7 @@ bool __cdecl Script_IsPCAMurdererFunction(unsigned int unused1,unsigned int unus
 }
 }   // namespace f3m_00528dc0
 
-// @f3 0x00529360 (community match, verified in this file)
+// @f3 0x00529360
 namespace Command1481
 {
 struct Player
@@ -5101,7 +5100,7 @@ bool __cdecl FUN_00529360(unsigned int unused1,unsigned int unused2,unsigned int
     return true;
 }
 
-// @f3 0x0052e3a0 (community match, verified in this file)
+// @f3 0x0052e3a0
 namespace Command1482
 {
 struct Target { void TESObjectCELL_ClearLocationMarkers(); };
@@ -5135,7 +5134,7 @@ bool __cdecl FUN_0052e3a0()
     return true;
 }
 
-// @f3 0x00531a10 (community match, verified in this file)
+// @f3 0x00531a10
 namespace f3m_00531a10 {
 struct Obj531a;typedef bool (__thiscall *Active531a)(Obj531a*);
 struct Table531a {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; Active531a unk100;};
@@ -5146,7 +5145,7 @@ extern Obj531a** DAT_0107c0a8;extern unsigned DAT_0107c0c4;extern bool __cdecl F
 bool FUN_00531a10(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;for(unsigned i=0;i<DAT_0107c0c4;++i){Obj531a* obj=DAT_0107c0a8[i];if(obj&&obj->unk00->unk100(obj))obj->FUN_0071ac50(value,0.0f);}return true;}
 }   // namespace f3m_00531a10
 
-// @f3 0x00525740 (community match, verified in this file)
+// @f3 0x00525740
 namespace f3m_00525740 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_GetInFactionConditionFunction(void*,int,int,double*);
@@ -5158,7 +5157,7 @@ bool __cdecl Script_GetInFaction(int a1,int a2,void* object,int a4,int a5,int a6
 }
 }   // namespace f3m_00525740
 
-// @f3 0x00524eb0 (community match, verified in this file)
+// @f3 0x00524eb0
 namespace f3m_00524eb0 {
 bool __cdecl Script_GetStageConditionFunction(unsigned int a1, RunResult* result, unsigned int a3, unsigned int a4);
 
@@ -5173,7 +5172,7 @@ bool Script_GetStage(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 }   // namespace f3m_00524eb0
 
-// @f3 0x00527ca0 (community match, verified in this file)
+// @f3 0x00527ca0
 namespace f3m_00527ca0 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_IsWeaponInListConditionFunction(void*,int,int,double*);
@@ -5186,7 +5185,7 @@ bool __cdecl Script_IsWeaponInListFunction(int a1,int a2,void* object,int a4,int
 
 }   // namespace f3m_00527ca0
 
-// @f3 0x0052a3b0 (community match, verified in this file)
+// @f3 0x0052a3b0
 namespace f3m_0052a3b0 {
 struct Form52A { int unk00; unsigned char type; };
 struct Reference52A { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; Form52A* base; };
@@ -5203,7 +5202,7 @@ bool __cdecl FUN_0052a3b0(void* first,void* second,Reference52A* reference) {
 }
 }   // namespace f3m_0052a3b0
 
-// @f3 0x005270b0 (community match, verified in this file)
+// @f3 0x005270b0
 namespace f3m_005270b0 {
 struct Subject5270b0 { bool FUN_00518430(int,int); };
 // pdb: Script::OnGrabFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
@@ -5214,7 +5213,7 @@ bool __cdecl FUN_005270b0(int a,int b,int c,int d,int e,Subject5270b0* subject,d
 }
 }   // namespace f3m_005270b0
 
-// @f3 0x00527a30 (community match, verified in this file)
+// @f3 0x00527a30
 namespace f3m_00527a30 {
 namespace match527a30 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*,int*,int*,int*,int*,int*,int*);
@@ -5237,7 +5236,7 @@ bool Script_GetPlayerControlsDisabledFunction(void* a,void* b,void* c,void* d,vo
 }
 }   // namespace f3m_00527a30
 
-// @f3 0x00523ef0 (community match, verified in this file)
+// @f3 0x00523ef0
 namespace f3m_00523ef0 {
 extern bool __cdecl Script_GetLockLevelConditionFunction(void*,void*,unsigned,void*);
 // pdb: Script::GetLockLevelFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -5247,7 +5246,7 @@ bool __cdecl FUN_00523ef0(void*,void*,void* third,void*,void*,void* sixth,void* 
 }
 }   // namespace f3m_00523ef0
 
-// @f3 0x0052a210 (community match, verified in this file)
+// @f3 0x0052a210
 namespace f3m_0052a210 {
 namespace Command1497 { extern void* DAT_0107a104; }
 void __cdecl FUN_00619df0(unsigned int);
@@ -5260,7 +5259,7 @@ bool __cdecl FUN_0052a210()
 }
 }   // namespace f3m_0052a210
 
-// @f3 0x00524d90 (community match, verified in this file)
+// @f3 0x00524d90
 namespace f3m_00524d90 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 extern bool __cdecl Script_GetTalkedToPCConditionFunction(unsigned,unsigned,unsigned,void*);
@@ -5272,14 +5271,14 @@ bool __cdecl Script_GetTalkedToPCParam(void* a1,void* a2,void* a3,void* a4,void*
 }
 }   // namespace f3m_00524d90
 
-// @f3 0x00523370 (community match, verified in this file)
+// @f3 0x00523370
 namespace f3m_00523370 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool __cdecl Script_GetLOSConditionFunction(int,int,int,int);
 // pdb: Script::GetLOSFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_GetLOSFunction(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return Script_GetLOSConditionFunction(c,value,0,g);}
 }   // namespace f3m_00523370
 
-// @f3 0x00521740 (community match, verified in this file)
+// @f3 0x00521740
 namespace f3m_00521740 {
 bool __cdecl Script_HasLoaded3DConditionFunction(void*,void*,void*,double*);
 // pdb: Script::HasLoaded3DFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun_open), high
@@ -5290,7 +5289,7 @@ bool __cdecl Script_HasLoaded3DFunction(unsigned int unused1,unsigned int unused
 }
 }   // namespace f3m_00521740
 
-// @f3 0x00522180 (community match, verified in this file)
+// @f3 0x00522180
 namespace f3m_00522180 {
 bool __cdecl FUN_0050f130(void*,void*,void*,double*);
 // pdb: Script::GetFatiguePercentageFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::GetStaminaPercentageFunction)
@@ -5302,7 +5301,7 @@ bool __cdecl FUN_00522180(unsigned int unused1,unsigned int unused2,void* refere
 }
 }   // namespace f3m_00522180
 
-// @f3 0x005221a0 (community match, verified in this file)
+// @f3 0x005221a0
 namespace f3m_005221a0 {
 bool __cdecl Script_GetHealthPercentageConditionFunction(void*,void*,void*,double*);
 // pdb: Script::GetHealthPercentageFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -5313,7 +5312,7 @@ bool __cdecl Script_GetHealthPercentageFunction(unsigned int unused1,unsigned in
 }
 }   // namespace f3m_005221a0
 
-// @f3 0x0052df90 (community match, verified in this file)
+// @f3 0x0052df90
 namespace f3m_0052df90 {
 struct CodexModeActor;
 struct CodexModeVtable {
@@ -5401,7 +5400,7 @@ bool __cdecl FUN_0052df90(int a,int b,CodexModeActor* actor,int d,int e,int f,in
 }
 }   // namespace f3m_0052df90
 
-// @f3 0x00522220 (community match, verified in this file)
+// @f3 0x00522220
 namespace f3m_00522220 {
 bool __cdecl Script_GetCauseofDeathConditionFunction(void*,void*,void*,double*);
 // pdb: Script::GetCauseofDeathFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -5411,7 +5410,7 @@ bool __cdecl Script_GetCauseofDeathFunction(unsigned int unused1,unsigned int un
 }
 }   // namespace f3m_00522220
 
-// @f3 0x005222a0 (community match, verified in this file)
+// @f3 0x005222a0
 namespace f3m_005222a0 {
 bool __cdecl Script_GetKillingBlowLimbConditionFunction(void*,void*,void*,double*);
 // pdb: Script::GetKillingBlowLimbFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -5421,7 +5420,7 @@ bool __cdecl Script_GetKillingBlowLimbFunction(unsigned int unused1,unsigned int
 }
 }   // namespace f3m_005222a0
 
-// @f3 0x005222c0 (community match, verified in this file)
+// @f3 0x005222c0
 namespace f3m_005222c0 {
 bool __cdecl FUN_00513000(void*,void*,void*,double*);
 // pdb: Script::HasFriendDispositionFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -5432,7 +5431,7 @@ bool __cdecl FUN_005222c0(unsigned int unused1,unsigned int unused2,void* refere
 }
 }   // namespace f3m_005222c0
 
-// @f3 0x00522eb0 (community match, verified in this file)
+// @f3 0x00522eb0
 namespace f3m_00522eb0 {
 bool __cdecl Script_GetSecondsPassedConditionFunction(void*,void*,void*,double*);
 // pdb: Script::GetSecondsPassedFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -5442,7 +5441,7 @@ bool __cdecl Script_GetSecondsPassedFunction(unsigned int unused1,unsigned int u
 }
 }   // namespace f3m_00522eb0
 
-// @f3 0x00523270 (community match, verified in this file)
+// @f3 0x00523270
 namespace f3m_00523270 {
 bool __cdecl Script_GetScaleConditionFunction(void*,void*,void*,double*);
 // pdb: Script::GetScaleFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -5452,7 +5451,7 @@ bool __cdecl Script_GetScaleFunction(unsigned int unused1,unsigned int unused2,v
 }
 }   // namespace f3m_00523270
 
-// @f3 0x00525340 (community match, verified in this file)
+// @f3 0x00525340
 namespace f3m_00525340 {
 struct ParamInfo;
 struct Script;
@@ -5476,7 +5475,7 @@ bool __cdecl FUN_00525340(ParamInfo* a1, void* a2, TESObjectREFR* a3,
 }
 }   // namespace f3m_00525340
 
-// @f3 0x00530380 (community match, verified in this file)
+// @f3 0x00530380
 namespace f3m_00530380 {
 namespace match530380 {
 bool Script_GetActorsInHighConditionFunction(void*,int,int,void*);
@@ -5485,7 +5484,7 @@ bool Script_GetActorsInHighFunction(void* a,void* b,void* c,void* d,void* e,void
 }
 }   // namespace f3m_00530380
 
-// @f3 0x00529020 (community match, verified in this file)
+// @f3 0x00529020
 #include <intrin.h>
 extern char DAT_00f47aa8[];
 extern char DAT_00f47ac4[];
@@ -5516,7 +5515,7 @@ unsigned char __cdecl FUN_00529020(int a1,int a2,int a3,int a4,int a5,int a6,dou
 }
 }   // namespace f3m_00529020
 
-// @f3 0x0052fca0 (community match, verified in this file)
+// @f3 0x0052fca0
 namespace f3m_0052fca0 {
 namespace match52fca0 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
@@ -5530,7 +5529,7 @@ bool Script_GetVATSFrontAreaFreeFunction(void* a,void* b,void* c,void* d,void* e
 }
 }   // namespace f3m_0052fca0
 
-// @f3 0x005266a0 (community match, verified in this file)
+// @f3 0x005266a0
 namespace match5266a0 {
 extern void* DAT_00f47ac4;extern void* DAT_00f47aa8;
 struct Object5266a0 {void FUN_006f6f90(bool);};
@@ -5545,7 +5544,7 @@ bool Script_SetAlertFunction(void* a,void* b,void* c,void* d,void* e,void* f,voi
 }
 }
 
-// @f3 0x00520880 (community match, verified in this file)
+// @f3 0x00520880
 namespace f3m_00520880 {
 struct Result5208 {void FUN_00697360();};extern Result5208* __stdcall Interface_GetPipboy(int,float,float,int);extern const float DAT_00e08dc8;extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*,float*);
 // pdb: Script::MovePipboyKnobFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
@@ -5553,7 +5552,7 @@ struct Result5208 {void FUN_00697360();};extern Result5208* __stdcall Interface_
 bool FUN_00520880(int a,int b,int c,int d,int e,int f,int g,int h){int index;float value;if(!FUN_00517950(a,b,h,c,d,e,f,&index,&value))return false;Interface_GetPipboy(index,value,DAT_00e08dc8,1)->FUN_00697360();return true;}
 }   // namespace f3m_00520880
 
-// @f3 0x0052c650 (community match, verified in this file)
+// @f3 0x0052c650
 namespace f3m_0052c650 {
 namespace ScriptC650 {
 extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned*);
@@ -5563,7 +5562,7 @@ bool Script_IsPlayerActionActiveFunction(unsigned a,unsigned b,unsigned c,unsign
 }
 }   // namespace f3m_0052c650
 
-// @f3 0x005249b0 (community match, verified in this file)
+// @f3 0x005249b0
 namespace f3m_005249b0 {
 namespace Script49B0 {
 struct State { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; bool enabled; }; extern State* DAT_0107a104;
@@ -5574,7 +5573,7 @@ bool FUN_005249b0(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigne
 }
 }   // namespace f3m_005249b0
 
-// @f3 0x00536aa0 (community match, verified in this file)
+// @f3 0x00536aa0
 extern int DAT_0106cd30;
 extern void* DAT_0107a79c;
 namespace f3m_00536aa0 {
@@ -5678,7 +5677,7 @@ bool __cdecl FUN_00536aa0(int a1,int a2,Obj536aa0* object,int a4,int a5,int a6,i
 }
 }   // namespace f3m_00536aa0
 
-// @f3 0x0052d490 (community match, verified in this file)
+// @f3 0x0052d490
 namespace f3m_0052d490 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern void __cdecl FUN_00619dd0(int,int,int);
 // pdb: Script::ShowLockpickMenuDebug | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -5686,7 +5685,7 @@ extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern void _
 bool FUN_0052d490(int a,int b,int c,int d,int e,int f,int g,int h){int value=3;FUN_00517950(a,b,h,c,d,e,f,&value);FUN_00619dd0(0,value-1,1);return true;}
 }   // namespace f3m_0052d490
 
-// @f3 0x00529960 (community match, verified in this file)
+// @f3 0x00529960
 #include <intrin.h>
 extern char DAT_00f47ac4[];
 extern char DAT_00f47aa8[];
@@ -5984,7 +5983,7 @@ unsigned char __cdecl Script_GetCombatTargetFunction(int a1,int a2,int a3,int a4
 }
 }   // namespace f3m_00529960
 
-// @f3 0x0052c770 (community match, verified in this file)
+// @f3 0x0052c770
 namespace f3m_0052c770 {
 struct CodexTargetActor;
 struct CodexTargetVtable {
@@ -6293,21 +6292,21 @@ bool __cdecl FUN_0052c770(int a,int b,CodexTargetActor* actor,int d,int e,int f,
 }
 }   // namespace f3m_0052c770
 
-// @f3 0x00527e10 (community match, verified in this file)
+// @f3 0x00527e10
 namespace f3m_00527e10 {
 extern bool __cdecl Script_GetCurrentAIPackageConditionFunction(void*,int,int,int);
 // pdb: Script::GetCurrentAIPackageFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_GetCurrentAIPackageFunction(int a,int b,void* c,int d,int e,int f,int g){if(c)return Script_GetCurrentAIPackageConditionFunction(c,0,0,g);return true;}
 }   // namespace f3m_00527e10
 
-// @f3 0x0052e8f0 (community match, verified in this file)
+// @f3 0x0052e8f0
 namespace f3m_0052e8f0 {
 extern bool __cdecl Script_GetPlayerTeammateCountConditionFunction(int,int,int,int);
 // pdb: Script::GetPlayerTeammateCountFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_GetPlayerTeammateCountFunction(int a,int b,int c,int d,int e,int f,int g){return Script_GetPlayerTeammateCountConditionFunction(c,0,0,g);}
 }   // namespace f3m_0052e8f0
 
-// @f3 0x00526f30 (community match, verified in this file)
+// @f3 0x00526f30
 namespace f3m_00526f30 {
 struct CodexCommandOwner { bool FUN_00518430(unsigned,int); };
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,CodexCommandOwner*,unsigned*);
@@ -6321,7 +6320,7 @@ bool __cdecl FUN_00526f30(int a,int b,void* actor,int d,int e,CodexCommandOwner*
 }
 }   // namespace f3m_00526f30
 
-// @f3 0x005258c0 (community match, verified in this file)
+// @f3 0x005258c0
 namespace f3m_005258c0 {
 bool __cdecl Script_GetInFactionConditionFunction(FUN_0052f920_Obj* actor, RunResult* form, int unused, double* out);
 
@@ -6338,7 +6337,7 @@ bool __cdecl Script_GetPCInFaction(unsigned int paramInfo, unsigned int scriptDa
 }
 }   // namespace f3m_005258c0
 
-// @f3 0x0052ae70 (community match, verified in this file)
+// @f3 0x0052ae70
 namespace f3m_0052ae70 {
 namespace match52ae70 {
 bool Script_IsTimePassingConditionFunction(void*,int,int,void*);
@@ -6347,7 +6346,7 @@ bool Script_IsTimePassingFunction(void* a,void* b,void* c,void* d,void* e,void* 
 }
 }   // namespace f3m_0052ae70
 
-// @f3 0x005261f0 (community match, verified in this file)
+// @f3 0x005261f0
 namespace f3m_005261f0 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 extern bool __cdecl Script_GetDeadCountConditionFunction(void*,unsigned,unsigned,void*);
@@ -6359,7 +6358,7 @@ bool __cdecl Script_GetDeadCount(void* a1,void* a2,void* a3,void* a4,void* a5,vo
 }
 }   // namespace f3m_005261f0
 
-// @f3 0x0052dad0 (community match, verified in this file)
+// @f3 0x0052dad0
 namespace f3m_0052dad0 {
 namespace match52dad0 {
 bool FUN_00515720(void*,int,int,void*);
@@ -6369,7 +6368,7 @@ bool FUN_0052dad0(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {retu
 }
 }   // namespace f3m_0052dad0
 
-// @f3 0x00528f20 (community match, verified in this file)
+// @f3 0x00528f20
 namespace f3m_00528f20 {
 struct Reference528F { void** table; };
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Reference528F**,int*);
@@ -6385,7 +6384,7 @@ bool __cdecl FUN_00528f20(void* a,void* b,void* c,void* d,void* e,void* f,double
 }
 }   // namespace f3m_00528f20
 
-// @f3 0x0052adf0 (community match, verified in this file)
+// @f3 0x0052adf0
 namespace f3m_0052adf0 {
 namespace match52adf0 {
 bool FUN_00512aa0(void*,int,int,void*);
@@ -6395,7 +6394,7 @@ bool FUN_0052adf0(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {retu
 }
 }   // namespace f3m_0052adf0
 
-// @f3 0x005275f0 (community match, verified in this file)
+// @f3 0x005275f0
 namespace f3m_005275f0 {
 struct CodexCategoryOwner { bool FUN_00518430(unsigned,int); };
 // pdb: Script::OnLoadFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun + skyrim(objrun), high
@@ -6406,14 +6405,14 @@ bool __cdecl Script_OnLoadFunction(int a,int b,void* object,int d,int e,CodexCat
 }
 }   // namespace f3m_005275f0
 
-// @f3 0x0052e440 (community match, verified in this file)
+// @f3 0x0052e440
 namespace f3m_0052e440 {
 extern bool __cdecl Script_GetDialogueEmotionValueConditionFunction(int,int,int,void*);
 // pdb: Script::GetDialogueEmotionValueFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetDialogueEmotionValueFunction(int a,int b,int c,int d,int e,int f,void* out) { return Script_GetDialogueEmotionValueConditionFunction(c,0,0,out); }
 }   // namespace f3m_0052e440
 
-// @f3 0x005251e0 (community match, verified in this file)
+// @f3 0x005251e0
 namespace f3m_005251e0 {
 extern "C" void __cdecl Script_GetIsSnowingConditionFunction(void*, int, int, void*);
 
@@ -6424,7 +6423,7 @@ void __cdecl Script_GetIsSnowing(void* a0, void* a1, void* a2, void* a3, void* a
 }
 }   // namespace f3m_005251e0
 
-// @f3 0x005302a0 (community match, verified in this file)
+// @f3 0x005302a0
 #include <math.h>
 namespace f3m_005302a0 {
 namespace match5302a0 {
@@ -6439,7 +6438,7 @@ bool Script_AbsFunction(void* a,void* b,void* c,void* d,void* e,void* f,double* 
 }
 }   // namespace f3m_005302a0
 
-// @f3 0x00534920 (community match, verified in this file)
+// @f3 0x00534920
 namespace f3m_00534920 {
 struct Data5349 {float unk00,unk04,unk08,unk0C,unk10,unk14,unk18,unk1C;};struct Branch5349 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; Data5349* unk6C;};struct Step5349 {int unk00;Branch5349* unk04;};struct Root5349 {int unk00,unk04;Step5349* unk08;Data5349* Data(){return unk08->unk04->unk6C;}};extern Root5349* DAT_0116ef9c;extern float DAT_01068000,DAT_0116ef80,DAT_0116ef78,DAT_0116ef7c;
 extern char DAT_00dd81b4[],DAT_00dd81ac[],DAT_00dd8184[],DAT_00dd815c[],DAT_00dd8154[],DAT_00dd812c[],DAT_00dd8124[],DAT_00dd80f8[],DAT_00dd80d0[],DAT_00dd80a8[];extern void __cdecl FUN_006195d0(const char*,...);
@@ -6448,7 +6447,7 @@ extern char DAT_00dd81b4[],DAT_00dd81ac[],DAT_00dd8184[],DAT_00dd815c[],DAT_00dd
 bool FUN_00534920(){Root5349* root=DAT_0116ef9c;FUN_006195d0(DAT_00dd81b4);FUN_006195d0(DAT_00dd81ac);FUN_006195d0(DAT_00dd8184,root->Data()->unk04);FUN_006195d0(DAT_00dd815c,root->Data()->unk1C,root->Data()->unk18);FUN_006195d0(DAT_00dd8154);FUN_006195d0(DAT_00dd812c,DAT_0116ef80,DAT_01068000);FUN_006195d0(DAT_00dd8124);FUN_006195d0(DAT_00dd80f8,root->Data()->unk00,root->Data()->unk0C);FUN_006195d0(DAT_00dd80d0,DAT_0116ef7c,DAT_0116ef78);FUN_006195d0(DAT_00dd80a8,root->Data()->unk14,root->Data()->unk10);return true;}
 }   // namespace f3m_00534920
 
-// @f3 0x0052a560 (community match, verified in this file)
+// @f3 0x0052a560
 namespace f3m_0052a560 {
 struct CodexPairActor;
 struct CodexPairVtable {
@@ -6687,7 +6686,7 @@ bool __cdecl FUN_0052a560(int a,int b,CodexPairActor* actor,int d,int e,int f,in
 }
 }   // namespace f3m_0052a560
 
-// @f3 0x00523290 (community match, verified in this file)
+// @f3 0x00523290
 namespace f3m_00523290 {
 class Obj523290 {
 public:
@@ -6755,7 +6754,7 @@ void __cdecl FUN_00523290(Obj523290* obj, float value) {
 }
 }   // namespace f3m_00523290
 
-// @f3 0x0052ef10 (community match, verified in this file)
+// @f3 0x0052ef10
 namespace f3m_0052ef10 {
 namespace match52ef10 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
@@ -6769,7 +6768,7 @@ bool Script_GetIsUsedItemEquipTypeFunction(void* a,void* b,void* c,void* d,void*
 }
 }   // namespace f3m_0052ef10
 
-// @f3 0x005281e0 (community match, verified in this file)
+// @f3 0x005281e0
 namespace f3m_005281e0 {
 namespace Script81E0 {
 extern bool __cdecl Script_IsTalkingConditionFunction(void*,int,int,double*);
@@ -6778,7 +6777,7 @@ bool Script_IsTalkingFunction(unsigned a,unsigned b,void* actor,unsigned d,unsig
 }
 }   // namespace f3m_005281e0
 
-// @f3 0x00525180 (community match, verified in this file)
+// @f3 0x00525180
 namespace f3m_00525180 {
 namespace match525180 {
 bool Script_GetIsPleasantConditionFunction(void*,int,int,void*);
@@ -6787,7 +6786,7 @@ bool Script_GetIsPleasant(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 }
 }   // namespace f3m_00525180
 
-// @f3 0x0052c7e0 (community match, verified in this file)
+// @f3 0x0052c7e0
 namespace f3m_0052c7e0 {
 namespace f3m_0052c7e0 {
 class TESObjectREFR;
@@ -6813,7 +6812,7 @@ bool __cdecl Script_HasPerkFunction(ParamInfo* paramInfo, void* scriptData, TESO
 }
 }   // namespace f3m_0052c7e0
 
-// @f3 0x00525000 (community match, verified in this file)
+// @f3 0x00525000
 namespace f3m_00525000 {
 struct Ref5250 { void FUN_0055c690(int); };
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Ref5250**);
@@ -6827,7 +6826,7 @@ bool __cdecl FUN_00525000(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 }
 }   // namespace f3m_00525000
 
-// @f3 0x0053e5d0 (community match, verified in this file)
+// @f3 0x0053e5d0
 extern const char DAT_0116d880[];
 extern const char DAT_00dd95e0[];
 extern const char* DAT_00f6dd8c;
@@ -6866,14 +6865,14 @@ bool __cdecl FUN_0053e5d0()
 }
 }   // namespace f3m_0053e5d0
 
-// @f3 0x00528570 (community match, verified in this file)
+// @f3 0x00528570
 namespace f3m_00528570 {
 extern bool __cdecl Script_CanHaveFlamesConditionFunction(int,int,int,void*);
 // pdb: Script::CanHaveFlamesFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_CanHaveFlamesFunction(int a,int b,int c,int d,int e,int f,void* out) { if(c) return Script_CanHaveFlamesConditionFunction(c,0,0,out); return true; }
 }   // namespace f3m_00528570
 
-// @f3 0x0052c940 (community match, verified in this file)
+// @f3 0x0052c940
 namespace f3m_0052c940 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
 struct Player52c940 { void** table; };
@@ -6888,7 +6887,7 @@ bool __cdecl FUN_0052c940(int a,int b,int c,int d,int e,int f,int g,int h) {
 }
 }   // namespace f3m_0052c940
 
-// @f3 0x005207e0 (community match, verified in this file)
+// @f3 0x005207e0
 namespace f3m_005207e0 {
 struct CodexFloatSettings { void FUN_00696f90(float,float,float); };
 CodexFloatSettings* __cdecl FUN_00619e70();
@@ -6906,7 +6905,7 @@ bool __cdecl FUN_005207e0(int a,int b,int c,int d,int e,int f,int unused,int h) 
 }
 }   // namespace f3m_005207e0
 
-// @f3 0x00528280 (community match, verified in this file)
+// @f3 0x00528280
 namespace f3m_00528280 {
 struct ParamInfo;
 struct Script;
@@ -6923,7 +6922,7 @@ bool __cdecl Script_IsInMyOwnedCellFunction(ParamInfo* paramInfo, void* scriptDa
 }
 }   // namespace f3m_00528280
 
-// @f3 0x0052f660 (community match, verified in this file)
+// @f3 0x0052f660
 namespace f3m_0052f660 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
 extern bool __cdecl FUN_00513b90(int,void*,int,void*);
@@ -6935,7 +6934,7 @@ bool __cdecl Script_GetConcussedFunction(int a,int b,int c,int d,int e,int f,voi
 }
 }   // namespace f3m_0052f660
 
-// @f3 0x00524d10 (community match, verified in this file)
+// @f3 0x00524d10
 namespace f3m_00524d10 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 extern bool __cdecl Script_IsCurrentFurnitureObjConditionFunction(void*,void*,int,double*);
@@ -6947,7 +6946,7 @@ bool __cdecl Script_IsCurrentFurnitureObj(void* a,void* b,void* reference,void* 
 }
 }   // namespace f3m_00524d10
 
-// @f3 0x005301a0 (community match, verified in this file)
+// @f3 0x005301a0
 #include <math.h>
 namespace f3m_005301a0 {
 namespace Script01A0 {
@@ -6957,7 +6956,7 @@ bool Script_SqrtFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,
 }
 }   // namespace f3m_005301a0
 
-// @f3 0x005250a0 (community match, verified in this file)
+// @f3 0x005250a0
 namespace f3m_005250a0 {
 struct Target5250 {void FUN_0055c6b0(bool);};extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,Target5250**);
 // pdb: Script::CompleteQuestFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
@@ -6965,7 +6964,7 @@ struct Target5250 {void FUN_0055c6b0(bool);};extern bool __cdecl FUN_00517950(in
 bool FUN_005250a0(int a,int b,int c,int d,int e,int f,int g,int h){Target5250* target=0;if(!FUN_00517950(a,b,h,c,d,e,f,&target))return false;if(target)target->FUN_0055c6b0(true);return true;}
 }   // namespace f3m_005250a0
 
-// @f3 0x0053a140 (community match, verified in this file)
+// @f3 0x0053a140
 extern void* DAT_00dd900c[];
 namespace f3m_0053a140 {
 extern void (__stdcall* DAT_00dd9014)(void*);
@@ -6987,7 +6986,7 @@ void CodexBufferClearC::FUN_0053a140() {
 }
 }   // namespace f3m_0053a140
 
-// @f3 0x0052fc40 (community match, verified in this file)
+// @f3 0x0052fc40
 namespace f3m_0052fc40 {
 namespace ScriptFC40 {
 extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned*);
@@ -6997,7 +6996,7 @@ bool Script_GetVATSBackAreaFreeFunction(unsigned a,unsigned b,unsigned c,unsigne
 }
 }   // namespace f3m_0052fc40
 
-// @f3 0x005221c0 (community match, verified in this file)
+// @f3 0x005221c0
 namespace f3m_005221c0 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_GetBaseActorValueConditionFunction(void*,int,int,double*);
@@ -7010,7 +7009,7 @@ bool __cdecl Script_GetBaseActorValueFunction(int a1,int a2,void* object,int a4,
 
 }   // namespace f3m_005221c0
 
-// @f3 0x0053a200 (community match, verified in this file)
+// @f3 0x0053a200
 extern int DAT_00dd8fd0;
 namespace f3m_0053a200 {
 extern void (__stdcall *DAT_00dd8fd8)(void*);
@@ -7025,7 +7024,7 @@ Owner53a200* Owner53a200::FUN_0053a200(unsigned flags) {
 }
 }   // namespace f3m_0053a200
 
-// @f3 0x00527770 (community match, verified in this file)
+// @f3 0x00527770
 namespace f3m_00527770 {
 // 0x00527770 - script command handler (__cdecl, 116 bytes).
 // Reads one integer from the script arguments and turns it into a boolean
@@ -7063,7 +7062,7 @@ bool __cdecl FUN_00527770(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 }   // namespace f3m_00527770
 
-// @f3 0x0052d440 (community match, verified in this file)
+// @f3 0x0052d440
 namespace f3m_0052d440 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 extern void __cdecl FUN_00619dd0(int,int,int);
@@ -7076,7 +7075,7 @@ bool __cdecl Script_ShowLockpickMenu(int a,int b,int c,int d,int e,int f,int g,i
 }
 }   // namespace f3m_0052d440
 
-// @f3 0x00524890 (community match, verified in this file)
+// @f3 0x00524890
 namespace f3m_00524890 {
 
 extern bool __cdecl Script_SameRaceConditionFunction(void*,void*,int,double*);
@@ -7088,14 +7087,14 @@ bool __cdecl Script_SameRaceAsPC(void* a,void* b,void* reference,void* d,void* e
 
 }   // namespace f3m_00524890
 
-// @f3 0x0053a0b0 (community match, verified in this file)
+// @f3 0x0053a0b0
 namespace f3m_0053a0b0 {
 extern int DAT_00dd8fd0;extern void (__stdcall *DAT_00dd8fd8)(void*);struct Buffer53a0 {int* unk00;void* unk04;int unk08,unk0C;void FUN_0053a0b0();};
 // pdb: Script::IsUnlockedDoorFunction | TESScriptFunctions.obj | tesv_win, objopen_prop, low
 void Buffer53a0::FUN_0053a0b0(){unk00=&DAT_00dd8fd0;if(unk04){DAT_00dd8fd8(unk04);unk04=0;unk0C=0;unk08=0;}}
 }   // namespace f3m_0053a0b0
 
-// @f3 0x00520600 (community match, verified in this file)
+// @f3 0x00520600
 namespace f3m_00520600 {
 // FUN_00520600 - script command handler (0x00520600, 149 bytes)
 
@@ -7169,14 +7168,14 @@ bool __cdecl FUN_00520600(ParamInfo* paramInfo, void* scriptData, ScriptTarget* 
 }
 }   // namespace f3m_00520600
 
-// @f3 0x00527d40 (community match, verified in this file)
+// @f3 0x00527d40
 namespace f3m_00527d40 {
 extern bool __cdecl Script_IsLeftUpConditionFunction(int,int,int,void*);
 // pdb: Script::IsLeftUpFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_IsLeftUpFunction(int a,int b,int c,int d,int e,int f,void* out) { if(c) return Script_IsLeftUpConditionFunction(c,0,0,out); return true; }
 }   // namespace f3m_00527d40
 
-// @f3 0x0052b4b0 (community match, verified in this file)
+// @f3 0x0052b4b0
 extern float DAT_00db38b8;
 extern char DAT_00dd6e44[]; extern char DAT_00dd6e14[];
 namespace f3m_0052b4b0 {
@@ -7198,7 +7197,7 @@ bool __cdecl Script_StopMagicShader(void* a,void* b,Reference52B4* reference,voi
 
 }   // namespace f3m_0052b4b0
 
-// @f3 0x0052a490 (community match, verified in this file)
+// @f3 0x0052a490
 namespace f3m_0052a490 {
 struct ParamInfo;
 struct Script;
@@ -7214,7 +7213,7 @@ bool __cdecl Script_HasBeenEatenFunction(ParamInfo* paramInfo, void* scriptData,
 }
 }   // namespace f3m_0052a490
 
-// @f3 0x005273b0 (community match, verified in this file)
+// @f3 0x005273b0
 namespace f3m_005273b0 {
 struct CodexEvent73B { bool FUN_00518430(unsigned,unsigned); };
 // pdb: Script::OnCombatEndFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun_sim, low
@@ -7226,7 +7225,7 @@ bool __cdecl FUN_005273b0(void*,void*,void* context,void*,void*,CodexEvent73B* e
 }
 }   // namespace f3m_005273b0
 
-// @f3 0x005232c0 (community match, verified in this file)
+// @f3 0x005232c0
 extern float DAT_00dbcbd0,DAT_00dbe1e0;
 namespace f3m_005232c0 {
 struct Obj5232c0;
@@ -7302,14 +7301,14 @@ bool __cdecl FUN_005232c0(int a1,int a2,Obj5232c0* object,int a4,int a5,int a6,i
 
 }   // namespace f3m_005232c0
 
-// @f3 0x0052aa20 (community match, verified in this file)
+// @f3 0x0052aa20
 namespace f3m_0052aa20 {
 extern bool __cdecl Script_GetOffersServiceConditionFunction(void*,int,int,double*);
 // pdb: Script::GetOffersServiceNowFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetOffersServiceNowFunction(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset) { return Script_GetOffersServiceConditionFunction(reference,0,0,result); }
 }   // namespace f3m_0052aa20
 
-// @f3 0x00539fa0 (community match, verified in this file)
+// @f3 0x00539fa0
 #include <string.h>
 namespace f3m_00539fa0 {
 namespace match539fa0 {
@@ -7327,7 +7326,7 @@ bool Owner539fa0::FUN_00539fa0(const char* source) {
 }
 }   // namespace f3m_00539fa0
 
-// @f3 0x0052e150 (community match, verified in this file)
+// @f3 0x0052e150
 namespace f3m_0052e150 {
 namespace ScriptE150 {
 extern bool __cdecl FUN_00513280(void*,int,int,double*);
@@ -7337,7 +7336,7 @@ bool FUN_0052e150(unsigned a,unsigned b,void* actor,unsigned d,unsigned e,unsign
 }
 }   // namespace f3m_0052e150
 
-// @f3 0x0052f990 (community match, verified in this file)
+// @f3 0x0052f990
 namespace f3m_0052f990 {
 struct Child52f9 {void FUN_00be9c50(float,float,int,int,int,int,bool);};struct Manager52f9 {Child52f9* FUN_006e4eb0();};extern Manager52f9* DAT_0107a0d4;extern const double DAT_00db8c48;extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*,float*,float*);
 // pdb: Script::SetRumbleFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::SetNoActivationSound)
@@ -7345,7 +7344,7 @@ struct Child52f9 {void FUN_00be9c50(float,float,int,int,int,int,bool);};struct M
 bool FUN_0052f990(int a,int b,int c,int d,int e,int f,int g,int h){float first=0.0f,second=0.0f,third=0.0f;if(!FUN_00517950(a,b,h,c,d,e,f,&first,&second,&third))return false;Child52f9* child=DAT_0107a0d4->FUN_006e4eb0();if(child)child->FUN_00be9c50(first,second,(int)(third*DAT_00db8c48),0,0,0,true);return true;}
 }   // namespace f3m_0052f990
 
-// @f3 0x0052c0b0 (community match, verified in this file)
+// @f3 0x0052c0b0
 namespace f3m_0052c0b0 {
 namespace UpdateC0B0 {
 struct State { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int pending; }; extern State* DAT_01076bb8; extern bool DAT_0117627c;
@@ -7356,7 +7355,7 @@ bool FUN_0052c0b0() { DAT_0117627c=true; if(DAT_01076bb8) DAT_01076bb8->pending=
 }
 }   // namespace f3m_0052c0b0
 
-// @f3 0x0052e460 (community match, verified in this file)
+// @f3 0x0052e460
 namespace f3m_0052e460 {
 bool __cdecl Script_IsWaterObjectConditionFunction(void* a1, int a2, int a3, double* a4);
 
@@ -7367,7 +7366,7 @@ bool __cdecl Script_IsWaterObjectFunction(void* a1, void* a2, void* a3, void* a4
 }
 }   // namespace f3m_0052e460
 
-// @f3 0x0052a430 (community match, verified in this file)
+// @f3 0x0052a430
 namespace f3m_0052a430 {
 namespace match52a430 {
 bool FUN_00512350(void*,int,int,void*);
@@ -7377,7 +7376,7 @@ bool FUN_0052a430(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {retu
 }
 }   // namespace f3m_0052a430
 
-// @f3 0x00523b50 (community match, verified in this file)
+// @f3 0x00523b50
 namespace f3m_00523b50 {
 struct Data523B { unsigned char unk00; bool active; };
 struct Event523B { int unk00; int unk04; int unk08; int unk0C; Data523B* data; };
@@ -7390,7 +7389,7 @@ bool __cdecl FUN_00523b50(void* a,void* b,void* c,void* d,void* e,Event523B* eve
 }
 }   // namespace f3m_00523b50
 
-// @f3 0x00525050 (community match, verified in this file)
+// @f3 0x00525050
 namespace f3m_00525050 {
 namespace Script5050 {
 struct Target { void FUN_0055c690(bool); };
@@ -7401,7 +7400,7 @@ bool FUN_00525050(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigne
 }
 }   // namespace f3m_00525050
 
-// @f3 0x00524870 (community match, verified in this file)
+// @f3 0x00524870
 extern FUN_0052f920_Obj* DAT_0107a104;
 namespace f3m_00524870 {
 struct FUN_0052f920_Obj;
@@ -7418,7 +7417,7 @@ int __cdecl Script_SameFactionAsPC(void* a1, void* a2, void* a3, void* a4,
 }
 }   // namespace f3m_00524870
 
-// @f3 0x0052d4e0 (community match, verified in this file)
+// @f3 0x0052d4e0
 namespace f3m_0052d4e0 {
 namespace match52d4e0 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
@@ -7428,7 +7427,7 @@ bool Script_GetKillerFunction(void* a,void* b,void* c,void* d,void* e,void* f,vo
 }
 }   // namespace f3m_0052d4e0
 
-// @f3 0x00525660 (community match, verified in this file)
+// @f3 0x00525660
 namespace f3m_00525660 {
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);
 bool __cdecl Script_GetIsCreatureTypeConditionFunction(void*,int,int,double*);
@@ -7440,14 +7439,14 @@ bool __cdecl Script_GetIsCreatureType(int a,int b,void* object,int d,int e,int f
 }
 }   // namespace f3m_00525660
 
-// @f3 0x00524df0 (community match, verified in this file)
+// @f3 0x00524df0
 namespace f3m_00524df0 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool __cdecl Script_GetQuestRunningConditionFunction(int,int,int,int);
 // pdb: Script::GetQuestRunning | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_GetQuestRunning(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return Script_GetQuestRunningConditionFunction(c,value,0,g);}
 }   // namespace f3m_00524df0
 
-// @f3 0x00527230 (community match, verified in this file)
+// @f3 0x00527230
 namespace f3m_00527230 {
 struct Subject527230 { bool FUN_00518430(int,int); };
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,Subject527230*,int*);
@@ -7461,7 +7460,7 @@ bool __cdecl FUN_00527230(int a,int b,int c,int d,int e,Subject527230* subject,d
 }
 }   // namespace f3m_00527230
 
-// @f3 0x0052b680 (community match, verified in this file)
+// @f3 0x0052b680
 namespace f3m_0052b680 {
 extern "C" void __cdecl Script_IsInInteriorConditionFunction(int a, int b, int c, int d);
 
@@ -7473,7 +7472,7 @@ bool Script_IsInInteriorFunction(int a, int b, int c, int d, int e, int f, int g
 }
 }   // namespace f3m_0052b680
 
-// @f3 0x0052ff60 (community match, verified in this file)
+// @f3 0x0052ff60
 #include <math.h>
 namespace f3m_0052ff60 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*,int*);
@@ -7497,7 +7496,7 @@ bool __cdecl FUN_0052ff60(int a,int b,int c,int d,int e,int f,double* result,int
 }
 }   // namespace f3m_0052ff60
 
-// @f3 0x005250f0 (community match, verified in this file)
+// @f3 0x005250f0
 namespace f3m_005250f0 {
 // 0x005250f0: script-command handler with two reference outputs.
 // Calls the shared varargs command evaluator FUN_00517950, then the
@@ -7523,7 +7522,7 @@ bool Script_GetFactionRankDifference(unsigned int paramInfo, unsigned int script
 }
 }   // namespace f3m_005250f0
 
-// @f3 0x005251a0 (community match, verified in this file)
+// @f3 0x005251a0
 namespace f3m_005251a0 {
 extern bool __cdecl Script_GetIsCloudyConditionFunction(void*,unsigned,unsigned,void*);
 // pdb: Script::GetIsCloudy | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -7532,7 +7531,7 @@ bool __cdecl Script_GetIsCloudy(void*,void*,void* context,void*,void*,void*,void
 }
 }   // namespace f3m_005251a0
 
-// @f3 0x00522670 (community match, verified in this file)
+// @f3 0x00522670
 namespace f3m_00522670 {
 namespace Color2670 {
 struct Color { float r,g,b,a; }; extern Color DAT_0116fe10; extern const double DAT_00dd6570;
@@ -7543,7 +7542,7 @@ bool FUN_00522670(unsigned p,unsigned q,unsigned r,unsigned s,unsigned t,unsigne
 }
 }   // namespace f3m_00522670
 
-// @f3 0x005304a0 (community match, verified in this file)
+// @f3 0x005304a0
 extern unsigned short DAT_01066f5c;
 namespace f3m_005304a0 {
 namespace Script04A0 {
@@ -7554,7 +7553,7 @@ bool FUN_005304a0(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigne
 }
 }   // namespace f3m_005304a0
 
-// @f3 0x00525ae0 (community match, verified in this file)
+// @f3 0x00525ae0
 namespace f3m_00525ae0 {
 extern bool __cdecl FUN_005107c0(void*,int,int,double*);
 // pdb: Script::GetUsedItemActivateFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -7562,7 +7561,7 @@ extern bool __cdecl FUN_005107c0(void*,int,int,double*);
 bool __cdecl FUN_00525ae0(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){ return FUN_005107c0(reference,0,0,result); }
 }   // namespace f3m_00525ae0
 
-// @f3 0x0052d540 (community match, verified in this file)
+// @f3 0x0052d540
 namespace f3m_0052d540 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_GetKillerObjectConditionFunction(void*,int,int,double*);
@@ -7575,7 +7574,7 @@ bool __cdecl Script_GetKillerObjectFunction(int a1,int a2,void* object,int a4,in
 
 }   // namespace f3m_0052d540
 
-// @f3 0x005246f0 (community match, verified in this file)
+// @f3 0x005246f0
 namespace f3m_005246f0 {
 void __cdecl FUN_0050f530(unsigned int, unsigned int, unsigned int, unsigned int);
 // pdb: Script::GetDisease | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: `anonymous namespace'::OutputInfoStream::WriteNoSwap)
@@ -7587,14 +7586,14 @@ void FUN_005246f0(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 }   // namespace f3m_005246f0
 
-// @f3 0x00527070 (community match, verified in this file)
+// @f3 0x00527070
 namespace f3m_00527070 {
 struct Manager5270 {bool FUN_00518430(unsigned,unsigned);};
 // pdb: Script::OnCloseFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
 bool FUN_00527070(int a,int b,void* c,int d,int e,Manager5270* manager,double* result){*result=0.0;if(c&&manager&&manager->FUN_00518430(0,0x20000))*result=1.0;return true;}
 }   // namespace f3m_00527070
 
-// @f3 0x00528fa0 (community match, verified in this file)
+// @f3 0x00528fa0
 namespace f3m_00528fa0 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool __cdecl FUN_00511e00(int,int,int,int);
 // pdb: Script::GetDetectionLevelFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: TESActorBaseData::SetEssential)
@@ -7602,7 +7601,7 @@ extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool _
 bool FUN_00528fa0(int a,int b,int c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return FUN_00511e00(c,value,0,g);}
 }   // namespace f3m_00528fa0
 
-// @f3 0x00529700 (community match, verified in this file)
+// @f3 0x00529700
 namespace f3m_00529700 {
 // 0x00529700 - script function: runs the shared parameter fetch, then hands the
 // found reference to the flag-to-double helper. Same shape as FUN_0052fe90.
@@ -7634,14 +7633,14 @@ bool __cdecl Script_GetPCFactionAttackFunction(void* paramInfo, void* scriptData
 }
 }   // namespace f3m_00529700
 
-// @f3 0x00530360 (community match, verified in this file)
+// @f3 0x00530360
 namespace f3m_00530360 {
 extern bool __cdecl Script_IsGoreDisabledConditionFunction(void*,int,int,double*);
 // pdb: Script::IsGoreDisabledFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_IsGoreDisabledFunction(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){return Script_IsGoreDisabledConditionFunction(reference,0,0,result);}
 }   // namespace f3m_00530360
 
-// @f3 0x0052ec30 (community match, verified in this file)
+// @f3 0x0052ec30
 namespace f3m_0052ec30 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_00513840(void*,int,int,double*);
@@ -7654,7 +7653,7 @@ bool __cdecl Script_IsPlayerGrabbedRefFunction(int a1,int a2,void* object,int a4
 
 }   // namespace f3m_0052ec30
 
-// @f3 0x00525720 (community match, verified in this file)
+// @f3 0x00525720
 namespace f3m_00525720 {
 extern bool __cdecl Script_GetIsPlayableRaceConditionFunction(void*,unsigned,unsigned,void*);
 // pdb: Script::GetIsPlayableRace | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -7663,7 +7662,7 @@ bool __cdecl Script_GetIsPlayableRace(void*,void*,void* context,void*,void*,void
 }
 }   // namespace f3m_00525720
 
-// @f3 0x00525b60 (community match, verified in this file)
+// @f3 0x00525b60
 namespace f3m_00525b60 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
 extern bool __cdecl Script_GetFactionRankConditionFunction(int,void*,int,void*);
@@ -7671,7 +7670,7 @@ extern bool __cdecl Script_GetFactionRankConditionFunction(int,void*,int,void*);
 bool __cdecl Script_GetFactionRank(int a,int b,int c,int d,int e,int f,void* out,int h) { void* value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return Script_GetFactionRankConditionFunction(c,value,0,out); }
 }   // namespace f3m_00525b60
 
-// @f3 0x00529f70 (community match, verified in this file)
+// @f3 0x00529f70
 namespace f3m_00529f70 {
 extern "C" void __cdecl Script_GetVATSTargetHeightConditionFunction(int, int, int, int);
 
@@ -7682,14 +7681,14 @@ void __cdecl Script_GetVATSTargetHeightFunction(int a1, int a2, int a3, int a4, 
 }
 }   // namespace f3m_00529f70
 
-// @f3 0x0052fa40 (community match, verified in this file)
+// @f3 0x0052fa40
 namespace f3m_0052fa40 {
 extern bool __cdecl Script_IsGreetingPlayerConditionFunction(void*,int,int,double*);
 // pdb: Script::IsGreetingPlayerFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_IsGreetingPlayerFunction(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){return Script_IsGreetingPlayerConditionFunction(reference,0,0,result);}
 }   // namespace f3m_0052fa40
 
-// @f3 0x00522af0 (community match, verified in this file)
+// @f3 0x00522af0
 namespace f3m_00522af0 {
 namespace Script2AF0 {
 extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,signed char*);
@@ -7699,7 +7698,7 @@ bool Script_GetStartingAngleFunction(unsigned a,unsigned b,unsigned c,unsigned d
 }
 }   // namespace f3m_00522af0
 
-// @f3 0x00531850 (community match, verified in this file)
+// @f3 0x00531850
 namespace G531850 {
 struct Obj {
     void FUN_00615b90(void* node);
@@ -8002,7 +8001,7 @@ bool FUN_00531850(void* paramInfo, void* scriptData, void* thisObj, void* contai
     return true;
 }
 
-// @f3 0x00539df0 (community match, verified in this file)
+// @f3 0x00539df0
 extern int DAT_0106cd30; extern void* DAT_0107a79c;
 namespace f3m_00539df0 {
 namespace Script9DF0 {
@@ -8015,7 +8014,7 @@ bool FUN_00539df0(unsigned a,unsigned b,void* actor,unsigned d,unsigned e,unsign
 }
 }   // namespace f3m_00539df0
 
-// @f3 0x005228b0 (community match, verified in this file)
+// @f3 0x005228b0
 namespace f3m_005228b0 {
 namespace Script28B0 {
 extern bool __cdecl FUN_00517950(unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,signed char*);
@@ -8025,7 +8024,7 @@ bool Script_GetPosFunction(unsigned a,unsigned b,unsigned c,unsigned d,unsigned 
 }
 }   // namespace f3m_005228b0
 
-// @f3 0x00523220 (community match, verified in this file)
+// @f3 0x00523220
 namespace f3m_00523220 {
 struct Actor5232;typedef void (__thiscall *Set5232)(Actor5232*,int);struct Table5232 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; Set5232 unk428;};struct Actor5232 {Table5232* unk00;};struct Queue5232 {void FUN_0078d2a0(Actor5232*,int);};namespace OwnQueue5232 {extern Queue5232 DAT_0107c0a0;}extern int DAT_00f47aa8,DAT_00f47ac4;extern Actor5232* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
 // pdb: Script::StopCombatAlarmOnActorFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low
@@ -8033,7 +8032,7 @@ struct Actor5232;typedef void (__thiscall *Set5232)(Actor5232*,int);struct Table
 bool FUN_00523220(int a,int b,void* input){if(input){Actor5232* actor=FUN_00c0050a(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){OwnQueue5232::DAT_0107c0a0.FUN_0078d2a0(actor,0);actor->unk00->unk428(actor,0);}}return true;}
 }   // namespace f3m_00523220
 
-// @f3 0x0052e910 (community match, verified in this file)
+// @f3 0x0052e910
 namespace f3m_0052e910 {
 struct Obj52e910;
 struct Vt52e910 {
@@ -8216,7 +8215,7 @@ bool __cdecl FUN_0052e910(int a1,int a2,Obj52e910* object,int a4,int a5,int a6,i
 }
 }   // namespace f3m_0052e910
 
-// @f3 0x00525540 (community match, verified in this file)
+// @f3 0x00525540
 namespace f3m_00525540 {
 namespace match525540 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
@@ -8227,7 +8226,7 @@ bool FUN_00525540(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* 
 }
 }   // namespace f3m_00525540
 
-// @f3 0x00527030 (community match, verified in this file)
+// @f3 0x00527030
 namespace f3m_00527030 {
 struct Event5270 {bool FUN_00518430(int,unsigned);};
 // pdb: Script::OnOpenFunction | TESScriptFunctions.obj | tesv_win, objrun, medium
@@ -8238,7 +8237,7 @@ bool __cdecl FUN_00527030(void* a,void* b,void* reference,void* d,void* e,Event5
 }
 }   // namespace f3m_00527030
 
-// @f3 0x005259e0 (community match, verified in this file)
+// @f3 0x005259e0
 namespace f3m_005259e0 {
 namespace match5259e0 {
 bool Script_GetIsChildConditionFunction(void*,int,int,void*);
@@ -8247,7 +8246,7 @@ bool Script_GetIsChild(void* a,void* b,void* c,void* d,void* e,void* f,void* g) 
 }
 }   // namespace f3m_005259e0
 
-// @f3 0x00523a90 (community match, verified in this file)
+// @f3 0x00523a90
 namespace f3m_00523a90 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_0050ee80(void*,int,int,double*);
@@ -8259,7 +8258,7 @@ bool __cdecl Script_MenuModeFunction(int a1,int a2,int a3,int a4,int a5,int a6,d
 }
 }   // namespace f3m_00523a90
 
-// @f3 0x0052f030 (community match, verified in this file)
+// @f3 0x0052f030
 namespace f3m_0052f030 {
 struct CodexParsedCommand { void FUN_0055cac0(); };
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,CodexParsedCommand**);
@@ -8272,7 +8271,7 @@ bool __cdecl Script_ResetQuestFunction(int a,int b,int c,int d,int e,int f,int u
 }
 }   // namespace f3m_0052f030
 
-// @f3 0x0052c100 (community match, verified in this file)
+// @f3 0x0052c100
 extern float flt_00f4cc2c;
 extern float flt_01067b7c;
 extern unsigned char DAT_0106f4f0;
@@ -8299,7 +8298,7 @@ bool __cdecl FUN_0052c100(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 }   // namespace f3m_0052c100
 
-// @f3 0x00527c80 (community match, verified in this file)
+// @f3 0x00527c80
 namespace f3m_00527c80 {
 bool __cdecl FUN_00510e50(void*,int,int,double*);
 // pdb: Script::IsWeaponOutFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: Script::GetIsWeaponOutFunction)
@@ -8310,7 +8309,7 @@ bool __cdecl FUN_00527c80(int,int,void* object,int,int,int,double* out,int) {
 }
 }   // namespace f3m_00527c80
 
-// @f3 0x00531100 (community match, verified in this file)
+// @f3 0x00531100
 namespace f3m_00531100 {
 struct CodexParsedSettings { void FUN_0057dd70(int,bool); };
 CodexParsedSettings* __cdecl Sky_GetInstance();
@@ -8326,7 +8325,7 @@ bool __cdecl FUN_00531100(int a,int b,int c,int d,int e,int f,int unused,int h) 
 }
 }   // namespace f3m_00531100
 
-// @f3 0x00524750 (community match, verified in this file)
+// @f3 0x00524750
 namespace f3m_00524750 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
 extern bool __cdecl Script_SameFactionConditionFunction(int,void*,int,void*);
@@ -8334,7 +8333,7 @@ extern bool __cdecl Script_SameFactionConditionFunction(int,void*,int,void*);
 bool __cdecl Script_SameFaction(int a,int b,int c,int d,int e,int f,void* out,int h) { void* value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return Script_SameFactionConditionFunction(c,value,0,out); }
 }   // namespace f3m_00524750
 
-// @f3 0x0052b7a0 (community match, verified in this file)
+// @f3 0x0052b7a0
 namespace f3m_0052b7a0 {
 namespace match52b7a0 {
 bool FUN_00512950(void*,int,int,void*);
@@ -8343,7 +8342,7 @@ bool Script_GetIdleDoneOnceFunction(void* a,void* b,void* c,void* d,void* e,void
 }
 }   // namespace f3m_0052b7a0
 
-// @f3 0x0052e480 (community match, verified in this file)
+// @f3 0x0052e480
 namespace f3m_0052e480 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 void __cdecl FUN_00492e70(int,float,int);
@@ -8356,7 +8355,7 @@ bool __cdecl Script_TriggerScreenBlood(int a,int b,int c,int d,int e,int f,int u
 }
 }   // namespace f3m_0052e480
 
-// @f3 0x005252a0 (community match, verified in this file)
+// @f3 0x005252a0
 namespace f3m_005252a0 {
 
 bool Script_GetAttackedConditionFunction(void* obj, int arg2, int arg3, double* out);
@@ -8368,7 +8367,7 @@ void Script_GetAttacked(int a1, int a2, void* obj, int a4, int a5, int a6, doubl
 }
 }   // namespace f3m_005252a0
 
-// @f3 0x0052b700 (community match, verified in this file)
+// @f3 0x0052b700
 namespace f3m_0052b700 {
 struct RunResult;
 bool __cdecl FUN_00517950(unsigned int a1, unsigned int a2, unsigned int a8,
@@ -8386,7 +8385,7 @@ bool Script_GetPCMiscStat(unsigned int a1, unsigned int a2, unsigned int a3, uns
 }
 }   // namespace f3m_0052b700
 
-// @f3 0x0053ff90 (community match, verified in this file)
+// @f3 0x0053ff90
 extern int DAT_0106cd30; extern void* DAT_0107a79c;
 namespace f3m_0053ff90 {
 namespace ScriptFF90 {
@@ -8399,7 +8398,7 @@ bool FUN_0053ff90(unsigned a,unsigned b,void* actor,unsigned d,unsigned e,unsign
 }
 }   // namespace f3m_0053ff90
 
-// @f3 0x0052d140 (community match, verified in this file)
+// @f3 0x0052d140
 namespace f3m_0052d140 {
 struct CodexUpdateRef;
 struct CodexUpdateVtable {
@@ -8453,7 +8452,7 @@ bool __cdecl FUN_0052d140(int a,int b,CodexUpdateRef* object) {
 }
 }   // namespace f3m_0052d140
 
-// @f3 0x00524c30 (community match, verified in this file)
+// @f3 0x00524c30
 namespace f3m_00524c30 {
 namespace match524c30 {
 bool Script_GetGoldConditionFunction(void*,int,int,void*);
@@ -8462,7 +8461,7 @@ bool Script_GetGold(void* a,void* b,void* c,void* d,void* e,void* f,void* g) {re
 }
 }   // namespace f3m_00524c30
 
-// @f3 0x00530500 (community match, verified in this file)
+// @f3 0x00530500
 extern unsigned short DAT_01066b84;
 namespace f3m_00530500 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,unsigned*);
@@ -8470,7 +8469,7 @@ extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,unsigned*);
 bool __cdecl Script_SetMPSParticleMax(int a,int b,int c,int d,int e,int f,int g,int h) { unsigned value=0; if(FUN_00517950(a,b,h,c,d,e,f,&value) && value<=65535) { DAT_01066b84=(unsigned short)value; return true; } return false; }
 }   // namespace f3m_00530500
 
-// @f3 0x00525600 (community match, verified in this file)
+// @f3 0x00525600
 namespace f3m_00525600 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 extern bool __cdecl Script_GetIsRaceConditionFunction(void*,unsigned,unsigned,void*);
@@ -8483,7 +8482,7 @@ bool __cdecl FUN_00525600(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 }
 }   // namespace f3m_00525600
 
-// @f3 0x00526760 (community match, verified in this file)
+// @f3 0x00526760
 namespace f3m_00526760 {
 struct Ref5267 {void TESQuest_SetAllObjectivesComplete(int);};
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Ref5267**);
@@ -8491,7 +8490,7 @@ extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Ref52
 bool __cdecl Script_CompleteAllObjectivesFunction(void* a,void* b,void* c,void* d,void* e,void* f,double* result,void* offset){Ref5267* reference=0;if(!FUN_00517950(a,b,offset,c,d,e,f,&reference))return false;reference->TESQuest_SetAllObjectivesComplete(1);return true;}
 }   // namespace f3m_00526760
 
-// @f3 0x00526fb0 (community match, verified in this file)
+// @f3 0x00526fb0
 namespace f3m_00526fb0 {
 struct Obj526fb0 {bool FUN_004e8040(int);void TESObjectREFR_ClearAction(int);};
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
@@ -8509,7 +8508,7 @@ bool __cdecl Script_OnActivateFunction(int a1,int a2,Obj526fb0* object,int a4,in
 }
 }   // namespace f3m_00526fb0
 
-// @f3 0x00530660 (community match, verified in this file)
+// @f3 0x00530660
 extern int DAT_01066434;
 extern char DAT_00dd763c[];
 namespace f3m_00530660 {
@@ -8526,7 +8525,7 @@ bool __cdecl FUN_00530660(int a,int b,int c,int d,int e,int f,int unused,int h) 
 }
 }   // namespace f3m_00530660
 
-// @f3 0x00529ef0 (community match, verified in this file)
+// @f3 0x00529ef0
 namespace f3m_00529ef0 {
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);
 bool __cdecl Script_GetSpellUsageNumberConditionFunction(void*,int,int,double*);
@@ -8538,7 +8537,7 @@ bool __cdecl Script_GetSpellUsageNumberFunction(int a,int b,void* object,int d,i
 }
 }   // namespace f3m_00529ef0
 
-// @f3 0x0052fdd0 (community match, verified in this file)
+// @f3 0x0052fdd0
 namespace f3m_0052fdd0 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 extern bool __cdecl Script_GetVATSBackTargetVisibleConditionFunction(void*,void*,int,double*);
@@ -8546,7 +8545,7 @@ extern bool __cdecl Script_GetVATSBackTargetVisibleConditionFunction(void*,void*
 bool __cdecl Script_GetVATSBackTargetVisibleFunction(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){void* target=0;if(!FUN_00517950(a,b,offset,reference,d,e,f,&target))return false;return Script_GetVATSBackTargetVisibleConditionFunction(reference,target,0,result);}
 }   // namespace f3m_0052fdd0
 
-// @f3 0x00525c60 (community match, verified in this file)
+// @f3 0x00525c60
 namespace f3m_00525c60 {
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 struct Actor {
@@ -8718,7 +8717,7 @@ bool __cdecl FUN_00525c60(int a,int b,TESObjectREFR* reference,int d,int e,int f
 }
 }   // namespace f3m_00525c60
 
-// @f3 0x00526020 (community match, verified in this file)
+// @f3 0x00526020
 namespace f3m_00526020 {
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);
 bool __cdecl Script_GetGlobalValueConditionFunction(void*,int,int,double*);
@@ -8730,7 +8729,7 @@ bool __cdecl Script_GetGlobalValue(int a,int b,void* object,int d,int e,int f,do
 }
 }   // namespace f3m_00526020
 
-// @f3 0x0052fe30 (community match, verified in this file)
+// @f3 0x0052fe30
 namespace f3m_0052fe30 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_GetVATSFrontTargetVisibleConditionFunction(void*,int,int,double*);
@@ -8743,7 +8742,7 @@ bool __cdecl Script_GetVATSFrontTargetVisibleFunction(int a1,int a2,void* object
 
 }   // namespace f3m_0052fe30
 
-// @f3 0x0052e770 (community match, verified in this file)
+// @f3 0x0052e770
 namespace f3m_0052e770 {
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,void**);
 bool __cdecl Script_GetFactionRelationConditionFunction(void*,void*,int,double*);
@@ -8756,7 +8755,7 @@ bool __cdecl Script_GetFactionRelationFunction(int a,int b,void* object,int d,in
 }
 }   // namespace f3m_0052e770
 
-// @f3 0x0052c610 (community match, verified in this file)
+// @f3 0x0052c610
 namespace f3m_0052c610 {
 namespace match52c610 {
 struct Object52c610;
@@ -8851,14 +8850,14 @@ unsigned FUN_0052c610(Object52c610* object,float value) {return object->vtable->
 }
 }   // namespace f3m_0052c610
 
-// @f3 0x0052ae30 (community match, verified in this file)
+// @f3 0x0052ae30
 namespace f3m_0052ae30 {
 extern bool __cdecl Script_IsPCConditionFunction(int,int,int,int);
 // pdb: Script::IsPCFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_IsPCFunction(int a,int b,int c,int d,int e,int f,int g){return Script_IsPCConditionFunction(c,0,0,g);}
 }   // namespace f3m_0052ae30
 
-// @f3 0x005257a0 (community match, verified in this file)
+// @f3 0x005257a0
 namespace f3m_005257a0 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_00510230(void*,int,int,double*);
@@ -8870,7 +8869,7 @@ bool __cdecl Script_GetPCIsClass(int a,int b,int c,int d,int e,int f,double* res
 }
 }   // namespace f3m_005257a0
 
-// @f3 0x0052b3e0 (community match, verified in this file)
+// @f3 0x0052b3e0
 namespace f3m_0052b3e0 {
 extern void __cdecl Script_IsInCombatConditionFunction(void*,int,int,double*);
 // pdb: Script::IsInCombatFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
@@ -8878,7 +8877,7 @@ extern void __cdecl Script_IsInCombatConditionFunction(void*,int,int,double*);
 bool __cdecl FUN_0052b3e0(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){Script_IsInCombatConditionFunction(reference,0,0,result);return true;}
 }   // namespace f3m_0052b3e0
 
-// @f3 0x0052b3c0 (community match, verified in this file)
+// @f3 0x0052b3c0
 namespace f3m_0052b3c0 {
 extern "C" void __cdecl FUN_00515410(int, int, int, int);
 
@@ -8890,7 +8889,7 @@ bool __cdecl Script_GetFriendHitFunction(int a0, int a1, int a2, int a3, int a4,
 }
 }   // namespace f3m_0052b3c0
 
-// @f3 0x0052e1f0 (community match, verified in this file)
+// @f3 0x0052e1f0
 namespace f3m_0052e1f0 {
 namespace f3m_0052e1f0 {
 struct ParamInfo;
@@ -8920,7 +8919,7 @@ bool __cdecl FUN_0052e1f0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 }   // namespace f3m_0052e1f0
 
-// @f3 0x0052fd10 (community match, verified in this file)
+// @f3 0x0052fd10
 namespace f3m_0052fd10 {
 struct RunResult;
 bool __cdecl FUN_00517950(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, RunResult**);
@@ -8935,7 +8934,7 @@ bool __cdecl Script_GetVATSRightTargetVisibleFunction(unsigned int a1, unsigned 
 }
 }   // namespace f3m_0052fd10
 
-// @f3 0x00524c50 (community match, verified in this file)
+// @f3 0x00524c50
 namespace f3m_00524c50 {
 extern bool __cdecl Script_GetSleepingConditionFunction(void*,unsigned,unsigned,void*);
 // pdb: Script::GetSleeping | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -8944,7 +8943,7 @@ bool __cdecl Script_GetSleeping(void*,void*,void* context,void*,void*,void*,void
 }
 }   // namespace f3m_00524c50
 
-// @f3 0x00522420 (community match, verified in this file)
+// @f3 0x00522420
 extern float DAT_01077550; extern float DAT_01077584; extern float DAT_010775a8;
 namespace f3m_00522420 {
 namespace Script2420 {
@@ -8958,7 +8957,7 @@ bool FUN_00522420(unsigned a,unsigned b,unsigned c,unsigned d,unsigned e,unsigne
 }
 }   // namespace f3m_00522420
 
-// @f3 0x00524c70 (community match, verified in this file)
+// @f3 0x00524c70
 namespace f3m_00524c70 {
 struct ParamInfo;
 struct Script;
@@ -8976,7 +8975,7 @@ void __cdecl Script_GetSitting(ParamInfo* paramInfo, void* scriptData, TESObject
 }
 }   // namespace f3m_00524c70
 
-// @f3 0x0052b6a0 (community match, verified in this file)
+// @f3 0x0052b6a0
 namespace f3m_0052b6a0 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**,void**);
 extern void __cdecl FUN_0048c3a0(void*,void*);
@@ -8984,7 +8983,7 @@ extern void __cdecl FUN_0048c3a0(void*,void*);
 bool __cdecl Script_ModPCMiscStat(int a,int b,int c,int d,int e,int f,int g,int h) { void* first=0; void* second=0; if(!FUN_00517950(a,b,h,c,d,e,f,&first,&second)) return false; FUN_0048c3a0(first,second); return true; }
 }   // namespace f3m_0052b6a0
 
-// @f3 0x0052e0f0 (community match, verified in this file)
+// @f3 0x0052e0f0
 namespace f3m_0052e0f0 {
 
 struct RunResult;
@@ -9005,7 +9004,7 @@ bool FUN_0052e0f0(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 }   // namespace f3m_0052e0f0
 
-// @f3 0x0052b090 (community match, verified in this file)
+// @f3 0x0052b090
 namespace f3m_0052b090 {
 void __cdecl FUN_005126f0(void* target, int unused1, int unused2, int value);
 
@@ -9017,7 +9016,7 @@ void FUN_0052b090(int a1, int a2, void* target, int a4, int a5, int a6, int valu
 }
 }   // namespace f3m_0052b090
 
-// @f3 0x0052a350 (community match, verified in this file)
+// @f3 0x0052a350
 extern unsigned char* DAT_010762b4;
 namespace f3m_0052a350 {
 // pdb: Script::AutoDisplayObjectives | TESScriptFunctions.obj | fnv360_0822_retail, objrun_sim, low
@@ -9038,14 +9037,14 @@ bool FUN_0052a350(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 }   // namespace f3m_0052a350
 
-// @f3 0x00530bd0 (community match, verified in this file)
+// @f3 0x00530bd0
 namespace f3m_00530bd0 {
 // pdb: TESNPC::ClearHead | TESScriptFunctions.obj | fnv360_0822_retail, call_gap, low
 struct Object530B {void** table;long count;__forceinline void Release(){if(!InterlockedDecrement(&count))((void(__thiscall*)(Object530B*))table[1])(this);}};struct Owner530B { int unk000; int unk004; int unk008; int unk00C; int unk010; int unk014; int unk018; int unk01C; int unk020; int unk024; int unk028; int unk02C; int unk030; int unk034; int unk038; int unk03C; int unk040; int unk044; int unk048; int unk04C; int unk050; int unk054; int unk058; int unk05C; int unk060; int unk064; int unk068; int unk06C; int unk070; int unk074; int unk078; int unk07C; int unk080; int unk084; int unk088; int unk08C; int unk090; int unk094; int unk098; int unk09C; int unk0A0; int unk0A4; int unk0A8; int unk0AC; int unk0B0; int unk0B4; int unk0B8; int unk0BC; int unk0C0; int unk0C4; int unk0C8; int unk0CC; int unk0D0; int unk0D4; int unk0D8; int unk0DC; int unk0E0; int unk0E4; int unk0E8; int unk0EC; int unk0F0; int unk0F4; int unk0F8; int unk0FC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; Object530B* primary;Object530B* secondary;void FUN_00530bd0();};void Owner530B::FUN_00530bd0(){if(primary){primary->Release();primary=0;}if(secondary!=primary){if(secondary)secondary->Release();secondary=primary;if(primary)InterlockedIncrement(&primary->count);}}
 
 }   // namespace f3m_00530bd0
 
-// @f3 0x0052a810 (community match, verified in this file)
+// @f3 0x0052a810
 namespace f3m_0052a810 {
 bool __cdecl Script_GetRestrainedConditionFunction(void*,int,int,void*);
 // pdb: Script::GetRestrainedFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -9054,7 +9053,7 @@ bool __cdecl Script_GetRestrainedFunction(void*,void*,void* reference,void*,void
 }
 }   // namespace f3m_0052a810
 
-// @f3 0x00527950 (community match, verified in this file)
+// @f3 0x00527950
 namespace P527950 {
 struct Player {
     void FUN_00784160(int enable, unsigned int flags);
@@ -9106,7 +9105,7 @@ bool FUN_00527950(void* paramInfo, void* scriptData, void* thisObj, void* contai
     return true;
 }
 
-// @f3 0x00524520 (community match, verified in this file)
+// @f3 0x00524520
 namespace f3m_00524520 {
 namespace Callback4520 {
 typedef void (__cdecl *Callback)(); extern Callback DAT_0116efe4;
@@ -9117,7 +9116,7 @@ bool FUN_00524520() { Callback previous=DAT_0116efe4; DAT_0116efe4=FUN_00524510;
 }
 }   // namespace f3m_00524520
 
-// @f3 0x0052fbe0 (community match, verified in this file)
+// @f3 0x0052fbe0
 namespace f3m_0052fbe0 {
 bool FUN_00517950(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
                   void* containingObj, void* script, void* eventList, ...);
@@ -9135,7 +9134,7 @@ bool Script_GetVATSLeftAreaFreeFunction(void* paramInfo, void* scriptData, void*
 }
 }   // namespace f3m_0052fbe0
 
-// @f3 0x0052a3f0 (community match, verified in this file)
+// @f3 0x0052a3f0
 namespace f3m_0052a3f0 {
 namespace match52a3f0 {
 struct Form {int unk00;unsigned char type;};
@@ -9159,7 +9158,7 @@ bool FUN_0052a3f0(void* a,void* b,Reference* target){
 }
 }   // namespace f3m_0052a3f0
 
-// @f3 0x0052c630 (community match, verified in this file)
+// @f3 0x0052c630
 namespace f3m_0052c630 {
 void __cdecl FUN_00512d10(unsigned int, unsigned int, unsigned int, unsigned int);
 // pdb: Script::GetLastPlayerActionFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -9170,7 +9169,7 @@ void FUN_0052c630(unsigned int a1, unsigned int a2, unsigned int a3, unsigned in
 }
 }   // namespace f3m_0052c630
 
-// @f3 0x00522ed0 (community match, verified in this file)
+// @f3 0x00522ed0
 namespace f3m_00522ed0 {
 struct Child522e {void Animation_PlayGroup(unsigned,unsigned,unsigned,int);};struct Actor522e;typedef void (__thiscall *Notify522e)(Actor522e*,bool);typedef Child522e* (__thiscall *Get522e)(Actor522e*);struct Table522e {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; Notify522e unkC8;int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; Get522e unk1E4;};struct Actor522e {Table522e* unk00;};extern bool __cdecl FUN_00517950(int,int,int,Actor522e*,int,int,int,unsigned*,unsigned*,unsigned*);
 // pdb: Script::LoopGroupFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, medium
@@ -9178,7 +9177,7 @@ struct Child522e {void Animation_PlayGroup(unsigned,unsigned,unsigned,int);};str
 bool FUN_00522ed0(int a,int b,Actor522e* actor,int d,int e,int f,int g,int h){unsigned first;unsigned third;unsigned second;second=0;third=0;if(!FUN_00517950(a,b,h,actor,d,e,f,&first,&second,&third))return false;if(actor&&actor->unk00->unk1E4(actor)){actor->unk00->unk1E4(actor)->Animation_PlayGroup(first,third,second,-1);actor->unk00->unkC8(actor,true);}return true;}
 }   // namespace f3m_00522ed0
 
-// @f3 0x00527d20 (community match, verified in this file)
+// @f3 0x00527d20
 namespace f3m_00527d20 {
 class TESObjectREFR;
 bool Script_IsFacingUpConditionFunction(TESObjectREFR* ref, int unk1, int unk2, double* result);
@@ -9191,14 +9190,14 @@ bool Script_IsFacingUpFunction(void* paramInfo, void* scriptData, TESObjectREFR*
 }
 }   // namespace f3m_00527d20
 
-// @f3 0x005281c0 (community match, verified in this file)
+// @f3 0x005281c0
 namespace f3m_005281c0 {
 extern bool __cdecl Script_IsGuardConditionFunction(int,int,int,void*);
 // pdb: Script::IsGuard | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_IsGuard(int a,int b,int c,int d,int e,int f,void* out) { if(!c) return false; return Script_IsGuardConditionFunction(c,0,0,out); }
 }   // namespace f3m_005281c0
 
-// @f3 0x00529e90 (community match, verified in this file)
+// @f3 0x00529e90
 namespace f3m_00529e90 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_IsSpellTargetConditionFunction(void*,int,int,double*);
@@ -9210,7 +9209,7 @@ bool __cdecl Script_IsSpellTargetFunction(int a1,int a2,void* object,int a4,int 
 }
 }   // namespace f3m_00529e90
 
-// @f3 0x00525980 (community match, verified in this file)
+// @f3 0x00525980
 namespace f3m_00525980 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_IsInListConditionFunction(void*,int,int,double*);
@@ -9222,7 +9221,7 @@ bool __cdecl Script_IsInListFunction(int a1,int a2,void* object,int a4,int a5,in
 }
 }   // namespace f3m_00525980
 
-// @f3 0x0052f6c0 (community match, verified in this file)
+// @f3 0x0052f6c0
 namespace f3m_0052f6c0 {
 void __cdecl FUN_00513c30(unsigned int, unsigned int, unsigned int, unsigned int);
 // pdb: Script::GetRadiationLevelFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::IsCarryableFunction)
@@ -9233,7 +9232,7 @@ void FUN_0052f6c0(unsigned int a1, unsigned int a2, unsigned int a3, unsigned in
 }
 }   // namespace f3m_0052f6c0
 
-// @f3 0x00523af0 (community match, verified in this file)
+// @f3 0x00523af0
 extern bool DAT_0107a0f5;
 namespace f3m_00523af0 {
 bool __cdecl FUN_00619160();
@@ -9246,7 +9245,7 @@ bool __cdecl FUN_00523af0(void*,void*,void*,void*,void*,void*,double* result) {
 }
 }   // namespace f3m_00523af0
 
-// @f3 0x00529e30 (community match, verified in this file)
+// @f3 0x00529e30
 namespace f3m_00529e30 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,void**);
 extern bool __cdecl Script_HasMagicEffectConditionFunction(int,void*,int,void*);
@@ -9254,7 +9253,7 @@ extern bool __cdecl Script_HasMagicEffectConditionFunction(int,void*,int,void*);
 bool __cdecl Script_HasMagicEffectFunction(int a,int b,int c,int d,int e,int f,void* out,int h) { void* value=0; if(!FUN_00517950(a,b,h,c,d,e,f,&value)) return false; return Script_HasMagicEffectConditionFunction(c,value,0,out); }
 }   // namespace f3m_00529e30
 
-// @f3 0x0052c710 (community match, verified in this file)
+// @f3 0x0052c710
 namespace f3m_0052c710 {
 
 struct RunResult;
@@ -9276,7 +9275,7 @@ bool FUN_0052c710(unsigned int a1, unsigned int a2, unsigned int a3, unsigned in
 }
 }   // namespace f3m_0052c710
 
-// @f3 0x0052d040 (community match, verified in this file)
+// @f3 0x0052d040
 extern char DAT_00dd71c0[];
 namespace f3m_0052d040 {
 struct Vec52d040 { float x,y,z; };
@@ -9304,7 +9303,7 @@ bool __cdecl FUN_0052d040(int a,int b,Source52d040* source,int d,Context52d040* 
 
 }   // namespace f3m_0052d040
 
-// @f3 0x00520e90 (community match, verified in this file)
+// @f3 0x00520e90
 namespace N520e90 {
 struct Manager { bool FUN_0076d870(bool enable); };
 extern Manager* DAT_0107a104;
@@ -9322,7 +9321,7 @@ bool FUN_00520e90(void* paramInfo, void* scriptData, void* thisObj, void* contai
     return true;
 }
 
-// @f3 0x0052b030 (community match, verified in this file)
+// @f3 0x0052b030
 namespace f3m_0052b030 {
 namespace Local52b {struct Player {
 int unk000;
@@ -9703,7 +9702,7 @@ bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl FUN_0052b030(int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a8){int value=0;if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value))return false;Local52b::DAT_0107a104->enabled=value!=0;return true;}
 }   // namespace f3m_0052b030
 
-// @f3 0x00528220 (community match, verified in this file)
+// @f3 0x00528220
 namespace f3m_00528220 {
 bool __cdecl Script_GetCurrentAIProcedureConditionFunction(void*,int,int,void*);
 // pdb: Script::GetCurrentAIProcedureFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + skyrim(objrun), high
@@ -9713,7 +9712,7 @@ bool __cdecl Script_GetCurrentAIProcedureFunction(void*,void*,void* reference,vo
 }
 }   // namespace f3m_00528220
 
-// @f3 0x00525240 (community match, verified in this file)
+// @f3 0x00525240
 namespace f3m_00525240 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 extern bool __cdecl Script_GetIsCurrentWeatherConditionFunction(void*,void*,int,double*);
@@ -9721,14 +9720,14 @@ extern bool __cdecl Script_GetIsCurrentWeatherConditionFunction(void*,void*,int,
 bool __cdecl Script_GetIsCurrentWeatherFunction(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){void* target=0;if(!FUN_00517950(a,b,offset,reference,d,e,f,&target))return false;return Script_GetIsCurrentWeatherConditionFunction(reference,target,0,result);}
 }   // namespace f3m_00525240
 
-// @f3 0x005256c0 (community match, verified in this file)
+// @f3 0x005256c0
 namespace f3m_005256c0 {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);extern bool __cdecl Script_GetIsSexConditionFunction(int,int,int,int);
 // pdb: Script::GetIsSex | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 bool Script_GetIsSex(int a,int b,int c,int d,int e,int f,int g,int h){int value;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;return Script_GetIsSexConditionFunction(c,value,0,g);}
 }   // namespace f3m_005256c0
 
-// @f3 0x0053a340 (community match, verified in this file)
+// @f3 0x0053a340
 namespace H53a340 {
 struct Heap { void FUN_0086ba60(void* memory); };
 extern Heap DAT_01090a78;
@@ -9752,7 +9751,7 @@ FUN_0053a340::~FUN_0053a340() {
     }
 }
 
-// @f3 0x0052e170 (community match, verified in this file)
+// @f3 0x0052e170
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
 struct ToggleState {
  unsigned unk00; unsigned short unk04;bool enabled;
@@ -9769,7 +9768,7 @@ bool __cdecl FUN_0052e170(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
  return true;
 }
 
-// @f3 0x00523ed0 (community match, verified in this file)
+// @f3 0x00523ed0
 namespace f3m_00523ed0 {
 namespace match523ed0 {
 bool Script_GetLockedConditionFunction(void*,void*,void*,void*);
@@ -9779,7 +9778,7 @@ bool FUN_00523ed0(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7
 }
 }   // namespace f3m_00523ed0
 
-// @f3 0x005254e0 (community match, verified in this file)
+// @f3 0x005254e0
 namespace f3m_005254e0 {
 namespace match5254e0 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
@@ -9793,7 +9792,7 @@ bool Script_GetInSameCell(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 }
 }   // namespace f3m_005254e0
 
-// @f3 0x00525b00 (community match, verified in this file)
+// @f3 0x00525b00
 namespace f3m_00525b00 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_GetIsRefConditionFunction(void*,int,int,double*);
@@ -9805,7 +9804,7 @@ bool __cdecl Script_GetIsRef(int a1,int a2,void* object,int a4,int a5,int a6,dou
 }
 }   // namespace f3m_00525b00
 
-// @f3 0x00530a20 (community match, verified in this file)
+// @f3 0x00530a20
 namespace f3m_00530a20 {
 // 0x00530a20 - __thiscall, one pointer argument (ret 4).
 // Smart-pointer assignment for the refcounted object held at this+8: if the
@@ -9848,7 +9847,7 @@ void Holder530a20::FUN_00530a20(RefObj530a20* pObject)
 }
 }   // namespace f3m_00530a20
 
-// @f3 0x00526120 (community match, verified in this file)
+// @f3 0x00526120
 namespace f3m_00526120 {
 extern bool __cdecl FUN_00510b20(void*,unsigned,unsigned,void*);
 // pdb: Script::GetArmorRating | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -9856,7 +9855,7 @@ extern bool __cdecl FUN_00510b20(void*,unsigned,unsigned,void*);
 bool __cdecl FUN_00526120(void*,void*,void* context,void*,void*,void*,void* result){return FUN_00510b20(context,0,0,result);}
 }   // namespace f3m_00526120
 
-// @f3 0x0052b760 (community match, verified in this file)
+// @f3 0x0052b760
 namespace f3m_0052b760 {
 extern bool __cdecl FUN_005127f0(int,int,int,int);
 // pdb: Script::IsActorEvilFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::GetPairedAnimationFunction)
@@ -9864,7 +9863,7 @@ extern bool __cdecl FUN_005127f0(int,int,int,int);
 bool FUN_0052b760(int a,int b,int c,int d,int e,int f,int g){return FUN_005127f0(c,0,0,g);}
 }   // namespace f3m_0052b760
 
-// @f3 0x00522b50 (community match, verified in this file)
+// @f3 0x00522b50
 extern double DAT_00dc2df0;
 namespace f3m_00522b50 {
 struct RotationMatrix {float values[9];};
@@ -10031,14 +10030,14 @@ void __cdecl FUN_00522b50(RotatableRef* reference,char axis,float angle) {
 
 }   // namespace f3m_00522b50
 
-// @f3 0x0052a5f0 (community match, verified in this file)
+// @f3 0x0052a5f0
 namespace f3m_0052a5f0 {
 bool __cdecl Script_GetGhostConditionFunction(void*,int,int,double*);
 // pdb: Script::GetGhostFunction | TESScriptFunctions.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc + skyrim(caller_sim), high
 bool __cdecl Script_GetGhostFunction(int,int,void*object,int,int,int,double*out,int){return Script_GetGhostConditionFunction(object,0,0,out);}
 }   // namespace f3m_0052a5f0
 
-// @f3 0x0052e3c0 (community match, verified in this file)
+// @f3 0x0052e3c0
 namespace f3m_0052e3c0 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,unsigned char*);
 bool __cdecl Script_GetIsObjectTypeConditionFunction(void*,int,int,double*);
@@ -10050,7 +10049,7 @@ bool __cdecl Script_GetIsObjectTypeFunction(int a1,int a2,void* object,int a4,in
 }
 }   // namespace f3m_0052e3c0
 
-// @f3 0x00529000 (community match, verified in this file)
+// @f3 0x00529000
 namespace f3m_00529000 {
 bool __cdecl Script_IsSwimmingConditionFunction(void* object,int flags,int mode,unsigned int value);
 // pdb: Script::IsSwimming | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -10060,7 +10059,7 @@ bool __cdecl Script_IsSwimming(int,int,void* object,int,int,int,unsigned int val
 }
 }   // namespace f3m_00529000
 
-// @f3 0x0052ea50 (community match, verified in this file)
+// @f3 0x0052ea50
 namespace f3m_0052ea50 {
 bool __cdecl Script_GetActorCrimePlayerEnemyConditionFunction(void*,int,int,unsigned int);
 // pdb: Script::GetActorCrimePlayerEnemyFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -10069,7 +10068,7 @@ bool __cdecl Script_GetActorCrimePlayerEnemyFunction(int,int,void* object,int,in
 }
 }   // namespace f3m_0052ea50
 
-// @f3 0x0052f0f0 (community match, verified in this file)
+// @f3 0x0052f0f0
 namespace f3m_0052f0f0 {
 void __cdecl BGSDestructibleObjectForm_ClearDestruction(void* object);
 // pdb: Script::ClearDestructionFunction | TESScriptFunctions.obj | fnv360_0721_beta, objrun + skyrim(objrun), high
@@ -10079,7 +10078,7 @@ bool __cdecl Script_ClearDestructionFunction(int,int,void* object) {
 }
 }   // namespace f3m_0052f0f0
 
-// @f3 0x0052e860 (community match, verified in this file)
+// @f3 0x0052e860
 namespace f3m_0052e860 {
 namespace Command83{
 struct Actor83{
@@ -10162,7 +10161,7 @@ bool __cdecl FUN_0052e860(void* param,void* data,Actor83* actor,void* container,
 }
 }   // namespace f3m_0052e860
 
-// @f3 0x0052f600 (community match, verified in this file)
+// @f3 0x0052f600
 namespace Command93{
 struct Manager93{void FUN_0076e040(bool);};
 extern Manager93* DAT_0107a104;
@@ -10177,14 +10176,14 @@ bool __cdecl FUN_0052f600(void* param,void* data,void* actor,void* container,voi
 }
 }
 
-// @f3 0x0052ae50 (community match, verified in this file)
+// @f3 0x0052ae50
 namespace f3m_0052ae50 {
 bool __cdecl FUN_00512670(void*,int,int,unsigned int);
 // pdb: Script::IsActorUsingATorchFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 bool __cdecl Script_IsActorUsingATorchFunction(int,int,void* object,int,int,int,unsigned int value){return FUN_00512670(object,0,0,value);}
 }   // namespace f3m_0052ae50
 
-// @f3 0x0052aba0 (community match, verified in this file)
+// @f3 0x0052aba0
 namespace f3m_0052aba0 {
 bool __cdecl FUN_00512600(void*,int,int,unsigned int);
 // pdb: Script::GetBarterGoldFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::IsXBoxFunction)
@@ -10193,7 +10192,7 @@ bool __cdecl FUN_0052aba0(int,int,void* object,int,int,int,unsigned int value){r
 
 }   // namespace f3m_0052aba0
 
-// @f3 0x00530ff0 (community match, verified in this file)
+// @f3 0x00530ff0
 namespace f3m_00530ff0 {
 namespace Command111{
 struct Object111;
@@ -10215,7 +10214,7 @@ bool __cdecl Script_ReloadCurrentWeather(){
 }
 }   // namespace f3m_00530ff0
 
-// @f3 0x00527630 (community match, verified in this file)
+// @f3 0x00527630
 namespace f3m_00527630 {
 struct Context112{bool FUN_00518430(int,unsigned int);};
 // pdb: Script::OnResetFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun + skyrim(objrun), high
@@ -10226,7 +10225,7 @@ bool __cdecl Script_OnResetFunction(int,int,void* object,int,int,Context112* con
 }
 }   // namespace f3m_00527630
 
-// @f3 0x0052c270 (community match, verified in this file)
+// @f3 0x0052c270
 namespace f3m_0052c270 {
 namespace Command113{
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
@@ -10239,7 +10238,7 @@ bool __cdecl FUN_0052c270(void* param,void* data,void* actor,void* container,voi
 }
 }   // namespace f3m_0052c270
 
-// @f3 0x0052f830 (community match, verified in this file)
+// @f3 0x0052f830
 namespace f3m_0052f830 {
 struct Owner120{
 virtual void slot0();
@@ -10379,7 +10378,7 @@ virtual void Apply(int);
 bool __cdecl FUN_0052f830(int,int,Owner120* owner){if(owner)owner->Apply(0);return true;}
 }   // namespace f3m_0052f830
 
-// @f3 0x00525ac0 (community match, verified in this file)
+// @f3 0x00525ac0
 namespace f3m_00525ac0 {
 bool __cdecl FUN_00510770(void*,int,int,unsigned int);
 // pdb: Script::GetUsedItemLevelFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -10388,7 +10387,7 @@ bool __cdecl FUN_00525ac0(int,int,void* object,int,int,int,unsigned int value){r
 
 }   // namespace f3m_00525ac0
 
-// @f3 0x0052f970 (community match, verified in this file)
+// @f3 0x0052f970
 namespace f3m_0052f970 {
 bool __cdecl FUN_00513d60(void*,int,int,unsigned int);
 // pdb: Script::GetWeaponHealthPercFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -10397,14 +10396,14 @@ bool __cdecl FUN_0052f970(int,int,void* object,int,int,int,unsigned int value){r
 
 }   // namespace f3m_0052f970
 
-// @f3 0x00527e50 (community match, verified in this file)
+// @f3 0x00527e50
 namespace f3m_00527e50 {
 bool __cdecl Script_IsIdlePlayingConditionFunction(void*,int,int,unsigned int);
 // pdb: Script::IsIdlePlayingFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_IsIdlePlayingFunction(int,int,void* object,int,int,int,unsigned int value){if(object)return Script_IsIdlePlayingConditionFunction(object,0,0,value);return true;}
 }   // namespace f3m_00527e50
 
-// @f3 0x0052ba90 (community match, verified in this file)
+// @f3 0x0052ba90
 namespace Command148{
 extern bool DAT_00f4cf80;
 extern const char DAT_00dd6f18[],DAT_00dd6f08[];
@@ -10445,7 +10444,7 @@ bool __cdecl Script_ToggleWaterSystem(){
 }
 }
 
-// @f3 0x00529620 (community match, verified in this file)
+// @f3 0x00529620
 namespace f3m_00529620 {
 namespace Command149{
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
@@ -10458,7 +10457,7 @@ bool __cdecl Script_GetPlayerEnemyofFactionFunction(void* param,void* data,void*
 }
 }   // namespace f3m_00529620
 
-// @f3 0x00528d40 (community match, verified in this file)
+// @f3 0x00528d40
 namespace Command156{
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
 void __cdecl FUN_00619c60();
@@ -10838,7 +10837,7 @@ bool __cdecl Script_WakeUpPCFunction(void* param,void* data,void* actor,void* co
 }
 }
 
-// @f3 0x00524930 (community match, verified in this file)
+// @f3 0x00524930
 namespace f3m_00524930 {
 bool __cdecl Script_GetDeadConditionFunction(void*,int,int,unsigned int);
 // pdb: Script::GetDead | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -10846,7 +10845,7 @@ bool __cdecl Script_GetDead(int,int,void* object,int,int,int,unsigned int value)
 
 }   // namespace f3m_00524930
 
-// @f3 0x005265a0 (community match, verified in this file)
+// @f3 0x005265a0
 namespace Command165{
 extern int DAT_00f47ac4,DAT_00f47aa8;
 void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
@@ -10860,7 +10859,7 @@ bool __cdecl FUN_005265a0(int,int,void* object){
 }
 }
 
-// @f3 0x005260e0 (community match, verified in this file)
+// @f3 0x005260e0
 namespace f3m_005260e0 {
 bool __cdecl Script_GetRandomPercentConditionFunction(void*,int,int,unsigned int);
 // pdb: Script::GetRandomPercent | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -10868,7 +10867,7 @@ bool __cdecl Script_GetRandomPercent(int,int,void* object,int,int,int,unsigned i
 
 }   // namespace f3m_005260e0
 
-// @f3 0x00530320 (community match, verified in this file)
+// @f3 0x00530320
 extern bool DAT_01067b4f;
 extern const char DAT_00dd75d0[],DAT_00dd75cc[],DAT_00dd75b4[];
 namespace f3m_00530320 {
@@ -10879,7 +10878,7 @@ bool __cdecl Script_ToggleDepthBiasFunction(){DAT_01067b4f=!DAT_01067b4f;FUN_006
 }
 }   // namespace f3m_00530320
 
-// @f3 0x00525a00 (community match, verified in this file)
+// @f3 0x00525a00
 namespace f3m_00525a00 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl Script_GetIsUsedItemConditionFunction(void*,void*,int,void*);
@@ -10887,7 +10886,7 @@ bool __cdecl Script_GetIsUsedItemConditionFunction(void*,void*,int,void*);
 bool __cdecl Script_GetIsUsedItem(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;if(!FUN_00517950(a,b,h,c,d,e,f,&result))return false;return Script_GetIsUsedItemConditionFunction(c,result,0,g);}
 }   // namespace f3m_00525a00
 
-// @f3 0x00523550 (community match, verified in this file)
+// @f3 0x00523550
 namespace f3m_00523550 {
 extern char DAT_00f47ac4[],DAT_00f47aa8[];void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
 struct Component5235 {void FUN_006b7270(int);};struct Object5235 {
@@ -10931,7 +10930,7 @@ Component5235 component;};
 bool __cdecl Script_DispelAllSpellsFunction(int,int,void*object,int,int,int,int,int){if(object){Object5235*value=(Object5235*)FUN_00c0050a(object,0,DAT_00f47aa8,DAT_00f47ac4,0);if(value)value->component.FUN_006b7270(0);}return true;}
 }   // namespace f3m_00523550
 
-// @f3 0x0052b560 (community match, verified in this file)
+// @f3 0x0052b560
 namespace match52b560 {
 extern const double DAT_00db38b0,DAT_00db38a8;
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,float*);
@@ -11413,7 +11412,7 @@ bool FUN_0052b560(void* a1,void* a2,Actor* actor,void* a4,void* a5,void* a6,void
 }
 }
 
-// @f3 0x00520310 (community match, verified in this file)
+// @f3 0x00520310
 extern bool DAT_0116ef70;extern int DAT_0116efb0;extern bool DAT_0116fd4a;
 namespace f3m_00520310 {
 // pdb: Script::ToggleRefractionDebug | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -11421,7 +11420,7 @@ namespace f3m_00520310 {
 bool __cdecl FUN_00520310(){if(DAT_0116ef70 && DAT_0116efb0>=2)DAT_0116fd4a=!DAT_0116fd4a;return true;}
 }   // namespace f3m_00520310
 
-// @f3 0x0052fa80 (community match, verified in this file)
+// @f3 0x0052fa80
 namespace f3m_0052fa80 {
 namespace Match2FA {
 struct Actor;struct Table {void* unk000;void* unk004;void* unk008;void* unk00c;void* unk010;void* unk014;void* unk018;void* unk01c;void* unk020;void* unk024;void* unk028;void* unk02c;void* unk030;void* unk034;void* unk038;void* unk03c;void* unk040;void* unk044;void* unk048;void* unk04c;void* unk050;void* unk054;void* unk058;void* unk05c;void* unk060;void* unk064;void* unk068;void* unk06c;void* unk070;void* unk074;void* unk078;void* unk07c;void* unk080;void* unk084;void* unk088;void* unk08c;void* unk090;void* unk094;void* unk098;void* unk09c;void* unk0a0;void* unk0a4;void* unk0a8;void* unk0ac;void* unk0b0;void* unk0b4;void* unk0b8;void* unk0bc;void* unk0c0;void* unk0c4;void* unk0c8;void* unk0cc;void* unk0d0;void* unk0d4;void* unk0d8;void* unk0dc;void* unk0e0;void* unk0e4;void* unk0e8;void* unk0ec;void* unk0f0;void* unk0f4;void* unk0f8;void* unk0fc;bool (__thiscall* Check)(Actor*);void* unk104;void* unk108;void* unk10c;void* unk110;void* unk114;void* unk118;void* unk11c;void* unk120;void* unk124;void* unk128;void* unk12c;void* unk130;void* unk134;void* unk138;void* unk13c;void* unk140;void* unk144;void* unk148;void* unk14c;void* unk150;void* unk154;void* unk158;void* unk15c;void* unk160;void* unk164;void* unk168;void* unk16c;void* unk170;void* unk174;void* unk178;void* unk17c;void* unk180;void* unk184;void* unk188;void* unk18c;void* unk190;void* unk194;void* unk198;void* unk19c;void* unk1a0;void* unk1a4;void* unk1a8;void* unk1ac;void* unk1b0;void* unk1b4;void* unk1b8;void* unk1bc;void* unk1c0;void* unk1c4;void* unk1c8;void* unk1cc;void* unk1d0;void* unk1d4;void* unk1d8;void* unk1dc;void* unk1e0;void* unk1e4;void* unk1e8;void* unk1ec;void* unk1f0;void* unk1f4;void* unk1f8;void* unk1fc;void* unk200;void* unk204;void* unk208;void* unk20c;void* unk210;void* unk214;void* unk218;void* unk21c;void* unk220;void* unk224;void* unk228;void* unk22c;void* unk230;void* unk234;void* unk238;void* unk23c;void* unk240;void* unk244;void* unk248;void* unk24c;void* unk250;void* unk254;void* unk258;void* unk25c;void* unk260;void* unk264;void* unk268;void* unk26c;void* unk270;void* unk274;void* unk278;void* unk27c;void* unk280;void* unk284;void* unk288;void* unk28c;void* unk290;void* unk294;void* unk298;void* unk29c;void* unk2a0;void* unk2a4;void* unk2a8;void* unk2ac;void* unk2b0;void* unk2b4;void* unk2b8;void* unk2bc;void* unk2c0;void* unk2c4;void* unk2c8;void* unk2cc;void* unk2d0;void* unk2d4;void* unk2d8;void* unk2dc;void* unk2e0;void* unk2e4;void* unk2e8;void* unk2ec;void* unk2f0;void* unk2f4;void* unk2f8;void* unk2fc;void* unk300;void* unk304;void* unk308;void* unk30c;void* unk310;void* unk314;void* unk318;void (__thiscall* Set)(Actor*,bool);};struct Actor {Table* table;};
@@ -11432,7 +11431,7 @@ bool __cdecl FUN_0052fa80(void* a1,void* a2,Actor* actor,void* a4,void* a5,void*
 }
 }   // namespace f3m_0052fa80
 
-// @f3 0x00527470 (community match, verified in this file)
+// @f3 0x00527470
 namespace f3m_00527470 {
 struct Event5274 {bool FUN_00518430(unsigned,unsigned);};
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,Event5274*,unsigned*);
@@ -11441,7 +11440,7 @@ extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,Event5274*,
 bool __cdecl FUN_00527470(void* a,void* b,void* reference,void* d,void* e,Event5274* event,double* result,void* offset){unsigned value=0;if(!FUN_00517950(a,b,offset,reference,d,e,event,&value))return false;*result=0.0;if(reference&&event&&event->FUN_00518430(value,0x200))*result=1.0;return true;}
 }   // namespace f3m_00527470
 
-// @f3 0x0052ea70 (community match, verified in this file)
+// @f3 0x0052ea70
 namespace f3m_0052ea70 {
 void __cdecl FUN_005136b0(void*,int,int,void*);
 // pdb: Script::GetActorFactionPlayerEnemyFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -11449,7 +11448,7 @@ void __cdecl FUN_005136b0(void*,int,int,void*);
 void __cdecl FUN_0052ea70(void* a,void* b,void* target,void* d,void* e,void* f,void* context) { FUN_005136b0(target,0,0,context); }
 }   // namespace f3m_0052ea70
 
-// @f3 0x0052d5a0 (community match, verified in this file)
+// @f3 0x0052d5a0
 namespace f3m_0052d5a0 {
 namespace Command189{
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
@@ -11464,7 +11463,7 @@ bool __cdecl FUN_0052d5a0(void* param,void* data,void* actor,void* container,voi
 }
 }   // namespace f3m_0052d5a0
 
-// @f3 0x0052f5a0 (community match, verified in this file)
+// @f3 0x0052f5a0
 namespace f3m_0052f5a0 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
 struct PlayerSetting {void FUN_0076e070(bool);};
@@ -11479,7 +11478,7 @@ bool __cdecl Script_SetPCYoungFunction(void* a1,void* a2,void* a3,void* a4,void*
 
 }   // namespace f3m_0052f5a0
 
-// @f3 0x005217c0 (community match, verified in this file)
+// @f3 0x005217c0
 namespace f3m_005217c0 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 extern bool __cdecl Script_GetPermanentActorValueConditionFunction(void*,void*,int,double*);
@@ -11488,7 +11487,7 @@ extern bool __cdecl Script_GetPermanentActorValueConditionFunction(void*,void*,i
 bool __cdecl FUN_005217c0(void* a,void* b,void* reference,void* d,void* e,void* f,double* result,void* offset){void* target=0;if(!FUN_00517950(a,b,offset,reference,d,e,f,&target))return false;return Script_GetPermanentActorValueConditionFunction(reference,target,0,result);}
 }   // namespace f3m_005217c0
 
-// @f3 0x00524e50 (community match, verified in this file)
+// @f3 0x00524e50
 namespace f3m_00524e50 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl Script_GetQuestCompletedConditionFunction(void*,void*,int,void*);
@@ -11496,7 +11495,7 @@ bool __cdecl Script_GetQuestCompletedConditionFunction(void*,void*,int,void*);
 bool __cdecl Script_GetQuestCompleted(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;if(!FUN_00517950(a,b,h,c,d,e,f,&result))return false;return Script_GetQuestCompletedConditionFunction(c,result,0,g);}
 }   // namespace f3m_00524e50
 
-// @f3 0x00531910 (community match, verified in this file)
+// @f3 0x00531910
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*,int*);
 struct SelectionResult {};
 struct SelectionWorld {SelectionResult* TESWorldSpace_GetCellFromCellCoord(int,int);SelectionResult* FUN_00503ea0(int,int);};
@@ -11637,7 +11636,7 @@ bool __cdecl FUN_00531910(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
  return true;
 }
 
-// @f3 0x00526eb0 (community match, verified in this file)
+// @f3 0x00526eb0
 namespace f3m_00526eb0 {
 namespace match526eb0 {
 struct Owner {bool FUN_00518430(void*,unsigned);};
@@ -11653,14 +11652,14 @@ bool FUN_00526eb0(void* a1,void* a2,void* reference,void* a4,void* a5,Owner* own
 }
 }   // namespace f3m_00526eb0
 
-// @f3 0x00528240 (community match, verified in this file)
+// @f3 0x00528240
 namespace f3m_00528240 {
 bool __cdecl FUN_005118f0(void*,unsigned,unsigned,void*);
 // pdb: Script::GetTrespassWarningLevelFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + skyrim(objrun), high
 bool __cdecl Script_GetTrespassWarningLevelFunction(void*,void*,void* object,void*,void*,void*,void* result){if(object)return FUN_005118f0(object,0,0,result);return true;}
 }   // namespace f3m_00528240
 
-// @f3 0x00527b10 (community match, verified in this file)
+// @f3 0x00527b10
 namespace f3m_00527b10 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl Script_GetHeadingAngleConditionFunction(void*,void*,int,void*);
@@ -11672,7 +11671,7 @@ bool __cdecl Script_GetHeadingAngleFunction(void* a,void* b,void* object,void* d
 }
 }   // namespace f3m_00527b10
 
-// @f3 0x00521460 (community match, verified in this file)
+// @f3 0x00521460
 namespace f3m_00521460 {
 struct ParamInfo;class ScriptEventList;struct Script5214{void* TESForm_GetFile(int);};struct Object5214{void FUN_005e5500();};
 bool __cdecl FUN_00517950(ParamInfo*,void*,unsigned*,TESObjectREFR*,TESObjectREFR*,Script5214*,ScriptEventList*,...);
@@ -11682,7 +11681,7 @@ int __cdecl FUN_00c04515(const char*,const char*,...);void __cdecl TESForm_AddCo
 bool __cdecl FUN_00521460(ParamInfo*a1,void*a2,TESObjectREFR*a3,TESObjectREFR*a4,Script5214*script,ScriptEventList*a6,double*,unsigned*a8){char text[512];if(!FUN_00517950(a1,a2,a8,a3,a4,script,a6,text))return false;unsigned id=0;FUN_00c04515(text,"%x",&id);if(id){if(script&&script->TESForm_GetFile(-1))TESForm_AddCompileIndex(&id,script->TESForm_GetFile(-1));FUN_005e9ad0(id)->FUN_005e5500();}return true;}
 }   // namespace f3m_00521460
 
-// @f3 0x005208f0 (community match, verified in this file)
+// @f3 0x005208f0
 extern float DAT_0107bb94;
 namespace f3m_005208f0 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,float*);
@@ -11694,7 +11693,7 @@ bool __cdecl FUN_005208f0(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 }
 }   // namespace f3m_005208f0
 
-// @f3 0x0052daf0 (community match, verified in this file)
+// @f3 0x0052daf0
 namespace f3m_0052daf0 {
 bool __cdecl FUN_00515770(void*,int,int,void*);
 // pdb: Script::GetGroupTargetCountFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: Script::GetGroupMemberCountFunction)
@@ -11702,7 +11701,7 @@ bool __cdecl FUN_00515770(void*,int,int,void*);
 bool __cdecl FUN_0052daf0(void* a,void* b,void* c,void* d,void* e,void* f,void* g){return FUN_00515770(c,0,0,g);}
 }   // namespace f3m_0052daf0
 
-// @f3 0x0052f360 (community match, verified in this file)
+// @f3 0x0052f360
 namespace f3m_0052f360 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 void __cdecl TutorialMenu_Create(void*,int);
@@ -11711,7 +11710,7 @@ void __cdecl TutorialMenu_Create(void*,int);
 bool __cdecl FUN_0052f360(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;FUN_00517950(a,b,h,c,d,e,f,&result);TutorialMenu_Create(result,0);return true;}
 }   // namespace f3m_0052f360
 
-// @f3 0x005276f0 (community match, verified in this file)
+// @f3 0x005276f0
 namespace f3m_005276f0 {
 namespace match5276f0 {
 struct Owner {bool FUN_00518430(void*,unsigned);};
@@ -11728,7 +11727,7 @@ bool FUN_005276f0(void* a1,void* a2,void* reference,void* a4,void* a5,Owner* own
 }
 }   // namespace f3m_005276f0
 
-// @f3 0x0052f700 (community match, verified in this file)
+// @f3 0x0052f700
 namespace f3m_0052f700 {
 namespace match52f700 {
 struct State {int unk00;unsigned char unk04;unsigned char flags;};
@@ -11753,7 +11752,7 @@ bool Script_SetVATSTargetFunction(void* a1,void* a2,Owner* owner,void* a4,void* 
 
 }   // namespace f3m_0052f700
 
-// @f3 0x0053a2f0 (community match, verified in this file)
+// @f3 0x0053a2f0
 namespace f3m_0053a2f0 {
 namespace Match53a2 {
 extern const char DAT_00dd900c[];extern void (__stdcall *DAT_00dd9014)(void*);
@@ -11765,7 +11764,7 @@ Owner53a2* Owner53a2::FUN_0053a2f0(unsigned flags){unk00=DAT_00dd900c;if(unk04){
 }
 }   // namespace f3m_0053a2f0
 
-// @f3 0x0052f080 (community match, verified in this file)
+// @f3 0x0052f080
 namespace f3m_0052f080 {
 namespace Match2F0 {
 struct Object;struct Table {void* unk00;void* unk04;void* unk08;void* unk0c;void* unk10;void* unk14;void* unk18;void* unk1c;void* unk20;void* unk24;void* unk28;void* unk2c;void* unk30;void* unk34;void* unk38;void* unk3c;void* unk40;void* unk44;void (__thiscall* Update)(Object*,unsigned);};struct Object {Table* table;int unk04;int unk08;int unk0c;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;float value;};
@@ -11775,7 +11774,7 @@ bool __cdecl Script_SetQuestDelayFunction(void* a1,void* a2,void* a3,void* a4,vo
 }
 }   // namespace f3m_0052f080
 
-// @f3 0x00524c90 (community match, verified in this file)
+// @f3 0x00524c90
 namespace f3m_00524c90 {
 bool __cdecl FUN_0050fa70(void*,int,int,void*);
 // pdb: Script::GetFurnitureMarkerID | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -11783,7 +11782,7 @@ bool __cdecl FUN_0050fa70(void*,int,int,void*);
 bool __cdecl FUN_00524c90(void*,void*,void* reference,void*,void*,void*,void* result) {return FUN_0050fa70(reference,0,0,result);}
 }   // namespace f3m_00524c90
 
-// @f3 0x00528be0 (community match, verified in this file)
+// @f3 0x00528be0
 namespace f3m_00528be0 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl Script_GetIsCurrentPackageConditionFunction(void*,void*,int,void*);
@@ -11796,7 +11795,7 @@ bool __cdecl Script_GetIsCurrentPackageFunction(void* a1,void* a2,void* referenc
 }
 }   // namespace f3m_00528be0
 
-// @f3 0x00530740 (community match, verified in this file)
+// @f3 0x00530740
 namespace f3m_00530740 {
 // 0x00530740 - script command handler: parses three values (a reference, a data
 // object and a short key), then inserts the data into the list the reference
@@ -11836,7 +11835,7 @@ bool __cdecl FUN_00530740(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 }   // namespace f3m_00530740
 
-// @f3 0x005233d0 (community match, verified in this file)
+// @f3 0x005233d0
 namespace f3m_005233d0 {
 struct Sequence5233 {void**table;};struct Controller5233 {void**table;void FUN_006adab0();};
 struct Actor5233 {void**table;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;int unk38;void*cell;};
@@ -11846,7 +11845,7 @@ bool __cdecl FUN_00517950(int,int,int,Actor5233*,int,int,int,Sequence5233**);
 bool __cdecl Script_CastImmediateOnSelfFunction(int a1,int a2,Actor5233*actor,int a4,int a5,int a6,double*,int a8){Sequence5233*value=0;if(!FUN_00517950(a1,a2,a8,actor,a4,a5,a6,&value))return false;if(actor&&value&&((int(__thiscall*)(Sequence5233*))value->table[6])(value)!=4){Controller5233*controller=((Controller5233*(__thiscall*)(Actor5233*))actor->table[102])(actor);void*other=((void*(__thiscall*)(Actor5233*))actor->table[103])(actor);controller->FUN_006adab0();void*cell=actor->cell;if(cell&&Global5233::DAT_0107a0d8->TES_IsCellLoaded(cell,1)&&Global5233::DAT_0107a0d8->TES_IsCellLoaded(cell,0))((void(__thiscall*)(Controller5233*,Sequence5233*,int,void*,float,int))controller->table[3])(controller,value,0,other,1.0f,0);}return true;}
 }   // namespace f3m_005233d0
 
-// @f3 0x0052b360 (community match, verified in this file)
+// @f3 0x0052b360
 namespace f3m_0052b360 {
 class TESObjectREFR;
 bool FUN_00512350(TESObjectREFR* ref, void* arg1, void* arg2, double* result);
@@ -11858,14 +11857,14 @@ bool FUN_0052b360(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, TES
 }
 }   // namespace f3m_0052b360
 
-// @f3 0x0053a110 (community match, verified in this file)
+// @f3 0x0053a110
 class Tile {public:struct Value;};
 template<>class BSSimpleArray<Tile::Value*,8>;typedef BSSimpleArray<Tile::Value*,8> Array53a1;
 extern void(__thiscall*DAT_00dd9000)(Array53a1*,void*);
 template<>class BSSimpleArray<Tile::Value*,8>{public:virtual __forceinline ~BSSimpleArray(){if(buffer){DAT_00dd9000(this,buffer);buffer=0;capacity=0;size=0;}}Tile::Value**buffer;unsigned size;unsigned capacity;void FUN_0053a110();};
 void Array53a1::FUN_0053a110(){this->BSSimpleArray::~BSSimpleArray();}
 
-// @f3 0x0052b910 (community match, verified in this file)
+// @f3 0x0052b910
 extern unsigned char DAT_00f4ef39;extern void* DAT_01070c00;
 extern const char DAT_00f49898,DAT_00f46078;
 namespace f3m_0052b910 {
@@ -11884,7 +11883,7 @@ bool FUN_0052b910(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* a7
 }
 }   // namespace f3m_0052b910
 
-// @f3 0x005277f0 (community match, verified in this file)
+// @f3 0x005277f0
 namespace f3m_005277f0 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*);
 struct EventGate {bool FUN_00518430(unsigned,unsigned);};
@@ -11899,7 +11898,7 @@ bool __cdecl FUN_005277f0(void* a1,void* a2,void* reference,void* a4,void* a5,Ev
 }
 }   // namespace f3m_005277f0
 
-// @f3 0x00526720 (community match, verified in this file)
+// @f3 0x00526720
 namespace f3m_00526720 {
 
 void Script_GetAlertConditionFunction(void *obj, int a, int b, double *out);
@@ -11911,7 +11910,7 @@ void Script_GetAlertFunction(int a1, int a2, void *obj, int a4, int a5, int a6, 
 }
 }   // namespace f3m_00526720
 
-// @f3 0x005271b0 (community match, verified in this file)
+// @f3 0x005271b0
 namespace f3m_005271b0 {
 struct Events5271 {bool FUN_00518430(int,unsigned);};
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,Events5271*,int*);
@@ -11919,7 +11918,7 @@ bool __cdecl FUN_00517950(int,int,int,void*,int,int,Events5271*,int*);
 bool __cdecl FUN_005271b0(int a1,int a2,void*object,int a4,int a5,Events5271*events,double*out,int a8){int value=0;if(!FUN_00517950(a1,a2,a8,object,a4,a5,events,&value))return false;*out=0;if(object&&events&&events->FUN_00518430(value,0x80))*out=1;return true;}
 }   // namespace f3m_005271b0
 
-// @f3 0x0052e080 (community match, verified in this file)
+// @f3 0x0052e080
 namespace f3m_0052e080 {
 bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);void __cdecl FUN_006c10e0(void*,bool);
 // pdb: Script::SetBroadcastState | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
@@ -11927,7 +11926,7 @@ bool __cdecl FUN_00517950(int,int,int,void*,int,int,int,int*);void __cdecl FUN_0
 bool __cdecl FUN_0052e080(int a1,int a2,void*object,int a4,int a5,int a6,double*,int a8){int value=0;if(!FUN_00517950(a1,a2,a8,object,a4,a5,a6,&value))return false;FUN_006c10e0(object,value>0);return true;}
 }   // namespace f3m_0052e080
 
-// @f3 0x005270f0 (community match, verified in this file)
+// @f3 0x005270f0
 namespace f3m_005270f0 {
 class ScriptEventList5270f0 {
 public:
@@ -11945,14 +11944,14 @@ bool FUN_005270f0(void* paramInfo, void* scriptData, void* thisObj, void* contai
 }
 }   // namespace f3m_005270f0
 
-// @f3 0x0052da50 (community match, verified in this file)
+// @f3 0x0052da50
 namespace f3m_0052da50 {
 struct Target52da50 {void FUN_006b7520();};struct Object52da50 {void** table;};
 // pdb: Script::EvaluateSpellConditionsFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(objrun), high
 bool __cdecl Script_EvaluateSpellConditionsFunction(void* a,void* b,Object52da50* object){Target52da50* target=((Target52da50*(__thiscall*)(Object52da50*))object->table[103])(object);if(target)target->FUN_006b7520();return true;}
 }   // namespace f3m_0052da50
 
-// @f3 0x00524cb0 (community match, verified in this file)
+// @f3 0x00524cb0
 namespace f3m_00524cb0 {
 namespace match524cb0 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
@@ -11966,7 +11965,7 @@ bool Script_IsCurrentFurnitureRef(void* a1,void* a2,void* a3,void* a4,void* a5,v
 }
 }   // namespace f3m_00524cb0
 
-// @f3 0x00526db0 (community match, verified in this file)
+// @f3 0x00526db0
 namespace f3m_00526db0 {
 class ScriptEventList526db0 {
 public:
@@ -11989,14 +11988,14 @@ bool FUN_00526db0(void* paramInfo, void* scriptData, void* thisObj, void* contai
 }
 }   // namespace f3m_00526db0
 
-// @f3 0x005251c0 (community match, verified in this file)
+// @f3 0x005251c0
 namespace f3m_005251c0 {
 bool __cdecl Script_GetIsRainingConditionFunction(void*,int,int,void*);
 // pdb: Script::GetIsRaining | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetIsRaining(void*,void*,void* reference,void*,void*,void*,void* result) {return Script_GetIsRainingConditionFunction(reference,0,0,result);}
 }   // namespace f3m_005251c0
 
-// @f3 0x0052b780 (community match, verified in this file)
+// @f3 0x0052b780
 namespace f3m_0052b780 {
 
 // Thin wrapper: forwards its 3rd and 7th arguments to Script_IsActorVictimConditionFunction,
@@ -12010,7 +12009,7 @@ void Script_IsActorVictimFunction(int a1, int a2, int a3, int a4, int a5, int a6
 }
 }   // namespace f3m_0052b780
 
-// @f3 0x00525a60 (community match, verified in this file)
+// @f3 0x00525a60
 namespace f3m_00525a60 {
 // Script_GetIsUsedItemType - script opcode handler: read one bool from script data, then
 // store the derived value through Script_GetIsUsedItemTypeConditionFunction. Same argument permutation as
@@ -12040,7 +12039,7 @@ bool __cdecl Script_GetIsUsedItemType(ParamInfo* paramInfo, void* scriptData, TE
 }
 }   // namespace f3m_00525a60
 
-// @f3 0x00520df0 (community match, verified in this file)
+// @f3 0x00520df0
 extern bool DAT_0107ac90;
 namespace f3m_00520df0 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
@@ -12053,14 +12052,14 @@ bool __cdecl Script_SetAllVisible(void* a1,void* a2,void* a3,void* a4,void* a5,v
 }
 }   // namespace f3m_00520df0
 
-// @f3 0x00532d80 (community match, verified in this file)
+// @f3 0x00532d80
 namespace f3m_00532d80 {
 // pdb: Script::SetScaleFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: SkyrimScript::`anonymous namespace'::SetScaleFunctor::operator())
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 struct Ref532D;struct Vtable532D {void* unk000;void* unk004;void* unk008;void* unk00C;void* unk010;void* unk014;void* unk018;void* unk01C;void* unk020;void* unk024;void* unk028;void* unk02C;void* unk030;void* unk034;void* unk038;void* unk03C;void* unk040;void* unk044;void* unk048;void* unk04C;void* unk050;void* unk054;void* unk058;void* unk05C;void* unk060;void* unk064;void* unk068;void* unk06C;void* unk070;void* unk074;void* unk078;void* unk07C;void* unk080;void* unk084;void* unk088;void* unk08C;void* unk090;void* unk094;void* unk098;void* unk09C;void* unk0A0;void* unk0A4;void* unk0A8;void* unk0AC;void* unk0B0;void* unk0B4;void* unk0B8;void* unk0BC;void* unk0C0;void* unk0C4;void (__thiscall *Update)(Ref532D*,int);};struct Ref532D {Vtable532D* vtable;void TESObjectREFR_SetScale(float);};extern int DAT_0106cd30;extern void* DAT_0107a79c;bool __cdecl FUN_00517950(void*,void*,void*,Ref532D*,void*,void*,void*,float*);void __cdecl FUN_006f2050(void*,int,Ref532D*,double);bool __cdecl FUN_00532d80(void* a,void* b,Ref532D* ref,void* d,void* e,void* f,void* unused,void* g){float value=0.0f;if(!FUN_00517950(a,b,g,ref,d,e,f,&value))return false;if(DAT_0106cd30>1){FUN_006f2050(DAT_0107a79c,0x113c,ref,value);return true;}if(ref){ref->TESObjectREFR_SetScale(value);ref->vtable->Update(ref,1);}return true;}
 }   // namespace f3m_00532d80
 
-// @f3 0x00529380 (community match, verified in this file)
+// @f3 0x00529380
 namespace f3m_00529380 {
 struct Context529380 {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;int unk0B0;int unk0B4;int unk0B8;int unk0BC;int unk0C0;int unk0C4;int unk0C8;int unk0CC;int unk0D0;int unk0D4;int unk0D8;int unk0DC;int unk0E0;int unk0E4;int unk0E8;int unk0EC;int unk0F0;int unk0F4;int unk0F8;int unk0FC;int unk100;int unk104;int unk108;int unk10C;int unk110;int unk114;int unk118;int unk11C;int unk120;int unk124;int unk128;int unk12C;int unk130;int unk134;int unk138;int unk13C;int unk140;int unk144;int unk148;int unk14C;int unk150;int unk154;int unk158;int unk15C;int unk160;int unk164;int unk168;int unk16C;int unk170;int unk174;int unk178;int unk17C;int unk180;int unk184;int unk188;int unk18C;int unk190;int unk194;int unk198;int unk19C;int unk1A0;int unk1A4;int unk1A8;int unk1AC;int unk1B0;int unk1B4;int unk1B8;int unk1BC;int unk1C0;int unk1C4;int unk1C8;int unk1CC;int unk1D0;int unk1D4;int unk1D8;int unk1DC;int unk1E0;int unk1E4;int unk1E8;int unk1EC;int unk1F0;int unk1F4;int unk1F8;int unk1FC;int unk200;int unk204;int unk208;int unk20C;int unk210;int unk214;int unk218;int unk21C;int unk220;int unk224;int unk228;int unk22C;int unk230;int unk234;int unk238;int unk23C;int unk240;int unk244;int unk248;int unk24C;int unk250;int unk254;int unk258;int unk25C;int unk260;int unk264;int unk268;int unk26C;int unk270;int unk274;int unk278;int unk27C;int unk280;int unk284;int unk288;int unk28C;int unk290;int unk294;int unk298;int unk29C;int unk2A0;int unk2A4;int unk2A8;int unk2AC;int unk2B0;int unk2B4;int unk2B8;int unk2BC;int unk2C0;int unk2C4;int unk2C8;int unk2CC;int unk2D0;int unk2D4;int unk2D8;int unk2DC;int unk2E0;int unk2E4;int unk2E8;int unk2EC;int unk2F0;int unk2F4;int unk2F8;int unk2FC;int unk300;int unk304;int unk308;int unk30C;int unk310;int unk314;int unk318;int unk31C;int unk320;int unk324;int unk328;int unk32C;int unk330;int unk334;int unk338;int unk33C;int unk340;int unk344;int unk348;int unk34C;int unk350;int unk354;int unk358;int unk35C;int unk360;int unk364;int unk368;int unk36C;int unk370;int unk374;int unk378;int unk37C;int unk380;int unk384;int unk388;int unk38C;int unk390;int unk394;int unk398;int unk39C;int unk3A0;int unk3A4;int unk3A8;int unk3AC;int unk3B0;int unk3B4;int unk3B8;int unk3BC;int unk3C0;int unk3C4;int unk3C8;int unk3CC;int unk3D0;int unk3D4;int unk3D8;int unk3DC;int unk3E0;int unk3E4;int unk3E8;int unk3EC;int unk3F0;int unk3F4;int unk3F8;int unk3FC;int unk400;int unk404;int unk408;int unk40C;int unk410;int unk414;int unk418;int unk41C;int unk420;int unk424;int unk428;int unk42C;int unk430;int unk434;int unk438;int unk43C;int unk440;int unk444;int unk448;int unk44C;int unk450;int unk454;int unk458;int unk45C;int unk460;int unk464;int unk468;int unk46C;int unk470;int unk474;int unk478;int unk47C;int unk480;int unk484;int unk488;int unk48C;int unk490;int unk494;int unk498;int unk49C;int unk4A0;int unk4A4;int unk4A8;int unk4AC;int unk4B0;int unk4B4;int unk4B8;int unk4BC;int unk4C0;int unk4C4;int unk4C8;int unk4CC;int unk4D0;int unk4D4;int unk4D8;int unk4DC;int unk4E0;int unk4E4;int unk4E8;int unk4EC;int unk4F0;int unk4F4;int unk4F8;int unk4FC;int unk500;int unk504;int unk508;int unk50C;int unk510;int unk514;int unk518;int unk51C;int unk520;int unk524;int unk528;int unk52C;int unk530;int unk534;int unk538;int unk53C;int unk540;int unk544;int unk548;int unk54C;int unk550;int unk554;int unk558;int unk55C;int unk560;int unk564;int unk568;int unk56C;int unk570;int unk574;int unk578;int unk57C;int unk580;int unk584;int unk588;int unk58C;int unk590;int unk594;int unk598;int unk59C;int unk5A0;int unk5A4;int unk5A8;int unk5AC;int unk5B0; void* result;unsigned char pending;};
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
@@ -12068,35 +12067,35 @@ bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl Script_SetPlayerSleepHours(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;if(!FUN_00517950(a,b,h,c,d,e,f,&result))return false;Context529380* context=(Context529380*)DAT_0107a104;context->result=result;context->pending=1;return true;}
 }   // namespace f3m_00529380
 
-// @f3 0x00527670 (community match, verified in this file)
+// @f3 0x00527670
 namespace f3m_00527670 {
 // pdb: Script::OnMagicEffectHitFunction | TESScriptFunctions.obj | fnv360_0822_debug, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 struct Script5276 {bool FUN_00518430(unsigned,unsigned);};bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,Script5276*,unsigned*);bool __cdecl FUN_00527670(void* a,void* b,void* reference,void* d,void* e,Script5276* script,double* output,void* h){unsigned value=0;if(!FUN_00517950(a,b,h,reference,d,e,script,&value))return false;*output=0.0;if(reference && script && script->FUN_00518430(value,0x2000))*output=1.0;return true;}
 }   // namespace f3m_00527670
 
-// @f3 0x00528260 (community match, verified in this file)
+// @f3 0x00528260
 namespace f3m_00528260 {
 bool __cdecl Script_IsTrespassingConditionFunction(void*,int,int,void*);
 // pdb: Script::IsTrespassingFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_IsTrespassingFunction(void* a,void* b,void* object,void* d,void* e,void* f,void* context) { if(object) return Script_IsTrespassingConditionFunction(object,0,0,context); return true; }
 }   // namespace f3m_00528260
 
-// @f3 0x0052e420 (community match, verified in this file)
+// @f3 0x0052e420
 namespace f3m_0052e420 {
 void __cdecl Script_GetDialogueEmotionConditionFunction(void*,int,int,void*);
 // pdb: Script::GetDialogueEmotionFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 void __cdecl Script_GetDialogueEmotionFunction(void* a,void* b,void* object,void* d,void* e,void* f,void* context) {Script_GetDialogueEmotionConditionFunction(object,0,0,context);}
 }   // namespace f3m_0052e420
 
-// @f3 0x00528200 (community match, verified in this file)
+// @f3 0x00528200
 namespace f3m_00528200 {
 bool __cdecl Script_GetWalkSpeedConditionFunction(void*,int,int,double*);
 // pdb: Script::GetWalkSpeedFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetWalkSpeedFunction(int,int,void*object,int,int,int,double*out,int){if(!object)return false;return Script_GetWalkSpeedConditionFunction(object,0,0,out);}
 }   // namespace f3m_00528200
 
-// @f3 0x005282a0 (community match, verified in this file)
+// @f3 0x005282a0
 namespace f3m_005282a0 {
 bool __cdecl Script_IsContinuingPackagePCNearConditionFunction(void*,int,int,unsigned int);
 // pdb: Script::IsContinuingPackagePCNearFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
@@ -12104,7 +12103,7 @@ bool __cdecl Script_IsContinuingPackagePCNearFunction(int,int,void* object,int,i
 
 }   // namespace f3m_005282a0
 
-// @f3 0x0052eeb0 (community match, verified in this file)
+// @f3 0x0052eeb0
 namespace N52eeb0 {
 struct Player { void FUN_00770580(void* form); };
 extern Player* DAT_0107a104;
@@ -12123,7 +12122,7 @@ bool FUN_0052eeb0(void* paramInfo, void* scriptData, void* thisObj, void* contai
     return true;
 }
 
-// @f3 0x005248b0 (community match, verified in this file)
+// @f3 0x005248b0
 extern FUN_0052f920_Obj* DAT_0107a104;
 namespace f3m_005248b0 {
 struct FUN_0052f920_Obj;
@@ -12140,7 +12139,7 @@ int __cdecl Script_SameSexAsPC(void* a1, void* a2, void* a3, void* a4,
 }
 }   // namespace f3m_005248b0
 
-// @f3 0x005294b0 (community match, verified in this file)
+// @f3 0x005294b0
 namespace f3m_005294b0 {
 // 0x005294b0 - script command wrapper around FUN_00517950.
 // Same shape as the matched siblings FUN_0052bb30 / FUN_0052fe90, but this one
@@ -12197,14 +12196,14 @@ bool __cdecl Script_SetPCExpelledFunction(ParamInfo* paramInfo, void* scriptData
 }
 }   // namespace f3m_005294b0
 
-// @f3 0x00525200 (community match, verified in this file)
+// @f3 0x00525200
 namespace f3m_00525200 {
 bool __cdecl Script_GetWindSpeedConditionFunction(void*,int,int,void*);
 // pdb: Script::GetWindSpeedFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetWindSpeedFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g){return Script_GetWindSpeedConditionFunction(c,0,0,g);}
 }   // namespace f3m_00525200
 
-// @f3 0x00526080 (community match, verified in this file)
+// @f3 0x00526080
 namespace f3m_00526080 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl FUN_00510960(void*,void*,int,void*);
@@ -12213,7 +12212,7 @@ bool __cdecl FUN_00510960(void*,void*,int,void*);
 bool __cdecl FUN_00526080(void* a,void* b,void* object,void* d,void* e,void* f,void* context,void* h) {void* result=0;if(!FUN_00517950(a,b,h,object,d,e,f,&result))return false;return FUN_00510960(object,result,0,context);}
 }   // namespace f3m_00526080
 
-// @f3 0x005252c0 (community match, verified in this file)
+// @f3 0x005252c0
 namespace f3m_005252c0 {
 class TESObjectREFR;
 bool Script_GetIsCreatureConditionFunction(TESObjectREFR* ref, void* arg1, void* arg2, double* result);
@@ -12223,14 +12222,14 @@ bool Script_GetIsCreature(void* paramInfo, void* scriptData, TESObjectREFR* this
 }
 }   // namespace f3m_005252c0
 
-// @f3 0x00523f10 (community match, verified in this file)
+// @f3 0x00523f10
 namespace f3m_00523f10 {
 bool __cdecl Script_GetIsLockBrokenConditionFunction(void*,int,int,void*);
 // pdb: Script::GetIsLockBrokenFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetIsLockBrokenFunction(void*,void*,void* reference,void*,void*,void*,void* result) {return Script_GetIsLockBrokenConditionFunction(reference,0,0,result);}
 }   // namespace f3m_00523f10
 
-// @f3 0x005244a0 (community match, verified in this file)
+// @f3 0x005244a0
 namespace f3m_005244a0 {
 extern bool DAT_01073c88;struct State5244{int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;bool enabled;};State5244* __cdecl FUN_0059baa0(int);void __cdecl FUN_006195d0(const char*,...);
 __forceinline int Enabled5244(){return DAT_01073c88&&FUN_0059baa0(1)->enabled;}
@@ -12238,13 +12237,13 @@ __forceinline int Enabled5244(){return DAT_01073c88&&FUN_0059baa0(1)->enabled;}
 bool __cdecl Script_ToggleTrees(){FUN_0059baa0(1)->enabled=!(unsigned char)Enabled5244();FUN_006195d0("All trees are now %s.",Enabled5244()?"NOT CULLED":"CULLED");return true;}
 }   // namespace f3m_005244a0
 
-// @f3 0x00527330 (community match, verified in this file)
+// @f3 0x00527330
 namespace f3m_00527330 {
 // pdb: Script::OnMurderFunction | TESScriptFunctions.obj | tesv_win, objrun_sim, low
 struct Script5276 {bool FUN_00518430(unsigned,unsigned);};bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,Script5276*,unsigned*);bool __cdecl FUN_00527330(void* a,void* b,void* reference,void* d,void* e,Script5276* script,double* output,void* h){unsigned value=0;if(!FUN_00517950(a,b,h,reference,d,e,script,&value))return false;*output=0.0;if(reference && script && script->FUN_00518430(value,0x20))*output=1.0;return true;}
 }   // namespace f3m_00527330
 
-// @f3 0x00530440 (community match, verified in this file)
+// @f3 0x00530440
 namespace f3m_00530440 {
 namespace Match304 {
 struct Player {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;int unk344;int unk348;int unk34c;int unk350;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;int unk390;int unk394;int unk398;int unk39c;int unk3a0;int unk3a4;int unk3a8;int unk3ac;int unk3b0;int unk3b4;int unk3b8;int unk3bc;int unk3c0;int unk3c4;int unk3c8;int unk3cc;int unk3d0;int unk3d4;int unk3d8;int unk3dc;int unk3e0;int unk3e4;int unk3e8;int unk3ec;int unk3f0;int unk3f4;int unk3f8;int unk3fc;int unk400;int unk404;int unk408;int unk40c;int unk410;int unk414;int unk418;int unk41c;int unk420;int unk424;int unk428;int unk42c;int unk430;int unk434;int unk438;int unk43c;int unk440;int unk444;int unk448;int unk44c;int unk450;int unk454;int unk458;int unk45c;int unk460;int unk464;int unk468;int unk46c;int unk470;int unk474;int unk478;int unk47c;int unk480;int unk484;int unk488;int unk48c;int unk490;int unk494;int unk498;int unk49c;int unk4a0;int unk4a4;int unk4a8;int unk4ac;int unk4b0;int unk4b4;int unk4b8;int unk4bc;int unk4c0;int unk4c4;int unk4c8;int unk4cc;int unk4d0;int unk4d4;int unk4d8;int unk4dc;int unk4e0;int unk4e4;int unk4e8;int unk4ec;int unk4f0;int unk4f4;int unk4f8;int unk4fc;int unk500;int unk504;int unk508;int unk50c;int unk510;int unk514;int unk518;int unk51c;int unk520;int unk524;int unk528;int unk52c;int unk530;int unk534;int unk538;int unk53c;int unk540;int unk544;int unk548;int unk54c;int unk550;int unk554;int unk558;int unk55c;int unk560;int unk564;int unk568;int unk56c;int unk570;int unk574;int unk578;int unk57c;int unk580;int unk584;int unk588;int unk58c;int unk590;int unk594;int unk598;int unk59c;int unk5a0;int unk5a4;int unk5a8;int unk5ac;int unk5b0;int unk5b4;int unk5b8;int unk5bc;int unk5c0;int unk5c4;int unk5c8;int unk5cc;int unk5d0;int unk5d4;int unk5d8;int unk5dc;int unk5e0;int unk5e4;int unk5e8;int unk5ec;int unk5f0;int unk5f4;int unk5f8;int unk5fc;int unk600;int unk604;int unk608;int unk60c;int unk610;int unk614;int unk618;int unk61c;int unk620;int unk624;int unk628;int unk62c;int unk630;int unk634;int unk638;int unk63c;int unk640;int unk644;int unk648;int unk64c;int unk650;int unk654;int unk658;int unk65c;int unk660;int unk664;int unk668;int unk66c;int unk670;int unk674;int unk678;int unk67c;int unk680;int unk684;int unk688;int unk68c;int unk690;int unk694;int unk698;int unk69c;int unk6a0;int unk6a4;int unk6a8;int unk6ac;int unk6b0;int unk6b4;int unk6b8;int unk6bc;int unk6c0;int unk6c4;int unk6c8;int unk6cc;int unk6d0;int unk6d4;int unk6d8;int unk6dc;int unk6e0;int unk6e4;int unk6e8;int unk6ec;int unk6f0;int unk6f4;int unk6f8;int unk6fc;int unk700;int unk704;unsigned char unk708;unsigned char unk709;unsigned char unk70a;bool enabled;};extern Player* DAT_0107a104;
@@ -12255,7 +12254,7 @@ bool __cdecl FUN_00530440(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 }
 }   // namespace f3m_00530440
 
-// @f3 0x0052adb0 (community match, verified in this file)
+// @f3 0x0052adb0
 namespace Match2AD {
 struct Process {int unk000;int unk004;int unk008;int unk00c;int unk010;int unk014;int unk018;int unk01c;int unk020;int unk024;int unk028;int unk02c;int unk030;int unk034;int unk038;int unk03c;int unk040;int unk044;int unk048;int unk04c;int unk050;int unk054;int unk058;int unk05c;int unk060;int unk064;int unk068;int unk06c;int unk070;int unk074;int unk078;int unk07c;int unk080;int unk084;int unk088;int unk08c;int unk090;int unk094;int unk098;int unk09c;int unk0a0;int unk0a4;int unk0a8;int unk0ac;int unk0b0;int unk0b4;int unk0b8;int unk0bc;int unk0c0;int unk0c4;int unk0c8;int unk0cc;int unk0d0;int unk0d4;int unk0d8;int unk0dc;int unk0e0;int unk0e4;int unk0e8;int unk0ec;int unk0f0;int unk0f4;int unk0f8;int unk0fc;int unk100;int unk104;int unk108;int unk10c;int unk110;int unk114;int unk118;int unk11c;int unk120;int unk124;int unk128;int unk12c;int unk130;int unk134;int unk138;int unk13c;int unk140;int unk144;int unk148;int unk14c;int unk150;int unk154;int unk158;int unk15c;int unk160;int unk164;int unk168;int unk16c;int unk170;int unk174;int unk178;int unk17c;int unk180;int unk184;int unk188;int unk18c;int unk190;int unk194;int unk198;int unk19c;int unk1a0;int unk1a4;int unk1a8;int unk1ac;int unk1b0;int unk1b4;int unk1b8;int unk1bc;int unk1c0;int unk1c4;int unk1c8;int unk1cc;int unk1d0;int unk1d4;int unk1d8;int unk1dc;int unk1e0;int unk1e4;int unk1e8;int unk1ec;int unk1f0;int unk1f4;int unk1f8;int unk1fc;int unk200;int unk204;int unk208;int unk20c;int unk210;int unk214;int unk218;int unk21c;int unk220;int unk224;int unk228;int unk22c;int unk230;int unk234;int unk238;int unk23c;int unk240;int unk244;int unk248;int unk24c;int unk250;int unk254;int unk258;int unk25c;int unk260;int unk264;int unk268;int unk26c;int unk270;int unk274;int unk278;int unk27c;int unk280;int unk284;int unk288;int unk28c;int unk290;int unk294;int unk298;int unk29c;int unk2a0;int unk2a4;int unk2a8;int unk2ac;int unk2b0;int unk2b4;int unk2b8;int unk2bc;int unk2c0;int unk2c4;int unk2c8;int unk2cc;int unk2d0;int unk2d4;int unk2d8;int unk2dc;int unk2e0;int unk2e4;int unk2e8;int unk2ec;int unk2f0;int unk2f4;int unk2f8;int unk2fc;int unk300;int unk304;int unk308;int unk30c;int unk310;int unk314;int unk318;int unk31c;int unk320;int unk324;int unk328;int unk32c;int unk330;int unk334;int unk338;int unk33c;int unk340;int unk344;int unk348;int unk34c;int unk350;int unk354;int unk358;int unk35c;int unk360;int unk364;int unk368;int unk36c;int unk370;int unk374;int unk378;int unk37c;int unk380;int unk384;int unk388;int unk38c;int unk390;int unk394;int unk398;int unk39c;int unk3a0;int unk3a4;int unk3a8;int unk3ac;int unk3b0;int unk3b4;int unk3b8;int unk3bc;int unk3c0;int unk3c4;int unk3c8;int unk3cc;float value;};struct Actor {Process* FUN_00764ea0();};
 extern int DAT_00f47ac4;extern int DAT_00f47aa8;
@@ -12265,13 +12264,13 @@ void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
 bool __cdecl FUN_0052adb0(void*,void*,void* input){Actor* actor=(Actor*)FUN_00c0050a(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor && actor->FUN_00764ea0())actor->FUN_00764ea0()->value=0.0f;return true;}
 }
 
-// @f3 0x00526740 (community match, verified in this file)
+// @f3 0x00526740
 namespace f3m_00526740 {
 // pdb: Script::GetPlantedExplosiveFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 int __cdecl FUN_00513230(void*,int,int,void*);int __cdecl Script_GetPlantedExplosiveFunction(void*,void*,void* reference,void*,void*,void*,void* output){return FUN_00513230(reference,0,0,output);}
 }   // namespace f3m_00526740
 
-// @f3 0x0052cb00 (community match, verified in this file)
+// @f3 0x0052cb00
 namespace f3m_0052cb00 {
 struct Actor52cb{void**table;void FUN_006f8fb0(int,int);};
 bool __cdecl FUN_00517950(int,int,int,Actor52cb*,int,int,int,int*,int*);
@@ -12280,14 +12279,14 @@ bool __cdecl FUN_00517950(int,int,int,Actor52cb*,int,int,int,int*,int*);
 bool __cdecl FUN_0052cb00(int a1,int a2,Actor52cb*actor,int a4,int a5,int a6,double*,int a8){int value=0;int mode=-1;if(!FUN_00517950(a1,a2,a8,actor,a4,a5,a6,&value,&mode))return false;if(value&&((bool(__thiscall*)(Actor52cb*))actor->table[64])(actor))actor->FUN_006f8fb0(value,mode);return true;}
 }   // namespace f3m_0052cb00
 
-// @f3 0x0052e8d0 (community match, verified in this file)
+// @f3 0x0052e8d0
 namespace f3m_0052e8d0 {
 extern bool __cdecl Script_GetPlayerTeammateConditionFunction(int,int,int,double*);
 // pdb: Script::GetPlayerTeammateFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool Script_GetPlayerTeammateFunction(int a,int b,int c,int d,int e,int f,double* result,int h){return Script_GetPlayerTeammateConditionFunction(c,0,0,result);}
 }   // namespace f3m_0052e8d0
 
-// @f3 0x00521650 (community match, verified in this file)
+// @f3 0x00521650
 namespace f3m_00521650 {
 namespace Action1650 {
 struct Object {void* TESWorldSpace_GetCellFromCellCoord(unsigned,unsigned);void* FUN_00503ea0(unsigned,unsigned);};
@@ -12421,7 +12420,7 @@ bool __cdecl FUN_00521650(void* a,void* b,void* c,void* d,void* e,void* f,void* 
 }
 }   // namespace f3m_00521650
 
-// @f3 0x00520e40 (community match, verified in this file)
+// @f3 0x00520e40
 namespace f3m_00520e40 {
 namespace Match520e {
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,...);extern bool DAT_010f3324;
@@ -12431,7 +12430,7 @@ bool FUN_00520e40(int a,int b,int c,int d,int e,int f,int g,int h){unsigned valu
 }
 }   // namespace f3m_00520e40
 
-// @f3 0x00524810 (community match, verified in this file)
+// @f3 0x00524810
 namespace f3m_00524810 {
 namespace match524810 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
@@ -12445,7 +12444,7 @@ bool Script_SameSex(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,void* 
 }
 }   // namespace f3m_00524810
 
-// @f3 0x00521760 (community match, verified in this file)
+// @f3 0x00521760
 namespace f3m_00521760 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl FUN_0050ef90(void*,void*,int,void*);
@@ -12454,21 +12453,21 @@ bool __cdecl FUN_0050ef90(void*,void*,int,void*);
 bool __cdecl FUN_00521760(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){void* result=0;if(!FUN_00517950(a,b,h,c,d,e,f,&result))return false;return FUN_0050ef90(c,result,0,g);}
 }   // namespace f3m_00521760
 
-// @f3 0x00525f10 (community match, verified in this file)
+// @f3 0x00525f10
 namespace f3m_00525f10 {
 struct Target525F{void TESFaction_ModFactionReaction(void*,unsigned);};bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Target525F**,void**,unsigned*);
 // pdb: Script::ModFactionReaction | TESScriptFunctions.obj | fnv360_0822_debug, objrun + skyrim(objrun_open), high
 bool __cdecl Script_ModFactionReaction(void* a,void* b,void* c,void* d,void* e,void* f,double* output,void* h){Target525F* target=0;void* value=0;unsigned flags=0;if(!FUN_00517950(a,b,h,c,d,e,f,&target,&value,&flags))return false;*output=0.0;if(value && target)target->TESFaction_ModFactionReaction(value,flags);return true;}
 }   // namespace f3m_00525f10
 
-// @f3 0x0052e9b0 (community match, verified in this file)
+// @f3 0x0052e9b0
 namespace f3m_0052e9b0 {
 // pdb: Script::GetMajorCrimeCountFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 int __cdecl FUN_005137c0(void*,int,int,void*);int __cdecl FUN_0052e9b0(void*,void*,void* reference,void*,void*,void*,void* output){return FUN_005137c0(reference,0,0,output);}
 }   // namespace f3m_0052e9b0
 
-// @f3 0x00523760 (community match, verified in this file)
+// @f3 0x00523760
 namespace f3m_00523760 {
 // pdb: Script::StreamMusicFunction | TESScriptFunctions.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
@@ -12479,7 +12478,7 @@ bool __cdecl FUN_00523760(ParamInfo* a1, void* a2, TESObjectREFR* a3, TESObjectR
 }
 }   // namespace f3m_00523760
 
-// @f3 0x005272b0 (community match, verified in this file)
+// @f3 0x005272b0
 namespace f3m_005272b0 {
 namespace f3m_005272b0 {
 
@@ -12511,7 +12510,7 @@ bool __cdecl FUN_005272b0(unsigned int a1, unsigned int a2, Ref5272* a3,
 }
 }   // namespace f3m_005272b0
 
-// @f3 0x0052fa60 (community match, verified in this file)
+// @f3 0x0052fa60
 namespace f3m_0052fa60 {
 namespace f3m_0052fa60 {
 
@@ -12529,7 +12528,7 @@ void __cdecl FUN_0052fa60(int a1, int a2, CondObj* obj, int a4, int a5, int a6, 
 }
 }   // namespace f3m_0052fa60
 
-// @f3 0x0052bf20 (community match, verified in this file)
+// @f3 0x0052bf20
 struct RunResult;
 
 class ResultMgr {
@@ -12549,7 +12548,7 @@ bool FUN_0052bf20(unsigned int a1, unsigned int a2, unsigned int a3,
     return true;
 }
 
-// @f3 0x00539c90 (community match, verified in this file)
+// @f3 0x00539c90
 namespace f3m_00539c90 {
 
 namespace f3m_00539c90 {
@@ -12608,7 +12607,7 @@ bool __cdecl FUN_00539c90(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 }   // namespace f3m_00539c90
 
-// @f3 0x005265f0 (community match, verified in this file)
+// @f3 0x005265f0
 namespace f3m_005265f0 {
 class TESObjectREFR
 {
@@ -12788,7 +12787,7 @@ bool __cdecl FUN_005265f0(int unusedFirst, int unusedSecond, TESObjectREFR* p)
 }
 }   // namespace f3m_005265f0
 
-// @f3 0x00520570 (community match, verified in this file)
+// @f3 0x00520570
 namespace f3m_00520570 {
 void FUN_00689a90(float, float, float);
 
@@ -12813,7 +12812,7 @@ bool __cdecl FUN_00520570(f3m_0052fe90::f3m_0052fe90::ParamInfo* paramInfo, void
 }
 }   // namespace f3m_00520570
 
-// @f3 0x0052c470 (community match, verified in this file)
+// @f3 0x0052c470
 extern char DAT_0107a0f2;
 extern char DAT_010f3324;
 namespace f3m_0052c470 {
@@ -12838,7 +12837,7 @@ bool FUN_0052c470(unsigned int a1, unsigned int a2, unsigned int a3, unsigned in
 }
 }   // namespace f3m_0052c470
 
-// @f3 0x0052caa0 (community match, verified in this file)
+// @f3 0x0052caa0
 namespace f3m_0052caa0 {
 
 bool __cdecl Script_GetHasNoteConditionFunction(unsigned int a1, RunResult* a2, unsigned int a3, double* a4);
@@ -12856,7 +12855,7 @@ bool __cdecl FUN_0052caa0(unsigned int paramInfo, unsigned int scriptData, unsig
 }
 }   // namespace f3m_0052caa0
 
-// @f3 0x005252e0 (community match, verified in this file)
+// @f3 0x005252e0
 struct RunResult;
 bool __cdecl Script_GetShouldAttackConditionFunction(unsigned int a1, RunResult* result, int a3, unsigned int a4);
 
@@ -12870,7 +12869,7 @@ bool __cdecl Script_GetShouldAttack(unsigned int a1, unsigned int a2, unsigned i
     return Script_GetShouldAttackConditionFunction(a3, result, 0, a7);
 }
 
-// @f3 0x00526920 (community match, verified in this file)
+// @f3 0x00526920
 #include <math.h>
 extern float DAT_0116ef80;
 extern float DAT_01068000;
@@ -12897,7 +12896,7 @@ bool __cdecl FUN_00526920(unsigned int a1, unsigned int a2, unsigned int a3, uns
 }
 }   // namespace f3m_00526920
 
-// @f3 0x005274f0 (community match, verified in this file)
+// @f3 0x005274f0
 namespace f3m_005274f0 {
 class LookupObj5274 {
 public:
@@ -12920,7 +12919,7 @@ bool __cdecl FUN_005274f0(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 }   // namespace f3m_005274f0
 
-// @f3 0x005247b0 (community match, verified in this file)
+// @f3 0x005247b0
 namespace f3m_005247b0 {
 namespace f3m_005247b0 {
 namespace f3m_005247b0 {
@@ -12948,7 +12947,7 @@ bool __cdecl Script_SameRace(ParamInfo* paramInfo, void* scriptData, TESObjectRE
 }
 }   // namespace f3m_005247b0
 
-// @f3 0x00529f50 (community match, verified in this file)
+// @f3 0x00529f50
 namespace f3m_00529f50 {
 // 0x00529f50
 extern bool __cdecl Script_GetVATSModeConditionFunction(void* a1, int a2, int a3, void* a4);
@@ -12961,7 +12960,7 @@ bool __cdecl Script_GetVATSModeFunction(void* a0, int a1, void* a2, void* a3, in
 }
 }   // namespace f3m_00529f50
 
-// @f3 0x00525410 (community match, verified in this file)
+// @f3 0x00525410
 struct RunResult;
 struct FUN_005101b0_Obj;
 
@@ -12977,7 +12976,7 @@ bool Script_GetInWorldspace(unsigned int a1, unsigned int a2, unsigned int a3, u
     return Script_GetInWorldspaceConditionFunction((FUN_005101b0_Obj*)a3, result, 0, (void*)a7);
 }
 
-// @f3 0x005255a0 (community match, verified in this file)
+// @f3 0x005255a0
 namespace f3m_005255a0 {
 namespace f3m_005255a0 {
 class Settable {
@@ -13002,7 +13001,7 @@ bool __cdecl FUN_005255a0(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 }   // namespace f3m_005255a0
 
-// @f3 0x0052ef70 (community match, verified in this file)
+// @f3 0x0052ef70
 namespace f3m_0052ef70 {
 bool __cdecl Script_GetThreatRatioConditionFunction(unsigned int thisObj, RunResult* object, int unk, unsigned int result);
 
@@ -13017,7 +13016,7 @@ bool Script_GetThreatRatioFunction(unsigned int a1, unsigned int a2, unsigned in
 }
 }   // namespace f3m_0052ef70
 
-// @f3 0x0052a450 (community match, verified in this file)
+// @f3 0x0052a450
 namespace f3m_0052a450 {
 extern "C" void __cdecl FUN_00512360(int a1, int a2, int a3, double* a4);
 
@@ -13029,7 +13028,7 @@ void FUN_0052a450(int a1, int a2, int a3, int a4, int a5, int a6, double* a7)
 }
 }   // namespace f3m_0052a450
 
-// @f3 0x00530f90 (community match, verified in this file)
+// @f3 0x00530f90
 namespace f3m_00530f90 {
 namespace f3m_00530f90 {
 
@@ -13092,7 +13091,7 @@ bool __cdecl Script_ReloadCurrentClimate(void* paramInfo, void* scriptData, void
 }
 }   // namespace f3m_00530f90
 
-// @f3 0x00528c50 (community match, verified in this file)
+// @f3 0x00528c50
 namespace f3m_00528c50 {
 class VT {
 public:
@@ -13131,7 +13130,7 @@ bool __cdecl Script_AddFaceAnimNoteFunction(void* a1, void* a2, void* a3, void* 
 }
 }   // namespace f3m_00528c50
 
-// @f3 0x00528090 (community match, verified in this file)
+// @f3 0x00528090
 namespace f3m_00528090 {
 namespace f3m_00528090 {
 
@@ -13174,7 +13173,7 @@ bool __cdecl Script_GetCrimeKnownFunction(f3m_00528090::f3m_00528090::ParamInfo*
     return true;
 }
 
-// @f3 0x0052c6b0 (community match, verified in this file)
+// @f3 0x0052c6b0
 namespace f3m_0052c6b0 {
 namespace f3m_0052c6b0 {
 
@@ -13215,7 +13214,7 @@ bool __cdecl Script_SetTalkingActivatorActorFunction(unsigned int a1, unsigned i
 }
 }   // namespace f3m_0052c6b0
 
-// @f3 0x00525470 (community match, verified in this file)
+// @f3 0x00525470
 namespace f3m_00525470 {
 struct Target525470 {void FUN_004d3340(bool);};
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Target525470**,int*);
@@ -13223,7 +13222,7 @@ bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Target525470
 bool __cdecl Script_SetCellPublicFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){Target525470* target=0;int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&target,&value))return false;if(target)target->FUN_004d3340(value>0);return true;}
 }   // namespace f3m_00525470
 
-// @f3 0x00525800 (community match, verified in this file)
+// @f3 0x00525800
 namespace match525800 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool Script_GetIsRaceConditionFunction(void*,void*,void*,void*);
@@ -13236,7 +13235,7 @@ bool Script_GetPCIsRace(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,vo
 }
 }
 
-// @f3 0x00529760 (community match, verified in this file)
+// @f3 0x00529760
 namespace f3m_00529760 {
 struct Target529760 {void FUN_005512f0(unsigned,bool);};
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Target529760**,int*);
@@ -13244,14 +13243,14 @@ bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Target529760
 bool __cdecl Script_SetPCFactionAttackFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){Target529760* target=0;int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&target,&value))return false;if(value)target->FUN_005512f0(32,true);else target->FUN_005512f0(32,false);return true;}
 }   // namespace f3m_00529760
 
-// @f3 0x00527d80 (community match, verified in this file)
+// @f3 0x00527d80
 namespace f3m_00527d80 {
 bool __cdecl Script_GetWeaponAnimTypeConditionFunction(void*,int,int,void*);
 // pdb: Script::GetWeaponAnimTypeFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetWeaponAnimTypeFunction(void*,void*,void* reference,void*,void*,void*,void* result) {if(reference)return Script_GetWeaponAnimTypeConditionFunction(reference,0,0,result);return true;}
 }   // namespace f3m_00527d80
 
-// @f3 0x00528ea0 (community match, verified in this file)
+// @f3 0x00528ea0
 namespace f3m_00528ea0 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void*,int*);
 struct ExtractedFlags {void FUN_0044f750(unsigned,bool,bool);};
@@ -13268,7 +13267,7 @@ bool __cdecl FUN_00528ea0(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 }
 }   // namespace f3m_00528ea0
 
-// @f3 0x00527da0 (community match, verified in this file)
+// @f3 0x00527da0
 namespace f3m_00527da0 {
 namespace match527da0 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
@@ -13282,14 +13281,14 @@ bool Script_IsWeaponSkillTypeFunction(void* a1,void* a2,void* a3,void* a4,void* 
 }
 }   // namespace f3m_00527da0
 
-// @f3 0x005297e0 (community match, verified in this file)
+// @f3 0x005297e0
 namespace f3m_005297e0 {
 void __cdecl Script_GetDestroyedConditionFunction(void*,int,int,void*);
 // pdb: Script::GetDestroyedFunction | TESScriptFunctions.obj | fnv360_0822_retail, caller_sim + bridge(caller_sim|caller_sim) + skyrim(caller_sim), high
 bool __cdecl Script_GetDestroyedFunction(void*,void*,void* reference,void*,void*,void*,void* result) {Script_GetDestroyedConditionFunction(reference,0,0,result);return true;}
 }   // namespace f3m_005297e0
 
-// @f3 0x00524f10 (community match, verified in this file)
+// @f3 0x00524f10
 namespace f3m_00524f10 {
 class TESObjectREFR {
 public:
@@ -13314,7 +13313,7 @@ bool __cdecl Script_GetStageDone(void* paramInfo, void* scriptData, ::TESObjectR
 }
 }   // namespace f3m_00524f10
 
-// @f3 0x0053a2a0 (community match, verified in this file)
+// @f3 0x0053a2a0
 extern void* DAT_00dd8ff8[];
 namespace f3m_0053a2a0 {
 extern void (__stdcall* DAT_00dd9000)(void*);
@@ -13330,7 +13329,7 @@ DeletingArray* DeletingArray::FUN_0053a2a0(unsigned flags) {
 
 }   // namespace f3m_0053a2a0
 
-// @f3 0x0052da70 (community match, verified in this file)
+// @f3 0x0052da70
 namespace f3m_0052da70 {
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,void**);
 bool __cdecl FUN_00513200(void*,void*,int,void*);
@@ -13343,7 +13342,7 @@ bool __cdecl FUN_0052da70(void* a1,void* a2,void* reference,void* a4,void* a5,vo
 }
 }   // namespace f3m_0052da70
 
-// @f3 0x00522240 (community match, verified in this file)
+// @f3 0x00522240
 namespace f3m_00522240 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
 bool __cdecl Script_IsLimbGoneConditionFunction(void*,int,int,double*);
@@ -13355,7 +13354,7 @@ bool __cdecl Script_IsLimbGoneFunction(int a1,int a2,void* object,int a4,int a5,
 }
 }   // namespace f3m_00522240
 
-// @f3 0x00526e30 (community match, verified in this file)
+// @f3 0x00526e30
 namespace f3m_00526e30 {
 struct RunResult;
 
@@ -13383,7 +13382,7 @@ bool __cdecl FUN_00526e30(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 }   // namespace f3m_00526e30
 
-// @f3 0x0052ff00 (community match, verified in this file)
+// @f3 0x0052ff00
 namespace f3m_0052ff00 {
 bool __cdecl FUN_00517950(unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int*);
 bool __cdecl Script_IsInCritStageConditionFunction(unsigned int, unsigned int, unsigned int, unsigned int);
@@ -13391,7 +13390,7 @@ bool __cdecl Script_IsInCritStageConditionFunction(unsigned int, unsigned int, u
 bool Script_IsInCritStageFunction(unsigned int a1,unsigned int a2,unsigned int a3,unsigned int a4,unsigned int a5,unsigned int a6,unsigned int a7,unsigned int a8) { unsigned int value=0; if (!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&value)) return false; return Script_IsInCritStageConditionFunction(a3,value,0,a7); }
 }   // namespace f3m_0052ff00
 
-// @f3 0x00538320 (community match, verified in this file)
+// @f3 0x00538320
 namespace f3m_00538320 {
 extern char DAT_00db3438[];struct Object5383{int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;int unk1C;int unk20;int unk24;int unk28;int unk2C;int unk30;const char*name;__forceinline const char*Name(){const char*text=name;return text?text:DAT_00db3438;}};
 namespace Global5383{struct Manager{void FUN_00bd0030(const char*,unsigned,Object5383*);};extern Manager*DAT_011790c8;extern Object5383*DAT_01079048;}
@@ -13401,7 +13400,7 @@ bool __cdecl FUN_00517950(int,int,int,int,int,int,int,Object5383**);
 bool __cdecl FUN_00538320(int a1,int a2,int a3,int a4,int a5,int a6,int,int a8){Object5383*object=0;if(FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&object)&&object){Global5383::DAT_011790c8->FUN_00bd0030(object->Name(),0x20000121,object);Global5383::DAT_011790c8->FUN_00bd0030(object->Name(),0x20000121,object);Global5383::DAT_011790c8->FUN_00bd0030(object->Name(),0x20000121,object);Global5383::DAT_01079048=object;}return true;}
 }   // namespace f3m_00538320
 
-// @f3 0x00529680 (community match, verified in this file)
+// @f3 0x00529680
 namespace f3m_00529680 {
 struct ToggleTarget { void FUN_005512f0(unsigned int,bool); };
 bool __cdecl FUN_00517950(unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,unsigned int,ToggleTarget**,unsigned int*);
@@ -13409,7 +13408,7 @@ bool __cdecl FUN_00517950(unsigned int,unsigned int,unsigned int,unsigned int,un
 bool Script_SetPlayerEnemyofFactionFunction(unsigned int a1,unsigned int a2,unsigned int a3,unsigned int a4,unsigned int a5,unsigned int a6,unsigned int unused,unsigned int a8) { ToggleTarget* obj=0; unsigned int enabled=0; if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&obj,&enabled)) return false; if(enabled) { obj->FUN_005512f0(16,true); return true; } obj->FUN_005512f0(16,false); return true; }
 }   // namespace f3m_00529680
 
-// @f3 0x0052bb90 (community match, verified in this file)
+// @f3 0x0052bb90
 namespace f3m_0052bb90 {
 struct FUN_0052bb90_Ref {
     virtual void v00();
@@ -13454,7 +13453,7 @@ bool __cdecl FUN_0052bb90(void* paramInfo, void* scriptData, FUN_0052bb90_Ref* t
 }
 }   // namespace f3m_0052bb90
 
-// @f3 0x0052de40 (community match, verified in this file)
+// @f3 0x0052de40
 extern char const DAT_00db3ab4[];
 namespace f3m_0052de40 {
 namespace task0265 {
@@ -13532,7 +13531,7 @@ bool __cdecl FUN_0052de40(
 }  // namespace task0265
 }   // namespace f3m_0052de40
 
-// @f3 0x00527870 (community match, verified in this file)
+// @f3 0x00527870
 namespace task0289 {
 
 struct RunResult;
@@ -13577,7 +13576,7 @@ bool __cdecl FUN_00527870(unsigned int param_1, unsigned int param_2, unsigned i
 
 }
 
-// @f3 0x0052fd70 (community match, verified in this file)
+// @f3 0x0052fd70
 namespace f3m_0052fd70 {
 bool __cdecl FUN_00517950(int a1, int a2, int a8, int a3, int a4, int a5, int a6, int* out);
 bool __cdecl Script_GetVATSLeftTargetVisibleConditionFunction(int a3, int v, int z, int a7);
@@ -13590,7 +13589,7 @@ bool __cdecl Script_GetVATSLeftTargetVisibleFunction(int a1, int a2, int a3, int
 }
 }   // namespace f3m_0052fd70
 
-// @f3 0x00524a10 (community match, verified in this file)
+// @f3 0x00524a10
 extern "C" float DAT_00dd6a24;
 namespace f3m_00524a10 {
 struct ActorValueView
@@ -13731,7 +13730,7 @@ bool __cdecl FUN_00524a10(void*, void*, ActorRepair* actor)
 }
 }   // namespace f3m_00524a10
 
-// @f3 0x00524160 (community match, verified in this file)
+// @f3 0x00524160
 // Adapted recovery:7341 with actual FO3 helper bindings.
 namespace task0290 {
 class ScriptParameter;
@@ -13775,7 +13774,7 @@ bool FUN_00524160(const ScriptParameter* apParameters,
 }
 }  // namespace fnv_005c54d0
 
-// @f3 0x00525e50 (community match, verified in this file)
+// @f3 0x00525e50
 namespace f3m_00525e50 {
 namespace fo3_525e50 {
 class ScriptParameter; class TESObjectREFR; class Script; class ScriptLocals;
@@ -13810,7 +13809,7 @@ bool Script_SetEnemyFunction(const ScriptParameter* pParams, const char* pScript
 }
 }   // namespace f3m_00525e50
 
-// @f3 0x0052cc00 (community match, verified in this file)
+// @f3 0x0052cc00
 namespace f3m_0052cc00 {
 namespace fo3_52cc00 {
 class ScriptParameter; class Script; class ScriptLocals;
@@ -13986,7 +13985,7 @@ bool FUN_0052cc00(const ScriptParameter* scriptParameter,
 }
 }   // namespace f3m_0052cc00
 
-// @f3 0x00526140 (community match, verified in this file)
+// @f3 0x00526140
 namespace f3m_00526140 {
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 class ScriptParameter; class Script; class ScriptLocals;
@@ -14286,7 +14285,7 @@ bool __cdecl FUN_00526140(const ScriptParameter* paramInfo, const char* scriptDa
 }
 }   // namespace f3m_00526140
 
-// @f3 0x0052d360 (community match, verified in this file)
+// @f3 0x0052d360
 namespace f3m_0052d360 {
 // Service near miss corrected using FNV recovery:7039.
 extern bool __cdecl FUN_00517950(int, int, int, int, int, int, int, int*, int*);
@@ -14308,7 +14307,7 @@ bool FUN_0052d360(int a, int b, int c, int d, int e, int f, int g, int h)
 }
 }   // namespace f3m_0052d360
 
-// @f3 0x0052d160 (community match, verified in this file)
+// @f3 0x0052d160
 namespace f3m_0052d160 {
 // Service near miss corrected using FNV recovery:7270.
 namespace match52d160 {
@@ -14336,7 +14335,7 @@ bool FUN_0052d160(void* a1, void* a2, void* a3, void* a4,
 }
 }   // namespace f3m_0052d160
 
-// @f3 0x0052d200 (community match, verified in this file)
+// @f3 0x0052d200
 namespace f3m_0052d200 {
 namespace f3_0052d200 {
 class ScriptParameter;
@@ -14372,7 +14371,7 @@ bool FUN_0052d200(const ScriptParameter* apParameters, const char* apCompiledPar
 }
 }   // namespace f3m_0052d200
 
-// @f3 0x0052e7e0 (community match, verified in this file)
+// @f3 0x0052e7e0
 namespace f3m_0052e7e0 {
 // FNV recovery:6330 adaptation with correct script-command signature.
 namespace task0316 {
@@ -14403,7 +14402,7 @@ bool Script_IsLastPlayedIdleFunction(const ScriptParameter* parameters,
 }
 }   // namespace f3m_0052e7e0
 
-// @f3 0x0052fb20 (community match, verified in this file)
+// @f3 0x0052fb20
 namespace f3m_0052fb20 {
 namespace fo3_52fb20 {
 class ScriptParameter; class TESObjectREFR; class Script; class ScriptLocals;
@@ -14427,7 +14426,7 @@ bool Script_IsCombatTargetFunction(const ScriptParameter* parameters, const char
 }
 }   // namespace f3m_0052fb20
 
-// @f3 0x0052d300 (community match, verified in this file)
+// @f3 0x0052d300
 namespace f3m_0052d300 {
 bool FUN_00517950(void* paramInfo, void* scriptData, void* opcodeOffset, void* thisObj,
                   void* containingObj, void* script, void* eventList, void* out);
@@ -14449,7 +14448,7 @@ bool FUN_0052d300(void* paramInfo, void* scriptData, void* thisObj, void* contai
 }
 }   // namespace f3m_0052d300
 
-// @f3 0x00528140 (community match, verified in this file)
+// @f3 0x00528140
 namespace f3m_00528140 {
 namespace f3_00528140 {
 class ScriptParameter;
@@ -14481,7 +14480,7 @@ bool __cdecl Script_GetCrimeFunction(const ScriptParameter* parameters, const ch
 }
 }   // namespace f3m_00528140
 
-// @f3 0x00529800 (community match, verified in this file)
+// @f3 0x00529800
 namespace f3m_00529800 {
 namespace DestroyedCondition0315 {
 class ScriptParameter; class Script; class ScriptLocals;
@@ -14509,7 +14508,7 @@ bool Script_SetDestroyedFunction(const ScriptParameter* parameters, const char* 
 }
 }   // namespace f3m_00529800
 
-// @f3 0x0052d2a0 (community match, verified in this file)
+// @f3 0x0052d2a0
 namespace f3m_0052d2a0 {
 namespace ScriptAction0324 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
@@ -14532,7 +14531,7 @@ bool __cdecl FUN_0052d2a0(int a1, int a2, int a3, int a4, int a5, int a6, int a7
 }
 }   // namespace f3m_0052d2a0
 
-// @f3 0x0052d3e0 (community match, verified in this file)
+// @f3 0x0052d3e0
 namespace f3m_0052d3e0 {
 namespace ScriptAction0325 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,int*);
@@ -14555,7 +14554,7 @@ bool __cdecl FUN_0052d3e0(int a1, int a2, int a3, int a4, int a5, int a6, int a7
 }
 }   // namespace f3m_0052d3e0
 
-// @f3 0x00524bd0 (community match, verified in this file)
+// @f3 0x00524bd0
 namespace f3m_00524bd0 {
 namespace task0329 {
 class ScriptParameter;
@@ -14578,7 +14577,7 @@ bool __cdecl Script_GetEquippedFunction(const ScriptParameter* parameters, const
 }
 }   // namespace f3m_00524bd0
 
-// @f3 0x00530600 (community match, verified in this file)
+// @f3 0x00530600
 extern int DAT_0106642c;
 extern const char DAT_00dd7610[];
 namespace f3m_00530600 {
@@ -14606,7 +14605,7 @@ bool __cdecl FUN_00530600(const ScriptParameter* parameters, const char* scriptD
 }
 }   // namespace f3m_00530600
 
-// @f3 0x005311e0 (community match, verified in this file)
+// @f3 0x005311e0
 // 0x005311e0 - script command wrapper around FUN_00517950.
 // Same shape as the matched siblings FUN_0052bb30 / Script_SetPCExpelledFunction, but this one
 // asks the opcode evaluator for a single float output and hands it to a sink
@@ -14661,7 +14660,7 @@ bool __cdecl FUN_005311e0(unsigned int a1, unsigned int a2, unsigned int a3,
     return true;
 }
 
-// @f3 0x005303a0 (community match, verified in this file)
+// @f3 0x005303a0
 namespace n530{
 struct Base530{char pad[4];unsigned char typeID;void TESObjectDOOR_SetMinimalUse(bool minimal);};
 struct Ref530{char pad[0x1c];Base530* base;};
@@ -14687,7 +14686,7 @@ bool FUN_005303a0(unsigned int a1,unsigned int a2,n530::Ref530* a3,unsigned int 
     return true;
 }
 
-// @f3 0x0052ea20 (community match, verified in this file)
+// @f3 0x0052ea20
 namespace f3m_0052ea20 {
 
 class TgtObj;
@@ -14770,7 +14769,7 @@ bool __cdecl Script_ClearActorsFactionsPlayerEnemyFunction(int a1, int a2, TgtOb
 }
 }   // namespace f3m_0052ea20
 
-// @f3 0x00524d70 (community match, verified in this file)
+// @f3 0x00524d70
 namespace f3m_00524d70 {
 
 int Script_GetTalkedToPCConditionFunction(int a1, int a2, int a3, int a4);
@@ -14781,7 +14780,7 @@ int Script_GetTalkedToPC(int a1, int a2, int a3, int a4, int a5, int a6, int a7)
 }
 }   // namespace f3m_00524d70
 
-// @f3 0x00525220 (community match, verified in this file)
+// @f3 0x00525220
 namespace f3m_00525220 {
 
 int Script_GetWeatherPercentConditionFunction(int a0, int a1, int a2, int a3);
@@ -14792,7 +14791,7 @@ int Script_GetWeatherPercentFunction(int p0, int p1, int p2, int p3, int p4, int
 }
 }   // namespace f3m_00525220
 
-// @f3 0x00530bb0 (community match, verified in this file)
+// @f3 0x00530bb0
 extern int DAT_0116efb0;
 extern char DAT_0116efc8;
 namespace f3m_00530bb0 {
@@ -14807,7 +14806,7 @@ int FUN_00530bb0()
 }
 }   // namespace f3m_00530bb0
 
-// @f3 0x005302f0 (community match, verified in this file)
+// @f3 0x005302f0
 namespace f3m_005302f0 {
 
 class TgtObj;
@@ -14833,7 +14832,7 @@ bool FUN_005302f0()
 }
 }   // namespace f3m_005302f0
 
-// @f3 0x005307d0 (community match, verified in this file)
+// @f3 0x005307d0
 namespace f3m_005307d0 {
 namespace f3_0586 {
 class ScriptParameter;
@@ -14883,7 +14882,7 @@ bool FUN_005307d0(const ScriptParameter* parameter, const char* functionName,
 }
 }   // namespace f3m_005307d0
 
-// @f3 0x00530900 (community match, verified in this file)
+// @f3 0x00530900
 namespace f3m_00530900 {
 void __cdecl FUN_00887da0(const char*,...);
 struct Form530900 {int unk00;unsigned char kind;void TESWaterForm_SetRemappedWaterForm(Form530900*);};
@@ -14902,7 +14901,7 @@ bool __cdecl FUN_00530900(int a1,int a2,int a3,int a4,int a5,int a6,double* out,
 }
 }   // namespace f3m_00530900
 
-// @f3 0x00520940 (community match, verified in this file)
+// @f3 0x00520940
 namespace f3m_00520940 {
 
 struct Vec3i { int x, y, z; };
@@ -15059,7 +15058,7 @@ bool __cdecl FUN_00520940(unsigned int a1, unsigned int a2, unsigned int a3, uns
 
 }
 
-// @f3 0x0053d430 (community match, verified in this file)
+// @f3 0x0053d430
 namespace f3m_0053d430 {
 struct QHeap { void FUN_0086ba60(void* p); };
 extern QHeap DAT_01090a78;
@@ -15096,7 +15095,7 @@ bool __cdecl FUN_0053d430(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 }
 
-// @f3 0x0053bb40 (community match, verified in this file)
+// @f3 0x0053bb40
 #include <stdio.h>
 #include <stdarg.h>
 namespace f3m_0053bb40 {
@@ -15147,7 +15146,7 @@ bool __cdecl Script_SetTreeMipmapBias(void* a1, void* a2, void* a3, void* a4, vo
 }
 }
 
-// @f3 0x0052ea90 (community match, verified in this file)
+// @f3 0x0052ea90
 namespace f3m_0052ea90 {
 bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
 struct Q54d4a0 { void FUN_0054d4a0(); };
@@ -15168,7 +15167,7 @@ bool __cdecl FUN_0052ea90(void* paramInfo, void* scriptData, void* thisObj, void
 }
 }
 
-// @f3 0x005215a0 (community match, verified in this file)
+// @f3 0x005215a0
 namespace q5215 {
 struct ParamInfo; class ScriptEventList; class TESObjectREFR; struct Script;
 struct Player { void FUN_00783100(const char*, int); };
@@ -15188,7 +15187,7 @@ bool __cdecl FUN_005215a0(ParamInfo* a1, void* a2, TESObjectREFR* a3, TESObjectR
 }
 }
 
-// @f3 0x0052f2b0 (community match, verified in this file)
+// @f3 0x0052f2b0
 namespace f3m_52f2b0 {
 struct Ref52F2 {};
 struct Item52F2 {int unk00;unsigned char type;void FUN_004be1a0(Ref52F2*);};
@@ -15216,7 +15215,7 @@ bool __cdecl FUN_0052f2b0(void* a,void* b,Ref52F2* reference,void* d,Script52F2*
 
 }
 
-// @f3 0x00523bd0 (community match, verified in this file)
+// @f3 0x00523bd0
 namespace f3m_00523bd0 {
 namespace f3m_00523bd0 {
 struct ParamInfo;
@@ -15432,7 +15431,7 @@ bool __cdecl FUN_00523bd0(ParamInfo* paramInfo, void* scriptData, TESForm* thisO
 }
 }   // namespace f3m_00523bd0
 
-// @f3 0x005338c0 (community match, verified in this file)
+// @f3 0x005338c0
 extern class FUN_0052f920_Obj* DAT_0107a104;
 extern float DAT_0116da00;
 extern float DAT_0116da0c;
@@ -15474,7 +15473,7 @@ bool __cdecl FUN_005338c0(int a1, int a2, int a3, int a4, int a5, int a6, int a7
     return true;
 }
 
-// @f3 0x00524540 (community match, verified in this file)
+// @f3 0x00524540
 extern long DAT_0116d6bc;
 extern const char DAT_00dd6a00[], DAT_00dd69f0[], DAT_00dd69cc[];
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,char*);
@@ -15518,7 +15517,7 @@ bool __cdecl FUN_00524540(void* p1,void* p2,void* p3,void* p4,void* p5,void* p6,
     return true;
 }
 
-// @f3 0x0052bc60 (community match, verified in this file)
+// @f3 0x0052bc60
 extern __declspec(thread) unsigned int tlsArr[0xb0];
 namespace f3m_0052bc60 {
 
@@ -15573,7 +15572,7 @@ bool Script_SetItemValueFunction(unsigned int a1, unsigned int a2, f3m_0052bc60:
 }
 }   // namespace f3m_0052bc60
 
-// @f3 0x00539e80 (community match, verified in this file)
+// @f3 0x00539e80
 namespace f3m_00539e80 {
 class TESObjectREFR_9e80 {
 public:
@@ -15620,7 +15619,7 @@ bool FUN_00539e80(void* arg1, void* arg2, TESObjectREFR_9e80* ref)
 }
 }   // namespace f3m_00539e80
 
-// @f3 0x0052d900 (community match, verified in this file)
+// @f3 0x0052d900
 namespace f3m_0052d900 {
 
 struct TLSData_52d900 {
@@ -15644,7 +15643,7 @@ bool __cdecl Script_GetAnimActionFunction(void* paramInfo, void* scriptData, TES
 }
 }   // namespace f3m_0052d900
 
-// @f3 0x0052d8b0 (community match, verified in this file)
+// @f3 0x0052d8b0
 namespace f3m_0052d8b0 {
 struct TlsBlock52d8b0 {
     unsigned char pad[0x250];
@@ -15665,7 +15664,7 @@ bool Script_GetIsTurningFunction(void* a0, void* a1, void* obj, void* a3, void* 
 }
 }   // namespace f3m_0052d8b0
 
-// @f3 0x0052b7c0 (community match, verified in this file)
+// @f3 0x0052b7c0
 namespace f3m_0052b7c0 {
 
 bool __cdecl Script_GetNoRumorsConditionFunction(void* obj, int a2, int a3, double* out);
@@ -15688,7 +15687,7 @@ bool __cdecl Script_GetNoRumorsFunction(void* paramInfo, void* scriptData, void*
 }
 }   // namespace f3m_0052b7c0
 
-// @f3 0x00529c30 (community match, verified in this file)
+// @f3 0x00529c30
 namespace f3m_00529c30 {
 struct Target529c {
 int unk000;
@@ -15934,7 +15933,7 @@ bool __cdecl Script_SetForceRun(unsigned int a1,unsigned int a2,void* object,uns
 }
 }   // namespace f3m_00529c30
 
-// @f3 0x00531f60 (community match, verified in this file)
+// @f3 0x00531f60
 namespace f3m_00531f60 {
 extern float DAT_00dcfa84;
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*);
@@ -16122,7 +16121,7 @@ bool __cdecl FUN_00531f60(int a1,int a2,int a3,int a4,int a5,int a6,int a7,int a
 }
 }   // namespace f3m_00531f60
 
-// @f3 0x0052c4d0 (community match, verified in this file)
+// @f3 0x0052c4d0
 namespace f3m_0052c4d0 {
 void __cdecl Script_IsEssentialConditionFunction(int,int,int,double*);
 void __cdecl FUN_006195d0(const char*,...);
@@ -16286,7 +16285,7 @@ bool __cdecl Script_IsEssentialFunction(int,int,int a3,int,int,int,double* value
 }
 }   // namespace f3m_0052c4d0
 
-// @f3 0x0052ccb0 (community match, verified in this file)
+// @f3 0x0052ccb0
 namespace f3m_0052ccb0 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*);
 void __cdecl FUN_006195d0(const char*,...);
@@ -16454,7 +16453,7 @@ bool __cdecl Script_SetGlobalTimeMultiplierFunction(int a1,int a2,int a3,int a4,
 }
 }   // namespace f3m_0052ccb0
 
-// @f3 0x0052d860 (community match, verified in this file)
+// @f3 0x0052d860
 extern const char DAT_00dd73ac[];
 namespace f3m_0052d860 {
 struct LocalTlsD8 {
@@ -16615,7 +16614,7 @@ extern void __cdecl FUN_006195d0(const char*, ...);
 bool __cdecl Script_GetIsMovingFunction(int a, int b, void* c, int d, int e, int f, double* result) { FUN_00513100(c,0,0,result); if (*(unsigned char*)&tlsD8.unk250) FUN_006195d0(DAT_00dd73ac,*result); return true; }
 }   // namespace f3m_0052d860
 
-// @f3 0x0052c060 (community match, verified in this file)
+// @f3 0x0052c060
 extern char DAT_00dd7008[];
 extern char DAT_00dd7000[];
 extern char DAT_00dd6fec[];
@@ -16636,7 +16635,7 @@ bool __cdecl Script_ToggleFogOfWar() {
 
 }   // namespace f3m_0052c060
 
-// @f3 0x0052c5c0 (community match, verified in this file)
+// @f3 0x0052c5c0
 extern const char DAT_00dd70e0[];
 namespace f3m_0052c5c0 {
 namespace match52c5c0 {
@@ -16803,7 +16802,7 @@ bool Script_GetTimeDeadFunction(void* a,void* b,void* c,void* d,void* e,void* f,
 }
 }   // namespace f3m_0052c5c0
 
-// @f3 0x0052b400 (community match, verified in this file)
+// @f3 0x0052b400
 namespace f3m_0052b400 {
 struct Target52b4;typedef void (__thiscall *Apply52b4)(Target52b4*,float);
 struct Table52b4 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; int unk29C; int unk2A0; int unk2A4; int unk2A8; int unk2AC; int unk2B0; int unk2B4; int unk2B8; int unk2BC; int unk2C0; int unk2C4; int unk2C8; int unk2CC; int unk2D0; int unk2D4; int unk2D8; int unk2DC; int unk2E0; int unk2E4; int unk2E8; int unk2EC; int unk2F0; int unk2F4; int unk2F8; int unk2FC; int unk300; int unk304; int unk308; int unk30C; int unk310; int unk314; int unk318; int unk31C; int unk320; int unk324; int unk328; int unk32C; int unk330; int unk334; int unk338; int unk33C; int unk340; int unk344; int unk348; int unk34C; int unk350; int unk354; int unk358; int unk35C; int unk360; int unk364; int unk368; int unk36C; int unk370; int unk374; int unk378; int unk37C; int unk380; int unk384; int unk388; int unk38C; int unk390; int unk394; int unk398; int unk39C; int unk3A0; int unk3A4; int unk3A8; int unk3AC; int unk3B0; int unk3B4; int unk3B8; int unk3BC; int unk3C0; int unk3C4; int unk3C8; int unk3CC; int unk3D0; int unk3D4; int unk3D8; int unk3DC; int unk3E0; int unk3E4; int unk3E8; int unk3EC; int unk3F0; int unk3F4; int unk3F8; int unk3FC; int unk400; int unk404; int unk408; int unk40C; int unk410; int unk414; int unk418; int unk41C; int unk420; int unk424; int unk428; int unk42C; int unk430; int unk434; int unk438; int unk43C; int unk440; int unk444; int unk448; int unk44C; int unk450; int unk454; int unk458; int unk45C; int unk460; int unk464; int unk468; int unk46C; int unk470; int unk474; int unk478; int unk47C; int unk480; int unk484; int unk488; int unk48C; int unk490; int unk494; int unk498; int unk49C; int unk4A0; int unk4A4; int unk4A8; int unk4AC; int unk4B0; int unk4B4; int unk4B8; int unk4BC; int unk4C0; int unk4C4; int unk4C8; int unk4CC; int unk4D0; int unk4D4; int unk4D8; int unk4DC; int unk4E0; int unk4E4; int unk4E8; int unk4EC; int unk4F0; int unk4F4; int unk4F8; int unk4FC; int unk500; int unk504; int unk508; int unk50C; int unk510; int unk514; int unk518; int unk51C; int unk520; int unk524; int unk528; int unk52C; Apply52b4 unk530;};
@@ -16816,7 +16815,7 @@ struct Thread52b4 {int unk00; int unk04; int unk08; int unk0C; int unk10; int un
 bool Script_SetPackageDurationFunction(int a,int b,void* c,int d,int e,int f,int g,int h){float value=0.0f;Actor52b4* actor=FUN_00c0050a(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(!FUN_00517950(a,b,(void*)h,(int)c,d,e,f,&value))return false;if(actor){Target52b4* target=actor->unk60;if(target)target->unk00->unk530(target,value);if(thread52b4.unk250)FUN_006195d0(DAT_00dd6df0,(double)value);}return true;}
 }   // namespace f3m_0052b400
 
-// @f3 0x0052dd90 (community match, verified in this file)
+// @f3 0x0052dd90
 extern const char DAT_00dd747c[];
 namespace f3m_0052dd90 {
 __declspec(thread) bool DAT_0117c250=false;
@@ -16846,7 +16845,7 @@ bool __cdecl FUN_0052dd90(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 }
 }   // namespace f3m_0052dd90
 
-// @f3 0x005299f0 (community match, verified in this file)
+// @f3 0x005299f0
 namespace match5299f0 {
 struct Tls5299f0 {
  int unk000;
@@ -17016,7 +17015,7 @@ bool Script_GetPackageTargetFunction(void* a,void* b,void* input,void* d,void* e
 }
 }
 
-// @f3 0x0052e560 (community match, verified in this file)
+// @f3 0x0052e560
 namespace f3m_0052e560 {
 struct Field52e5 {int unk00;};
 struct Owner52e5 {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; Field52e5 unk40;void FUN_004e8130(int);void FUN_004e6c50();};
@@ -17026,7 +17025,7 @@ extern bool __cdecl FUN_00517950(int,int,int,Owner52e5*,int,int,int,int*);extern
 bool FUN_0052e560(int a,int b,Owner52e5* c,int d,int e,int f,int g,int h){int value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;if(c){Field52e5* field=&c->unk40;FUN_005166a0(c,field);Script_SetActionFlag(value,field,0x20000000);Script_SetActionFlag(value,field,0x10000000);c->FUN_004e8130(value);if(DAT_0117c278<5){++DAT_0117c278;c->FUN_004e6c50();--DAT_0117c278;}}return true;}
 }   // namespace f3m_0052e560
 
-// @f3 0x00520a20 (community match, verified in this file)
+// @f3 0x00520a20
 namespace Script0A20 {
 struct Result { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; unsigned flags; };
 extern Result* DAT_01071d1c;
@@ -17051,7 +17050,7 @@ return success;
 }
 }
 
-// @f3 0x00521e30 (community match, verified in this file)
+// @f3 0x00521e30
 #include <math.h>
 namespace f3m_00521e30 {
 struct Actor521e {void FUN_006f6120(unsigned,float);};
@@ -17062,7 +17061,7 @@ extern Actor521e* __cdecl FUN_00c0050a(void*,int,void*,void*,int);extern bool __
 bool FUN_00521e30(int a,int b,void* c,int d,int e,int f,int g,int h){unsigned index=0;float value=0.0f;if(!FUN_00517950(a,b,h,c,d,e,f,&index,&value))return false;Actor521e* actor=FUN_00c0050a(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){Info521e* info=DAT_01073eb8[index];if(!info->Blocked()){float amount=info->Negative()?-value:(float)fabs(value);actor->FUN_006f6120(index,amount);return true;}if(DAT_0117c250)FUN_006195d0(DAT_00dd64e4,ActorValue_GetActorValueScriptName(index));}return true;}
 }   // namespace f3m_00521e30
 
-// @f3 0x00521c00 (community match, verified in this file)
+// @f3 0x00521c00
 namespace match521c00 {
 struct Tls521c00 {
  int unk000;
@@ -17493,7 +17492,7 @@ bool FUN_00521c00(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* 
 }
 }
 
-// @f3 0x00531180 (community match, verified in this file)
+// @f3 0x00531180
 namespace f3m_00531180 {
 struct Renderer531180 {
     char pad00[0x131];
@@ -17514,7 +17513,7 @@ bool __cdecl Script_ToggleWireframeFunction() {
 }
 }   // namespace f3m_00531180
 
-// @f3 0x00525bc0 (community match, verified in this file)
+// @f3 0x00525bc0
 namespace f3m_00525bc0 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,unsigned*,unsigned*);
 extern void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
@@ -17534,14 +17533,14 @@ bool __cdecl FUN_00525bc0(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 }
 }   // namespace f3m_00525bc0
 
-// @f3 0x00520f30 (community match, verified in this file)
+// @f3 0x00520f30
 namespace f3m_00520f30 {
 struct Actor520f;struct Member520f {Actor520f* FUN_0040b460();};struct Actor520f {int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; Member520f unk40;const char* FUN_004e9a10();};extern int DAT_00f47aa8,DAT_00f47ac4;extern Actor520f* __cdecl FUN_00c0050a(void*,int,void*,void*,int);extern __declspec(thread) bool DAT_0117c250;extern char DAT_00dd62a0[],DAT_00dd6280[];extern void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::ShowHeadTrackTarget | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_ShowHeadTrackTarget(int a,int b,void* input){Actor520f* actor=FUN_00c0050a(input,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){Actor520f* child=actor->unk40.FUN_0040b460();if(DAT_0117c250){if(child){FUN_006195d0(DAT_00dd62a0,actor->FUN_004e9a10(),child->FUN_004e9a10());return true;}FUN_006195d0(DAT_00dd6280,actor->FUN_004e9a10());}}return true;}
 }   // namespace f3m_00520f30
 
-// @f3 0x0052b8c0 (community match, verified in this file)
+// @f3 0x0052b8c0
 extern char DAT_00dd6e84[];
 namespace f3m_0052b8c0 {
 bool __cdecl FUN_005129e0(void*,int,int,double*);
@@ -17556,7 +17555,7 @@ bool __cdecl FUN_0052b8c0(int a,int b,void* object,int d,int e,int f,double* res
 }
 }   // namespace f3m_0052b8c0
 
-// @f3 0x00524230 (community match, verified in this file)
+// @f3 0x00524230
 namespace f3m_00524230 {
 extern bool DAT_01079b48;
 struct CodexAction423 { void FUN_006d45c0(); };
@@ -17569,7 +17568,7 @@ bool __cdecl FUN_00524230() {
 }
 }   // namespace f3m_00524230
 
-// @f3 0x00521020 (community match, verified in this file)
+// @f3 0x00521020
 extern bool DAT_0108c3ed;
 extern __declspec(thread) char g_condDebug521020[];
 namespace f3m_00521020 {
@@ -17583,7 +17582,7 @@ bool __cdecl Script_ToggleLowProcess() {
 }
 }   // namespace f3m_00521020
 
-// @f3 0x0052e030 (community match, verified in this file)
+// @f3 0x0052e030
 extern char DAT_00dd74b4[];
 namespace f3m_0052e030 {
 extern bool __cdecl FUN_006c1200(int);
@@ -17598,7 +17597,7 @@ bool __cdecl FUN_0052e030(int a,int b,int c,int d,int e,int f,double* out) {
 }
 }   // namespace f3m_0052e030
 
-// @f3 0x00537d60 (community match, verified in this file)
+// @f3 0x00537d60
 namespace f3m_00537d60 {
 // 0x00537d60 - toggles decal rendering and logs the new state; always true.
 struct DecalOptions537d60 {
@@ -17626,7 +17625,7 @@ bool __cdecl FUN_00537d60() {
 }
 }   // namespace f3m_00537d60
 
-// @f3 0x00531aa0 (community match, verified in this file)
+// @f3 0x00531aa0
 namespace match531aa0 {
 struct Object531aa0;
 struct Tls531aa0 {
@@ -18023,7 +18022,7 @@ bool FUN_00531aa0(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* 
 }
 }
 
-// @f3 0x00539ff0 (community match, verified in this file)
+// @f3 0x00539ff0
 namespace f3m_00539ff0 {
 namespace Open9FF0 {
 struct Tls { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8; int unkFC; int unk100; int unk104; int unk108; int unk10C; int unk110; int unk114; int unk118; int unk11C; int unk120; int unk124; int unk128; int unk12C; int unk130; int unk134; int unk138; int unk13C; int unk140; int unk144; int unk148; int unk14C; int unk150; int unk154; int unk158; int unk15C; int unk160; int unk164; int unk168; int unk16C; int unk170; int unk174; int unk178; int unk17C; int unk180; int unk184; int unk188; int unk18C; int unk190; int unk194; int unk198; int unk19C; int unk1A0; int unk1A4; int unk1A8; int unk1AC; int unk1B0; int unk1B4; int unk1B8; int unk1BC; int unk1C0; int unk1C4; int unk1C8; int unk1CC; int unk1D0; int unk1D4; int unk1D8; int unk1DC; int unk1E0; int unk1E4; int unk1E8; int unk1EC; int unk1F0; int unk1F4; int unk1F8; int unk1FC; int unk200; int unk204; int unk208; int unk20C; int unk210; int unk214; int unk218; int unk21C; int unk220; int unk224; int unk228; int unk22C; int unk230; int unk234; int unk238; int unk23C; int unk240; int unk244; int unk248; int unk24C; int unk250; int unk254; int unk258; int unk25C; int unk260; int unk264; int unk268; int unk26C; int unk270; int unk274; int unk278; int unk27C; int unk280; int unk284; int unk288; int unk28C; int unk290; int unk294; int unk298; }; __declspec(thread) Tls tls={0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,59};
@@ -18038,7 +18037,7 @@ bool Owner::FUN_00539ff0(const char* name) { Scope scope; if(name) FUN_00c007fc(
 }
 }   // namespace f3m_00539ff0
 
-// @f3 0x0052af20 (community match, verified in this file)
+// @f3 0x0052af20
 namespace f3m_0052af20 {
 extern bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,float*);
 extern void* __cdecl FUN_00c0050a(void*,int,const void*,const void*,int);
@@ -18420,14 +18419,14 @@ bool __cdecl FUN_0052af20(void* a1,void* a2,void* a3,void* a4,void* a5,void* a6,
 }
 }   // namespace f3m_0052af20
 
-// @f3 0x0052bc00 (community match, verified in this file)
+// @f3 0x0052bc00
 namespace f3m_0052bc00 {
 extern bool __cdecl Script_GetIgnoreFriendlyHitsConditionFunction(void*,int,int,double*);extern __declspec(thread) bool DAT_0117c250;extern char DAT_00dd6f48[],DAT_00dd6f2c[],DAT_00dbab78[];extern void __cdecl FUN_006195d0(const char*,...);
 // pdb: Script::GetIgnoreFriendlyHitsFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
 bool Script_GetIgnoreFriendlyHitsFunction(int a,int b,void* c,int d,int e,int f,double* output){bool result=Script_GetIgnoreFriendlyHitsConditionFunction(c,0,0,output);if(DAT_0117c250)FUN_006195d0(DAT_00dbab78,*output!=0.0?DAT_00dd6f48:DAT_00dd6f2c);return result;}
 }   // namespace f3m_0052bc00
 
-// @f3 0x00520fc0 (community match, verified in this file)
+// @f3 0x00520fc0
 extern bool DAT_0108c3ec;
 extern char DAT_00dd6004[];extern char DAT_00dd6000[];extern char DAT_00dd62b8[];
 namespace f3m_00520fc0 {
@@ -18443,7 +18442,7 @@ bool __cdecl Script_ToggleHighProcess(){
 }
 }   // namespace f3m_00520fc0
 
-// @f3 0x00520210 (community match, verified in this file)
+// @f3 0x00520210
 namespace Toggle0210 {
 extern unsigned char DAT_010f2c7c;
 extern const char DAT_00dd6004[]; extern const char DAT_00dd6000[]; extern const char DAT_00dd6178[];
@@ -18453,7 +18452,7 @@ struct Tls { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; i
 bool Script_ToggleRagdollAnim() { DAT_010f2c7c^=1; if(*(unsigned char*)&tls.unk250) FUN_006195d0(DAT_00dd6178,DAT_010f2c7c ? DAT_00dd6004 : DAT_00dd6000); return true; }
 }
 
-// @f3 0x00534140 (community match, verified in this file)
+// @f3 0x00534140
 extern __declspec(thread) char g_debug534140[];
 namespace f3m_00534140 {
 namespace S534140 {
@@ -18497,7 +18496,7 @@ bool Script_GetFactionReaction(void* paramInfo, void* scriptData, void* thisObj,
 }
 }   // namespace f3m_00534140
 
-// @f3 0x0052cd80 (community match, verified in this file)
+// @f3 0x0052cd80
 namespace f3m_0052cd80 {
 void __cdecl Script_GetLastHitCriticalConditionFunction(int,int,int,double*);
 void __cdecl FUN_006195d0(const char*,...);
@@ -18661,7 +18660,7 @@ bool __cdecl Script_GetLastHitCriticalFunction(int,int,int a3,int,int,int,double
 }
 }   // namespace f3m_0052cd80
 
-// @f3 0x0052cdd0 (community match, verified in this file)
+// @f3 0x0052cdd0
 extern char DAT_00dd718c[];
 namespace f3m_0052cdd0 {
 extern void __cdecl FUN_00512ec0(int,int,int,double*);
@@ -18671,7 +18670,7 @@ extern void __cdecl FUN_006195d0(const char*,...);
 bool __cdecl Script_IsPC1stPersonFunction(int a,int b,int c,int d,int e,int f,double* out) { FUN_00512ec0(c,0,0,out); if(DAT_0117c250) FUN_006195d0(DAT_00dd718c,*out); return true; }
 }   // namespace f3m_0052cdd0
 
-// @f3 0x00520340 (community match, verified in this file)
+// @f3 0x00520340
 namespace f3m_00520340 {
 namespace match520340 {
 struct Tls520340 {
@@ -18833,7 +18832,7 @@ bool FUN_00520340() {DAT_0116ef97=!DAT_0116ef97;if(tls.print)FUN_006195d0(DAT_00
 }
 }   // namespace f3m_00520340
 
-// @f3 0x00529bc0 (community match, verified in this file)
+// @f3 0x00529bc0
 extern __declspec(thread) char g_scriptDebug[];
 namespace f3m_00529bc0 {
 // Script_GetForceRun: script function "GetForceRun" -- writes 1.0 when the reference
@@ -18868,7 +18867,7 @@ bool __cdecl Script_GetForceRun(void* paramInfo, void* scriptData, TESObjectREFR
 }
 }   // namespace f3m_00529bc0
 
-// @f3 0x0052c570 (community match, verified in this file)
+// @f3 0x0052c570
 extern const char DAT_00dd70b8[];
 namespace f3m_0052c570 {
 namespace match52c570 {
@@ -19035,7 +19034,7 @@ bool Script_IsPlayerMovingIntoNewSpaceFunction(void* a,void* b,void* c,void* d,v
 }
 }   // namespace f3m_0052c570
 
-// @f3 0x0052a1b0 (community match, verified in this file)
+// @f3 0x0052a1b0
 extern FUN_0052f920_Obj* DAT_0107a104;
 extern __declspec(thread) char g_tls_52a1b0[];
 namespace f3m_0052a1b0 {
@@ -19059,7 +19058,7 @@ bool __cdecl FUN_0052a1b0()
 }
 }   // namespace f3m_0052a1b0
 
-// @f3 0x00521ab0 (community match, verified in this file)
+// @f3 0x00521ab0
 namespace f3m_00521ab0 {
 extern __declspec(thread) char g_debugFlags521ab0[];
 void FUN_006195d0(const char* format, ...);
@@ -19329,7 +19328,7 @@ bool FUN_00521ab0(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, voi
 }
 }   // namespace f3m_00521ab0
 
-// @f3 0x0052b9a0 (community match, verified in this file)
+// @f3 0x0052b9a0
 namespace f3m_0052b9a0 {
 struct Tls52b9 {
 int unk000;
@@ -19487,7 +19486,7 @@ bool __cdecl FUN_00512a00(void*,int,int,double*);void __cdecl FUN_006195d0(const
 bool __cdecl Script_IsActorRidingHorseFunction(int a1,int a2,void*object,int a4,int a5,int a6,double*out,int a8){bool result=FUN_00512a00(object,0,0,out);if(tls52b9.enabled)FUN_006195d0("Is actor riding horse >> %0.2f",*out);return result;}
 }   // namespace f3m_0052b9a0
 
-// @f3 0x00529b50 (community match, verified in this file)
+// @f3 0x00529b50
 extern __declspec(thread) char g_debugFlags529b50[];
 namespace f3m_00529b50 {
 void FUN_006195d0(const char* format, ...);
@@ -19512,7 +19511,7 @@ bool Script_GetLinkedRefFunction(void* paramInfo, void* scriptData, Ref529b50* t
 }
 }   // namespace f3m_00529b50
 
-// @f3 0x00520b20 (community match, verified in this file)
+// @f3 0x00520b20
 extern bool DAT_0108c3e5;
 extern const char str_00dd6004[],str_00dd6000[],str_00dd6218[];
 namespace f3m_00520b20 {
@@ -19526,7 +19525,7 @@ bool __cdecl Script_ToggleAiDetection() {
 }
 }   // namespace f3m_00520b20
 
-// @f3 0x005285b0 (community match, verified in this file)
+// @f3 0x005285b0
 extern __declspec(thread) bool DAT_0117c250;
 extern const char DAT_00dd6ae0[];
 namespace f3m_005285b0 {
@@ -19671,7 +19670,7 @@ bool __cdecl Script_AddFlamesFunction(int,int,Owner87* owner,int,int,int,double*
 
 }   // namespace f3m_005285b0
 
-// @f3 0x00520b70 (community match, verified in this file)
+// @f3 0x00520b70
 namespace Toggle129{
 extern int DAT_00f47ac4,DAT_00f47aa8;
 extern const char DAT_00dd6004[],DAT_00dd6000[],DAT_00dd622c[];
@@ -19735,7 +19734,7 @@ bool __cdecl FUN_00520b70(int,int,void* object){
 }
 }
 
-// @f3 0x0052cf70 (community match, verified in this file)
+// @f3 0x0052cf70
 extern __declspec(thread) char g_debugFlags52cf70[];
 namespace f3m_0052cf70 {
 void FUN_006195d0(const char* format, ...);
@@ -19838,7 +19837,7 @@ bool FUN_0052cf70(void* paramInfo, void* scriptData, TESObjectREFR* thisObj, voi
 }
 }   // namespace f3m_0052cf70
 
-// @f3 0x0052dce0 (community match, verified in this file)
+// @f3 0x0052dce0
 extern __declspec(thread) bool DAT_0117c250;extern const char DAT_00dd745c[];
 namespace f3m_0052dce0 {
 namespace Command191{
@@ -19857,7 +19856,7 @@ bool __cdecl FUN_0052dce0(void* param,void* data,void* actor,void* container,voi
 }
 }   // namespace f3m_0052dce0
 
-// @f3 0x00529ce0 (community match, verified in this file)
+// @f3 0x00529ce0
 namespace Query9ce0 {
 extern "C" void* __cdecl __RTDynamicCast(void*,long,void*,void*,int);
 extern char DAT_00f47aa8,DAT_00f47ac4; extern const char DAT_00dd6d18[];
@@ -20094,7 +20093,7 @@ bool __cdecl Script_GetForceSneak(void* a,void* b,void* input,void* d,void* e,vo
 }
 }
 
-// @f3 0x00523590 (community match, verified in this file)
+// @f3 0x00523590
 namespace f3m_00523590 {
 struct String5235 {int unk00,unk04,unk08;const char* unk0C;};
 extern bool __cdecl FUN_00517950(int,int,int,int,int,int,int,...);
@@ -20108,7 +20107,7 @@ __forceinline Value5235& GetResource5235(Value5235* temp,const char* path,unsign
 bool FUN_00523590(int a,int b,int c,int d,int e,int f,int g,int h){String5235* text=0;int mode=0;Resource5235 resource;if(FUN_00517950(a,b,h,c,d,e,f,&text,&mode)){Value5235 temp;resource=GetResource5235(&temp,text->unk0C,(mode>0?0x20:0x40000000)|0x101);resource.FUN_00bd00c0(0);}return true;}
 }   // namespace f3m_00523590
 
-// @f3 0x005240a0 (community match, verified in this file)
+// @f3 0x005240a0
 namespace f3m_005240a0 {
 struct Manager5240a0 {void BGSSaveLoadManager_SaveGame(const char*,int,bool);};
 extern Manager5240a0* DAT_010799fc;
@@ -20118,7 +20117,7 @@ bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,char*,int*);
 bool __cdecl FUN_005240a0(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){char text[512];int mode=0;if(!FUN_00517950(a,b,h,c,d,e,f,text,&mode))return false;DAT_010799fc->BGSSaveLoadManager_SaveGame(text,-1,mode!=0);return true;}
 }   // namespace f3m_005240a0
 
-// @f3 0x00529d50 (community match, verified in this file)
+// @f3 0x00529d50
 namespace f3m_00529d50 {
 __declspec(thread) bool DAT_0117c250=false;extern char DAT_00f47aa8,DAT_00f47ac4;extern const char DAT_00dd6d30[];void* __cdecl FUN_00c0050a(void*,long,void*,void*,int);void __cdecl FUN_006195d0(const char*,...);bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
 struct Actor529D {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk014;int unk018;int unk01C;int unk020;int unk024;int unk028;int unk02C;int unk030;int unk034;int unk038;int unk03C;int unk040;int unk044;int unk048;int unk04C;int unk050;int unk054;int unk058;int unk05C;int unk060;int unk064;int unk068;int unk06C;int unk070;int unk074;int unk078;int unk07C;int unk080;int unk084;int unk088;int unk08C;int unk090;int unk094;int unk098;int unk09C;int unk0A0;int unk0A4;int unk0A8;int unk0AC;int unk0B0;int unk0B4;int unk0B8;int unk0BC;int unk0C0;int unk0C4;int unk0C8;int unk0CC;int unk0D0;int unk0D4;int unk0D8;int unk0DC;int unk0E0;int unk0E4;int unk0E8;int unk0EC;int unk0F0;int unk0F4;int unk0F8;int unk0FC;int unk100;int unk104;int unk108;int unk10C;int unk110;int unk114;unsigned char unk118;bool enabled;};
@@ -20126,7 +20125,7 @@ struct Actor529D {int unk000;int unk004;int unk008;int unk00C;int unk010;int unk
 bool __cdecl Script_SetForceSneak(void* a,void* b,void* reference,void* d,void* e,void* f,double* output,void* g){Actor529D* actor=(Actor529D*)FUN_00c0050a(reference,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(actor){*output=1.0;int value=0;if(!FUN_00517950(a,b,g,reference,d,e,f,&value))return false;actor->enabled=value!=0;if(DAT_0117c250)FUN_006195d0(DAT_00dd6d30,value);}return true;}
 }   // namespace f3m_00529d50
 
-// @f3 0x00529400 (community match, verified in this file)
+// @f3 0x00529400
 namespace f3m_00529400 {
 namespace N529400 {
 struct Player { char pad000[0x638]; int counter; };
@@ -20145,7 +20144,7 @@ bool FUN_00529400(void* paramInfo, void* scriptData, void* thisObj, void* contai
 }
 }   // namespace f3m_00529400
 
-// @f3 0x0052cd30 (community match, verified in this file)
+// @f3 0x0052cd30
 namespace f3m_0052cd30 {
 namespace match52cd30 {
 struct Tls52cd30 {
@@ -20311,7 +20310,7 @@ bool Script_GetHitLocationFunction(void* a1,void* a2,void* owner,void* a4,void* 
 }
 }   // namespace f3m_0052cd30
 
-// @f3 0x00521b80 (community match, verified in this file)
+// @f3 0x00521b80
 namespace f3m_00521b80 {
 extern unsigned DAT_00f47ac4;extern unsigned DAT_00f47aa8;
 void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
@@ -20321,7 +20320,7 @@ bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,float*);
 bool __cdecl Script_SetSizeFunction(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){float value=0.0f;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;Object521b80* object=(Object521b80*)FUN_00c0050a(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(object){Target521b80* target=object->FUN_00764ea0();if(target)target->bhkCharacterController_SetSize(value);}return true;}
 }   // namespace f3m_00521b80
 
-// @f3 0x00530030 (community match, verified in this file)
+// @f3 0x00530030
 namespace f3m_00530030 {
 
 extern const float DAT_00db38b8; extern const double DAT_00dcd110,DAT_00dc2df0;
@@ -20337,7 +20336,7 @@ bool __cdecl FUN_00530030(void* a,void* b,void* c,void* d,void* e,void* f,double
 }
 }   // namespace f3m_00530030
 
-// @f3 0x0052c2d0 (community match, verified in this file)
+// @f3 0x0052c2d0
 namespace f3m_0052c2d0 {
 extern unsigned DAT_00f47ac4;extern unsigned DAT_00f47aa8;
 void* __cdecl FUN_00c0050a(void*,int,void*,void*,int);
@@ -20349,7 +20348,7 @@ bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,Target52c2d0
 bool __cdecl FUN_0052c2d0(void* a,void* b,void* c,void* d,void* e,void* f,void* g,void* h){Target52c2d0* value=0;if(!FUN_00517950(a,b,h,c,d,e,f,&value))return false;Object52c2d0* object=(Object52c2d0*)FUN_00c0050a(c,0,&DAT_00f47aa8,&DAT_00f47ac4,0);if(value && object)value->Actor_TrespassAlarm(object,object->target,-1);return true;}
 }   // namespace f3m_0052c2d0
 
-// @f3 0x005334e0 (community match, verified in this file)
+// @f3 0x005334e0
 namespace f3m_005334e0 {
 extern char* DAT_0106cdcc;
 extern char DAT_00dd6000[];
@@ -20418,7 +20417,7 @@ bool __cdecl FUN_005334e0()
 }
 }   // namespace f3m_005334e0
 
-// @f3 0x00527b80 (community match, verified in this file)
+// @f3 0x00527b80
 extern const char DAT_00f50750,DAT_00f46078;extern void* DAT_0108d008;
 namespace f3m_00527b80 {
 namespace match527b80 {
@@ -20590,7 +20589,7 @@ bool Script_PlayVATSCamerasFunction(void* a1,void* a2,void* a3,void* a4,void* a5
 
 }   // namespace f3m_00527b80
 
-// @f3 0x00529f90 (community match, verified in this file)
+// @f3 0x00529f90
 namespace f3m_00529f90 {
 __declspec(thread) bool DAT_0117c250=false;
 bool __cdecl Script_GetDefaultOpenConditionFunction(void*,int,int,double*);
@@ -20599,7 +20598,7 @@ void __cdecl FUN_006195d0(const char*,...);
 bool __cdecl Script_GetDefaultOpenFunction(void* a,void* b,void* c,void* d,void* e,void* f,double* result){if(!Script_GetDefaultOpenConditionFunction(c,0,0,result))return false;if(DAT_0117c250)FUN_006195d0("GetDefaultOpen >> %0.2f",*result);return true;}
 }   // namespace f3m_00529f90
 
-// @f3 0x0052ba40 (community match, verified in this file)
+// @f3 0x0052ba40
 namespace f3m_0052ba40 {
 struct TlsBlock0052ba40 {
     unsigned char pad[0x250];
@@ -20621,7 +20620,7 @@ bool __cdecl Script_IsInDangerousWaterFunction(void* unused1, void* unused2, voi
 }
 }   // namespace f3m_0052ba40
 
-// @f3 0x00521110 (community match, verified in this file)
+// @f3 0x00521110
 extern char DAT_0108c3f0;
 namespace f3m_00521110 {
 namespace f3m_00521110 {
@@ -20642,7 +20641,7 @@ bool Script_ToggleAISchedules()
 }
 }   // namespace f3m_00521110
 
-// @f3 0x00520390 (community match, verified in this file)
+// @f3 0x00520390
 extern __declspec(thread) unsigned char tlsBlock[0x251];
 namespace f3m_00520390 {
 
@@ -20662,7 +20661,7 @@ bool FUN_00520390()
 }
 }   // namespace f3m_00520390
 
-// @f3 0x005210c0 (community match, verified in this file)
+// @f3 0x005210c0
 extern char DAT_0108c3ee;
 namespace f3m_005210c0 {
 __declspec(thread) char g_aiProcessingMiddleHigh;
@@ -20681,7 +20680,7 @@ bool Script_ToggleMiddleHighProcess()
 }
 }   // namespace f3m_005210c0
 
-// @f3 0x00533840 (community match, verified in this file)
+// @f3 0x00533840
 namespace f3m_00533840 {
 namespace f3m_00533840 {
 
@@ -20791,7 +20790,7 @@ bool __cdecl FUN_00533840(unsigned int unused1, unsigned int unused2, void* this
 }
 }   // namespace f3m_00533840
 
-// @f3 0x00529ae0 (community match, verified in this file)
+// @f3 0x00529ae0
 namespace f3m_00529ae0 {
 class Node52ae0;
 
@@ -20828,7 +20827,7 @@ bool __cdecl Script_GetParentRefFunction(int a1, int a2, Ref52ae0* ref, int a4, 
 }
 }   // namespace f3m_00529ae0
 
-// @f3 0x0052c520 (community match, verified in this file)
+// @f3 0x0052c520
 namespace f3m_0052c520 {
 // Script_IsActorFunction -- script command wrapper ("IsActor")
 
@@ -20848,7 +20847,7 @@ bool __cdecl Script_IsActorFunction(int unused1, int unused2, void* thisObj,
 }
 }   // namespace f3m_0052c520
 
-// @f3 0x00536960 (community match, verified in this file)
+// @f3 0x00536960
 namespace f3m_00536960 {
 namespace Match5369 {
 struct Item5369 {void FUN_0055c690(int);};struct Node5369 {Item5369* item;Node5369* next;bool Empty(){return !next&&!item;}};
@@ -20859,7 +20858,7 @@ bool Script_StartAllQuests(int a,int b,int c,int d,int e,int f,double* result,in
 }
 }   // namespace f3m_00536960
 
-// @f3 0x00528690 (community match, verified in this file)
+// @f3 0x00528690
 namespace f3m_00528690 {
 struct Tls5286 {
 int unk000;
@@ -21017,7 +21016,7 @@ struct Value5286{void**table;};struct Object5286{void**table;};unsigned char __c
 bool __cdecl Script_RemoveFlamesFunction(int,int,Object5286*object,int,int,int,double*out,int){if(object&&((Value5286*(__thiscall*)(Object5286*))object->table[116])(object)){Value5286*value=((Value5286*(__thiscall*)(Object5286*))object->table[116])(object);if(value)*out=TESObjectREFR_RemoveAddonNodes(((void*(__thiscall*)(Value5286*))value->table[3])(value));if(tls5286.enabled)FUN_006195d0("RemoveFlames >> %0.2f",*out);}return true;}
 }   // namespace f3m_00528690
 
-// @f3 0x00521070 (community match, verified in this file)
+// @f3 0x00521070
 extern __declspec(thread) char FUN_00521070_tls[];
 extern bool DAT_0108c3ef;
 namespace f3m_00521070 {
@@ -21033,7 +21032,7 @@ bool __cdecl Script_ToggleMiddleLowProcess()
 }
 }   // namespace f3m_00521070
 
-// @f3 0x005383d0 (community match, verified in this file)
+// @f3 0x005383d0
 namespace f3m_005383d0 {
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 struct NiAVObject;
@@ -21111,7 +21110,7 @@ bool __cdecl FUN_005383d0(int paramInfo, int scriptData, TESObjectREFR* thisObj,
 }
 }   // namespace f3m_005383d0
 
-// @f3 0x0052ce50 (community match, verified in this file)
+// @f3 0x0052ce50
 // FNV recovery:7359 adapted to actual FO3 helper and TLS bindings.
 namespace task0282 {
 class ScriptParameter;
@@ -21157,7 +21156,7 @@ bool __cdecl FUN_0052ce50(const ScriptParameter* apParameters,
 
 }
 
-// @f3 0x00520c70 (community match, verified in this file)
+// @f3 0x00520c70
 namespace f3m_00520c70 {
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 class ScriptParameter; class Script; class ScriptLocals;
@@ -21383,7 +21382,7 @@ bool Script_ToggleAI(const ScriptParameter* params, const char* scriptData, TESO
 }
 }   // namespace f3m_00520c70
 
-// @f3 0x00520bf0 (community match, verified in this file)
+// @f3 0x00520bf0
 // Adapted FNV recovery:7137; preserve global RTTI class names.
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 namespace task0300 {
@@ -21457,7 +21456,7 @@ bool __cdecl FUN_00520bf0(void* parameters, const char* scriptData, ::TESObjectR
 
 }
 
-// @f3 0x00520da0 (community match, verified in this file)
+// @f3 0x00520da0
 namespace LowAI0338 {
 extern bool DAT_00f6f784;
 struct TLSState {
@@ -21622,7 +21621,7 @@ bool __cdecl Script_ToggleCombatAI() {
 }
 }
 
-// @f3 0x0052b9f0 (community match, verified in this file)
+// @f3 0x0052b9f0
 namespace RumorCondition0334 {
 class ScriptParameter; class TESObjectREFR; class Script; class ScriptLocals;
 bool __cdecl FUN_00512350(TESObjectREFR*,void*,void*,double&);
@@ -21791,7 +21790,7 @@ bool Script_IsPlayersLastRiddenHorseFunction(const ScriptParameter* apParameters
 
 }
 
-// @f3 0x005369c0 (community match, verified in this file)
+// @f3 0x005369c0
 namespace f3m_005369c0 {
 extern __declspec(thread) char g5369c0[];
 
@@ -21849,7 +21848,7 @@ bool __cdecl Script_CompleteAllQuestStages(ParamInfo* paramInfo, void* scriptDat
 }
 }   // namespace f3m_005369c0
 
-// @f3 0x0052eb10 (community match, verified in this file)
+// @f3 0x0052eb10
 extern char DAT_00dd7528[];
 extern __declspec(thread) char g_tlsData[];
 namespace f3m_0052eb10 {
@@ -21906,7 +21905,7 @@ bool __cdecl FUN_0052eb10(unsigned int a1, unsigned int a2, unsigned int a3,
 }
 }   // namespace f3m_0052eb10
 
-// @f3 0x00521f20 (community match, verified in this file)
+// @f3 0x00521f20
 namespace f3m_00521f20 {
 
 extern char DAT_00f47aa8, DAT_00f47ac4;
@@ -22239,7 +22238,7 @@ bool __cdecl FUN_00521f20(void* paramInfo, void* scriptData, void* reference,
 
 }
 
-// @f3 0x00521ce0 (community match, verified in this file)
+// @f3 0x00521ce0
 namespace f3m_00521ce0 {
 
 
@@ -22596,7 +22595,7 @@ bool __cdecl FUN_00521ce0(void* paramInfo, void* scriptData, TESObjectREFR* this
 }
 }   // namespace f3m_00521ce0
 
-// @f3 0x0052aae0 (community match, verified in this file)
+// @f3 0x0052aae0
 extern __declspec(thread) bool t_bConsole52aae0;
 namespace f3m_0052aae0 {
 class TESBoundObject { public: virtual ~TESBoundObject(); };
@@ -22633,7 +22632,7 @@ bool __cdecl FUN_0052aae0(void* paramInfo, void* scriptData, TESObjectREFR* this
 }
 }   // namespace f3m_0052aae0
 
-// @f3 0x0052c350 (community match, verified in this file)
+// @f3 0x0052c350
 extern __declspec(thread) bool t_bConsole52c350;
 extern unsigned int DAT_01067b6c;
 namespace f3m_0052c350 {
@@ -22667,7 +22666,7 @@ bool __cdecl Script_ToggleCastShadows(void* paramInfo, void* scriptData, void* t
 }
 }   // namespace f3m_0052c350
 
-// @f3 0x00536b30 (community match, verified in this file)
+// @f3 0x00536b30
 namespace f3m_00536b30 {
 struct Full536{int vt;const char* name;const char* Get(){if(name)return name;return "";}};__declspec(thread) bool DAT_0117c250=false;
 struct Perk536b30 {int unk00;int unk04;int unk08;int unk0C;int unk10;int unk14;int unk18;const char* name;int unk20;int unk24;int unk28;int unk2C;int unk30;int unk34;unsigned short unk38;unsigned char maxRank;const char* GetName(){const char* current=name;if(current)return current;return "";}};
@@ -22678,7 +22677,7 @@ void __cdecl GetOrCreateQuestInfo(const char*,...);
 bool __cdecl Script_AddPerkFunction(void* a,void* b,Actor536b30* actor,void* d,void* e,void* f,void* g,void* h){Perk536b30* perk=0;if(!FUN_00517950(a,b,h,actor,d,e,f,&perk))return false;if(perk && ((bool(__thiscall*)(Actor536b30*))actor->table[64])(actor)){unsigned char rank=((unsigned char(__thiscall*)(Actor536b30*,Perk536b30*))actor->table[292])(actor,perk);if(perk->maxRank>rank){((void(__thiscall*)(Actor536b30*,Perk536b30*,unsigned char))actor->table[290])(actor,perk,(unsigned char)(rank+1));if(DAT_0117c250){const char* name=((Full536*)&perk->unk18)->Get();GetOrCreateQuestInfo("Added Perk %s to %s with rank %i",name,actor->FUN_004e9a10(),rank+1);}}}return true;}
 }   // namespace f3m_00536b30
 
-// @f3 0x00535100 (community match, verified in this file)
+// @f3 0x00535100
 extern __declspec(thread) int DAT_0117c298;
 extern __declspec(thread) bool DAT_0117c250;
 void* NiMemAlloc(unsigned int size);
@@ -22957,7 +22956,7 @@ bool __cdecl FUN_00535100(void* paramInfo, void* scriptData, QRef* thisObj, void
 }
 }
 
-// @f3 0x00536ca0 (community match, verified in this file)
+// @f3 0x00536ca0
 extern "C" char* __cdecl strcpy(char*,const char*);
 extern "C" unsigned int __cdecl strlen(const char*);
 extern "C" int __cdecl _stricmp(const char*,const char*);
@@ -23131,7 +23130,7 @@ bool __cdecl FUN_00536ca0(void* paramInfo,void* scriptData,void* thisObject,void
 }
 }
 
-// @f3 0x0052e630 (community match, verified in this file)
+// @f3 0x0052e630
 extern __declspec(thread) bool DAT_0117c250;
 namespace f3m_0052e630 {
 namespace task0688 {
@@ -23156,7 +23155,7 @@ return true;
 }
 }   // namespace f3m_0052e630
 
-// @f3 0x0052bf80 (community match, verified in this file)
+// @f3 0x0052bf80
 class ScriptParameter;class TESObjectREFR;class Script;class ScriptLocals;
 namespace task1163 {
 extern const char DAT_00dd6f88[];
@@ -23205,7 +23204,7 @@ bool FUN_0052bf80(const ScriptParameter* apParameters,
 }
 }  // namespace fnv_005d4400
 
-// @f3 0x00527e70 (community match, verified in this file)
+// @f3 0x00527e70
 extern __declspec(thread) bool consoleDebug;
 namespace f3m_00527e70 {
 namespace task1267 {
@@ -23339,7 +23338,7 @@ bool Script_LockFunction(const ScriptParameter* parameters, const char* scriptDa
 }
 }   // namespace f3m_00527e70
 
-// @f3 0x0052b250 (community match, verified in this file)
+// @f3 0x0052b250
 namespace task1349 {
 struct Player {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18; int fallback;};
 extern Player* DAT_0107a104;
@@ -23362,7 +23361,7 @@ bool FUN_0052b250(int a,int b,int c,int d,int e,int f,double* result,int h) {
 }
 }
 
-// @f3 0x00523830 (community match, verified in this file)
+// @f3 0x00523830
 namespace audio1351 {
 struct ScriptParameter; struct TESObjectREFR; struct Script; struct ScriptLocals;
 bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptLocals*,...);
@@ -23379,7 +23378,7 @@ bool __cdecl FUN_00523830(const ScriptParameter* params,const char* data,TESObje
 }
 }
 
-// @f3 0x00526250 (community match, verified in this file)
+// @f3 0x00526250
 extern const char* DAT_00f6381c;extern const char DAT_00dd6a28[];extern float DAT_00dbcbd0;
 namespace f3m_00526250 {
 namespace task1380 {
@@ -23425,7 +23424,7 @@ bool FUN_00526250(const Parameter* params,const char* data,Ref* reference,Ref* c
 }
 }   // namespace f3m_00526250
 
-// @f3 0x0052c9a0 (community match, verified in this file)
+// @f3 0x0052c9a0
 namespace f3m_0052c9a0 {
 namespace script1431 {
 struct Params;struct Ref;struct Script;struct Locals;
@@ -23437,7 +23436,7 @@ bool __cdecl FUN_0052c9a0(const Params* a,const char* b,Ref* c,Ref* d,Script* e,
 }
 }   // namespace f3m_0052c9a0
 
-// @f3 0x0053a250 (community match, verified in this file)
+// @f3 0x0053a250
 namespace f3m_0053a250 {
 extern void (__stdcall *DAT_00dd8fec)(void*);
 namespace task1428 {
@@ -23468,7 +23467,7 @@ SsArr1428* __fastcall FUN_0053a250(SsArr1428* object, int, unsigned int flags) {
 
 }   // namespace f3m_0053a250
 
-// @f3 0x0052d610 (community match, verified in this file)
+// @f3 0x0052d610
 extern unsigned int DAT_0106df04; extern bool DAT_0116f232;
 namespace f3m_0052d610 {
 namespace task1514 {
@@ -23547,9 +23546,8 @@ bool FUN_0052d610(const ScriptParameter* paramInfo, const char* scriptData, TESO
 }
 }   // namespace f3m_0052d610
 
-// @f3 0x00534ed0 (community match, verified in this file)
+// @f3 0x00534ed0
 extern "C" unsigned long __readfsdword(unsigned long);
-#pragma intrinsic(__readfsdword)
 namespace Task1516 {extern const char DAT_00db3438[];}
 class TESForm {public:virtual ~TESForm();int a,b,c,d,e;};
 class TESFullName {public:virtual ~TESFullName();const char* name;};
@@ -23581,7 +23579,7 @@ bool __cdecl FUN_00534ed0(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsign
 }
 }
 
-// @f3 0x005203e0 (community match, verified in this file)
+// @f3 0x005203e0
 namespace Task1530 {
 struct ScriptParameter; struct Reference; struct Script; struct Locals;
 bool __cdecl FUN_00517950(const ScriptParameter*,const char*,unsigned*,Reference*,Reference*,Script*,Locals*,...);
@@ -23616,7 +23614,7 @@ bool __cdecl Script_SetDebugTextFunction(const ScriptParameter* p,const char* na
 }
 }
 
-// @f3 0x00536c10 (community match, verified in this file)
+// @f3 0x00536c10
 extern "C" unsigned long __readfsdword(unsigned long);
 namespace task1541 {
 struct Result {int unk0;int unk4;int unk8;int unkc;int unk10;int unk14;int unk18;int unk1c;int unk20;int unk24;int unk28;int unk2c;int unk30;int unk34;int unk38;int unk3c;int unk40;int unk44;int unk48;const char* name;};
@@ -23630,7 +23628,7 @@ inline void Print(Result* r){if(tls.console){const char* name=r->name;if(!name)n
 bool Script_RemoveNoteFunction(unsigned a1,unsigned a2,unsigned a3,unsigned a4,unsigned a5,unsigned a6,unsigned a7,unsigned a8){Result* result=0;if(!FUN_00517950(a1,a2,a8,a3,a4,a5,a6,&result))return false;if(result)DAT_0107a104->PlayerCharacter_RemoveNote(result);Print(result);return true;}
 }
 
-// @f3 0x0052a970 (community match, verified in this file)
+// @f3 0x0052a970
 namespace task1546 {
 extern void* DAT_0107a104;
 extern char DAT_00f47aa8[],DAT_00f47ac4[];
@@ -23937,7 +23935,7 @@ bool __cdecl FUN_0052a970(void* paramInfo, void* scriptData, void* thisObj,
 
 }
 
-// @f3 0x00524b00 (community match, verified in this file)
+// @f3 0x00524b00
 class TESBoundObject {
 public:
     virtual ~TESBoundObject();
@@ -24068,7 +24066,7 @@ bool __cdecl FUN_00524b00(unsigned int a1, unsigned int a2, ScriptRefObj* thisOb
 
 }
 
-// @f3 0x00529fe0 (community match, verified in this file)
+// @f3 0x00529fe0
 namespace task1589 {
 struct Extra { void FUN_0040df20(); void FUN_0040dde0(); };
 struct Ref {
@@ -24139,7 +24137,7 @@ bool __cdecl Script_SetDefaultOpenFunction(void* params,void* compiled,Ref* ref,
 }
 }
 
-// @f3 0x00530200 (community match, verified in this file)
+// @f3 0x00530200
 #include <math.h>
 extern float DAT_00dd75b0;
 namespace f3m_00530200 {
@@ -24158,7 +24156,7 @@ bool __cdecl FUN_00530200(void* a,void* b,void* c,void* d,void* e,void* f,double
 }
 }   // namespace f3m_00530200
 
-// @f3 0x00537ef0 (community match, verified in this file)
+// @f3 0x00537ef0
 namespace f3m_00537ef0 {
 namespace task1615 {
 struct TESForm {
@@ -24401,7 +24399,7 @@ bool __cdecl FUN_00537ef0(const ScriptParameter* parameters, const char* compile
 }
 }   // namespace f3m_00537ef0
 
-// @f3 0x00532550 (community match, verified in this file)
+// @f3 0x00532550
 namespace task1629 {
 struct Form {
 virtual void v0();
@@ -24516,7 +24514,7 @@ bool FUN_00532550(void* params,const char* compiled,Form* ref,Form* container,Fo
 }
 }
 
-// @f3 0x00528a60 (community match, verified in this file)
+// @f3 0x00528a60
 namespace q528a60 {
 extern char DAT_00dd6ba0[];
 extern char DAT_00dd6b40[];
@@ -24574,7 +24572,7 @@ bool __cdecl FUN_00528a60(void* a1, void* a2, QForm* thisObj, void* a4, QForm* c
 }
 }
 
-// @f3 0x00532410 (community match, verified in this file)
+// @f3 0x00532410
 namespace Native1630 {
 extern const char DAT_00dd6ba0[];
 extern const char DAT_00dd6b40[];
@@ -24839,7 +24837,7 @@ return true;
 }
 }
 
-// @f3 0x0052abc0 (community match, verified in this file)
+// @f3 0x0052abc0
 namespace task1647 {
 struct Actor;
 struct Data {
@@ -25627,7 +25625,7 @@ bool FUN_0052abc0(void* params,const char* compiled,void* ref,void* container,vo
 }
 }
 
-// @f3 0x005290c0 (community match, verified in this file)
+// @f3 0x005290c0
 namespace f3m_005290c0 {
 class TESObjectREFR { public: virtual ~TESObjectREFR(); };
 
@@ -25930,7 +25928,7 @@ bool __cdecl FUN_005290c0(void* params,void* compiled,TESObjectREFR* ref,TESObje
 
 }   // namespace f3m_005290c0
 
-// @f3 0x0052b810 (community match, verified in this file)
+// @f3 0x0052b810
 namespace f3m_0052b810 {
 struct RunResult;
 struct ParamInfo;
@@ -26158,7 +26156,7 @@ bool __cdecl FUN_0052b810(f3m_0052b810::ParamInfo* paramInfo, void* scriptData,
     return true;
 }
 
-// @f3 0x005291d0 (community match, verified in this file)
+// @f3 0x005291d0
 namespace task1722 {
 class ScriptParameter;class Script;class ScriptLocals;struct TESObjectREFR;struct ActorStub;typedef ActorStub Actor;
 struct TESPackage {
@@ -26459,7 +26457,7 @@ bool FUN_005291d0(const ScriptParameter* paramInfo, const char* scriptData, TESO
 
 }
 
-// @f3 0x005267b0 (community match, verified in this file)
+// @f3 0x005267b0
 namespace f3m_005267b0 {
 class TESObjectREFR {public:virtual ~TESObjectREFR();};
 namespace task1785 {
@@ -27137,7 +27135,7 @@ bool FUN_005267b0(const void* params,const char* data,TESObjectREFR* ref,TESObje
 }
 }   // namespace f3m_005267b0
 
-// @f3 0x005364c0 (community match, verified in this file)
+// @f3 0x005364c0
 namespace f3m_005364c0 {
 namespace slot25364c0 {
 struct Color {float r,g,b,a;};extern Color DAT_01175138;
@@ -27363,7 +27361,7 @@ bool __cdecl FUN_005364c0(void* arg1,void* arg2,Owner* owner,void* arg4,void* ar
 
 }   // namespace f3m_005364c0
 
-// @f3 0x00538eb0 (community match, verified in this file)
+// @f3 0x00538eb0
 #include <intrin.h>
 extern char DAT_00dd5ea4[];
 extern char DAT_00dd5e9c[];
@@ -27443,7 +27441,7 @@ bool __cdecl Script_ToggleMapMarkersFunction(::ParamInfo* parameters,void* data,
 }
 }   // namespace f3m_00538eb0
 
-// @f3 0x005381d0 (community match, verified in this file)
+// @f3 0x005381d0
 extern const double DAT_00dba730;
 namespace f3m_005381d0 {
 namespace Health1826 {
@@ -27827,7 +27825,7 @@ bool __cdecl FUN_005381d0(const Param* params,const char* data,Actor* actor,Acto
 }
 }   // namespace f3m_005381d0
 
-// @f3 0x00532e20 (community match, verified in this file)
+// @f3 0x00532e20
 namespace task1833 {
 extern char DAT_00db3438[],DAT_00dd7b8c[],DAT_00dd7b68[];
 extern int DAT_00f47aa8,DAT_00f47ac4;
@@ -28109,7 +28107,7 @@ bool FUN_00532e20(int a,int b,void* c,int d,int e,int f,double* result,int h){
 }
 }
 
-// @f3 0x00524280 (community match, verified in this file)
+// @f3 0x00524280
 #include <string.h>
 extern char DAT_00db3438[],DAT_00dd6930[];
 namespace f3m_00524280 {
@@ -28132,7 +28130,7 @@ bool __cdecl FUN_00524280(const Param* params,const char* data,Ref* ref,Ref* con
 }
 }   // namespace f3m_00524280
 
-// @f3 0x00536740 (community match, verified in this file)
+// @f3 0x00536740
 #include <math.h>
 
 namespace f3m_00536740 {
@@ -28226,7 +28224,7 @@ bool __cdecl FUN_00536740(void* arg1, void* arg2, Owner* owner, void* arg4, void
 }
 }
 
-// @f3 0x00530100 (community match, verified in this file)
+// @f3 0x00530100
 #include <math.h>
 namespace f3m_00530100 {
 bool __cdecl FUN_00517950(int,int,int,int,int,int,int,float*,int*);
@@ -28248,7 +28246,7 @@ bool __cdecl FUN_00530100(int a,int b,int c,int d,int e,int f,double* result,int
 }
 }   // namespace f3m_00530100
 
-// @f3 0x00529a70 (community match, verified in this file)
+// @f3 0x00529a70
 extern const char DAT_00dd6ca0[];
 namespace f3m_00529a70 {
 namespace f3m_00529a70 {
@@ -28417,7 +28415,7 @@ bool Script_GetContainerFunction(void* a,void* b,int condition,Object529a70* obj
 }
 }   // namespace f3m_00529a70
 
-// @f3 0x0053dc10 (community match, verified in this file)
+// @f3 0x0053dc10
 namespace f3m_0053dc10 {
 namespace f3m_0053dc10 {
 struct Trio53 {
@@ -28452,7 +28450,7 @@ struct Pair53 {
 struct Ref53 {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long count;
+    long count;
 };
 
 struct Ptr53 {
@@ -28492,7 +28490,7 @@ Owner53::Owner53()
 }
 }   // namespace f3m_0053dc10
 
-// @f3 0x00520120 (community match, verified in this file)
+// @f3 0x00520120
 namespace f3m_00520120 {
 namespace w520120 {
 // pdb: Script::ToggleLookIK | TESScriptFunctions.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
@@ -28500,7 +28498,7 @@ extern __declspec(thread) bool DAT_0117c250;extern unsigned char DAT_010f2ca0;ex
 }
 }   // namespace f3m_00520120
 
-// @f3 0x0053e340 (community match, verified in this file)
+// @f3 0x0053e340
 namespace AssetArrays2066 {
 struct Heap {void FUN_0086ba60(void*);};
 extern Heap DAT_01090a78;
@@ -28538,7 +28536,7 @@ typedef char EntrySize[(sizeof(Entry24)==0x18)?1:-1];
 Cache::~Cache(){list.FUN_006c8220();}
 }
 
-// @f3 0x00523d40 (community match, verified in this file)
+// @f3 0x00523d40
 namespace f3m_00523d40 {
 typedef f3m_00523bd0::f3m_00523bd0::ParamInfo ParamInfo;
 typedef f3m_00523bd0::f3m_00523bd0::ScriptEventList ScriptEventList;
@@ -28593,7 +28591,7 @@ bool __cdecl FUN_00523d40(ParamInfo* paramInfo, void* scriptData, TESForm* thisO
 }
 }
 
-// @f3 0x005380a0 (community match, verified in this file)
+// @f3 0x005380a0
 namespace f3m_005380a0 {
 namespace f3m_005380a0 {
 
@@ -28632,7 +28630,7 @@ bool __cdecl FUN_005380a0(const Param* params, const char* data, Actor* actor, A
 }
 }   // namespace f3m_005380a0
 
-// @f3 0x00529e00 (community match, verified in this file)
+// @f3 0x00529e00
 namespace f3m_00529e00 {
 struct RankSub00529e {
     void FUN_0044f850(unsigned short value);
@@ -28661,7 +28659,7 @@ bool __cdecl FUN_00529e00(void) {
 }
 }   // namespace f3m_00529e00
 
-// @f3 0x00527130 (community match, verified in this file)
+// @f3 0x00527130
 namespace f3m_00527130 {
 namespace f3m_00527130 {
 struct Obj { bool FUN_00518430(int a, int flags); };
@@ -28681,7 +28679,7 @@ bool __cdecl FUN_00527130(void* a1, void* a2, void* a3, void* a4, void* a5, Obj*
 }
 }   // namespace f3m_00527130
 
-// @f3 0x0052dc00 (community match, verified in this file)
+// @f3 0x0052dc00
 extern const char DAT_00dd741c[];
 extern const char DAT_00dd73ec[];
 namespace f3m_0052dc00 {
@@ -28783,7 +28781,7 @@ bool __cdecl FUN_0052dc00(void* paramInfo, void* scriptData, void* thisObj, void
 }
 }   // namespace f3m_0052dc00
 
-// @f3 0x0052a830 (community match, verified in this file)
+// @f3 0x0052a830
 namespace f3m_0052a830 {
 extern void* DAT_0107a104;
 extern char DAT_00f47aa8[], DAT_00f47ac4[], DAT_00f47a74[], DAT_00f50c54[];
@@ -29282,7 +29280,7 @@ bool __cdecl FUN_0052a830(void* paramInfo, void* scriptData, void* thisObj,
 }
 }
 
-// @f3 0x0052f120 (community match, verified in this file)
+// @f3 0x0052f120
 namespace f3m_0052f120 {
 struct Actor;
 struct Form {
@@ -29696,7 +29694,7 @@ bool __cdecl Script_SendAssaultAlarmFunction(void* paramInfo, void* scriptData, 
 }
 }
 
-// @f3 0x00526360 (community match, verified in this file)
+// @f3 0x00526360
 namespace f3m_00526360 {
 
 class Str {
@@ -30074,7 +30072,7 @@ bool __cdecl FUN_00526360(void* paramInfo, void* scriptData, Ref* thisObj, Ref* 
 }
 }
 
-// @f3 0x005315f0 (community match, verified in this file)
+// @f3 0x005315f0
 #include <string.h>
 namespace f3m_005315f0 {
 struct Geom {
@@ -30151,7 +30149,7 @@ bool __cdecl Script_ToggleLODLandFunction(void* a, void* b, void* c, void* d, vo
 }
 }
 
-// @f3 0x005269a0 (community match, verified in this file)
+// @f3 0x005269a0
 namespace f3m_005269a0 {
 
 struct Pool {
@@ -30432,7 +30430,7 @@ bool __cdecl FUN_005269a0(void* paramInfo, void* scriptData, Ref* thisObj)
 }
 }
 
-// @f3 0x00538530 (community match, verified in this file)
+// @f3 0x00538530
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 namespace f3m_00538530 {
@@ -30444,7 +30442,7 @@ struct Effect {
 struct Shader {
     virtual void s00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void IncRef() { InterlockedIncrement(&refCount); }
     void DecRef() { if (InterlockedDecrement(&refCount) == 0) DeleteThis(); }
 };
@@ -30504,7 +30502,7 @@ bool __cdecl Script_IsImageSpaceActiveFunction(void* a, void* b, void* c, void* 
 }
 }
 
-// @f3 0x0052ec90 (community match, verified in this file)
+// @f3 0x0052ec90
 namespace f3m_0052ec90 {
 
 struct Pool {
@@ -31078,7 +31076,7 @@ bool __cdecl Script_PlaceLeveledActorAtMeFunction(void* paramInfo, void* scriptD
 }
 }
 
-// @f3 0x00539050 (community match, verified in this file)
+// @f3 0x00539050
 namespace f3m_00539050 {
 struct Point2 { float x; float y; };
 struct Point3 { float x; float y; float z; };
@@ -31092,14 +31090,14 @@ struct Matrix {
 struct FUN_0046c0f0 {
     virtual void slot0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; int unk30; int unk34; int unk38; int unk3C; int unk40; int unk44; int unk48; int unk4C; int unk50; int unk54; int unk58; int unk5C; int unk60; int unk64; int unk68; int unk6C; int unk70; int unk74; int unk78; int unk7C; int unk80; int unk84; int unk88; int unk8C; int unk90; int unk94; int unk98; int unk9C; int unkA0; int unkA4; int unkA8; int unkAC; int unkB0; int unkB4; int unkB8; int unkBC; int unkC0; int unkC4; int unkC8; int unkCC; int unkD0; int unkD4; int unkD8; int unkDC; int unkE0; int unkE4; int unkE8; int unkEC; int unkF0; int unkF4; int unkF8;
     void IncRefCount() { InterlockedIncrement(&refs); }
     void DecRefCount() { if (!InterlockedDecrement(&refs)) DeleteThis(); }
     void* operator new(unsigned size);
     void operator delete(void* p);
     void Setup();
-    __declspec(noinline) FUN_0046c0f0(const Point3& pos, const Point2& size, const Matrix& rot);
+    FUN_0046c0f0(const Point3& pos, const Point2& size, const Matrix& rot);
 };
 struct List { void FUN_00bd12d0(); };
 struct Manager {
@@ -31156,7 +31154,7 @@ bool __cdecl FUN_00539050(unsigned a1, unsigned a2, unsigned a3, unsigned a4, un
 }
 }
 
-// @f3 0x0052bd20 (community match, verified in this file)
+// @f3 0x0052bd20
 namespace f3m_0052bd20 {
 
 struct Sub60 {
@@ -32025,7 +32023,7 @@ bool __cdecl FUN_0052bd20(void* paramInfo, void* scriptData, Ref* thisObj, Ref* 
 }
 }
 
-// @f3 0x00522030 (community match, verified in this file)
+// @f3 0x00522030
 namespace f3m_00522030 {
 
 struct Pool {
@@ -32277,7 +32275,7 @@ bool __cdecl FUN_00522030(void* paramInfo, void* scriptData, Ref* thisObj, Ref* 
 }
 }
 
-// @f3 0x00531250 (community match, verified in this file)
+// @f3 0x00531250
 namespace f3m_00531250 {
 
 struct Pool {
@@ -32918,7 +32916,7 @@ bool __cdecl FUN_00531250(void* paramInfo, void* scriptData, Ref* thisObj)
 }
 }
 
-// @f3 0x0053b9f0 (community match, verified in this file)
+// @f3 0x0053b9f0
 namespace f3m_0053b9f0 {
 struct FUN_00401b10 {
     char* pString;
@@ -32979,7 +32977,7 @@ bool __cdecl FUN_0053b9f0(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 }
 
-// @f3 0x00532a00 (community match, verified in this file)
+// @f3 0x00532a00
 namespace f3m_00532a00 {
 struct RTTI { const char* name; RTTI* parent; };
 extern RTTI DAT_01091f04;
@@ -33220,7 +33218,7 @@ bool __cdecl FUN_00532a00(void* a, void* b, Form* ref) {
 }
 }
 
-// @f3 0x0053b5e0 (community match, verified in this file)
+// @f3 0x0053b5e0
 namespace f3m_0053b5e0 {
 extern void __cdecl FUN_006195d0(const char* fmt, ...);
 struct Pool { void* FUN_0086b930(unsigned int n); void FUN_0086ba60(void* p); };
@@ -33326,7 +33324,7 @@ bool __cdecl FUN_0053b5e0(void* a1, void* a2, Ref* ref) {
 }
 }
 
-// @f3 0x00536600 (community match, verified in this file)
+// @f3 0x00536600
 namespace f3m_00536600 {
 extern bool __cdecl FUN_00517950(int a1, int a2, int a8, void* a3, int a4, int a5, int a6, int* r, int* g, int* b);
 struct Color { float r, g, b, a; };
@@ -33369,7 +33367,7 @@ bool __cdecl FUN_00536600(int a1, int a2, Ref* ref, int a4, int a5, int a6, int 
 }
 }
 
-// @f3 0x00534c40 (community match, verified in this file)
+// @f3 0x00534c40
 namespace f3m_00534c40 {
 __declspec(thread) bool DAT_0117c250 = false;
 extern "C" void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
@@ -33453,7 +33451,7 @@ bool __cdecl FUN_00534c40(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 }
 
-// @f3 0x00533540 (community match, verified in this file)
+// @f3 0x00533540
 namespace f3m_00533540 {
 extern "C" void* __cdecl FUN_00c0050a(void*, int, const void*, const void*, int);
 extern char DAT_00f47aa8[], DAT_00f47ac4[];
@@ -33573,7 +33571,7 @@ bool __cdecl FUN_00533540(void* a1, void* a2, Actor* ref) {
 }
 }
 
-// @f3 0x00539ad0 (community match, verified in this file)
+// @f3 0x00539ad0
 namespace f3m_00539ad0 {
 struct ParamInfo;
 struct Script;
@@ -33656,7 +33654,7 @@ bool __cdecl FUN_00539ad0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 }
 
-// @f3 0x00539900 (community match, verified in this file)
+// @f3 0x00539900
 namespace f3m_00539900 {
 struct ParamInfo;
 struct Script;
@@ -33739,7 +33737,7 @@ bool __cdecl FUN_00539900(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 }
 
-// @f3 0x00522720 (community match, verified in this file)
+// @f3 0x00522720
 extern float DAT_01090bac;
 extern double FUN_00dc2df0;
 extern double FUN_00dc0760;
@@ -33929,7 +33927,7 @@ bool __cdecl FUN_00522720(void* paramInfo, void* scriptData, Obj52* thisObj,
 }
 }   // namespace f3m_00522720
 
-// @f3 0x00531b50 (community match, verified in this file)
+// @f3 0x00531b50
 #include <string.h>
 namespace f3m_00531b50 {
 extern const char DAT_00dd7958[];
@@ -34263,7 +34261,7 @@ done:
 
 }
 
-// @f3 0x00532690 (community match, verified in this file)
+// @f3 0x00532690
 namespace f3m_00532690 {
 extern char str_00dd7a18[],str_00dd79c8[],str_00dd7978[];
 struct Str {
@@ -34520,7 +34518,7 @@ bool __cdecl FUN_00532690(void* a, void* b, Form* ref, void* d, Form* script, vo
 }
 }
 
-// @f3 0x005352d0 (community match, verified in this file)
+// @f3 0x005352d0
 #include <math.h>
 extern const char DAT_00dd8300[];
 extern const char DAT_00dd8334[];
@@ -34798,7 +34796,7 @@ bool FUN_005352d0(const ScriptParameter* parameters, const char* scriptData, Eff
 }
 }   // namespace f3m_005352d0
 
-// @f3 0x0053f550 (community match, verified in this file)
+// @f3 0x0053f550
 namespace f3m_0053f550 {
 namespace morph1985 {
 struct Heap {void* FUN_0086b930(unsigned);void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -35005,7 +35003,7 @@ void __cdecl FUN_0053f550(Reference* apTarget, Reference* apSource, int aiPercen
 }
 }   // namespace f3m_0053f550
 
-// @f3 0x005282c0 (community match, verified in this file)
+// @f3 0x005282c0
 struct Form528 {
     int unk00;
     int unk04;
@@ -35695,7 +35693,7 @@ bool __cdecl FUN_005282c0(void* paramInfo, void* scriptData, Ref528* thisObj,
 
 }
 
-// @f3 0x005377f0 (community match, verified in this file)
+// @f3 0x005377f0
 #include <string.h>
 namespace f3m_005377f0 {
 
@@ -35964,7 +35962,7 @@ bool __cdecl FUN_005377f0(void* a, void* b, Actor5377f0* obj, void* d, void* e, 
 }
 }
 
-// @f3 0x0053e440 (community match, verified in this file)
+// @f3 0x0053e440
 namespace f3m_0053e440 {
 
 struct Heap53e440 {
@@ -36039,7 +36037,7 @@ bool __cdecl FUN_0053e440() {
 }
 }
 
-// @f3 0x0053e6e0 (community match, verified in this file)
+// @f3 0x0053e6e0
 namespace f3m_0053e6e0 {
 namespace f3m_0053e6e0 {
 
@@ -36103,7 +36101,7 @@ bool __cdecl FUN_0053e6e0(void* a, void* b, void* c, void* d, void* e, void* f, 
 }
 }   // namespace f3m_0053e6e0
 
-// @f3 0x0053f390 (community match, verified in this file)
+// @f3 0x0053f390
 namespace f3m_0053f390 {
 namespace f3m_0053f390 {
 
@@ -36201,7 +36199,7 @@ Owner53f390::Owner53f390() {
 }
 }   // namespace f3m_0053f390
 
-// @f3 0x0052f7a0 (community match, verified in this file)
+// @f3 0x0052f7a0
 namespace f3m_0052f7a0 {
 
 struct RunResult;
@@ -36238,7 +36236,7 @@ bool __cdecl Script_SetZoneRespawnsFunction(unsigned int param_1, unsigned int p
 }
 }   // namespace f3m_0052f7a0
 
-// @f3 0x0053d170 (community match, verified in this file)
+// @f3 0x0053d170
 extern const char* DAT_00f62dcc;extern const char DAT_00dd94b4[],DAT_00dc0c78[];
 namespace f3m_0053d170 {
 namespace task2045 {
@@ -36255,7 +36253,7 @@ unsigned int unk014;
 unsigned int unk018;
 FUN_0040eda0();void ExtraDataList_SetCanNotWear(bool);
 };
-struct List:Alloc {FUN_0040eda0* item;List* next;List():item(0),next(0){}List(FUN_0040eda0* value):item(value),next(0){}FUN_0040eda0* GetItem(){return item;}__declspec(noinline) void FUN_0049fac0(FUN_0040eda0** value);void AddHead(FUN_0040eda0*& p){FUN_0049fac0(&p);}};
+struct List:Alloc {FUN_0040eda0* item;List* next;List():item(0),next(0){}List(FUN_0040eda0* value):item(value),next(0){}FUN_0040eda0* GetItem(){return item;}void FUN_0049fac0(FUN_0040eda0** value);void AddHead(FUN_0040eda0*& p){FUN_0049fac0(&p);}};
 void List::FUN_0049fac0(FUN_0040eda0** value){if(*value){if(item){List* node=new List(item);node->next=next;next=node;}item=*value;}}
 struct Holder:Alloc {List* entries;List* GetList(){return entries;}void FUN_0047fd30();~Holder(){FUN_0047fd30();}};
 struct Changes {FUN_0040eda0* InventoryChanges_WearingObject(Form*,int);Holder* InventoryChanges_GetInventoryItem(Form*,int);};Changes* FUN_0047e090(Ref*);
@@ -36732,7 +36730,7 @@ bool FUN_0053d170(const ScriptParameter* param, const char* desc, Ref* obj, Ref*
 }
 }   // namespace f3m_0053d170
 
-// @f3 0x0053cf40 (community match, verified in this file)
+// @f3 0x0053cf40
 namespace equip2081 {
 struct Form;struct Ref;struct Script;struct Changes;struct Extra;
 struct Heap {void FUN_0086ba60(void*);};extern Heap DAT_01090a78;
@@ -37243,7 +37241,7 @@ bool __cdecl FUN_0053cf40(const void* paramInfo,const char* argStr,Ref* thisObj,
 }
 }
 
-// @f3 0x00522fc0 (community match, verified in this file)
+// @f3 0x00522fc0
 namespace f3m_00522fc0 {
 namespace task2082 {
 struct Actor;struct Package {bool CombatController_IsActoraCombatTarget(Actor*);};
@@ -38190,7 +38188,7 @@ return true;
 }
 }   // namespace f3m_00522fc0
 
-// @f3 0x00521160 (community match, verified in this file)
+// @f3 0x00521160
 extern unsigned DAT_01074568;extern bool DAT_0107456c,DAT_0107456d,DAT_010745e8;
 namespace f3m_00521160 {
 namespace mode2087 {
@@ -38413,7 +38411,7 @@ bool __cdecl FUN_00521160(const void* parameters, const char* scriptData,
 }
 }   // namespace f3m_00521160
 
-// @f3 0x005309c0 (community match, verified in this file)
+// @f3 0x005309c0
 namespace f3m_005309c0 {
 int __cdecl FUN_00c009eb(const char*,const char*);
 struct CodexNamedListItem { int unk00; int unk04; const char* name; };
@@ -38504,7 +38502,7 @@ bool CodexNamedListOwner::FUN_005309c0(const char* name,CodexNamedListItem** out
 }
 }   // namespace f3m_005309c0
 
-// @f3 0x00533a20 (community match, verified in this file)
+// @f3 0x00533a20
 #include <string.h>
 
 namespace N533a20 {
@@ -38823,7 +38821,7 @@ bool __cdecl Script_DumpTexturePalette(void* p1, void* p2, void* p3, void* p4, v
     return true;
 }
 
-// @f3 0x005224e0 (community match, verified in this file)
+// @f3 0x005224e0
 namespace task2163 {
 struct ScriptParameter; struct ScriptReference; struct Script; struct ScriptLocals;
 bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned*, ScriptReference*, ScriptReference*, Script*, ScriptLocals*, ...);
@@ -39224,7 +39222,7 @@ bool __cdecl Script_ForceCloseFile(const ScriptParameter* parameters, const char
 }
 }
 
-// @f3 0x0053eae0 (community match, verified in this file)
+// @f3 0x0053eae0
 #include <string.h>
 
 void __cdecl FUN_0089e890(void* memory);
@@ -39402,7 +39400,7 @@ bool __cdecl Script_HelpFunction(ParamInfo* paramInfo, void* scriptData, TESObje
 
 }  // namespace H53eae0
 
-// @f3 0x00523970 (community match, verified in this file)
+// @f3 0x00523970
 namespace N523970 {
 
 struct DebugTLS {
@@ -39479,7 +39477,7 @@ bool __cdecl Script_Show1stPersonFunction()
 
 }  // namespace N523970
 
-// @f3 0x00520030 (community match, verified in this file)
+// @f3 0x00520030
 extern char DAT_00dd6004[];
 extern char DAT_00dd6000[];
 extern char DAT_00dd614c[];
@@ -39531,7 +39529,7 @@ bool __cdecl Script_ToggleGrabIK(int a, int b, void* input) {
 }
 }   // namespace f3m_00520030
 
-// @f3 0x0053bcb0 (community match, verified in this file)
+// @f3 0x0053bcb0
 namespace f3m_0053bcb0 {
 struct ScriptParameter;
 struct Script;
@@ -39674,7 +39672,7 @@ bool __cdecl FUN_0053bcb0(const f3m_0053bcb0::ScriptParameter* paramInfo, const 
     return true;
 }
 
-// @f3 0x00534fe0 (community match, verified in this file)
+// @f3 0x00534fe0
 extern char DAT_00f47aa8[];
 extern char DAT_00f47ac4[];
 extern float DAT_00db38b8;
@@ -40510,7 +40508,7 @@ bool __cdecl FUN_00534fe0(void* a, void* b, void* c, void* d, void* e, void* f, 
 }
 }   // namespace f3m_00534fe0
 
-// @f3 0x00523f30 (community match, verified in this file)
+// @f3 0x00523f30
 #include <string.h>
 namespace f3m_00523f30 {
 struct TlsBlock523f30 {
@@ -40683,7 +40681,7 @@ bool __cdecl Script_GetIsFormTypeFunction(void* a1,void* a2,Form523f30* obj,void
 }
 }
 
-// @f3 0x0052f490 (community match, verified in this file)
+// @f3 0x0052f490
 namespace f3m_0052f490 {
 namespace f3m_0052f490 {
 struct Node52f490 {
@@ -41234,7 +41232,7 @@ bool __cdecl FUN_0052f490(int a1,int a2,Obj52f490* actor,int a4,int a5,int a6,in
 }
 }   // namespace f3m_0052f490
 
-// @f3 0x00534b20 (community match, verified in this file)
+// @f3 0x00534b20
 namespace f3m_00534b20 {
 
 
@@ -42004,7 +42002,7 @@ bool __cdecl FUN_00534b20(void* parameters, void* scriptData, void* thisObject)
 }
 }
 
-// @f3 0x00523640 (community match, verified in this file)
+// @f3 0x00523640
 namespace f3m_00523640 {
 struct Point523640 { float x; float y; float z; };
 struct Actor523640;
@@ -42171,7 +42169,7 @@ bool FUN_00523640(int a,int b,Actor523640* actor,int d,int e,int f,int g,int h){
 }
 }
 
-// @f3 0x005314d0 (community match, verified in this file)
+// @f3 0x005314d0
 namespace f3m_005314d0 {
 struct Ref5314d0;
 struct Vt5314d0 {
@@ -42329,7 +42327,7 @@ bool __cdecl FUN_005314d0(void* a1, void* a2, Ref5314d0* ref, void* a4, void* a5
 }
 }
 
-// @f3 0x005298e0 (community match, verified in this file)
+// @f3 0x005298e0
 extern __declspec(thread) bool DAT_0117c250;
 extern const char DAT_00dd6c54[];
 namespace f3m_005298e0 {
@@ -42365,7 +42363,7 @@ echo:
 
 }   // namespace f3m_005298e0
 
-// @f3 0x0052b0b0 (community match, verified in this file)
+// @f3 0x0052b0b0
 namespace f3m_0052b0b0 {
 struct Audio52b {
     char unk00[6];
@@ -42415,7 +42413,7 @@ bool __cdecl FUN_0052b0b0(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 }
 
-// @f3 0x0053b7c0 (community match, verified in this file)
+// @f3 0x0053b7c0
 #include <stdio.h>
 #include <stdarg.h>
 namespace f3m_0053b7c0 {
@@ -42579,7 +42577,7 @@ struct QStr53b7c0 {
  QStr53b7c0() : pString(0), sLen(0), sMaxLen(0) {}
  ~QStr53b7c0() { FUN_00401b10(); }
  void FUN_00401b10();
- __declspec(noinline) bool Set(const char* text, unsigned int len) { pString = (char*)text; sLen = (unsigned short)len; return true; }
+ bool Set(const char* text, unsigned int len) { pString = (char*)text; sLen = (unsigned short)len; return true; }
 };
 void QStr53b7c0::FUN_00401b10()
 {
@@ -42964,7 +42962,7 @@ struct Actor53b7c0 {
 extern char DAT_00f47aa8, DAT_00f47ac4;
 void* __cdecl FUN_00c0050a(void*, int, void*, void*, int);
 int __cdecl FUN_00c007fc(char*, unsigned, const char*);
-__declspec(noinline) void __cdecl FUN_00403a00(QStr53b7c0* str, const char* format, ...)
+void __cdecl FUN_00403a00(QStr53b7c0* str, const char* format, ...)
 {
  char buffer[0x1000];
  va_list args;
@@ -43001,7 +42999,7 @@ bool __cdecl Script_SpeakSoundFunction(void* a1, void* a2, void* a3, void* a4, v
 }
 }
 
-// @f3 0x00534210 (community match, verified in this file)
+// @f3 0x00534210
 namespace NativeSay5342 {
 struct Topic;
 struct Ref;
@@ -43790,7 +43788,7 @@ finished:
 }
 }
 
-// @f3 0x00532f00 (community match, verified in this file)
+// @f3 0x00532f00
 namespace f3m_00532f00 {
 struct Form {
 virtual void v0();
@@ -44089,7 +44087,7 @@ bool FUN_00532f00(void* p1,void* p2,Object* object) {
 
 }   // namespace f3m_00532f00
 
-// @f3 0x0053a370 (community match, verified in this file)
+// @f3 0x0053a370
 namespace f3m_0053a370 {
 namespace fo3_53a370 {
 struct TESObjectREFR; struct ScriptLocals;
@@ -44130,7 +44128,7 @@ bool __cdecl FUN_0053a370(int unused, char const* data, TESObjectREFR* reference
 }
 }   // namespace f3m_0053a370
 
-// @f3 0x00534a20 (community match, verified in this file)
+// @f3 0x00534a20
 namespace f3m_00534a20 {
 namespace f3m_00534a20 {
 struct Form {
@@ -44241,7 +44239,7 @@ bool __cdecl FUN_00534a20(void* arg1, void* arg2, void* reference, void* arg4, v
 }
 }   // namespace f3m_00534a20
 
-// @f3 0x00521820 (community match, verified in this file)
+// @f3 0x00521820
 namespace f3m_00521820 {
 extern const char DAT_00dd63a8[];
 extern const char DAT_00dd63c0[];
@@ -44725,7 +44723,7 @@ bool __cdecl Script_GetActorValueInfoFunction(const ScriptParameter* paramInfo, 
 
 }   // namespace f3m_00521820
 
-// @f3 0x00530b30 (community match, verified in this file)
+// @f3 0x00530b30
 extern double dbl_00db88e8;
 namespace f3m_00530b30 {
 // 0x00530b30 -- lerp two vec3 members by this->t and scale the result by a
@@ -44786,7 +44784,7 @@ S530b30_Vec3 S530b30_Src::FUN_00530b30()
 }
 }   // namespace f3m_00530b30
 
-// @f3 0x005356c0 (community match, verified in this file)
+// @f3 0x005356c0
 #include <string.h>
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* value);
 namespace f3m_005356c0 {
@@ -44834,7 +44832,7 @@ bool __cdecl FUN_005356c0(void* a, void* b, void* c, void* d, void* e, void* f, 
 }
 }
 
-// @f3 0x00532b80 (community match, verified in this file)
+// @f3 0x00532b80
 extern "C" unsigned long __readfsdword(unsigned long);
 class NiFixedString {
 public: const char* value; NiFixedString(const char*); ~NiFixedString();
@@ -45308,7 +45306,7 @@ bool __cdecl Script_IsAnimPlayingFunction(int p0,int p1,Ref* ref,int p3,int p4,i
 }
 }
 
-// @f3 0x00536880 (community match, verified in this file)
+// @f3 0x00536880
 struct RuntimeType6880
 {
     void* unk00;
@@ -45394,7 +45392,7 @@ void __cdecl FUN_00536880(HolderOrValue6880 argument, Param6880* apParam)
     }
 }
 
-// @f3 0x0052e240 (community match, verified in this file)
+// @f3 0x0052e240
 #include <string.h>
 namespace w52e240 {
 struct NiPoint3 { float x, y, z; };
@@ -45431,7 +45429,7 @@ bool __cdecl FUN_0052e240(void* a1, void* a2, void* a3, void* a4, void* a5, void
 }
 }
 
-// @f3 0x00522910 (community match, verified in this file)
+// @f3 0x00522910
 namespace PositionUpdate5229 {
     struct MotionState {
         int FUN_00919ef0();
@@ -45478,7 +45476,7 @@ void __cdecl FUN_00522910(Actor* reference, signed char axis, float coordinate)
     }
 }
 
-// @f3 0x00533300 (community match, verified in this file)
+// @f3 0x00533300
 extern const char DAT_00dd7cb4[], DAT_00dd7c84[], DAT_00dd7c80[], DAT_00dd7c7c[];
 extern const char DAT_00dd7c68[], DAT_00dd7c54[], DAT_00dd7c40[];
 extern const char DAT_00dd7c14[], DAT_00dd7c08[], DAT_00dd7bf8[];
@@ -45762,7 +45760,7 @@ bool __cdecl Script_ShowQuestVarsFunction(void* parameters, void* scriptData, vo
 }
 }   // namespace f3m_00533300
 
-// @f3 0x00538720 (community match, verified in this file)
+// @f3 0x00538720
 #include <string.h>
 
 using namespace N533a20;
@@ -45963,7 +45961,7 @@ bool __cdecl Script_OutputMemStats(void* apParameters, void* apCompiledParams, v
     }
 }
 
-// @f3 0x0053d9c0 (community match, verified in this file)
+// @f3 0x0053d9c0
 #include <string.h>
 namespace f3m_0053d9c0 {
 struct Heap { void* FUN_0086b930(unsigned int size); void FUN_0086ba60(void* p); };
@@ -45974,8 +45972,8 @@ struct Text : TextData {
     Text() { data = 0; len = 0; cap = 0; }
     Text(const Text& o) { const char* s = o.data; data = 0; len = 0; cap = 0; FUN_004019c0(s, 0); }
     ~Text() { if (data) GetHeap()->FUN_0086ba60(data); }
-    __declspec(noinline) bool FUN_004019c0(const char* s, unsigned int n);
-    __declspec(noinline) Text* FUN_00402540(const char* s);
+    bool FUN_004019c0(const char* s, unsigned int n);
+    Text* FUN_00402540(const char* s);
 };
 
 bool Text::FUN_004019c0(const char* source, unsigned int requested) {
@@ -46087,7 +46085,7 @@ bool __cdecl Script_ShowQuestStagesFunction(ParamInfo* params, void* scriptData,
 }
 }
 
-// @f3 0x0053be90 (community match, verified in this file)
+// @f3 0x0053be90
 #include <math.h>
 namespace Port53be90 {
 class ScriptParameter; class TESObjectREFR; class Script; class ScriptLocals;
@@ -46711,7 +46709,7 @@ bool __cdecl Script_CalcLowPathToPointFunction(const ScriptParameter* apParamete
 
 }
 
-// @f3 0x0053efa0 (community match, verified in this file)
+// @f3 0x0053efa0
 namespace f3m_0053efa0 {
 extern __declspec(thread) bool DAT_0117c250;
 struct ParamInfo;
@@ -46785,7 +46783,7 @@ bool __cdecl FUN_0053efa0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 }
 
-// @f3 0x00531040 (community match, verified in this file)
+// @f3 0x00531040
 namespace Command193{
 extern __declspec(thread) bool DAT_0117c250;
 bool __cdecl FUN_00517950(void*,void*,void*,void*,void*,void*,void*,...);
@@ -47238,7 +47236,7 @@ bool __cdecl FUN_00531040(void* param,void* data,void* actor,void* container,voi
 }
 }
 
-// @f3 0x00530ed0 (community match, verified in this file)
+// @f3 0x00530ed0
 struct GrassState { int unk00; int unk04; int unk08; int unk0C; int unk10; int unk14; int unk18; int unk1C; int unk20; int unk24; int unk28; int unk2C; unsigned flags; };
 extern GrassState* DAT_01071768;
 extern bool FUN_00f504b0;
@@ -47270,7 +47268,7 @@ bool Script_ToggleGrassFunction() {
     return true;
 }
 
-// @f3 0x0053f850 (community match, verified in this file)
+// @f3 0x0053f850
 #include <string.h>
 #include <stdio.h>
 extern const char str_00dd982c[];
@@ -47286,10 +47284,10 @@ namespace z53f850 {
 
 struct Obj; struct Body; struct Cell; struct Process; struct Attach; struct Controller;
 struct Heap {void FUN_0086ba60(void*); void* FUN_0086b930(unsigned);}; extern Heap DAT_01090a78;
-struct Text {char* data; unsigned short len,capacity; Text():data(0),len(0),capacity(0){} Text(const char* p):data(0),len(0),capacity(0){FUN_004019c0(p,0);} Text(const Text& p); ~Text(); __declspec(noinline) bool FUN_004019c0(const char*,unsigned); void FUN_004029b0(const Text*); __declspec(noinline) Text& FUN_00402540(const char*);};
+struct Text {char* data; unsigned short len,capacity; Text():data(0),len(0),capacity(0){} Text(const char* p):data(0),len(0),capacity(0){FUN_004019c0(p,0);} Text(const Text& p); ~Text(); bool FUN_004019c0(const char*,unsigned); void FUN_004029b0(const Text*); Text& FUN_00402540(const char*);};
 void FUN_0061ce40(Text); void FUN_006195d0(const char*,...);
-struct InlineText {char* data; unsigned short len,capacity; InlineText():data(0),len(0),capacity(0){} InlineText(const char* p):data(0),len(0),capacity(0){FUN_004019c0(p,0);} InlineText(const InlineText& p){FUN_004029b0(&p);} ~InlineText(){if(data)DAT_01090a78.FUN_0086ba60(data);} __declspec(noinline) bool FUN_004019c0(const char*,unsigned); void FUN_004029b0(const InlineText*); __declspec(noinline) InlineText& FUN_00402540(const char*);};
-__declspec(noinline) bool Text::FUN_004019c0(const char* text,unsigned reserve) {
+struct InlineText {char* data; unsigned short len,capacity; InlineText():data(0),len(0),capacity(0){} InlineText(const char* p):data(0),len(0),capacity(0){FUN_004019c0(p,0);} InlineText(const InlineText& p){FUN_004029b0(&p);} ~InlineText(){if(data)DAT_01090a78.FUN_0086ba60(data);} bool FUN_004019c0(const char*,unsigned); void FUN_004029b0(const InlineText*); InlineText& FUN_00402540(const char*);};
+bool Text::FUN_004019c0(const char* text,unsigned reserve) {
  unsigned length=text?(unsigned)strlen(text):0;
  if(length>reserve)reserve=length;
  if(reserve<=capacity) {
@@ -47303,7 +47301,7 @@ __declspec(noinline) bool Text::FUN_004019c0(const char* text,unsigned reserve) 
  }
  len=(unsigned short)(length>65535?65535:length);return length!=0;
 }
-__declspec(noinline) Text& Text::FUN_00402540(const char* text) {
+Text& Text::FUN_00402540(const char* text) {
  if(text) {
   if(data) {
    unsigned n=(unsigned)strlen(text);
@@ -47317,7 +47315,7 @@ __declspec(noinline) Text& Text::FUN_00402540(const char* text) {
  }
  return *this;
 }
-__declspec(noinline) bool InlineText::FUN_004019c0(const char* text,unsigned reserve) {
+bool InlineText::FUN_004019c0(const char* text,unsigned reserve) {
  unsigned length=text?(unsigned)strlen(text):0;
  if(length>reserve)reserve=length;
  if(reserve<=capacity) {
@@ -47331,7 +47329,7 @@ __declspec(noinline) bool InlineText::FUN_004019c0(const char* text,unsigned res
  }
  len=(unsigned short)(length>65535?65535:length);return length!=0;
 }
-__declspec(noinline) InlineText& InlineText::FUN_00402540(const char* text) {
+InlineText& InlineText::FUN_00402540(const char* text) {
  if(text) {
   if(data) {
    unsigned n=(unsigned)strlen(text);
@@ -47514,9 +47512,9 @@ unsigned unk0a4;
 unsigned unk0a8;
 unsigned unk0ac;
 unsigned unk0b0;
-float* values; unsigned count; void FUN_008264c0(Options*); __declspec(noinline) float FUN_0051df30(int);
+float* values; unsigned count; void FUN_008264c0(Options*); float FUN_0051df30(int);
 };
-__declspec(noinline) float Body::FUN_0051df30(int index) { if(index<17 && (unsigned)index<count) return values[index]; return 0.0f;}
+float Body::FUN_0051df30(int index) { if(index<17 && (unsigned)index<count) return values[index]; return 0.0f;}
 struct Controller {
 virtual void v000();
 virtual void v004();
@@ -48471,7 +48469,7 @@ bool Script_ModifyFaceGen(void* params,void* scriptData,Obj* subject,void* conta
 }
 }   // namespace f3m_0053f850
 
-// @f3 0x0053e880 (community match, verified in this file)
+// @f3 0x0053e880
 #include <stdlib.h>
 namespace f3m_0053e880 {
 bool __cdecl FUN_00517950(void*, void*, void*, void*, void*, void*, void*, ...);
@@ -48551,7 +48549,7 @@ bool __cdecl FUN_0053e880(void* paramInfo, void* scriptData, void* thisObj, void
 }
 }
 
-// @f3 0x00522c30 (community match, verified in this file)
+// @f3 0x00522c30
 #include <math.h>
 namespace f3m_00522c30 {
 
@@ -48795,7 +48793,7 @@ bool FUN_00522c30(int unk04, int unk08, FUN_00522c30_Obj* p)
 }
 }   // namespace f3m_00522c30
 
-// @f3 0x00530c50 (community match, verified in this file)
+// @f3 0x00530c50
 extern const char DAT_00dd76c8[];
 namespace f3m_00530c50 {
 struct Form530;
@@ -48934,7 +48932,7 @@ bool __cdecl FUN_00530c50(
 }
 }   // namespace f3m_00530c50
 
-// @f3 0x005379f0 (community match, verified in this file)
+// @f3 0x005379f0
 #include <string.h>
 
 namespace f3m_005379f0 {
@@ -49182,7 +49180,7 @@ bool __cdecl Script_ShowInventoryFunction(void* paramInfo, void* scriptData, Ref
 }
 }
 
-// @f3 0x00534660 (community match, verified in this file)
+// @f3 0x00534660
 namespace f3m_00534660 {
 
 struct Topic;
@@ -49890,7 +49888,7 @@ bool __cdecl FUN_00534660(void* parameters, const char* scriptData, Actor* subje
 
 }
 
-// @f3 0x0053dfe0 (community match, verified in this file)
+// @f3 0x0053dfe0
 extern const char DAT_00dd95b0[];
 extern const char DAT_00dd9594[];
 extern const char DAT_00dd957c[];
@@ -50090,171 +50088,144 @@ bool __cdecl Script_OutputTextureUseMap(const ScriptParameter* apParameters, con
 }  // namespace Task2019
 }   // namespace f3m_0053dfe0
 
-// @f3 0x0052c000 (community match, verified in this file)
+// @f3 0x0052c000
 namespace f3m_0052c000 {
-// Model of FUN_0052c000 (90 bytes), fourth revision - v3 came within 3 differing lines ✓✓ The remaining difference is which null path logs: their outer skip at
-// 0x52C038 jumps straight to the true tail ('je L_0056' = mov al,1 ; pop esi ; retn) WITHOUT logging, while the noRef log block at 0x52C049 is reached only from the
-// flag path and falls through into that same tail ✓✓ v3 merged both null paths onto one label, so it logged twice. Writing the inner branch positively should give
-// their shape: fallthrough into the delete path, 'je' forward to the else block emitted after it.
 
 namespace f3m_0052c000 {
 
-extern char DAT_00dd6fbc;                             // "No reference to flush" at 0xdd6fbc ✓✓
-extern char DAT_00dd6fd4;                             // "Deleting reference %s" at 0xdd6fd4 ✓✓
+extern char DAT_00dd6fbc;
+extern char DAT_00dd6fd4;
 
 struct RefObjC {
     void** vtable;
-    char const* FUN_004e9a10();                       // ORIG: mov ecx,esi ; call sub_4E9A10 ✓✓
+    char const* FUN_004e9a10();
 };
 
 struct TlsBlockC {
     char pad250[0x250];
-    unsigned char flushEnabled;                       // ORIG: cmp byte ptr [edx+250h],0 ✓✓
+    unsigned char flushEnabled;
 };
 
-extern __declspec(thread) TlsBlockC tlsBlockC;        // ORIG: mov eax,TlsIndex ; mov ecx,large fs:2Ch ; mov edx,[ecx+eax*4] ✓✓
+extern __declspec(thread) TlsBlockC tlsBlockC;
 
-void __cdecl FUN_006195d0(char const* format, ...);   // ORIG: variadic logger, caller-cleaned ✓✓
+void __cdecl FUN_006195d0(char const* format, ...);
 
-typedef void (__thiscall *ReleaseC)(void* self, int mode);   // ORIG: vtable slot +0x10, callee-cleaned ✓✓
+typedef void (__thiscall *ReleaseC)(void* self, int mode);
 
 // pdb: Script::DeleteReference | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_0052c000(int first, int second, RefObjC* reference) {
-    if (tlsBlockC.flushEnabled != 0) {                // ORIG: TLS access and byte test precede 'push esi' ✓✓
-        if (reference != 0) {                         // ORIG: test esi,esi at 0x52C01D with the delete path as the fallthrough ✓✓
-            FUN_006195d0(&DAT_00dd6fd4, reference->FUN_004e9a10());   // ORIG: call sub_4E9A10 ; push eax ; push offset 0xdd6fd4 ; call ; add esp,8 ✓✓
-        } else {                                      // ORIG: je forward to the block at 0x52C049 ✓✓
-            FUN_006195d0(&DAT_00dd6fbc);              // ORIG: push offset 0xdd6fbc ; call sub_6195D0 ; add esp,4 ✓✓
-            return true;                              // ORIG falls into mov al,1 ; pop esi ; retn at 0x52C056 - no second log on this path ✓✓
+    if (tlsBlockC.flushEnabled != 0) {
+        if (reference != 0) {
+            FUN_006195d0(&DAT_00dd6fd4, reference->FUN_004e9a10());
+        } else {
+            FUN_006195d0(&DAT_00dd6fbc);
+            return true;
         }
     }
 
-    if (reference) {                                  // ORIG 0x52C036: test esi,esi ; je the SAME true tail without logging anything ✓✓
-        ReleaseC release = (ReleaseC)reference->vtable[4];   // ORIG: mov eax,[esi] ; mov edx,[eax+10h] ✓✓
-        release(reference, 1);                        // ORIG: push 1 ; mov ecx,esi ; call edx - callee-cleaned thiscall with the mode 1 ✓✓
-        return false;                                 // ORIG: xor al,al ; pop esi ; retn at 0x52C045 ✓✓
+    if (reference) {
+        ReleaseC release = (ReleaseC)reference->vtable[4];
+        release(reference, 1);
+        return false;
     }
 
-    return true;                                      // ORIG 0x52C056: mov al,1 ; pop esi ; retn ✓✓
+    return true;
 }
 
 }
 }   // namespace f3m_0052c000
 
-// @f3 0x00521550 (community match, verified in this file)
+// @f3 0x00521550
 namespace f3m_00521550 {
-// Model of FUN_00521550 (75 bytes) - fresh claim, give_ups=0 ✓✓ cdecl, no parameters, returns true in AL from both exits.
-//   cmp byte_107484C,0 ; jnz 0x521591                                  - a latch byte: when already set the routine takes the far tail instead of falling through ✓✓
-//   mov byte_107484C,1                                                 - the latch is raised before anything else happens ✓✓
-//   call sub_619310 ; test al,al ; jnz 0x52156E ; call sub_61AED0      - 'if (!helper()) other();' with AL tested, so helper returns a byte-sized boolean ✓✓
-//   cmp dword_1077AE0,0 ; jnz 0x52157C ; call sub_6A0440               - 'if (manager == 0) create();' the global is re-read right after for the member call ✓✓
-//   mov ecx,dword_1077AE0 ; push 0 ; push offset "Pathing" ; call sub_6A02B0
-//                                                                      - a thiscall on that manager taking (name, flag) - the literal goes in first ✓✓
-//   mov al,1 ; retn                                                    - first of TWO separate returns: their build does not share a tail here ✓✓
-//   0x521591: mov byte_107484C,0 ; mov al,1 ; retn                     - the else path lowers the latch and also returns true, placed after the then-path's return ✓✓
 
 namespace f3m_00521550 {
 
 struct ManagerC52 {
-    void FUN_006a02b0(char const* name, int flag);   // ORIG: mov ecx,dword_1077AE0 ; push 0 ; push offset aPathing ; call sub_6A02B0 ✓✓
+    void FUN_006a02b0(char const* name, int flag);
 };
 
-extern unsigned char DAT_0107484c;                   // the latch byte at 0x107484c ✓✓
-extern ManagerC52* DAT_01077ae0;                     // the manager pointer at 0x1077ae0 - read twice: once as a null test, once for ECX ✓✓
-extern char DAT_00dd63a0;                            // "Pathing" at 0xdd63a0 ✓✓ (bound by address, never as a literal) 
+extern unsigned char DAT_0107484c;
+extern ManagerC52* DAT_01077ae0;
+extern char DAT_00dd63a0;
 
-bool __cdecl FUN_00619310();                         // ORIG: call sub_619310 ; test al,al - byte-sized result ✓✓
-void __cdecl FUN_0061aed0();                         // ORIG: only reached when the helper above returned false ✓✓
-void __cdecl FUN_006a0440();                         // ORIG: only reached when the manager pointer is null ✓✓
+bool __cdecl FUN_00619310();
+void __cdecl FUN_0061aed0();
+void __cdecl FUN_006a0440();
 
 // pdb: Script::TogglePathingInfoFunction | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00521550() {
-    if (DAT_0107484c == 0) {                         // ORIG: cmp byte,0 ; jnz tail - the fallthrough is the clear case ✓✓
-        DAT_0107484c = 1;                            // ORIG: mov byte_107484C,1 before any call ✓✓
+    if (DAT_0107484c == 0) {
+        DAT_0107484c = 1;
 
-        if (!FUN_00619310())                         // ORIG: test al,al ; jnz skip ✓✓
-            FUN_0061aed0();                          // ORIG: call sub_61AED0 ✓✓
+        if (!FUN_00619310())
+            FUN_0061aed0();
 
-        if (DAT_01077ae0 == 0)                       // ORIG: cmp dword_1077AE0,0 ; jnz skip ✓✓
-            FUN_006a0440();                          // ORIG: call sub_6A0440 ✓✓
+        if (DAT_01077ae0 == 0)
+            FUN_006a0440();
 
-        DAT_01077ae0->FUN_006a02b0(&DAT_00dd63a0, 0);   // ORIG: mov ecx,dword_1077AE0 ; push 0 ; push offset aPathing ; call sub_6A02B0 ✓✓
-        return true;                                 // ORIG: mov al,1 ; retn at 0x52158E - its own return, not a shared tail ✓✓
+        DAT_01077ae0->FUN_006a02b0(&DAT_00dd63a0, 0);
+        return true;
     }
 
-    DAT_0107484c = 0;                                // ORIG 0x521591: the latch is lowered on the re-entrant call ✓✓
-    return true;                                     // ORIG: mov al,1 ; retn at 0x521598 ✓✓
+    DAT_0107484c = 0;
+    return true;
 }
 
 }
 }   // namespace f3m_00521550
 
-// @f3 0x00537dc0 (community match, verified in this file)
+// @f3 0x00537dc0
 namespace f3m_00537dc0 {
-// Model of FUN_00537dc0 (102 bytes) - fresh claim, give_ups=0 ✓✓ cdecl with no parameters, returns true; a VATS lighting toggle.
-//   mov eax,dword_108D0CC ; test eax,eax ; jz 0x537E23          - one global pointer guards the whole body; the null case jumps straight to 'mov al,1 ; retn' ✓✓
-//   mov eax,[eax+0F8h] ; test byte ptr [eax+30h],1              - the object at +0xF8 has a flag dword at +0x30 whose bit 0 decides the branch (the TEST is byte-sized,
-//                                                                 the later modifications are dword-sized: 'and ...,-2' and 'or ...,1' ✓✓ so the member must be declared as an
-//                                                                 unsigned long, not a byte, or the two updates would shrink to byte operands) 
-//   push offset "VATS Lighting On" ; call sub_6195D0            - one-argument form of the variadic logger ✓✓
-//   mov ecx,dword_108D0CC ; mov eax,[ecx+0F8h]                 - both globals are RE-READ after the call rather than kept, so my source must repeat the expressions ✓✓
-//   and dword ptr [eax+30h], 0FFFFFFFEh                         - clear bit 0 ✓✓
-//   mov edx,dword_108D0CC ; mov ecx,dword_116EFB8 ; add esp,4 ; push edx ; call sub_AE4100
-//                                                                - a thiscall on the global at 0x116efb8 (a pointer: ECX is loaded from it) receiving the first global;
-//                                                                  note their stack cleanup for the log sits between the two loads, so watch where mine lands ✓✓
-//   mov al,1 ; retn                                             - the On branch has its OWN return at 0x537E04 ✓✓
-//   Off branch(0x537E07): push offset "VATS Lighting Off" ; call sub_6195D0 ; mov eax,[g] ; mov eax,[eax+0F8h] ; add esp,4 ; or dword ptr [eax+30h],1
-//                                                                - sets bit 0 and then falls through into the shared tail at 0x537E23 ✓✓
 
 namespace f3m_00537dc0 {
 
-extern char DAT_00dd8eb4;                             // "VATS Lighting On" at 0xdd8eb4 ✓✓
-extern char DAT_00dd8ea0;                             // "VATS Lighting Off" at 0xdd8ea0 ✓✓
+extern char DAT_00dd8eb4;
+extern char DAT_00dd8ea0;
 
-struct FlagsObj53 {                                   // reached through holder->+0xF8 ✓✓
+struct FlagsObj53 {
     char pad30[0x30];
-    unsigned long flags30;                            // +0x30: tested as a byte against 1, then updated with dword 'and'/'or' ✓✓
+    unsigned long flags30;
 };
 
-struct Holder53 {                                     // the object pointed at by the global at 0x108d0cc ✓✓
+struct Holder53 {
     char padF8[0xF8];
-    struct FlagsObj53* flags;                         // +0xF8 ✓✓
+    struct FlagsObj53* flags;
 };
 
-struct Notifier53 {                                   // the second global at 0x116efb8 is a POINTER to this (ECX loaded from it) ✓✓
-    void FUN_00ae4100(Holder53* subject);             // ORIG: mov ecx,dword_116EFB8 ; push edx ; call sub_AE4100 ✓✓
+struct Notifier53 {
+    void FUN_00ae4100(Holder53* subject);
 };
 
-extern Holder53* DAT_0108d0cc;                        // dword_108D0CC, read several times because the logger call sits between the uses ✓✓
-extern Notifier53* DAT_0116efb8;                       // dword_116EFB8 ✓✓
+extern Holder53* DAT_0108d0cc;
+extern Notifier53* DAT_0116efb8;
 
-void __cdecl FUN_006195d0(char const* format, ...);    // ORIG: one-argument logging calls with 'add esp,4' cleanup ✓✓
+void __cdecl FUN_006195d0(char const* format, ...);
 
 // pdb: Script::ToggleVATSLight | TESScriptFunctions.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apParameters, apCompiledParams, apRefObject, apContainer, apScript, apScriptLocals, afReturnValue, auiOffset
 bool __cdecl FUN_00537dc0() {
-    if (DAT_0108d0cc != 0) {                           // ORIG: test eax,eax ; jz tail - the null case still returns true ✓✓
-        if ((DAT_0108d0cc->flags->flags30 & 1UL) != 0) {   // ORIG: mov eax,[eax+0F8h] ; test byte ptr [eax+30h],1 ; jz Off-branch ✓✓
-            FUN_006195d0(&DAT_00dd8eb4);               // ORIG: push offset aVatsLightingOn ; call sub_6195D0 ✓✓
+    if (DAT_0108d0cc != 0) {
+        if ((DAT_0108d0cc->flags->flags30 & 1UL) != 0) {
+            FUN_006195d0(&DAT_00dd8eb4);
 
-            DAT_0108d0cc->flags->flags30 &= ~1UL;      // ORIG: re-reads both globals, then 'and dword ptr [eax+30h],0FFFFFFFEh' ✓✓
-            DAT_0116efb8->FUN_00ae4100(DAT_0108d0cc);  // ORIG: mov edx,dword_108D0CC ; mov ecx,dword_116EFB8 ; push edx ; call sub_AE4100 ✓✓
-            return true;                               // ORIG: mov al,1 ; retn at 0x537E04 - this branch ends with its own return ✓✓
+            DAT_0108d0cc->flags->flags30 &= ~1UL;
+            DAT_0116efb8->FUN_00ae4100(DAT_0108d0cc);
+            return true;
         }
 
-        FUN_006195d0(&DAT_00dd8ea0);                   // ORIG 0x537E07: push offset aVatsLightingOf ; call sub_6195D0 ✓✓
-        DAT_0108d0cc->flags->flags30 |= 1UL;           // ORIG: mov eax,[g] ; mov eax,[eax+0F8h] ; or dword ptr [eax+30h],1 - globals re-read again ✓✓
+        FUN_006195d0(&DAT_00dd8ea0);
+        DAT_0108d0cc->flags->flags30 |= 1UL;
     }
 
-    return true;                                       // ORIG tail 0x537E23: mov al,1 ; retn ✓✓ (reached from the null test and by falling through the Off branch) 
+    return true;
 }
 
 }
 }   // namespace f3m_00537dc0
 
-// @f3 0x0053cae0 (community match, verified in this file)
+// @f3 0x0053cae0
 #include <intrin.h>
 
 namespace m53cae0 {
@@ -50446,7 +50417,7 @@ nosex:
 }
 }
 
-// @f3 0x00537e30 (community match, verified in this file)
+// @f3 0x00537e30
 namespace f3m_00537e30 {
 
 struct Entry {
@@ -50548,7 +50519,7 @@ bool __cdecl FUN_00537e30()
 
 }
 
-// @f3 0x0052ca30 (community match, verified in this file)
+// @f3 0x0052ca30
 namespace f3m_0052ca30 {
 
 struct Player {
@@ -50573,7 +50544,7 @@ bool __cdecl Script_AddNoteFunction(void* paramInfo, void* scriptData, void* thi
 
 }
 
-// @f3 0x0052a6b0 (community match, verified in this file)
+// @f3 0x0052a6b0
 namespace f3m_0052a6b0 {
 namespace f3m_0052a6b0 {
 
@@ -50615,7 +50586,7 @@ bool __cdecl FUN_0052a6b0(void* paramInfo, void* scriptData, void* thisObj, void
 }
 }   // namespace f3m_0052a6b0
 
-// @f3 0x005273f0 (community match, verified in this file)
+// @f3 0x005273f0
 namespace f3m_005273f0 {
 namespace f3m_005273f0 {
 
@@ -50642,7 +50613,7 @@ bool __cdecl Script_OnSayToDoneFunction(void* paramInfo, void* scriptData, void*
 }
 }   // namespace f3m_005273f0
 
-// @f3 0x0052a780 (community match, verified in this file)
+// @f3 0x0052a780
 namespace f3m_0052a780 {
 struct Actor52a780 {
     void Actor_SetRestrained(bool v);
@@ -50672,7 +50643,7 @@ bool __cdecl Script_SetRestrainedFunction(void* paramInfo, void* scriptData, voi
     return true;
 }
 
-// @f3 0x0052a230 (community match, verified in this file)
+// @f3 0x0052a230
 struct Reference;
 class BGSTalkingActivator { public: virtual ~BGSTalkingActivator(); Reference* FUN_004a7c60(); };
 struct Reference {
@@ -50795,7 +50766,7 @@ bool FUN_0052a230(void* p, void* s, Reference* self, void* owner, void* script, 
 }
 }
 
-// @f3 0x0052a0f0 (community match, verified in this file)
+// @f3 0x0052a0f0
 extern const char DAT_00db379c[], DAT_00dbb710[];
 namespace f3m_0052a0f0 {
 namespace CommandToggle {
@@ -50829,7 +50800,7 @@ bool Script_SetOpenStateFunction(void* p,void* s,Ref* self,void* owner,void* scr
 }
 }   // namespace f3m_0052a0f0
 
-// @f3 0x00528de0 (community match, verified in this file)
+// @f3 0x00528de0
 namespace f3m_00528de0 {
 namespace ActorCommand {
 class TESObjectREFR { public: virtual void slot0(); };
@@ -51095,7 +51066,7 @@ bool FUN_00528de0(void* p,void* s,::TESObjectREFR* self,void* owner,void* script
 
 }   // namespace f3m_00528de0
 
-// @f3 0x0052aa40 (community match, verified in this file)
+// @f3 0x0052aa40
 extern const char DAT_00dd6d88[];
 namespace f3m_0052aa40 {
 namespace ActorConsole {
@@ -51114,7 +51085,7 @@ bool FUN_0052aa40(void* p,void* s,TESObjectREFR* self,void* owner,void* script,v
 }
 }   // namespace f3m_0052aa40
 
-// @f3 0x0052ae90 (community match, verified in this file)
+// @f3 0x0052ae90
 namespace AttributeCommand {
 struct Values { virtual int get(unsigned int); };
 struct Player {
@@ -51176,7 +51147,7 @@ bool FUN_0052ae90(void* p,void* s,void* self,void* owner,void* script,void* even
 }
 }
 
-// @f3 0x00526d30 (community match, verified in this file)
+// @f3 0x00526d30
 namespace f3m_00526d30 {
 namespace EventQuery {
 struct Events { bool FUN_00518430(int,int); };
@@ -51192,7 +51163,7 @@ bool FUN_00526d30(void* p,void* s,void* self,void* owner,void* script,Events* ev
 }
 }   // namespace f3m_00526d30
 
-// @f3 0x00529870 (community match, verified in this file)
+// @f3 0x00529870
 extern const char DAT_00dd6c3c[];
 namespace f3m_00529870 {
 namespace RefQuery {
@@ -51214,7 +51185,7 @@ bool Script_GetActionRefFunction(void* p,void* s,Ref* self,void* owner,void* scr
 }
 }   // namespace f3m_00529870
 
-// @f3 0x0052cb90 (community match, verified in this file)
+// @f3 0x0052cb90
 namespace f3m_0052cb90 {
 namespace RefCommand {
 struct Ref {
@@ -51297,7 +51268,7 @@ bool FUN_0052cb90(void* p,void* s,Ref* self,void* owner,void* script,void* event
 }
 }   // namespace f3m_0052cb90
 
-// @f3 0x0052ebc0 (community match, verified in this file)
+// @f3 0x0052ebc0
 namespace Command52ebc0 {
 struct Form { int unk00,unk04,unk08; unsigned id; };
 struct Player {
@@ -51679,7 +51650,7 @@ bool Script_GetPlayerGrabbedRefFunction(void* a,void* b,void* c,void* d,void* e,
 }
 }
 
-// @f3 0x0052e9d0 (community match, verified in this file)
+// @f3 0x0052e9d0
 namespace f3m_0052e9d0 {
 namespace Command52e9d0 {
 struct Form { void FUN_005512f0(int,int); };
@@ -51695,7 +51666,7 @@ bool FUN_0052e9d0(void* p,void* s,void* self,void* owner,void* script,void* even
 }
 }   // namespace f3m_0052e9d0
 
-// @f3 0x00523910 (community match, verified in this file)
+// @f3 0x00523910
 extern const char DAT_00dd65e4[];
 namespace f3m_00523910 {
 namespace Command523910 {
@@ -51711,7 +51682,7 @@ bool Script_ShowFunction(void* p,void* s,void* self,void* owner,void* script,voi
 }
 }   // namespace f3m_00523910
 
-// @f3 0x005222e0 (community match, verified in this file)
+// @f3 0x005222e0
 namespace Command5222e0 {
 struct Ref {
 virtual void slot0();
@@ -52005,7 +51976,7 @@ bool FUN_005222e0(void* p,void* s,Ref* self,void* owner,void* script,void* event
 }
 }
 
-// @f3 0x0052d800 (community match, verified in this file)
+// @f3 0x0052d800
 extern bool DAT_00f4ef38;
 namespace f3m_0052d800 {
 namespace Command52d800 {
@@ -52022,7 +51993,7 @@ bool FUN_0052d800(void* p,void* s,void* self,void* owner,void* script,void* even
 }
 }   // namespace f3m_0052d800
 
-// @f3 0x0052a610 (community match, verified in this file)
+// @f3 0x0052a610
 extern const char DAT_00dd6d78[];
 namespace f3m_0052a610 {
 namespace Command52a610 {
@@ -52041,7 +52012,7 @@ bool Script_SetGhostFunction(void* p,void* s,TESObjectREFR* self,void* owner,voi
 }
 }   // namespace f3m_0052a610
 
-// @f3 0x0052a4b0 (community match, verified in this file)
+// @f3 0x0052a4b0
 namespace f3m_0052a4b0 {
 namespace Command52a4b0 {
 struct Process {
@@ -52616,7 +52587,7 @@ bool FUN_0052a4b0(void* p,void* s,Ref* self,void* owner,void* script,void* event
 }
 }   // namespace f3m_0052a4b0
 
-// @f3 0x005234a0 (community match, verified in this file)
+// @f3 0x005234a0
 namespace f3m_005234a0 {
 namespace Command5234a0 {
 struct ScriptList { bool FUN_004034a0(void*); };
@@ -52679,7 +52650,7 @@ bool FUN_005234a0(void* p,void* s,TESObjectREFR* self,void* owner,void* script,v
 }
 }   // namespace f3m_005234a0
 
-// @f3 0x00520260 (community match, verified in this file)
+// @f3 0x00520260
 namespace f3m_00520260 {
 namespace Command520260 {
 struct Vector { float x,y,z; };
@@ -52824,7 +52795,7 @@ bool FUN_00520260(void* p,void* s,Ref* self,void* owner,void* script,void* event
 }
 }   // namespace f3m_00520260
 
-// @f3 0x005206a0 (community match, verified in this file)
+// @f3 0x005206a0
 namespace f3m_005206a0 {
 namespace Command5206a0 {
 struct Ref {
@@ -52966,7 +52937,7 @@ bool FUN_005206a0(void* p,void* s,Ref* self,void* owner,void* script,void* event
 }
 }   // namespace f3m_005206a0
 
-// @f3 0x005237e0 (community match, verified in this file)
+// @f3 0x005237e0
 namespace f3m_005237e0 {
 namespace Command5237e0 {
 bool FUN_00517950(void*,void*,void*,void*,void*,void*,void*,int*);
@@ -52987,7 +52958,7 @@ bool FUN_005237e0(void* p,void* s,void* self,void* owner,void* script,void* even
 }
 }   // namespace f3m_005237e0
 
-// @f3 0x005268c0 (community match, verified in this file)
+// @f3 0x005268c0
 namespace f3m_005268c0 {
 namespace Command5268c0 {
 struct Process {
@@ -53521,7 +53492,7 @@ bool FUN_005268c0(void* p,void* s,TESObjectREFR* self,void* owner,void* script,v
 
 }   // namespace f3m_005268c0
 
-// @f3 0x00536910 (community match, verified in this file)
+// @f3 0x00536910
 namespace f3m_00536910 {
 namespace Query536910 {
 struct Object {
@@ -53660,7 +53631,7 @@ void FUN_00536910(Object* object,float value) {
 
 }   // namespace f3m_00536910
 
-// @f3 0x00530560 (community match, verified in this file)
+// @f3 0x00530560
 namespace Command530560 {
 struct Ref { void* FUN_004e8880(); };
 struct Player {
@@ -54034,7 +54005,7 @@ bool FUN_00530560(void* p,void* s,void* self,void* owner,void* script,void* even
 }
 }
 
-// @f3 0x00534e00 (community match, verified in this file)
+// @f3 0x00534e00
 namespace f3m_00534e00 {
 struct Target { void* TESQuestTarget_GetReference(int flag); };
 struct TargetNode { Target* item; TargetNode* next; };
@@ -54075,7 +54046,7 @@ bool __cdecl Script_MoveToQuestTargetFunction(void* paramInfo, void* scriptData,
 }
 }
 
-// @f3 0x00530e30 (community match, verified in this file)
+// @f3 0x00530e30
 namespace f3m_00530e30 {
 
 class SubComp18 {
@@ -54206,7 +54177,7 @@ bool __cdecl FUN_00530e30()
 
 }
 
-// @f3 0x005355c0 (community match, verified in this file)
+// @f3 0x005355c0
 #include <string.h>
 
 namespace f3m_005355c0 {
@@ -54300,7 +54271,7 @@ bool __cdecl Script_StopMagicEffect(void* a, void* b, Reference5355c0* reference
 
 }
 
-// @f3 0x0052c180 (community match, verified in this file)
+// @f3 0x0052c180
 #include <intrin.h>
 extern unsigned int DAT_01179af4;
 extern int DAT_00f72684;
@@ -54330,7 +54301,7 @@ bool __cdecl Script_SetDepthOfField(unsigned int a1,unsigned int a2,unsigned int
 }
 }   // namespace f3m_0052c180
 
-// @f3 0x00527fb0 (community match, verified in this file)
+// @f3 0x00527fb0
 #include <intrin.h>
 extern unsigned int DAT_01179af4;
 extern const char DAT_00dd6ad0[];
@@ -54428,7 +54399,7 @@ bool __cdecl Script_UnlockFunction(void* parameters,void* scriptData,Ref* object
 
 }   // namespace f3m_00527fb0
 
-// @f3 0x00528490 (community match, verified in this file)
+// @f3 0x00528490
 namespace Command413 {
 struct Actor;
 struct Script { bool FUN_005a49a0(); };
@@ -55313,7 +55284,7 @@ bool __cdecl FUN_00528490(void* p1,void* p2,void* reference) {
 }
 }
 
-// @f3 0x00521370 (community match, verified in this file)
+// @f3 0x00521370
 extern const char DAT_00dd639c[];
 namespace f3m_00521370 {
 namespace Command414 {
@@ -55340,7 +55311,7 @@ bool __cdecl FUN_00521370(void* parameters,void* data,void* reference,void* cont
 
 }   // namespace f3m_00521370
 
-// @f3 0x0053ca20 (community match, verified in this file)
+// @f3 0x0053ca20
 namespace f3m_0053ca20 {
 namespace Command418 {
 struct Form { unsigned unk00,unk04,unk08,id; };
@@ -55365,7 +55336,7 @@ bool FUN_0053ca20(unsigned a,unsigned b,unsigned owner,unsigned d,unsigned e,uns
 
 }   // namespace f3m_0053ca20
 
-// @f3 0x00539ed0 (community match, verified in this file)
+// @f3 0x00539ed0
 namespace f3m_00539ed0 {
 namespace Command420 {
 struct Form { unsigned unk00,unk04,unk08,id; };
@@ -55391,7 +55362,7 @@ bool FUN_00539ed0(unsigned a,unsigned b,unsigned owner,unsigned d,unsigned e,uns
 
 }   // namespace f3m_00539ed0
 
-// @f3 0x0052f850 (community match, verified in this file)
+// @f3 0x0052f850
 namespace f3m_0052f850 {
 namespace Command52f850 {
 struct Ref;
@@ -55637,7 +55608,7 @@ bool FUN_0052f850(void* p,void* s,Ref* self,void* owner,void* script,void* event
 
 }   // namespace f3m_0052f850
 
-// @f3 0x00520740 (community match, verified in this file)
+// @f3 0x00520740
 extern float DAT_00dbe7b8;
 namespace f3m_00520740 {
 namespace Command435 {
@@ -55780,7 +55751,7 @@ bool FUN_00520740(void* params,void* data,Ref* self,void* container,void* script
 
 }   // namespace f3m_00520740
 
-// @f3 0x0052db10 (community match, verified in this file)
+// @f3 0x0052db10
 extern const char DAT_00dd741c[], DAT_00dd73ec[];
 namespace f3m_0052db10 {
 namespace Command52db10 {
@@ -55906,7 +55877,7 @@ bool FUN_0052db10(void* p,void* s,void* self,void* owner,void* script,void* even
 }
 }   // namespace f3m_0052db10
 
-// @f3 0x00532060 (community match, verified in this file)
+// @f3 0x00532060
 namespace f3m_00532060 {
 extern char DAT_00f47aa8[];
 extern char DAT_00f47ac4[];
@@ -56074,7 +56045,7 @@ bool __cdecl FUN_00532060(void* a1, void* a2, QRef* thisObj)
 }
 }
 
-// @f3 0x0053f1a0 (community match, verified in this file)
+// @f3 0x0053f1a0
 extern const char DAT_00dd978c[];
 extern const char DAT_00dd9770[];
 extern const char DAT_00dd97bc[];
@@ -56157,7 +56128,7 @@ bool __cdecl FUN_0053f1a0(ParamInfo* paramInfo, void* scriptData, TESObjectREFR*
 }
 }   // namespace f3m_0053f1a0
 
-// @f3 0x0053ccf0 (community match, verified in this file)
+// @f3 0x0053ccf0
 #include <string.h>
 #include <stdarg.h>
 namespace QuestDiagnostic53cc {
@@ -56858,7 +56829,7 @@ namespace QuestDiagnostic53cc {
     }
 }
 
-// @f3 0x0053a8b0 (community match, verified in this file)
+// @f3 0x0053a8b0
 #include <stddef.h>
 #include <math.h>
 
@@ -57358,7 +57329,7 @@ bool __cdecl FUN_0053a8b0(void* p1, void* p2, void* p3, void* p4, void* p5, void
 
 }
 
-// @f3 0x0053dd40 (community match, verified in this file)
+// @f3 0x0053dd40
 #include <stddef.h>
 #include <string.h>
 namespace showmsg {
@@ -57464,7 +57435,7 @@ bool __cdecl FUN_0053dd40(void* paramInfo, void* scriptData, Ref* thisObj, void*
 
 }
 
-// @f3 0x00539280 (community match, verified in this file)
+// @f3 0x00539280
 namespace f3m_00539280 {
 
 // 0x00539280: place `count` references of `item` around `source` (ring of eight points, pick test per point),

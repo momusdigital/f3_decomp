@@ -1,7 +1,6 @@
 #include "f3_common.h"
 #include "havok/hkMonitorStream.h"
-// src/havok/physics/collide/agent/compoundagent/shapecollection/hkpshapecollectionagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/shapecollection/hkpshapecollectionagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/compoundagent/shapecollection/hkpshapecollectionagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/shapecollection/hkpshapecollectionagent.cpp)
 
 struct hkpShapeCollectionAgent
 {
@@ -300,7 +299,7 @@ __forceinline void hkTimerEnd()
 }
 
 // Iterates the shape collection's keys, filters each child shape, and dispatches the static get-closest-points agent for each accepted pair.
-// @f3 0x009d1620 (community match, verified in this file)
+// @f3 0x009d1620
 struct hkpShapeCollectionFilter;
 struct hkpCollisionDispatcher;
 struct Task1499Shape
@@ -583,7 +582,7 @@ struct FUN_00d440f0 : CollisionAgentS
 };
 
 // Reserves space for the shapes in bodyA's container and appends a key/agent pair for each shape accepted by the filter.
-// @f3 0x009d1db0 (community match, verified in this file)
+// @f3 0x009d1db0
 // FO3 0x009d1db0 (FNV 0x00d440f0): FO3's build of this ctor reads the shape
 // container from shape vtable slot 5, the filter from input+8 and the predictive
 // flag from input+0x10, grows the array through a 3-arg helper, and iterates by count.
@@ -1016,7 +1015,7 @@ class ShapeCollectionAgentA
 };
 
 // Iterates shape keys in bodyA's container, creating or updating collision agents for enabled pairs and removing agents for disabled ones.
-// @f3 0x009d1be0 (community match, verified in this file)
+// @f3 0x009d1be0
 struct HkShapeX
 {
     virtual void v00();
@@ -1228,7 +1227,7 @@ struct Agent : hkpShapeCollectionAgent
 };
 
 // Records profiler markers, queries holder's Queryable for each pair, and dispatches results to each handler with the given arguments.
-// @f3 0x009d1750 (community match, verified in this file)
+// @f3 0x009d1750
 struct Source_w137
 {
     virtual void v00();
@@ -1375,7 +1374,7 @@ struct S_00d43cd0
 };
 
 // Iterates m_entries, resolving each key to a shape, and calls the agent's process on bodyA/bodyB until the collector reports a hit.
-// @f3 0x009d19b0 (community match, verified in this file)
+// @f3 0x009d19b0
 struct Task1445ShapeView
 {
     virtual void unk00();
@@ -1692,7 +1691,7 @@ struct S_00d43dc0_CollisionInput
 };
 
 // Iterates shapes in bodyA's container, calls the dispatcher's penetration query for each enabled shape, and stops early if the collector requests it.
-// @f3 0x009d1aa0 (community match, verified in this file)
+// @f3 0x009d1aa0
 struct S_00d43dc0_ShapeFix
 {
     virtual void v00();
@@ -1847,7 +1846,7 @@ struct CollectionProcessAgent : hkpShapeCollectionAgent
 };
 
 // Records a TtShapeCollection profiler tick, calls v14 on each shape, dispatches results via v18, then records an Et profiler tick.
-// @f3 0x009d1460 (community match, verified in this file)
+// @f3 0x009d1460
 struct CollectionShapeF3
 {
     virtual void v00(void);

@@ -1,5 +1,4 @@
-// src/havok/common/visualize/serialize/hkdisplayserializeistream.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/serialize/hkdisplayserializeistream.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/visualize/serialize/hkdisplayserializeistream.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/serialize/hkdisplayserializeistream.cpp)
 
 struct DdabeTag
 {
@@ -69,7 +68,7 @@ struct FUN_00ddacd0_shell
     void __thiscall hkDisplaySerializeIStream_readTriangle(void* output);
     void __thiscall FUN_00ddacd0(ArrayPair* arrays);
 };
-// @f3 0x00a62a00 (community match, verified in this file)
+// @f3 0x00a62a00
 extern "C" void __cdecl FUN_00901e90(void*,int,int);
 struct F3ArrayReader {void FUN_00a62980(void*); void FUN_00a62920(void*);};
 // pdb: hkDisplaySerializeIStream::readGeometry | hkDisplaySerializeIStream.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: `anonymous namespace'::Reader::readBitfield)
@@ -165,7 +164,7 @@ struct hkDisplaySerializeIStream : hkIArchive
     void FUN_00ddac80(FUN_008cd6a0_Class* target);
 };
 // Reads a 3-component vector (w set to 1.0f) into target->unk30 and a 4-component value that is passed to target->FUN_00cb2d90.
-// @f3 0x00a629a0 (community match, verified in this file)
+// @f3 0x00a629a0
 struct CB2FC0Object
 {
     void FUN_00cb2d90(void* value);
@@ -202,7 +201,7 @@ void hkDisplaySerializeIStream::FUN_00ddac80(FUN_008cd6a0_Class* target)
 // Reads three 4-byte integers via FUN_00dd8fe0 and stores them sequentially into the output buffer.
 // @fnv 0x00ddac00
 // pdb: hkDisplaySerializeIStream::readTriangle | hkDisplaySerializeIStream.obj | fnv360_0822_retail, objrun + bridge(hash|caller_sim), high
-__declspec(noinline) void __thiscall FUN_00ddacd0_shell::hkDisplaySerializeIStream_readTriangle(void* output)
+void __thiscall FUN_00ddacd0_shell::hkDisplaySerializeIStream_readTriangle(void* output)
 {
     int* dst = (int*)output;
     {

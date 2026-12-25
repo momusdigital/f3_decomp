@@ -1,9 +1,7 @@
-// src/staging/blk_00c80000_o2_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00c80000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00c80000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/staging/blk_00c80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c80000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 extern int DAT_010c53dc;
 extern int DAT_01267e60;
@@ -187,7 +185,7 @@ extern NiAllocator DAT_011f6238;
 struct RefObject
 {
     int unk00;
-    volatile long referenceCount;
+    long referenceCount;
 };
 struct RefNode
 {
@@ -2752,7 +2750,7 @@ void __cdecl FreeNodeC9A(void* pvNode);
 template <class T> class BSSimpleListC9A
 {
   public:
-    __declspec(noinline) void Remove(const T& kItem)
+    void Remove(const T& kItem)
     {
         for (BSSimpleListC9A* pkNode = this; pkNode->m_pkNext; pkNode = pkNode->m_pkNext)
         {
@@ -4989,9 +4987,9 @@ struct S00c90090_Self
 struct SpawnedAllocHolder;
 SpawnedAllocHolder* __cdecl FUN_00c85750();
 extern "C" double clobber_c929e0(double);
-static __declspec(noinline) void FUN_00c927c0(void* p, void* q)
+static void FUN_00c927c0(void* p, void* q)
 {
-    volatile int sink = 0;
+    int sink = 0;
     char* s = (char*)FUN_00c85750();
     if (p)
         sink = 1;
@@ -5006,9 +5004,9 @@ static __declspec(noinline) void FUN_00c927c0(void* p, void* q)
     if (p)
         sink = 5;
 }
-static __declspec(noinline) void InvokeOnAllOwners(void* a, void* b)
+static void InvokeOnAllOwners(void* a, void* b)
 {
-    volatile int sink = 0;
+    int sink = 0;
     if (a)
         sink = 1;
     clobber_c929e0(2.0);
@@ -5021,7 +5019,7 @@ struct RefObjectC9
 {
     virtual void Unknown();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
     void IncRefCount()
     {
         InterlockedIncrement(&refs);
@@ -5069,7 +5067,7 @@ struct ListC9
     ListC9* next;
     ListC9(const SmartC9& p) : item(p), next(0)
     {}
-    __declspec(noinline) void FUN_00631540(const SmartC9& p)
+    void FUN_00631540(const SmartC9& p)
     {
         if (!p.pointer)
             return;
@@ -5528,7 +5526,7 @@ struct S00c89ec0_Owner
         return unk350;
     }
 };
-__declspec(noinline) int __stdcall FUN_00c84ec0(void* apObject);
+int __stdcall FUN_00c84ec0(void* apObject);
 struct ShareChildShape
 {
     virtual void V0();
@@ -6418,7 +6416,7 @@ struct SceneModeGuard
     }
 };
 
-// @f3 0x008f2820 (community match, verified in this file)
+// @f3 0x008f2820
 #include <math.h>
 
 struct TypeF3
@@ -6456,7 +6454,7 @@ struct MatF3
 };
 
 // pdb: hkVector4::setTransformedPos | hkVector4.obj | fnv360_0822_retail, call_seq + bridge(call_dedup|call_gap_sim) + skyrim(call_seq), high
-__declspec(noinline) void Vec4F3::hkVector4_setTransformedPos(const MatF3* m,const Vec4F3* p) {
+void Vec4F3::hkVector4_setTransformedPos(const MatF3* m,const Vec4F3* p) {
  float px=p->x,py=p->y,pz=p->z;
  x=m->r0.x*px+m->r1.x*py+m->r2.x*pz+m->r3.x;
  y=m->r0.y*px+m->r1.y*py+m->r2.y*pz+m->r3.y;
@@ -6860,7 +6858,7 @@ struct FUN_00424aa0
 
     operator ObjF3*() const { return m_pObject; }
     __forceinline FUN_00424aa0(const FUN_00424aa0& p):m_pObject(p.m_pObject) { if(m_pObject) InterlockedIncrement(&m_pObject->refs); }
-    __declspec(noinline) FUN_00424aa0& FUN_008e9600(const FUN_00424aa0& p) {
+    FUN_00424aa0& FUN_008e9600(const FUN_00424aa0& p) {
       ObjF3* old=m_pObject;
       if(old != p.m_pObject) {
         if(old && !InterlockedDecrement(&old->refs)) old->v04();
@@ -6869,7 +6867,7 @@ struct FUN_00424aa0
       }
       return *this;
     }
-    __declspec(noinline) ~FUN_00424aa0() { ObjF3* object=m_pObject; if (object && !InterlockedDecrement(&object->refs)) object->v04(); }
+    ~FUN_00424aa0() { ObjF3* object=m_pObject; if (object && !InterlockedDecrement(&object->refs)) object->v04(); }
 };
 
 struct ListNodeF3
@@ -6878,7 +6876,7 @@ struct ListNodeF3
     ListNodeF3* next;
     static void* operator new(unsigned n) { return DAT_01090a78.FUN_0086b930(n); }
     ListNodeF3(const FUN_00424aa0& p):item(p),next(0) {}
-    __declspec(noinline) void FUN_008f2610(const FUN_00424aa0& p) {
+    void FUN_008f2610(const FUN_00424aa0& p) {
       if(!p.m_pObject) return;
       if(item.m_pObject) {
         ListNodeF3* node=new ListNodeF3(item);
@@ -6886,7 +6884,7 @@ struct ListNodeF3
       }
       item.FUN_008e9600(p);
     }
-    __declspec(noinline) void FUN_005b5fd0(const FUN_00424aa0& p) {
+    void FUN_005b5fd0(const FUN_00424aa0& p) {
       if(!p.m_pObject) return;
       ListNodeF3* last=this;
       while(last->next) last=last->next;
@@ -7220,7 +7218,7 @@ struct BlendCollObj
     void FUN_00c823b0(int iMotion, DynCastHelper* pkObj, bool bFlag);
 };
 
-// @f3 0x008f4030 (community match, verified in this file)
+// @f3 0x008f4030
 struct F3RTTI
 {
     const char* m_pcName;
@@ -7458,7 +7456,7 @@ struct SharedBody
 {
     virtual void slot00();
     virtual void release();
-    volatile long references;
+    long references;
     PhysicsInfo* info;
 };
 struct BodyReference
@@ -7513,7 +7511,7 @@ struct Shape892
     void FUN_00c89050(int, int, int, int);
     void FUN_00c892c0(int, int, int, Shape892*, int);
 };
-// @f3 0x008fb2e0 (community match, verified in this file)
+// @f3 0x008fb2e0
 struct PhysicsInfoView892 {
 unsigned int unk000;
 unsigned int unk004;
@@ -7946,7 +7944,7 @@ struct PairE610
     }
 };
 
-// @f3 0x0090edb0 (community match, verified in this file)
+// @f3 0x0090edb0
 struct Vector416 { float x, y, z, w; };
 struct __declspec(align(16)) Event416 {
     Vector416 contactPosition;
@@ -8502,7 +8500,7 @@ inline WaterLeaveUserWorld* WaterLeaveGetUserWorld(WaterLeaveWorldObject* pkObje
     return pkWorld ? pkWorld->WaterLeaveGetUserWorld() : 0;
 }
 
-// @f3 0x0090ee10 (community match, verified in this file)
+// @f3 0x0090ee10
 struct __declspec(align(16)) WLEvent_f3
 {
     int unk00;
@@ -9093,7 +9091,7 @@ struct Wrapper482 : WrapperInterface482
     void FUN_00c8cfd0(Info482*);
 };
 
-// @f3 0x008fe7a0 (community match, verified in this file)
+// @f3 0x008fe7a0
 struct W482View
 {
     void FUN_00c24b70();

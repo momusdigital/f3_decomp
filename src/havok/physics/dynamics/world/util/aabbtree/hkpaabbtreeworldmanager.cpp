@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/util/aabbtree/hkpaabbtreeworldmanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/aabbtree/hkpaabbtreeworldmanager.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/util/aabbtree/hkpaabbtreeworldmanager.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/aabbtree/hkpaabbtreeworldmanager.cpp)
 
 extern "C" void __cdecl Deallocate(void*);
 extern "C" void* DAT_010ccf7c;
@@ -49,7 +48,7 @@ struct FUN_00d08ff0_t {
 void FUN_00d08ac0(FUN_00d08ff0_t* self, int arg);
 void FUN_00d08b90(FUN_00d08ff0_t* self, int arg);
 // Clears self->b, then calls FUN_00d08ac0 and FUN_00d08b90 with self and arg.
-// @f3 0x006f76d0 (community match, verified in this file)
+// @f3 0x006f76d0
 struct Sub6f76d0 {
     int FUN_005a29a0(int);
 };
@@ -342,7 +341,7 @@ struct FUN_00d0a1a0 {
 };
 
 // Sets a and b to the addresses of two globals, frees this if p has bit 0 set, and returns this.
-// @f3 0x00a649d0 (community match, verified in this file)
+// @f3 0x00a649d0
 extern int DAT_00e86ec8;
 int __thiscall FUN_00d0a1a0::Init(int aiFlags)
 {
@@ -996,7 +995,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long index
 extern "C" unsigned __int64 __rdtsc();
 struct MyBool0 { int m_v; MyBool0(bool b) { m_v = (int)b; } };
 __declspec(noalias) void __cdecl bpv(void*, void*, const hkVector4D084&, const hkVector4D084&, hkpWorldRayCasterD084*) throw();
-union Scratch { volatile unsigned int tick; unsigned int result; Scratch() {} };
+union Scratch { unsigned int tick; unsigned int result; Scratch() {} };
 
 }  // namespace fnv_00d085e0
 

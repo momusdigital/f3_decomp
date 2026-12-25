@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00e80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e80000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -8320,7 +8319,7 @@ struct Target {
  void FUN_00e8b630();
 };
 // Empties the map: removes and deletes all items, returns pooled nodes, releases object, clears both base maps and frees the bucket array.
-// @f3 0x00883ac0 (community match, verified in this file)
+// @f3 0x00883ac0
 struct F3TargetIface
 {
     void* FUN_004d4210();
@@ -9659,7 +9658,7 @@ struct GlobalPoolStub {
 };
 
 // Pops a free item from the global pool, growing it when empty, marks the item as used, and returns it.
-// @f3 0x0088ed30 (community match, verified in this file)
+// @f3 0x0088ed30
 // pdb: NiD3DTextureStage::InitializePools | NiD3DTextureStage.obj | fnv360_1110_retail, objrun_open, low
 PoolItemStub* __cdecl AllocatePoolItem()
 {
@@ -10485,12 +10484,12 @@ struct ShadowSceneLightList { PoolNode* head; PoolNode* tail; unsigned int count
 };
 struct LightManager { unsigned int field00,field04,field08,field0c; ShadowSceneLightList active; LightDevice* device; MobileTargetObj* render; unsigned int field24,field28; unsigned char field2c; bool enabled; unsigned short field2e;
  unsigned int AllocateBitIndex(); void InsertOrUpdate(SceneLight*,ActiveLight*); void FUN_00e8b740(LightInput* input); };
-// @f3 0x00883be0 (community match, verified in this file)
+// @f3 0x00883be0
 extern long (__stdcall* const DAT_00d9b06c)(volatile long*,long,long);
 extern F3Lock DAT_0106e5a0; extern unsigned int DAT_0106e5a4; extern PoolNode* DAT_0106e588;
 __forceinline void LockRelease(volatile long* lock) { long owner=*lock; DAT_00d9b06c(lock,0,owner); }
 struct LightListOps { PoolNode* head; PoolNode* tail; unsigned int count; void* InsertHead(SceneLight* const*); SceneLight* FUN_00469b60(); SceneLight* RemoveHead();
- __forceinline void recycle(PoolNode* node) { node->data=0; DAT_0106e5a0.FUN_00409a80(0); node->prev=0; node->next=DAT_0106e588; --DAT_0106e5a4; DAT_0106e588=node; if (!DAT_0106e5a4) LockRelease((volatile long*)&DAT_0106e5a0.value); }
+ __forceinline void recycle(PoolNode* node) { node->data=0; DAT_0106e5a0.FUN_00409a80(0); node->prev=0; node->next=DAT_0106e588; --DAT_0106e5a4; DAT_0106e588=node; if (!DAT_0106e5a4) LockRelease((long*)&DAT_0106e5a0.value); }
  __forceinline SceneLight* remove(PoolNode*& node) { if(node==head) { return (SceneLight*)((NiTPointerListBase<NiTPointerAllocator<unsigned int>, char*>*)this)->RemoveHead(); } else if(node==tail) { return FUN_00469b60(); } else { PoolNode* prev=node->prev; PoolNode* next=node->next; if(prev)prev->next=next; if(next)next->prev=prev; SceneLight* element=(SceneLight*)node->data; recycle(node); --count; return element; } }
 };
 void LightManager::FUN_00e8b740(LightInput* input) {
@@ -10687,7 +10686,7 @@ struct S00e81b00_Mat {
 // Copies all 16 float elements of a 4x4 matrix from src to dst.
 // @fnv 0x00e81b00
 // pdb: FillDataArray | NiD3DShaderConstantMap.obj | fnv360_0822_retail, call_gap_sim, medium
-static __declspec(noinline) void CopyMatrix(S00e81b00_Mat* dst, const S00e81b00_Mat* src) {
+static void CopyMatrix(S00e81b00_Mat* dst, const S00e81b00_Mat* src) {
     dst->m00 = src->m00; dst->m04 = src->m04; dst->m08 = src->m08; dst->m0c = src->m0c;
     dst->m10 = src->m10; dst->m14 = src->m14; dst->m18 = src->m18; dst->m1c = src->m1c;
     dst->m20 = src->m20; dst->m24 = src->m24; dst->m28 = src->m28; dst->m2c = src->m2c;
@@ -10998,7 +10997,7 @@ public:
 };
 
 // Iterates all map entries, releasing each controller handle, removing its key, and freeing the controller object.
-// @f3 0x008842a0 (community match, verified in this file)
+// @f3 0x008842a0
 struct NativeControllerMap16 {void FUN_00899cf0(KeyObjectE8B*);};
 void __cdecl FUN_0089ec10(void* pvMem, unsigned int uiSize);
 
@@ -13186,7 +13185,7 @@ struct DirectResource {
 struct TextureSurface {
     virtual void v0();
     virtual unsigned long Release();
-    volatile long references;
+    long references;
     void IncRefCount() { InterlockedIncrement(&references); }
     void DecRefCount() { if (!InterlockedDecrement(&references)) Release(); }
     TextureDescription description;
@@ -13925,7 +13924,7 @@ struct PixelComponentReader093 {
     char GetEntryData(int, int*, int*, char*, char*);
 };
 
-__declspec(noinline) char PixelComponentReader093::GetEntryData(int index, int* type, int* format, char* width, char* flag) {
+char PixelComponentReader093::GetEntryData(int index, int* type, int* format, char* width, char* flag) {
     ShaderRequest093* request = (ShaderRequest093*)this;
     *flag = request->components[index].flag;
     *width = request->components[index].width;
@@ -14594,7 +14593,7 @@ public:
 };
 
 // Releases all index buffers and arrays in the three maps, clears device indices, releases device resources, and destroys the maps.
-// @f3 0x008899e0 (community match, verified in this file)
+// @f3 0x008899e0
 // pdb: NiDX9IndexBufferManager::~NiDX9IndexBufferManager | NiDX9IBManager.obj | tesv_win, objrun, medium
 void IndexBufferOwnerE8F::FUN_00e8f840()
 {

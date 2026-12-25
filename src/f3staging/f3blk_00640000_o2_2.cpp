@@ -1,12 +1,11 @@
 #include <windows.h>
 #include <math.h>
-// src/f3staging/f3blk_00640000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00640000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0065fab0 (community match, verified in this file)
+// @f3 0x0065fab0
 namespace f3m_0065fab0 {
 
 extern double DAT_00e06648, DAT_00e068f8;
@@ -275,7 +274,7 @@ bool MapMenu::FUN_0065fab0(int event,void* extra) {
 }
 }   // namespace f3m_0065fab0
 
-// @f3 0x00645c40 (community match, verified in this file)
+// @f3 0x00645c40
 namespace f3m_00645c40 {
 
 namespace Assign645c {
@@ -320,7 +319,7 @@ void Owner::FUN_00645c40(Ref* value) {target=value;}
 }
 }   // namespace f3m_00645c40
 
-// @f3 0x00643540 (community match, verified in this file)
+// @f3 0x00643540
 #include <string.h>
 #include <windows.h>
 extern unsigned int DAT_010762a4;

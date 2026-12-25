@@ -10,13 +10,12 @@
 #include <new>
 #include <intrin.h>
 #include <string.h>
-// src/f3staging/f3blk_00580000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00580000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00581620 (community match, verified in this file)
+// @f3 0x00581620
 extern float DAT_00f5f038, DAT_00f5f044, DAT_00f5f050, DAT_00f5f05c, DAT_00f5f068;
 namespace f3m_00581620 {
 struct Selector162 { int FUN_005a29a0(int); };

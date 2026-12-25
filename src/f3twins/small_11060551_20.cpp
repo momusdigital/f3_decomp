@@ -101,12 +101,12 @@ extern float DAT_01177f1c;
 extern float DAT_01177f20;
 extern float DAT_01177f24;
 
-__declspec(noinline) void FUN_00d850d0()
+void FUN_00d850d0()
 {
     DAT_01177f04 = DAT_01177f00 = DAT_01177efc = DAT_01177ef8 = DAT_01177ef4 = DAT_01177ef0 = DAT_01177eec = DAT_01177ee8 = 0.0f;
 }
 
-__declspec(noinline) void FUN_00d85110()
+void FUN_00d85110()
 {
     DAT_01177f24 = DAT_01177f20 = DAT_01177f1c = DAT_01177f18 = DAT_01177f14 = DAT_01177f10 = DAT_01177f0c = DAT_01177f08 = 0.0f;
 }

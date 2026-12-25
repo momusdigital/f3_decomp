@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00994580 (community match, verified in this file)
+// @f3 0x00994580
 extern unsigned int DAT_010f3170;
 namespace f3m_00994580 {
 struct SweepNodeX {

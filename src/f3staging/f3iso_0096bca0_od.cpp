@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0096bca0 (community match, verified in this file)
+// @f3 0x0096bca0
 class __declspec(align(16)) Vec4
 {
 public:
@@ -358,7 +358,7 @@ struct S96bca0_Ctrl : S96bca0_CtrlBase {
     void FUN_008e8900();
     void FUN_008e9380();
     unsigned TestFlag(unsigned bit) const { return static_cast<unsigned char>(flags294 >> bit) & 1; }
-    bool GetFlag(unsigned int bit) const { return (*(volatile unsigned int*)&flags294 >> bit) & 1; }
+    bool GetFlag(unsigned int bit) const { return (*(unsigned int*)&flags294 >> bit) & 1; }
 };
 void __cdecl FUN_00a062a0(S96bca0_Input* input, Vec4* vel);
 extern S96bca0_Src DAT_01092a50;

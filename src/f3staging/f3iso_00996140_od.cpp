@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00996140 (community match, verified in this file)
+// @f3 0x00996140
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 namespace f3m_00994260 {
 struct hkpBroadPhaseHandle;

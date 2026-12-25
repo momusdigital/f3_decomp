@@ -1,6 +1,4 @@
-// src/havok/common/visualize/process/hkinspectprocess_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/common/visualize/process/hkinspectprocess.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/visualize/process/hkinspectprocess_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
 void __stdcall GetPunctuationChars(char** apOutString, int* apiLength);
@@ -710,7 +708,7 @@ struct MemberInfo
         return subtype;
     }
 };
-static __declspec(noinline) void* FUN_00ddb450(void* address, const List<unsigned short>& path, int depth, int kind,
+static void* FUN_00ddb450(void* address, const List<unsigned short>& path, int depth, int kind,
                                                int subtype, const MemberInfo* field)
 {
     switch (kind)
@@ -780,7 +778,7 @@ struct InspectConsumer : hkReferencedObject, InspectInputBase
     void* context;
     virtual void FUN_00ddbae0(unsigned char command);
 };
-// @f3 0x00a638a0 (community match, verified in this file)
+// @f3 0x00a638a0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 namespace f3m_00a638a0 {
 struct A63Member {

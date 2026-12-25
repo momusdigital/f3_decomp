@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/actions/dashpot/hkpdashpotaction.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/dashpot/hkpdashpotaction.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/actions/dashpot/hkpdashpotaction.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/dashpot/hkpdashpotaction.cpp)
 
 #include "havok/hkpDashpotAction.h"
 
@@ -10,7 +9,7 @@ struct FUN_00d4d980_Class : hkpDashpotAction
     FUN_00d4d980_Class* FUN_00d4d980(int entityA, int entityB, int name);
 };
 // Calls FUN_00cf4d80, sets m_fSpringStrength and m_fMotorDamping from globals, sets the vtable pointer, zeroes both m_kPoint entries and returns this.
-// @f3 0x009da570 (community match, verified in this file)
+// @f3 0x009da570
 extern float FUN_00dbe8fc;
 extern float FUN_00db75c8;
 extern int FUN_00e80268;

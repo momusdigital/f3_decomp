@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/staging/blk_00a20000_o2_noehsc_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /Gy (unit src/staging/blk_00a20000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00a20000_o2_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00a20000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00a20000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 extern "C" void __cdecl ReadBlockEntries(void*, void*);
 struct MemoryManager
@@ -1815,7 +1812,7 @@ struct Key
     float d;
     float e;
 };
-__declspec(noinline) void __cdecl FUN_00a2c6a0(Key* k, float a, float b, float c, float d)
+void __cdecl FUN_00a2c6a0(Key* k, float a, float b, float c, float d)
 {
     k->a = a * c;
     k->b = b * d;
@@ -2136,7 +2133,7 @@ struct S_a3dd40_Obj
 {
     virtual ~S_a3dd40_Obj();
     virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount() throw()
     {
         if (!InterlockedDecrement(&m_uiRefCount))

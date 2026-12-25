@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/bsrotaccumtransfinterpolator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bsrotaccumtransfinterpolator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/bsrotaccumtransfinterpolator.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/bsrotaccumtransfinterpolator.cpp)
 
 struct NiRTTI
 {
@@ -246,7 +245,7 @@ struct PositionValue
 struct QuaternionValue
 {
     float x, y, z, w;
-    __declspec(noinline) QuaternionValue FUN_00a2bcf0(const QuaternionValue& q) const
+    QuaternionValue FUN_00a2bcf0(const QuaternionValue& q) const
     {
         QuaternionValue r;
         r.w = w * q.w - x * q.x - y * q.y - z * q.z;

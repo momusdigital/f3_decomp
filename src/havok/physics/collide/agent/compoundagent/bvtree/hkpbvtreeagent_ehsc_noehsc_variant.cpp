@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp)
 struct S_d2f5a0_Obj
 {
     virtual void v0();
@@ -178,7 +175,6 @@ template <class T> class hkArrayD2F5
 
 #include <windows.h>
 unsigned __int64 __cdecl __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern DWORD DAT_0126835c;
 extern LPVOID(WINAPI* DAT_00fdf044)(unsigned int);
 
@@ -189,7 +185,6 @@ struct S312_Split
     DWORD unk08;
     void setTime()
     {
-        _ReadWriteBarrier();
         volatile DWORD t = (DWORD)__rdtsc();
         m_uiStartTicks = t;
     }
@@ -304,7 +299,7 @@ inline void S312_dealloc(S312_Alloc* al, int* p, int n)
     al->free(p, n * sizeof(int));
 }
 
-// @f3 0x009ba3c0 (community match, verified in this file)
+// @f3 0x009ba3c0
 namespace NativeBv312 {
 
 struct Body;struct Input;struct Collector;struct Shape;struct Container;
@@ -349,7 +344,6 @@ inline void beginMonitor(){
 
   cmd->tag=DAT_00e7eb94;cmd->child=DAT_00e7e9a0;
 
-  _ReadWriteBarrier();
 
   unsigned ticks;
   __asm {
@@ -374,7 +368,6 @@ inline void splitMonitor(const char* tag){
 
   cmd->tag=tag;
 
-  _ReadWriteBarrier();
 
   unsigned ticks;
   __asm {

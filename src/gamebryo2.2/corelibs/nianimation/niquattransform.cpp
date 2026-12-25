@@ -525,7 +525,7 @@ struct QQ
     QQ FUN_00a2bcf0(const QQ& q) const;
 };
 // Multiplies this quaternion by q using the Hamilton product and returns the resulting quaternion.
-// @f3 0x00836e40 (community match, verified in this file)
+// @f3 0x00836e40
 // pdb: NiQuatTransform::SetScale | Animation.obj | fnv360_0721_beta, objrun_prop, low, conflict (skyrim: NiQuaternion::operator*=)
 // pdb params: fScale
 QQ QQ::FUN_00a2bcf0(const QQ& q) const

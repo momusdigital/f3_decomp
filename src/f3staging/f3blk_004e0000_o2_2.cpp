@@ -1,12 +1,11 @@
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_004e0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_004e0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x004fecc0 (community match, verified in this file)
+// @f3 0x004fecc0
 namespace f3m_004fecc0 {
 
 namespace f3m_004fecc0 {
@@ -53,7 +52,7 @@ void Owner::FUN_004fecc0(RefPtr<RefObject>& out)
 }
 }   // namespace f3m_004fecc0
 
-// @f3 0x004f18c0 (community match, verified in this file)
+// @f3 0x004f18c0
 extern int DAT_00f4a768;
 namespace f3m_004f18c0 {
 // FUN_004f18c0: thiscall (Out* out, Req* req). Writes a 0x14-byte result, switch on req->kind.
@@ -143,7 +142,7 @@ void FUN_004f18c0_cls::FUN_004f18c0(Out4f18* out, Req4f18* req)
 }
 }   // namespace f3m_004f18c0
 
-// @f3 0x004e7690 (community match, verified in this file)
+// @f3 0x004e7690
 namespace f3m_004e7690 {
 struct Owner1131;
 struct Holder1131 { Owner1131* FUN_004237e0(); };
@@ -183,7 +182,7 @@ void* Owner1131::FUN_004e7690() {
 }
 }   // namespace f3m_004e7690
 
-// @f3 0x004e2320 (community match, verified in this file)
+// @f3 0x004e2320
 namespace f3m_004e2320 {
 
 
@@ -241,7 +240,7 @@ void __cdecl FUN_004e2320()
 }
 }   // namespace f3m_004e2320
 
-// @f3 0x004f85a0 (community match, verified in this file)
+// @f3 0x004f85a0
 #include <windows.h>
 #include <math.h>
 extern void* DAT_01071564;

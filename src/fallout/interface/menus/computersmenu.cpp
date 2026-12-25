@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/fallout/interface/menus/computersmenu.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/computersmenu.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/fallout/interface/menus/computersmenu.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/interface/menus/computersmenu.cpp)
 
 struct Tile
 {
@@ -883,7 +882,7 @@ int __cdecl FUN_00406f60(StrMem*, const char*, ...);
 
 }  // namespace fnv_00758ad0
 
-// @f3 0x004a5280 (community match, verified in this file)
+// @f3 0x004a5280
 namespace f3m_004a5280 {
 int __cdecl FUN_00509780(void* a);
 

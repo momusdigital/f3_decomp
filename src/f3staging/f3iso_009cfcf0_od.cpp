@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x009cfcf0 (community match, verified in this file)
+// @f3 0x009cfcf0
 #include <math.h>
 // FUN_009cfcf0 = Havok 5.5.0 hkpCollectionCollectionAgent3::process (hkpInternal.lib, hkpCollectionCollectionAgent3.obj)
 // as the game links it. REWRITTEN from the SDK debug records (hybrid + release line records, locals, blocks; the .cpp is

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/system/error/hkerror.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/error/hkerror.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/system/error/hkerror.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/error/hkerror.cpp)
 
 struct CharBuffer
 {
@@ -17,7 +16,7 @@ struct ErrorReporter
 };
 extern ErrorReporter* DAT_01268360;
 // Builds a reference-count error message from object and context, reports it via DAT_01268360, and breaks if reporting returns nonzero.
-// @f3 0x009230c0 (community match, verified in this file)
+// @f3 0x009230c0
 struct S_Text
 {
     S_Text* FUN_00943710(const char* text);
@@ -118,7 +117,7 @@ class FUN_00cb1600 : public CB1600StreamBase
 };
 
 // Constructs a CB1600MemoryStreamWriter in place at the end of the buffer and stores it as the stream's writer, then removes its reference.
-// @f3 0x00923070 (community match, verified in this file)
+// @f3 0x00923070
 // pdb: hkErrStream::hkErrStream | hkError.obj | fnv360_0822_retail, uvref, high
 // pdb params: buf, bufSize
 FUN_00cb1600::FUN_00cb1600(void* apBuffer, int aiBufferSize) : CB1600StreamBase(0)
@@ -186,7 +185,7 @@ struct DiagLogger
 
 extern const char str_010c85ac[];
 
-// @f3 0x009231a0 (community match, verified in this file)
+// @f3 0x009231a0
 // pdb: hkErrorMessage | hkError.obj | fnv360_0822_retail, uconst + bridge(uconst|uconst) + skyrim(uconst), high
 void hkErrorMessage(const char* apMsg)
 {

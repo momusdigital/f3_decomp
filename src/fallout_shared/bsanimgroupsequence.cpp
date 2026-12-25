@@ -38,7 +38,7 @@ struct TargetClass
     int FUN_004eedd0(int, int);
 };
 // Returns the result of NiControllerSequence_ResolveTransformInterpolators with a1 and the value GetStringAtOffset returns for a2 on field40.
-// @f3 0x005fd4b0 (community match, verified in this file)
+// @f3 0x005fd4b0
 struct ArgumentObjectView6
 {
     int unk00;

@@ -325,7 +325,7 @@ void BSShaderNoLighting::InitializeShaderData()
 }
 
 // Builds twelve vertex declarations from DAT_011f9508, constructs a BSShaderNoLighting from them, initializes it and returns it.
-// @f3 0x00b4ca30 (community match, verified in this file)
+// @f3 0x00b4ca30
 // pdb: BSShaderNoLighting::CreateShader | BSShaderNoLighting.obj | fnv360_0822_retail, call_gap_sim, low
 BSShader* BSShaderNoLighting::CreateShader()
 {
@@ -516,7 +516,7 @@ void BSShaderNoLighting::PrepareShaderPass(const NiPropertyState* properties)
         m_pRenderState->SetWireframeProperty(wire);
 }
 
-// @f3 0x00b4a680 (community match, verified in this file)
+// @f3 0x00b4a680
 struct Color489 {
     float r, g, b;
 
@@ -1475,7 +1475,7 @@ class TechniqueShader
 };
 
 // Selects the technique pass for uiTechnique, storing the pass index in DAT_0126f74c and the pass pointer in m_pkTechniquePass.
-// @f3 0x00b4a010 (community match, verified in this file)
+// @f3 0x00b4a010
 void TechniqueShader::SetPass(unsigned int uiTechnique)
 {
     switch (uiTechnique)

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/broadphaseborder/hkpbroadphaseborder.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/broadphaseborder/hkpbroadphaseborder.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/broadphaseborder/hkpbroadphaseborder.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/broadphaseborder/hkpbroadphaseborder.cpp)
 
 struct hkReferencedObject
 {
@@ -40,7 +39,7 @@ struct AllocatorOwner
     Item* entries[6];
     void hkpBroadPhaseBorder_deactivate();
 };
-// @f3 0x0098bcc0 (community match, verified in this file)
+// @f3 0x0098bcc0
 struct ManagerStub : public Manager
 {
     void FUN_009078c0(Item** entries, unsigned short count);
@@ -112,7 +111,7 @@ struct Dispatcher
     void hkpBroadPhaseBorder_maxPositionExceededCallback(DispatchItem* item);
 };
 // Switches on mode: for modes 0 and 1 calls item->FUN_00ca8420(5,1,0); for mode 2, if item->owner equals owner, calls owner->ProcessTarget(&success, item).
-// @f3 0x0098bc40 (community match, verified in this file)
+// @f3 0x0098bc40
 struct RestartDispatchItem;
 struct RestartDispatchOwner;
 struct RestartDispatchOwner {
@@ -192,7 +191,7 @@ class D0B630Collector : public D0B630Primary, public D0B630Secondary
     int m_numDeferred;
 };
 
-// @f3 0x00be9ba0 (community match, verified in this file)
+// @f3 0x00be9ba0
 struct Entity518 {
     virtual void __stdcall slot00();virtual void __stdcall slot04();virtual void __stdcall Release();
     virtual void __stdcall slot0c();virtual void __stdcall slot10();virtual void __stdcall slot14();
@@ -407,7 +406,7 @@ extern "C" Manager* __cdecl FUN_00c85750();
 
 struct FUN_00d0bbf0
 {
-    __declspec(noinline) virtual ~FUN_00d0bbf0();
+    virtual ~FUN_00d0bbf0();
     unsigned short unk04;
     unsigned short unk06;
     void* unk08;

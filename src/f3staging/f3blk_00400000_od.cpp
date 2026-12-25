@@ -1,13 +1,12 @@
 #include <stdlib.h>
 #include <string.h>
 #include <windows.h>
-// src/f3staging/f3blk_00400000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00400000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0040edd0 (community match, verified in this file)
+// @f3 0x0040edd0
 namespace serializer40edd0 {
 struct Form { unsigned int unk00,unk04,unk08,id; };
 struct Node { Form* item; Node* next; unsigned int FUN_0049fa20(); };

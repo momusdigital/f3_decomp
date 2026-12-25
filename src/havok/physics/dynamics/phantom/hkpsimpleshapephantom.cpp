@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/phantom/hkpsimpleshapephantom.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpsimpleshapephantom.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/phantom/hkpsimpleshapephantom.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpsimpleshapephantom.cpp)
 
 #include "havok/hkpSimpleShapePhantom.h"
 
@@ -106,7 +105,7 @@ class hkpSimpleShapePhantomD1F5 : public FUN_00ca9520_class
     void FUN_00d1f5a0(hkpCollidableD1F5* pkCollidable) throw();
 };
 
-// @f3 0x0099e780 (community match, verified in this file)
+// @f3 0x0099e780
 // pdb: hkpSimpleShapePhantom::removeOverlappingCollidable | hkpSimpleShapePhantom.obj | fnv360_0822_retail, objopen_prop, medium
 // pdb params: collidable
 void hkpSimpleShapePhantomD1F5::FUN_00d1f5a0(hkpCollidableD1F5* pkCollidable) throw()
@@ -1091,7 +1090,7 @@ class PhantomD1F
     hkArrayD1F<hkpCdBodyD1F*> m_collisionDetails;  // +0x150
     void DispatchOverlaps(void* collector, const hkpCollisionInputD1F* input);
 };
-// @f3 0x0099e7f0 (community match, verified in this file)
+// @f3 0x0099e7f0
 // pdb: hkpSimpleShapePhantom::getClosestPoints | hkpSimpleShapePhantom.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: collector, input
 void PhantomD1F::DispatchOverlaps(void* collector, const hkpCollisionInputD1F* apCollisionInput)
@@ -1260,7 +1259,7 @@ struct FUN_00d1f520_Phantom : public hkpSimpleShapePhantom
     void QueryPenetrations(FUN_00d1f520_Collector& collector, const FUN_00d1f520_Input* input);
 };
 // Iterates collision details and calls the dispatcher's agent2 penetration query function, breaking early when the collector reports a hit distance.
-// @f3 0x0099e870 (community match, verified in this file)
+// @f3 0x0099e870
 // pdb: hkpSimpleShapePhantom::getPenetrations | hkpSimpleShapePhantom.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: collector, input
 void FUN_00d1f520_Phantom::QueryPenetrations(FUN_00d1f520_Collector& collector, const FUN_00d1f520_Input* input)

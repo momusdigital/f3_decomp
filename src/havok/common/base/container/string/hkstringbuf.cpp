@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/container/string/hkstringbuf.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/container/string/hkstringbuf.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/container/string/hkstringbuf.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/container/string/hkstringbuf.cpp)
 
 struct BSAudio
 {
@@ -67,7 +66,7 @@ struct StringBuf : public BufferOwner
     void FUN_00d61d00(const char* fmt, ...);
 };
 // Formats fmt into the buffer with va_list args, growing capacity until the write fits, then null-terminates.
-// @f3 0x009236d0 (community match, verified in this file)
+// @f3 0x009236d0
 #include <stdarg.h>
 void __cdecl FUN_00901e90(void* self, int size, int flag);
 void __cdecl hkArrayUtil__reduce(void* self, int a, int b, int size);

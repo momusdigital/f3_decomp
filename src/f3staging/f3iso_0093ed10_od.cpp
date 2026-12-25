@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0093ed10 (community match, verified in this file)
+// @f3 0x0093ed10
 extern unsigned long DAT_010f3170;
 namespace f3m_0093ed10 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

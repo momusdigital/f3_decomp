@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/particleshaderproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/particleshaderproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/particleshaderproperty.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/particleshaderproperty.cpp)
 
 template <class T> class NiTMallocInterface
 {
@@ -166,7 +165,7 @@ struct FUN_00ba7f70 : FUN_00ba8e50
     FUN_00ba7f70();
 };
 // Initialises particle system fields to defaults, clears kArray, allocates pParticles for the shader's particle count and zeroes it.
-// @f3 0x00b2a1f0 (community match, verified in this file)
+// @f3 0x00b2a1f0
 // pdb: ParticleShaderProperty::ParticleShaderProperty | ParticleShaderProperty.obj | fnv360_0822_retail, call_gap, low
 FUN_00ba7f70::FUN_00ba7f70() : kArray(10, 10)
 {

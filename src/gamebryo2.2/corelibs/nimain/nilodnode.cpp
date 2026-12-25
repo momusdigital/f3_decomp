@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nilodnode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nilodnode.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nilodnode.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nilodnode.cpp)
 
 extern "C" const void* g_011f5f1c;
 
@@ -766,7 +765,7 @@ class A99760Node
     A99760Data* m_pkLODData;
 };
 
-// @f3 0x008639d0 (community match, verified in this file)
+// @f3 0x008639d0
 // pdb: NiLODNode::GetViewerStrings | NiLODNode.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void A99760Node::FUN_00a99760(A99760StrArray* pkStrings)

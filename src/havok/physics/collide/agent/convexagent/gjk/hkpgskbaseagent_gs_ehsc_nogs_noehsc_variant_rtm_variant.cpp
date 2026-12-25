@@ -1,12 +1,8 @@
-// src/havok/physics/collide/agent/convexagent/gjk/hkpgskbaseagent_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/collide/agent/convexagent/gjk/hkpgskbaseagent_gs_ehsc_nogs_noehsc_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/collide/agent/convexagent/gjk/hkpgskbaseagent_gs_ehsc_nogs_noehsc_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/agent/convexagent/gjk/hkpgskbaseagent_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/collide/agent/convexagent/gjk/hkpgskbaseagent.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/agent/convexagent/gjk/hkpgskbaseagent_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "f3_common.h"
-// src/havok/physics/collide/agent/convexagent/gjk/hkpgskbaseagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/gjk/hkpgskbaseagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/convexagent/gjk/hkpgskbaseagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/gjk/hkpgskbaseagent.cpp)
 struct hkpGskBaseAgent {
     virtual void FUN_00dabe90(bool);
 };
@@ -47,7 +43,6 @@ public:
 extern unsigned int DAT_0126835c;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 struct hkpCdBody {
     const void* m_pCollisionShape;
     int m_uiCollisionShapeKey;
@@ -310,7 +305,7 @@ struct S_00dac2b0_TimerCommand {
     unsigned int m_uiEndTicks;
     void setTime()
     {
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         m_uiStartTicks = t;
     }
 };
@@ -329,7 +324,6 @@ struct S_00dac2b0_MonitorStream {
         if (memoryAvailable()) {
             S_00dac2b0_TimerCommand* h = (S_00dac2b0_TimerCommand*)m_kRayEnd;
             h->m_pCommandName = name;
-            _ReadWriteBarrier();
             h->setTime();
             m_kRayEnd = (char*)(h + 1);
         }
@@ -394,7 +388,7 @@ struct S_00dac2b0_Collector {
     virtual void AddCdBodyPair(const S_00dac2b0_Body& a, const S_00dac2b0_Body& b);
 };
 void __cdecl hkpGskBaseAgent_staticGetPenetrations(const S_00dac2b0_Body& bodyA, const S_00dac2b0_Body& bodyB, const void* input, S_00dac2b0_Collector& collector);
-union EarlyScratch { volatile unsigned int ticks; int result; float distance; };
+union EarlyScratch { unsigned int ticks; int result; float distance; };
 extern "C" __m128 _mm_add_ps(__m128, __m128);
 extern "C" __m128 _mm_mul_ps(__m128, __m128);
 extern "C" __m128 _mm_shuffle_ps(__m128, __m128, unsigned int);
@@ -424,7 +418,6 @@ static inline void S_00dac0b0_TimerBeginList(const char* name, const char* first
         S_00dac0b0_TimerBeginListCommand* h = (S_00dac0b0_TimerBeginListCommand*)s->m_kRayEnd;
         h->m_pCommandName = name;
         h->m_pFirst = firstSplit;
-        _ReadWriteBarrier();
         scratch.ticks = (unsigned int)__rdtsc();
         h->m_uiStartTicks = scratch.ticks;
         s->m_kRayEnd = (char*)(h + 1);
@@ -437,7 +430,6 @@ static inline void S_00dac0b0_Timer(const char* name, EarlyScratch& scratch)
     {
         S_00dac0b0_TimerCommand* h = (S_00dac0b0_TimerCommand*)s->m_kRayEnd;
         h->m_pCommandName = name;
-        _ReadWriteBarrier();
         scratch.ticks = (unsigned int)__rdtsc();
         h->m_uiStartTicks = scratch.ticks;
         s->m_kRayEnd = (char*)(h + 1);
@@ -451,9 +443,8 @@ static inline void S_00dac0b0_TimerEnd()
     {
         S_00dac0b0_TimerCommand* h = (S_00dac0b0_TimerCommand*)s->m_kRayEnd;
         h->m_pCommandName = "lt";
-        _ReadWriteBarrier();
         struct Tk { unsigned int v; };
-        Tk t; *(volatile unsigned int*)&t.v = (unsigned int)__rdtsc();
+        Tk t; *(unsigned int*)&t.v = (unsigned int)__rdtsc();
         *(Tk*)&h->m_uiStartTicks = t;
         s->m_kRayEnd = (char*)(h + 1);
     }
@@ -1257,7 +1248,7 @@ return true;
 }
 }
 return false;}
-// @f3 0x00a34e90 (community match, verified in this file)
+// @f3 0x00a34e90
 struct CollisionInputLayout { void* dispatcher; float tolerance; };
 extern unsigned long DAT_0116913c;
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);

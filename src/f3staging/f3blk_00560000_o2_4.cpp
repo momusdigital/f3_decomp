@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00560000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00560000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00563c10 (community match, verified in this file)
+// @f3 0x00563c10
 extern unsigned int DAT_00f4a768;extern int DAT_00f47bf4,DAT_00f46078;
 namespace f3m_00563c10 {
 namespace Message146{

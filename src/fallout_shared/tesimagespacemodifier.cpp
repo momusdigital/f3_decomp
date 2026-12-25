@@ -156,7 +156,7 @@ TESImageSpaceModifier::TESImageSpaceModifier()
         NotifySaveLoadGameOfFormChange();
 }
 // @fnv 0x0052d260
-// @f3 0x004a3bb0 (community match, verified in this file)
+// @f3 0x004a3bb0
 inline bool TESForm::IsFormInitialized() const { return (iFormFlags >> 3) & 1; }
 inline unsigned int TESForm::GetFormID() { return iFormID; }
 

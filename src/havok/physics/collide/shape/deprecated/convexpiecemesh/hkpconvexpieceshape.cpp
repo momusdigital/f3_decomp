@@ -1,8 +1,7 @@
 // havok/physics/collide/shape/deprecated/convexpiecemesh/hkpconvexpieceshape.cpp: AdjDerived (7 functions)
 #include "f3_common.h"
 #include "fnv_asm_helpers.h"
-// src/havok/physics/collide/shape/deprecated/convexpiecemesh/hkpconvexpieceshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/convexpiecemesh/hkpconvexpieceshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/deprecated/convexpiecemesh/hkpconvexpieceshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/deprecated/convexpiecemesh/hkpconvexpieceshape.cpp)
 
 extern int DAT_010c6fb0;
 
@@ -104,7 +103,7 @@ struct FUN_00e60730_cls {
     void FUN_00e60730(const unsigned short* apIndices, int aiCount, Vec4* apOut);
 };
 
-// @f3 0x00a978b0 (community match, verified in this file)
+// @f3 0x00a978b0
 // pdb: hkpConvexPieceShape::convertVertexIdsToVerticesImpl | hkpConvexPieceShape.obj | fnv360_0822_retail, objopen_prop, low
 // pdb params: ids, numIds, verticesOut
 void FUN_00e60730_cls::FUN_00e60730(const unsigned short* apIndices, int aiCount, Vec4* apOut)
@@ -294,8 +293,7 @@ struct StringCursor {
         char* cur = m_kRayEnd;
         if (cur < m_pFreeList) {
             *(const char**)cur = name;
-            _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
+            unsigned int t = (unsigned int)__rdtsc();
             *(unsigned int*)(cur + 4) = t;
             cur += 12;
             m_kRayEnd = cur;
@@ -306,8 +304,7 @@ struct StringCursor {
         char* cur = m_kRayEnd;
         if (cur < m_pFreeList) {
             *(const char**)cur = name;
-            _ReadWriteBarrier();
-            volatile unsigned int t = (unsigned int)__rdtsc();
+            unsigned int t = (unsigned int)__rdtsc();
             *(unsigned int*)(cur + 4) = t;
             cur += 12;
             m_kRayEnd = cur;
@@ -384,7 +381,7 @@ struct FUN_00e60b00_cls {
 };
 
 // For each key passing bodyA's filter, gets the child shape and calls its func24 with bodyA, a CdBody built from bodyB, and input, between profiler timers.
-// @f3 0x00a97e20 (community match, verified in this file)
+// @f3 0x00a97e20
 extern unsigned int DAT_0116913c;
 
 struct S_00a97e20_Cursor {

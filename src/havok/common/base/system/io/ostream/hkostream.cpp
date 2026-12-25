@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/system/io/ostream/hkostream.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/ostream/hkostream.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/system/io/ostream/hkostream.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/ostream/hkostream.cpp)
 
 #include "havok/hkOstream.h"
 
@@ -36,7 +35,7 @@ FUN_00cc00e0::~FUN_00cc00e0()
     vtbl = (void*)&_DAT_0102e388;
 }
 
-// @f3 0x007d7a60 (community match, verified in this file)
+// @f3 0x007d7a60
 namespace f3m_007d7a60 {
 struct Listener_7d7a60
 {
@@ -210,7 +209,7 @@ class FUN_00cc06f0 : public hkRefObjCC06
     FUN_00cc06f0(void* owner, int flag) throw();
 };
 
-// @f3 0x0074a440 (community match, verified in this file)
+// @f3 0x0074a440
 namespace f3m_0074a440 {
 namespace Dispatch110Table {
 struct Owner;
@@ -1125,7 +1124,7 @@ struct FUN_00cc00e0
     void* vtbl;
     int m_ref;
     Old* m_pStreamWriter;
-    __declspec(noinline) ~FUN_00cc00e0();
+    ~FUN_00cc00e0();
 };
 }
 
@@ -1200,7 +1199,7 @@ struct bhkMoppBvTreeShape
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 
 // Gets a size and buffer, reads binary data and warns for versions below 6, otherwise calls FUN_00c87710 and may byte-swap m_data.
-// @f3 0x0094d790 (community match, verified in this file)
+// @f3 0x0094d790
 extern "C" char DAT_00e346a4[];
 extern "C" char DAT_00e34698[];
 extern "C" char DAT_00e7b274[];

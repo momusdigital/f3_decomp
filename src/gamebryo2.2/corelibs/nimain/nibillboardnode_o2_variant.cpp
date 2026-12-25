@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nibillboardnode_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/gamebryo2.2/corelibs/nimain/nibillboardnode.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/gamebryo2.2/corelibs/nimain/nibillboardnode_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 class NiRTTI;
 class NiBillboardNode
@@ -575,7 +574,7 @@ class NiNodeA7E
     void FUN_00a7e630();
 };
 
-// @f3 0x00848ef0 (community match, verified in this file)
+// @f3 0x00848ef0
 // pdb: NiBillboardNode::UpdateWorldBound | NiBillboardNode.obj | fnv360_0822_retail, vtable, medium
 void NiNodeA7E::FUN_00a7e630()
 {
@@ -857,7 +856,7 @@ struct BoardObject
                                           BoardVector&);
     void NiBillboardNode_RotateToCamera(const BoardObject*);
 };
-// @f3 0x00848700 (community match, verified in this file)
+// @f3 0x00848700
 // pdb: NiBillboardNode::RotateToCamera | NiBillboardNode.obj | fnv360_0822_retail, uconst + bridge(uconst|uconst) + skyrim(uconst), high
 void BoardObject::NiBillboardNode_RotateToCamera(const BoardObject* camera)
 {

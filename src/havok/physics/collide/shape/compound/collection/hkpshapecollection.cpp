@@ -1,7 +1,6 @@
 #include "f3_common.h"
 #include "havok/hkMonitorStream.h"
-// src/havok/physics/collide/shape/compound/collection/hkpshapecollection.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/hkpshapecollection.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/compound/collection/hkpshapecollection.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/hkpshapecollection.cpp)
 
 #include "havok/hkpShapeCollection.h"
 
@@ -360,7 +359,7 @@ class hkPackedNiTriStripsShape_StandIn : public hkpShapeCollection
 // pdb: hkpShapeCollection::getMaximumProjection | hkpShapeCollection.obj | fnv360_0822_retail, ustr + bridge(ustr|vtable) + skyrim(ustr), high
 float hkPackedNiTriStripsShape_StandIn::hkpShapeCollection_getMaximumProjection(int arg)
 {
-    volatile float maxProj;
+    float maxProj;
     __declspec(align(16)) float buf[125];
 
     S00d216e0_timer(str_010ce228);

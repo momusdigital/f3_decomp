@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_008a0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_008a0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x008ab100 (community match, verified in this file)
+// @f3 0x008ab100
 #include <string.h>
 
 int __cdecl sprintf(char* pBuffer, const char* pFormat, ...);
@@ -52,7 +51,7 @@ void* __cdecl FUN_008ab100(const char* pcText, unsigned int uType)
     return pBuffer;
 }
 
-// @f3 0x008bf920 (community match, verified in this file)
+// @f3 0x008bf920
 extern const void* DAT_01092750;
 namespace f3m_008bf920 {
 namespace fo3_8bf920 {
@@ -131,7 +130,7 @@ void FUN_00a457d0_shell::FUN_008bf920(StrArr* apViewerStrings)
 }
 }   // namespace f3m_008bf920
 
-// @f3 0x008ab1a0 (community match, verified in this file)
+// @f3 0x008ab1a0
 namespace f3m_008ab1a0 {
 namespace f3m_008ab1a0 { extern unsigned char DAT_00e2d338; }
 struct O8ab1a0 { int a0, a4, a8; unsigned char c; unsigned char d; O8ab1a0* FUN_008ab1a0(); };
@@ -139,21 +138,21 @@ struct O8ab1a0 { int a0, a4, a8; unsigned char c; unsigned char d; O8ab1a0* FUN_
 O8ab1a0* O8ab1a0::FUN_008ab1a0() { a0 = 0; a4 = 0; a8 = 0; c = f3m_008ab1a0::DAT_00e2d338; d = 0xff; return this; }
 }   // namespace f3m_008ab1a0
 
-// @f3 0x008a0810 (community match, verified in this file)
+// @f3 0x008a0810
 namespace f3m_008a0810 {
 namespace f3m_008a0810 { extern unsigned char DAT_01091e99; void __cdecl FUN_0089f7c0(); void __cdecl FUN_0089ec60(); }
 // pdb: NiSystemSDM::Init | NiSystemSDM.obj | fnv360_0822_debug, udata + bridge(call_seq|call_seq) + skyrim(hash), high
 void __cdecl NiSystemSDM_Init() { using namespace f3m_008a0810; if (!DAT_01091e99) { DAT_01091e99 = 1; FUN_0089f7c0(); FUN_0089ec60(); } }
 }   // namespace f3m_008a0810
 
-// @f3 0x008a0830 (community match, verified in this file)
+// @f3 0x008a0830
 namespace f3m_008a0830 {
 namespace f3m_008a0830 { extern unsigned char DAT_01091e99; void __cdecl FUN_0089ecc0(); void __cdecl FUN_00c24b70(); }
 // pdb: NiSystemSDM::Shutdown | NiSystemSDM.obj | fnv360_0822_retail, udata + bridge(call_seq|call_seq) + skyrim(udata), high
 void __cdecl NiSystemSDM_Shutdown() { using namespace f3m_008a0830; if (DAT_01091e99) { DAT_01091e99 = 0; FUN_0089ecc0(); FUN_00c24b70(); } }
 }   // namespace f3m_008a0830
 
-// @f3 0x008a86b0 (community match, verified in this file)
+// @f3 0x008a86b0
 namespace f3m_008a86b0 {
 int __cdecl FUN_0089eb00(int a, int b);
 // pdb: NiTStringTemplateMap<NiTMap<char const *,NiPointer<BSFaceGenModelMap::Entry> >,NiPointer<BSFaceGenModelMap::Entry> >::IsKeysEqual | BSFaceGenManager.obj | fnv360_0822_retail, vtable, high
@@ -161,7 +160,7 @@ int __cdecl FUN_0089eb00(int a, int b);
 int __stdcall FUN_008a86b0(int a, int b) { return FUN_0089eb00(a, b) == 0; }
 }   // namespace f3m_008a86b0
 
-// @f3 0x008a8440 (community match, verified in this file)
+// @f3 0x008a8440
 namespace f3m_008a8440 {
 namespace f3m_008a8440 { extern int DAT_01091ef0; void __cdecl FUN_008a7b60(); void __cdecl FUN_008a8130(); void __cdecl FUN_0089f820(void (__cdecl* a)(), void (__cdecl* b)()); }
 struct O8a8440 { O8a8440* FUN_008a8440(); };
@@ -169,7 +168,7 @@ struct O8a8440 { O8a8440* FUN_008a8440(); };
 O8a8440* O8a8440::FUN_008a8440() { using namespace f3m_008a8440; if (DAT_01091ef0++ == 0) FUN_0089f820(FUN_008a7b60, FUN_008a8130); return this; }
 }   // namespace f3m_008a8440
 
-// @f3 0x008bf080 (community match, verified in this file)
+// @f3 0x008bf080
 extern const char* DAT_01092748;
 namespace f3m_008bf080 {
 namespace register_name_008bf080 {
@@ -204,7 +203,7 @@ void Object::FUN_008bf080(NameArray* names) {
 
 }   // namespace f3m_008bf080
 
-// @f3 0x008bb3b0 (community match, verified in this file)
+// @f3 0x008bb3b0
 extern const char* DAT_010926b4;
 namespace f3m_008bb3b0 {
 namespace register_name_008bb3b0 {
@@ -239,7 +238,7 @@ void Object::FUN_008bb3b0(NameArray* names) {
 
 }   // namespace f3m_008bb3b0
 
-// @f3 0x008b96b0 (community match, verified in this file)
+// @f3 0x008b96b0
 extern const char* DAT_01092698;
 namespace f3m_008b96b0 {
 namespace register_name_008b96b0 {
@@ -274,7 +273,7 @@ void Object::FUN_008b96b0(NameArray* names) {
 
 }   // namespace f3m_008b96b0
 
-// @f3 0x008b6de0 (community match, verified in this file)
+// @f3 0x008b6de0
 extern const char* DAT_01091f98;
 namespace f3m_008b6de0 {
 namespace register_name_008b6de0 {
@@ -309,7 +308,7 @@ void Object::FUN_008b6de0(NameArray* names) {
 
 }   // namespace f3m_008b6de0
 
-// @f3 0x008bd0d0 (community match, verified in this file)
+// @f3 0x008bd0d0
 extern const char* DAT_01092708;
 namespace f3m_008bd0d0 {
 namespace register_name_008bd0d0 {
@@ -344,7 +343,7 @@ void Object::FUN_008bd0d0(NameArray* names) {
 
 }   // namespace f3m_008bd0d0
 
-// @f3 0x008b0870 (community match, verified in this file)
+// @f3 0x008b0870
 extern const char* DAT_01091f44;
 namespace f3m_008b0870 {
 namespace register_name_008b0870 {
@@ -379,7 +378,7 @@ void Object::FUN_008b0870(NameArray* names) {
 
 }   // namespace f3m_008b0870
 
-// @f3 0x008ac8c0 (community match, verified in this file)
+// @f3 0x008ac8c0
 namespace f3m_008ac8c0 {
 namespace task0728 {
 struct StaticKeyB5652
@@ -470,7 +469,7 @@ void FUN_00a32940_cls::FUN_008ac8c0(unsigned int uiIndex, NiRefStubB5652** apNew
 }
 }   // namespace f3m_008ac8c0
 
-// @f3 0x008aa4f0 (community match, verified in this file)
+// @f3 0x008aa4f0
 extern const char* DAT_01091f0c;
 extern const char DAT_00e2cfa4[];
 namespace f3m_008aa4f0 {
@@ -524,7 +523,7 @@ void Object::FUN_008aa4f0(NameArray* names) {
 }
 }   // namespace f3m_008aa4f0
 
-// @f3 0x008a8640 (community match, verified in this file)
+// @f3 0x008a8640
 extern int DAT_00e2cdac,DAT_00e2cd8c,DAT_00e2cd6c;
 namespace f3m_008a8640 {
 namespace Task0835 {
@@ -568,7 +567,7 @@ void Table::FUN_008a8640()
 }
 }   // namespace f3m_008a8640
 
-// @f3 0x008b4040 (community match, verified in this file)
+// @f3 0x008b4040
 extern char DAT_00e2d674;
 namespace f3m_008b4040 {
 namespace task1176 {
@@ -633,7 +632,7 @@ TreadInterpolator* TreadController::BSMultiTargetTreadTransfController_CreateClo
 
 }   // namespace f3m_008b4040
 
-// @f3 0x008bb750 (community match, verified in this file)
+// @f3 0x008bb750
 struct Class8bb750 {
     int unk00;
     const Class8bb750* parent;
@@ -692,7 +691,7 @@ void Owner8bb750::FUN_008bb750(Obj8bb750* object, int unused) {
     Cast8bb750(object)->FUN_008b6690(unk3c->unk0c);
 }
 
-// @f3 0x008b9700 (community match, verified in this file)
+// @f3 0x008b9700
 namespace f3m_008b9700 {
 struct Vec3_9700 { float x, y, z; };
 struct Vec4_9700 { float r, g, b, a; };
@@ -762,7 +761,7 @@ Obj_9700* Owner_9700::FUN_008b9700(int arg)
     return obj;
 }
 
-// @f3 0x008b05a0 (community match, verified in this file)
+// @f3 0x008b05a0
 struct V3 { float x, y, z; };
 
 class ThreeByThreeMatrix
@@ -858,7 +857,7 @@ void C_8b05a0::FUN_008b05a0(TargetObj* pTarget, int unkArg)
     pSel->Apply(kArgs);
 }
 
-// @f3 0x008b9600 (community match, verified in this file)
+// @f3 0x008b9600
 #include <float.h>
 
 struct NiQuaternion
@@ -941,7 +940,7 @@ NiPathInterpolator* FUN_008b9600()
     return new NiPathInterpolator;
 }
 
-// @f3 0x008b4dc0 (community match, verified in this file)
+// @f3 0x008b4dc0
 namespace f3m_008b4dc0 {
 struct Inner
 {
@@ -965,7 +964,7 @@ unsigned short Owner::NiGeomMorpherController_GetInterpolatorCount() const
 
 }   // namespace f3m_008b4dc0
 
-// @f3 0x008be9e0 (community match, verified in this file)
+// @f3 0x008be9e0
 extern int DAT_00e2e65c;
 namespace f3m_008be9e0 {
 struct ResetB_008be9e0 { int* vtable; void FUN_00825830(); void FUN_008be9e0(); };
@@ -973,7 +972,7 @@ struct ResetB_008be9e0 { int* vtable; void FUN_00825830(); void FUN_008be9e0(); 
 void ResetB_008be9e0::FUN_008be9e0() { vtable = &DAT_00e2e65c; FUN_00825830(); }
 }   // namespace f3m_008be9e0
 
-// @f3 0x008b6c10 (community match, verified in this file)
+// @f3 0x008b6c10
 extern int FUN_00e2d9b4;
 namespace f3m_008b6c10 {
 namespace Dtor_008b6c10
@@ -994,7 +993,7 @@ void Owner::FUN_008b6c10()
 }
 }   // namespace f3m_008b6c10
 
-// @f3 0x008bd140 (community match, verified in this file)
+// @f3 0x008bd140
 extern int FUN_00e2e36c;
 namespace f3m_008bd140 {
 namespace Dtor_008bd140
@@ -1015,7 +1014,7 @@ void Owner::FUN_008bd140()
 }
 }   // namespace f3m_008bd140
 
-// @f3 0x008b7b50 (community match, verified in this file)
+// @f3 0x008b7b50
 namespace f3m_008b7b50 {
 // pdb: NiPSysEmitterCtlr::GetInterpolatorCount | NiPSysEmitterCtlr.obj | fnv360_0721_beta, vtable, medium
 unsigned short __cdecl FUN_008b7b50()
@@ -1024,7 +1023,7 @@ unsigned short __cdecl FUN_008b7b50()
 }
 }   // namespace f3m_008b7b50
 
-// @f3 0x008a9230 (community match, verified in this file)
+// @f3 0x008a9230
 #include <string.h>
 #include <new>
 void* __cdecl NiMalloc(unsigned int size);

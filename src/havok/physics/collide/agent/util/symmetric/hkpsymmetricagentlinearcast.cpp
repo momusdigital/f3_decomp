@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/util/symmetric/hkpsymmetricagentlinearcast.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/util/symmetric/hkpsymmetricagentlinearcast.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/util/symmetric/hkpsymmetricagentlinearcast.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/util/symmetric/hkpsymmetricagentlinearcast.cpp)
 
 struct FUN_00d2dbe0;
 struct Callback
@@ -92,7 +91,7 @@ struct S_00da7070 : S_00da7070_Collector
     void AddFlippedCdPoint(const S_00da7070_CdPoint& p);
 };
 // Creates a flipped contact point by negating the separating normal, swapping bodies, and projecting the position, then adds it to the child collector.
-// @f3 0x00a2d3b0 (community match, verified in this file)
+// @f3 0x00a2d3b0
 struct FlipMath396 {
     S_00da7070_Vec4 position;
     S_00da7070_Vec4 normal;

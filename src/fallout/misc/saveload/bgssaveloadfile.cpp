@@ -39,7 +39,7 @@ struct FUN_008464f0_arg
     int unk04;
 };
 
-// @f3 0x007ab550 (community match, verified in this file)
+// @f3 0x007ab550
 struct FUN_008464f0_mem
 {
     int FUN_00799390(char* owner, const char* str, int unk04);

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/packfile/hkpackfilewriter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/packfile/hkpackfilewriter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/packfile/hkpackfilewriter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/packfile/hkpackfilewriter.cpp)
 
 struct FUN_00dbdd40_s
 {
@@ -105,7 +104,7 @@ struct FUN_00dbda80_s
     DepthLimit firstDepth;
     void hkPackfileWriter_addImport(void* key, int value);
 };
-// @f3 0x00a4a5d0 (community match, verified in this file)
+// @f3 0x00a4a5d0
 struct HashMap397 {
     int FUN_009227d0(const void* key, int defaultValue);
     void FUN_00922710(void* key, int value);
@@ -127,7 +126,7 @@ struct FUN_00dbdb10_buf
 {
     int unk00;
     int unk04;
-    volatile int unk08;
+    int unk08;
     int unk0C;
     int unk10;
     int unk14;
@@ -297,7 +296,7 @@ class hkPackfileWriterDB7
 };
 
 // For hkClass and hkClassEnum objects, indexes new names and maps duplicates to existing entries; returns 0 for duplicates and 1 otherwise.
-// @f3 0x00a4a630 (community match, verified in this file)
+// @f3 0x00a4a630
 extern char DAT_00e44a74, DAT_00e44a8c, DAT_00e865d8, DAT_00e865b8;
 struct ClassDB7View { const char* FUN_009b0490() const; unsigned int FUN_009b0bb0(int flags) const; };
 extern int __cdecl hkString_strCmp(const char*,const char*);
@@ -437,7 +436,7 @@ class hkStringPoolXdbdd40
 };
 
 // Looks up str in m_map, returning the existing index; otherwise copies str, stores it in m_pStringFunctions, registers it in m_map, and returns the new index.
-// @f3 0x00a4a7b0 (community match, verified in this file)
+// @f3 0x00a4a7b0
 // pdb: hkPackfileWriter::sectionTagToIndex | hkPackfileWriter.obj | fnv360_0822_retail, call_seq, high
 // pdb params: sectionTag
 int hkStringPoolXdbdd40::GetOrAddString(const char* apString)
@@ -527,7 +526,7 @@ void* __cdecl FUN_00c85750(void);
 void __cdecl ResizeAudioStream(void* a, void* b, int c);
 
 // Calls FUN_00dbddc0, builds an S00dbde40_Entry, appends it to arr, and increments unk98 or unk94 depending on b.
-// @f3 0x00a4a8a0 (community match, verified in this file)
+// @f3 0x00a4a8a0
 struct RBase
 {
     int FUN_00a4a820(int a, int b, int c);
@@ -947,7 +946,7 @@ struct Class_00dbe680
     void FUN_00dbe680(int a1, S00dbe680_A2* a2, S00dbe680_A3* a3, int a4);
 };
 
-__declspec(noinline) void Class_00dbe680::hkPackfileWriter_addObject(int a1, void* a2, S00dbe680_A3* a3, int a4, void* a5)
+void Class_00dbe680::hkPackfileWriter_addObject(int a1, void* a2, S00dbe680_A3* a3, int a4, void* a5)
 {
     unk00 = a1;
     unk04 = a4;
@@ -984,7 +983,7 @@ struct MapB8E150
     int unk08;
     FUN_00cb18f0_t indices;
     int __thiscall AllocateSlot();
-    __declspec(noinline) void __thiscall FUN_00dc9ec0(void* a, int* b);
+    void __thiscall FUN_00dc9ec0(void* a, int* b);
 };
 struct PairE150
 {
@@ -1045,7 +1044,7 @@ struct OwnerE150
 };
 
 // Processes a1 and a2 using map14, may recurse through buffered entries, and logs a message when FUN_00dbd9f0 returns null.
-// @f3 0x00a4ac50 (community match, verified in this file)
+// @f3 0x00a4ac50
 struct TupleE150 { void* unk00; void* b; void* c; };
 struct TupleListE150
 {

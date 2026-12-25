@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nibspnode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nibspnode.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nibspnode.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nibspnode.cpp)
 
 struct NiStream;
 struct NiNode
@@ -473,7 +472,7 @@ struct Plane_a9a760
     float scale;
     int unk9c, unka0, unka4, unka8;
     Vec_a9a760 modelNormal;
-    volatile float modelConstant;
+    float modelConstant;
     Vec_a9a760 worldNormal;
     float worldConstant;
     void FUN_00a9a760();

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/miscagent/phantom/hkpphantomagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/phantom/hkpphantomagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/miscagent/phantom/hkpphantomagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/phantom/hkpphantomagent.cpp)
 
 struct InterfaceA
 {
@@ -59,7 +58,7 @@ struct Owner
     void hkpPhantomAgent_cleanup(int);
 };
 // If selectorA or selectorB equals 0x1D, dispatches argA/argB to first or second respectively, then calls First(1).
-// @f3 0x009cd100 (community match, verified in this file)
+// @f3 0x009cd100
 struct DispatchF3
 {
     virtual void s00();

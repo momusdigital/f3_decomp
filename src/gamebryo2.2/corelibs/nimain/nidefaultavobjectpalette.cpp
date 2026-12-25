@@ -876,7 +876,7 @@ struct MapDispatch
     Item*(__thiscall* allocate)(Map*);
     void(__thiscall* release)(Map*, Item*);
 };
-__declspec(noinline) void __stdcall AssignEntry(Item* item, const Key& key, const void* value)
+void __stdcall AssignEntry(Item* item, const Key& key, const void* value)
 {
     const char* fresh = key.text;
     if (item->key != fresh)
@@ -889,7 +889,7 @@ __declspec(noinline) void __stdcall AssignEntry(Item* item, const Key& key, cons
     }
     item->value = (Obj*)value;
 }
-__declspec(noinline) void Map::FUN_00a6e980(const Key& key, const void* value)
+void Map::FUN_00a6e980(const Key& key, const void* value)
 {
     unsigned int hash = (unsigned int)key.text % size;
     Item* cursor = buckets[hash];
@@ -936,7 +936,7 @@ struct Palette
     void __thiscall FUN_00a6eb60(void*);
 };
 // Clones the base object, then renames palette entries whose key differs from the object name by moving them in the map under the new key.
-// @f3 0x00839100 (community match, verified in this file)
+// @f3 0x00839100
 #include <string.h>
 template<class T> class DFALL {};
 template<class Alloc,class V> class NiTFixedStringMapBase {

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/machine/nn/hkpagentnnmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/nn/hkpagentnnmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/machine/nn/hkpagentnnmachine.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/nn/hkpagentnnmachine.cpp)
 
 struct LinkEntry
 {
@@ -35,7 +34,7 @@ struct LinkNode
 };
 
 // Searches the smaller node's entry list for an entry whose key equals the other node and returns its value, else 0.
-// @f3 0x00998710 (community match, verified in this file)
+// @f3 0x00998710
 // pdb: hkAgentNnMachine_FindAgent | hkpAgentNnMachine.obj | fnv360_0822_retail, call_seq, high
 // pdb params: collA, collB
 // pdb: hkAgentNnMachine_FindAgent | hkpAgentNnMachine.obj | fnv360_0822_retail, call_seq, high (was: FindEntryValue)
@@ -131,7 +130,7 @@ struct FnvCtx
     int unk14;
 };
 
-// @f3 0x00998970 (community match, verified in this file)
+// @f3 0x00998970
 // pdb: hkAgentNnMachine_GetAgentType | hkpAgentNnMachine.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: cdBodyA, cdBodyB, input, agentTypeOut, isFlippedOut
 // pdb: hkAgentNnMachine_GetAgentType | hkpAgentNnMachine.obj | fnv360_0822_retail, call_gap_sim, high (was: GetNodePairValue)
@@ -225,7 +224,7 @@ struct CFE820Pool
 
 // Returns a pointer into the pool's current block at the pool offset, advancing it by 0x80, or allocates a new 0x200-byte block when the offset reaches 0x200.
 // @fnv 0x00cfe820
-static __declspec(noinline) char* AllocatePoolChunk(CFE820Pool* pool)
+static char* AllocatePoolChunk(CFE820Pool* pool)
 {
     if (pool->m_uiBufferCapacity < 0x200)
     {
@@ -369,7 +368,7 @@ struct State
     unsigned used;
     SlabArray slabs;
 };
-__declspec(noinline) static Record* AllocatePoolChunk(State* state)
+static Record* AllocatePoolChunk(State* state)
 {
     if (state->used < 512u)
     {
@@ -421,7 +420,6 @@ Record* CloneRecord(State* state, const Record* source)
     record->word74 = source->word74;
     record->word78 = source->word78;
     record->word7c = source->word7c;
-    _ReadWriteBarrier();
     unsigned short indexA = static_cast<unsigned short>(record->word04);
     unsigned short indexB = static_cast<unsigned short>(record->word04 >> 16);
     DataBufferInfo* tableA = *reinterpret_cast<DataBufferInfo**>(record->word10 + 0x50);
@@ -479,7 +477,7 @@ struct FUN_00cfdc90_Obj
 typedef void(__cdecl* FUN_00cfdc90_Fn)(FUN_00cfdc90_Obj* self, void* p, float a, float b, void* ctx);
 
 // Looks up a per-slot callback from ctx and invokes it with obj, a payload pointer, x and y; for types 4 and 12 it also updates obj->unk18 from x/y.
-// @f3 0x00998650 (community match, verified in this file)
+// @f3 0x00998650
 // pdb: hkAgentNnMachine_WarpTimeInAgent | hkpAgentNnMachine.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: entry, oldTime, newTime, input
 void __cdecl DispatchSlotCallback(FUN_00cfdc90_Obj* obj, float x, float y, void* ctx)
@@ -800,7 +798,7 @@ struct hkpLinkedCollidableCFEA
 
 void __cdecl FUN_00cfe020(void* track, hkpAgentNnEntryCFEA* entry);
 
-// @f3 0x00999390 (community match, verified in this file)
+// @f3 0x00999390
 // pdb: hkAgentNnMachine_DestroyAgent | hkpAgentNnMachine.obj | fnv360_0822_retail, callee_sim, medium
 // pdb params: track, entry, dispatcher, constraintOwner
 void __cdecl FUN_00cfea30(void* track, hkpAgentNnEntryCFEA* entry, hkpCollisionDispatcherCFEA* dispatch, void* constraintOwner)
@@ -936,7 +934,7 @@ struct hkpAgentNnTrackCFF2
 void __cdecl CloneRecord(hkpAgentNnTrackCFF2* track, hkpAgentNnEntryCFF2* entry);
 
 // Clones records from the end of appendee into track while track's last sector is not full, then inserts appendee's remaining sectors into track's sector array.
-// @f3 0x009994c0 (community match, verified in this file)
+// @f3 0x009994c0
 #include <windows.h>
 
 extern unsigned int DAT_010f3170;
@@ -968,7 +966,6 @@ void __cdecl FUN_00cff290(hkpAgentNnTrackCFF2* track, hkpAgentNnTrackCFF2* appen
             hkpAgentNnSectorCFF2* sector = appendee->m_kSectors.back();
             appendee->m_kSectors.popBack();
             void* allocator = TlsGetValue(DAT_010f3170);
-            _ReadWriteBarrier();
             ((hkMemoryAllocatorCFF2F3*)allocator)->FUN_008f6d90(sector, 0x200, 0x27);
             appendee->m_iBytesUsedInLastSector = 0x200;
         }
@@ -1068,7 +1065,7 @@ struct S_cfe020_Entry
     int unk70;
     int unk74;
     int unk78;
-    volatile int unk7c;
+    int unk7c;
     __forceinline S_cfe020_Entry& operator=(const S_cfe020_Entry& o)
     {
         unk00 = o.unk00;
@@ -1159,7 +1156,7 @@ struct S_cfe020_Pool
 };
 
 // Pops an S_cfe020_Entry from the pool's stack, copies it to dest, updates the owner slot pointers, and releases the block when the pool empties.
-// @f3 0x00998ba0 (community match, verified in this file)
+// @f3 0x00998ba0
 #include <windows.h>
 
 extern unsigned int DAT_010f3170;
@@ -1447,7 +1444,7 @@ struct PairTemporary
 };
 
 // Computes swept transforms for both bodies, copies shapes and keys into temp bodies, and sets out fields from in and temp.
-// @f3 0x009987b0 (community match, verified in this file)
+// @f3 0x009987b0
 struct Task1440Input
 {
     ValueWrapper<const PairBody*> bodyA, bodyB;
@@ -1457,7 +1454,7 @@ struct Task1440Input
 };
 void __cdecl hkSweptTransformUtil_lerp2(const SweptPose&, float, Transform&);
 // pdb: hkAgentNnMachine_initInputAtTime | hkpAgentNnMachine.obj | tesv_win, caller_sim, low
-static __declspec(noinline) void FUN_00cfde10(PairInput& rawOut, PairInput& rawIn, PairTemporary& temp)
+static void FUN_00cfde10(PairInput& rawOut, PairInput& rawIn, PairTemporary& temp)
 {
     Task1440Input& out = reinterpret_cast<Task1440Input&>(rawOut);
     Task1440Input& in = reinterpret_cast<Task1440Input&>(rawIn);

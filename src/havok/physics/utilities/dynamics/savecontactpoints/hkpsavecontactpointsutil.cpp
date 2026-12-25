@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/dynamics/savecontactpoints/hkpsavecontactpointsutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/dynamics/savecontactpoints/hkpsavecontactpointsutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/dynamics/savecontactpoints/hkpsavecontactpointsutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/dynamics/savecontactpoints/hkpsavecontactpointsutil.cpp)
 
 struct FUN_00dce8d0_class
 {
@@ -25,7 +24,7 @@ void __fastcall FUN_00d2d890(void*, int, void*, int);
 void __cdecl FUN_00d35770(void);
 void __cdecl FUN_00d365d0(void);
 
-// @f3 0x00a4cba0 (community match, verified in this file)
+// @f3 0x00a4cba0
 void __cdecl hkBoxBoxAgent3_process();
 void __cdecl hkCapsuleTriangleAgent3_process();
 void __cdecl FUN_009cc270();
@@ -1806,7 +1805,7 @@ static inline S_00dcdd80_WorldObj* S_00dcdd80_getRigidBody(S_00dcdd80_Collidable
 }
 
 // For each item, allocates a FUN_00dce930, tests it against world->unk78 via FUN_00dcd720, notifies the listener on failure, then calls FUN_00c905b0.
-// @f3 0x00a4d670 (community match, verified in this file)
+// @f3 0x00a4d670
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct HeapDCDDF3
@@ -1965,7 +1964,7 @@ __forceinline EntryState* reset(EntryState* p)
     }
     return p;
 }
-// @f3 0x00a4d720 (community match, verified in this file)
+// @f3 0x00a4d720
 extern "C" void FUN_009234e0(void*, const void*, int);
 extern "C" int __cdecl FUN_00a4cba0(void*);
 extern "C" void* __cdecl FUN_009bc8a0(unsigned char*, unsigned char*);
@@ -2058,7 +2057,7 @@ struct FUN_00dce7e0_local
     void __thiscall FUN_00a29680();
 };
 // Reads a value from *p, initializes a local via FUN_00dce840, calls hkpSaveContactPointsUtil_loadContactPointsInternal, then invokes two methods on the local using a value from FUN_00c85750.
-// @f3 0x00a4dea0 (community match, verified in this file)
+// @f3 0x00a4dea0
 extern "C" void __cdecl FUN_00a4e040(int, int, int, void*);
 
 // pdb: hkpSaveContactPointsUtil::loadContactPoints | hkpSaveContactPointsUtil.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
@@ -2293,7 +2292,7 @@ struct Buffer512
 int __cdecl hkpSaveContactPointsUtil_deserialize1nTrack(SrcNode* apSrc, int aiCount, DstBlock* apDst);
 
 // Allocates a 0x200-byte buffer per source buffer, copies each Buffer512 into the destination block, then recurses into child nodes.
-// @f3 0x00a4d280 (community match, verified in this file)
+// @f3 0x00a4d280
 extern "C" void __cdecl FUN_00901e90(void* array, unsigned int count, int elementSize);
 struct BlkPool
 {
@@ -2512,7 +2511,7 @@ struct S_00dcda40_World
     int unk78;
 };
 
-// @f3 0x00a4d390 (community match, verified in this file)
+// @f3 0x00a4d390
 struct ThreadMemoryF3
 {
     void* FUN_008f6d30(int bytes, int memClass);
@@ -3047,7 +3046,7 @@ int __cdecl hkpSaveContactPointsUtil_serializeEntry(const void* cur, hkBool_dcd 
                          Struct0x20* child);
 
 // Iterates over chunks, calls hkpSaveContactPointsUtil_serializeEntry to parse sub-structures, and populates out->arr1 with Block512 copies and out->arr2 with child nodes.
-// @f3 0x00a4d000 (community match, verified in this file)
+// @f3 0x00a4d000
 extern "C" void _ReadWriteBarrier();
 struct NativeChunkChild;
 struct NativeChunk512;
@@ -3409,7 +3408,7 @@ void* __cdecl hkAgentNnMachine_FindAgent(unsigned int a, unsigned int b);
 int __cdecl hkpSaveContactPointsUtil_deserializeCollisionEntry(Resolver* a1, SpawnedItem* item, unsigned int edi, unsigned int ebx, unsigned int ctx78,
                          void* p);
 
-// @f3 0x00a4e040 (community match, verified in this file)
+// @f3 0x00a4e040
 struct SpawnedItemX
 {
     virtual void v00(char deleting);
@@ -3515,7 +3514,7 @@ struct AgentKey
 {
     void* value;
 };
-__declspec(noinline) int __cdecl hkpSaveContactPointsUtil_getSerializedAgentType(AgentKey key)
+int __cdecl hkpSaveContactPointsUtil_getSerializedAgentType(AgentKey key)
 {
     if (key.value == (void*)FUN_00d3fe90)
         return 1;
@@ -3538,7 +3537,7 @@ __declspec(noinline) int __cdecl hkpSaveContactPointsUtil_getSerializedAgentType
 extern "C" void* __cdecl FUN_00d32ad0(void*, void*);
 extern "C" int __cdecl hkpSaveContactPointsUtil_serialize1nTrack(void*, DCD6A0Context**, int);
 // Resolves the collision data pointer and type for a CollisionRecordHeader entry, writing results to output, size, and type out-parameters.
-// @f3 0x00a4cc20 (community match, verified in this file)
+// @f3 0x00a4cc20
 // pdb: hkpSaveContactPointsUtil::serializeEntry | hkpSaveContactPointsUtil.obj | fnv360_0822_retail, call_gap + bridge(caller_sim|caller_sim) + skyrim(call_gap), high
 int __cdecl hkpSaveContactPointsUtil_serializeEntry(CollisionRecordHeader* apRecord, char abOffset, DCD6A0Context** context, int* size, int* type,
                          void** output, int arg)
@@ -3608,7 +3607,7 @@ static inline S00dcd720_Part* S00dcd720_get(S00dcd720_Part* p)
 }
 
 // Calls hkpSaveContactPointsUtil_serializeEntry on src, then copies shape header and arrays into out and sets the part fields via cb->m_fn or by storing them and calling FUN_00c90510.
-// @f3 0x00a4cdf0 (community match, verified in this file)
+// @f3 0x00a4cdf0
 extern "C" void __cdecl FUN_00901e90(void* array, unsigned int count, int elementSize);
 extern "C" int __cdecl FUN_00a4cc20(S00dcd720_Src* src, S00dcd720_Bool flag, int context,
                                      int* count, int* value, void** result, void* output);
@@ -7413,7 +7412,7 @@ inline void CountDce::hkpConstraintOwner_addConstraintInfo(S00dce180_Instance* c
 }
 
 // Swaps constraint ends if needed, copies state from p1 into p5's work object, calls per-contact handlers for each contact id, returns 0 on success else 1.
-// @f3 0x00a4d880 (community match, verified in this file)
+// @f3 0x00a4d880
 struct BodyF3;
 struct IslandF3;
 
@@ -8121,6 +8120,6 @@ class DCEEntryInit : public hkReferencedObjectDCE
     int m_iUnk130;
 };
 
-// @f3 0x00a4dea0 (community match, verified in this file)
+// @f3 0x00a4dea0
 namespace f3m_00dce7e0 {
 }

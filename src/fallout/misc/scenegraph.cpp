@@ -13,7 +13,7 @@ struct Wrapper_00878610 : Base_00c517b0
     void* FUN_00878610(char* apSceneGraphName, bool abMenuSceneGraph, void* apCamera);
 };
 
-// @f3 0x006a2e70 (community match, verified in this file)
+// @f3 0x006a2e70
 struct Base_6a13f0
 {
     void FUN_006a13f0(char* apName, bool abFlag, void* apCamera);

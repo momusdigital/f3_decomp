@@ -1,12 +1,10 @@
 // gamebryo2.2/corelibs/nimain/nitribasedgeom.cpp: BSTextureSet, NiGeometry, NiTriBasedGeom (3 functions)
 #include "nitribasedgeom_decls.h"
-#pragma optimize("", off)
 // @fnv 0x0051d190
 BSTextureSet::BSTextureSet()
 {
     vtable = BSTextureSet_vtable;
 }
-#pragma optimize("", on)
 // Initializes the NiGeometry object by setting model, skin and shader pointers to null.
 // @fnv 0x00a80540
 // pdb: NiGeometry::NiGeometry | NiGeometry.obj | fnv360_0822_retail, caller_sim, high
@@ -17,7 +15,6 @@ NiGeometry::NiGeometry()
     shader = 0;
 }
 
-#pragma optimize("", off)
 
 class NiMemObject
 {

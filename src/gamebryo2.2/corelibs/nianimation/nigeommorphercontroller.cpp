@@ -309,7 +309,7 @@ struct GlobalObjectO2_00a7b610
     int pad;
 };
 // Reads a float from the morph data array at usIndex and passes it to the interpolator's SetFloatValue after a dynamic cast.
-// @f3 0x008b4e50 (community match, verified in this file)
+// @f3 0x008b4e50
 struct RTTI440 { const char* name; const RTTI440* base; };
 extern const RTTI440 DAT_01091f90;
 struct Interpolator440 {
@@ -1443,7 +1443,7 @@ void MorpherController::NiGeomMorpherController_CalculateMorphBound()
         morphBound.center = DAT_011f426c;
         morphBound.radius = 0.0f;
     }
-    volatile float radiusValue = morphBound.radius;
+    float radiusValue = morphBound.radius;
     NiBound* pBound = GetGeometry()->GetModelData()->GetBound();
     pBound->center = morphBound.center;
     pBound->radius = radiusValue;
@@ -1968,7 +1968,7 @@ Obj_b10413::Obj_b10413(MorphData_b10413* pkData) throw() : m_spMorphTargetData(p
 }
 
 // Allocates and constructs an Obj_b10413 with a null MorphData pointer, returning the new object.
-// @f3 0x008b5540 (community match, verified in this file)
+// @f3 0x008b5540
 void* __cdecl FUN_0089eb90(unsigned int size);
 extern int DAT_00e2d764;
 struct Base_b10413F3
@@ -2003,7 +2003,7 @@ struct Obj_b10413F3 : public Base_b10413F3
         *(void* volatile*)&m_pVTable = (void*)&DAT_00e2d764;
         *(void* volatile*)&m_spMorphTargetData = pkData;
         *(void* volatile*)&m_pInterpolatorItems = 0;
-        *(volatile unsigned short*)&m_uiObjectFlags = 0;
+        *(unsigned short*)&m_uiObjectFlags = 0;
         m_bUpdateEnabled = false;
         m_bUpdateNormals = false;
         m_bNeedsUpdate = false;

@@ -1,9 +1,7 @@
-// src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/assembler/hkpmoppdefaultassembler.cpp)
 extern "C" void __cdecl hkpMoppCodeGenerator_resize();
 struct ByteSink
 {
@@ -1088,7 +1086,7 @@ static __forceinline int clampIndex(int i)
     return i;
 }
 
-// @f3 0x00a87330 (community match, verified in this file)
+// @f3 0x00a87330
 extern const double DAT_00dc0ac0;
 extern const double DAT_00e88620;
 extern float __cdecl FUN_00954ba0(float);

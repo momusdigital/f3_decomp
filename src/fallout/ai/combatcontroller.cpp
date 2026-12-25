@@ -581,7 +581,7 @@ struct FUN_00981970_shell
     char FUN_00981970();
 };
 
-// @f3 0x00be75a0 (community match, verified in this file)
+// @f3 0x00be75a0
 struct FUN_00c21d10_shell {
     void* FUN_00c21d10(int);
 };

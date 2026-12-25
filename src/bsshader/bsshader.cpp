@@ -183,7 +183,7 @@ class BSFile
 };
 
 // Builds a full path from pFileName, opens the file, allocates a buffer of its size, reads it into ppData, and returns the byte count in pBytes.
-// @f3 0x00b63e30 (community match, verified in this file)
+// @f3 0x00b63e30
 class Task1487File {
 public:
     virtual ~Task1487File();
@@ -1042,7 +1042,7 @@ struct FUN_00be08f0
     GeometryRelatedType* m_pD3DPixelShader;
 };
 
-// @f3 0x00b636d0 (community match, verified in this file)
+// @f3 0x00b636d0
 struct PixelRendererView
 {
     unsigned int unk000;

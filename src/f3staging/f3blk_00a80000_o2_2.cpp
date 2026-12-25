@@ -1,11 +1,10 @@
 #include <math.h>
-// src/f3staging/f3blk_00a80000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a80000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a9de50 (community match, verified in this file)
+// @f3 0x00a9de50
 extern const NiPoint3 NiPoint3_ZERO;
 extern const double DAT_01072f80;
 extern int g_012030b0;
@@ -131,7 +130,7 @@ void SSNode::BSOcclusionPlane_GetVertices(NiPoint3* out)
 }
 }   // namespace f3m_00a9de50
 
-// @f3 0x00a8a830 (community match, verified in this file)
+// @f3 0x00a8a830
 #include <math.h>
 namespace f3m_00a8a830 {
 
@@ -193,7 +192,7 @@ static __forceinline void MarkSharedEdge(hkBool& result, hkBool* seen)
     *seen = true;
 }
 
-__declspec(noinline) hkBool FUN_00a8a550(const HullFace* p, const HullFace* q, hkBool* f0, hkBool* f1, hkBool* f2)
+hkBool FUN_00a8a550(const HullFace* p, const HullFace* q, hkBool* f0, hkBool* f1, hkBool* f2)
 {
     hkBool result = true;
     int pa = *p->m_a;
@@ -275,7 +274,7 @@ hkBool FUN_00a8a830(const void* a, const HullEdges* edges, const HullVertexArray
 }
 }   // namespace f3m_00a8a830
 
-// @f3 0x00a808b0 (community match, verified in this file)
+// @f3 0x00a808b0
 extern unsigned long DAT_010f3170;
 namespace f3m_00a808b0 {
 namespace f3m_00a808b0 {
@@ -327,7 +326,7 @@ int __cdecl FUN_00a808b0(void* shape, int key, f3m_00a808b0::Visitor* visitor)
 }
 }   // namespace f3m_00a808b0
 
-// @f3 0x00a9fa20 (community match, verified in this file)
+// @f3 0x00a9fa20
 namespace f3m_00a9fa20 {
 namespace BoxPlanes2246 {
 struct Point {
@@ -379,7 +378,7 @@ void Box::FUN_00a9fa20(Plane* planes) const {
 
 }   // namespace f3m_00a9fa20
 
-// @f3 0x00a908d0 (community match, verified in this file)
+// @f3 0x00a908d0
 namespace f3m_00a908d0 {
 namespace wa908d0 {
 struct hkError {
@@ -443,7 +442,7 @@ int __cdecl hkpConstraintUtils_getConstraintPivots(wa908d0::ConstraintInstance* 
 }
 }   // namespace f3m_00a908d0
 
-// @f3 0x00a82c50 (community match, verified in this file)
+// @f3 0x00a82c50
 extern const unsigned char DAT_00e88470[128];
 namespace f3m_00a82c50 {
 extern "C" void* __cdecl memcpy(void* dst, const void* src, unsigned int size);
@@ -524,7 +523,7 @@ int FUN_00a82c50(hkStreamReader* sr, unsigned char* out, int outLen)
 }
 }   // namespace f3m_00a82c50
 
-// @f3 0x00a92f00 (community match, verified in this file)
+// @f3 0x00a92f00
 extern double DAT_00e80570;
 namespace f3m_00a92f00 {
 
@@ -595,7 +594,7 @@ void FUN_00a92f00(C925* context,
 }
 }   // namespace f3m_00a92f00
 
-// @f3 0x00a8f6c0 (community match, verified in this file)
+// @f3 0x00a8f6c0
 namespace f3m_00a8f6c0 {
 namespace f3m_00a8f6c0 {
 
@@ -677,7 +676,7 @@ void S00a8f6c0_Drawer::FUN_00a8f6c0(const S00a8f6c0_Vector4& center, const S00a8
 }
 }   // namespace f3m_00a8f6c0
 
-// @f3 0x00a98f70 (community match, verified in this file)
+// @f3 0x00a98f70
 #include <math.h>
 namespace f3m_00a98f70 {
 struct __declspec(align(16)) QVec {
@@ -724,7 +723,7 @@ void PlaneT::FUN_00a98f70()
 }
 }   // namespace f3m_00a98f70
 
-// @f3 0x00a92e00 (community match, verified in this file)
+// @f3 0x00a92e00
 namespace f3m_00a92e00 {
 namespace f3m_00a92560 {
 
@@ -782,7 +781,7 @@ void FUN_00a92e00(SegA92* seg, const VecA92* to, unsigned int input, unsigned in
 }
 }   // namespace f3m_00a92e00
 
-// @f3 0x00a97990 (community match, verified in this file)
+// @f3 0x00a97990
 namespace f3m_00a97990 {
 namespace Aabb556
 {
@@ -861,7 +860,7 @@ void Shape::FUN_00a97990(const Transform& transform, float tolerance, Box& out)
 }
 }   // namespace f3m_00a97990
 
-// @f3 0x00a8f9c0 (community match, verified in this file)
+// @f3 0x00a8f9c0
 namespace f3m_00a8f9c0 {
 namespace N00a8f9c0 {
 
@@ -1006,7 +1005,7 @@ void hkpPrimitiveDrawer::FUN_00a8f9c0(const hkVector4& startPos, const hkVector4
 }
 }   // namespace f3m_00a8f9c0
 
-// @f3 0x00a98580 (community match, verified in this file)
+// @f3 0x00a98580
 namespace f3m_00a98580 {
 namespace matrix6_vector_product {
 // A scalar handed around by value; reading a vector component through it gives the float copy
@@ -1088,7 +1087,7 @@ void __cdecl FUN_00a98580(Vector6* out, const Matrix6* matrix, const Vector6* ve
 }
 }   // namespace f3m_00a98580
 
-// @f3 0x00a99d10 (community match, verified in this file)
+// @f3 0x00a99d10
 namespace f3m_00a99d10 {
 
 
@@ -1285,7 +1284,7 @@ extern const hkReal DAT_00de731c;
 extern hkVector4 DAT_010f3370[3];
 
 // Tests one direction: support points of both shapes, keeps the direction with the largest separation.
-static __declspec(noinline) void FUN_00a99b30(const ConvexShape* shapeA, const ConvexShape* shapeB, const hkTransform& aTb,
+static void FUN_00a99b30(const ConvexShape* shapeA, const ConvexShape* shapeB, const hkTransform& aTb,
                                               const hkVector4& direction, SampleResult& result)
 {
     hkVector4 negDir;
@@ -1381,7 +1380,7 @@ void __cdecl hkpCvxCvxDistByHeuristicSampling(const ConvexShape* shapeA, const C
 }
 }   // namespace f3m_00a99d10
 
-// @f3 0x00a8f470 (community match, verified in this file)
+// @f3 0x00a8f470
 #include <math.h>
 namespace f3m_00a8f470 {
 namespace Sweep504
@@ -1464,7 +1463,7 @@ void Sweep::FUN_00a8f470(const Vec* center, Vec* axis, Vec* direction, float sta
 }
 }   // namespace f3m_00a8f470
 
-// @f3 0x00a90290 (community match, verified in this file)
+// @f3 0x00a90290
 namespace f3m_00a90290 {
 // 0x00a90290: hkpPrimitiveDrawer::displayCone(hkReal coneAngle, const hkVector4& startPos,
 // const hkVector4& coneAxis, const hkVector4& perpVector, int numSegments, int color, hkReal coneSize, int tag)
@@ -1710,7 +1709,7 @@ void hkpPrimitiveDrawer::FUN_00a90290(hkReal coneAngle, const hkVector4& startPo
 }  // namespace f3m_00a90290
 }   // namespace f3m_00a90290
 
-// @f3 0x00a9a9a0 (community match, verified in this file)
+// @f3 0x00a9a9a0
 #include <math.h>
 namespace f3m_00a9a9a0 {
 
@@ -1960,7 +1959,7 @@ void hkpMoppObbVirtualMachine::FUN_00a9a9a0(const hkVector4& extent, const hkTra
 }
 }   // namespace f3m_00a9a9a0
 
-// @f3 0x00a8aae0 (community match, verified in this file)
+// @f3 0x00a8aae0
 extern unsigned long DAT_010f3170;
 namespace f3m_00a8aae0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -2051,7 +2050,7 @@ bool* __cdecl FUN_00a8aae0(bool* output, const Config* config, const Vector* inp
 }
 }   // namespace f3m_00a8aae0
 
-// @f3 0x00a91000 (community match, verified in this file)
+// @f3 0x00a91000
 namespace f3m_00a91000 {
 struct Callee {
     void hkpPoweredChainData_addConstraintInfoInBodySpace(void* p1, void* p2, void* p3, int a4, int a5, int a6);
@@ -2129,7 +2128,7 @@ void hkpConstraintChainUtil_addConstraintToPoweredChain(Owner* a1, char* a2, con
 }
 }   // namespace f3m_00a91000
 
-// @f3 0x00a929b0 (community match, verified in this file)
+// @f3 0x00a929b0
 namespace f3m_00a929b0 {
 
 extern const double DAT_00e80570;
@@ -2190,7 +2189,7 @@ void FUN_00a929b0(C925* context,In925* input,void* output,void* work) {
 }
 }   // namespace f3m_00a929b0
 
-// @f3 0x00a991d0 (community match, verified in this file)
+// @f3 0x00a991d0
 namespace f3m_00a991d0 {
 
 namespace NativeHullFan {
@@ -2331,11 +2330,10 @@ int Hull::FUN_00a991d0(int count, Edge* first, Vertex* tip)
 }
 }   // namespace f3m_00a991d0
 
-// @f3 0x00a995d0 (community match, verified in this file)
+// @f3 0x00a995d0
 #include <math.h>
 namespace f3m_00a995d0 {
-// Shared exact draft: checkpoint chk_50ddec23e396422b9941, credited there to
-// another contributor, and rechecked.
+// From another contributor's shared draft.
 // hkpWingedEdge::findTriangleNearestOrigin written from the Havok 5.5.0 SDK (hkpInternal.lib,
 // hkpWingedEdge.obj, hybrid debug records lines 426-492) on the FPU hkVector4 inline bodies of
 // hk550\Source\Common\Base\Math\Vector\Fpu\hkFpuVector4.inl, hkBool from hkBaseTypes.h, hkMath::fabs from

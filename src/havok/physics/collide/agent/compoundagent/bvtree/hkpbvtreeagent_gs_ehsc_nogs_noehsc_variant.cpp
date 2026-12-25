@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/compoundagent/bvtree/hkpbvtreeagent.cpp)
 struct S_d2f5a0_Obj
 {
     virtual void v0();
@@ -968,7 +965,7 @@ template <class E> struct SolMerge
         }
     }
 };
-// @f3 0x009b8230 (community match, verified in this file)
+// @f3 0x009b8230
 // 0x009b8230: Havok 5.5.0 hkpBvTreeAgent::prepareCollisionPartners (hkpCollide.lib, hkpBvTreeAgent.obj).
 // The classes and inline definitions in namespace hk_009b8230 are the SDK's own, cut down to what this function uses;
 // hkpAgentDispatchUtil, hkAgentDispatchUtilHelper and the body are written from the SDK's unoptimized library object.

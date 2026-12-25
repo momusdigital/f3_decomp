@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-30 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/constraint/chain/hkppoweredchainsolverutil.cpp)
 struct FUN_00df0810_Channel
 {
     float value1;
@@ -654,7 +651,7 @@ struct PoweredChain
     Slot<Quad8*> m_velocities;
 };
 
-// @f3 0x00a7b050 (community match, verified in this file)
+// @f3 0x00a7b050
 struct ScalarVec4A7B
 {
     __forceinline void setZero4() { components[0] = components[1] = components[2] = components[3] = 0; }

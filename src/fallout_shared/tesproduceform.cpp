@@ -1,9 +1,8 @@
 #include "f3_common.h"
-// src/fallout_shared/tesproduceform.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/tesproduceform.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/fallout_shared/tesproduceform.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/tesproduceform.cpp)
 
 // Copies 4 bytes from src into this object at offset 8 when src is non-null.
-// @f3 0x00bb0380 (community match, verified in this file)
+// @f3 0x00bb0380
 namespace f3m_00bb0380 {
 struct Elem_00bb0380 {
     int unk00, unk04, unk08, unk0c;
@@ -128,7 +127,7 @@ struct FUN_0048b720_Cls : ProduceFormData
 };
 
 // Resolves pIngredient's form ID through the file, re-looks it up as an IngredientItem, and warns if the lookup fails.
-// @f3 0x00452510 (community match, verified in this file)
+// @f3 0x00452510
 struct TESBoundObject {
     virtual ~TESBoundObject();
 };

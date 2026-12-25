@@ -1,12 +1,11 @@
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_00aa0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00aa0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00ab46c0 (community match, verified in this file)
+// @f3 0x00ab46c0
 extern CRITICAL_SECTION DAT_0116daf4;
 namespace f3m_00ab46c0 {
 
@@ -200,7 +199,7 @@ void Owner5b::FUN_00ab46c0(RefObj5b* p)
 }
 }   // namespace f3m_00ab46c0
 
-// @f3 0x00ab3dd0 (community match, verified in this file)
+// @f3 0x00ab3dd0
 #include <windows.h>
 namespace f3m_00ab3dd0 {
 
@@ -208,7 +207,7 @@ struct RefC5BB
 {
     virtual void v_00();
     virtual void v_04();
-    volatile long field_04;
+    long field_04;
     void IncRefCount()
     {
         InterlockedIncrement(&field_04);
@@ -280,7 +279,7 @@ PtrC5BB ArrayC5BB::FUN_00ab3dd0(unsigned int index)
 }
 }   // namespace f3m_00ab3dd0
 
-// @f3 0x00aa7510 (community match, verified in this file)
+// @f3 0x00aa7510
 namespace f3m_00aa7510 {
 struct Setting56 {
     const char* name;
@@ -353,7 +352,7 @@ bool ProfileWriter56::FUN_00aa7510(const Setting56* setting) {
 }
 }   // namespace f3m_00aa7510
 
-// @f3 0x00ab4a40 (community match, verified in this file)
+// @f3 0x00ab4a40
 #include <windows.h>
 extern LONG DAT_0108ed80;
 namespace f3m_00ab4a40 {
@@ -371,7 +370,7 @@ PortalGraph::PortalGraph(){root=0;room=0;}
 }
 }   // namespace f3m_00ab4a40
 
-// @f3 0x00aae7a0 (community match, verified in this file)
+// @f3 0x00aae7a0
 #include <windows.h>
 namespace f3m_00aae7a0 {
 
@@ -395,7 +394,7 @@ void __stdcall FUN_00aae7a0(unsigned int param1, unsigned int param2, int* param
 }
 }   // namespace f3m_00aae7a0
 
-// @f3 0x00aa1540 (community match, verified in this file)
+// @f3 0x00aa1540
 #include <math.h>
 namespace f3m_00aa1540 {
 namespace Worker2434 {
@@ -425,7 +424,7 @@ bool Primitive::FUN_00aa1540(Vec3 point)
 }
 }   // namespace f3m_00aa1540
 
-// @f3 0x00aa3170 (community match, verified in this file)
+// @f3 0x00aa3170
 #include <windows.h>
 namespace f3m_00aa3170 {
 namespace f3m_00aa3170 {
@@ -469,7 +468,7 @@ void Pool::FUN_00aa3170(Node* node)
 }
 }   // namespace f3m_00aa3170
 
-// @f3 0x00aab350 (community match, verified in this file)
+// @f3 0x00aab350
 #include <windows.h>
 extern char* DAT_00e207a8;
 extern char DAT_01091f04;
@@ -620,7 +619,7 @@ Result* __cdecl FUN_00aab350(Obj* obj, const char* name, bool create)
 }
 }   // namespace f3m_00aab350
 
-// @f3 0x00ab3f40 (community match, verified in this file)
+// @f3 0x00ab3f40
 #include <windows.h>
 namespace f3m_00ab3f40 {
 namespace Worker2500 {
@@ -631,7 +630,7 @@ struct RefObj5b
 
     virtual void DeleteThis();
 
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 
     int unk08;
 
@@ -803,7 +802,7 @@ void Owner5b::FUN_00ab3f40(RefObj5b* pkObj)
 }
 }   // namespace f3m_00ab3f40
 
-// @f3 0x00ab87c0 (community match, verified in this file)
+// @f3 0x00ab87c0
 #include <windows.h>
 namespace f3m_00ab87c0 {
 namespace task2521 {
@@ -895,7 +894,7 @@ void FUN_00a32940_cls::FUN_00ab87c0(unsigned int uiIndex, NiRefStubB5652** apNew
 
 }   // namespace f3m_00ab87c0
 
-// @f3 0x00ab48d0 (community match, verified in this file)
+// @f3 0x00ab48d0
 #include <windows.h>
 namespace f3m_00ab48d0 {
 namespace Task2504 {
@@ -967,7 +966,7 @@ struct PtrArray
         return m_pBase[uiIndex];
     }
     void FUN_005574c0(unsigned int size);
-    __declspec(noinline) void FUN_00470f10(unsigned int index, const RefPtr& value) {
+    void FUN_00470f10(unsigned int index, const RefPtr& value) {
         static RefPtr empty;
         if (index >= m_usSize) {
             m_usSize = (unsigned short)(index + 1);
@@ -977,7 +976,7 @@ struct PtrArray
         } else if (m_pBase[index].m_pObject != empty.m_pObject) --m_usESize;
         m_pBase[index] = value;
     }
-    __declspec(noinline) unsigned int FUN_0082e8d0(const RefPtr& value) {
+    unsigned int FUN_0082e8d0(const RefPtr& value) {
         if (!value.m_pObject) return (unsigned int)-1;
         unsigned short index;
         for (index=0;index<m_usSize;++index) {
@@ -1038,7 +1037,7 @@ void Owner_c5b5f0::FUN_00ab48d0(RefObj* pkObj)
 }
 }   // namespace f3m_00ab48d0
 
-// @f3 0x00aaa120 (community match, verified in this file)
+// @f3 0x00aaa120
 #include <windows.h>
 namespace f3m_00aaa120 {
 namespace task2533 {
@@ -1098,7 +1097,7 @@ FUN_00aaa120::~FUN_00aaa120(){m_kSmartReference=static_cast<RefCounted*>(0);}
 }
 }   // namespace f3m_00aaa120
 
-// @f3 0x00aaabd0 (community match, verified in this file)
+// @f3 0x00aaabd0
 #include <windows.h>
 namespace f3m_00aaabd0 {
 namespace task2520 {
@@ -1189,7 +1188,7 @@ void FUN_00a32940_cls::FUN_00aaabd0(unsigned int uiIndex, NiRefStubB5652** apNew
 }
 }   // namespace f3m_00aaabd0
 
-// @f3 0x00abd4e0 (community match, verified in this file)
+// @f3 0x00abd4e0
 #include <windows.h>
 namespace f3m_00abd4e0 {
 namespace Task2522 {
@@ -1274,7 +1273,7 @@ void FUN_00a32940_cls::FUN_00abd4e0(unsigned int uiIndex, NiRefStubB5652** apNew
 }
 }   // namespace f3m_00abd4e0
 
-// @f3 0x00aa2b10 (community match, verified in this file)
+// @f3 0x00aa2b10
 #include <windows.h>
 extern volatile long DAT_0116d13c;
 namespace f3m_00aa2b10 {
@@ -1352,7 +1351,7 @@ bool S00c3de80_Obj::FUN_00aa2b10(S00c3de80_Key* object)
 }
 }   // namespace f3m_00aa2b10
 
-// @f3 0x00aa2860 (community match, verified in this file)
+// @f3 0x00aa2860
 #include <windows.h>
 namespace f3m_00aa2860 {
 namespace Task2584 {
@@ -1367,7 +1366,7 @@ struct FUN_00aa2860_Req
     unsigned int unk00;
     unsigned int unk04;
     unsigned int unk08;
-    volatile long m_0c;
+    long m_0c;
     RequestValue value;
 };
 
@@ -1428,14 +1427,14 @@ bool FUN_00aa2860_cls::FUN_00aa2860(FUN_00aa2860_Req* p, RequestValue value)
 }
 }   // namespace f3m_00aa2860
 
-// @f3 0x00aae4d0 (community match, verified in this file)
+// @f3 0x00aae4d0
 #include <windows.h>
 namespace f3m_00aae4d0 {
 namespace Worker2585 {
 struct Ref {
     virtual void Reserved();
     virtual void Destroy();
-    volatile long count;
+    long count;
     __forceinline void IncRefCount() { InterlockedIncrement(&count); }
     __forceinline void DecRefCount() { if(InterlockedDecrement(&count)==0) Destroy(); }
 };
@@ -1519,7 +1518,7 @@ void Dispatcher::FUN_00aae4d0(int first,int second)
 }
 }   // namespace f3m_00aae4d0
 
-// @f3 0x00ab49c0 (community match, verified in this file)
+// @f3 0x00ab49c0
 #include <windows.h>
 extern CRITICAL_SECTION DAT_0116daf4;
 namespace f3m_00ab49c0 {
@@ -1589,7 +1588,7 @@ void SpawnedObject::FUN_00ab49c0()
 }
 }   // namespace f3m_00ab49c0
 
-// @f3 0x00ab5a10 (community match, verified in this file)
+// @f3 0x00ab5a10
 #include <windows.h>
 namespace f3m_00ab5a10 {
 struct RegistryOpen {
@@ -1611,7 +1610,7 @@ bool RegistryOpen::FUN_00ab5a10(bool create)
 }
 }   // namespace f3m_00ab5a10
 
-// @f3 0x00ab8cc0 (community match, verified in this file)
+// @f3 0x00ab8cc0
 #include <windows.h>
 extern void* DAT_0116eb70;
 namespace f3m_00ab8cc0 {
@@ -1683,7 +1682,7 @@ struct ObjList {
     ObjPtr* data;
     unsigned short capacity, size, effectiveSize, grow;
     void FUN_00ab8130(unsigned int capacity);
-    __declspec(noinline) void FUN_00ab87c0(unsigned int index, const ObjPtr& value) {
+    void FUN_00ab87c0(unsigned int index, const ObjPtr& value) {
         static ObjPtr empty;
         if (index >= size) {
             size = (unsigned short)(index + 1);
@@ -1698,7 +1697,7 @@ struct ObjList {
             if (dest.p) dest.p->IncRef();
         }
     }
-    __declspec(noinline) unsigned int FUN_00ab8ab0(const ObjPtr& value) {
+    unsigned int FUN_00ab8ab0(const ObjPtr& value) {
         unsigned int index = size;
         if (index >= capacity) FUN_00ab8130(index + grow);
         FUN_00ab87c0(index, value);
@@ -1747,7 +1746,7 @@ void Collector::FUN_00ab8cc0(NiAVObject* obj)
 }
 }   // namespace f3m_00ab8cc0
 
-// @f3 0x00aaf800 (community match, verified in this file)
+// @f3 0x00aaf800
 #include <windows.h>
 extern int DAT_00e30c9c;
 namespace f3m_00aaf800 {
@@ -1809,14 +1808,14 @@ FUN_00aaf800::FUN_00aaf800() { index=-1;array.Initialize(0,1); }
 }
 }   // namespace f3m_00aaf800
 
-// @f3 0x00aa5720 (community match, verified in this file)
+// @f3 0x00aa5720
 #include <windows.h>
 namespace f3m_00aa5720 {
 namespace f3_2911 {
 struct RefObject {
  virtual ~RefObject();
  unsigned int unk04;
- volatile long references;
+ long references;
  inline void DeleteThis() { delete this; }
  inline void Release() { if(InterlockedDecrement(&references)==0) DeleteThis(); }
 };
@@ -1834,7 +1833,7 @@ void __stdcall FUN_00aa5720(RefObject** items,unsigned int count) {
 
 }   // namespace f3m_00aa5720
 
-// @f3 0x00aa37d0 (community match, verified in this file)
+// @f3 0x00aa37d0
 namespace f3m_00aa37d0 {
 
 namespace f3m_00aa37d0 {
@@ -1872,7 +1871,7 @@ void Registry::FUN_00aa37d0()
 }
 }   // namespace f3m_00aa37d0
 
-// @f3 0x00aa9fc0 (community match, verified in this file)
+// @f3 0x00aa9fc0
 #include <windows.h>
 namespace f3m_00aa9fc0 {
 namespace task2956 {
@@ -1898,7 +1897,7 @@ void Owner::FUN_00aa9fc0(void(__cdecl*cb)(void*),void*arg){active=true;callback=
 }
 }   // namespace f3m_00aa9fc0
 
-// @f3 0x00ab7930 (community match, verified in this file)
+// @f3 0x00ab7930
 namespace f3m_00ab7930 {
 
 struct NiNode
@@ -1995,7 +1994,7 @@ BSMasterParticleSystem::BSMasterParticleSystem() : NiNode(0) {
 }
 }   // namespace f3m_00ab7930
 
-// @f3 0x00aa3df0 (community match, verified in this file)
+// @f3 0x00aa3df0
 namespace f3m_00aa3df0 {
 namespace f52_00aa3df0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -2079,7 +2078,7 @@ bool Scheduler::FUN_00aa3df0(ScanState* state, __int64* keyOut, WorkItemRef* ite
 }
 }   // namespace f3m_00aa3df0
 
-// @f3 0x00aa4430 (community match, verified in this file)
+// @f3 0x00aa4430
 namespace f3m_00aa4430 {
 extern void* (__stdcall * const g_tlsGet_00aa4430)(unsigned long);
 extern int (__stdcall * const g_tlsSet_00aa4430)(unsigned long, void*);
@@ -2097,7 +2096,7 @@ struct ThreadSlots {
     unsigned int m_capacity;
     unsigned long m_tlsIndex;
     ThreadSlotEntry* m_entries;
-    volatile long m_used;
+    long m_used;
 };
 struct QueueSource {
     virtual void v00();
@@ -2143,7 +2142,7 @@ bool QueueContext::FUN_00aa4430(void* outItem) {
 }
 }   // namespace f3m_00aa4430
 
-// @f3 0x00aac810 (community match, verified in this file)
+// @f3 0x00aac810
 namespace f3m_00aac810 {
 namespace fn_00aac810 {
 struct Point3 {
@@ -2170,7 +2169,7 @@ struct ShortArray {
     unsigned size, capacity;
     bool Contains(const unsigned short& value) const;
 };
-__declspec(noinline) bool ShortArray::Contains(const unsigned short& value) const {
+bool ShortArray::Contains(const unsigned short& value) const {
     unsigned n;
     for (n = 0; n < size; ++n)
         if (data && data[n] == value)
@@ -2192,7 +2191,7 @@ inline float SignedEdgeArea(const Point3& from, const Point3& to, double x, doub
     const float pointY = float(y - from.y);
     return edgeX * pointY - edgeY * pointX;
 }
-__declspec(noinline) bool TriangulationPolygon::PointInTriangle(Point2 point, unsigned a, unsigned b, unsigned c) {
+bool TriangulationPolygon::PointInTriangle(Point2 point, unsigned a, unsigned b, unsigned c) {
     const Point3* data = vertices->data;
     const double y = point.y;
     const double x = point.x;
@@ -2204,7 +2203,7 @@ __declspec(noinline) bool TriangulationPolygon::PointInTriangle(Point2 point, un
 }
 // pdb: BSPolygon2D::IsAnEar | BSPolygon.obj | fnv360_0721_beta, objrun, medium
 // pdb params: aiIndex, aiPrev, aiNext
-__declspec(noinline) bool TriangulationPolygon::FUN_00aac810(unsigned tip, unsigned previous, unsigned next) {
+bool TriangulationPolygon::FUN_00aac810(unsigned tip, unsigned previous, unsigned next) {
     ShortArray* list = concave;
     if (list) {
         const unsigned count = list->size;

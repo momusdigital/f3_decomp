@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0091ba60 (community match, verified in this file)
+// @f3 0x0091ba60
 namespace f3m_0091ba60 {
 class Malleable91BaseObject
 {

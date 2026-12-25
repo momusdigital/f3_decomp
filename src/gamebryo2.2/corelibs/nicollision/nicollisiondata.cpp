@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nicollision/nicollisiondata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/nicollisiondata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nicollision/nicollisiondata.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/nicollisiondata.cpp)
 
 extern void* g_0126fab4;
 
@@ -443,7 +442,7 @@ struct FUN_00eacd60
 };
 
 // Constructor: calls Init(0), zeroes several fields, stores pointers to DAT_010f18bc and values from DAT_011f426c/4270/4274, and sets m_24=2, m_28=3.
-// @f3 0x0080fa90 (community match, verified in this file)
+// @f3 0x0080fa90
 // pdb: NiCollisionData::NiCollisionData | NiCollisionData.obj | fnv360_0822_retail, caller_sim, medium
 FUN_00eacd60::FUN_00eacd60()
 {
@@ -1691,7 +1690,7 @@ struct NiCollDataStandIn
     unsigned char m_b49;
     int m_i4C;
 
-    __declspec(noinline) NiAVObjectStandIn* NiCollisionData_FindAncestorWithCollisionData(NiAVObjectStandIn* pkNode);
+    NiAVObjectStandIn* NiCollisionData_FindAncestorWithCollisionData(NiAVObjectStandIn* pkNode);
     void UpdateCollision(NiAVObjectStandIn* pkObject);
 };
 
@@ -1822,7 +1821,7 @@ struct FUN_00ead8d0_shell : FUN_00a81160_base
 };
 
 // Appends viewer strings for propagation/collision modes, the ABV model and local/world velocities to pkStrings.
-// @f3 0x00810610 (community match, verified in this file)
+// @f3 0x00810610
 // pdb: NiCollisionData::AddViewerStrings | NiCollisionData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void FUN_00ead8d0_shell::FUN_00ead8d0(StrArr* pkStrings)

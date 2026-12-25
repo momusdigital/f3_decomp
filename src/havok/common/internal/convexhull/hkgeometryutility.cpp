@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/internal/convexhull/hkgeometryutility.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/internal/convexhull/hkgeometryutility.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/convexhull/hkgeometryutility.cpp)
 
 struct FUN_00d5a5e0_ctxA
 {
@@ -140,7 +139,7 @@ struct D5C110Geometry
 void __cdecl ProcessArg(const void* shape, D5C110VertexArray& vertices);
 void __cdecl InitAndSetB(const D5C110StridedVertices& vertices, D5C110Geometry& out);
 
-// @f3 0x009ec880 (community match, verified in this file)
+// @f3 0x009ec880
 struct D5C110AllocStub
 {
     void FUN_008f6d90(void* pMem, int numBytes, int tag);
@@ -207,7 +206,7 @@ struct S00d5ad60_cls
 // Returns whether the absolute difference between m_f00 and *other is less than threshold.
 // @fnv 0x00d5ad60
 // pdb: approxEquals | hkGeometryUtility.obj | tesv_win, hash, low
-static __declspec(noinline) unsigned char FUN_00d5ad60(S00d5ad60_cls* self, float* other, float threshold)
+static unsigned char FUN_00d5ad60(S00d5ad60_cls* self, float* other, float threshold)
 {
     float d = *other - self->m_f00;
     d = fabs(d);
@@ -232,11 +231,11 @@ extern "C" __m128 _mm_setr_ps(float, float, float, float);
 extern float DAT_01011d78;
 
 // Checks whether the maximum absolute value of pVec[0..2] differs from 1.0 by less than fTol.
-// @f3 0x009e9300 (community match, verified in this file)
+// @f3 0x009e9300
 #include <math.h>
 
 // pdb: isMultOfXYorZ | hkGeometryUtility.obj | tesv_win, call_gap, low
-static __declspec(noinline) int FUN_00d5ad90(const float* pVec, float fTol)
+static int FUN_00d5ad90(const float* pVec, float fTol)
 {
     __m128 v;
     v.m128_f32[0] = fabs(pVec[0]);
@@ -252,7 +251,7 @@ static __declspec(noinline) int FUN_00d5ad90(const float* pVec, float fTol)
     return 0;
 }
 
-volatile float g_in0; volatile float g_in1; volatile float g_in2; volatile float g_tol; volatile int g_out;
+float g_in0; float g_in1; float g_in2; float g_tol; int g_out;
 void caller_of_FUN_00d5ad90()
 {
     float a[3];
@@ -290,7 +289,7 @@ struct __declspec(align(16)) S00d5c060_Result
 };
 
 // Allocates a buffer, copies vertex coordinates from src->m_pData into it, and passes it to FUN_00d5beb0 to produce a result.
-// @f3 0x009eb6d0 (community match, verified in this file)
+// @f3 0x009eb6d0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct HeapD5C0F3
@@ -337,7 +336,6 @@ extern float DAT_01013ea4;
 extern float DAT_01011d78;
 extern float DAT_01012068;
 extern "C" int ae60_mix(int);
-extern "C" void _ReadWriteBarrier(void);
 
 struct S4
 {
@@ -432,7 +430,7 @@ bool __cdecl FUN_00d5c6d0(void* geom, void* halfExtents, void* transform, float 
 void __cdecl FUN_00d5c1a0(void*, int, int, void*, void*, ObbFlag);
 void __cdecl FUN_00d5ac50(void*, void*, void*, void*, void*);
 
-static __declspec(noinline) void FUN_00d5ae60(const char* verts, const char* mat, int count, int stride, S4 extents,
+static void FUN_00d5ae60(const char* verts, const char* mat, int count, int stride, S4 extents,
                                               S4 center)
 {
     int n = count / 3;
@@ -449,7 +447,7 @@ static __declspec(noinline) void FUN_00d5ae60(const char* verts, const char* mat
     *(int*)center.v = stride;
 }
 
-static __declspec(noinline) float FUN_00d5b990(S4 verts, S4 count, S4 src, int steps, int stride, char* dest)
+static float FUN_00d5b990(S4 verts, S4 count, S4 src, int steps, int stride, char* dest)
 {
     *(int*)dest = stride + steps;
     int acc = verts.v + count.v + src.v + steps + stride + (int)dest;
@@ -549,7 +547,6 @@ void FUN_00d5d270(const void* shape, ObbVec* outExt, ObbXf* outXf, int mode)
     __m128 vCol0 = pickedRot->c0.q;
     __m128 vCol1 = pickedRot->c1.q;
     __m128 vCol2 = pickedRot->c2.q;
-    _ReadWriteBarrier();
     outXf->c0.q = vCol0;
     outXf->c1.q = vCol1;
     outXf->c2.q = vCol2;
@@ -680,7 +677,7 @@ struct ObbWord
 };
 
 extern "C" int obbMix(int);
-static __declspec(noinline) void FUN_00d5ae60(const float* verts, int count, int stride, ObbWord ext,
+static void FUN_00d5ae60(const float* verts, int count, int stride, ObbWord ext,
                                               const ObbAxis* axes, ObbWord pos)
 {
     int triangles = count / 3;
@@ -697,7 +694,7 @@ static __declspec(noinline) void FUN_00d5ae60(const float* verts, int count, int
     ((ObbAxis*)pos.v)->operator()(0) = (float)stride;
 }
 
-static __declspec(noinline) float FUN_00d5b0c0(const float* verts, int count, int stride, const ObbAxis* axes)
+static float FUN_00d5b0c0(const float* verts, int count, int stride, const ObbAxis* axes)
 {
     ObbAxis tmp[3];
     tmp[0] = axes[0];
@@ -712,7 +709,7 @@ static __declspec(noinline) float FUN_00d5b0c0(const float* verts, int count, in
     FUN_00d5ae60(verts, count, stride, ObbWord((int)&extents), tmp, ObbWord((int)&position));
     return extents(1) * extents(0) * extents(2);
 }
-static __declspec(noinline) void FUN_00d5b440(const ObbAxis* axes, ObbAxis* direction, float step, ObbAxis* out)
+static void FUN_00d5b440(const ObbAxis* axes, ObbAxis* direction, float step, ObbAxis* out)
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -731,7 +728,7 @@ inline float obbRoot(float f)
     return (float)sqrt((double)f);
 }
 // Finds the OBB step size along direction that minimizes the OBB volume using golden-section search, returning -1.0f on failure.
-// @f3 0x009e9ee0 (community match, verified in this file)
+// @f3 0x009e9ee0
 #include <math.h>
 // 0x009e9ee0: line search along a search direction for the pair of box axes that
 // gives the smallest bounding volume (bracket the minimum, then golden-section).
@@ -849,7 +846,7 @@ struct __declspec(align(16)) Vec
 };
 
 // 0x009e93b0: half extents and centre of the vertices projected on three axes.
-static __declspec(noinline) void FUN_009e93b0(const float* verts, int count, int stride, Vec& extents, const Vec* axes,
+static void FUN_009e93b0(const float* verts, int count, int stride, Vec& extents, const Vec* axes,
                                               Vec& position)
 {
     Vec lower;
@@ -902,7 +899,7 @@ static __declspec(noinline) void FUN_009e93b0(const float* verts, int count, int
 }
 
 // 0x009e97e0: volume of the box spanned by the first two axes (third from their cross product).
-static __declspec(noinline) float FUN_009e97e0(const float* verts, int count, int stride, const Vec* axes)
+static float FUN_009e97e0(const float* verts, int count, int stride, const Vec* axes)
 {
     Vec tmp[3];
     tmp[0] = axes[0];
@@ -919,7 +916,7 @@ static __declspec(noinline) float FUN_009e97e0(const float* verts, int count, in
 }
 
 // 0x009e9c60: the two axes moved by step along the direction, then made orthonormal again.
-static __declspec(noinline) void FUN_009e9c60(const Vec* axes, Vec* direction, float step, Vec* out)
+static void FUN_009e9c60(const Vec* axes, Vec* direction, float step, Vec* out)
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -937,7 +934,7 @@ static __declspec(noinline) void FUN_009e9c60(const Vec* axes, Vec* direction, f
 }
 
 // pdb: lineMinimize | hkGeometryUtility.obj | tesv_win, objrun_sim, low
-static __declspec(noinline) float FUN_00d5b640(const float* apVertices, int numVertices, int aiStride,
+static float FUN_00d5b640(const float* apVertices, int numVertices, int aiStride,
                                                const ObbAxis* axes, float afStep, ObbAxis* direction, int maxIter)
 {
     using namespace cand_9e9ee0;
@@ -1181,7 +1178,7 @@ __forceinline float axisInvSqrt(float f)
     return 1.0f / axisSqrt(f);
 }
 
-static __declspec(noinline) void FUN_00d5ae60(const float* data, int count, int stride, Axis& size, const Axis* axes,
+static void FUN_00d5ae60(const float* data, int count, int stride, Axis& size, const Axis* axes,
                                               Axis& center)
 {
     Axis lower;
@@ -1233,7 +1230,7 @@ static __declspec(noinline) void FUN_00d5ae60(const float* data, int count, int 
     center.addMul4(midpoint(2), axes[2]);
 }
 
-static __declspec(noinline) float FUN_00d5b0c0(const float* data, int count, int stride, const Axis* axes)
+static float FUN_00d5b0c0(const float* data, int count, int stride, const Axis* axes)
 {
     Axis adjusted[3];
     adjusted[0] = axes[0];
@@ -1250,7 +1247,7 @@ static __declspec(noinline) float FUN_00d5b0c0(const float* data, int count, int
     return size(0) * size(1) * size(2);
 }
 
-static __declspec(noinline) void FUN_00d5b2a0(const float* data, int count, int stride, const Axis* axes, float delta,
+static void FUN_00d5b2a0(const float* data, int count, int stride, const Axis* axes, float delta,
                                               Axis* direction)
 {
     Axis changed[3];
@@ -1278,7 +1275,7 @@ static __declspec(noinline) void FUN_00d5b2a0(const float* data, int count, int 
     }
 }
 
-static __declspec(noinline) void FUN_00d5b440(const Axis* input, Axis* direction, float step, Axis* output)
+static void FUN_00d5b440(const Axis* input, Axis* direction, float step, Axis* output)
 {
     for (int axis = 0; axis < 2; ++axis)
     {
@@ -1293,7 +1290,7 @@ static __declspec(noinline) void FUN_00d5b440(const Axis* input, Axis* direction
     output[2].normalize3();
 }
 
-__declspec(noinline) float FUN_00d5b640(const float* data, int count, int stride, const Axis* axes, float start,
+float FUN_00d5b640(const float* data, int count, int stride, const Axis* axes, float start,
                                                Axis* direction, int limit)
 {
     float fb = 0, fc = 0;
@@ -1389,7 +1386,7 @@ __declspec(noinline) float FUN_00d5b640(const float* data, int count, int stride
 }
 
 // Iteratively adjusts the axes to reduce the measured volume using a finite-difference direction and golden-section search.
-// @f3 0x009ea230 (community match, verified in this file)
+// @f3 0x009ea230
 namespace n9ea230 {
 struct __declspec(align(16)) V
 {
@@ -1443,7 +1440,7 @@ struct __declspec(align(16)) V
     }
 };
 
-static __declspec(noinline) void Extents(const float* data, int count, int stride, V& size, const V* axes, V& center)
+static void Extents(const float* data, int count, int stride, V& size, const V* axes, V& center)
 {
     float lower[3] = {3.40282e38f, 3.40282e38f, 3.40282e38f};
     float upper[3] = {-3.40282e38f, -3.40282e38f, -3.40282e38f};
@@ -1473,7 +1470,7 @@ static __declspec(noinline) void Extents(const float* data, int count, int strid
         center.m[k] = c0 * axes[0].m[k] + c1 * axes[1].m[k] + c2 * axes[2].m[k];
 }
 
-static __declspec(noinline) float Volume(const float* data, int count, int stride, const V* axes)
+static float Volume(const float* data, int count, int stride, const V* axes)
 {
     V adjusted[3];
     adjusted[0] = axes[0];
@@ -1490,7 +1487,7 @@ static __declspec(noinline) float Volume(const float* data, int count, int strid
     return size.m[0] * size.m[1] * size.m[2];
 }
 
-static __declspec(noinline) void Gradient(const float* data, int count, int stride, const V* axes, float delta, V* direction)
+static void Gradient(const float* data, int count, int stride, const V* axes, float delta, V* direction)
 {
     V changed[3];
     changed[0] = axes[0];
@@ -1518,7 +1515,7 @@ static __declspec(noinline) void Gradient(const float* data, int count, int stri
     }
 }
 
-static __declspec(noinline) void Step(const V* input, const V* direction, float step, V* output)
+static void Step(const V* input, const V* direction, float step, V* output)
 {
     for (int axis = 0; axis < 2; ++axis)
     {
@@ -1533,7 +1530,7 @@ static __declspec(noinline) void Step(const V* input, const V* direction, float 
     output[2].normalize3();
 }
 
-static __declspec(noinline) float LineSearch(const float* data, int count, int stride, const V* axes, float start,
+static float LineSearch(const float* data, int count, int stride, const V* axes, float start,
                                              const V* direction, int limit)
 {
     float fb = 0, fc = 0;
@@ -1670,7 +1667,7 @@ const float* volatile callData;
 int volatile callCount, callStride, callLimit;
 Axis* volatile callAxes;
 Axis* volatile callOutput;
-volatile float callSink;
+float callSink;
 void Caller()
 {
     callSink = FUN_00d5b990(callData, callCount, callStride, callAxes, callOutput, callLimit);
@@ -1682,7 +1679,7 @@ const float* volatile probeData;
 int volatile probeCount, probeStride, probeLimit;
 Axis* volatile probeAxes;
 Axis* volatile probeOutput;
-volatile float probeSink;
+float probeSink;
 void runProbe()
 {
     probeSink = FUN_00d5b990(probeData, probeCount, probeStride, probeAxes, probeOutput, probeLimit);

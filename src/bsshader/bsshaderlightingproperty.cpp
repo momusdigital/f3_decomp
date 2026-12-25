@@ -40,7 +40,7 @@ void BSShaderLightingProperty::CopyMemberData(BSShaderLightingProperty* source, 
     ++*(unsigned int*)((char*)this + 8);
 }
 
-// @f3 0x00bd12d0 (community match, verified in this file)
+// @f3 0x00bd12d0
 namespace Native928 {
 struct Node { Node* next; Node* prev; void* element; };
 struct List { Node* head; Node* tail; unsigned int count; };
@@ -589,7 +589,7 @@ extern NiColor DAT_011f4998;
 extern const double DAT_010784d0;
 extern const double DAT_01026998;
 
-// @f3 0x00af34e0 (community match, verified in this file)
+// @f3 0x00af34e0
 struct WaterShaderCall
 {
     float FUN_00ae9f70();
@@ -1336,7 +1336,7 @@ struct FUN_00b71600_S
 };
 
 // Removes every list item after pkPos, calls FUN_00ba01a0 on each element, resets iField38 when bFlag is set, then removes pkPos itself.
-// @f3 0x00af4210 (community match, verified in this file)
+// @f3 0x00af4210
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 struct LightingElemCorrect { void FUN_00b221a0(void*, int); };
 
@@ -2089,7 +2089,7 @@ class RenderProperty : public BSShaderProperty
                                                            int type, PassRenderer* renderer, unsigned int unused2);
 };
 // Selects a shader index from geometry type, texture and flags, adds a render pass, sets its mode, and caches the state in iLastRenderPassState.
-// @f3 0x00af2420 (community match, verified in this file)
+// @f3 0x00af2420
 struct RenderPassResetFO3 { void FUN_00b2b740(bool); };
 
 // pdb: BSShaderNoLightingProperty::GetRenderPasses | BSShaderNoLightingProperty.obj | fnv360_0822_retail, objopen_prop, medium
@@ -2337,7 +2337,7 @@ class S00b700d0_Shader : public BSShaderProperty
 };
 
 // Sets shader flags, checks geometry kind and data flags, then creates and applies an S00b700d0_Alpha property from pData fields.
-// @f3 0x00af2d90 (community match, verified in this file)
+// @f3 0x00af2d90
 static inline bool SameRtti(const S00b700d0_RTTI* a, const S00b700d0_RTTI* b){ bool r = a == b; return r; }
 extern unsigned char DAT_0116ec58[];
 // pdb: BSShaderNoLightingProperty::SetupGeometry | BSShaderNoLightingProperty.obj | fnv360_0822_retail, caller_sim, medium

@@ -2,13 +2,12 @@
 #include <math.h>
 #include <windows.h>
 #include <string.h>
-// src/f3staging/f3blk_00be0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00be0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00be5db0 (community match, verified in this file)
+// @f3 0x00be5db0
 #include <stdio.h>
 #include <string.h>
 #include <string>
@@ -104,7 +103,7 @@ int FileBuf5db0::FUN_00be5db0()
 }
 }   // namespace f3m_00be5db0
 
-// @f3 0x00be5840 (community match, verified in this file)
+// @f3 0x00be5840
 #include <string.h>
 namespace f3m_00be5840 {
 namespace Task2415 {
@@ -168,7 +167,7 @@ unsigned int StringQ::FUN_00be5840(const char* _Ptr, unsigned int _Off, unsigned
 }
 }   // namespace f3m_00be5840
 
-// @f3 0x00be5630 (community match, verified in this file)
+// @f3 0x00be5630
 namespace f3m_00be5630 {
 struct FUN_00be5630_Rec {
     int first;
@@ -200,7 +199,7 @@ int FUN_00be5630_Obj::FUN_00be5630()
 }
 }   // namespace f3m_00be5630
 
-// @f3 0x00bfe9f0 (community match, verified in this file)
+// @f3 0x00bfe9f0
 namespace f3m_00bfe9f0 {
 namespace f3m_00bfe9f0 {
 
@@ -237,7 +236,7 @@ FUN_00bfe9f0::~FUN_00bfe9f0()
 }
 }   // namespace f3m_00bfe9f0
 
-// @f3 0x00bee440 (community match, verified in this file)
+// @f3 0x00bee440
 namespace f3m_00bee440 {
 
 
@@ -396,7 +395,7 @@ void FUN_00bee440() {
 
 }   // namespace f3m_00bee440
 
-// @f3 0x00be1e20 (community match, verified in this file)
+// @f3 0x00be1e20
 #include <string>
 #include <xutility>
 namespace f3m_00be1e20 {

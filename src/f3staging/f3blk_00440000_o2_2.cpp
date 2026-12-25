@@ -1,12 +1,11 @@
 #include <windows.h>
 #include <stdio.h>
-// src/f3staging/f3blk_00440000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00440000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0044f140 (community match, verified in this file)
+// @f3 0x0044f140
 namespace f3m_0044f140 {
 namespace ActorDefaults232 {
 extern float DAT_00f4a194;
@@ -15,7 +14,7 @@ extern unsigned short DAT_00f4a1b8;
 }
 class FUN_0044f520 {
 public:
-    virtual __declspec(noinline) void FUN_0044f140();
+    virtual void FUN_0044f140();
     virtual void ClearData();
     virtual void CopyData(const void* other);
     unsigned int flags04;
@@ -47,7 +46,7 @@ FUN_0044f520::FUN_0044f520() : value2C(0), value30(0) {
 }
 }   // namespace f3m_0044f140
 
-// @f3 0x0045c010 (community match, verified in this file)
+// @f3 0x0045c010
 extern float DAT_00db38b8;
 namespace f3m_0045c010 {
 
@@ -91,7 +90,7 @@ float __cdecl FUN_0045c010(int param_1) {
 }
 }   // namespace f3m_0045c010
 
-// @f3 0x00447390 (community match, verified in this file)
+// @f3 0x00447390
 namespace f3m_00447390 {
 
 
@@ -184,7 +183,7 @@ bool Owner447390::FUN_00447390()
 }
 }   // namespace f3m_00447390
 
-// @f3 0x0045f320 (community match, verified in this file)
+// @f3 0x0045f320
 #include <windows.h>
 namespace f3m_0045f320 {
 
@@ -192,7 +191,7 @@ class RefObject45f320 {
 public:
     virtual ~RefObject45f320();
     virtual void DeleteThis();
-    volatile long m_refCount;
+    long m_refCount;
     void IncRefCount() { InterlockedIncrement(&m_refCount); }
     void DecRefCount() {
         if (!InterlockedDecrement(&m_refCount))
@@ -221,8 +220,8 @@ struct Arg45f320 {
     int unk00;
     int unk04;
     RefObject45f320* unk08;
-    volatile long unk0C;
-    volatile long unk10;
+    long unk0C;
+    long unk10;
 };
 
 struct Lock45f320 {
@@ -251,7 +250,7 @@ void Owner45f320::FUN_0045f320(Arg45f320* a)
 }
 }   // namespace f3m_0045f320
 
-// @f3 0x00442e50 (community match, verified in this file)
+// @f3 0x00442e50
 #include <windows.h>
 namespace f3m_00442e50 {
 
@@ -293,7 +292,7 @@ unsigned int __stdcall NavMeshArray_AddNavMesh(Holder h) {
 }
 }   // namespace f3m_00442e50
 
-// @f3 0x00446ec0 (community match, verified in this file)
+// @f3 0x00446ec0
 namespace f3m_00446ec0 {
 namespace f3m_00446ec0 {
 struct TESFile {

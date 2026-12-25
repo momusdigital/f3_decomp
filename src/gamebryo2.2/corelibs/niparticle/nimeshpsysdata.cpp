@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nimeshpsysdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nimeshpsysdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nimeshpsysdata.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nimeshpsysdata.cpp)
 
 extern "C"
 {
@@ -1588,7 +1587,7 @@ inline void S00c31090_AddPool(PoolArrayArray& kPools, unsigned int uiIndex, Pool
 }
 
 // Loads base particle data, fills pools for older versions, and otherwise reads pool sizes and creates a pool for each nonzero size.
-// @f3 0x00ad14d0 (community match, verified in this file)
+// @f3 0x00ad14d0
 // pdb: NiMeshPSysData::LoadBinary | NiMeshPSysData.obj | fnv360_0822_retail, objrun + bridge(vtable|objrun) + skyrim(caller_sim), high
 void NiMeshPSysDataStub::NiMeshPSysData_LoadBinary(NiStream& kStream)
 {

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00de0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00de0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -321,7 +320,7 @@ struct FUN_00de8550_t
     int m_iWordAt04;
     void* m_8;
 };
-// @f3 0x00619570 (community match, verified in this file)
+// @f3 0x00619570
 struct FUN_00620d30_cls
 {
     bool bEnabled;
@@ -1731,7 +1730,7 @@ class FUN_00de8780_cls
 };
 
 // Checks all 16 floats for NaN or infinity via exponent bits and writes 0 to pResult if any is found, otherwise 1.
-// @f3 0x0096c3c0 (community match, verified in this file)
+// @f3 0x0096c3c0
 unsigned char* FUN_00de8780_cls::HasNoNaNOrInf(unsigned char* pResult)
 {
     for (int i = 0; i < 12; ++i)
@@ -1857,9 +1856,9 @@ struct DF25D0Owner
 
 void __cdecl FUN_00cb3c80(void* pkItem, DF25D0Owner* pkOwner);
 
-// @f3 0x00a7ccf0 (community match, verified in this file)
+// @f3 0x00a7ccf0
 // pdb: addConstraintToCriticalLockedIsland | hkpPhysicsCommandMachine.obj | tesv_win, call_seq, medium
-static __declspec(noinline) void __cdecl SetOwnerStateFlags(void* pkItem, DF25D0Owner* pkOwner, unsigned char m_ucEntryType)
+static void __cdecl SetOwnerStateFlags(void* pkItem, DF25D0Owner* pkOwner, unsigned char m_ucEntryType)
 {
     FUN_00cb3c80(pkItem, pkOwner);
     (*(DF25D0State**)((char*)pkOwner + 0x28))->m_ucFlags |= m_ucEntryType;
@@ -1921,7 +1920,7 @@ struct FUN_00df7a60_class
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedExchangeAdd(volatile long* value, long increment);
 
-// @f3 0x004553b0 (community match, verified in this file)
+// @f3 0x004553b0
 struct C004552a0
 {
     void __thiscall TESForm_RemoveFromDataStructures();
@@ -2937,12 +2936,12 @@ class SpawnedMid
     int m_a0;
     SpawnedMid()
     {
-        *(volatile int*)&m_8c = 0;
-        *(volatile int*)&m_90 = 0;
-        *(volatile int*)&m_94 = (int)0x80000000;
-        *(volatile int*)&m_98 = 0;
-        *(volatile int*)&m_9c = 0;
-        *(volatile int*)&m_a0 = (int)0x80000000;
+        *(int*)&m_8c = 0;
+        *(int*)&m_90 = 0;
+        *(int*)&m_94 = (int)0x80000000;
+        *(int*)&m_98 = 0;
+        *(int*)&m_9c = 0;
+        *(int*)&m_a0 = (int)0x80000000;
     }
 };
 
@@ -4694,7 +4693,7 @@ struct Header
     unsigned flags, unk0c, size;
     float scale, a, b;
 };
-// @f3 0x00a7cbc0 (community match, verified in this file)
+// @f3 0x00a7cbc0
 void FUN_00a7bcf0(int, FourFloatVector*, Matrix64*, void*, void*, void*, void*, void*, int);
 // pdb: hkPoweredChainBuildJacobian | hkpPoweredChainSolverUtil.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: params, in, out
@@ -4957,7 +4956,7 @@ extern "C" cls_d530* d530_target(void);
 
 // @fnv 0x00def530
 // pdb: hkSolverExportWriteResult64 | hkpSolverExport.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: hkSolverExportWriteRhs)
-static __declspec(noinline) void FUN_00def530(float value, cls_d530* target)
+static void FUN_00def530(float value, cls_d530* target)
 {
     target->m_04 = value;
 }
@@ -4975,7 +4974,7 @@ struct d540_cls
 extern "C" d540_cls* d540_target(void);
 // @fnv 0x00def540
 // pdb: hkSolverExportWriteResult128 | hkpSolverExport.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: hkSolverExportWriteResult64)
-static __declspec(noinline) void FUN_00def540(float a, float b, d540_cls* t)
+static void FUN_00def540(float a, float b, d540_cls* t)
 {
     t->unk00 = a;
     t->unk04 = b;
@@ -4997,7 +4996,7 @@ extern "C" def550_vec4* def550_target(void);
 
 // @fnv 0x00def550
 // pdb: hkSolverExportWriteResult128 | hkpSolverExport.obj | tesv_win, hash, low
-static __declspec(noinline) void SetVec4(float afX, float afY, float afZ, float afW, def550_vec4* apVec)
+static void SetVec4(float afX, float afY, float afZ, float afW, def550_vec4* apVec)
 {
     apVec->m_iWordAt00 = afX;
     apVec->m_iWordAt04 = afY;
@@ -5042,8 +5041,7 @@ static inline void TimerMark(const char* name)
     {
         CommandTimingEntry* h = (CommandTimingEntry*)s->m_kRayEnd;
         h->m_pCommandName = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         h->m_uiStartTicks = t;
         s->m_kRayEnd = (char*)(h + 1);
     }
@@ -5088,14 +5086,14 @@ extern double DAT_010229b8;
 extern "C" unsigned int df9ae0_val(void);
 
 // @fnv 0x00df9ae0
-static __declspec(noinline) float FUN_00df9ae0(unsigned int state)
+static float FUN_00df9ae0(unsigned int state)
 {
     unsigned int t = 0x3039u - state * 0x3e39b193u;
     t &= 0x7fffffffu;
     return (float)((double)(int)t * DAT_010229b8);
 }
 
-volatile float df9ae0_sink;
+float df9ae0_sink;
 void q_call_df9ae0(void)
 {
     df9ae0_sink = FUN_00df9ae0(df9ae0_val());
@@ -5116,7 +5114,7 @@ static __declspec(noinline) float FUN_00df9ae0(void)
 // Calls FUN_00df9ae0, computes (t + a) * (b - a), and stores the result into out[0], out[1], and out[2].
 // @fnv 0x00df9b20
 // pdb: randomVector | hkpConvexPenetrationUtil.obj | tesv_win, caller_sim, low
-static __declspec(noinline) void WriteFloatToVector(float a, float b, float* out)
+static void WriteFloatToVector(float a, float b, float* out)
 {
     float t = FUN_00df9ae0();
     a = (t + a) * (b - a);
@@ -6290,7 +6288,7 @@ DFB0B0_Entry* DFB0B0_Owner::GetNearestEntry()
 }
 
 // Calls FUN_00c905b0 on m_pSub if set, clears m_pSub, then calls FUN_00cb0c00 on p.
-// @f3 0x007985d0 (community match, verified in this file)
+// @f3 0x007985d0
 namespace f3m_007985d0 {
 namespace c_007985d0 {
 
@@ -6749,7 +6747,6 @@ struct JobBase
     }
     __forceinline JobBase(unsigned char type, int value, int a54, int a44)
     {
-        _ReadWriteBarrier();
         initHead(type);
         m_1c = a54;
         m_10 = value;
@@ -6841,8 +6838,8 @@ struct PulleyObjectBase
 {
     int* vtable;
     unsigned short unk04;
-    volatile unsigned short referenceCount;
-    volatile unsigned int userData;
+    unsigned short referenceCount;
+    unsigned int userData;
 
     PulleyObjectBase()
     {
@@ -7388,7 +7385,7 @@ int F3Twin_00a6abc0::F3_FUN_00a6abc0()
     return m_9c;
 }
 
-// @f3 0x00a66dc0 (community match, verified in this file)
+// @f3 0x00a66dc0
 extern int DAT_010f3170;
 extern int DAT_010f323c;
 extern int DAT_00d9b080;
@@ -7452,7 +7449,7 @@ void FUN_00a66dc0(void* a1, int a2, void* a3)
 }
 }   // namespace f3m_00a66dc0
 
-// @f3 0x00a66d50 (community match, verified in this file)
+// @f3 0x00a66d50
 namespace f3m_00a66d50 {
 namespace collector_a66d50 {
 struct __declspec(align(16)) Vector4 {

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/imagespaceeffectvolumetricfog.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceeffectvolumetricfog.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/imagespaceeffectvolumetricfog.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceeffectvolumetricfog.cpp)
 
 typedef unsigned int size_t;
 

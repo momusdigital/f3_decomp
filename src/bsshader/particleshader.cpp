@@ -112,7 +112,7 @@ struct ComTarget
 {
     virtual void vfn_0();
     virtual void vfn_4();
-    volatile long refCount;
+    long refCount;
 };
 
 struct RefSlot
@@ -793,7 +793,7 @@ struct ArgObj
 NiObject* __cdecl FUN_00ba64e0();
 void __cdecl FUN_00b57e30(NiObject*, int, int);
 
-// @f3 0x00b28b70 (community match, verified in this file)
+// @f3 0x00b28b70
 void __cdecl FUN_00ade300(NiObject*, int, int);
 extern int DAT_01176174;
 

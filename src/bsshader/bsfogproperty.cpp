@@ -48,7 +48,7 @@ struct NiRefObject
 {
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount()
     {
         if (!InterlockedDecrement(&m_uiRefCount))

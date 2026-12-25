@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/staging/blk_00a60000_o2_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/staging/blk_00a60000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00a60000_o2_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00a60000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00a60000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 struct NiShader;
 template <class K, class V> class NiTPointerMap;
@@ -215,7 +212,7 @@ class FUN_00a61ec0_cls
 // A slot is released by dropping the reference count of the object it holds;
 // when that count reaches zero the release hook of the object (vtable slot 1)
 // runs, and afterwards the slot itself is cleared.
-typedef long(__stdcall* FNV_INTERLOCKED_DECREMENT)(volatile long*);
+typedef long(__stdcall* FNV_INTERLOCKED_DECREMENT)(long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile* p);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* p);
 struct RefObj_a62
@@ -263,7 +260,7 @@ struct NiRefObjectStub
 {
     virtual ~NiRefObjectStub();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&m_uiRefCount) == 0)

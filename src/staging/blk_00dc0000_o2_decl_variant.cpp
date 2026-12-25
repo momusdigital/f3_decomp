@@ -1,10 +1,9 @@
 #include "f3_common.h"
-// src/staging/blk_00dc0000_o2_decl_variant.cpp - declaration variant unit created 2026-10-27 by decl_variants.py for paused function 0x00dcc820: the skeleton of src/staging/blk_00dc0000_o2.cpp
+// src/staging/blk_00dc0000_o2_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // with declarations corrected to what the original code does (unit: static __declspec(noinline) unsigned short readInteger64(unsi -> static __declspec(noinline) __int64 readInteger64(unsigned ch). Move the function to its real unit once
 // that unit declares it this way.
 
-// src/staging/blk_00dc0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00dc0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 template <class K, class V, class O> class HashEntryTable
 {
@@ -147,7 +146,7 @@ struct IniTokenStream
 };
 extern "C" void ReadIniLine(void);
 // pdb: readInteger64 | hkIStream.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
-static __declspec(noinline) unsigned short readInteger64(IniTokenStream* stream, unsigned char* negative)
+static unsigned short readInteger64(IniTokenStream* stream, unsigned char* negative)
 {
     *negative = 0;
     ReadIniLine();
@@ -185,7 +184,7 @@ struct S_00dcc8a0_Handle
 {
     S_00dcc8a0_Reader* reader;
 };
-static __declspec(noinline) FNVInt64 S_00dcc8a0_ParseInt(S_00dcc8a0_Handle h, unsigned char* neg)
+static FNVInt64 S_00dcc8a0_ParseInt(S_00dcc8a0_Handle h, unsigned char* neg)
 {
     *neg = 0;
     S_00dcc8a0_Reader* reader = h.reader;
@@ -229,7 +228,7 @@ struct S_00dcc600_Inner
 {
     int __thiscall ReadChar();
 };
-static __declspec(noinline) int S_00dcc600_Reset(S_00dcc600_Inner* stream)
+static int S_00dcc600_Reset(S_00dcc600_Inner* stream)
 {
     int count = 0;
     int c = stream->ReadChar();
@@ -325,7 +324,7 @@ struct S_00dcc7e0_Stream
 };
 extern "C" void ReadIniLine(void);
 // pdb: readInteger64 | hkIStream.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
-static __declspec(noinline) int readInteger64(S_00dcc7e0_Stream* stream, unsigned char* negative)
+static int readInteger64(S_00dcc7e0_Stream* stream, unsigned char* negative)
 {
     *negative = 0;
     ReadIniLine();
@@ -341,7 +340,7 @@ struct S_dcc860_Handle
 {
     S_dcc860_Reader* reader;
 };
-static __declspec(noinline) FNVInt64 S_dcc860_ParseInt(S_dcc860_Handle h, unsigned char* neg)
+static FNVInt64 S_dcc860_ParseInt(S_dcc860_Handle h, unsigned char* neg)
 {
     *neg = 0;
     S_dcc860_Reader* reader = h.reader;

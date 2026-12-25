@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/hkpsimulationisland.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/hkpsimulationisland.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/hkpsimulationisland.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/hkpsimulationisland.cpp)
 
 struct S_00d070c0_Inner
 {
@@ -241,7 +240,7 @@ struct S_00d071b0
     void RemoveItem(S_00d071b0_Item* pItem);
 };
 // Removes pItem from the item array, clears its unkCC and sets m_usIndex to 0xffff, then updates m_ucFlags.
-// @f3 0x0098adc0 (community match, verified in this file)
+// @f3 0x0098adc0
 struct S_00d071b0_ItemB
 {
     int unk00;
@@ -756,7 +755,7 @@ void __cdecl ResizeAudioStream(void* alloc, void* list, unsigned int n);
 
 }  // namespace fnv_00d07420
 
-// @f3 0x0098b230 (community match, verified in this file)
+// @f3 0x0098b230
 extern unsigned long DAT_010f3170;
 namespace f3m_0098b230 {
 // 0x0098b230: simulation island, "is fully connected" test over a union-find.

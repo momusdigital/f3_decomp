@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/resource/hkobjectresource.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/resource/hkobjectresource.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/resource/hkobjectresource.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/resource/hkobjectresource.cpp)
 
 struct hkReferencedObject
 {
@@ -62,7 +61,7 @@ int __cdecl FUN_00e04e50()
 }
 
 extern "C" void* DAT_010ea4dc[];
-// @f3 0x006d5980 (community match, verified in this file)
+// @f3 0x006d5980
 namespace f3m_006d5980 {
 struct Heap {
     void FUN_0086ba60(void*);

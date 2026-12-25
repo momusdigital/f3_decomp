@@ -1,8 +1,7 @@
 // staging/blk_00a60000_od.cpp: free functions (4 functions)
 #include "f3_common.h"
 #include "fnv_asm_helpers.h"
-// src/staging/blk_00a60000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00a60000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -98,7 +97,7 @@ extern int DAT_011f4a50;
 extern int DAT_011f4a58;
 
 // Detects the CPU feature level by querying CPUID and stores the result in DAT_011f4a50, setting DAT_011f4a54 to 1 on entry.
-// @f3 0x0083e8b0 (community match, verified in this file)
+// @f3 0x0083e8b0
 // 0x0083e8b0: CPU detection. Each cpuid query runs under its own structured handler; a fault leaves the
 // level at 0. Levels: 1 plain, 2 MMX, 3 CMOV, 4 MMX + CMOV, 5 with SSE, 6 extended (3DNow!-class) CPU.
 // pdb: NiProcessorSpecificCode::IdentifyProcessor | NiProcessor.obj | tesv_win, hash, low

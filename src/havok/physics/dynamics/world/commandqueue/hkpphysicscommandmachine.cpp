@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/commandqueue/hkpphysicscommandmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/commandqueue/hkpphysicscommandmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/commandqueue/hkpphysicscommandmachine.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/commandqueue/hkpphysicscommandmachine.cpp)
 
 struct CommandFlags
 {
@@ -56,7 +55,7 @@ void FUN_00df25f0(int aiContext, CommandRecord* apRecords, int c)
     CommandRecord* pEnd = (CommandRecord*)((char*)apRecords + c);
     if (apRecords < pEnd)
     {
-        int ctx = *(volatile int*)&aiContext;
+        int ctx = *(int*)&aiContext;
         do
         {
             switch (apRecords->tag)

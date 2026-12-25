@@ -141,7 +141,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 struct NiObject
 {
-    volatile long m_iObjectReferenceCount;
+    long m_iObjectReferenceCount;
     virtual void _f0();
     virtual void _f1();
 };
@@ -306,7 +306,7 @@ extern RegistrationManager* DAT_011f4748;
 struct RefCounted
 {
     void** vtable;
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&m_uiRefCount) == 0)
@@ -797,7 +797,7 @@ struct TextureRef
 {
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
 };
 struct Matrix33
 {
@@ -968,7 +968,7 @@ struct TextureEffectViewer : DynamicEffectViewer
     PlaneViewer modelPlane;
     void AppendToStrings(StrArr& strings);
 };
-// @f3 0x0085f1d0 (community match, verified in this file)
+// @f3 0x0085f1d0
 // pdb: NiTextureEffect::GetViewerStrings | NiTextureEffect.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
 void TextureEffectViewer::AppendToStrings(StrArr& strings)

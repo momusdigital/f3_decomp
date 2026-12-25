@@ -1,9 +1,7 @@
 #include "f3_common.h"
-// src/fallout_shared/speedtree/bstreenode_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/speedtree/bstreenode.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/speedtree/bstreenode_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/speedtree/bstreenode.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/fallout_shared/speedtree/bstreenode.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreenode.cpp)
 struct NiRTTI;
 struct NiRTTI
 {
@@ -90,7 +88,7 @@ bool S_00c8c390::FUN_00c8c390(NiStream* arStream)
 struct S_00c8c810_A
 {
     int _0;
-    volatile long _ref;
+    long _ref;
 };
 struct S_00c8c810_B
 {
@@ -111,7 +109,7 @@ struct H_00c8c810
     void __thiscall FUN_00c8c810(bool);
 };
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(long volatile*);
-// @f3 0x008fdf30 (community match, verified in this file)
+// @f3 0x008fdf30
 extern "C" __declspec(dllimport) long __stdcall FUN_00d9b068(long*);
 extern "C" __declspec(dllimport) long __stdcall FUN_00d9b064(long*);
 typedef void (__thiscall* Release8f)(S_00c8c810_A*);
@@ -435,7 +433,7 @@ struct C8C330Owner
     void FUN_00c8c330(C8C330Node* pkNode);
 };
 
-// @f3 0x008fde90 (community match, verified in this file)
+// @f3 0x008fde90
 // pdb: bhkTransformShape::LinkObject | bhkTransformShape.obj | fnv360_0822_retail, objrun, medium
 // pdb params: arStream
 void C8C330Owner::FUN_00c8c330(C8C330Node* pkNode)
@@ -759,7 +757,7 @@ struct S_00cb79d0
     S_00cb79d0_C* FUN_00cb79d0(int arg);
 };
 
-// @f3 0x008fcba0 (community match, verified in this file)
+// @f3 0x008fcba0
 extern "C" void (__stdcall* _fnv_EnterCriticalSection)(void*);
 extern "C" void (__stdcall* _fnv_LeaveCriticalSection)(void*);
 extern int DAT_010f3194;
@@ -1182,7 +1180,7 @@ struct FUN_00caaea0_shell
     void bhkShape_CopyMembers(void* context, SourceObject* source);
     void FUN_00caaea0(void* context, SourceObject* source);
 };
-// @f3 0x0091d1c0 (community match, verified in this file)
+// @f3 0x0091d1c0
 struct CapsuleVector4 {float x,y,z,w; void Mul(float s){x*=s;y*=s;z*=s;w*=s;} };
 struct CapsuleGeometry {float unknown00;float radius;float unknown08,unknown0c;CapsuleVector4 vertexA,vertexB;};
 
@@ -1738,17 +1736,16 @@ struct Owner
     void FUN_00cab0e0(int a, int b, float c);
 };
 
-// @f3 0x0091d450 (community match, verified in this file)
-extern "C" void _ReadWriteBarrier();
+// @f3 0x0091d450
 struct Heap524 {void* FUN_008f6d30(unsigned int,int);};
 namespace Globals524 {extern unsigned long DAT_010f3170;extern Heap524* (__stdcall* const DAT_00d9b080)(unsigned long);}
 void __cdecl FUN_00951b90(void*);
 struct Allocation524 {
-    void* table;volatile short size;short references;
+    void* table;short size;short references;
     FUN_00d22590* FUN_009a2610(int,int,float);
     static void operator delete(void* pointer){FUN_00951b90(pointer);}
 };
-struct Pending524 {Allocation524* pointer;__forceinline Pending524(Allocation524* value):pointer(value){_ReadWriteBarrier();}__forceinline ~Pending524(){if(pointer)delete pointer;}};
+struct Pending524 {Allocation524* pointer;__forceinline Pending524(Allocation524* value):pointer(value){}__forceinline ~Pending524(){if(pointer)delete pointer;}};
 struct Ref524 {virtual void Destroy(int);short size,references;};
 // pdb: bhkCapsuleShape::Init | bhkCapsuleShape.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arTop, arBottom, afRad
@@ -2228,7 +2225,7 @@ struct FUN_00cb7790_class
     void __thiscall FUN_00cb7790();
 };
 
-// @f3 0x00929e00 (community match, verified in this file)
+// @f3 0x00929e00
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* apDest, long aExchange, long aComperand);
 
 struct NodeStub
@@ -2411,7 +2408,7 @@ struct Pass
 void FUN_00cf0930(int* a, int b, int* c);
 void FUN_00cf0f40(Pass* pass, int* b);
 
-// @f3 0x0092a140 (community match, verified in this file)
+// @f3 0x0092a140
 // pdb: bhkMultiSphereShape::LoadBinary | bhkMultiSphereShape.obj | fnv360_0822_retail, caller_sim, low, conflict (skyrim: bhkListShape::RegisterStreamables)
 // pdb params: arStream
 void Shader::FUN_00cb7b20(Pass* pass)
@@ -3207,7 +3204,7 @@ struct FUN_00cb8010_cls
     void __thiscall FUN_00cb8010(A1Owner* a1);
 };
 
-// @f3 0x0092a3e0 (community match, verified in this file)
+// @f3 0x0092a3e0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 struct FUN_008f74e0_cls
@@ -3387,7 +3384,7 @@ inline bool Walk(CObj* o, int v, bool r)
     }
     return r;
 }
-// @f3 0x008fdfb0 (community match, verified in this file)
+// @f3 0x008fdfb0
 bool __stdcall FUN_008f7650(void* value);
 
 struct FUN_00c8c3d0_Target
@@ -3480,7 +3477,7 @@ extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
 // pdb params: arTrans
 void __cdecl FUN_00c8c020(unsigned int* apData)
 {
-    *(volatile unsigned int*)&apData[0] = _byteswap_ulong(*(volatile unsigned int*)&apData[0]);
+    *(volatile unsigned int*)&apData[0] = _byteswap_ulong(*(unsigned int*)&apData[0]);
     *(volatile unsigned int*)&apData[1] = _byteswap_ulong(*(volatile unsigned int*)&apData[1]);
     *(volatile unsigned int*)&apData[2] = _byteswap_ulong(*(volatile unsigned int*)&apData[2]);
     *(volatile unsigned int*)&apData[3] = _byteswap_ulong(*(volatile unsigned int*)&apData[3]);
@@ -3491,7 +3488,7 @@ void __cdecl FUN_00c8c020(unsigned int* apData)
     *(volatile unsigned int*)&apData[8] = _byteswap_ulong(*(volatile unsigned int*)&apData[8]);
     *(volatile unsigned int*)&apData[9] = _byteswap_ulong(*(volatile unsigned int*)&apData[9]);
     *(volatile unsigned int*)&apData[10] = _byteswap_ulong(*(volatile unsigned int*)&apData[10]);
-    *(volatile unsigned int*)&apData[11] = _byteswap_ulong(*(volatile unsigned int*)&apData[11]);
+    *(unsigned int*)&apData[11] = _byteswap_ulong(*(volatile unsigned int*)&apData[11]);
 }
 
 struct FUN_00c8c1e0_arg
@@ -4002,7 +3999,7 @@ inline void* C8C260GetTarget(C8C260Shader* p)
     return (p && p->m_link && p->m_link->m_inner) ? p->m_link->m_inner->m_target : 0;
 }
 
-// @f3 0x008fddc0 (community match, verified in this file)
+// @f3 0x008fddc0
 struct FUN_00c84d50_cls
 {
     void bhkShape_SaveBinary(void* p);
@@ -4141,9 +4138,9 @@ struct RenderResult
     unsigned int unused52;
     unsigned int unused56;
     unsigned int unused60;
-    volatile float colour40;
+    float colour40;
     float colour44;
-    volatile float colour48;
+    float colour48;
     float colour4C;
 };
 }  // namespace fnv_00c8c130

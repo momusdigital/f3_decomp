@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/internal/collide/mopp/machine/hkpmoppspherevirtualmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppspherevirtualmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/mopp/machine/hkpmoppspherevirtualmachine.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppspherevirtualmachine.cpp)
 
 #include "fnv_asm_helpers.h"   // project x87 helpers (fnv_SinCos, fnv_FloatToInt), as in the other mopp machine units
 extern "C" void __debugbreak();
@@ -35,7 +34,7 @@ __forceinline void reportCorruption() {
     stream.FUN_00cc00e0();
 }
 struct MoppMachine { HitArray* hits; int unk04,unk08,unk0c; int axis[3]; int radius; void FUN_00e64870(MoppState*, const unsigned char*); };
-// @f3 0x00a9adf0 (community match, verified in this file)
+// @f3 0x00a9adf0
 bool __cdecl FUN_00a284b0(int);
 void __cdecl FUN_00901f10(HitArray*,int);
 __forceinline void reportBadCommand() {

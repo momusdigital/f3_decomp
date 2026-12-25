@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/1n/hkpagent1nmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/machine/1n/hkpagent1nmachine.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/machine/1n/hkpagent1nmachine.cpp)
 
 void ProcessEntryPair();
 void hkAgent1nMachine_VisitAllAgents(int, int, void*);
@@ -1746,7 +1745,7 @@ struct S_00da40e0_Input
     S_00da40e0_ConstraintOwner* m_pConstraintOwner;
 };
 
-// @f3 0x00a2b440 (community match, verified in this file)
+// @f3 0x00a2b440
 struct S_00da40e0_CollisionInputF3
 {
     S_00da40e0_Dispatcher* m_pCollisionDispatcher;
@@ -1807,7 +1806,7 @@ struct ShapeCollectionFilter1n
                                                unsigned int keyB) const = 0;
 };
 
-// @f3 0x00a2b310 (community match, verified in this file)
+// @f3 0x00a2b310
 struct S_00da40e0_CollisionInputFields
 {
     S_00da40e0_Dispatcher* m_pCollisionDispatcher;
@@ -1919,7 +1918,7 @@ struct CollisionAgentContext
 };
 
 // Walks the agent sectors, calling each entry's dispatcher function; for types 4, 5, 12 and 13 it first sets m_fFloatValue and zeroes the separating normal.
-// @f3 0x00a2a2d0 (community match, verified in this file)
+// @f3 0x00a2a2d0
 extern const float DAT_00db38b8;
 
 
@@ -1981,7 +1980,7 @@ struct Da35Stream
 };
 
 // Iterates through Da35Stream chunks, dispatching commands via function pointers and updating float fields based on fa and fb.
-// @f3 0x00a2a3a0 (community match, verified in this file)
+// @f3 0x00a2a3a0
 // pdb: hkAgent1nMachine_WarpTime | hkpAgent1nMachine.obj | fnv360_0822_retail, call_seq + bridge(call_seq|call_seq) + skyrim(call_seq), high
 void __cdecl hkAgent1nMachine_WarpTime(Da35Stream*** container, float fa, float fb, void** holder)
 {
@@ -2116,7 +2115,7 @@ __forceinline BlockPoolHeap& fullHeap()
 }
 
 // Iterates over all agent entries in the block pool, dispatches their destroy functions, then releases the blocks and resets the array.
-// @f3 0x00a2b5b0 (community match, verified in this file)
+// @f3 0x00a2b5b0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 
@@ -2268,7 +2267,7 @@ __forceinline static void streamCopy(void* dst, const void* src, int count)
 }
 typedef unsigned char*(__cdecl* StreamTransform)(void*, unsigned char*, unsigned char*);
 // Walks records in the BlockPoolArray blocks, copies them into new 512-byte blocks, applies the callback to some record types, and replaces the array contents.
-// @f3 0x00a2afc0 (community match, verified in this file)
+// @f3 0x00a2afc0
 extern "C" void* (__stdcall* DAT_00fdf044)(unsigned long);
 
 struct ThreadStreamMemory : hkThreadMemoryF3
@@ -2426,11 +2425,11 @@ struct __declspec(align(16)) TOIBody
 };
 
 // Computes dot products from the two bodies' position difference and directions, then returns 0, 1 or 2 from threshold comparisons.
-// @f3 0x00a2a620 (community match, verified in this file)
+// @f3 0x00a2a620
 extern double DAT_00db38a8, DAT_00e7d368, DAT_00dc1238, DAT_00dc0ac8, DAT_00dd8ac8;
 struct __declspec(align(16)) TOIVec { float x, y, z, w; };
 // pdb: contactPointIsValid | hkpAgent1nMachine.obj | tesv_win, objrun_open, low
-static __declspec(noinline) int FUN_00da37d0(const TOIBody* b, const TOIBody* a, float tolerance, const float* speed, float bias)
+static int FUN_00da37d0(const TOIBody* b, const TOIBody* a, float tolerance, const float* speed, float bias)
 {
     const float* bp = b->m_pos.m128_f32;
     const float* ap = a->m_pos.m128_f32;
@@ -2470,11 +2469,11 @@ void ForceEmit_da37d0_9f2()
     s_toiOut_9f2 = FUN_00da37d0((const TOIBody*)s_toiA_9f2, (const TOIBody*)s_toiB_9f2, s_toiF_9f2, (const float*)s_toiP_9f2, s_toiF_9f2);
 }
 
-volatile int g_toiA;
-volatile int g_toiB;
-volatile float g_toiF;
-volatile int g_toiP;
-volatile int g_toiOut;
+int g_toiA;
+int g_toiB;
+float g_toiF;
+int g_toiP;
+int g_toiOut;
 void CallTarget_da37d0()
 {
     g_toiOut = FUN_00da37d0((const TOIBody*)g_toiB, (const TOIBody*)g_toiA, g_toiF, (const float*)g_toiP, g_toiF);

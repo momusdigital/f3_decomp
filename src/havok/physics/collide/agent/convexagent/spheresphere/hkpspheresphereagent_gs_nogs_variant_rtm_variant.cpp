@@ -1,5 +1,4 @@
-// src/havok/physics/collide/agent/convexagent/spheresphere/hkpspheresphereagent_gs_nogs_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/collide/agent/convexagent/spheresphere/hkpspheresphereagent_gs_nogs_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/collide/agent/convexagent/spheresphere/hkpspheresphereagent_gs_nogs_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
 
@@ -119,7 +118,7 @@ extern "C" double __cdecl sqrt(double);
 // contact id in the object
 // ---------------------------------------------------------------------------
 
-// @f3 0x009c9910 (community match, verified in this file)
+// @f3 0x009c9910
 #include <windows.h>
 #include <math.h>
 struct Vec_9c9910 { __declspec(align(16)) float x; float y,z,w;

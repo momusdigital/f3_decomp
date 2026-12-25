@@ -44,7 +44,7 @@ struct S5a
 {
     S5a* ValidateScriptNameTables();
 };
-// @f3 0x00519ab0 (community match, verified in this file)
+// @f3 0x00519ab0
 extern int FUN_00f5a440;
 extern int FUN_00f54b58;
 extern "C" void __cdecl FUN_00c24b70(const char*);

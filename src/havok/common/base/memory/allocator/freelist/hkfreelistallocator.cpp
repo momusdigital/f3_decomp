@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/memory/allocator/freelist/hkfreelistallocator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/freelist/hkfreelistallocator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/memory/allocator/freelist/hkfreelistallocator.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/freelist/hkfreelistallocator.cpp)
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -30,7 +29,7 @@ struct FUN_00d5f850_cls
 };
 
 // Zeroes a six-int buffer, fills it via v28, then stores the second element into unk20.
-// @f3 0x0049e910 (community match, verified in this file)
+// @f3 0x0049e910
 #include <stdlib.h>
 #include <string.h>
 

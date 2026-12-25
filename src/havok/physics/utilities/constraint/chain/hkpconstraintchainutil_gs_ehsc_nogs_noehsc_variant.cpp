@@ -1,10 +1,7 @@
-// src/havok/physics/utilities/constraint/chain/hkpconstraintchainutil_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/utilities/constraint/chain/hkpconstraintchainutil.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/utilities/constraint/chain/hkpconstraintchainutil_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/havok/physics/utilities/constraint/chain/hkpconstraintchainutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/constraint/chain/hkpconstraintchainutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/constraint/chain/hkpconstraintchainutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/constraint/chain/hkpconstraintchainutil.cpp)
 struct CallTarget_00e5c370
 {
     int InsertAndDelete(int, int, int, int, int);
@@ -446,7 +443,7 @@ inline void V4::FUN_00c74b70(const V4* left, const V4* right)
     reinterpret_cast<__m128&>(*this) = _mm_shuffle_ps(imag, high, 0xc4);
 }
 
-// @f3 0x00a910d0 (community match, verified in this file)
+// @f3 0x00a910d0
 extern const char str_00e88ca0[],str_00e88c10[],str_00e88bd8[],str_00e88c70[];
 extern Reporter* DAT_010f3364;
 typedef void* (__stdcall *TLSF3)(unsigned long);
@@ -465,7 +462,7 @@ public:
  __forceinline ScalarV4() {}
  __forceinline ScalarV4(const ScalarV4& o) { x=o.x; y=o.y; z=o.z; w=o.w; }
  __forceinline void operator=(const ScalarV4& o) { x=o.x; y=o.y; z=o.z; w=o.w; }
- __declspec(noinline) void __thiscall FUN_008db720(const ScalarV4*,const ScalarV4*);
+ void __thiscall FUN_008db720(const ScalarV4*,const ScalarV4*);
 };
 struct ScalarNode : RefObject {
 int unk008;
@@ -569,7 +566,7 @@ __forceinline void RefObject::FUN_00c905b0() const {
  RefObject* self=const_cast<RefObject*>(this);
  if(self->sizeFlags) { --reinterpret_cast<short&>(self->refs); if(!self->refs) delete self; }
 }
-__declspec(noinline) void ScalarV4::FUN_008db720(const ScalarV4* a,const ScalarV4* b) {
+void ScalarV4::FUN_008db720(const ScalarV4* a,const ScalarV4* b) {
  float crossY=a->x*b->z-b->x*a->z;
  float crossZ=a->y*b->x-b->y*a->x;
  x=b->y*a->z-a->y*b->z;
@@ -1042,7 +1039,7 @@ struct S5ba30_EntityInfo
 };
 }
 
-// @f3 0x00a91730 (community match, verified in this file)
+// @f3 0x00a91730
 // Exact match under the supplied /MT /O2 /GS- /EHs-c- /Gy flags.
 extern const char str_00e88cdc[];
 template <typename K, typename V> struct OldPointerMap

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpcontactpointviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpcontactpointviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpcontactpointviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpcontactpointviewer.cpp)
 
 struct hkBaseObject
 {
@@ -278,7 +277,7 @@ extern "C" __m128 _mm_shuffle_ps(__m128, __m128, int);
 extern "C" __m128 _mm_add_ss(__m128, __m128);
 extern "C" float _mm_cvtss_f32(__m128);
 extern "C" void _mm_store_ps(float*, __m128);
-static __declspec(noinline) void FUN_00de2aa0(Target* context, Contact67* volatile contact, const Vec67* normal,
+static void FUN_00de2aa0(Target* context, Contact67* volatile contact, const Vec67* normal,
                                               int color, void* body, int tag)
 {
     __m128 n = _mm_load_ps(&normal->x);
@@ -510,7 +509,7 @@ void Node::FUN_00de2da0(Cont* apCont)
 
     union
     {
-        volatile unsigned ticks;
+        unsigned ticks;
         char* f;
     };
     float* value;
@@ -523,7 +522,6 @@ void Node::FUN_00de2da0(Cont* apCont)
         {
 
             eb->name = "TthkpContactPointViewer::drawAllContactPointsInIsland";
-            _ReadWriteBarrier();
 
             ticks = (unsigned int)__rdtsc();
             eb->tsc = ticks;
@@ -543,17 +541,14 @@ void Node::FUN_00de2da0(Cont* apCont)
                     char* pEntry = apCont->unk5c[cnt];
 
                     cnt += 1;
-                    _ReadWriteBarrier();
 
                     if (cnt == apCont->unk60)
                     {
                         f = pEntry + apCont->unk58;
-                        _ReadWriteBarrier();
                     }
                     else
                     {
                         f = pEntry + 0x200;
-                        _ReadWriteBarrier();
                     }
 
                     for (; pEntry < f; pEntry += ((Rec*)pEntry)->size)
@@ -635,9 +630,8 @@ void Node::FUN_00de2da0(Cont* apCont)
         {
 
             ea->name = "Et";
-            _ReadWriteBarrier();
 
-            volatile unsigned int ticks2 = (unsigned int)__rdtsc();
+            unsigned int ticks2 = (unsigned int)__rdtsc();
             ea->tsc = ticks2;
 
             pl->cur = ea + 1;

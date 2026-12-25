@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/system/io/writer/array/hkarraystreamwriter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/writer/array/hkarraystreamwriter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/system/io/writer/array/hkarraystreamwriter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/writer/array/hkarraystreamwriter.cpp)
 
 #include "havok/hkArrayStreamWriter.h"
 
@@ -366,7 +365,7 @@ class hkArrayStreamWriterD46B
 };
 
 // Seeks m_offset to iRelOffset relative to eWhence, growing m_aiIndexedValues if needed, and returns 1 on negative offset.
-// @f3 0x00943d00 (community match, verified in this file)
+// @f3 0x00943d00
 void __cdecl FUN_00901e90(hkArrayD46B* array, int capacity, int elementSize);
 
 __forceinline void GrowSeekArray(hkArrayD46B* array, int newSize, const char& fill)
@@ -482,7 +481,7 @@ struct hkArrayStreamWriter_d469
 };
 
 // Copies size bytes from mem into the indexed values array at m_offset, growing the array if needed, then advances m_offset and returns size.
-// @f3 0x00943c70 (community match, verified in this file)
+// @f3 0x00943c70
 struct Array451;
 namespace Helpers451 {
 void __cdecl FUN_00901e90(Array451* array, int capacity, int stride);

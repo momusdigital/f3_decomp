@@ -1,11 +1,10 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/atom/hkpconstraintatom.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/atom/hkpconstraintatom.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/atom/hkpconstraintatom.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/atom/hkpconstraintatom.cpp)
 
 #include "havok/hkpConstraintAtom.h"
 
 // Walks a linked list from self while the node's first ushort is at least 0x17, OR-ing each node's FUN_00d22090(a, b) result and returning it.
-// @f3 0x009a1f20 (community match, verified in this file)
+// @f3 0x009a1f20
 struct ConstraintNode {
     unsigned short type, unk02;
     unsigned int unk04, unk08, unk0c, unk10;
@@ -40,7 +39,7 @@ struct FUN_00d21de0_cls
     FUN_00d21de0_cls* __thiscall FUN_00d21de0(int a);
 };
 
-// @f3 0x009a1c00 (community match, verified in this file)
+// @f3 0x009a1c00
 // pdb: hkpSimpleContactConstraintAtom::hkpSimpleContactConstraintAtom | hkpConstraintAtom.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: f
 FUN_00d21de0_cls* FUN_00d21de0_cls::FUN_00d21de0(int) {

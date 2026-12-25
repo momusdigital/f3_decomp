@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00833470 (community match, verified in this file)
+// @f3 0x00833470
 struct NiNode;
 struct NiStream { char pad[0xd8]; unsigned m_uiNifVersion; unsigned FUN_0082a2b0(); void* FUN_0082a280(); };
 struct NiAVObject { void FUN_00827480(NiStream&); };

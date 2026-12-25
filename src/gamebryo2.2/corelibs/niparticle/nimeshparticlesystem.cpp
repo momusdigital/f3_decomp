@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nimeshparticlesystem.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nimeshparticlesystem.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nimeshparticlesystem.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nimeshparticlesystem.cpp)
 
 struct BSFadeNode
 {
@@ -783,7 +782,7 @@ void FUN_00c21c60_cls::NiMeshParticleSystem_UpdateWorldBound()
     FUN_00c21c60_y* y = m_b8->m_7c;
     FUN_00c21c60_src* pSource = y->m_20 != 0 ? y->m_20 : &DAT_011f4288;
     unsigned int a = pSource->m_00;
-    volatile float fValue = pSource->m_0c;
+    float fValue = pSource->m_0c;
     FUN_00c21c60_src* pOutput = m_20;
     pOutput->m_00 = a;
     pOutput->m_04 = pSource->m_04;

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/scenedata/mesh/hkxvertexdescription.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/scenedata/mesh/hkxvertexdescription.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/scenedata/mesh/hkxvertexdescription.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/scenedata/mesh/hkxvertexdescription.cpp)
 
 #include "havok/hkxVertexDescription.h"
 
@@ -28,14 +27,14 @@ class hkListE3DE
 };
 
 // Compares two lists: returns false if their counts differ or any corresponding entry differs, otherwise true.
-// @f3 0x00421880 (community match, verified in this file)
+// @f3 0x00421880
 struct ListTagSub21880
 {
     void* vtbl;
     void** m_data;
     unsigned int m_size;
 
-    __declspec(noinline) bool FUN_004216e0(const ListTagSub21880* o) const
+    bool FUN_004216e0(const ListTagSub21880* o) const
     {
         if (o->m_size != m_size) return false;
         for (unsigned int i = 0; i < m_size; ++i) {

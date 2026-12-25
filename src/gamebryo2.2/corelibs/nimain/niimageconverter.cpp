@@ -44,7 +44,7 @@ inline void Rel(NiRefObject2* o)
         o->DeleteThis();
 }
 // Allocates a NiImageConverter2, releases the previous global converter, stores the new one in DAT_011f4a7c and increments its reference count.
-// @f3 0x008410a0 (community match, verified in this file)
+// @f3 0x008410a0
 struct RefCounted;
 extern RefCounted* DAT_012003f4;
 // pdb: NiImageConverter::_SDMInit | NiImageConverter.obj | fnv360_0822_retail, call_gap, high
@@ -233,7 +233,7 @@ struct RefObj
     }
 };
 // Replaces the global image converter pointer, releasing the previous reference and incrementing the new one's reference count.
-// @f3 0x00434540 (community match, verified in this file)
+// @f3 0x00434540
 void AssignImageConverter(NiImageConverter* conv)
 {
     RefObj* p = (RefObj*)conv;

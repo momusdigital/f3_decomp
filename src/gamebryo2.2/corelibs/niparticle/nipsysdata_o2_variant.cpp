@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nipsysdata_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/gamebryo2.2/corelibs/niparticle/nipsysdata.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/gamebryo2.2/corelibs/niparticle/nipsysdata_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "nipsysdata_types_NiPSysData.h"
 #include "nipsysdata_types_NiStream.h"
@@ -363,8 +362,8 @@ void NiPSysDataWriter::NiPSysData_SaveBinary(NiStream& stream)
 // pointer (the extern data object DAT_010be45c) at +0 and stores 0.0f in the
 // float member at +0x10, finally returning the object itself.
 //
-// The volatile qualifiers only pin the order of the four member stores
-// (int +8, vtable, int +0xc, float +0x10); they do not change the semantics.
+// The volatile qualifiers only pin the order of the last two member stores
+// (int +0xc, float +0x10); they do not change the semantics.
 
 extern int DAT_010be45c;
 
@@ -372,7 +371,7 @@ struct FUN_00c25850_cls
 {
     void* m_pVTable;
     int m_iValue04;
-    volatile int m_iValue08;
+    int m_iValue08;
     volatile int m_iValue0c;
     volatile float m_fValue10;
 
@@ -452,7 +451,7 @@ struct Source08
     void FUN_00a97420(StrArr*);
     void FUN_00c255b0(StrArr*);
 };
-// @f3 0x00ac5000 (community match, verified in this file)
+// @f3 0x00ac5000
 extern const char* const g_012685ec_arg1;
 
 // pdb: NiPSysData::GetViewerStrings | NiPSysData.obj | fnv360_0822_retail, ustr, medium
@@ -778,7 +777,7 @@ PSysDataClone* PSysDataCloneSrc::NiPSysData_CreateClone(void* kCloning)
     return pkClone;
 }
 
-// @f3 0x00ac4900 (community match, verified in this file)
+// @f3 0x00ac4900
 namespace f3m_00ac4900 {
 namespace fn_00ac4900 {
 struct PSysData : NiPSysData { unsigned short FUN_00ac4900(); };

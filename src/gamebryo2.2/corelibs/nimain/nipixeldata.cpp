@@ -589,7 +589,7 @@ struct FUN_00a7c820_shell : NiPixelData
     void AppendPixelDataDebugStrings(StrArr* pkStrings);
 };
 // Appends the base debug strings plus Width, Height, mipmap level, face count, total and per-face byte sizes to pkStrings.
-// @f3 0x00847030 (community match, verified in this file)
+// @f3 0x00847030
 // pdb: NiPixelData::GetViewerStrings | NiPixelData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void FUN_00a7c820_shell::AppendPixelDataDebugStrings(StrArr* pkStrings)
@@ -768,7 +768,7 @@ class NiPixelDataEq : public NiPixelData
 };
 
 // Compares pixel format, palette, mipmap dimensions, face count, and pixel data of two NiPixelData objects, returning true only if all match.
-// @f3 0x008466c0 (community match, verified in this file)
+// @f3 0x008466c0
 #include <string.h>
 struct PixelBaseCmp { bool FUN_008258d0(NiObject*); };
 struct PaletteEqCall {

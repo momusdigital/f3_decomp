@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nipsysmeshupdatemodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysmeshupdatemodifier.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nipsysmeshupdatemodifier.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysmeshupdatemodifier.cpp)
 
 class CloningProcess;
 class NiPSysModifier
@@ -178,7 +177,7 @@ struct NiRefObject
 {
     virtual void v00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
 };
 struct NiPointer
 {
@@ -297,7 +296,7 @@ struct MeshObject
 {
     virtual void OnBeginDestroy();
     virtual void Destroy();
-    volatile long refCount;
+    long refCount;
     CloneHandle __thiscall PopBack() throw();
 };
 struct CloneHandle
@@ -547,7 +546,7 @@ class MyRefObject
   public:
     virtual ~MyRefObject() throw();
     __declspec(nothrow) virtual void DeleteThis() throw();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() throw()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -1079,7 +1078,7 @@ struct MeshPSysData
 };
 
 // For each active vertex, copies position and scale to its mesh, optionally sets rotation, then calls UpdateDownwardPass.
-// @f3 0x00ac0240 (community match, verified in this file)
+// @f3 0x00ac0240
 // pdb: NiPSysMeshUpdateModifier::Update | NiPSysMeshUpdateModifier.obj | fnv360_0721_beta, objrun + bridge(vtable|objopen_prop) + skyrim(caller_sim), high
 void __stdcall NiPSysMeshUpdateModifier_Update(float fTime, MeshPSysData* pkData)
 {
@@ -1161,7 +1160,7 @@ class Mesh_c21
     virtual void v28();
     virtual void v29();
     virtual void SetTarget(void* pkTarget);
-    volatile long m_lRefCount;
+    long m_lRefCount;
     int m_08, m_0c, m_10, m_14, m_18, m_1c, m_20, m_24, m_28, m_2c;
     unsigned int m_uiValue1;
 };

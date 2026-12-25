@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/storageextendedmesh/hkpstorageextendedmeshshape.cpp)
 
 #include "havok/hkpStorageExtendedMeshShape.h"
 
@@ -248,7 +247,7 @@ class FUN_00d4a180 : public FUN_00d56f10
     FUN_00d4a180(hkFinishLoadedObjectFlagD4A1 flag) throw();
 };
 
-// @f3 0x009d5090 (community match, verified in this file)
+// @f3 0x009d5090
 struct ArrD4A1F3
 {
     void* m_data;
@@ -995,7 +994,6 @@ hkpExtendedMeshShapeShapesSubpartD4AD& hkpExtendedMeshShapeShapesSubpartD4AD::FU
 }  // namespace fnv_00d4ad60
 
 #include <string.h>
-extern "C" void _ReadWriteBarrier();
 
 void __cdecl FUN_00c908c0(void*, void*, int, int);
 void __cdecl ResizeAudioStream(void*, void*, int);
@@ -1120,7 +1118,7 @@ template <typename T> struct hkArr
         }
         constructWithCopy(m_data + m_iElementCount, 1, t);
         if (sizeof(T) == 2)
-            _ReadWriteBarrier();
+            ;
         ++m_iElementCount;
     }
 };
@@ -1322,7 +1320,6 @@ int StorageMeshShape::FUN_00d49dc0(const TrianglesSubpart& partIn)
             if (partIn.m_iVertexStriding == 0)
             {
                 indices.AddBack(*(const hkUint16*)partIn.m_pVertexBase);
-                _ReadWriteBarrier();
                 part.m_pVertexBase = &indices.back();
             }
             else

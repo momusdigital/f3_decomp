@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x008ea270 (community match, verified in this file)
+// @f3 0x008ea270
 namespace f3m_008ea270 {
 struct __declspec(align(16)) Vec { float x,y,z,w; void hkVector4_setRotatedDir(const void*,const void*); };
 struct Proxy { void hkpCharacterProxy_setPosition(const Vec*); };

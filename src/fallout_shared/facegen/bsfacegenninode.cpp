@@ -1450,7 +1450,7 @@ struct FUN_006628c0 : NodeBase6628
 }
 
 // Constructs the node, initializes spAnimationData, copies DAT_011a9448 into block, and assigns the listed fields.
-// @f3 0x006b9260 (community match, verified in this file)
+// @f3 0x006b9260
 #include <string.h>
 // candidate v2 FUN_006b9260 (184B) — new-expression clone
 namespace f3m_006b9260 {

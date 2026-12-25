@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00983070 (community match, verified in this file)
+// @f3 0x00983070
 namespace f3m_00983070 {
 struct Quality { char prefix[0x20]; unsigned short priority; };
 struct Entity { char prefix[0xb8]; Quality* quality; };

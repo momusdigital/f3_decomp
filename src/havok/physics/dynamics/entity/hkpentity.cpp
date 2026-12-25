@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/entity/hkpentity.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/hkpentity.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/entity/hkpentity.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/hkpentity.cpp)
 
 #include "havok/hkpEntity.h"
 
@@ -113,7 +112,7 @@ struct FUN_00c9bfa0_Class
 };
 
 // If m_08 and m_10 are set, calls FUN_00d1a330 with m_08->m_78, a pointer to this, and 1.
-// @f3 0x0090af70 (community match, verified in this file)
+// @f3 0x0090af70
 void __cdecl FUN_0099a2d0(int a1, int* a2, int a3);
 // pdb: hkpEntity::updateCachedAabb | hkpEntity.obj | fnv360_0822_debug, caller_sim, low
 void FUN_00c9bfa0_Class::FUN_00c9bfa0()
@@ -203,7 +202,7 @@ class hkpEntityC9C3
     void FUN_00c9c300();
 };
 
-// @f3 0x0090b1d0 (community match, verified in this file)
+// @f3 0x0090b1d0
 struct WorldF3
 {
     int unk[0x21];
@@ -241,7 +240,7 @@ struct FUN_00c9c390_Class
     int GetEntry(int index);
 };
 // Returns the entry at index from the inline array when index is below m_b0, otherwise from the m_b4 array offset by m_b0.
-// @f3 0x0090b220 (community match, verified in this file)
+// @f3 0x0090b220
 // pdb: hkpEntity::getConstraint | hkpEntity.obj | fnv360_0822_retail, call_gap, high
 // pdb params: i
 int FUN_00c9c390_Class::GetEntry(int index)
@@ -284,7 +283,7 @@ class hkpEntityStats : public hkpEntity
 };
 
 // Reports the entity's constraint, collision, listener and motion data to the statistics collector, skipping flagged arrays unless m_clearDontDeallocate is set.
-// @f3 0x0090b350 (community match, verified in this file)
+// @f3 0x0090b350
 namespace N90b350
 {
 struct SmallArray
@@ -526,7 +525,7 @@ class hkOwnerC9C5
 };
 
 // Finds the first null entry in m_slots and replaces it with p, or appends p if no null entry exists.
-// @f3 0x0090b490 (community match, verified in this file)
+// @f3 0x0090b490
 namespace f3m_0090b490 { void __cdecl FUN_0098a9f0(void* array, int elemSize); }
 // pdb: hkpEntity::addContactListener | hkpEntity.obj | fnv360_0822_retail, call_seq, high
 // pdb params: cl
@@ -921,7 +920,7 @@ struct FUN_00c9bff0_Class
 };
 
 // Writes a 2-bit value extracted from byte 0x26 of m_cc into out, or 0 if m_cc is null.
-// @f3 0x0090b0e0 (community match, verified in this file)
+// @f3 0x0090b0e0
 unsigned char* FUN_00c9bff0_Class::FUN_00c9bff0(unsigned char* out) {
     struct FlagSource {
         unsigned int unk00;
@@ -1010,10 +1009,9 @@ class hkpEntityC9C0
 };
 
 // Frees the current bounding volume storage, then resets it from pkShape's container when the shape flags indicate a container shape.
-// @f3 0x0090b280 (community match, verified in this file)
+// @f3 0x0090b280
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
-extern "C" void _ReadWriteBarrier(void);
 
 struct ShapeInfoC9C0
 {
@@ -1051,7 +1049,6 @@ void hkpEntityC9C0::UpdateBoundingVolume(const hkpWorldC9C0* pkWorld, const hkpS
     if (oldData != 0)
     {
         unsigned long g = DAT_010f3170;
-        _ReadWriteBarrier();
         unsigned int oldCount = *(unsigned short*)(p + 0x50);
         FUN_008f6d90_Holder* alloc = (FUN_008f6d90_Holder*)DAT_00d9b080(g);
         alloc->FUN_008f6d90((void*)oldData, oldCount << 5, 2);
@@ -1171,7 +1168,7 @@ class hkOwnerC9C1
 };
 
 // Sets the entry at the index found by indexOf to 0 in m_entries.
-// @f3 0x0090b020 (community match, verified in this file)
+// @f3 0x0090b020
 namespace Task1479 {
 struct View { int padding[124]; hkSmallArrayC9C1<void*> entries; };
 }
@@ -1497,7 +1494,7 @@ class hkpEntityC9C
     void FUN_00c9c1d0();
 };
 
-// @f3 0x0090b500 (community match, verified in this file)
+// @f3 0x0090b500
 struct hkpWorldC9CF3
 {
     int unk000;
@@ -1838,7 +1835,7 @@ class HostC9C6
 };
 
 // Ensures m_pkListeners is allocated, then nulls the entry for pvListener in m_pkListeners->m_iSecondInteger.
-// @f3 0x0090b960 (community match, verified in this file)
+// @f3 0x0090b960
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern "C" void* __stdcall FUN_008f6800(int, int);
@@ -2369,7 +2366,7 @@ struct FUN_00c9c700_Class
 };
 
 // Initializes the internal array if needed, then inserts value into the first empty slot or appends it, growing capacity when full.
-// @f3 0x0090ba10 (community match, verified in this file)
+// @f3 0x0090ba10
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 extern "C" void* __stdcall FUN_008f6800(int a, int b);
@@ -2526,7 +2523,7 @@ class hkpSimulationIslandQ
 void __cdecl PropagateStateToChildren(FUN_00c9c3c0_Class* world, hkpSimulationIslandQ* island);
 void __cdecl AddItemToContainer(FUN_00c9c3c0_Class* world, hkpSimulationIslandQ* island);
 // If the island is active: runs PropagateStateToChildren when split-check or sparse is set, sets each entity's reference position w to FLT_MAX, then calls AddItemToContainer.
-// @f3 0x0090b110 (community match, verified in this file)
+// @f3 0x0090b110
 struct EntityView
 {
     int m_unk000;
@@ -3112,7 +3109,7 @@ hkpWorldObject::~hkpWorldObject()
 }
 }  // namespace fnv_00c9d3b0
 
-// @f3 0x0093c7a0 (community match, verified in this file)
+// @f3 0x0093c7a0
 namespace f3m_0093c7a0 {
 struct KeyItem_93c7a0
 {
@@ -3127,7 +3124,7 @@ struct KeyArray_93c7a0
 
 // pdb: hkDataClass::isSuperClass | hkDataObject.obj | fnv360_1110_retail, objrun_open, low
 // pdb params: k
-static __declspec(noinline) int FUN_0093c7a0(KeyArray_93c7a0* arr, int key)
+static int FUN_0093c7a0(KeyArray_93c7a0* arr, int key)
 {
     for (int i = 0; i < arr->size; ++i)
     {
@@ -3138,8 +3135,8 @@ static __declspec(noinline) int FUN_0093c7a0(KeyArray_93c7a0* arr, int key)
 }
 
 KeyArray_93c7a0* volatile g_arr_93c7a0;
-volatile int g_key_93c7a0;
-volatile int g_out_93c7a0;
+int g_key_93c7a0;
+int g_out_93c7a0;
 void Caller_93c7a0()
 {
     g_out_93c7a0 = FUN_0093c7a0(g_arr_93c7a0, g_key_93c7a0);
@@ -3147,7 +3144,7 @@ void Caller_93c7a0()
 }
 }   // namespace f3m_0093c7a0
 
-// @f3 0x0090b0c0 (community match, verified in this file)
+// @f3 0x0090b0c0
 namespace f3m_0090b0c0 {
 struct FUN_0090b0c0_Island
 {
@@ -3220,7 +3217,7 @@ struct FUN_0090b0c0_State
 };
 
 // pdb: hkEntity_isActive | hkpEntity.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) FUN_0090b0c0_State FUN_0090b0c0(FUN_0090b0c0_Owner* owner)
+static FUN_0090b0c0_State FUN_0090b0c0(FUN_0090b0c0_Owner* owner)
 {
     FUN_0090b0c0_Island* island = owner->m_island;
     if (!island)

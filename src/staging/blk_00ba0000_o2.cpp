@@ -1,8 +1,7 @@
 // staging/blk_00ba0000_o2.cpp: GeomList_S, Owner, BSFogProperty, FnvOdbObject and more (226 functions)
 #include "f3_common.h"
 #include <windows.h>
-// src/staging/blk_00ba0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ba0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -770,7 +769,7 @@ char __thiscall FUN_00bb9560_Class::FUN_00bb9560()
 
 struct RefCounted
 {
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     virtual void v0();
     virtual void v1();
 };
@@ -1675,7 +1674,7 @@ struct FnvOdbObject
 };
 
 // Calls v4(arg3), then for each flagged entry calls SetEffectParams, v7(arg3) and the entry's v1 with arg1, arg2, m_ppOther[i] and arg4, then v5().
-// @f3 0x00b22bc0 (community match, verified in this file)
+// @f3 0x00b22bc0
 // Reads the by-value FnvOdbValue argument through a volatile view of its stack
 // slot, so the compiler re-loads it for every call instead of hoisting it.
 __forceinline FnvOdbValue ReadValue(const volatile int& i)
@@ -2252,7 +2251,7 @@ struct ShaderProgram
 {
     virtual void Reserved();
     virtual void Destroy();
-    volatile long references;
+    long references;
     void IncRefCount()
     {
         InterlockedIncrement(&references);
@@ -2465,7 +2464,7 @@ struct NiRefObj_S
     virtual void DeleteThis();
     virtual const NiRTTI_S* GetRTTI() const;
     virtual struct NiNode_S* IsSceneNode();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -2729,7 +2728,7 @@ void GeomCollector_S::CollectShaderGeometries(NiAVObj_S* obj)
 class ImgRef
 {
   public:
-    volatile long m_iObjectReferenceCount;
+    long m_iObjectReferenceCount;
     virtual void v0();
     virtual void v1();
 };
@@ -2739,7 +2738,7 @@ class ImgLock
   public:
     void Enter();
     void Leave();
-    __declspec(noinline) void Track(const class ImgRefHold& item);
+    void Track(const class ImgRefHold& item);
     void Other(ImgRef* p);
 };
 
@@ -3794,7 +3793,7 @@ class NiRefObject
   public:
     virtual ~NiRefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -3869,8 +3868,8 @@ void FUN_00bae980_cls::FUN_00bae980(FUN_00bae980_cls* apTarget, unsigned int arg
             apTarget->m_080->IncRefCount();
         }
     }
-    *(volatile float*)&apTarget->m_084 = m_084;
-    *(volatile unsigned int*)&apTarget->m_08c = m_08c;
+    *(float*)&apTarget->m_084 = m_084;
+    *(unsigned int*)&apTarget->m_08c = m_08c;
     _ReadWriteBarrier();
 
     NiRefObject* old70 = apTarget->m_070;
@@ -4428,7 +4427,7 @@ class NiRefObject
   public:
     virtual void v0();
     virtual void v1();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     int unk08;
     int unk0c;
     int unk10;
@@ -6605,7 +6604,7 @@ struct FUN_00bb3170_cls
 };
 
 // Allocates an Obj_b9933 with GetArg(), attaches it with arg, and returns the new object.
-// @f3 0x00b36080 (community match, verified in this file)
+// @f3 0x00b36080
 struct NativePass2549 : BaseObj_b9933 {
 int field004;
 int field008;
@@ -6885,7 +6884,7 @@ struct ImageProvider
     }
     ImageBuffer* __thiscall FUN_00bb3280(ImageSource* source);
 };
-// @f3 0x00b36120 (community match, verified in this file)
+// @f3 0x00b36120
 // pdb: SpeedTreeBranchShaderProperty::CreateRendererSpecificProperty | SpeedTreeBranchShaderProperty.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: apGeometry
 ImageBuffer* __thiscall ImageProvider::FUN_00bb3280(ImageSource* source)
@@ -8933,7 +8932,7 @@ struct RefTexture
 {
     virtual void unused();
     virtual void Release();
-    volatile long count;
+    long count;
     void DecRefCount()
     {
         if (!InterlockedDecrement(&count))
@@ -9559,7 +9558,7 @@ ListItemBA8* __cdecl NewListItemBA8(NiAVObjectBA8* pkObject);
 class GeometryListBA8
 {
   public:
-    __declspec(noinline) void AddTail(const NiPointerBA8<NiAVObjectBA8>& spRetainedObject)
+    void AddTail(const NiPointerBA8<NiAVObjectBA8>& spRetainedObject)
     {
         ListItemBA8* pkItem = NewListItemBA8(spRetainedObject.m_pObject);
         pkItem->m_pkNext = 0;
@@ -9968,7 +9967,7 @@ struct RefObj
 {
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&m_uiRefCount) == 0)
@@ -10125,7 +10124,7 @@ struct FactorySelector
     unsigned int kind;
     void* FUN_00baf120();
 };
-// @f3 0x00b31310 (community match, verified in this file)
+// @f3 0x00b31310
 void* __cdecl FUN_0089eb90(unsigned int size);
 void __cdecl FUN_0089ec20(void* p);
 namespace nb31310 {
@@ -11151,7 +11150,7 @@ struct Resource
 {
     virtual void unused();
     virtual void destroy();
-    volatile long refs;
+    long refs;
 };
 struct StageReturn
 {
@@ -11692,7 +11691,7 @@ class B30B0Shader
     B30B0Pass* CreateDefaultPass();
 };
 // Allocates a B30B0DefaultPass with the shader's state and returns it as a B30B0Pass pointer.
-// @f3 0x00b35fc0 (community match, verified in this file)
+// @f3 0x00b35fc0
 class F3DefaultPass81 : public B30B0Pass
 {
 public:
@@ -11883,7 +11882,7 @@ class RefObj_b4622
   public:
     virtual void v0();
     virtual void v1();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 class FUN_00bb3d80_cls
 {
@@ -12601,7 +12600,7 @@ struct WorkerSource
 };
 
 // Gets a worker object, runs per-type setup on it (range, 21/22/4/13/19/7 variants), sets its shader from DAT_011ae5a8[type], and passes it to target.
-// @f3 0x00b31fc0 (community match, verified in this file)
+// @f3 0x00b31fc0
 namespace task1588 {
 struct NativeObject
 {
@@ -12931,7 +12930,7 @@ int __stdcall FUN_00ba8a90(int arg0, int arg1, int arg2, int arg3, int arg4, int
 
 // The pack names the two 16-bit count pairs as integer storage words.
 // Decode/update those words without accessing a different scalar type.
-__declspec(noinline) void EffectArray::FUN_00ba3aa0(unsigned index, EffectParam* const& value)
+void EffectArray::FUN_00ba3aa0(unsigned index, EffectParam* const& value)
 {
     unsigned size = static_cast<unsigned>(unk08) >> 16;
     if (index >= size)
@@ -13031,7 +13030,7 @@ struct FUN_00baeee0_shell
 };
 
 // Appends formatted entries for SOType, blend texture, blend value, base texture and, when soType is 3, the blend color to the string array.
-// @f3 0x00b310d0 (community match, verified in this file)
+// @f3 0x00b310d0
 struct BaseSettingsFO3 { void FUN_00b2b9f0(StrArr*); };
 extern const char* const DAT_01176338;
 
@@ -13312,7 +13311,7 @@ class FUN_00bbe650_Class
 };
 
 // Reads DAT_011f91e4 and, unless it is 0x1e0, 0x1e1, 0xe or 0xf, calls virtual slots 79 and 80 with that value and args[3], then slot 67.
-// @f3 0x00b40cd0 (community match, verified in this file)
+// @f3 0x00b40cd0
 void __thiscall FUN_00bbe650_Class::FUN_00bbe650(int* args)
 {
     int a = args[3];
@@ -13994,7 +13993,7 @@ static __forceinline void DecRefCount(RefCounted* p)
 }
 
 // Calls Slot3c(i) on pObject's owner for each item whose FUN_00a59d30(3) result has m_1c 0x11 and equals pWanted, then decrements DAT_012003f0.
-// @f3 0x00b28530 (community match, verified in this file)
+// @f3 0x00b28530
 extern "C" RefCounted* _DAT_012003f4;
 
 // pdb: ParticleShader::Stop | ParticleShader.obj | fnv360_0822_retail, call_seq, medium
@@ -14474,7 +14473,7 @@ struct RefObj
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long m_refs;
+    long m_refs;
     void DecRefCount()
     {
         if (InterlockedDecrement(&m_refs) == 0)
@@ -14745,7 +14744,7 @@ struct Program
 {
     virtual void v0();
     virtual void Destroy();
-    volatile long references;
+    long references;
 };
 struct Pointer
 {
@@ -15229,7 +15228,7 @@ class RefObject_bb37
   public:
     virtual ~RefObject_bb37();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement((long volatile*)&m_uiRefCount);
@@ -16128,7 +16127,7 @@ struct RefObject
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long count;
+    long count;
 };
 struct RefPointer
 {
@@ -17128,13 +17127,13 @@ struct BA01A0Owner
 };
 
 // If the item's target type is 1 to 12, calls its AddWatcher with this; then calls kList.FUN_00b9efa0 with key, or FUN_00b9fcc0 with the item when key is null.
-// @f3 0x00b221a0 (community match, verified in this file)
+// @f3 0x00b221a0
 struct Target593 {void FUN_00af43d0(BA01A0Owner*) throw();};
 struct List593 : List_b9fcc0 {
     RefPtr_b9fcc0 FUN_00ab43e0(void*&);
     RefPtr_b9fcc0 FUN_00af0700(const RefPtr_b9fcc0&);
 };
-__declspec(noinline) RefPtr_b9fcc0 List593::FUN_00ab43e0(void*& key)
+RefPtr_b9fcc0 List593::FUN_00ab43e0(void*& key)
 {
     SessionNode* node = (SessionNode*)key;
     if (node == head)
@@ -17159,7 +17158,7 @@ __declspec(noinline) RefPtr_b9fcc0 List593::FUN_00ab43e0(void*& key)
     --count;
     return result;
 }
-__declspec(noinline) RefPtr_b9fcc0 List593::FUN_00af0700(const RefPtr_b9fcc0& item)
+RefPtr_b9fcc0 List593::FUN_00af0700(const RefPtr_b9fcc0& item)
 {
     SessionNode* node = head;
     while (node)
@@ -18528,7 +18527,7 @@ struct ISRefObject
 {
     virtual ~ISRefObject();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -19655,7 +19654,7 @@ struct P368Shader
 };
 
 // Selects and builds the P368PassArray for a given pass index, updating lights, distance, and blend state based on shader flags and context.
-// @f3 0x00b368e0 (community match, verified in this file)
+// @f3 0x00b368e0
 bool FUN_00530bb0();
 
 extern const float DAT_0116f248;
@@ -19692,7 +19691,7 @@ struct Call368 : P368Shader {
 
 };
 
-__declspec(noinline) bool Call368::FUN_00468ec0(int n) {
+bool Call368::FUN_00468ec0(int n) {
 
     return double(shaderFlagWords[unsigned(n) >> 5] & (1u << (unsigned(n) % 32))) > 0.0;
 

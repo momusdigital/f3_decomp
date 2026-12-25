@@ -6,7 +6,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a8c2f0 (community match, verified in this file)
+// @f3 0x00a8c2f0
 extern unsigned long DAT_010f3170;
 namespace f3m_00a8c2f0 {
 namespace monitor_stream {
@@ -87,7 +87,7 @@ struct FUN_00a8d060 {
 typedef FUN_00a8d060 MonitorNode;
 
 // pdb: findChildWithHint | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, objrun, medium, conflict (skyrim: hkDefaultMemoryTracker::ClassAlloc::operator==)
-static __declspec(noinline) bool FUN_00a8c2f0(const char* name, int& hint, const MonitorNode* parent)
+static bool FUN_00a8c2f0(const char* name, int& hint, const MonitorNode* parent)
 {
     if (parent->children.size > hint && hkString_strCmp(parent->children[hint]->name, name) == 0)
         return true;

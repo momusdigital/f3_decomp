@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/bstexturemanager_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/bsshader/bstexturemanager.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/bsshader/bstexturemanager_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "NiObject.h"
 // One 16-byte surface-tint record. The water system writes the tint of the
@@ -47,7 +46,7 @@ struct FUN_00b6dd00_Owner
     void FUN_00b6dd00(int iArg1, bool bArg2);
 };
 
-// @f3 0x00af1070 (community match, verified in this file)
+// @f3 0x00af1070
 // pdb: BSTextureManager::Update | BSTextureManager.obj | fnv360_0822_retail, call_gap_sim, low
 // pdb params: apCamera, abMenuMode
 void FUN_00b6dd00_Owner::FUN_00b6dd00(int iArg1, bool bArg2)
@@ -243,7 +242,7 @@ struct FUN_00b6dd80
                unsigned int*);
     FUN_00b6dd80();
 };
-// @f3 0x00af10f0 (community match, verified in this file)
+// @f3 0x00af10f0
 // pdb: BSTextureManager::BSTextureManager | BSTextureManager.obj | fnv360_0822_retail, call_gap, medium
 FUN_00b6dd80::FUN_00b6dd80()
 {
@@ -684,7 +683,7 @@ struct MultiBoundOwner
     void FUN_00b6d4c0(BSMultiBound* pkBound);
 };
 
-// @f3 0x00af08b0 (community match, verified in this file)
+// @f3 0x00af08b0
 struct NativeOwner1765
 {
     int unk00;
@@ -1135,7 +1134,7 @@ class RenderTargetManager
                                 unsigned int uiFlags, int eFormat, int iUsage, int a7, int a8, int a9, int a10);
 };
 
-// @f3 0x00af09d0 (community match, verified in this file)
+// @f3 0x00af09d0
 namespace task1875 {
 struct HeapManager1875 { void* FUN_0086b930(unsigned int); };
 

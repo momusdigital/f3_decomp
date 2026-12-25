@@ -1,10 +1,7 @@
-// src/fallout/ai/actor_o2_nood_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout/ai/actor_o2_nood_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/fallout/ai/actor_o2_nood_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/fallout/ai/actor_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/fallout/ai/actor.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/fallout/ai/actor_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 #include "Actor.h"
 union __declspec(intrin_type) __declspec(align(16)) __m128 { float m128_f32[4]; };
 struct __declspec(align(16)) BlendQuat {
@@ -1962,7 +1959,7 @@ extern char* DAT_0109b220;
 struct RefTarget {
     virtual void unused();
     virtual void destroy();
-    volatile long refs;
+    long refs;
 };
 struct RefSlot {
     RefTarget* object;
@@ -2127,7 +2124,7 @@ public:
     void FUN_00cd9d10(const hkVector4& from, const hkVector4& to);
     hkVector4 m_vec;
 };
-inline __declspec(noinline) void hkQuaternion::FUN_00c66320(const hkQuaternion& q0, const hkQuaternion& q1) {
+inline void hkQuaternion::FUN_00c66320(const hkQuaternion& q0, const hkQuaternion& q1) {
     hkVector4 vec;
     vec.setCross(q0.getImag(), q1.getImag());
     vec.addMul4(q0.m_vec.getSimdAt(3), q1.getImag());
@@ -2353,7 +2350,7 @@ __forceinline void StringCursor::CommandTimingEntry::setTime() {
     }
     m_uiStartTicks = ticks;
 }
-static __declspec(noinline) void FUN_00ce2a50(hkVector4& a, hkVector4& b) {
+static void FUN_00ce2a50(hkVector4& a, hkVector4& b) {
     hkVector4 aLen; aLen.SetAllComponents(a.lengthSquared3());
     hkVector4 bLen; bLen.SetAllComponents(b.lengthSquared3());
     hkVector4 lens; lens.setXYZW(aLen, bLen);
@@ -2752,7 +2749,7 @@ struct NiTransform { MatrixNine rotation; float x,y,z,scale; };
 struct MatrixQuaternion { float w,x,y,z; void FUN_00a6df40(const MatrixNine*); };
 struct NormalizeView { void FUN_005611c0(); };
 extern "C" float DAT_01267c20;
-__declspec(noinline) PoseTransform* FUN_00c74dd0(void* ptr,NiTransform* source) {
+PoseTransform* FUN_00c74dd0(void* ptr,NiTransform* source) {
  PoseTransform* output=static_cast<PoseTransform*>(ptr);
  MatrixQuaternion matrixQ; matrixQ.FUN_00a6df40(&source->rotation);
  Quat q;
@@ -2961,7 +2958,7 @@ struct ReviewedContext {
     void LookupValue(unsigned int, unsigned int*);
     void InsertOrUpdate(ReviewedNode*, unsigned int);
 };
-// @f3 0x008e5520 (community match, verified in this file)
+// @f3 0x008e5520
 namespace Task2996Heap { struct Heap {void* FUN_0086b930(unsigned int);}; extern Heap DAT_01090a78; }
 extern ReviewedNode* __cdecl FUN_008f1d20(ReviewedNode*);
 struct F8e_ReviewedAttachX {void FUN_0056ca80(ReviewedNode*, unsigned int);};
@@ -3373,7 +3370,7 @@ struct FNVAnimationController {
     FNVFrames* frames;
     void FUN_00c7cb50(int side);
 };
-// @f3 0x008e5710 (community match, verified in this file)
+// @f3 0x008e5710
 struct BoundHeap {
     void* FUN_0086b930(unsigned int);
 };

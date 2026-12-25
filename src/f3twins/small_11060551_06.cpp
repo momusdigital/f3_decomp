@@ -54,20 +54,20 @@ void __fastcall FUN_007fb8f0(void*);
 
 // pdb: TESAIForm::AddPackage | TESAIForm.obj | fnv360_0721_beta, objrun, medium
 // pdb params: apPack
-__declspec(noinline) void __fastcall FUN_00450b60(char* p)
+void __fastcall FUN_00450b60(char* p)
 {
     FUN_005ac770(p + 24);
 }
 
 // pdb: TESEffectShader::InitializeData | TESEffectShader.obj | fnv360_0822_retail, vtable, medium
-__declspec(noinline) void __fastcall FUN_004ac1b0(char* p)
+void __fastcall FUN_004ac1b0(char* p)
 {
     FUN_004ab970(p + 24);
 }
 
 // pdb: NiPick::ClearResultsArray | NiPick.obj | fnv360_0822_retail, call_gap, low
 // pdb params: bDeallocateRecords
-__declspec(noinline) void __fastcall FUN_007fb9f0(char* p)
+void __fastcall FUN_007fb9f0(char* p)
 {
     FUN_007fb8f0(p + 24);
 }
@@ -177,20 +177,20 @@ extern V_obj* DAT_01072f90;
 extern V_obj* DAT_0109082c;
 
 // pdb: BGSMoviePlayer::Destroy | BGSMoviePlayer.obj | fnv360_0822_retail, call_gap, low
-__declspec(noinline) void FUN_006e2360()
+void FUN_006e2360()
 {
     delete DAT_0108ebbc;
     DAT_0108ebbc = 0;
 }
 
-__declspec(noinline) void FUN_006e4010()
+void FUN_006e4010()
 {
     delete DAT_01072f90;
     DAT_01072f90 = 0;
 }
 
 // pdb: NiMaterial::_SDMShutdown | NiMaterial.obj | fnv360_0822_retail, call_seq, medium
-__declspec(noinline) void FUN_0085b610()
+void FUN_0085b610()
 {
     delete DAT_0109082c;
     DAT_0109082c = 0;

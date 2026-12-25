@@ -3293,7 +3293,7 @@ struct FUN_0091efc0_owner
     void StopActorMoving(Actor0091efc0* apActor);
 };
 
-// @f3 0x0076e070 (community match, verified in this file)
+// @f3 0x0076e070
 struct OwnerSelf709
 {
     int unk000;

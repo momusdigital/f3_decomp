@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nirendertargetgroup.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nirendertargetgroup.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nirendertargetgroup.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nirendertargetgroup.cpp)
 
 struct NiRTTI;
 
@@ -279,7 +278,7 @@ struct RenderBuffer
 {
     virtual void Unknown();
     virtual void Destroy();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
 };
 struct RendererData;
 struct FUN_00ee8560

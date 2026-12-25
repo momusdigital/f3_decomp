@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/actions/reorient/hkpreorientaction.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/reorient/hkpreorientaction.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/actions/reorient/hkpreorientaction.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/reorient/hkpreorientaction.cpp)
 
 #include "havok/hkpReorientAction.h"
 
@@ -108,7 +107,7 @@ class hkpReorientActionE445
     FUN_00e444f0* Clone(const hkArrayE445<hkpEntity*>& newEntities, const hkArrayE445<hkpPhantom*>& newPhantoms) const;
 };
 // Returns null unless there is one entity and no phantoms; else builds a FUN_00e444f0 for it from this action's fields and user data.
-// @f3 0x00a73310 (community match, verified in this file)
+// @f3 0x00a73310
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct E445HeapF3

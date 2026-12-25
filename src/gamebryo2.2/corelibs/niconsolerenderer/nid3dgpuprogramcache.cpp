@@ -78,7 +78,7 @@ struct RefCounted
 {
     virtual void f0();
     virtual void f1();
-    volatile long m_ref;
+    long m_ref;
 };
 struct Holder
 {
@@ -363,7 +363,7 @@ __declspec(nothrow) inline long NiAtomicSubtract(volatile long* value)
 }
 struct StringHeader
 {
-    volatile long refs;
+    long refs;
     unsigned int length;
 };
 struct NiGlobalStringTable
@@ -804,7 +804,7 @@ struct RefCountedBase
 {
     virtual void f0();
     virtual void f1();
-    volatile long m_ref;
+    long m_ref;
 };
 
 struct ScopedRef

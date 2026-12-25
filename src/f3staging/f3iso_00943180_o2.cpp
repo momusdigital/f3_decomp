@@ -6,7 +6,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00943180 (community match, verified in this file)
+// @f3 0x00943180
 namespace f3m_00943180 {
 // FUN_00943250 = Havok 5.5.0 hkCompatUtil::updateNamedVariantClassName(hkArray<hkVariant>&, const ClassRename*,
 // hkObjectUpdateTracker&) (hkCompat.lib, hkCompatUtil.obj, hkCompatUtil.cpp lines 44-65). The stock release object is

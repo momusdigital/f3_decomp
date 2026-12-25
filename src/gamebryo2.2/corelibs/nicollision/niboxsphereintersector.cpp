@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nicollision/niboxsphereintersector.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niboxsphereintersector.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nicollision/niboxsphereintersector.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niboxsphereintersector.cpp)
 
 struct Vec3
 {
@@ -203,7 +202,7 @@ struct S_00eb3d90
     void FUN_00eb3d90(const NiPoint3& start, const NiPoint3& end);
 };
 // Computes m_pos and m_dir from start and end based on m_type, using SetFromSphere, SetPosition, or a midpoint of the sphere and box centers.
-// @f3 0x00816b20 (community match, verified in this file)
+// @f3 0x00816b20
 struct AddPoint { float x,y,z; __forceinline void add(const NiPoint3& v) { x += v.x; float& dest = y; dest += v.y; z += v.z; } };
 static __forceinline NiPoint3 AverageCenters(const NiPoint3& a, const NiPoint3& b) { return (a + b) * 0.5; }
 void S_00eb3d90::FUN_00eb3d90(const NiPoint3& start, const NiPoint3& end)

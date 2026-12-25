@@ -1,5 +1,4 @@
-// src/havok/common/base/types/hkbasetypes.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/types/hkbasetypes.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/types/hkbasetypes.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/types/hkbasetypes.cpp)
 
 extern unsigned char DAT_010c7948;
 extern unsigned char DAT_010c7b48;
@@ -13,7 +12,7 @@ struct FUN_00ca9360_cls
 };
 
 // Binary-searches a sorted float table for the value at key and stores the resulting index in m_00, or 0 if below the first entry.
-// @f3 0x0090aba0 (community match, verified in this file)
+// @f3 0x0090aba0
 extern int DAT_00e35180;
 extern int DAT_00e35380;
 extern int DAT_00e35580;

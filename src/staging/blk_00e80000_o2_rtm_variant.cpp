@@ -1,9 +1,7 @@
-// src/staging/blk_00e80000_o2_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00e80000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00e80000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/staging/blk_00e80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e80000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 extern "C" void __cdecl operator delete(void* p, unsigned int size);
 extern int DAT_010efc34;
@@ -1257,7 +1255,7 @@ static const void* kNull = 0;
 extern "C" void* __cdecl memset(void*, int, unsigned int);
 void* FUN_00aa13e0(unsigned int size);
 struct S00e8fa80_Node {
-    volatile unsigned int key;
+    unsigned int key;
     unsigned char flag;
     void* buffers[5];
     void Initialize() {
@@ -1867,7 +1865,7 @@ struct DirectResource {
 struct TextureSurface {
     virtual void v0();
     virtual unsigned long Release();
-    volatile long references;
+    long references;
     void IncRefCount() { InterlockedIncrement(&references); }
     void DecRefCount() { if (!InterlockedDecrement(&references)) Release(); }
     TextureDescription description;
@@ -2536,7 +2534,7 @@ struct ShaderMap093 {
 
 struct ShaderManagerRelease093 { void FUN_00e8ceb0(); };
 
-// @f3 0x00885e80 (community match, verified in this file)
+// @f3 0x00885e80
 extern const char DAT_00e2a170, DAT_00e2a114, DAT_00e2a0f4, DAT_00db7764;
 namespace f3m_00885e80 {
 extern volatile long DAT_0108ed80;

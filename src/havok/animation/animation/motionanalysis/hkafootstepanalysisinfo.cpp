@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/animation/animation/motionanalysis/hkafootstepanalysisinfo.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/motionanalysis/hkafootstepanalysisinfo.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/animation/motionanalysis/hkafootstepanalysisinfo.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/motionanalysis/hkafootstepanalysisinfo.cpp)
 
 struct hkMemoryAllocator
 {
@@ -133,7 +132,7 @@ struct E40FA0Array
 };
 
 // Default constructor for the referenced object; the array member is default-initialized by its own constructor.
-// @f3 0x00409c20 (community match, verified in this file)
+// @f3 0x00409c20
 namespace f3m_00409c20 {
 class FUN_00e40fa0_m {
 public:

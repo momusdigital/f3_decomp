@@ -1,9 +1,8 @@
-// src/f3staging/f3blk_00a20000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a20000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x00a2ec80 (community match, verified in this file)
+// @f3 0x00a2ec80
 extern signed char DAT_00e7c778[];
 extern signed char DAT_00e7c77a[];
 extern float flt_00db38b8;
@@ -21,7 +20,7 @@ struct __declspec(align(16)) Vec4
 
 // pdb: hkpGsk::checkTriangleBoundaries | hkpGsk.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low, conflict (skyrim: findClosestTriangleBackup)
 // pdb params: a, b, checkSupport
-static __declspec(noinline) int FUN_00a2ec80(const Vec4* av, const Vec4* ap, float* ad)
+static int FUN_00a2ec80(const Vec4* av, const Vec4* ap, float* ad)
 {
     for (int i = 0; i < 3; i++)
     {
@@ -75,7 +74,7 @@ void caller_of_FUN_00a2ec80()
 }
 }   // namespace f3m_00a2ec80
 
-// @f3 0x00a292e0 (community match, verified in this file)
+// @f3 0x00a292e0
 namespace f3m_00a292e0 {
 // Havok 5.5.0, hkBindingClassNameRegistry.cpp
 namespace binding_class_offsets {
@@ -168,7 +167,7 @@ private:
     } m_rules;
 };
 
-static __declspec(noinline) void FUN_00a292e0(const hkStringMap<hkClass*>& classes)
+static void FUN_00a292e0(const hkStringMap<hkClass*>& classes)
 {
     hkStructureLayout layout;
     hkPointerMap<const hkClass*, int> done;

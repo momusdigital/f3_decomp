@@ -1,5 +1,4 @@
-// src/gamebryo2.2/corelibs/nimain/nishaderdeclaration.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nishaderdeclaration.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nishaderdeclaration.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nishaderdeclaration.cpp)
 
 struct NiRefObject
 {
@@ -40,13 +39,13 @@ struct FUN_00ee8500
 FUN_00ee8500::FUN_00ee8500()
 {
     ((BaseStub*)this)->_Call_a5d3a0();
-    *(volatile unsigned char*)((char*)this + 8) = 0;
-    *(volatile unsigned int*)this = (unsigned int)&DAT_011010ec;
+    *(unsigned char*)((char*)this + 8) = 0;
+    *(unsigned int*)this = (unsigned int)&DAT_011010ec;
     *(volatile unsigned int*)((char*)this + 12) = 0;
-    *(volatile unsigned int*)((char*)this + 16) = 0;
-    *(volatile unsigned int*)((char*)this + 20) = 0;
-    *(volatile unsigned int*)((char*)this + 24) = 0;
-    *(volatile unsigned int*)((char*)this + 28) = 0;
-    *(volatile unsigned int*)((char*)this + 32) = 0;
-    *(volatile unsigned int*)((char*)this + 36) = 0;
+    *(unsigned int*)((char*)this + 16) = 0;
+    *(unsigned int*)((char*)this + 20) = 0;
+    *(unsigned int*)((char*)this + 24) = 0;
+    *(unsigned int*)((char*)this + 28) = 0;
+    *(unsigned int*)((char*)this + 32) = 0;
+    *(unsigned int*)((char*)this + 36) = 0;
 }

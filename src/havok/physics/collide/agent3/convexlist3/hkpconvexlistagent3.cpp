@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/convexlist3/hkpconvexlistagent3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/convexlist3/hkpconvexlistagent3.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/convexlist3/hkpconvexlistagent3.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/convexlist3/hkpconvexlistagent3.cpp)
 
 void __cdecl hkAgent1nMachine_InvalidateTim(void* a, void* b);
 
@@ -20,7 +19,7 @@ void __cdecl hkConvexListAgent3_calcStatistics(int, int, int);
 void __cdecl hkConvexListAgent3_warpTime(int, int, int);
 
 // If the flag at offset 0x0b of b is clear, calls f6 with "hkConvexListAgent3", FUN_00d97250 on b+0x10, then f7 on the agent.
-// @f3 0x009bc8c0 (community match, verified in this file)
+// @f3 0x009bc8c0
 struct FUN_00d32ae0_vt
 {
     virtual void f0();
@@ -300,7 +299,7 @@ class hkpConvexListProcessorD333
 };
 
 // Resolves convex-list child shapes for both bodies from the cache keys, flags an invalid cache on mismatch, and delegates to m_processor->process.
-// @f3 0x009bd210 (community match, verified in this file)
+// @f3 0x009bd210
 // pdb: hkpMapPointsToSubShapeContactMgr::addContactPointImpl | hkpConvexListAgent3.obj | fnv360_0822_retail, vtable, high
 // pdb params: a, b, input, output, contactCache, cp
 // pdb: hkpMapPointsToSubShapeContactMgr::addContactPointImpl | hkpConvexListAgent3.obj | fnv360_0822_retail, vtable, high (was: ProcessConvexListChildren)
@@ -457,7 +456,7 @@ class hkpCollisionDispatcherD331
 };
 
 // Initializes a hkpAgent3FuncsD331 via FUN_00d33140 and adds two entries to pkDispatcher for type pairs 0x12/0x16 and 0x16/0x16.
-// @f3 0x009bcf60 (community match, verified in this file)
+// @f3 0x009bcf60
 void __cdecl FUN_009bcf00(hkpAgent3FuncsD331& kFuncs);
 
 // pdb: hkConvexListAgent3::registerAgent3 | hkpConvexListAgent3.obj | fnv360_0822_retail, objrun_prop, high
@@ -509,7 +508,7 @@ struct __declspec(align(16)) FUN_00d33330_t
     FUN_00d33330_t& FUN_00d33330(const FUN_00d33330_t& first, const FUN_00d33330_t& second, const FUN_00d33330_t& third);
 };
 // Copies first, second, alpha, beta, gamma, delta, epsilon, zeta and 48 bytes of coefficients from other, and returns *this.
-// @f3 0x0046c6c0 (community match, verified in this file)
+// @f3 0x0046c6c0
 // Bounding box object: base object, then centre and extent, then (derived) a 3x3 orientation.
 // The served name is a member function, but the routine is the object's constructor:
 // it runs the base constructor, fills centre and extent, then the orientation.
@@ -781,7 +780,7 @@ class hkpConvexListLinearCastD334 : public hkpConvexListProcessorD333
 };
 
 // Resolves shape collection sub-shapes for both bodies if needed, then delegates to the linear cast processor's process method.
-// @f3 0x009bd350 (community match, verified in this file)
+// @f3 0x009bd350
 int hkpConvexListLinearCastD334::FUN_00d334c0(const hkpCdBodyD333* apBodyA, const hkpCdBodyD333* apBodyB, int a3,
                                               int a4, float a5, int a6, hkpGskCacheD333* apCache, int a8, int a9)
 {

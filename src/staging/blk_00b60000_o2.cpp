@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00b60000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00b60000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -1284,7 +1283,7 @@ struct ManagedRef
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     void IncRefCount()
     {
         InterlockedIncrement(&refCount);
@@ -2093,7 +2092,7 @@ struct S_00b669f0_Ref
 {
     virtual void v0();
     virtual void v1();
-    volatile long m_rc;
+    long m_rc;
     void IncRefCount()
     {
         InterlockedIncrement(&m_rc);
@@ -3717,7 +3716,7 @@ struct RTManager_b6d170
                                             unsigned int flags, int a7, int msaaType, int a9, int a10);
 };
 
-// @f3 0x00af0400 (community match, verified in this file)
+// @f3 0x00af0400
 extern bool DAT_0116ef73;
 void* __cdecl FUN_00c21eb0(unsigned int size, NiRenderer_b6d170* renderer, TexPrefs_b6d170& prefs);
 // pdb: BSTextureManager::CreateRenderedTexture | BSTextureManager.obj | fnv360_0822_retail, call_seq, medium
@@ -4405,7 +4404,7 @@ void FUN_00b71b90_class::FUN_00b71b90()
 struct S_00b7ac20_Callable
 {
     // Empty virtual no-op body; does nothing.
-// @f3 0x00afd570 (community match, verified in this file)
+// @f3 0x00afd570
 struct C_00afd570_Owner {
     struct NodeView {
         int f00;
@@ -6529,7 +6528,7 @@ extern int DAT_011f9430, DAT_011f9434;
 extern bool DAT_011f941e;
 extern unsigned int DAT_011ad81c, DAT_011ad820;
 extern unsigned int DAT_011ad814, DAT_011ad818, DAT_011ad810;
-// @f3 0x00aef570 (community match, verified in this file)
+// @f3 0x00aef570
 extern bool DAT_0116f20e;
 extern bool DAT_01067b4e;
 extern unsigned int DAT_01067b50;
@@ -7956,7 +7955,7 @@ static __forceinline void AppendCopy(CopyList* dest, void* const& value, unsigne
     dest->tail = item;
 }
 // Copies base fields and a fixed set of member values into dst, reassigns the reference-counted pointers, and deep-copies the list into dst->list.
-// @f3 0x00aeda60 (community match, verified in this file)
+// @f3 0x00aeda60
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* Destination, long Exchange, long Comparand);
 struct PoolLockF3
 {
@@ -8777,7 +8776,7 @@ struct OwnerMap
 };
 
 // Finds and removes the StringOwner with matching m_uiKeyA and m_uiKeyB from the owner map, removing its strings from the bucket's string map.
-// @f3 0x00adf670 (community match, verified in this file)
+// @f3 0x00adf670
 #include <intrin.h>
 #include <stddef.h>
 struct NativeThreadData {
@@ -9089,7 +9088,7 @@ public:
     unsigned hashSize;
     MapEntry2033** table;
     unsigned count;
-    __declspec(noinline) void FUN_0089a5d0(void*& pos, unsigned& key, OwnerBucket*& value) const {
+    void FUN_0089a5d0(void*& pos, unsigned& key, OwnerBucket*& value) const {
         MapEntry2033* item=(MapEntry2033*)pos;
         key=item->key;
         value=item->value;
@@ -9660,7 +9659,7 @@ void __cdecl FUN_00bbb840();
 void __cdecl ResetColorSlots(int);
 void __cdecl FUN_00b71360(unsigned int index, FUN_00b71360_water* light, float scale);
 
-// @f3 0x00ae6be0 (community match, verified in this file)
+// @f3 0x00ae6be0
 struct FUN_00826590_geo
 {
     FUN_00b63320_Property* FUN_00826590(unsigned int type);
@@ -10664,7 +10663,7 @@ struct RSHelpers
 };
 
 // Dispatches RSCommands from pPacket to the current thread's RSGroup slot, applying LOD and settings filters, and handles extra commands when enabled.
-// @f3 0x00ae7730 (community match, verified in this file)
+// @f3 0x00ae7730
 // pdb: BSShaderAccumulator::RegisterObject_Standard | BSShaderAccumulator.obj | fnv360_0721_beta, objopen_prop, low
 // pdb params: apAccumulator, apGeometry, apState, apShaderProp, apShader
 bool __cdecl ProcessCommands(RSSettings* pSettings, void* pRef, void* pUnused, RSPacket* pPacket, RSResponse* pResponse)
@@ -11010,7 +11009,7 @@ struct PoolList
     int head, tail;
     unsigned count;
     PoolPtr PopBack();
-    __declspec(noinline) void AddTail(const PoolPtr& p)
+    void AddTail(const PoolPtr& p)
     {
         if (p.ptr)
             head = (int)p.ptr;
@@ -11087,14 +11086,14 @@ struct TexturePool
     PoolTexture* FUN_00b6d5e0(int, int, int, int, int, int, int, int, int, int);
 };
 // Adjusts the active texture pool to hold count+1 entries by popping surplus textures or allocating new ones from the available list or a new render target.
-// @f3 0x00af1be0 (community match, verified in this file)
+// @f3 0x00af1be0
 struct NativeTexture2137 { PoolGroup* FUN_00aee520(); };
 struct NativePoolNode2137 { NativePoolNode2137* next; NativePoolNode2137* prev; PoolTexture* ptr; };
 struct NativePoolAllocator2137 { unsigned count; NativePoolNode2137* FUN_00423640(); };
 struct NativePoolList2137 {
     NativePoolNode2137* head; NativePoolNode2137* tail; unsigned count;
     PoolPtr FUN_0058b9a0();
-    __declspec(noinline) void FUN_00827100(const PoolPtr& p) {
+    void FUN_00827100(const PoolPtr& p) {
         NativePoolNode2137* node = reinterpret_cast<NativePoolAllocator2137*>(&count)->FUN_00423640();
         PoolTexture* old = node->ptr;
         if (old != p.ptr) {
@@ -12008,7 +12007,7 @@ NiPoint3* __stdcall FUN_00ee6df8(NiPoint3*, const NiPoint3*, const LightMatrix*)
 }  // namespace fnv_00b7cb00
 
 // Sets two global values into specific slots of DAT_0126f74c based on which pass identifier is supplied.
-// @f3 0x00aff930 (community match, verified in this file)
+// @f3 0x00aff930
 namespace Task2025 {
 struct Item{unsigned u0,u4;unsigned unk08;};struct Container{char pad[0x24];Item** unk24;};extern Container* DAT_01091980;extern unsigned DAT_0116f3d4,DAT_0116f3d8;
 }
@@ -12094,7 +12093,7 @@ void __stdcall SetPassValues(unsigned int uiPass)
 extern bool DAT_011f941f;
 
 // Returns an index derived from DAT_011f91c0 and the DAT_011f94a4, DAT_011f941e, DAT_011f941f flags.
-// @f3 0x00b02460 (community match, verified in this file)
+// @f3 0x00b02460
 extern int DAT_0116efb0;
 extern bool DAT_0116f294,DAT_0116f20e,DAT_0116f20f;
 int __cdecl FUN_00b7faf0()
@@ -12341,7 +12340,7 @@ struct ShaderGeometryOwner
     FUN_00537bf0* BuildShaderGeometry(GeometryInput* input);
 };
 // Merges auxiliary vertex streams into geometry and allocates a vertex buffer from extra geometry data, returning it or null.
-// @f3 0x00aec470 (community match, verified in this file)
+// @f3 0x00aec470
 FUN_00537bf0* ShaderGeometryOwner::BuildShaderGeometry(GeometryInput* input)
 {
     unsigned int count = input->geometry->vertexCount;
@@ -12623,7 +12622,7 @@ struct FUN_00b9e7c0_list
 };
 struct FUN_00c1b4a0_holder : FUN_00b9e7c0_list
 {
-    __declspec(noinline) void FUN_00c1b4a0(FencePtr* p);
+    void FUN_00c1b4a0(FencePtr* p);
     __forceinline void Insert(Target051* obj)
     {
         FUN_00c1b4a0(&FencePtr(obj));
@@ -12943,7 +12942,7 @@ struct Setup051
     void FUN_00b6e450(NiRenderer_b6d170* renderer);
 };
 // Acquires render targets and calls FUN_00b6da10 on them, then adds acquired kinds 17, 9, 22 and 19 to the active lists and calls Slot37 on their textures.
-// @f3 0x00af1500 (community match, verified in this file)
+// @f3 0x00af1500
 // Current context provides Setup051, Target051, TextureOf, FencePtr and typed pool Insert helpers.
 struct AcquireAF1500 {
     Target051* FUN_00af1470(NiRenderer_b6d170*,int kind,int flags,Target051* reference,unsigned int bytes);
@@ -14192,7 +14191,7 @@ __forceinline int B61Promote(const unsigned short& a)
     return a;
 }
 // Loads or creates a B61Entry for the given particle name, building duplicated vertex/index data and shader properties, then returns the entry.
-// @f3 0x00adfcd0 (community match, verified in this file)
+// @f3 0x00adfcd0
 struct GrassLoadedAccess : B61Loaded {
  NiPointer<B61AVObject> FUN_00adea40() {
  return NiPointer<B61AVObject>(m_uiTopSize ? m_ppkTop[0] : 0);
@@ -14692,7 +14691,7 @@ struct S00b7ba70_Updater
     void FUN_00b7ba70(RenderProperty*, ShaderType*, ShaderGeometry*, void*);
 };
 // Updates global shader color and alpha based on property flags, light falloff, and shader type, then applies mode-specific overrides.
-// @f3 0x00afe420 (community match, verified in this file)
+// @f3 0x00afe420
 extern FadeConfig* DAT_011749bc;
 extern float DAT_011736dc;
 extern float DAT_0116fffc;
@@ -15614,7 +15613,7 @@ struct Host200
     void FUN_00b7d200(Arg200*);
 };
 // Switches on the current mode id to call stage helpers and set renderer stage textures from the argument's shader or fallback textures, then calls v108.
-// @f3 0x00affb80 (community match, verified in this file)
+// @f3 0x00affb80
 void Host200::FUN_00b7d200(Arg200* arg)
 {
     unsigned mode = ((Mode200*)DAT_011f91e0)->id;

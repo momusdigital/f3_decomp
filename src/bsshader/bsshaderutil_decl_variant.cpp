@@ -1,11 +1,9 @@
 #include "f3_common.h"
-// src/bsshader/bsshaderutil_decl_variant.cpp - declaration variant unit created 2026-10-26 by decl_variants.py for paused function 0x00b6bee0: the skeleton of src/bsshader/bsshaderutil.cpp
+// src/bsshader/bsshaderutil_decl_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // with declarations corrected to what the original code does (bsshaderutil_decls.h: virtual void vfn_48() = 0; -> virtual void vfn_48(void* a, void* b, int c) =; bsshaderutil_decls.h: virtual void Unk_2A() = 0; virtual void Un -> virtual void Unk_2A() = 0; virtual void Un). Move the function to its real unit once
 // that unit declares it this way.
 
 #include "bsshaderutil_decls_decl_bsshaderutil.h"
-#pragma optimize("", off)
-#pragma optimize("", on)
 class NiRefObject
 {
   public:

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nigpuprogramcache.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nigpuprogramcache.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nigpuprogramcache.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nigpuprogramcache.cpp)
 
 extern void* DAT_11ac230;
 // @fnv 0x00aa1ab0
@@ -890,7 +889,7 @@ struct Ee9b10_Map
     int unk00;
     unsigned int m_uiHashSize;
     MapItem** m_ppkHashTable;
-    bool __declspec(noinline) Lookup(NiFixedString& key, Ee9b10_Value*& val);
+    bool Lookup(NiFixedString& key, Ee9b10_Value*& val);
 };
 
 struct Ee9b10_Visitor
@@ -1492,7 +1491,7 @@ class NiGPUProgramCacheE93 : public FixedStringMap
 };
 
 // Loads the GPU program cache file, validates header, version, and identifiers, then reads all records and marks loading complete.
-// @f3 0x00c22e20 (community match, verified in this file)
+// @f3 0x00c22e20
 // Fallout 3 uses slot 0x18 for file size in this interface.
 struct CacheFileSizeInterface {
     virtual void vf00();
@@ -1622,7 +1621,7 @@ struct OwnerMap : public FixedStringMap
     void GetNextEntry(MapItem*& pos, NiFixedString& key, NiObjPtr& val);
 };
 
-__declspec(noinline) void OwnerMap::GetNextEntry(MapItem*& pos, NiFixedString& key, NiObjPtr& val)
+void OwnerMap::GetNextEntry(MapItem*& pos, NiFixedString& key, NiObjPtr& val)
 {
     MapItem* item = pos;
     key = item->m_key;

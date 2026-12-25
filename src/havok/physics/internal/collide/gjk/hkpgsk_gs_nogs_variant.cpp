@@ -1,9 +1,6 @@
-// src/havok/physics/internal/collide/gjk/hkpgsk_gs_nogs_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/internal/collide/gjk/hkpgsk.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/internal/collide/gjk/hkpgsk_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/internal/collide/gjk/hkpgsk.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/hkpgsk.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/gjk/hkpgsk.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/hkpgsk.cpp)
 struct Entry
 {
     char pad[12];
@@ -58,7 +55,7 @@ struct Simplex
     int FUN_00da8500(const Vector*, const Vector*, int);
     void hkpGsk_reduceDimensionExtended();
 };
-// @f3 0x00a30ca0 (community match, verified in this file)
+// @f3 0x00a30ca0
 extern const signed char DAT_00e7c778[];
 extern const float DAT_00de6e60;
 extern void __cdecl FUN_0096f780(const Vector*,const Vector*,const Vector*,const Vector*,SegmentClosestResult*);
@@ -237,7 +234,7 @@ struct Collision_workspace
     int FUN_00daad40(Collision_vcls*, Collision_vcls*, void*, Collision_vector*);
 };
 
-// @f3 0x00a345e0 (community match, verified in this file)
+// @f3 0x00a345e0
 // pdb: hkpGsk::getClosestPoint | hkpGsk.obj | fnv360_0822_retail, caller + bridge(call_seq|call_gap) + skyrim(call_seq), high
 int hkpGsk_getClosestPoint(Collision_ctx* self, Collision_in* in, Collision_vector* out, Collision_vector* out2)
 {

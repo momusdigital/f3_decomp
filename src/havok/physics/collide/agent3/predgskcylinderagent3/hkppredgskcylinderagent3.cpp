@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3.cpp)
 
 struct FNVTypeRecord
 {
@@ -26,7 +25,7 @@ struct FNVFlags
     unsigned char unknownA;
     unsigned char flags;
 };
-// @f3 0x009cb230 (community match, verified in this file)
+// @f3 0x009cb230
 int FUN_009cc0e0(FNVPair*,int,FNVFlags*);
 // pdb: hkPredGskCylinderAgent3::create | hkpPredGskCylinderAgent3.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: input, entry, agentData
@@ -139,7 +138,7 @@ struct __declspec(align(16)) LocalSource
 };
 
 // Copies the source, wraps flagged slots in new nodes, runs the flags init and FUN_00d41930, restores old objects, and returns result.val.
-// @f3 0x009cb280 (community match, verified in this file)
+// @f3 0x009cb280
 #include <windows.h>
 extern DWORD DAT_010f3170;
 struct TlsAllocator
@@ -294,7 +293,7 @@ struct D40AF0Mask
 };
 
 // @fnv 0x00d40af0
-static void __declspec(noinline) FUN_00d40af0(D40AF0State* pState, D40AF0Mask* pMask)
+static void FUN_00d40af0(D40AF0State* pState, D40AF0Mask* pMask)
 {
     if (pMask->m_pHeadNode)
     {

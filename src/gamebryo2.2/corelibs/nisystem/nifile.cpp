@@ -9,4 +9,3 @@ NiFile* NiFile::GetFile(const char* name, OpenMode mode, unsigned int bufferSize
     return DAT_011ac224(name, mode, bufferSize);
 }
 // The dispatch helper retains the original unoptimized request construction.
-#pragma optimize("", off)

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nitrishapedynamicdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nitrishapedynamicdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nitrishapedynamicdata.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nitrishapedynamicdata.cpp)
 
 struct NiTriShapeDynamicData
 {
@@ -198,7 +197,7 @@ struct FUN_00a81910_cls
 };
 
 // Calls AppendTriListInfo, then appends the result of FUN_00a7d330(g_011f5af4) and two named values m_usActiveVertices and m_usActiveTriangles to the array.
-// @f3 0x0084c000 (community match, verified in this file)
+// @f3 0x0084c000
 // pdb: NiTriShapeDynamicData::GetViewerStrings | NiTriShapeDynamicData.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkStrings
 void FUN_00a81910_cls::AddActiveCounts(NiArr* a)

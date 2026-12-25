@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00540000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00540000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x005447c0 (community match, verified in this file)
+// @f3 0x005447c0
 namespace f3m_005447c0 {
 extern "C" void* __cdecl _alloca(unsigned int);
 
@@ -108,7 +107,7 @@ bool TESModel::FUN_005447c0(TESFile* file)
 }
 }   // namespace f3m_005447c0
 
-// @f3 0x00550f10 (community match, verified in this file)
+// @f3 0x00550f10
 namespace f3m_00550f10 {
 
 extern "C" void* __cdecl _alloca(unsigned int);
@@ -287,7 +286,7 @@ bool Target::FUN_00550f10(Reader* reader)
 }
 }   // namespace f3m_00550f10
 
-// @f3 0x00552310 (community match, verified in this file)
+// @f3 0x00552310
 namespace f3m_00552310 {
 extern "C" void* __cdecl _alloca(unsigned int);
 class RecordFile {

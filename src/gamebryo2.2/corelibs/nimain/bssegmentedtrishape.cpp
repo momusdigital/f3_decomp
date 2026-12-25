@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/bssegmentedtrishape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/bssegmentedtrishape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/bssegmentedtrishape.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/bssegmentedtrishape.cpp)
 
 extern "C" void* g_011f5b40;
 
@@ -871,7 +870,7 @@ struct S00a87620_Obj
     void AddToItemList(ItemList* list);
 };
 
-// @f3 0x00851f50 (community match, verified in this file)
+// @f3 0x00851f50
 // pdb: BSSegmentedTriShape::GetViewerStrings | BSSegmentedTriShape.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void S00a87620_Obj::AddToItemList(ItemList* apItemList)

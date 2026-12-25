@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/niswitchstringextradata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niswitchstringextradata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/niswitchstringextradata.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niswitchstringextradata.cpp)
 
 struct NiRTTI;
 
@@ -145,7 +144,7 @@ struct FUN_00a93a60_shell
 };
 
 // Appends viewer strings for the base object, m_uiSize, each m_ppcValue[i] and m_iIndex to the given string array.
-// @f3 0x0085f840 (community match, verified in this file)
+// @f3 0x0085f840
 // pdb: NiSwitchStringExtraData::GetViewerStrings | NiSwitchStringExtraData.obj | fnv360_0822_retail, strset, low
 // pdb params: pStrings
 void FUN_00a93a60_shell::FUN_00a93a60(StrArr* apViewerStrings)

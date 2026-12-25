@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/visualize/serialize/hkdisplayserializeostream.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/serialize/hkdisplayserializeostream.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/visualize/serialize/hkdisplayserializeostream.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/serialize/hkdisplayserializeostream.cpp)
 
 // @fnv 0x00dda830
 // pdb: hkDisplaySerializeOStream::computeBytesRequired | hkDisplaySerializeOStream.obj | fnv360_0822_retail, objrun_open, low
@@ -95,7 +94,7 @@ struct DDA7C0OStream
 };
 
 // Writes the vertex count and vertices, then the triangle count and triangles, of a geometry to the stream.
-// @f3 0x00a62460 (community match, verified in this file)
+// @f3 0x00a62460
 // The serialized triangle range uses three indices per triangle.
 // Keep the native declaration used by writeTriangle intact.
 struct StreamTriangleIndices
@@ -217,7 +216,7 @@ struct S_00dda740
 };
 
 // Converts the rotation matrix to a quaternion and writes the translation and quaternion components to the stream.
-// @f3 0x00a623b0 (community match, verified in this file)
+// @f3 0x00a623b0
 struct Vector474 {
     float x,y,z,w;
     __forceinline void Copy(const Vector474& value) { x=value.x;y=value.y;z=value.z;w=value.w; }
@@ -330,7 +329,7 @@ struct DDA8C0Writer
     void WriteShape(Shape* p);
 };
 // Writes a Shape to the stream by dispatching on its tag and serializing the tag-specific fields via the writer's hash and write helpers.
-// @f3 0x00a625d0 (community match, verified in this file)
+// @f3 0x00a625d0
 // pdb: hkDisplaySerializeOStream::writeDisplayGeometry | hkDisplaySerializeOStream.obj | fnv360_0822_retail, call_gap, low
 // pdb params: dg
 void DDA8C0Writer::WriteShape(Shape* p)

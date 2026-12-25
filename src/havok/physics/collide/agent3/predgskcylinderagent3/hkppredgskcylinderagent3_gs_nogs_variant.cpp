@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3_gs_nogs_variant.cpp - flag-variant unit created 2026-10-30 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskcylinderagent3/hkppredgskcylinderagent3.cpp)
 struct FNVTypeRecord
 {
     int unknown0;
@@ -3481,7 +3478,7 @@ struct VecArg
         return ptr;
     }
 };
-// @f3 0x009cb440 (community match, verified in this file)
+// @f3 0x009cb440
 extern unsigned long DAT_010f3170;
 extern unsigned long DAT_0116913c;
 extern const double FUN_00e7f380;

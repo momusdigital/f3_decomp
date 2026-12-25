@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00e20000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e20000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -10,7 +9,7 @@ struct FUN_00e3f340_Class
     void* __thiscall GetEntryByArg(int arg);
 };
 
-// @f3 0x00448800 (community match, verified in this file)
+// @f3 0x00448800
 #include <stdlib.h>
 
 struct FUN_00e3f340_Stand
@@ -1177,15 +1176,14 @@ unsigned int __cdecl FUN_00e31570(unsigned char a1, unsigned int* a2);
 
 int __cdecl FUN_00e31570(int a, int* c);
 
-extern "C" void _ReadWriteBarrier(void);
 extern int DAT_010eb770;
 
 struct Base_b4888
 {
     unsigned int unk00;
     unsigned short unk04;
-    volatile unsigned short m_06;
-    volatile unsigned int m_08;
+    unsigned short m_06;
+    unsigned int m_08;
 
     Base_b4888()
     {
@@ -1195,7 +1193,7 @@ struct Base_b4888
     }
 };
 
-// @f3 0x00453910 (community match, verified in this file)
+// @f3 0x00453910
 extern int DAT_0106dcf4;
 extern void* DAT_0106dcf8;
 extern unsigned short DAT_0106dcfc;
@@ -1279,7 +1277,7 @@ struct S_00e3ae70_cls
     void SetItemValues(unsigned int a1, unsigned int a2, float a3, float a4);
 };
 
-// @f3 0x00a704d0 (community match, verified in this file)
+// @f3 0x00a704d0
 namespace f3m_00a704d0 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
@@ -1379,7 +1377,7 @@ struct FUN_00e3c5b0 : S_00e3c5b0_Base
     FUN_00e3c5b0(float f);
 };
 // Initializes the base with type 0x17 and flag 4, stores f in unk3c and sets unk40 to 6.
-// @f3 0x00a72bc0 (community match, verified in this file)
+// @f3 0x00a72bc0
 // pdb: hkpSimpleMeshShape::hkpSimpleMeshShape | hkpSimpleMeshShape.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: radius
 FUN_00e3c5b0::FUN_00e3c5b0(float f) : S_00e3c5b0_Base(0x16)
@@ -1467,7 +1465,7 @@ struct FUN_00e3ec00_Class
 };
 
 // Returns unk2c plus the sum of GetTotal() over the unk2c elements of unk28.
-// @f3 0x0091ab10 (community match, verified in this file)
+// @f3 0x0091ab10
 struct ClassLayout_91ab10
 {
     virtual void s00();
@@ -1785,7 +1783,7 @@ struct FNVTreeNode
     FNVTreeNode* __thiscall FindChildByName(const char* name);
 };
 // Searches children recursively for a node whose tagged name string matches name, returning the first match or 0.
-// @f3 0x0043c600 (community match, verified in this file)
+// @f3 0x0043c600
 namespace f3m_0043c600
 {
 struct QNode;
@@ -1958,7 +1956,7 @@ struct FUN_00e31080
     FUN_00e31080();
 };
 // Constructor that initializes four float fields to 0.001f, four unsigned short fields to 3, and four unsigned char fields to 1.
-// @f3 0x00423780 (community match, verified in this file)
+// @f3 0x00423780
 namespace v_00423780 {
 struct Vec3
 {
@@ -2015,7 +2013,7 @@ __int64 probe_caller(void)
 typedef __int64 (*probe_fn)(void);
 probe_fn volatile g_keep = probe_caller;
 
-volatile unsigned int g_be_sink_e2f9;
+unsigned int g_be_sink_e2f9;
 
 extern "C" double __cdecl fabs(double);
 struct S00e311f0_V
@@ -2108,7 +2106,7 @@ struct hkBoolX
 
 struct S3b010Links
 {
-    volatile unsigned short unk00;
+    unsigned short unk00;
     int unk04;
     int unk08;
 
@@ -2133,7 +2131,7 @@ struct S3b010Obj
 };
 
 // Initializes S3b010Obj fields to default values and calls m_0c.FUN_00d21ce0(this) before returning this.
-// @f3 0x00a70be0 (community match, verified in this file)
+// @f3 0x00a70be0
 struct FUN_00d21ce0_cls
 {
     unsigned short unk00;
@@ -2451,7 +2449,6 @@ struct PlaneVector
 
 }  // namespace fnv_00e2cfe0
 
-extern "C" void _ReadWriteBarrier(void);
 struct Chain
 {
     int unk00;
@@ -2546,9 +2543,7 @@ void __cdecl FUN_00e2b9b0(Chain* chain, Node* source, Manager* manager)
     destination->value = source->value;
     destination->vector.q = source->vector.q;
     int best = source->id;
-    _ReadWriteBarrier();
     destination->id = best;
-    _ReadWriteBarrier();
 
     if (manager->tail != 0)
     {
@@ -2577,13 +2572,11 @@ void __cdecl FUN_00e2b9b0(Chain* chain, Node* source, Manager* manager)
     for (int index = iCount - 1; index >= 0; --index)
     {
         int value = chain->value;
-        _ReadWriteBarrier();
         destination->chainValues[index] = value;
         chain = chain->next;
     }
 }
 
-extern "C" void _ReadWriteBarrier();
 struct PlaneIndex
 {
     unsigned short value;
@@ -3006,7 +2999,6 @@ struct FanBuilder
 #include <xmmintrin.h>
 #include <math.h>
 namespace fnv_00e2d550 {
-extern "C" void _ReadWriteBarrier();
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
     float m128_f32[4];
@@ -3074,7 +3066,7 @@ template <class T> struct TyremarkArray
     }
 };
 
-// @f3 0x0093d830 (community match, verified in this file)
+// @f3 0x0093d830
 namespace f3m_0093d830 {
 int __cdecl hkString_strCmp(const char* pcA, const char* pcB);
 
@@ -3106,7 +3098,7 @@ int* Table93d830::FUN_0093d830(const char* pcName)
 }
 }   // namespace f3m_0093d830
 
-// @f3 0x0093d810 (community match, verified in this file)
+// @f3 0x0093d810
 namespace f3m_0093d810 {
 // Class-member accessor: construct a two-pointer result from the member address and struct class.
 namespace f3m_0093d810 {

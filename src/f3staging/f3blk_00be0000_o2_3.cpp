@@ -4,12 +4,11 @@
 #include <windows.h>
 #include <windows.h>
 #include <string.h>
-// src/f3staging/f3blk_00be0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00be0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x00bff8ce (community match, verified in this file)
+// @f3 0x00bff8ce
 namespace f3m_00bff8ce {
 void __cdecl FUN_00bff8ce(LPCRITICAL_SECTION cs)
 {
@@ -17,14 +16,14 @@ void __cdecl FUN_00bff8ce(LPCRITICAL_SECTION cs)
 }
 }   // namespace f3m_00bff8ce
 
-// @f3 0x00bff8ad (community match, verified in this file)
+// @f3 0x00bff8ad
 namespace f3m_00bff8ad {
 typedef void (__stdcall *Handler)(int);
 extern Handler DAT_00d9b094;
 void __cdecl FUN_00bff8ad(int arg) { DAT_00d9b094(arg); }
 }   // namespace f3m_00bff8ad
 
-// @f3 0x00bff8b8 (community match, verified in this file)
+// @f3 0x00bff8b8
 #include <windows.h>
 namespace f3m_00bff8b8 {
 // pdb: _Mtxdst | xmtx.obj | fnv360_0721_beta, objrun, medium
@@ -35,7 +34,7 @@ void __cdecl FUN_00bff8b8(LPCRITICAL_SECTION cs)
 }
 }   // namespace f3m_00bff8b8
 
-// @f3 0x00bff8c3 (community match, verified in this file)
+// @f3 0x00bff8c3
 namespace f3m_00bff8c3 {
 // Runtime library helper: takes the lock it is given (the C++ library's mutex 'lock' routine).
 // DAT_00d9b09c is the program's import slot of the system routine EnterCriticalSection.
@@ -47,7 +46,7 @@ void __cdecl FUN_00bff8c3(void* mutex)
 }
 }   // namespace f3m_00bff8c3
 
-// @f3 0x00bff487 (community match, verified in this file)
+// @f3 0x00bff487
 namespace f3m_00bff487 {
 namespace f3m_00bff487 {
 void* __cdecl FUN_00401000(unsigned int size);
@@ -66,7 +65,7 @@ Mutex* Mutex::FUN_00bff487()
 }
 }   // namespace f3m_00bff487
 
-// @f3 0x00bff49f (community match, verified in this file)
+// @f3 0x00bff49f
 namespace f3m_00bff49f {
 namespace f3m_00bff49f {
 void __cdecl FUN_00401010(void* p);
@@ -84,7 +83,7 @@ void Mutex::FUN_00bff49f()
 }
 }   // namespace f3m_00bff49f
 
-// @f3 0x00bff8d9 (community match, verified in this file)
+// @f3 0x00bff8d9
 namespace f3m_00bff8d9 {
 namespace f3m_00bff8d9 {
 typedef void (__cdecl* AtexitFn)();
@@ -103,7 +102,7 @@ void __cdecl FUN_00bff8d9(AtexitFn pf)
 }
 }   // namespace f3m_00bff8d9
 
-// @f3 0x00bff8f9 (community match, verified in this file)
+// @f3 0x00bff8f9
 namespace f3m_00bff8f9 {
 namespace f3m_00bff8f9 {
 typedef void (__cdecl* AtexitFn)();
@@ -123,7 +122,7 @@ void Init_atexit::FUN_00bff8f9()
 }
 }   // namespace f3m_00bff8f9
 
-// @f3 0x00bff120 (community match, verified in this file)
+// @f3 0x00bff120
 namespace f3m_00bff120 {
 namespace f3m_00bff120 {
 struct Rmtx { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; };
@@ -144,7 +143,7 @@ void Init_locks::FUN_00bff120()
 }
 }   // namespace f3m_00bff120
 
-// @f3 0x00bff4b4 (community match, verified in this file)
+// @f3 0x00bff4b4
 namespace f3m_00bff4b4 {
 namespace f3m_00bff4b4 {
 struct ios_ {
@@ -172,7 +171,7 @@ Init_cerr* Init_cerr::FUN_00bff4b4()
 }
 }   // namespace f3m_00bff4b4
 
-// @f3 0x00bff0f1 (community match, verified in this file)
+// @f3 0x00bff0f1
 namespace f3m_00bff0f1 {
 namespace f3m_00bff0f1 {
 struct Rmtx { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; };

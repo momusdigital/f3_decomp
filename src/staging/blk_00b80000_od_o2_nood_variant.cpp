@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/staging/blk_00b80000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00b80000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00b80000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00b80000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00b80000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 
 struct FNVVec3
@@ -176,7 +173,7 @@ struct FUN_00a69400 : FUN_00a693e0
     {}
     void FUN_00a694a0(void*);
 };
-// @f3 0x00b1e2f0 (community match, verified in this file)
+// @f3 0x00b1e2f0
 __forceinline int RetrySide(const NiPlane& q,const FNVVec3& p) {float d=(q.normal.x*p.x + q.normal.y*p.y + q.normal.z*p.z) - q.constant; if(d<0.0f)return 2; if(d>0.0f)return 1; return 0;}
 unsigned char __stdcall FUN_00b9c020(FNVCuboid* p1, FNVCuboid* p2)
 {

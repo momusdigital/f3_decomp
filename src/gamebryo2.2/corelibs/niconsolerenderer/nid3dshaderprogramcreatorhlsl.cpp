@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 struct NiD3DPixelShader
 {
@@ -1400,7 +1399,7 @@ struct S00e96610_Creator
 };
 
 // Compiles a vertex shader from pcFileName and creates a D3D vertex shader, returning a configured S00e96610_VS or null on failure.
-// @f3 0x008974f0 (community match, verified in this file)
+// @f3 0x008974f0
 const char* __stdcall FUN_00c20850(void* pDevice);
 
 S00e96610_VS::~S00e96610_VS()
@@ -1560,7 +1559,7 @@ struct HLSLFileShaderCreator : NiD3DShaderProgramCreatorHLSL
 };
 
 // Creates an HLSLPixelShaderObj by compiling a shader file and configuring the new object with the compiled code and metadata.
-// @f3 0x00897870 (community match, verified in this file)
+// @f3 0x00897870
 // pdb: NiD3DShaderProgramCreatorHLSL::CreatePixelShaderFromFile | NiD3DShaderProgramCreatorHLSL.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pcFileName, pcShaderName, pcEntryPoint, pcShaderTarget, bRecoverable
 HLSLPixelShaderObj* HLSLFileShaderCreator::FUN_00e96990(ShaderArgs args, const char* pcEntryPoint,

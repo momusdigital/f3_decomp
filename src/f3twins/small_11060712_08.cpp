@@ -14,7 +14,7 @@ void __cdecl FUN_00c16549(int);
 void __cdecl FUN_00c08c89(LI*);
 void __cdecl FUN_00c08d0f(LI*);
 void __cdecl FUN_00c08b49(LI*);
-static __declspec(noinline) LI* FUN_00c08dbf(LI** pp, LI* n)
+static LI* FUN_00c08dbf(LI** pp, LI* n)
 {
     if (!n || !pp)
         return 0;

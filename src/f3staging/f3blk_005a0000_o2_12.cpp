@@ -1,13 +1,12 @@
 #include <string.h>
 #include <string.h>
 #include <string.h>
-// src/f3staging/f3blk_005a0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_005a0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x005a68a0 (community match, verified in this file)
+// @f3 0x005a68a0
 namespace f3m_005a68a0 {
 namespace N5a68a0 {
 class Form {
@@ -134,7 +133,7 @@ bool N5a68a0::Condition::FUN_005a68a0(Ref* ref) {
 }
 }   // namespace f3m_005a68a0
 
-// @f3 0x005a4c70 (community match, verified in this file)
+// @f3 0x005a4c70
 namespace f3m_005a4c70 {
 namespace f3m_005a4c70 {
 struct Located { char pad[0x3c]; void* unk3C; };

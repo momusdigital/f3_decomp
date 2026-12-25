@@ -1,11 +1,10 @@
 #include <windows.h>
-// src/f3staging/f3blk_006a0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_006a0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x006a3f60 (community match, verified in this file)
+// @f3 0x006a3f60
 namespace f3m_006a3f60 {
 class FUN_006a2e70{
 public:
@@ -52,7 +51,7 @@ BoundItemEffect::BoundItemEffect(void* a,void* b,void* c):FUN_006a2e70(a,b,c),m4
 }
 }   // namespace f3m_006a3f60
 
-// @f3 0x006a84c0 (community match, verified in this file)
+// @f3 0x006a84c0
 namespace f3m_006a84c0 {
 
 namespace Destroy0559 {
@@ -96,7 +95,7 @@ FUN_006a84c0::~FUN_006a84c0() {}
 }
 }   // namespace f3m_006a84c0
 
-// @f3 0x006ba480 (community match, verified in this file)
+// @f3 0x006ba480
 namespace f3m_006ba480 {
 namespace Construct6ba4 {
 struct Entry {unsigned flags;int unk04;int unk08;int unk0C;bool Valid(){return (flags>>1)&1;}};
@@ -177,7 +176,7 @@ Owner::Owner(void* first,void* second,Source* source) {
 }
 }   // namespace f3m_006ba480
 
-// @f3 0x006b3930 (community match, verified in this file)
+// @f3 0x006b3930
 #include <windows.h>
 namespace f3m_006b3930 {
 
@@ -471,7 +470,7 @@ void NiNameOwner::FUN_006b3930()
 }
 }   // namespace f3m_006b3930
 
-// @f3 0x006b3e70 (community match, verified in this file)
+// @f3 0x006b3e70
 namespace f3m_006b3e70 {
 namespace f3m_6b3e70 {
 class QHeap { public: void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* p); };

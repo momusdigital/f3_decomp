@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/staging/blk_00ce0000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00ce0000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/staging/blk_00ce0000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00ce0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ce0000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 
 struct __declspec(align(16)) SortElem16
@@ -17,7 +14,7 @@ struct __declspec(align(16)) SortElem16
 
 typedef bool(__cdecl* SortElemLess)(const SortElem16& a, const SortElem16& b);
 
-// @f3 0x00a600a0 (community match, verified in this file)
+// @f3 0x00a600a0
 // The fixed symbol uses the pack's SortElem16 name, but this specialization
 // operates on two-word records. Keep that storage layout separate from the
 // opaque type names used in the comparator's fixed signature.
@@ -91,7 +88,7 @@ extern "C" __m128 _mm_unpackhi_ps(__m128, __m128);
 struct QuaternionVector
 {
     __m128 value;
-    __declspec(noinline) void FUN_00c66320(const QuaternionVector* left, const QuaternionVector* right)
+    void FUN_00c66320(const QuaternionVector* left, const QuaternionVector* right)
     {
         __m128 a = left->value;
         __m128 b = right->value;
@@ -188,7 +185,6 @@ extern "C" __m128 _mm_min_ps(__m128 a, __m128 b);
 extern "C" __m128 _mm_max_ps(__m128 a, __m128 b);
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern unsigned int DAT_0126835c;
 void* __cdecl FUN_00c85750(void);
 struct S00cfac20_Vec
@@ -241,8 +237,7 @@ static inline void S00cfac20_timer(const char* name)
     if (p < mon->end)
     {
         *(const char**)p = name;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         *(unsigned int*)(p + 4) = t;
         p += 0xc;
         mon->cur = p;

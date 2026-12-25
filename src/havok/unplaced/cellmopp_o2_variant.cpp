@@ -1,9 +1,7 @@
 #include "f3_common.h"
-// src/havok/unplaced/cellmopp_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/havok/unplaced/cellmopp.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/havok/unplaced/cellmopp_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/unplaced/cellmopp.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/cellmopp.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/unplaced/cellmopp.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/havok/cellmopp.cpp)
 
 struct Child;
 struct Item
@@ -131,7 +129,7 @@ struct Child
     virtual bool IsRejected(int value);
 };
 
-// @f3 0x00910e00 (community match, verified in this file)
+// @f3 0x00910e00
 struct S_00910e00_Child
 {
     virtual void v00();
@@ -262,7 +260,7 @@ struct HC1Base
     bool __thiscall FUN_00aa0ad0(NiStream* stream);
     void __thiscall FUN_00ca4f40(NiStream* stream);
 };
-// @f3 0x00910ef0 (community match, verified in this file)
+// @f3 0x00910ef0
 namespace Task1473 {
 struct First {
  virtual void v00(); virtual void v04(); virtual void v08();
@@ -351,7 +349,7 @@ struct Owner
         return 0;
     }
 };
-// @f3 0x00910f30 (community match, verified in this file)
+// @f3 0x00910f30
 struct NodeF3
 {
     virtual void v00();
@@ -696,7 +694,7 @@ class FUN_00ca4fd0_cls
     void FUN_00ca4fd0(int first);
 };
 
-// @f3 0x00911010 (community match, verified in this file)
+// @f3 0x00911010
 struct FUN_00ca4fd0_Node
 {
     virtual void f00();
@@ -1104,7 +1102,7 @@ struct S00cb0820_World
     void FUN_00cb0820(S00cb0820_Outer* a1);
 };
 
-// @f3 0x00922340 (community match, verified in this file)
+// @f3 0x00922340
 #include <windows.h>
 struct MyPool
 {
@@ -1262,7 +1260,7 @@ struct FUN_00cb00a0_Class
     void FUN_00cb00a0(char*);
 };
 
-// @f3 0x00921ce0 (community match, verified in this file)
+// @f3 0x00921ce0
 struct FUN_00cb00a0_ClassF3 { void FUN_00910e70(char* object); };
 // pdb: bhkTriSampledHeightFieldBvTreeShape::LoadBinary | bhkTriSampledHeightFieldBvTreeShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
@@ -1341,7 +1339,7 @@ struct T
     void FUN_00ca4f80(void*);
 };
 
-// @f3 0x00921d60 (community match, verified in this file)
+// @f3 0x00921d60
 // pdb: bhkTriSampledHeightFieldBvTreeShape::SaveBinary | bhkTriSampledHeightFieldBvTreeShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
 void T::FUN_00cb0120(void* arg)
@@ -1350,7 +1348,7 @@ void T::FUN_00cb0120(void* arg)
     unsigned char* context = (unsigned char*)arg;
     if (context[0x1e4] != 1)
     {
-        volatile unsigned int* data = (volatile unsigned int*)Query(&local);
+        volatile unsigned int* data = (unsigned int*)Query(&local);
         if (data)
         {
             data[0x4] = _byteswap_ulong(data[0x4]);
@@ -1367,7 +1365,7 @@ void T::FUN_00cb0120(void* arg)
     FUN_00ca4f80(arg);
     if (context[0x1e4] != 1)
     {
-        volatile unsigned int* data = (volatile unsigned int*)Query(&local);
+        volatile unsigned int* data = (unsigned int*)Query(&local);
         if (data)
         {
             data[0x4] = _byteswap_ulong(data[0x4]);
@@ -1410,7 +1408,7 @@ struct ValueOwner
     bool __thiscall FUN_00c84ec0(int a);
     bool __thiscall FUN_00ca5040(int a);
 };
-// @f3 0x00911050 (community match, verified in this file)
+// @f3 0x00911050
 struct Node_00ca5040
 {
     virtual void f00();

@@ -1,8 +1,7 @@
 // staging/blk_00cc0000_o2.cpp: CacheOwner_cls, Owner, Obj, hkVector4CDA and more (184 functions)
 #include <math.h>
 #include "f3_common.h"
-// src/staging/blk_00cc0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00cc0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -2303,7 +2302,7 @@ class NodeA_cls : public NodeRoot_cls {
 public:
     int unk04;
     int unk08;
-    volatile int m_0c;
+    int m_0c;
     NodeA_cls() : NodeRoot_cls() {
         m_0c = 0;
         g_ctorCount1 += 1;
@@ -3210,7 +3209,7 @@ class NodeA_cls : public NodeRoot_cls {
 public:
     int unk04;
     int unk08;
-    volatile int m_0c;
+    int m_0c;
     NodeA_cls() : NodeRoot_cls() {
         m_0c = 0;
         g_ctorCount1 += 1;
@@ -6796,7 +6795,7 @@ struct FNVRefVTable {
 };
 struct FNVRefObj {
     FNVRefVTable* m_ppVirtualMethodTable;
-    volatile long m_refcount;
+    long m_refcount;
 };
 struct FNVHolder {
     void* m_ppVirtualMethodTable;
@@ -12144,7 +12143,7 @@ struct HavokElementArray
 struct FUN_00cd3410
 {
     void* volatile m_pVtable;           // 0x00
-    volatile float m_fEarlyOutDistance;  // 0x04
+    float m_fEarlyOutDistance;  // 0x04
     int m_unk08;                        // 0x08
     int m_unk0c;                        // 0x0c
     void* m_pHits;                      // 0x10
@@ -12152,7 +12151,7 @@ struct FUN_00cd3410
     int m_iHitsCapFlags;                // 0x18
     int m_unk1c;                        // 0x1c
     ContactPointPair m_kHits[8];               // 0x20 (8 * 112 = 0x380)
-    volatile unsigned int m_3a0;        // 0x3a0
+    unsigned int m_3a0;        // 0x3a0
     HavokElementArray m_a1;                   // 0x3a4
     HavokElementArray m_a2;                   // 0x3b0
     HavokElementArray m_a3;                   // 0x3bc
@@ -12347,7 +12346,7 @@ void __cdecl FUN_00cc1960(void)
 struct RefObjC {
     virtual ~RefObjC();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
@@ -12361,7 +12360,7 @@ struct LargeArrayC {
     unsigned int m_uiESize;
     unsigned int m_uiGrowBy;
     void SetSize(unsigned int uiMaxSize);
-    __declspec(noinline) void SetAt(unsigned int uiIndex, const T& element)
+    void SetAt(unsigned int uiIndex, const T& element)
     {
         if (uiIndex >= m_uiSize) {
             m_uiSize = uiIndex + 1;
@@ -12957,7 +12956,7 @@ struct S_00cc5b90_Node
 };
 struct S_00cc5b90_Scope
 {
-    volatile int savedState;
+    int savedState;
     S_00cc5b90_Scope()
     {
         int* currentState = reinterpret_cast<int*>(
@@ -16219,7 +16218,7 @@ struct Bool {
 struct Shape {
     int unk00, unk04, unk08, type;
     __m128 unk10, vertexA, vertexB, vertexC;
-    Bool isTriangle() const {Bool result=type==3; _ReadWriteBarrier(); return result;}
+    Bool isTriangle() const {Bool result=type==3;  return result;}
 };
 struct Body {
     Shape* shape;
@@ -16232,8 +16231,8 @@ struct Body {
     char kind,unk29,unk2a,unk2b;
     unsigned flags;
     void FUN_00c90510();
-    Bool isSpecial() const {Bool result=kind==1; _ReadWriteBarrier(); return result;}
-    Bool isFlagged() const {Bool result=(flags&0x7f)==30; _ReadWriteBarrier(); return result;}
+    Bool isSpecial() const {Bool result=kind==1;  return result;}
+    Bool isFlagged() const {Bool result=(flags&0x7f)==30;  return result;}
 };
 struct ShapeKeys { unsigned keys[8]; };
 struct Collision {
@@ -16255,7 +16254,7 @@ template<class T> struct PointArray {
     __forceinline void append(const T& value) {reserve(); new(data+count) T(value); ++count;}
     T& expand() {reserve(); return data[count++];}
     __forceinline void appendPointer(Body* value) {
-        reserve(); T* item=data+count; _ReadWriteBarrier(); *item=value; ++count;
+        reserve(); T* item=data+count;  *item=value; ++count;
     }
     int find(Body* value) const {
         for(int i=0;i<count;++i) if(data[i]==value) return i;
@@ -16347,8 +16346,7 @@ struct TimerBuffer {
         TimerEvent* event = current;
         if (event < end) {
             event->name = name;
-            _ReadWriteBarrier();
-            volatile unsigned int ticks = (unsigned int)__rdtsc();
+            unsigned int ticks = (unsigned int)__rdtsc();
             event->ticks = ticks;
             current = event + 1;
         }

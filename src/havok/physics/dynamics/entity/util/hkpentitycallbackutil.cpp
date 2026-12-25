@@ -1,7 +1,6 @@
 #include "f3_common.h"
 #include "havok/hkMonitorStream.h"
-// src/havok/physics/dynamics/entity/util/hkpentitycallbackutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/util/hkpentitycallbackutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/entity/util/hkpentitycallbackutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/entity/util/hkpentitycallbackutil.cpp)
 
 struct CFF9B0SmallArray
 {
@@ -36,7 +35,6 @@ void CFF9B0CleanupListeners(CFF9B0SmallArray* a, CFF9B0SmallArray* b)
     FUN_00cff9b0(*b);
 }
 
-extern "C" void _ReadWriteBarrier();
 extern "C" unsigned __int64 __rdtsc();
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0126835c;
@@ -196,7 +194,7 @@ struct World833
     Array833 contactPointListeners;
 };
 
-static __declspec(noinline) void FUN_00cff9b0(Array833& listeners)
+static void FUN_00cff9b0(Array833& listeners)
 {
     for (int index = listeners.size - 1; index >= 0; --index)
     {
@@ -209,7 +207,7 @@ static __declspec(noinline) void FUN_00cff9b0(Array833& listeners)
     }
 }
 // Invokes HandleContactPointEvent on each non-null contact point listener in world->contactPointListeners, then removes null entries via FUN_00cff9b0.
-// @f3 0x009884d0 (community match, verified in this file)
+// @f3 0x009884d0
 void __cdecl FUN_00cfff00(World833* world, ContactPointEvent* event)
 {
     ActionArrayF3& listeners = world->m_actionListeners;
@@ -407,7 +405,7 @@ struct Class_00cffab0
 };
 
 // Calls vfn2 on the container's listeners, then vfn4 / vfn6 on the other listener arrays until each is empty, with UpdateNodeSlotIndices in between.
-// @f3 0x00987de0 (community match, verified in this file)
+// @f3 0x00987de0
 void __cdecl FUN_00cffab0(Class_00cffab0* obj)
 {
     Container_00cffab0* container = obj->m_container214;
@@ -456,7 +454,6 @@ struct CFFCF0TimerCommand
 
     __forceinline void setTime(volatile unsigned int& ticks)
     {
-        _ReadWriteBarrier();
         ticks = (unsigned int)__rdtsc();
         m_uiStartTicks = ticks;
     }
@@ -499,7 +496,6 @@ struct CFFCF0Owner
     CFFCF0ListenerList* m_listenerList;
 };
 
-extern "C" void _ReadWriteBarrier(void);
 
 extern DWORD DAT_0126835c;
 
@@ -523,13 +519,11 @@ struct ProfBuf
 typedef LPVOID(WINAPI* PFN_TlsGetValue)(DWORD dwTlsIndex);
 
 extern DWORD DAT_0126835c;
-extern "C" void _ReadWriteBarrier(void);
 
 unsigned __int64 __cdecl __rdtsc(void);
 
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 extern unsigned long DAT_0126835c;
 extern char DAT_010cca44[];
 extern char DAT_010c41f8[];
@@ -553,7 +547,6 @@ static inline void TimerWriteV(const char* name, volatile unsigned int& t)
     {
         TimerEntry* h = (TimerEntry*)s->m_cur;
         h->m_name = name;
-        _ReadWriteBarrier();
         t = (unsigned int)__rdtsc();
         h->m_uiCommandId = t;
         s->m_cur = (char*)(h + 1);
@@ -604,8 +597,8 @@ void __cdecl FUN_00d00110(ListenerOwner* owner, ListenerEvent* event)
     {
         if (kListeners.m_data[i] != 0)
         {
-            volatile unsigned int t1;
-            volatile unsigned int uiTimerEnd;
+            unsigned int t1;
+            unsigned int uiTimerEnd;
             TimerWriteV(DAT_010cca44, t1);
             ((ContactListener*)kListeners.m_data[i])->callback(event);
             TimerWriteV(DAT_010c41f8, uiTimerEnd);
@@ -647,7 +640,7 @@ struct CEvent
     void* m_pOwnerObject;
 };
 extern unsigned int g_tcpTlsIndex;
-static void __declspec(noinline) FUN_00cff9b0(CFF9B0SmallArray& a);
+static void FUN_00cff9b0(CFF9B0SmallArray& a);
 struct CManager
 {
     int unk000;
@@ -798,8 +791,7 @@ void FUN_00d001c0(CManager* mgr, CEvent* ev)
             {
                 CProfileMarker* marker = tls->m_cur;
                 marker->m_name = "TtcpRemCb";
-                _ReadWriteBarrier();
-                volatile unsigned int timestamp = (unsigned int)__rdtsc();
+                unsigned int timestamp = (unsigned int)__rdtsc();
                 marker->m_tsc = timestamp;
                 tls->m_cur = marker + 1;
             }
@@ -813,8 +805,7 @@ void FUN_00d001c0(CManager* mgr, CEvent* ev)
             {
                 CProfileMarker* marker = tls->m_cur;
                 marker->m_name = "Et";
-                _ReadWriteBarrier();
-                volatile unsigned int timestamp = (unsigned int)__rdtsc();
+                unsigned int timestamp = (unsigned int)__rdtsc();
                 void* p = (void*)&timestamp;
                 marker->m_tsc = timestamp;
                 tls->m_cur = marker + 1;
@@ -862,7 +853,7 @@ struct ProfOwner_cffa00
 };
 
 // Iterates pOwner->m_pItems in reverse, writing TtentAddCb/Et rdtsc ticks to the TLS ProfBuf and calling vtbl04 on each item.
-// @f3 0x00987d30 (community match, verified in this file)
+// @f3 0x00987d30
 // pdb: hkpWorldCallbackUtil::fireEntityAdded | hkpWorldCallbackUtil.obj | fnv360_0721_beta, ustr_rel, low, conflict (skyrim: hkpEntityCallbackUtil::fireEntityAdded)
 // pdb params: world, entity
 void __cdecl FUN_00cffa00(ProfOwner_cffa00* pOwner)
@@ -928,7 +919,6 @@ void __cdecl FUN_00cfffb0(void* apOwner, void* apParam)
                 {
                     ProfRec* pRec = pBuf->m_pCur;
                     pRec->m_pName = "TtNewCollCb";
-                    _ReadWriteBarrier();
                     tEnter.Record();
                     pRec->m_iTick = tEnter.Read();
                     pBuf->m_pCur = pRec + 1;
@@ -941,7 +931,6 @@ void __cdecl FUN_00cfffb0(void* apOwner, void* apParam)
                 {
                     ProfRec* pRec2 = pBuf2->m_pCur;
                     pRec2->m_pName = "Et";
-                    _ReadWriteBarrier();
                     tExit.Record();
                     pRec2->m_iTick = tExit.Read();
                     pBuf2->m_pCur = pRec2 + 1;
@@ -956,7 +945,6 @@ void __cdecl FUN_00cfffb0(void* apOwner, void* apParam)
 extern DWORD DAT_0126835c;
 extern LPVOID(WINAPI* DAT_00fdf044)(DWORD);
 unsigned __int64 __cdecl __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 struct TaskContext
 {
     DWORD unk00;
@@ -998,7 +986,6 @@ void __cdecl FUN_00d00270(void* pOwner, TaskContext* pContext)
                 if (cur < pBuf->m_pRecordEnd)
                 {
                     cur->m_pName = str_010cca5c;
-                    _ReadWriteBarrier();
                     volatile DWORD dwStartTick = (DWORD)__rdtsc();
                     cur->m_iTick = dwStartTick;
                     cur++;
@@ -1010,7 +997,6 @@ void __cdecl FUN_00d00270(void* pOwner, TaskContext* pContext)
                 if (cur < pBuf->m_pRecordEnd)
                 {
                     cur->m_pName = str_010c41f8;
-                    _ReadWriteBarrier();
                     *pEndTick = (DWORD)__rdtsc();
                     cur->m_iTick = *pEndTick;
                     cur++;

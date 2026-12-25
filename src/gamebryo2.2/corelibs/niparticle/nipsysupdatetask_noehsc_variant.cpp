@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nipsysupdatetask_noehsc_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /Gy (unit src/gamebryo2.2/corelibs/niparticle/nipsysupdatetask.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/gamebryo2.2/corelibs/niparticle/nipsysupdatetask_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/gamebryo2.2/corelibs/niparticle/nipsysupdatetask.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysupdatetask.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nipsysupdatetask.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysupdatetask.cpp)
 extern "C" void* g_01202580;
 void* __cdecl BSLookIKNote_GetRTTI();
 struct NiRefObject
@@ -34,7 +31,7 @@ struct Ref_00c258e0
 {
     virtual void F0();
     virtual void F1();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -57,7 +54,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile lo
 struct FakeSys
 {
     void** vtbl;
-    volatile long ref;
+    long ref;
 };
 struct Task
 {

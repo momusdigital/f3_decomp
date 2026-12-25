@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 struct FUN_00cb18f0_t
 {
@@ -33,7 +32,7 @@ struct FUN_00cb1930_t
     int LookupHashEntry(int key, int defaultValue);
 };
 
-// @f3 0x009227d0 (community match, verified in this file)
+// @f3 0x009227d0
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::getWithDefault | hkMap.obj | fnv360_0822_retail, call_seq, high
 // pdb params: key, def
 int FUN_00cb1930_t::LookupHashEntry(int key,int defaultValue) {
@@ -58,7 +57,7 @@ struct DepthLimit
     int* m_buckets;
 };
 // Hashes key, and if the hash is within the limit, writes the bucket's paired value to out and returns 0; otherwise returns 1.
-// @f3 0x00922820 (community match, verified in this file)
+// @f3 0x00922820
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::get | hkMap.obj | fnv360_0822_retail, call_seq, high
 // pdb params: key, out
 int __fastcall LookupBucketValue(DepthLimit* self, int, int key, int* output) {
@@ -155,7 +154,7 @@ class hkMapBaseCB19
 };
 
 // Removes the map entry at the given slot, invalidates its key, and shifts later entries back to fill the gap.
-// @f3 0x00922860 (community match, verified in this file)
+// @f3 0x00922860
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::remove | hkMap.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: it
 void hkMapBaseCB19::RemoveEntry(void* it) throw()
@@ -215,7 +214,7 @@ class FUN_00cb1830
     FUN_00cb1830(void* ptr, unsigned int sizeInBytes);
 };
 
-// @f3 0x00922640 (community match, verified in this file)
+// @f3 0x00922640
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> > | hkMap.obj | fnv360_0822_retail, call_gap_sim, high
 // pdb params: ptr, sizeInBytes
 FUN_00cb1830::FUN_00cb1830(void* apElements, unsigned int sizeInBytes)
@@ -296,7 +295,7 @@ struct Target
     bool* hkpConvexVerticesConnectivity_isClosed(bool* out);
 };
 // Checks that every edge in the vertex list appears exactly twice with opposite orientation, returning true only when all edge keys have value 3.
-// @f3 0x00a76e00 (community match, verified in this file)
+// @f3 0x00a76e00
 struct EdgeKeyMap
 {
     int* m_elem;
@@ -474,7 +473,7 @@ struct hkMapOperationsCB1F
 };
 
 // Hashes key into the open-addressing table and linearly probes for a matching entry, returning its slot index or a not-found value.
-// @f3 0x00922790 (community match, verified in this file)
+// @f3 0x00922790
 // pdb: hkMapBase<unsigned long,unsigned long,hkMapOperations<unsigned long> >::findKey | hkMap.obj | fnv360_0822_retail, call_gap, high
 // pdb params: key
 __declspec(noinline) int FUN_00cb18f0_t::FindSlot(int key)

@@ -1,9 +1,7 @@
-// src/staging/blk_00d20000_o2_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00d20000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00d20000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/staging/blk_00d20000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d20000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 void __cdecl FUN_00d365d0();
 extern "C" void __cdecl FUN_00d36b70();
@@ -173,7 +171,7 @@ struct AgentFuncsD3D {
     bool m_bA;
     bool m_bB;
 };
-static __declspec(noinline) void InitFuncsB(AgentFuncsD3D* pkFuncs)
+static void InitFuncsB(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateRetObj;
     pkFuncs->m_pfnB = FUN_00d3d3e0;
@@ -182,7 +180,7 @@ static __declspec(noinline) void InitFuncsB(AgentFuncsD3D* pkFuncs)
     pkFuncs->m_bA = false;
     pkFuncs->m_bB = false;
 }
-static __declspec(noinline) void InitFuncsA(AgentFuncsD3D* pkFuncs)
+static void InitFuncsA(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateTargetAgent;
     pkFuncs->m_pfnB = QueryD3DCollector;
@@ -954,11 +952,10 @@ public:
     int r18_08;
 };
 static __forceinline int maxSize(int minimum, int value) {
-    _ReadWriteBarrier();
     return value <= minimum ? minimum : value;
 }
 int FUN_00d365d0(A1Rec* a1, int a2, int a3, int a4, int a5);
-__declspec(noinline) void __cdecl hkpListAgent_initAgentFunc(void* apObject);
+void __cdecl hkpListAgent_initAgentFunc(void* apObject);
 
 #include <xmmintrin.h>
 
@@ -1305,7 +1302,7 @@ struct S00d386c0_CdPointCollector
     virtual void AddCdPoint(const S00d386c0_CdPoint& event);
 };
 
-// @f3 0x009c7730 (community match, verified in this file)
+// @f3 0x009c7730
 // 0x009c7730: hkpSphereTriangleAgent::staticGetClosestPoints(const hkpCdBody& bodyA, const hkpCdBody& bodyB,
 // const hkpCollisionInput& input, hkpCdPointCollector& collector) of Havok 5.5.0 (hkpCollide, compiled with
 // /MT /Ox /Ob1 /Oi /Ot /GF /GS-).

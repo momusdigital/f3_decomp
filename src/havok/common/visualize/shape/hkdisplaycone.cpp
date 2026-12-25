@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/visualize/shape/hkdisplaycone.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplaycone.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/visualize/shape/hkdisplaycone.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/shape/hkdisplaycone.cpp)
 
 #include <xmmintrin.h>
 struct __declspec(align(16)) Vertex
@@ -76,11 +75,11 @@ struct MeshBuilder
     int unk5c;
     Vertex initialVertex;
     int unk70, unk74, unk78, unk7c;
-    volatile int segmentCount;
+    int segmentCount;
     void __thiscall InitializeGeometry();
 };
 // Allocates GeometryBuffers, calls FUN_00de54b0, appends initialVertex to vertices, and fills edges with segmentCount entries.
-// @f3 0x00a6bfd0 (community match, verified in this file)
+// @f3 0x00a6bfd0
 namespace na6bfd0 {
 struct Block { Block* next; };
 struct Bucket { Block* head; int count; };

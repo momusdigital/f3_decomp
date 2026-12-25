@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/common/serialize/packfile/hkpackfilewriter_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-29 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/common/serialize/packfile/hkpackfilewriter.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/serialize/packfile/hkpackfilewriter_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/serialize/packfile/hkpackfilewriter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/packfile/hkpackfilewriter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/packfile/hkpackfilewriter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/packfile/hkpackfilewriter.cpp)
 extern "C" void __cdecl hkString_snprintf(void*, void*, const char*, int, int, int, const char*);
 void __cdecl FUN_00dbda20(void* a, void* b);
 struct FUN_00dbdd40_s
@@ -107,7 +104,7 @@ struct FUN_00dbdb10_buf
 {
     int unk00;
     int unk04;
-    volatile int unk08;
+    int unk08;
     int unk0C;
     int unk10;
     int unk14;
@@ -792,7 +789,7 @@ struct Ragdoll
     unsigned short references;
     Ragdoll* __thiscall FUN_00ce2510(Array<RigidBody*>*, Array<Constraint*>*, Skeleton*, Array<int>*) throw();
 };
-// @f3 0x0095f8b0 (community match, verified in this file)
+// @f3 0x0095f8b0
 struct RawStackAllocator;
 extern "C" __declspec(dllimport) RawStackAllocator* __stdcall FUN_00d9b080(unsigned long);
 extern "C" unsigned long DAT_010f3170;

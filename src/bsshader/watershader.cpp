@@ -2,10 +2,9 @@
 #include "f3_common.h"
 #include "watershader_decls.h"
 extern "C" void* __cdecl memset(void*, int, unsigned int);
-#pragma intrinsic(memset)
 
 // Creates the vertex and pixel shader constant maps once, registers their constants and stores the resulting handles in globals.
-// @f3 0x00b096c0 (community match, verified in this file)
+// @f3 0x00b096c0
 struct WaterFixThreadState
 {
     unsigned int unk000, unk004, unk008, unk00c, unk010, unk014, unk018, unk01c;
@@ -118,7 +117,7 @@ WaterShader::WaterShader()
 }
 
 // Builds a vertex declaration with four entries, creates and initializes a WaterShader, assigns the declaration, and returns the shader.
-// @f3 0x00b09580 (community match, verified in this file)
+// @f3 0x00b09580
 namespace Native1489 {
 struct WaterThreadStateView
 {
@@ -1459,7 +1458,7 @@ class WaterShaderLoader : public WaterShader
     void FUN_00b827c0();
 };
 
-// @f3 0x00b04f50 (community match, verified in this file)
+// @f3 0x00b04f50
 static const char kWaterWater2AbVWaterVHlsl[] = "water\\2_ab\\v\\water.v.hlsl";
 static const char kWaterWater000Vso[] = "WATER000.vso";
 static const char kWaterVertexColors[] = "VERTEX_COLORS";

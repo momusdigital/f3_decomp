@@ -1,7 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nicollision/niunionbv_o2_ob1_noo1_variant.cpp - flag-variant unit created 2026-10-29 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Oy /GS /EHsc /Gy /O2 /Ob1 (unit src/gamebryo2.2/corelibs/nicollision/niunionbv.cpp lists /MT /O1 /Oy /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/gamebryo2.2/corelibs/nicollision/niunionbv_o2_ob1_noo1_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // MSVC 2008 cl does not accept the .inl extension as a source file, so this identical unit is compiled as .cpp by the matcher; the .inl is the source of record.
 //
@@ -147,7 +145,7 @@ struct TexCache
     unsigned int unk00;
     TexArray m_textures;
 };
-// @f3 0x00801ac0 (community match, verified in this file)
+// @f3 0x00801ac0
 namespace Texture1712 {
 class View
 {
@@ -165,7 +163,7 @@ public:
 
 struct Array {
  virtual void slot0(); View** data; unsigned short capacity,size,count,grow;
- __declspec(noinline) void FUN_005b3880(unsigned i,View*& value) {
+ void FUN_005b3880(unsigned i,View*& value) {
  if(i>=size) {size=(unsigned short)(i+1);if(value)++count;}
  else {if(value){if(!data[i])++count;}else if(data[i])--count;}
  data[i]=value;

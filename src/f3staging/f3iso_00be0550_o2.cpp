@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00be0550 (community match, verified in this file)
+// @f3 0x00be0550
 struct AudioHeap { void FUN_0086ba60(void*); };
 extern AudioHeap DAT_01090a78;
 namespace f3m_00be1400 {
@@ -36,7 +36,7 @@ struct Vec {
     unsigned int size() const { return first == 0 ? 0 : (unsigned int)(last - first); }
     Iter begin() { return (Iter(first, this)); }
     Iter end() { return (Iter(last, this)); }
-    __declspec(noinline) void FUN_00be0550(Iter where, unsigned int count, const Elem& val);
+    void FUN_00be0550(Iter where, unsigned int count, const Elem& val);
 };
 }}
 #include <vector>

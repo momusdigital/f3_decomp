@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/weapons/hkpgravitygun.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/weapons/hkpgravitygun.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/weapons/hkpgravitygun.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/weapons/hkpgravitygun.cpp)
 
 #include "havok/hkpGravityGun.h"
 
@@ -52,7 +51,7 @@ class FUN_00e46300 : public FUN_00e466a0
     virtual ~FUN_00e46300();
 };
 
-// @f3 0x00448e80 (community match, verified in this file)
+// @f3 0x00448e80
 #include <string.h>
 
 extern int DAT_00e2c4d0;

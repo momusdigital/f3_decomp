@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/serialize/hkpphysicsdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/serialize/hkpphysicsdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/serialize/hkpphysicsdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/serialize/hkpphysicsdata.cpp)
 
 #include "havok/hkpPhysicsData.h"
 
@@ -16,7 +15,7 @@ struct FUN_00d4c000
     int Method(int a);
 };
 
-// @f3 0x009d8cb0 (community match, verified in this file)
+// @f3 0x009d8cb0
 // pdb: hkpPhysicsData::findPhysicsSystemByName | hkpPhysicsData.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: name
 int FUN_00d4c000::Method(int a)
@@ -71,7 +70,7 @@ struct FUN_00d4c050_obj
 };
 
 // Scans m_10 entries, checks each entry's sub-items via hkString_strCasecmp on the masked field at offset 0x74, and returns the first matching item or 0.
-// @f3 0x009d8d00 (community match, verified in this file)
+// @f3 0x009d8d00
 int __cdecl FUN_00923300(int, int);
 // pdb: hkpPhysicsData::findRigidBodyByName | hkpPhysicsData.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: name
@@ -479,7 +478,7 @@ struct PhysicsDataExt : public hkpPhysicsData
     hkpWorld* CreateWorld(char bRegisterWithMemoryManager) throw();
 };
 
-// @f3 0x009d8b00 (community match, verified in this file)
+// @f3 0x009d8b00
 namespace CWf3_83 {
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
@@ -646,7 +645,7 @@ struct HostType
 };
 
 // Ensures m_08 is allocated, registers client and m_0c, and when value is set allocates a SmallType, calls ProcessCollisionRecords, and appends it to m_0c.
-// @f3 0x009d8da0 (community match, verified in this file)
+// @f3 0x009d8da0
 extern int DAT_010f3170;
 extern int DAT_00e8014c;
 __declspec(dllimport) unsigned long __stdcall TlsGetValue(unsigned long);
@@ -803,7 +802,7 @@ typedef int Owner::*MemberPtr;
 // If value is in owner's list but not entity's, sets entity->m_40, calls entity->AddShape(value) and owner->FUN_00d06130 with the owner index.
 // @fnv 0x00d4bf70
 // pdb: hkpPhysicsSystem::removeRigidBody | hkpPhysicsSystem.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(call_gap), high
-static __declspec(noinline) void hkpPhysicsSystem_removeRigidBody(Owner* owner, Entity* volatile apEntity, MemberPtr valueArg)
+static void hkpPhysicsSystem_removeRigidBody(Owner* owner, Entity* volatile apEntity, MemberPtr valueArg)
 {
     Entity* entity = apEntity;
     Value* pValue;

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/tallgrassgroup.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/tallgrassgroup.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/tallgrassgroup.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/tallgrassgroup.cpp)
 
 extern unsigned int DAT_011f9ef8;
 
@@ -211,7 +210,7 @@ struct RefObject
 
     virtual void DeleteThis();
 
-    volatile long refCount;
+    long refCount;
 
     void Release()
     {

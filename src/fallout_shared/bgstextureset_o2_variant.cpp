@@ -1,8 +1,7 @@
 // fallout_shared/bgstextureset_o2_variant.cpp: ThunkDerived (5 functions)
 #include "f3_common.h"
 #include <windows.h>
-// src/fallout_shared/bgstextureset_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/bgstextureset.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/bgstextureset_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Fallout: New Vegas decompilation: fallout_shared/bgstextureset.cpp.
 #include "bgstextureset_packet.h"
@@ -48,7 +47,7 @@ struct FUN_00b66c40_t
     float fTime;
     float FUN_00b66c40();
 };
-// @f3 0x00aea020 (community match, verified in this file)
+// @f3 0x00aea020
 extern float DAT_0116f24c;
 extern float DAT_0116f250;
 extern float DAT_0116f254;
@@ -257,7 +256,7 @@ class FUN_00b66b80_cls
     float FUN_00b66b80();
 };
 
-// @f3 0x00ae9f70 (community match, verified in this file)
+// @f3 0x00ae9f70
 float FUN_00b66b80_cls::FUN_00b66b80()
 {
     bool ok = (m_20 & 1u) > 0 && DAT_011f9458 > 0.0f;

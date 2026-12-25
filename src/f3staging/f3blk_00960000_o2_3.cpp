@@ -1,11 +1,10 @@
 #include <math.h>
 #include <windows.h>
-// src/f3staging/f3blk_00960000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00960000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x0097a150 (community match, verified in this file)
+// @f3 0x0097a150
 namespace f3m_0097a150 {
 // hkpConstraintInstance::clone (Havok 5.5): a shallow copy shares the constraint data; otherwise the data is cloned
 // when it can have motors, else shared with an extra reference, and the local reference is released after the new

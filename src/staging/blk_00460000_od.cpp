@@ -1,11 +1,10 @@
 #include "f3_common.h"
-// src/staging/blk_00460000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00460000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
 // Calls FUN_00ec825b, passing through p, a, b, c, d and e unchanged.
-// @f3 0x0074b5a0 (community match, verified in this file)
+// @f3 0x0074b5a0
 namespace f3m_0074b5a0 {
 struct Obj74b5a0 {
     virtual void v0();

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00b40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00b40000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -726,11 +725,11 @@ struct FUN_00b7c000_Base
 
 // The derived class whose constructor is FUN_00b57f90: its vtable has 64
 // entries, and it owns the two dwords at 0x7c and 0x80.
-// The two members are volatile so that the compiler keeps the zero stores
+// The second member is volatile so that the compiler keeps its zero store
 // below the vtable store, exactly as in the original.
 struct FUN_00b57f90 : public FUN_00b7c000_Base
 {
-    volatile int m_i31;
+    int m_i31;
     volatile int m_i32;
     virtual void FUN_00b7c000_v();
     virtual void FUN_00b7c002_v();
@@ -1012,7 +1011,7 @@ struct ReferenceObject
 {
     virtual void RetainUnused();
     virtual void Destroy();
-    volatile long referenceCount;
+    long referenceCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&referenceCount) == 0)
@@ -1530,7 +1529,7 @@ struct FUN_00b5a340_Class
 {
     void __thiscall InitSubObjects(int arg);
 };
-// @f3 0x00b453c0 (community match, verified in this file)
+// @f3 0x00b453c0
 struct ISTex00b453c0
 {
     void CreateRenderTargetTexture(unsigned int uiType);
@@ -1938,7 +1937,7 @@ extern NiPointer<B57FF0RefObject> DAT_011f9540;
 extern NiPointer<B57FF0RefObject> DAT_011f9544;
 extern NiPointer<B57FF0RefObject> DAT_011f95d4;
 
-// @f3 0x00ada690 (community match, verified in this file)
+// @f3 0x00ada690
 // pdb: BSShaderManager::BSShaderManager | BSShaderManager.obj | fnv360_0822_retail, udata, medium, conflict (skyrim: BSShaderManager::State::State)
 FUN_00b54280::FUN_00b54280()
 {
@@ -2056,7 +2055,7 @@ NiObjectB587* __cdecl FindNamedB587(void* pvMap, const char* pcKey);
 class NiTStringPointerMapB587
 {
   public:
-    __declspec(noinline) bool GetAt(const char* pcKey, NiPointerB587<NiObjectB587>& spValue)
+    bool GetAt(const char* pcKey, NiPointerB587<NiObjectB587>& spValue)
     {
         NiObjectB587* pkObject = FindNamedB587(this, pcKey);
         if (!pkObject)
@@ -2210,7 +2209,7 @@ struct Rend
     Accum* m_8b8;
 };
 }
-// @f3 0x00adbec0 (community match, verified in this file)
+// @f3 0x00adbec0
 struct FrameEffects {
     void FUN_00b1dc60(int a,int* b,int* c);
 };
@@ -2733,7 +2732,7 @@ struct TextureOwner
 };
 
 // If value.ptr->unk240 differs from unk1E0 adds value to m_c0 or m_b4, otherwise finds it there and calls RemoveLightFromNode; unkEC picks the list.
-// @f3 0x00ae5f90 (community match, verified in this file)
+// @f3 0x00ae5f90
 static __forceinline TextureNode* QFindTextureNode(List_b9fcc0& list, const RefPtr_b9fcc0& value)
 {
     TextureNode* pos = list.head;
@@ -2941,7 +2940,7 @@ struct Pending
         return data;
     }
 };
-__declspec(noinline) Link* LinkAllocator::AddHead()
+Link* LinkAllocator::AddHead()
 {
     g_011c5f80.Lock(0);
     if (!DAT_011c5f58)
@@ -2954,7 +2953,7 @@ __declspec(noinline) Link* LinkAllocator::AddHead()
     g_011c5f80.Unlock();
     return n;
 }
-__declspec(noinline) void Pending::FUN_00b71300() throw()
+void Pending::FUN_00b71300() throw()
 {
     Link* n = head;
     while (n)
@@ -3336,7 +3335,7 @@ struct Traversal
     void UpdateVisibility(Region*, View*, int, bool);
 };
 // Flood-fills regions through portals from start, building per-region frustums and marking render objects visible.
-// @f3 0x00ae4660 (community match, verified in this file)
+// @f3 0x00ae4660
 extern PoolLock DAT_0106e5a0;
 struct QueueLockCalls { void FUN_00409a80(const char*); };
 extern Link* DAT_0106e588;
@@ -3414,7 +3413,7 @@ struct VisibilityQueue
         return data;
     }
 };
-__declspec(noinline) void VisibilityQueue::FUN_00bd12d0() throw()
+void VisibilityQueue::FUN_00bd12d0() throw()
 {
     Link* n = head;
     while (n) {
@@ -3872,7 +3871,7 @@ static __forceinline bool Lookup(int k, RTEntry*& found)
 }
 
 // Finds or creates an RTItem for key using a snapped position value, stores it in *out and returns usTotal minus usUsed.
-// @f3 0x00ad5100 (community match, verified in this file)
+// @f3 0x00ad5100
 // pdb: DistantLODShaderProperty::GetDistantLODGroup | DistantLODShaderProperty.obj | fnv360_0822_retail, call_dedup, low
 // pdb params: apDistantLODParam, aiCellChunk, apDistantLODGroup, apDistantLODNode
 unsigned short __cdecl GetOrCreateItem(RTKey* key, unsigned int pos, RTItem** ppItem)

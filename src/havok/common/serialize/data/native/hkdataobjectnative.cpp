@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/data/native/hkdataobjectnative.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/native/hkdataobjectnative.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/data/native/hkdataobjectnative.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/native/hkdataobjectnative.cpp)
 
 struct hkReferencedObject
 {
@@ -392,7 +391,7 @@ class hkOwnerDBBB
 };
 
 // Constructs and returns an hkRefDBBB holding this owner and the value from V8(iKey).
-// @f3 0x004227a0 (community match, verified in this file)
+// @f3 0x004227a0
 namespace mr_004227a0 {
 struct Fields
 {

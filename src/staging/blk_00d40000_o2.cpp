@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00d40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d40000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -9,7 +8,7 @@ struct FUN_00c9ce00_cls
     void __thiscall FUN_00c9ce00(int);
 };
 
-// @f3 0x009d4820 (community match, verified in this file)
+// @f3 0x009d4820
 struct FUN_0090b6c0_arg
 {
     int iValue;
@@ -242,7 +241,7 @@ struct FUN_00d532a0_cls
     void __thiscall ApplyToAllEntries(int arg);
 };
 
-// @f3 0x009e0cd0 (community match, verified in this file)
+// @f3 0x009e0cd0
 // pdb: bhkConstraintChain::RegisterStreamables | bhkConstraintChain.obj | fnv360_0822_retail, objrun, low
 // pdb params: arStream
 void __thiscall FUN_00d532a0_cls::ApplyToAllEntries(int aiValue)
@@ -442,7 +441,7 @@ static FNVDispatchNode* FNVTailOf(FNVDispatchNode* n)
 }
 
 // If either node's dispatch type has typeId 0x1d, calls its v11 with the two lists' tails and the code, then returns 0.
-// @f3 0x009cd320 (community match, verified in this file)
+// @f3 0x009cd320
 struct S_009cd320_Name
 {
     virtual void f00();
@@ -627,7 +626,7 @@ struct S_00d483a0_Result
 // then disposes the temp and returns the helper result.
 
 // Initialises a KeyTemp from a1 and a2, calls FUN_00d48fc0 with the stored pointer and a3/a4/a5, disposes the temp and returns the result.
-// @f3 0x00935f40 (community match, verified in this file)
+// @f3 0x00935f40
 namespace q935f40 {
 extern const char DAT_00e43f14[];
 extern const char DAT_00e3d9c4[];
@@ -641,7 +640,7 @@ struct Field {
     Field* FUN_0093d660();
     int* FUN_0093d6b0(int index);
 };
-static __declspec(noinline) void FUN_00935ea0(Field* src, Field* dst)
+static void FUN_00935ea0(Field* src, Field* dst)
 {
     int srcStride = src->FUN_0093d790()->FUN_0093dac0();
     int dstStride = dst->FUN_0093d790()->FUN_0093dac0();
@@ -767,18 +766,18 @@ struct FUN_00d49c50_cls
     int m_unkE4;
     int m_unkE8;
     int m_unkEC;
-    volatile int m_iF0;
-    volatile int m_iF4;
-    volatile int m_iF8;
-    volatile int m_iFC;
-    volatile int m_i100;
-    volatile int m_i104;
+    int m_iF0;
+    int m_iF4;
+    int m_iF8;
+    int m_iFC;
+    int m_i100;
+    int m_i104;
     void FUN_00d569c0(float f, int i);
     void* FUN_00d49c50(float f, int i);
 };
 
 // Calls FUN_00d569c0, sets both vtables, and initializes the six fields at offsets 0xF0-0x104, returning this.
-// @f3 0x009d5190 (community match, verified in this file)
+// @f3 0x009d5190
 extern int DAT_00e7fa88;
 extern int DAT_00e7fa64;
 
@@ -1399,7 +1398,7 @@ struct D51760Stats
     int unk0C;
 };
 
-// @f3 0x009df600 (community match, verified in this file)
+// @f3 0x009df600
 // pdb: hkpConstraintConstructionKit::computeConstraintInfo | hkpConstraintConstructionKit.obj | fnv360_0822_retail, call_seq + bridge(call_seq|objrun_prop) + skyrim(call_seq), high
 void __cdecl hkpConstraintConstructionKit_computeConstraintInfo(D51760Buffer* buf, D51760Stats* stats)
 {
@@ -1707,7 +1706,7 @@ struct S_00d532f0_Class
 };
 
 // Calls IsEqualWithValues, then compares the unk3c counts and each of the unk38 entries of this's and p's unk08 data, returning whether all match.
-// @f3 0x009e0d20 (community match, verified in this file)
+// @f3 0x009e0d20
 // pdb: bhkConstraintChain::CopyCinfo | bhkConstraintChain.obj | fnv360_0822_debug, objrun, low, conflict (bridge: bhkConstraintChain::IsEqual)
 // pdb params: arInfo
 bool S_00d532f0_Class::CompareData(S_00d532f0_Class* apOther)
@@ -2017,7 +2016,7 @@ class ObjBaseA
     ObjBaseA(int flag)
     {
         if (flag)
-            *(volatile int*)&m_0c = 0;
+            *(int*)&m_0c = 0;
         m_0c = 0x12;
     }
 };
@@ -2274,7 +2273,7 @@ struct FUN_00d536a0_shell
     bool UpdateConstraintEntries(ParamD53* pkParam, bool bAdd);
 };
 
-// @f3 0x009e0e70 (community match, verified in this file)
+// @f3 0x009e0e70
 namespace co_9e0e70_ns {
 // FO3 layouts (the pack's D53 types are the New Vegas ones, one vtable slot off)
 struct WorldObj { int unk00; int unk04; int unk08; int unk0c; int unk10; int unk14; int unk18; int unk1c; int unk20; void* entity; };
@@ -2544,7 +2543,7 @@ struct D53970Obj
     void ReadDataArray(D53970Stream* stream);
 };
 
-// @f3 0x009e11d0 (community match, verified in this file)
+// @f3 0x009e11d0
 struct D53970Callee
 {
     void FUN_008fbe70(D53970Stream* s);
@@ -2812,7 +2811,7 @@ struct FUN_00d47730_cls
     FUN_00d47730_cls* __thiscall SetObject();
 };
 
-// @f3 0x0044bed0 (community match, verified in this file)
+// @f3 0x0044bed0
 struct View44 { void* m_pad; FUN_00c90510_Obj* m_04; };
 struct Obj44 { void FUN_0044bbd0(); };
 struct Global44 { void FUN_0086ba60(void* o); };
@@ -2946,7 +2945,7 @@ class hkShapeD539 : public FUN_00c89c80_obj
 };
 
 // Calls CopyFromSource on info, then if m_container is set resizes info.m_keys to m_numKeys and copies the container's keys into it.
-// @f3 0x009e1160 (community match, verified in this file)
+// @f3 0x009e1160
 void __cdecl FUN_00901e90(void* arr, int newCap, int elemSize);
 
 struct hkContainerW
@@ -3093,7 +3092,7 @@ static __forceinline void D57MemCpy16NonEmpty(void* dst, const void* src, int nu
 }
 
 // Copies six 16-byte blocks from s to d using D57MemCpy16NonEmpty.
-// @f3 0x009813f0 (community match, verified in this file)
+// @f3 0x009813f0
 // pdb: hkString::memCpy16<32> | hkpSimulation.obj | tesv_win, objrun_prop, low
 void __cdecl CopySixteenByteBlocks(int* pDest, const int* pSrc)
 {
@@ -3310,7 +3309,7 @@ extern "C" int d20_sel(void);
 
 // @fnv 0x00d49c20
 // pdb: numIndices | hkpStorageExtendedMeshShape.obj | tesv_win, hash, low
-static __declspec(noinline) int FUN_00d49c20(d20base* self, int sel)
+static int FUN_00d49c20(d20base* self, int sel)
 {
     switch (sel)
     {
@@ -3335,15 +3334,15 @@ int d20_probe(void)
 //
 // The original keeps its operands in registers (base in ecx, type code in
 // eax): it is a helper VC9 gives a private register convention because its
-// callers are known at compile time. Defining it as a static noinline
+// callers are known at compile time. Defining it as a static
 // helper with its caller in this file reproduces that convention.
-volatile int g_base_d4b390;
-volatile int g_code_d4b390;
-volatile int g_sink_d4b390;
+int g_base_d4b390;
+int g_code_d4b390;
+int g_sink_d4b390;
 
 // @fnv 0x00d4b390
 // pdb: storageMeshShape_numIndices | hkpStorageMeshShape.obj | tesv_win, objrun_prop, low
-static __declspec(noinline) int FUN_00d4b390(int base, int code)
+static int FUN_00d4b390(int base, int code)
 {
     switch (code)
     {
@@ -3628,7 +3627,7 @@ inline hkpListShapeD53* ToListShapeD53(hkpShapeContainerD53* pkContainer)
     return pkContainer ? reinterpret_cast<hkpListShapeD53*>(reinterpret_cast<char*>(pkContainer) - 4) : 0;
 }
 
-// @f3 0x009e1350 (community match, verified in this file)
+// @f3 0x009e1350
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct hkThreadMemoryD53
@@ -3853,7 +3852,7 @@ struct Kit_d51b
 };
 
 // Adds a bridge atom to m_info and accumulates schema byte size, solver result count, and temporary element count three times.
-// @f3 0x009df390 (community match, verified in this file)
+// @f3 0x009df390
 void __cdecl FUN_00901f10(void* array, int sizeOfElement);
 
 void Kit_d51b::AddBridgeAtoms()
@@ -4397,7 +4396,7 @@ struct LoadResult
 };
 void FUN_00d5a630(InputBuffer*, LoadResult*, unsigned int);
 // Copies src into a temporary InputBuffer, calls FUN_00d5a630 to fill a LoadResult, then swaps result.primary into dst.
-// @f3 0x009e8ae0 (community match, verified in this file)
+// @f3 0x009e8ae0
 void FUN_00d5a630(InputBuffer*, LoadResult*, unsigned int, int);
 // pdb: bhkGeometryUtil::ComputePlanesFromVertices | bhkGeometryUtil.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arVerts, arPlaneEquations, arOutVerts
@@ -4537,7 +4536,7 @@ template <> hkArrayD47F<hkNamedVariantD47F>* hkArrayD47F<hkNamedVariantD47F>::De
 struct C
 {
     C();
-    volatile unsigned short f00;
+    unsigned short f00;
     short unk02;
     int unk04;
     int unk08;
@@ -4574,18 +4573,18 @@ struct C
     int unk84;
     int unk88;
     int unk8c;
-    volatile unsigned short f90;
-    volatile bool f92;
+    unsigned short f90;
+    bool f92;
     char unk93;
     volatile unsigned short f94;
-    volatile unsigned short f96;
+    unsigned short f96;
     int unk98;
     int unk9c;
-    volatile unsigned short fa0;
+    unsigned short fa0;
     bool fa2;
     char unka3;
     int unka4;
-    volatile unsigned short fa8;
+    unsigned short fa8;
     short unkaa;
     volatile unsigned short fac;
     short unkae;
@@ -4643,8 +4642,8 @@ struct S
 
 volatile S* g_dst;
 volatile S* g_src;
-volatile int g_b;
-volatile int g_c;
+int g_b;
+int g_c;
 
 class hkStringPtr
 {
@@ -4874,7 +4873,7 @@ __declspec(noinline) void hkpRagdollDataS::setConeStab(hkBool b)
 }
 
 // Initializes bridge ragdoll atoms with identity rotations, twist limits of ±0.5236 rad, cone limits, and plane limits with tau factor 0.8.
-// @f3 0x009dc8c0 (community match, verified in this file)
+// @f3 0x009dc8c0
 extern float FUN_00e7c0cc;
 extern float FUN_00e7c0c8;
 extern float FUN_00dc3b0c;
@@ -5006,7 +5005,7 @@ int F3Twin_00a811f0::F3_FUN_00a811f0()
     return value;
 }
 
-// @f3 0x009e1a70 (community match, verified in this file)
+// @f3 0x009e1a70
 namespace f3m_009e1a70 {
 struct Vec9E1A70
 {
@@ -5032,7 +5031,7 @@ void __thiscall C9E1A70::FUN_009e1a70(const void* kTransformA, const void* kTran
 }
 }   // namespace f3m_009e1a70
 
-// @f3 0x009e1a40 (community match, verified in this file)
+// @f3 0x009e1a40
 namespace f3m_009e1a40 {
 extern unsigned long DAT_010f3170;
 typedef void* (__stdcall* TlsGetter)(unsigned long);

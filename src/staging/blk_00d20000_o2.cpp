@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00d20000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d20000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -167,7 +166,7 @@ void __cdecl hkpBvTreeAgent_staticGetPenetrations();
 void __cdecl FUN_00d31110();
 void __cdecl FUN_00d2f0d0();
 void __cdecl CreateAgentForBodyPair();
-// @f3 0x009ba720 (community match, verified in this file)
+// @f3 0x009ba720
 void __cdecl FUN_009ba5e0();
 void __cdecl FUN_009b59a0();
 void __cdecl FUN_009b70d0();
@@ -207,7 +206,7 @@ void __cdecl FUN_00d2dc70(Agent* pAgent)
 }
 
 
-// @f3 0x009a91b0 (community match, verified in this file)
+// @f3 0x009a91b0
 // pdb: hkpWorldConstraintUtil::updateFatherOfMovedAtom | hkpWorldConstraintUtil.obj | fnv360_0822_retail, call_seq, high
 // pdb params: instance, oldAtom, updatedAtom, updatedSizeOfAtom
 // pdb: hkpWorldConstraintUtil::updateFatherOfMovedAtom | hkpWorldConstraintUtil.obj | fnv360_0822_retail, call_seq, high (was: ReplaceEntry)
@@ -300,7 +299,7 @@ struct D28030UnionFind {
     void Union(int i, int j);
 };
 
-// @f3 0x009ad2b0 (community match, verified in this file)
+// @f3 0x009ad2b0
 // pdb: hkUnionFind::addEdge | hkUnionFind.obj | tesv_win, callee_sim, low
 void D28030UnionFind::Union(int aiNodeA, int aiNodeB)
 {
@@ -341,7 +340,7 @@ struct IndexStorage { int* data; };
 struct AllocationManager { int unk00; int unk04; int unk08; int unk0C; void* allocator; };
 AllocationManager* __cdecl FUN_00c85750();
 struct IndexRemapper { IndexStorage* entries; int length; void FUN_00d280e0(); void RemapIndices(IndexBuffer*); };
-// @f3 0x009ad3a0 (community match, verified in this file)
+// @f3 0x009ad3a0
 struct IndexRemapperF3 { void FUN_009ad360(); };
 void __cdecl FUN_00901f10(IndexBuffer* apArray, int aiElementSize);
 // pdb: hkUnionFind::assignGroups | hkUnionFind.obj | tesv_win, call_gap_sim, low
@@ -494,7 +493,7 @@ void __cdecl FUN_00d2f0d0();
 void __cdecl CreateAgentForBodyPair();
 
 // Registers three collision agent function tables with the dispatcher for type pairs (10,-1), (-1,10) and (10,10).
-// @f3 0x009b7bc0 (community match, verified in this file)
+// @f3 0x009b7bc0
 void __cdecl FUN_009ba5e0();
 void __cdecl FUN_009b59a0();
 void __cdecl FUN_009b70d0();
@@ -1171,7 +1170,7 @@ struct AgentFuncsD3D {
     bool m_bB;
 };
 
-static __declspec(noinline) void InitFuncsB(AgentFuncsD3D* pkFuncs)
+static void InitFuncsB(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateRetObj;
     pkFuncs->m_pfnB = FUN_00d3d3e0;
@@ -1181,7 +1180,7 @@ static __declspec(noinline) void InitFuncsB(AgentFuncsD3D* pkFuncs)
     pkFuncs->m_bB = false;
 }
 
-static __declspec(noinline) void InitFuncsA(AgentFuncsD3D* pkFuncs)
+static void InitFuncsA(AgentFuncsD3D* pkFuncs)
 {
     pkFuncs->m_pfnA = CreateTargetAgent;
     pkFuncs->m_pfnB = QueryD3DCollector;
@@ -1278,7 +1277,7 @@ struct D27690_Owner {
 };
 
 // Removes the modifier of the given type from the instance's chain, updates internal child result and stats, then frees the modifier.
-// @f3 0x009a9400 (community match, verified in this file)
+// @f3 0x009a9400
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 
@@ -1361,7 +1360,7 @@ struct FUN_00d21930 : Base {
     virtual void v0();
 };
 // Constructs the object by forwarding a and b to the Base constructor and setting m_8 to 6.
-// @f3 0x0099e130 (community match, verified in this file)
+// @f3 0x0099e130
 extern int DAT_012698ec;
 FUN_00d21930::FUN_00d21930(int a, int b) : Base(a, b)
 {
@@ -1442,7 +1441,7 @@ struct PairNode
 };
 
 // Scans both nodes' entry arrays for an entry whose XOR-linked node equals the other node and returns that entry's value, else 0.
-// @f3 0x009a9370 (community match, verified in this file)
+// @f3 0x009a9370
 struct FindNodeStandIn
 {
 	int unk00;
@@ -1587,7 +1586,7 @@ struct C_d2cda0 {
     int m_2c;
     C_d2cda0* FUN_00d2cda0();
 };
-// @f3 0x00941f60 (community match, verified in this file)
+// @f3 0x00941f60
 struct SubA_fix { void FUN_00984a70(); };
 
 // pdb: hkCpuJobThreadPool::WorkerThreadData::WorkerThreadData | hkCpuJobThreadPool.obj | tesv_win, caller_sim, low
@@ -1955,7 +1954,7 @@ void FUN_00d33c80_class::FUN_00d34ac0(void* a, void* b, void* c, void* d)
 extern void __cdecl FUN_00cd7160(void* src, void* dst);
 
 // Allocates a 0x20-byte object, sets its header fields and vtable pointer, and passes *a2 + 0x20 and its m10 block to FUN_00cd7160.
-// @f3 0x009c2a70 (community match, verified in this file)
+// @f3 0x009c2a70
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern int DAT_00e7f064;
@@ -2134,7 +2133,7 @@ struct S00d281b0_Target {
 };
 
 // Finds the index of the largest value in values, swaps it with the first element, and remaps this->indices through the swap permutation.
-// @f3 0x009ad420 (community match, verified in this file)
+// @f3 0x009ad420
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 
@@ -2329,7 +2328,7 @@ public:
 };
 
 // Creates an AgentB110 from pA's collision body shape when pA is type 2 and pB is type 0, otherwise returns null.
-// @f3 0x009ae850 (community match, verified in this file)
+// @f3 0x009ae850
 struct BodyB110ShapeRef {
     ShapeB110* const& getShape() const { return m_pCollisionShape; }
     ShapeB110* m_pCollisionShape;
@@ -2467,7 +2466,7 @@ struct Q {
 void __cdecl FUN_00d2f0d0();
 typedef void (__cdecl *Fn)(int, int, Src*, Q*, Q*);
 // XORs c->v with DAT_010c44d0 into a copy of c, builds one or two Q structs from c->v, d and e, and calls FUN_00d2f0d0 with b, a, the copy and the Qs.
-// @f3 0x009b59e0 (community match, verified in this file)
+// @f3 0x009b59e0
 // pdb: hkpSymmetricAgentLinearCast<hkpMoppAgent>::staticLinearCast | hkpMoppBvTreeStreamAgent.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
 // pdb params: bodyA, bodyB, input, collector, startCollector
 void __cdecl FUN_00d2daf0(int a, int b, Src* apSrc, int d, int e)
@@ -3270,7 +3269,7 @@ __declspec(noinline) void __cdecl FUN_00d36bb0(CollisionAgentFunctionTable* f)
 }
 
 // Fills a function table via hkpListAgent_initAgentFunc and passes it to agent->FUN_00cfbbe0 with (9, -1), then refills via FUN_00d36bb0 and passes it with (-1, 9).
-// @f3 0x009bf1b0 (community match, verified in this file)
+// @f3 0x009bf1b0
 // pdb: hkpListAgent::registerAgent | hkpListAgent.obj | fnv360_0822_retail, objrun + bridge(caller_sim|objrun) + skyrim(caller_sim), high
 void __cdecl hkpListAgent_registerAgent(void* apAgent)
 {
@@ -3291,7 +3290,7 @@ void __cdecl hkpListAgent_registerAgent(void* apAgent)
     agent->FUN_00cfbbe0(table, -1, 10);
 }
 
-// @f3 0x009b7f40 (community match, verified in this file)
+// @f3 0x009b7f40
 namespace f3m_009b7f40 {
 // 0x009b7f40: hkpBvTreeAgent::defaultAgentCreate of Havok 5.5.0 (hkpCollide, hkpBvTreeAgent.cpp): the agent for the
 // pair comes from the collision dispatcher's table (hkpCollisionDispatcher::getNewCollisionAgent and
@@ -3406,7 +3405,7 @@ hkpCollisionAgent* __cdecl hkpBvTreeAgent::FUN_009b7f40( const hkpCdBody& bodyA,
 }
 }   // namespace f3m_009b7f40
 
-// @f3 0x009b7ef0 (community match, verified in this file)
+// @f3 0x009b7ef0
 namespace f3m_009b7ef0 {
 struct S009b7ef0_Target {
     virtual void v00();

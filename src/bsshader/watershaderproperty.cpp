@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/watershaderproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/watershaderproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/watershaderproperty.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/watershaderproperty.cpp)
 
 struct B6AB20Map
 {
@@ -145,7 +144,7 @@ struct FUN_00b6abb0 : CmBase
 };
 
 // Initialises the object's fields to their default values: flags, floats, counters and the two integer fields set to 0x11 and 0xe.
-// @f3 0x00aedf60 (community match, verified in this file)
+// @f3 0x00aedf60
 // pdb: WaterShaderProperty::WaterShaderProperty | WaterShaderProperty.obj | fnv360_0822_retail, uconst, low
 FUN_00b6abb0::FUN_00b6abb0()
 {

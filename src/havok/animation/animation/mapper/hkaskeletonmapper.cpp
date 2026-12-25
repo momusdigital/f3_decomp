@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/animation/animation/mapper/hkaskeletonmapper.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/mapper/hkaskeletonmapper.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/animation/mapper/hkaskeletonmapper.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/mapper/hkaskeletonmapper.cpp)
 
 #include "havok/hkaSkeletonMapper.h"
 
@@ -78,7 +77,7 @@ float ClampAsin(float angle)
     return angle;
 }
 
-// @f3 0x00962880 (community match, verified in this file)
+// @f3 0x00962880
 namespace f3m_00962880 {
 // 0x00962880: hkaSkeletonMapper::checkMapping( const hkaSkeletonMapperData& mapping ) of Havok 5.5.0 (hkaAnimation,
 // hkaSkeletonMapper.cpp; compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-), a static member: it warns when a simple mapping

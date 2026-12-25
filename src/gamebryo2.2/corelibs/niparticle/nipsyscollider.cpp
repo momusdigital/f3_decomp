@@ -171,7 +171,7 @@ struct FUN_00c329c0_object
     void AppendProperties(StrArr* arr);
 };
 
-// @f3 0x00ad2220 (community match, verified in this file)
+// @f3 0x00ad2220
 extern int DAT_0126b708;
 
 // pdb: NiPSysCollider::GetViewerStrings | NiPSysCollider.obj | fnv360_0822_retail, ustr, medium

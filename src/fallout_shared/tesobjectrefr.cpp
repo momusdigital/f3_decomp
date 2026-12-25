@@ -5060,7 +5060,7 @@ struct FUN_005726c0
     float m_fLightRadius;
     FUN_005726c0();
 };
-// @f3 0x004471d0 (community match, verified in this file)
+// @f3 0x004471d0
 struct A1450MemoryManager { void Deallocate(void*); };
 extern A1450MemoryManager DAT_011f6238;
 struct Cls_004471d0 {
@@ -9012,7 +9012,7 @@ struct RefStub
     virtual void v071();
     virtual void v072();
     virtual void Update(int a, int b);
-    virtual int hkClassMember_isNotOwner();
+    virtual int HasFlag();
     int unk04;
     int unk08;
     int unk0C;
@@ -10839,7 +10839,7 @@ struct RefX
     virtual void v115();
     virtual NiAVObject* GetNiNode();
     CharCtlX* GetPhysicsCharacterController();
-    bool hkClassMember_isNotOwner(int);
+    bool HasFlag(int);
     NiAVObject* Get3DSimple();
     TESObjectCELL* GetParentCell();
     NiPoint3* GetPos();

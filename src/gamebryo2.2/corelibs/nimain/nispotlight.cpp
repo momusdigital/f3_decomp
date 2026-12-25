@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nispotlight.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nispotlight.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nispotlight.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nispotlight.cpp)
 
 struct GlobalObjectO2_00a7b610
 {
@@ -93,9 +92,9 @@ struct S_00a94d90
 void __thiscall S_00a94d90::FUN_00a94d90(NiUpdateData& UpdateData)
 {
     ((C_00a7d7a0*)this)->FUN_00a7d7a0(UpdateData);
-    *(volatile float*)((char*)this + 0xFC) = *(volatile float*)((char*)this + 0x68);
-    *(volatile float*)((char*)this + 0x100) = *(volatile float*)((char*)this + 0x74);
-    *(volatile float*)((char*)this + 0x104) = *(volatile float*)((char*)this + 0x80);
+    *(float*)((char*)this + 0xFC) = *(float*)((char*)this + 0x68);
+    *(float*)((char*)this + 0x100) = *(float*)((char*)this + 0x74);
+    *(float*)((char*)this + 0x104) = *(float*)((char*)this + 0x80);
     ++*(volatile int*)((char*)this + 0xA8);
 }
 
@@ -130,7 +129,7 @@ struct FUN_00a94f70_shell : NiSpotLightShell
 };
 
 // Appends the spot light's base viewer strings plus m_kWorldDir, m_fOuterSpotAngle, m_fInnerSpotAngle and m_fSpotExponent entries to the string array.
-// @f3 0x00860220 (community match, verified in this file)
+// @f3 0x00860220
 extern GlobalObjectO2_00a7b610 g_011f4884;
 
 // pdb: NiSpotLight::GetViewerStrings | NiSpotLight.obj | fnv360_0822_retail, ustr, medium

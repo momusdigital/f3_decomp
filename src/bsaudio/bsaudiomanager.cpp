@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsaudio/bsaudiomanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsaudio/bsaudiomanager.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsaudio/bsaudiomanager.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsaudio/bsaudiomanager.cpp)
 
 struct BSAudioManager
 {
@@ -235,7 +234,7 @@ class FUN_00ae6f50 : public BaseObj_b5112
     FUN_00ae6f50(int aValue);
 };
 
-// @f3 0x00bd1060 (community match, verified in this file)
+// @f3 0x00bd1060
 // pdb: AudioLoadTask::AudioLoadTask | BSAudioManager.obj | fnv360_0721_retail, call_seq, low
 // pdb params: apSound
 FUN_00ae6f50::FUN_00ae6f50(int aValue) : BaseObj_b5112(0)

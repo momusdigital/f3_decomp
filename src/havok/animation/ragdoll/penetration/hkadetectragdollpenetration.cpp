@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/animation/ragdoll/penetration/hkadetectragdollpenetration.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/penetration/hkadetectragdollpenetration.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/ragdoll/penetration/hkadetectragdollpenetration.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/penetration/hkadetectragdollpenetration.cpp)
 
 struct hkMemoryAllocator;
 
@@ -93,7 +92,7 @@ struct FUN_00d1fa50 : RefObj
     FUN_00d1fa50(const Desc& d);
 };
 
-// @f3 0x009a0f60 (community match, verified in this file)
+// @f3 0x009a0f60
 extern "C" char DAT_00e7dea4[];
 void __cdecl FUN_00901e90(void* array, int count, int elementSize);
 namespace Native923 {

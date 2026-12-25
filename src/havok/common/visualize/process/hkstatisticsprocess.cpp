@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/visualize/process/hkstatisticsprocess.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/process/hkstatisticsprocess.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/visualize/process/hkstatisticsprocess.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/process/hkstatisticsprocess.cpp)
 
 struct AudioAllocator
 {
@@ -270,7 +269,7 @@ struct ThisCls
     void WriteToStream(int arg);
 };
 // When sum is positive, writes m_24 data, m_30 text, and ranges derived from m_18 to m_0c, then frees local buffers.
-// @f3 0x00a63f10 (community match, verified in this file)
+// @f3 0x00a63f10
 namespace N63f10 {
 
 extern unsigned long DAT_010f3170;

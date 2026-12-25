@@ -54,8 +54,6 @@ void NiObjectNET::LoadBinary(NiStream& kStream)
     }
 }
 
-#pragma optimize("", off)
-#pragma optimize("", on)
 
 // Calls NiObject::ProcessClone, then ProcessClone on each extra data entry and on the time controller.
 // @fnv 0x00a5b8f0
@@ -131,8 +129,6 @@ void NiMorphData::MorphTarget::SetTargetInterpolator(NiInterpolator* pInterpolat
     }
 }
 
-#pragma optimize("", off)
-#pragma optimize("", on)
 
 // @fnv 0x00a5c400
 // pdb: NiObjectNET::PrependController | NiObjectNET.obj | fnv360_0822_retail, call_seq, high
@@ -161,7 +157,6 @@ void NiObjectNET::AddController(NiTimeController* controller)
     }
 }
 
-#pragma optimize("", off)
 // Increments DAT_01268280 and passes the radius, converted via FUN_004a3e90 when convert is set, to FUN_0056ea00.
 // @fnv 0x0056e950
 bhkSphereShape::bhkSphereShape(float radius, bool convert)
@@ -169,7 +164,6 @@ bhkSphereShape::bhkSphereShape(float radius, bool convert)
     DAT_01268280 = DAT_01268280 + 1;
     FUN_0056ea00(convert ? FUN_004a3e90(radius) : radius);
 }
-#pragma optimize("", on)
 
 // @fnv 0x00a5c050
 // pdb: NiObjectNET::RemoveAllControllers | NiObjectNET.obj | fnv360_0822_retail, call_gap, low
@@ -670,7 +664,7 @@ void ControllerOwner::FUN_00a5c480(NiTimeController* controller)
     NiTimeController* current = m_pControllers;
     if (current == controller)
     {
-        volatile long* refCount = reinterpret_cast<volatile long*>(&controller->m_uiRefCount);
+        volatile long* refCount = reinterpret_cast<long*>(&controller->m_uiRefCount);
         InterlockedIncrement(refCount);
         reinterpret_cast<ControllerPointerProxy*>(&m_pControllers)->FUN_00a5f860(controller->m_spNextController);
         NiTimeController* following = controller->m_spNextController;

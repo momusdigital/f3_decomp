@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 struct FUN_00d87430_class
 {
@@ -207,7 +206,7 @@ struct FUN_00d87790
     FUN_00d87790(int a);
 };
 
-// @f3 0x009b1110 (community match, verified in this file)
+// @f3 0x009b1110
 typedef unsigned long DWORD;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(DWORD);
 extern DWORD DAT_010f3170;
@@ -275,7 +274,7 @@ class hkStringMapD876
 };
 
 // Looks up key; if found returns its value, otherwise stores def under key and returns def.
-// @f3 0x0098da90 (community match, verified in this file)
+// @f3 0x0098da90
 struct MapOps
 {
     int hkpSimulation_resetCollisionInformationForEntities(const char* key, int def, void* a, void* b);
@@ -370,7 +369,7 @@ class FUN_00d874d0_s
 };
 
 // Grows the primitive element array to iNewCap, re-inserts existing pairs via FUN_00d874d0, and releases the old block.
-// @f3 0x009b1190 (community match, verified in this file)
+// @f3 0x009b1190
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 extern "C" void* FUN_00923500(void*, int, unsigned int);

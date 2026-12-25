@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/convex/box/hkpboxshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/box/hkpboxshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/convex/box/hkpboxshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/box/hkpboxshape.cpp)
 
 #include "havok/hkpBoxShape.h"
 
@@ -83,7 +82,7 @@ struct CenteredPointBounds {
     CenteredPointBounds* SetExtentsAndRadius(const float* extents, float radius);
 };
 
-// @f3 0x00916750 (community match, verified in this file)
+// @f3 0x00916750
 extern void* FUN_00e36504;
 // pdb: hkpBoxShape::hkpBoxShape | hkpBoxShape.obj | fnv360_0822_retail, call_seq, high
 // pdb params: halfExtents, radius
@@ -194,7 +193,7 @@ struct hkpBoxShape_Local : public hkpBoxShape
 };
 
 // Copies halfExtents into m_vHalfExtents and stores the minimum of x, y, and z into the w component.
-// @f3 0x009161e0 (community match, verified in this file)
+// @f3 0x009161e0
 // pdb: hkpBoxShape::getSupportingVertexImpl | hkpBoxShape.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: hkpBoxShape::setHalfExtents)
 // pdb params: direction, supportingVertexOut
 void hkpBoxShape_Local::SetHalfExtents(const hkVector4& halfExtents)
@@ -235,7 +234,6 @@ struct BRMonitorStream
 
         void setTime()
         {
-            _ReadWriteBarrier();
             hkUint32 ticks;
             __asm {
                 rdtsc
@@ -260,13 +258,11 @@ struct BRMonitorStream
         if (memoryAvailable()) {
             CommandTimingEntry* h=(CommandTimingEntry*)m_kRayEnd;
             h->m_pCommandName=name;
-            _ReadWriteBarrier();
             hkUint32 ticks;
             __asm {
                 rdtsc
                 mov dword ptr[ticks], eax
             }
-            _ReadWriteBarrier();
             h->m_uiStartTicks=ticks;
             m_kRayEnd=(char*)(h+1);
         }

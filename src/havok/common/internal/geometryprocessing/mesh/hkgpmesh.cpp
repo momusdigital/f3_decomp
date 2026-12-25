@@ -2,8 +2,7 @@
 #include "f3_common.h"
 #include "fnv_asm_helpers.h"
 // SSE_DECLARATIONS_DEFER_TO_SDK
-// src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/mesh/hkgpmesh.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/internal/geometryprocessing/mesh/hkgpmesh.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/mesh/hkgpmesh.cpp)
 
 extern "C" void __cdecl Deallocate(void*);
 
@@ -23,7 +22,7 @@ struct FUN_00e114c0_Class {
     void ReleaseSubobject();
 };
 // Releases the subobject held in unkE4 with flag 1 if present, then clears the pointer.
-// @f3 0x005870e0 (community match, verified in this file)
+// @f3 0x005870e0
 // pdb: BSFaceGenAnimationData::ClearExpressionTarget | BSFaceGenAnimationData.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 void FUN_00e114c0_Class::ReleaseSubobject() {
     if (unk0c)
@@ -951,7 +950,7 @@ struct ListNode {
 };
 
 // Walks the linked list from m_pHead and replaces every node's m_i34 equal to oldValue with newValue.
-// @f3 0x00736dc0 (community match, verified in this file)
+// @f3 0x00736dc0
 namespace f3m_00736dc0 {
 struct S_736dc0_Rec
 {
@@ -2688,7 +2687,7 @@ void* FUN_00e191a0_cls::FUN_00e191a0(void* pResult, unsigned int a2, unsigned in
     SpawnedObject* p = m_08.PushFront(&tmp);
     p->m_v30 = DAT_01267e30;
     p->m_v10 = *a4;
-    FUN_00e18ed0(pResult, *(volatile unsigned int*)&a2, *(volatile unsigned int*)&a3, p, a5);
+    FUN_00e18ed0(pResult, *(unsigned int*)&a2, *(unsigned int*)&a3, p, a5);
     return pResult;
 }
 }  // namespace fnv_00e191a0
@@ -3849,12 +3848,12 @@ public:
     bool FUN_00e11710(const CheckVector& a, const CheckVector& b, const CheckVector& c, CheckVector& planeOut, bool report);
 };
 
-__declspec(noinline) void TriangleChecker::FUN_00e114f0(const CheckVector& a, const CheckVector& b, const CheckVector& c)
+void TriangleChecker::FUN_00e114f0(const CheckVector& a, const CheckVector& b, const CheckVector& c)
 {
     m_degenerate = true;
 }
 
-__declspec(noinline) void TriangleChecker::FUN_00e11500(const CheckVector& a, const CheckVector& b)
+void TriangleChecker::FUN_00e11500(const CheckVector& a, const CheckVector& b)
 {
     m_degenerate = true;
 }
@@ -4045,12 +4044,12 @@ struct BoundsMesh {
     int unke8,unkec,unkf0,unkf4,unkf8,unkfc;
     unsigned char badGeometry,unk101,unk102,unk103;
     float edgeThreshold,areaThreshold;
-    __declspec(noinline) bool FUN_00e11710(const __m128*,const __m128*,const __m128*,__m128*,bool);
-    __declspec(noinline) bool FUN_00e11910(BoundFace*);
+    bool FUN_00e11710(const __m128*,const __m128*,const __m128*,__m128*,bool);
+    bool FUN_00e11910(BoundFace*);
 
 
     void FUN_00e11ca0(__m128*);
-    __declspec(noinline) void ResetNodeVectors();
+    void ResetNodeVectors();
     void FUN_00e11b00(__m128* p);
     void BuildHull();
     float FUN_00e13fa0(__m128* a1, __m128* a2, float a3);
@@ -4721,7 +4720,7 @@ __m128 K = _mm_shuffle_ps(t,t,0);
                 FUN_00c7f640(arg2, &a);
                 Ex_Scratch obj;
                 obj.FUN_00e22ca0();
-                ((Ex_Target*)(*(volatile unsigned int*)&arg3))->FUN_00e13210(&a, &obj);
+                ((Ex_Target*)(*(unsigned int*)&arg3))->FUN_00e13210(&a, &obj);
                 if ((int)obj.m_44 == (int)flag) {
                     RemoveTriangle(node);
                 }
@@ -5159,7 +5158,7 @@ void S00e22640_Arr::FUN_00e22640(void* allocator, const S00e22640_Pair* src, int
 }
 
 __forceinline int delayValue(int value,int) {return value;}
-__forceinline int delayValue(int value) {_ReadWriteBarrier();return value;}
+__forceinline int delayValue(int value) {return value;}
 
 struct Face;
 struct LayerVertex {
@@ -5630,22 +5629,22 @@ struct TriE275 : TriBase<Vert*> {
  unsigned int m_ppLinks[3]; unsigned short edges:3,root:1,region:12; unsigned short sets;
  __forceinline Vert*& vertex(int i) { return m_vtx[i]; }
 __forceinline void corners(Vert* const& a,Vert* const& b,Vert* const& c) {m_vtx[0]=a;m_vtx[1]=b;m_vtx[2]=c;}
-TriE275() {} __declspec(noinline) TriE275& FUN_00e23080(const TriE275& value);};
+TriE275() {} TriE275& FUN_00e23080(const TriE275& value);};
 struct VBlock { Vert items[32]; Vert* free; int used; };
 struct VPool { VBlock** blocks; int count,capacity; Vert* head; int numUsed,uid;
  VBlock* FUN_00e23670();
- __declspec(noinline) Vert* FUN_00e247c0(const Vert& k=Vert()); };
+ Vert* FUN_00e247c0(const Vert& k=Vert()); };
 struct TBlock { TriE275 items[32]; TriE275* free; int used; };
 struct TPool {
     TBlock** blocks; int count,capacity; TriE275* head; int numUsed,uid;
-    TBlock* FUN_00e23710(); __declspec(noinline) TriE275* FUN_00e24850(const TriE275& k=TriE275());
+    TBlock* FUN_00e23710(); TriE275* FUN_00e24850(const TriE275& k=TriE275());
 };
-__declspec(noinline) TriE275& TriE275::FUN_00e23080(const TriE275& value) {
+TriE275& TriE275::FUN_00e23080(const TriE275& value) {
  m_vtx[0]=value.m_vtx[0];m_vtx[1]=value.m_vtx[1];m_vtx[2]=value.m_vtx[2];
  m_ppLinks[0]=value.m_ppLinks[0];m_ppLinks[1]=value.m_ppLinks[1];m_ppLinks[2]=value.m_ppLinks[2];
  edges=value.edges;root=value.root;region=value.region;sets=value.sets;return *this;
 }
-__declspec(noinline) Vert* VPool::FUN_00e247c0(const Vert& value) {
+Vert* VPool::FUN_00e247c0(const Vert& value) {
  VBlock* block;
  if(count && blocks[0]->free) block=blocks[0]; else block=FUN_00e23670();
  Vert* item=block->free;block->free=(Vert*)item->unk0;++block->used;
@@ -5653,7 +5652,7 @@ __declspec(noinline) Vert* VPool::FUN_00e247c0(const Vert& value) {
  item->unk4=0;item->unk0=(int)head;if(head)head->unk4=(int)item;head=item;++numUsed;
  return item;
 }
-__declspec(noinline) TriE275* TPool::FUN_00e24850(const TriE275& value) {
+TriE275* TPool::FUN_00e24850(const TriE275& value) {
  TBlock* block;
  if(count && blocks[0]->free) block=blocks[0]; else block=FUN_00e23710();
  TriE275* item=block->free;block->free=(TriE275*)item->m_unk00;++block->used;
@@ -7210,7 +7209,7 @@ struct BoundaryEdge {
 
 struct BuildStatus { int code; BuildStatus() {} BuildStatus(int value) : code(value) {} };
 
-__declspec(noinline) void BigObj::FUN_00e27b50(const LocalVec4& a,const LocalVec4& b,float f,bool n) {
+void BigObj::FUN_00e27b50(const LocalVec4& a,const LocalVec4& b,float f,bool n) {
     m_iValueBeforeForwardMatrix=n?1:0;
     float span=float(32767-2*m_iValueBeforeForwardMatrix);
     float sn=(float)sin(f);
@@ -8810,8 +8809,8 @@ struct __declspec(align(16)) BigSolver : SolverRef {
     __declspec(nothrow) HoleQuery LocatePoint(int cx, int cy) throw();
     __declspec(nothrow) int FUN_00e24b70() throw();
     __declspec(nothrow) void FUN_00e24fa0() throw();
-    __declspec(nothrow) __declspec(noinline) int CheckLinks() throw();
-    __declspec(nothrow) __declspec(noinline) void *LookupPairResult(void *pair) throw();
+    __declspec(nothrow) int CheckLinks() throw();
+    __declspec(nothrow) void *LookupPairResult(void *pair) throw();
     __declspec(nothrow) void FUN_00e275d0(int) throw();
     __forceinline OptVec4 projectWorld(const OptVec4&) const;
     __forceinline TEnt quantizeWorld(const OptVec4&) const;
@@ -9366,10 +9365,10 @@ struct E17F40Hull {
     __declspec(nothrow) void ReleaseSubobject();
     __declspec(nothrow) void FUN_00e11da0(int);
     __declspec(nothrow) void RemoveEdge(CollapseEdge,bool);
-    __declspec(noinline) __declspec(nothrow) void FUN_00e11500(const CollapsePosition*,const CollapsePosition*);
-    __declspec(noinline) __declspec(nothrow) void FUN_00e114f0(const CollapsePosition*,const CollapsePosition*,const CollapsePosition*);
-    __declspec(noinline) __declspec(nothrow) bool FUN_00e11710(const CollapsePosition*,const CollapsePosition*,const CollapsePosition*,CollapsePosition*,bool);
-    __declspec(noinline) __declspec(nothrow) bool FUN_00e118e0(const volatile CollapseTriangle*,CollapsePosition*,bool);
+    __declspec(nothrow) void FUN_00e11500(const CollapsePosition*,const CollapsePosition*);
+    __declspec(nothrow) void FUN_00e114f0(const CollapsePosition*,const CollapsePosition*,const CollapsePosition*);
+    __declspec(nothrow) bool FUN_00e11710(const CollapsePosition*,const CollapsePosition*,const CollapsePosition*,CollapsePosition*,bool);
+    __declspec(nothrow) bool FUN_00e118e0(const volatile CollapseTriangle*,CollapsePosition*,bool);
     void FUN_00e17f40(float* options);
 };
 void E17F40Hull::FUN_00e11500(const CollapsePosition*,const CollapsePosition*) {error=true;}

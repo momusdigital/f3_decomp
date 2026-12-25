@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00ec0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ec0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -46,7 +45,7 @@ struct FUN_00ec19a0_Class
 extern "C" __declspec(dllimport) void __stdcall FUN_00fdf1c8(void* a, int b);
 
 // If m_0004 is non-null, calls FUN_00fdf1c8 with m_0004 and -1.
-// @f3 0x00430260 (community match, verified in this file)
+// @f3 0x00430260
 namespace str_00430260 {
 struct StringX
 {

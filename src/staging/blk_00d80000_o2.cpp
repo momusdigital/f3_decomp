@@ -1,8 +1,7 @@
 // staging/blk_00d80000_o2.cpp: IdxStand_, ObjD9A4, MonitorBuffer (57 functions)
 #include <stdlib.h>
 #include "f3_common.h"
-// src/staging/blk_00d80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d80000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -14,7 +13,7 @@ struct FUN_00d85300_Stub {
 struct FUN_00d85a20_Stub : FUN_00d85300_Stub {
     int* CopyStateFrom(int* p);
 };
-// @f3 0x006d3080 (community match, verified in this file)
+// @f3 0x006d3080
 struct FUN_006d6cd0_src
 {
     void* FUN_006d6cd0();
@@ -382,7 +381,7 @@ struct S_00d85af0_Cls : S_00d85af0_Base {
     S_00d85af0_V3 unkb4;
     S_00d85af0_Cls* AssignFrom(const S_00d85af0_Cls* o);
 };
-// @f3 0x00601ed0 (community match, verified in this file)
+// @f3 0x00601ed0
 struct S_00d85af0_T3 { int a, b, c; };
 
 struct S_00d85af0_Real : S_00d85af0_Base {
@@ -985,7 +984,7 @@ struct FUN_00d92380_holder {
     int m10;
 };
 // Calls the virtual method v6 on h->m0 with v->a0, v->a4, v->ac and arg, then returns the address of h->m10.
-// @f3 0x00a260a0 (community match, verified in this file)
+// @f3 0x00a260a0
 // pdb: hkAgent3Bridge::process | hkpAgent3Bridge.obj | fnv360_0822_retail, objrun, high
 // pdb params: input, entry, agentData, separatingNormalOut, result
 // pdb: hkAgent3Bridge::process | hkpAgent3Bridge.obj | fnv360_0822_retail, objrun, high (was: CallVirtualWithVectorArgs)
@@ -1062,7 +1061,7 @@ struct Arg1 {
 };
 
 // Writes profiling markers to the TLS stream, calls FUN_00d89f80 on the sub-object, stores the result flag in a3->unk2c, then calls a2->ProcessCallback(a3, a3, 0).
-// @f3 0x00a236b0 (community match, verified in this file)
+// @f3 0x00a236b0
 namespace f3m_00a236b0 {
 struct QSub {
     int unk_000; int unk_004; int unk_008; int unk_00c; int unk_010; int unk_014; int unk_018; int unk_01c;
@@ -1195,7 +1194,7 @@ struct FUN_00d98390 {
 };
 
 // Default-constructs the four hkRecordD983 entries, each initialising m_00 to 1.0f and m_04, m_10 to -1 and m_30 to 0.
-// @f3 0x005fc3f0 (community match, verified in this file)
+// @f3 0x005fc3f0
 // Constructor of the pack's own record FUN_00d98390. The pack declares the class and this constructor,
 // so nothing is declared or redefined at file level here. unk00 holds the address of the class's
 // function table (DAT_00dc4dc0).
@@ -1494,7 +1493,7 @@ public:
 };
 
 // Sets or clears the bits in the last word of the bit field that extend beyond m_iNumBits based on value.
-// @f3 0x009b20f0 (community match, verified in this file)
+// @f3 0x009b20f0
 void hkBitFieldD867::FUN_00d867e0(int value)
 {
     int lastWordIndex = ((m_iCapacityState & 0x7fffffff) - 1) >> 5;
@@ -1606,7 +1605,7 @@ public:
     virtual float FUN_00d9a480(ArgD9A4* pkArg);
 };
 
-// @f3 0x007273e0 (community match, verified in this file)
+// @f3 0x007273e0
 struct StubD9A4Obj08 {
     void FUN_007ee180(ArgD9A4* pkArg);
 };
@@ -1658,7 +1657,7 @@ struct BoolResult {
 };
 
 // Returns true if the shape's GetType() is one of 0, 1, 2, 6, 7, 8, 9, 12, 13, 14 or 15, otherwise false.
-// @f3 0x007bb030 (community match, verified in this file)
+// @f3 0x007bb030
 extern const char* DAT_00f70708[];
 extern const char* DAT_00f4ebd4[];
 extern const char* DAT_00f70770[];
@@ -1808,7 +1807,7 @@ struct FUN_00d61b10 {
 };
 
 // Parses a type-code string by matching known prefixes or extracting a bracketed substring, then returns its type code.
-// @f3 0x0093e240 (community match, verified in this file)
+// @f3 0x0093e240
 extern unsigned long DAT_010f3170;
 
 namespace anon_0093e240 {} using namespace anon_0093e240; namespace anon_0093e240 {
@@ -2222,7 +2221,7 @@ struct S00d944d0_Arg1 {
 };
 
 // Records two timing entries (LtIntegrate, lt) in the TLS stream, calls FUN_00d89ed0, then invokes a2->ProcessCallback(a3, a3, 0).
-// @f3 0x00a234f0 (community match, verified in this file)
+// @f3 0x00a234f0
 namespace timer3182 { extern char DAT_00e7d35c[]; extern char DAT_00e855cc[]; extern char DAT_00e0811c[]; }
 extern "C" {
     __declspec(dllimport) void* __stdcall TlsGetValue(unsigned int dwTlsIndex);
@@ -2302,7 +2301,7 @@ struct d94eb0_cls { unsigned char b; };
 extern "C" d94eb0_cls* d94eb0_target(void);
 // @fnv 0x00d94eb0
 // pdb: canSolveOnSingleProcessor | hkpCpuIntegrateJob.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00d94eb0(d94eb0_cls* dst)
+static void FUN_00d94eb0(d94eb0_cls* dst)
 {
     *(unsigned char*)dst = 0;
 }
@@ -2511,7 +2510,6 @@ static __forceinline void InitEv(Ev* e, Ev* ev, unsigned char type, unsigned cha
     e->type = type;
     e->b01 = 0;
     e->b02 = flag;
-    _ReadWriteBarrier();
     e->w04 = size;
     e->w06 = -1;
     e->w10 = ev->w10;
@@ -2528,12 +2526,12 @@ struct Placed2 : Ev { __forceinline Placed2(Ev* ev, State* s) {
                     this->i2c = ev->m_2c->m_20;
                 
 } };
-struct EmptyScope { EmptyScope() { _ReadWriteBarrier(); } ~EmptyScope() { _ReadWriteBarrier(); } };
+struct EmptyScope { EmptyScope() {  } ~EmptyScope() {  } };
 struct Stage0 : Ev { __forceinline Stage0(Ev* ev, State* s){
                     InitEv(this, ev, 6, 1, 0x40);
                     this->m_20 = (M20*)s->m_14;
                     this->m_28 = s->m_30 - (int)this->m_20;
-                    this->i2c = s->m_3c - (int)this->m_20; _ReadWriteBarrier();
+                    this->i2c = s->m_3c - (int)this->m_20;
                     this->m_30 = s->m_40 - (int)this->m_20;
                     this->m_24 = s->m_18;
                     this->m_34 = s->m_44;
@@ -2559,7 +2557,7 @@ __forceinline unsigned int roundLane(const float& value)
     return fnv_FloatToInt(copy);
 }
 
-// @f3 0x00a0a010 (community match, verified in this file)
+// @f3 0x00a0a010
 extern float FUN_00db8ea4;
 extern float FUN_00e0613c;
 extern double FUN_00db7de8;
@@ -2749,7 +2747,7 @@ struct D94Obj {
     int ProcessCallback(D94Body* a, D94Body* b, int c);
 };
 // Records two timing markers in a TLS buffer, calls FUN_00d29830 with a3 fields, then returns a2->ProcessCallback(a3, a3, 0).
-// @f3 0x00a23da0 (community match, verified in this file)
+// @f3 0x00a23da0
 struct D94BodyF3 {
     int u00;
     int u04;
@@ -2978,7 +2976,7 @@ static __forceinline int popPart(D96600Blob* src, D96600Blob* dst)
 
 }
 // Copies src into dst in 16-byte blocks, then returns popPart(src, dst), which advances src by its type and sets dst->field14.
-// @f3 0x00a25250 (community match, verified in this file)
+// @f3 0x00a25250
 struct PopLink {
     PopLink* next;
     int unk04;
@@ -3316,48 +3314,48 @@ struct FUN_00d84bd0
 {
     unsigned int m_00;
     unsigned short unk04;
-    volatile unsigned short m_06;
-    volatile unsigned int m_08;
+    unsigned short m_06;
+    unsigned int m_08;
     unsigned int unk0c;
-    volatile unsigned short m_10;
+    unsigned short m_10;
     unsigned short unk12;
     unsigned int unk14;
     unsigned int unk18;
     unsigned int unk1c;
-    volatile float m_20;
+    float m_20;
     unsigned int unk24;
     unsigned int unk28;
     unsigned int unk2c;
     unsigned int unk30;
-    volatile float m_34;
+    float m_34;
     unsigned int unk38;
     unsigned int unk3c;
     unsigned int unk40;
     unsigned int unk44;
-    volatile float m_48;
+    float m_48;
     unsigned int unk4c;
     unsigned int unk50;
     unsigned int unk54;
     unsigned int unk58;
     unsigned int unk5c;
-    volatile float m_60;
+    float m_60;
     unsigned int unk64;
     unsigned int unk68;
     unsigned int unk6c;
     unsigned int unk70;
-    volatile float m_74;
+    float m_74;
     unsigned int unk78;
     unsigned int unk7c;
     unsigned int unk80;
     unsigned int unk84;
-    volatile float m_88;
+    float m_88;
     unsigned int unk8c;
     unsigned int unk90;
     unsigned int unk94;
     unsigned int unk98;
     unsigned int unk9c;
-    volatile unsigned short m_a0;
-    volatile unsigned char m_a2;
+    unsigned short m_a0;
+    unsigned char m_a2;
 
     FUN_00d84bd0();
 };

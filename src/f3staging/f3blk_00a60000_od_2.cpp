@@ -1,11 +1,10 @@
 #include <math.h>
 #include <windows.h>
-// src/f3staging/f3blk_00a60000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a60000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x00a77a70 (community match, verified in this file)
+// @f3 0x00a77a70
 namespace f3m_00a77a70 {
 // 0x00a77a70: hkSolverExport::exportImpulsesAndRhs(const hkpSolverInfo& info, const hkpSolverElemTemp* solverInputs,
 // const hkpJacobianSchema* schemas, const hkpVelocityAccumulator* accums) of Havok 5.5.0 (hkpConstraintSolver,
@@ -1799,7 +1798,7 @@ exportAngularFriction1d:
 }  // namespace f3m_00a77a70
 }   // namespace f3m_00a77a70
 
-// @f3 0x00a68e30 (community match, verified in this file)
+// @f3 0x00a68e30
 namespace f3m_00a68e30 {
 // 0x00a68e30: appends the six face planes of a shape's AABB to an array of plane equations.
 // /O2 gives this static function a private convention: the shape arrives in ecx, the array in edi,
@@ -1849,7 +1848,7 @@ __forceinline void SetPlane(Vec4& plane,float x,float y,float z,float w)
 
 // pdb: hkpUserConvexRadiusBuilder::registerUserConvexRadiusDisplayBuilder | hkpConvexRadiusBuilder.obj | fnv360_0822_debug, objrun, low, conflict (bridge: _addBoundingPlanes)
 // pdb params: f, type
-static __declspec(noinline) void FUN_00a68e30(Shape* shape,Array<Vec4>* planes,float tolerance)
+static void FUN_00a68e30(Shape* shape,Array<Vec4>* planes,float tolerance)
 {
     Aabb bounds;
     shape->GetAabb(g2403::DAT_010f3370,tolerance,bounds);
@@ -1865,7 +1864,7 @@ static __declspec(noinline) void FUN_00a68e30(Shape* shape,Array<Vec4>* planes,f
 
 volatile Shape* g_shape00a68e30;
 volatile Array<Vec4>* g_planes00a68e30;
-volatile float g_tolerance00a68e30;
+float g_tolerance00a68e30;
 void FUN_00a68e30_caller()
 {
     FUN_00a68e30((Shape*)g_shape00a68e30,(Array<Vec4>*)g_planes00a68e30,g_tolerance00a68e30);

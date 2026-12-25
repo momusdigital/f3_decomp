@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00987ce0 (community match, verified in this file)
+// @f3 0x00987ce0
 namespace f3m_00987ce0 {
 namespace S987ce0_ {
 
@@ -16,7 +16,7 @@ struct PtrArray
 };
 
 // pdb: cleanupNullPointers | hkpEntityCallbackUtil.obj | fnv360_0822_retail, call_seq, low, conflict (skyrim: hkpEntityCallbackUtil_cleanupNullPointers)
-static __declspec(noinline) void FUN_00987ce0(PtrArray* arr)
+static void FUN_00987ce0(PtrArray* arr)
 {
     for (int i = arr->count - 1; i >= 0; --i)
     {

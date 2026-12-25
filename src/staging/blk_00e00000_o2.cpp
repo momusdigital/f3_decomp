@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00e00000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e00000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -54,7 +53,7 @@ void FUN_00e04a60(void* pData)
 }
 
 // Returns 1 if the float field of p is less than the float field of q, otherwise 0.
-// @f3 0x00464d40 (community match, verified in this file)
+// @f3 0x00464d40
 #include <math.h>
 
 // pdb: TESWaterForm::GetNoiseTextureName | TESWaterForm.obj | fnv360_0721_beta, call_gap, low, conflict (bridge: TESObjectTREE::GetLeafDimming)
@@ -146,7 +145,7 @@ extern int DAT_010c6dc4;
 
 typedef void(__thiscall* VFn)(void*, int);
 
-// @f3 0x0063d430 (community match, verified in this file)
+// @f3 0x0063d430
 struct Entry1080 {
     int unk00;
     int unk04;
@@ -230,7 +229,7 @@ struct FUN_00e027b0_cls
 };
 
 // Applies two relocation tables to a base address: adds base to each first-table entry's offset, and writes second-table values directly.
-// @f3 0x009b2eb0 (community match, verified in this file)
+// @f3 0x009b2eb0
 // pdb: hkRelocationInfo::applyLocalAndGlobal | hkRelocationInfo.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: buffer
 void FUN_00e027b0_cls::ApplyRelocations(int base)
@@ -260,7 +259,7 @@ struct FUN_00e0bf30_s
     FUN_00cb0a70 c;
     FUN_00e0bf30_s* __thiscall FUN_00e0bf30(int v);
 };
-// @f3 0x004d35a0 (community match, verified in this file)
+// @f3 0x004d35a0
 class FUN_00e0bf30_full
 {
   public:
@@ -435,7 +434,7 @@ struct S_00e006d0_B : S_00e006d0_A
     }
 };
 // Initializes the object: points unk14 at DAT_010c6fd0 and, when flag is set, sets unk0c to 8 and unk10 to 1.
-// @f3 0x004361d0 (community match, verified in this file)
+// @f3 0x004361d0
 namespace f3m_004361d0 {
 namespace f3m_004361d0 {
 
@@ -1210,7 +1209,7 @@ void __cdecl ReverseBytesInGroupsOfFour(unsigned char* p);
 // pdb: hkpSaveContactPointsEndianUtil::swapEndianType | hkpSaveContactPointsEndianUtil.obj | tesv_win, hash, low
 void __cdecl SwapHeaderBytesAndAdvance(unsigned char* pBuffer)
 {
-    volatile unsigned char* vp = (volatile unsigned char*)pBuffer;
+    volatile unsigned char* vp = (unsigned char*)pBuffer;
     unsigned char a = pBuffer[0x1b];
     unsigned char b = pBuffer[0x18];
     vp[0x18] = a;
@@ -1299,7 +1298,7 @@ void __cdecl FUN_00e05fe0(unsigned char* pBuffer)
     {
         unsigned char hi = pBuffer[i * 2 + 1];
         unsigned char lo = pBuffer[i * 2];
-        ((volatile unsigned char*)pBuffer)[i * 2] = hi;
+        ((unsigned char*)pBuffer)[i * 2] = hi;
         ((volatile unsigned char*)pBuffer)[i * 2 + 1] = lo;
     }
 }
@@ -1481,7 +1480,7 @@ class hkDerivedE00 : public hkMidE00
     virtual ~hkDerivedE00();
 };
 // If pvObject is non-null, placement-constructs an hkDerivedE00 at that address using iFinishing as the finish-loaded flag.
-// @f3 0x00a081d0 (community match, verified in this file)
+// @f3 0x00a081d0
 namespace f3m_00a081d0 {
 struct FinishFlag_a081d0
 {
@@ -1572,7 +1571,7 @@ class BE04D90PointerMap
 class BE04D90Object;
 
 // Initializes a pointer map, calls hkClass_updateMetadataInplace for each non-null object in ppkObjects, then clears and deallocates the map.
-// @f3 0x009b2e50 (community match, verified in this file)
+// @f3 0x009b2e50
 class LocalHandlerMap {
 public:
     unsigned int unk00, unk04, unk08;
@@ -3090,7 +3089,7 @@ void FUN_00e05fe0(Payload*);
 void FUN_00e06010(void*);
 void ProcessListBlocks(Context**, void*);
 // Dispatches input handling by input->type and reverse, selects a payload, then applies the operation from the context entry key to that payload.
-// @f3 0x00a858e0 (community match, verified in this file)
+// @f3 0x00a858e0
 extern int __cdecl FUN_00a4cba0(unsigned int);
 extern void __cdecl FUN_00a85690(Input*);
 extern void __cdecl FUN_00a856c0(Input*);
@@ -4246,7 +4245,6 @@ struct SpawnedDerived : SpawnedPrimaryBase, SpawnedSecondaryBase
 SpawnedDerived::SpawnedDerived()
 {}
 
-extern "C" void _ReadWriteBarrier();
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
     float m128_f32[4];
@@ -4318,7 +4316,7 @@ struct ExportSection
     void ReadRecords(const void* base, ExportList<ExportRecord, ExportAlloc>& out) const;
 };
 // Reads offset/padded-string pairs from base+exportStart until -1 or exportEnd, appending a name and a pointer base+offset to out per pair.
-// @f3 0x00a80a20 (community match, verified in this file)
+// @f3 0x00a80a20
 struct ExpListOrig
 {
     ExportRecord* data;
@@ -4560,7 +4558,6 @@ template <class T> struct PoolList : PoolBase
     }
 };
 
-extern "C" void _ReadWriteBarrier();
 
 struct ScalarQ
 {
@@ -4595,7 +4592,6 @@ struct VectorQ
     }
     ScalarQ componentAt(int component) const
     {
-        _ReadWriteBarrier();
         switch (component)
         {
         case 0:

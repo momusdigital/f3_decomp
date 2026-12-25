@@ -6,7 +6,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a4b2c0 (community match, verified in this file)
+// @f3 0x00a4b2c0
 extern const char DAT_00e866bc[];
 extern const char DAT_00e866cc[];
 extern const char DAT_00e866d8[];
@@ -20,7 +20,7 @@ struct Output {
 void* __cdecl FUN_00a4c6e0(void*);
 void __cdecl FUN_00943960(Output*,const char*,...);
 int __cdecl FUN_009233f0(const char* s);
-static __declspec(noinline) int FUN_00a4b160(Output* out, const char* const* strings, int numStrings)
+static int FUN_00a4b160(Output* out, const char* const* strings, int numStrings)
 {
     for (int i = 0; i < numStrings; ++i)
     {
@@ -75,7 +75,7 @@ struct Resolver {
     virtual unsigned int Resolve(unsigned int,char*,unsigned int);
 };
 struct Context {int unk00,unk04,unk08,unk0c,unk10,unk14,unk18,unk1c,unk20;Resolver* unk24;};
-static __declspec(noinline) void FUN_00a4b2c0(int type,void* data,unsigned int output,Context* context)
+static void FUN_00a4b2c0(int type,void* data,unsigned int output,Context* context)
 {
     Output* out=(Output*)output;
     switch(type) {
@@ -115,6 +115,6 @@ static __declspec(noinline) void FUN_00a4b2c0(int type,void* data,unsigned int o
     case 29: FUN_00943960(out,DAT_00e866cc);FUN_00a4b160(out,(const char* const*)data,1);FUN_00943960(out,DAT_00e866bc);break;
     }
 }
-volatile int inputType;Output* volatile inputOut;void* volatile inputData;Context* volatile inputContext;
+int inputType;Output* volatile inputOut;void* volatile inputData;Context* volatile inputContext;
 void call_format(){FUN_00a4b2c0(inputType,inputData,(unsigned int)inputOut,inputContext);}
 }   // namespace f3m_00a4b2c0

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/phantom/hkpcachingshapephantom.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpcachingshapephantom.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/phantom/hkpcachingshapephantom.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/phantom/hkpcachingshapephantom.cpp)
 
 #include "havok/hkpCachingShapePhantom.h"
 
@@ -54,7 +53,7 @@ class hkpCachingShapePhantomEx : public hkpShapePhantom
     void DispatchCollisionAgents(WorldOperationEntry& output, GskAgentInput* input);
 };
 
-// @f3 0x009d94b0 (community match, verified in this file)
+// @f3 0x009d94b0
 struct GskAgentInput;
 struct WorldOperationEntry;
 struct W67World
@@ -358,7 +357,7 @@ class hkpCachingShapePhantomD4C9
 };
 
 // Searches the collision detail array for an entry whose collidable pointer equals pkCollidable and returns true if found, otherwise false.
-// @f3 0x009d9570 (community match, verified in this file)
+// @f3 0x009d9570
 // pdb: hkpCachingShapePhantom::isOverlappingCollidableAdded | hkpCachingShapePhantom.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: collidable
 hkBoolD4C9 hkpCachingShapePhantomD4C9::ContainsCollidable(const hkpCollidableD4C9* collidable) const
@@ -454,7 +453,7 @@ class hkpCachingShapePhantomD4CD : public FUN_00d08130
 };
 
 // Adds this phantom's base data and its AgentPtr array to the collector, then reports each collision agent as a child object under "agents".
-// @f3 0x009d97d0 (community match, verified in this file)
+// @f3 0x009d97d0
 extern char DAT_00e801c8,DAT_00e801bc,DAT_00e7eb64;
 struct Detail557 { void* agent; void* collidable; };
 struct Collector557 {
@@ -922,7 +921,7 @@ struct World_d4cc
 };
 
 // Removes the first entry whose m_object matches obj, notifying listeners via NotifyAll and visit, and sets m_bValueAt0C on success.
-// @f3 0x009d95c0 (community match, verified in this file)
+// @f3 0x009d95c0
 extern int DAT_00e7d9c4;
 struct hkArrayFn_d4cc
 {
@@ -1208,7 +1207,7 @@ struct Ca30Derived : public hkpCachingShapePhantomStandIn
 };
 
 // Copies 0x50 bytes from the pointer at (this->8)+0x78 into a local buffer, then calls v20 on each collision detail entry with it and a type-1 query.
-// @f3 0x009d9670 (community match, verified in this file)
+// @f3 0x009d9670
 extern int DAT_00e7d9c4;
 
 // pdb: hkpCachingShapePhantom::updateShapeCollectionFilter | hkpCachingShapePhantom.obj | fnv360_0822_retail, objrun_open, low

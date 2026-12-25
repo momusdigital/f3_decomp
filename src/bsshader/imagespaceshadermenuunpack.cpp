@@ -1,13 +1,12 @@
 #include "f3_common.h"
-// src/bsshader/imagespaceshadermenuunpack.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceshadermenuunpack.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/imagespaceshadermenuunpack.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceshadermenuunpack.cpp)
 
 #include <windows.h>
 struct NiRefObject
 {
     virtual void vf00();
     virtual void DeleteThis();
-    volatile long refCount;
+    long refCount;
     NiRefObject() : refCount(0)
     {}
     static void* operator new(unsigned int size);

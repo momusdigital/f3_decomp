@@ -1,9 +1,7 @@
-// src/havok/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/havok/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp)
 extern "C"
 {
 }
@@ -184,7 +182,6 @@ struct __declspec(align(16)) S00d33940_Out
 };
 extern "C" unsigned __int64 __rdtsc(void);
 #include <windows.h>
-extern "C" void _ReadWriteBarrier(void);
 extern DWORD DAT_0126835c;
 extern char DAT_010cebd0;
 struct HitCollector
@@ -195,7 +192,6 @@ struct HitCollector
 void __cdecl hkpGskBaseAgent_staticGetPenetrations(void* a, void* b, void* c, HitCollector* col);
 void __cdecl FUN_00d34790(void* a, void* b, void* c, void* d);
 // @fnv 0x00d33b90
-extern "C" void _ReadWriteBarrier(void);
 extern "C" unsigned __int64 __rdtsc(void);
 extern unsigned long DAT_0126835c;
 extern const char str_01076f38[];
@@ -634,18 +630,18 @@ struct ScalarScratch
     union
     {
         float factor;
-        volatile unsigned stamp;
+        unsigned stamp;
     } a;
     float radius;
     union
     {
         float factor;
-        volatile unsigned stamp;
+        unsigned stamp;
     } b;
     union
     {
         ShapeHead* shape;
-        volatile unsigned stamp;
+        unsigned stamp;
     } last;
 };
 __forceinline void calculateMotion(const Obj& oa, const Obj& ob, ScalarScratch& scratch, Vec4& vec)
@@ -706,7 +702,6 @@ __forceinline void Agent::processCached(const Shape& a, const Shape& b, const Ar
         if (pRec < (Rec12*)pBuf->end)
         {
             pRec->name = str_010ceca0;
-            _ReadWriteBarrier();
             scratch.a.stamp = (unsigned int)__rdtsc();
             pRec->tick = scratch.a.stamp;
             scratch.first.monitor->cursor = (char*)(pRec + 1);
@@ -754,7 +749,7 @@ __forceinline void Agent::processCached(const Shape& a, const Shape& b, const Ar
         return;
     }
 }
-// @f3 0x009bdcf0 (community match, verified in this file)
+// @f3 0x009bdcf0
 #include <math.h>
 extern void* (__stdcall* const DAT_00d9b080)(unsigned long);
 extern unsigned long DAT_010f3170;

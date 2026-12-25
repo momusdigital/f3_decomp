@@ -1,7 +1,6 @@
 #include "f3_common.h"
 #include "havok/hkMonitorStream.h"
-// src/havok/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/deprecated/convexlist/hkpconvexlistagent.cpp)
 
 extern "C" void __cdecl hkAgent1nMachine_InvalidateTim(void*, void*);
 
@@ -127,7 +126,7 @@ struct FUN_00d33740_cls : hkpConvexListAgentData
 };
 
 // Outside GSK mode, passes the agent track, the pointer at a+4 and a to FUN_00a26d90.
-// @f3 0x009bd500 (community match, verified in this file)
+// @f3 0x009bd500
 extern void __cdecl FUN_00a26d90(void*, void*, void*);
 
 void __thiscall FUN_00d33740_cls::FUN_00d33740(int a)
@@ -244,7 +243,7 @@ inline void D338e0Dispatch(D338e0Local* local, int* ownerField, int result)
 }
 
 // Outside GSK mode, fills the visitor input from the parameters and the contact manager (unk08), takes body B's shape container, and updates the agent track (unk30).
-// @f3 0x009bd6a0 (community match, verified in this file)
+// @f3 0x009bd6a0
 class hkClass;
 class hkStatisticsCollector;
 // hkpShape: the Fallout 3 slots up to getContainer (the order of the shape vtables, hkpSphereShape 0x00e7c8d4; names
@@ -375,7 +374,7 @@ class hkpPredGskfAgentD33D : public FUN_00dacbd0
 };
 
 // Creates a collision agent for the two bodies: picks the agent class from the convex list filter's result, or a default agent when pkMgr is null.
-// @f3 0x009bdb80 (community match, verified in this file)
+// @f3 0x009bdb80
 struct F3InputView
 {
     int m_aiUnk00[3];
@@ -997,7 +996,7 @@ struct hkpCdPointCollector
 };
 
 // If hkpGskBaseAgent_staticGetPenetrations reports a hit calls QueryClosestPoints; else adds the closest point to a4 when its distance exceeds b's shape threshold, otherwise calls QueryClosestPoints.
-// @f3 0x009bd790 (community match, verified in this file)
+// @f3 0x009bd790
 extern "C" void __cdecl FUN_00a34cf0(const void* a, const void* b, const void* c, void* d);
 extern "C" void __cdecl FUN_00a34e90(const void* a, const void* b, const void* c, void* d);
 extern "C" void __cdecl FUN_009be640(const void* a, const void* b, const void* c, void* d);

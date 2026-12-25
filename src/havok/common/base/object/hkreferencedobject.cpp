@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/object/hkreferencedobject.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/object/hkreferencedobject.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/object/hkreferencedobject.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/object/hkreferencedobject.cpp)
 
 #include "havok/hkReferencedObject.h"
 
@@ -678,7 +677,7 @@ struct Scope_00c89b60
 };
 
 // Sets m_pReference to r, calling FUN_00c90510 on the new reference and FUN_00c905b0 on the old one if present.
-// @f3 0x0056a350 (community match, verified in this file)
+// @f3 0x0056a350
 namespace f3m_0056a350 {
 namespace Constructor114 {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long*);
@@ -993,12 +992,12 @@ struct E5C4Ref
     }
 };
 
-volatile int S00e3eba0_sink;
-__declspec(noinline) void __fastcall FUN_00c90510(void* self)
+int S00e3eba0_sink;
+void __fastcall FUN_00c90510(void* self)
 {
     S00e3eba0_sink = (int)self;
 }
-__declspec(noinline) void __fastcall FUN_00c905b0(void* self)
+void __fastcall FUN_00c905b0(void* self)
 {
     S00e3eba0_sink = (int)self + 1;
 }

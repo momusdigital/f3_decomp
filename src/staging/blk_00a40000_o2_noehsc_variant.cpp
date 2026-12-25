@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/staging/blk_00a40000_o2_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /Gy (unit src/staging/blk_00a40000_o2.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00a40000_o2_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00a40000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00a40000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 extern "C" void __fastcall FUN_00a36890(void*);
 void __fastcall FUN_00a36890(void*);
@@ -177,7 +174,7 @@ struct RefItem
 {
     virtual void unused() throw();
     virtual void Release() throw();
-    volatile long count;
+    long count;
     void DecRefCount() throw()
     {
         if (!InterlockedDecrement(&count))
@@ -238,7 +235,7 @@ struct RefObject
 {
     virtual void GetRTTI();
     virtual void DeleteThis();
-    volatile long referenceCount;
+    long referenceCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&referenceCount) == 0)
@@ -620,7 +617,7 @@ struct Obj
     virtual void slot0() throw();
     virtual void DeleteThis() throw();
     virtual const RTT* GetType() const throw();
-    volatile long refs;
+    long refs;
     const char* name;
     Obj* controller;
     Obj** extras;
@@ -854,7 +851,7 @@ class NiGPUProgram
   public:
     virtual void f0() throw();
     virtual void DeleteThis() throw();
-    volatile long refs;
+    long refs;
     void SetString(void*) throw();
     void IncRefCount() throw()
     {
@@ -893,7 +890,7 @@ template <> class NiPointer<NiGPUProgram>
         }
         return *this;
     }
-    __declspec(noinline) NiPointer& operator=(NiPointer const& other) throw()
+    NiPointer& operator=(NiPointer const& other) throw()
     {
         if (ptr != other.ptr)
         {
@@ -1088,7 +1085,7 @@ struct Obj
 {
     virtual void v00() throw();
     virtual void DeleteThis() throw();
-    volatile long m_lRef;
+    long m_lRef;
     void IncRefCount() throw()
     {
         InterlockedIncrement(&m_lRef);

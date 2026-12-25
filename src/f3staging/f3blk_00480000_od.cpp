@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00480000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00480000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00494aa0 (community match, verified in this file)
+// @f3 0x00494aa0
 #include <xmmintrin.h>
 struct D3DXMATRIX { float _11,_12,_13,_14,_21,_22,_23,_24,_31,_32,_33,_34,_41,_42,_43,_44; };
 struct D3DXPLANE { float a,b,c,d; };

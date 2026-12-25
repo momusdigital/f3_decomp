@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/heightfield/sampledheightfield/hkpsampledheightfieldshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/sampledheightfield/hkpsampledheightfieldshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/heightfield/sampledheightfield/hkpsampledheightfieldshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/heightfield/sampledheightfield/hkpsampledheightfieldshape.cpp)
 
 #include "havok/hkpSampledHeightFieldShape.h"
 
@@ -70,7 +69,7 @@ struct S00d261b0_cls {
 };
 
 // If a1's f10 is below f04, stores it in f04, copies v00, f10 and i14 into *p0c, sets p0c's slot at m_idx40 to -1, and sets b08 to 1.
-// @f3 0x009a7950 (community match, verified in this file)
+// @f3 0x009a7950
 // pdb: `anonymous namespace'::NearestHitCollector::addRayHit | hkpSampledHeightFieldShape.obj | fnv360_0822_retail, vtable, high
 // pdb params: cdBody, hitInfoIn
 void S00d261b0_cls::UpdateMinValue(int a0, int a1)

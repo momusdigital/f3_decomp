@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nispecularproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nispecularproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nispecularproperty.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nispecularproperty.cpp)
 
 extern int DAT_010a02e4;
 struct BSFadeNode
@@ -88,9 +87,9 @@ void FUN_00a951f0_cls::FUN_00a951f0(FUN_00a951f0_list* list)
 
     unsigned char ucSpecFlag = m_18;
     ucSpecFlag &= 1;
-    *(volatile unsigned char*)&item = ucSpecFlag;
-    unsigned int result = FUN_00a7d370("m_bSpec", *(volatile unsigned int*)&item);
-    *(volatile unsigned int*)&item = result;
+    *(unsigned char*)&item = ucSpecFlag;
+    unsigned int result = FUN_00a7d370("m_bSpec", *(unsigned int*)&item);
+    *(unsigned int*)&item = result;
 
     count = list->m_0a;
     if (count >= list->m_08)

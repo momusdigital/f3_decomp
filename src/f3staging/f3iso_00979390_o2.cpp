@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00979390 (community match, verified in this file)
+// @f3 0x00979390
 namespace f3m_00979390 {
 struct VectorArray { const float* values; int count; };
 bool FUN_009792a0(const float*,const float*);

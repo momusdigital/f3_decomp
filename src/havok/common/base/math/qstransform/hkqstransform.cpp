@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/math/qstransform/hkqstransform.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/qstransform/hkqstransform.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/math/qstransform/hkqstransform.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/qstransform/hkqstransform.cpp)
 
 struct Matrix
 {
@@ -48,7 +47,7 @@ class FUN_00ce50b0_cls
     void FUN_00ce50b0(CB2FC0Object* target);
 };
 
-// @f3 0x00964420 (community match, verified in this file)
+// @f3 0x00964420
 // pdb: hkQsTransform::copyToTransformNoScale | hkQsTransform.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: transformOut
 void FUN_00ce50b0_cls::FUN_00ce50b0(CB2FC0Object* target)

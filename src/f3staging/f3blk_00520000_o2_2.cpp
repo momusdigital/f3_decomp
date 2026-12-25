@@ -1,12 +1,11 @@
 #include <windows.h>
 #include <string.h>
-// src/f3staging/f3blk_00520000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00520000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0052b2e0 (community match, verified in this file)
+// @f3 0x0052b2e0
 namespace f3m_0052b2e0 {
 struct ParamInfo;class ScriptEventList;
 bool __cdecl FUN_00517950(ParamInfo*,void*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptEventList*,...);
@@ -25,7 +24,7 @@ bool __cdecl FUN_0052b2e0(ParamInfo* a1,void* a2,TESObjectREFR* a3,TESObjectREFR
 
 }   // namespace f3m_0052b2e0
 
-// @f3 0x00525d00 (community match, verified in this file)
+// @f3 0x00525d00
 namespace f3m_00525d00 {
 struct ParamInfo;class ScriptEventList;
 bool __cdecl FUN_00517950(ParamInfo*,void*,unsigned int*,TESObjectREFR*,TESObjectREFR*,Script*,ScriptEventList*,...);
@@ -41,7 +40,7 @@ bool __cdecl Script_SetFactionReaction(ParamInfo* a1,void* a2,TESObjectREFR* a3,
 }
 }   // namespace f3m_00525d00
 
-// @f3 0x0052b3a0 (community match, verified in this file)
+// @f3 0x0052b3a0
 namespace f3m_0052b3a0 {
 
 class ParamInfo;
@@ -60,7 +59,7 @@ bool __cdecl Script_IsRunningFunction(ParamInfo* paramInfo, void* scriptData, TE
 }
 }   // namespace f3m_0052b3a0
 
-// @f3 0x00525d90 (community match, verified in this file)
+// @f3 0x00525d90
 namespace f3m_00525d90 {
 namespace f3_0291 {
 struct TESFaction { void FUN_005513c0(TESFaction*, int); };
@@ -102,7 +101,7 @@ bool __cdecl Script_SetAllyFunction(const ScriptParameter* parameters, const cha
 }
 }   // namespace f3m_00525d90
 
-// @f3 0x005306c0 (community match, verified in this file)
+// @f3 0x005306c0
 namespace f3m_005306c0 {
 namespace f3_0310 {
 struct ScriptAddedFormHelper { void FUN_0050ab40(TESForm*); };
@@ -128,7 +127,7 @@ bool FUN_005306c0(const ScriptParameter* parameters, const char* scriptData, TES
 }
 }   // namespace f3m_005306c0
 
-// @f3 0x0052fb80 (community match, verified in this file)
+// @f3 0x0052fb80
 namespace f3m_0052fb80 {
 namespace f3_0328 {
 bool __cdecl FUN_00517950(const ScriptParameter*, const char*, unsigned int*, TESObjectREFR*, TESObjectREFR*, Script*, ScriptLocals*, ...);
@@ -151,7 +150,7 @@ bool __cdecl Script_GetVATSRightAreaFreeFunction(const ScriptParameter* paramete
 }
 }   // namespace f3m_0052fb80
 
-// @f3 0x00524370 (community match, verified in this file)
+// @f3 0x00524370
 namespace f3m_00524370 {
 namespace f3m_00524370 {
 struct Node64 { void FUN_00493f80(bool on, int a, int b); };
@@ -198,7 +197,7 @@ bool __cdecl Script_ToggleCellNode(unsigned a, unsigned b, unsigned c, unsigned 
 }
 }   // namespace f3m_00524370
 
-// @f3 0x005357e0 (community match, verified in this file)
+// @f3 0x005357e0
 namespace f3m_005357e0 {
 
 
@@ -603,7 +602,7 @@ bool __cdecl Script_ModifyWaterShader(const ScriptParameter* parameters, const c
 }
 }   // namespace f3m_005357e0
 
-// @f3 0x0053d570 (community match, verified in this file)
+// @f3 0x0053d570
 namespace f3m_0053d570 {
 
 // 0x0053d570: script command; places one of two marker forms at the calling reference, turned to the ground

@@ -1,12 +1,9 @@
 // staging/blk_00e40000_od_o2_nood_variant.cpp: Cls, TreeDecoder (3 functions)
 #include "f3_common.h"
 #include "fnv_asm_helpers.h"
-// src/staging/blk_00e40000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00e40000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00e40000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00e40000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e40000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 
 struct FloatLess
@@ -88,7 +85,6 @@ extern "C" void __cdecl FUN_00e5d010(int first,int second,int third)
 
 #include <math.h>
 extern "C" __m128 _mm_and_ps(__m128,__m128);
-extern "C" void _ReadWriteBarrier();
 extern "C" void _mm_store_ss(float*,__m128);
 
 
@@ -99,7 +95,6 @@ extern "C" __m128 _mm_shuffle_ps(__m128, __m128, unsigned int);
 
 extern "C" __m128 _mm_sub_ps(__m128, __m128);
 
-extern "C" void _ReadWriteBarrier();
 static __forceinline int readPacked(const unsigned char* q) {int a=q[0]; int b=q[1]; int c=q[2]; return ((a<<8)+b<<8)+c;}
 static __forceinline int readUpper(const unsigned char* q) {return ((q[0]<<8)+q[1]<<8)+q[2];}
 struct P1 { union { struct { int f0; int f4; int xyz[3]; int f14; }; int fields[6]; }; };
@@ -215,11 +210,8 @@ struct Cls {
   __forceinline void interpret(P1* a1, unsigned char* p, F8* const& a3);
 };
 
-extern "C" void _ReadWriteBarrier();
 __forceinline int rightPacked(const unsigned char* q){return ((q[0]<<8)+q[1]<<8)+q[2];}
-extern "C" void _ReadWriteBarrier();
-extern "C" void _ReadWriteBarrier();
-static __forceinline int read24(const unsigned char* q) {_ReadWriteBarrier(); int a=q[0]; int b=q[1]; int c=q[2]; return ((a<<8)+b<<8)+c;}
+static __forceinline int read24(const unsigned char* q) { int a=q[0]; int b=q[1]; int c=q[2]; return ((a<<8)+b<<8)+c;}
 extern "C" __m128 _mm_load_ps(const float*);
 extern "C" __m128 _mm_add_ps(__m128, __m128);
 extern "C" __m128 _mm_sub_ps(__m128, __m128);

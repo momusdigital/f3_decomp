@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/monitor/hkmonitorstream.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/monitor/hkmonitorstream.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/monitor/hkmonitorstream.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/monitor/hkmonitorstream.cpp)
 
 struct S_00cb0da0
 {
@@ -58,7 +57,7 @@ struct SpawnedBuffer
 
 char* FUN_00c85750();
 
-// @f3 0x009448d0 (community match, verified in this file)
+// @f3 0x009448d0
 extern unsigned long DAT_010f3170;
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 void FUN_00944860(SpawnedBuffer* buf);

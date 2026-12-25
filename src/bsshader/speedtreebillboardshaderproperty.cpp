@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/speedtreebillboardshaderproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/speedtreebillboardshaderproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/speedtreebillboardshaderproperty.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/speedtreebillboardshaderproperty.cpp)
 
 extern int DAT_010b8330;
 void __fastcall FUN_00b67380(void*);
@@ -195,7 +194,7 @@ struct SpawnerHost
 };
 
 // Allocates a SpawnedObject, passes it with a1 to FUN_00b665d0, and returns the object as an int pointer.
-// @f3 0x00b2abf0 (community match, verified in this file)
+// @f3 0x00b2abf0
 namespace task1436 {
 void* __cdecl FUN_0089eb90(unsigned);
 struct FUN_00aea2f0

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bshavok/bhkcollisionobject_h_unit_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/bshavok/bhkcollisionobject_h_unit.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/bshavok/bhkcollisionobject_h_unit_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "bhkcollisionobject.h"
 
@@ -54,7 +53,7 @@ struct FUN_00c659d0_shell : bhkCollisionObject
     MyType* FUN_00c659d0(void* param);
 };
 
-// @f3 0x008d1ff0 (community match, verified in this file)
+// @f3 0x008d1ff0
 extern char DAT_0109e984;
 
 struct MyNode : BSFadeNode
@@ -93,7 +92,7 @@ struct CollisionState
     CollisionNode* node;
     bool FUN_00c659a0();
 };
-// @f3 0x008d1fc0 (community match, verified in this file)
+// @f3 0x008d1fc0
 bool CollisionState::FUN_00c659a0()
 {
     if (node)
@@ -279,7 +278,7 @@ struct ColObj_c65f40
     void FUN_00c65f40(int type, NiObj_c65f40* obj, bool update);
 };
 
-// @f3 0x008d2350 (community match, verified in this file)
+// @f3 0x008d2350
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* dest, long exchange, long comparand);
 
 struct RTTIView_c65f40
@@ -666,7 +665,7 @@ class CollisionObj : public CollisionParent
     void FUN_00c66060(ViewerStrings* apViewerStrings);
 };
 
-// @f3 0x008d26a0 (community match, verified in this file)
+// @f3 0x008d26a0
 // pdb: bhkCollisionObject::AddViewerStrings | bhkCollisionObject.obj | fnv360_0822_retail, ustr, medium
 // pdb params: apStrings
 void CollisionObj::FUN_00c66060(ViewerStrings* apViewerStrings)
@@ -829,7 +828,7 @@ struct CollObj
     void FUN_00c65a80();
 };
 
-// @f3 0x008d20a0 (community match, verified in this file)
+// @f3 0x008d20a0
 void CollObj::FUN_00c65a80()
 {
     BhkBody* pBody = pBody10;

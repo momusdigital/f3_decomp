@@ -727,7 +727,7 @@ struct FUN_00a57fd0_ref
 {
     virtual void Unknown();
     virtual void Delete();
-    volatile long references;
+    long references;
     FUN_00a57fd0_ref* FUN_00a5d3f0(FUN_00a50110_proc&);
 };
 struct FUN_00a57fd0_fields

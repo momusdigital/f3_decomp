@@ -67,7 +67,7 @@ void NiGeometry::ReplaceModelData(NiGeometryData* data)
     }
 }
 
-// @f3 0x0084b3c0 (community match, verified in this file)
+// @f3 0x0084b3c0
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
 extern long DAT_0108ede0;
 extern long DAT_0108ede4;
@@ -152,7 +152,7 @@ void NiGeometry::UpdateWorldBound()
     }
 }
 
-// @f3 0x0084b5c0 (community match, verified in this file)
+// @f3 0x0084b5c0
 extern NiRTTI DAT_01090708;
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
 
@@ -1606,7 +1606,7 @@ inline S00a7ff70_P3 operator*(const S00a7ff70_P3& p, const ThreeByThreeMatrix& m
                         m.m_afEntries[0][1] * p.x + m.m_afEntries[1][1] * p.y + m.m_afEntries[2][1] * p.z,
                         m.m_afEntries[0][2] * p.x + m.m_afEntries[1][2] * p.y + m.m_afEntries[2][2] * p.z);
 }
-__declspec(noinline) ThreeByThreeMatrix ThreeByThreeMatrix::FUN_0043f8d0(const ThreeByThreeMatrix& o) const
+ThreeByThreeMatrix ThreeByThreeMatrix::FUN_0043f8d0(const ThreeByThreeMatrix& o) const
 {
     ThreeByThreeMatrix result;
     result.m_afEntries[0][0] = m_afEntries[0][0] * o.m_afEntries[0][0] + m_afEntries[0][1] * o.m_afEntries[1][0] +
@@ -1701,7 +1701,7 @@ struct S00a7ff70_Geom : NiAVObject
     void NiGeometry_ApplyTransform(const ThreeByThreeMatrix& kMat, const S00a7ff70_P3& kTrn, bool bOnLeft);
 };
 // Updates vertex and normal arrays using kMat and kTrn, with a different calculation when bOnLeft is true, then calls ComputeBoundingSphere.
-// @f3 0x0084ab10 (community match, verified in this file)
+// @f3 0x0084ab10
 struct MatrixInverseProxy
 {
     float m_afEntries[3][3];

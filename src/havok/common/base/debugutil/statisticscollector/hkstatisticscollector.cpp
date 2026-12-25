@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/debugutil/statisticscollector/hkstatisticscollector.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/hkstatisticscollector.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/debugutil/statisticscollector/hkstatisticscollector.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/hkstatisticscollector.cpp)
 
 extern int DAT_0102e388;
 
@@ -50,7 +49,7 @@ struct GrowBuf
     unsigned short m_uiObjectFlags;
 };
 
-// @f3 0x0098a9f0 (community match, verified in this file)
+// @f3 0x0098a9f0
 #include <windows.h>
 
 extern unsigned int DAT_010f3170;
@@ -195,7 +194,7 @@ namespace fnv_00d06f80 {
 extern void* __cdecl FUN_00c85750();
 
 // If s is non-null, gets a Holder via FUN_00c85750 and returns holder->unk10->v11(s, len); otherwise returns len.
-// @f3 0x00569bf0 (community match, verified in this file)
+// @f3 0x00569bf0
 namespace f3m_00569bf0 {
 struct Inner_569bf0 {
     virtual void v00(); virtual void v04(); virtual void v08(); virtual void v0c();
@@ -229,7 +228,7 @@ void Cls_00569bf0::FUN_00569bf0(int a) {
 int __cdecl FUN_00d06f80(int aiB, int aiC);
 
 // Returns one of five fixed string pointers for values 0 through 4, or a fallback pointer otherwise.
-// @f3 0x005a24f0 (community match, verified in this file)
+// @f3 0x005a24f0
 // pdb: ActorValue::GetSectionCount | ActorValue.obj | fnv360_0822_retail, call_seq + bridge(call_gap|call_gap), high
 const char* __cdecl ActorValue_GetSectionCount(int value)
 {

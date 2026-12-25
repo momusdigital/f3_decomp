@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/memory/allocator/freelist/hkfreelist.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/freelist/hkfreelist.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/memory/allocator/freelist/hkfreelist.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/freelist/hkfreelist.cpp)
 
 struct hkFreeListNode
 {
@@ -51,7 +50,7 @@ struct FUN_00dd7200_hkFreeList : PointerChainNode
     void FUN_00dd7200();
 };
 
-// @f3 0x00ba1250 (community match, verified in this file)
+// @f3 0x00ba1250
 struct FreeReceiver {
     void FUN_0086ba60(void* memory);
 };
@@ -117,7 +116,7 @@ struct HavokBool
 };
 
 // Walks the linked list from pNode and sums the counter's count for each node, returning the total.
-// @f3 0x0050a800 (community match, verified in this file)
+// @f3 0x0050a800
 namespace f3m_0050a800 {
 void __cdecl FUN_00454890(unsigned int tag, int value);
 

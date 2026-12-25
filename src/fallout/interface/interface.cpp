@@ -698,7 +698,7 @@ class ContainerMenu
 };
 extern ContainerMenu* DAT_011d93f8;
 
-// @f3 0x00619590 (community match, verified in this file)
+// @f3 0x00619590
 struct EventState {
     unsigned char enabled, unk01, unk02, unk03;
     unsigned int unk04;
@@ -1708,7 +1708,7 @@ struct Buffer
     void SaveData(void*, unsigned, int);
 };
 void FUN_00403d30(void*, int, unsigned);
-// @f3 0x0061a210 (community match, verified in this file)
+// @f3 0x0061a210
 #include <string.h>
 struct F3Setting_61a210
 {
@@ -2214,7 +2214,7 @@ void FUN_00782470(int a);
 
 }
 
-// Candidate for FUN_0079ffb0 (claim clm_f5183b6336444303ae13, 0x0079ffb0, 5190 bytes)
+// Candidate for FUN_0079ffb0 (0x0079ffb0, 5190 bytes)
 // World-map tile mesh build / screenshot dump; param_1 != 0 selects the dump path.
 // Builds on the packet's best prior attempt; corrected constructors, calls and local layout.
 // Packet flags: /MT /Od /Oy- /GS /EHsc /Gy /GF. Entry ABI: __cdecl, caller pops.

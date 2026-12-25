@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_007e0000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_007e0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x007edb10 (community match, verified in this file)
+// @f3 0x007edb10
 __forceinline bool Bit5(unsigned int x){ return (x>>5)&1; }
 struct ItemObj {
     virtual void Slot000();
@@ -148,7 +147,7 @@ struct ItemObj {
     virtual void Slot138();
     virtual bool Slot139(int arg);
     int unk04;
-    volatile unsigned int unk08;
+    unsigned int unk08;
     int unk0C;
     int unk10;
     int unk14;
@@ -230,7 +229,7 @@ extern ItemObj* DAT_0107a104;
 struct Owner {
     int unk00;
     int unk04;
-    volatile unsigned int unk08;
+    unsigned int unk08;
     int unk0C;
     int unk10;
     int unk14;

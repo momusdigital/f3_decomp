@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nicollision/nicollisiontraversals.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/nicollisiontraversals.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nicollision/nicollisiontraversals.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/nicollisiontraversals.cpp)
 
 extern int DAT_0126fa68;
 extern int DAT_0126fa6c;
@@ -782,7 +781,7 @@ struct Pick
 };
 bool __cdecl FUN_00eadb90(const P3*, const P3*, const P3*, const P3*, const P3*, bool, P3*, float*, float*, float*);
 // Tests a ray against geometry triangles when available and fills hit data, including optional interpolated attributes.
-// @f3 0x007fcea0 (community match, verified in this file)
+// @f3 0x007fcea0
 struct RayPointCalls : P3 { __declspec(noalias) void FUN_00468d00(); };
 struct RayMatrixCalls : Matrix { __declspec(noalias) P3 FUN_004752c0(const P3*); };
 struct RayStreamCalls : Buffer { void FUN_004ca450(unsigned, P4*); };
@@ -1782,7 +1781,7 @@ inline bool IsKindOfType(const void* rtti, Shape* shape)
 }
 
 // Tests the ray against a shape's mesh or bound data and writes distance plus mesh hit attributes when available.
-// @f3 0x007fe110 (community match, verified in this file)
+// @f3 0x007fe110
 // RaycastShape (0x007fe110) -- byte-exact body from the saved draft.
 //
 // Integration shape: the project's file already owns namespace fnv_00e9b4f0 and its

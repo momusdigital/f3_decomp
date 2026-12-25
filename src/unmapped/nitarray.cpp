@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 struct NiD3DShaderFactory
 {
@@ -25,7 +24,7 @@ struct FUN_00c89c80_obj
     void CopyFromSource(unsigned int uiMaxSize);
 };
 
-// @f3 0x008fc420 (community match, verified in this file)
+// @f3 0x008fc420
 struct Ref549 {virtual ~Ref549();unsigned short size;short references;unsigned int owner;};
 struct Destination549 {unsigned int unk00;Ref549* reference;unsigned int kind,value0c,value10;void FUN_008fbbb0(void*);};
 struct Source549 {unsigned int unk00,unk04,unk08;void* node;unsigned int unk10,value14,value18;unsigned char kind;};

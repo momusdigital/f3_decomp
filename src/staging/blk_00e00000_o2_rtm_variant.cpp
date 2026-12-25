@@ -1,9 +1,7 @@
-// src/staging/blk_00e00000_o2_rtm_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00e00000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /O2 /GS /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/staging/blk_00e00000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/staging/blk_00e00000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00e00000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 extern int DAT_010305a8;
 extern int DAT_010c749c;
@@ -2132,7 +2130,6 @@ struct SpawnedDerived : SpawnedPrimaryBase, SpawnedSecondaryBase
 };
 SpawnedDerived::SpawnedDerived()
 {}
-extern "C" void _ReadWriteBarrier();
 union __declspec(intrin_type) __declspec(align(16)) __m128
 {
     float m128_f32[4];
@@ -2389,7 +2386,6 @@ template <class T> struct PoolList : PoolBase
         return item;
     }
 };
-extern "C" void _ReadWriteBarrier();
 struct ScalarQ
 {
     __m128 value;
@@ -2421,7 +2417,6 @@ struct VectorQ
     }
     ScalarQ componentAt(int component) const
     {
-        _ReadWriteBarrier();
         switch (component)
         {
         case 0:

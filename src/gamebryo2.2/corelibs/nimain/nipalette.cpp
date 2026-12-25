@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nipalette.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nipalette.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nipalette.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nipalette.cpp)
 
 extern "C" __declspec(dllimport) void __stdcall EnterCriticalSection(void*);
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(void*);
@@ -134,7 +133,7 @@ struct FUN_00a8af40_cls
     unsigned char Equals(FUN_00a8af40_cls* o);
 };
 
-// @f3 0x00855d50 (community match, verified in this file)
+// @f3 0x00855d50
 #include <string.h>
 struct Base529 {unsigned char FUN_008258d0(void*);};
 // pdb: NiPalette::IsEqual | NiPalette.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low

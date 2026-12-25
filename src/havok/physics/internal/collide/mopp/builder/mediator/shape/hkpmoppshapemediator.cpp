@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/internal/collide/mopp/builder/mediator/shape/hkpmoppshapemediator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/mediator/shape/hkpmoppshapemediator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/mopp/builder/mediator/shape/hkpmoppshapemediator.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/builder/mediator/shape/hkpmoppshapemediator.cpp)
 
 // @fnv 0x00dd51f0
 // pdb: hkpMoppShapeMediator::getPrimitiveProperties | hkpMoppShapeMediator.obj | fnv360_0822_retail, vtable, high
@@ -198,7 +197,7 @@ struct ProjectionShape
                                 hkReal* minOut, hkReal* maxOut);
 };
 
-// @f3 0x00a54c10 (community match, verified in this file)
+// @f3 0x00a54c10
 // pdb: hkpMoppShapeMediator::projectPrimitives | hkpMoppShapeMediator.obj | fnv360_0822_retail, vtable, high
 // pdb params: direction, directionIndex, primitives, numPrimitives, absMinOut, absMaxOut
 // pdb: hkpMoppShapeMediator::projectPrimitives | hkpMoppShapeMediator.obj | fnv360_0822_retail, vtable, high (was: ComputeProjectionRange)

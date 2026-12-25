@@ -98,7 +98,7 @@ extern const float DAT_00db8888;
 
 // pdb: Lighting30Shader::SetupGeometryConstants_RefractionPower | Lighting30Shader.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low
 // pdb params: pprop
-__declspec(noinline) void __fastcall FUN_00b3e440(void* this_ptr, int, char* p)
+void __fastcall FUN_00b3e440(void* this_ptr, int, char* p)
 {
     if (DAT_01176e78[8] != 0)
     {
@@ -242,7 +242,7 @@ struct S_00b44bf0 { char pad1[0x34]; int m34; char pad2[0x4c]; char b84; };
 struct P_00b44bf0 { char pad[0xc4]; S_00b44bf0* mc4; };
 // pdb: BSClearZNode::OnVisible | BSClearZNode.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: arCuller
-__declspec(noinline) void __stdcall FUN_00b44bf0(P_00b44bf0* p)
+void __stdcall FUN_00b44bf0(P_00b44bf0* p)
 {
     S_00b44bf0* s = p->mc4;
     if (s)
@@ -396,7 +396,7 @@ struct TC_00b47cc0 { void FUN_0058d000(void*); };
 
 // pdb: HairShaderProperty::SetupGeometry | HairShaderProperty.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: apGeometry
-__declspec(noinline) char __stdcall FUN_00b47cc0(P_00b47cc0* p)
+char __stdcall FUN_00b47cc0(P_00b47cc0* p)
 {
     char c = FUN_00aeade0(p);
     void* r = ((TB_00b47cc0*)p)->FUN_00826590(10);

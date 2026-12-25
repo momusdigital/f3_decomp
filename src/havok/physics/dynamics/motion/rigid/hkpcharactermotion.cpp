@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/motion/rigid/hkpcharactermotion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/rigid/hkpcharactermotion.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/motion/rigid/hkpcharactermotion.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/motion/rigid/hkpcharactermotion.cpp)
 
 #include "havok/hkpCharacterMotion.h"
 
@@ -216,7 +215,7 @@ struct FUN_00d1ecc0_Class
 };
 
 // Writes to inertia three rows of four floats with 1/m_InertiaLocal at indices 0, 5 and 10 and zeros elsewhere.
-// @f3 0x0099d440 (community match, verified in this file)
+// @f3 0x0099d440
 void FUN_00d1ecc0_Class::FUN_00d1ecc0(FUN_00d1ecc0_Matrix& inertia) const
 {
     const float value = 1.0f / m_InertiaLocal;

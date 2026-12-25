@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/convex/convexvertices/hkpconvexverticesshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/convexvertices/hkpconvexverticesshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/convex/convexvertices/hkpconvexverticesshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/convexvertices/hkpconvexverticesshape.cpp)
 
 #include "havok/hkpConvexVerticesShape.h"
 
@@ -576,7 +575,7 @@ struct ConvexVertsQ_d59200 : ConvexVertsQ {
     void FUN_00d59200(VertArray96Q& vertices) const;
 };
 
-// @f3 0x009e8020 (community match, verified in this file)
+// @f3 0x009e8020
 struct Vector458 {
     float x, y, z, w;
     __forceinline void Set(float a, float b, float c, float d) { x=a; y=b; z=c; w=d; }
@@ -703,7 +702,7 @@ struct ConvexVerticesShape
 };
 
 // Stores numVertices, copies vertexIn into m_kRotatedVertices padded to a multiple of four, and computes the AABB center and half-extents.
-// @f3 0x009e80c0 (community match, verified in this file)
+// @f3 0x009e80c0
 __forceinline void ResizeLocal(Array<FourVectors>& array, int n) {
     int cap = array.m_iCapacityState & 0x3fffffff;
     if (cap < n) {

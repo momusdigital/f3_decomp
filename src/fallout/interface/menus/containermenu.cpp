@@ -21,7 +21,7 @@ class TESBoundObject : public TESForm
 
 int __cdecl FUN_00406d00(char* buf, unsigned size, const char* fmt, char* name, int count);
 
-// @f3 0x0063acf0 (community match, verified in this file)
+// @f3 0x0063acf0
 struct FUN_004019c0_owner
 {
     void FUN_004019c0(char*, int);

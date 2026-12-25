@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nikeybasedinterpolator_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/gamebryo2.2/corelibs/nianimation/nikeybasedinterpolator.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/gamebryo2.2/corelibs/nianimation/nikeybasedinterpolator_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // NiQuaternion component-wise inequality comparison.
 // Returns true when any of the four quaternion components differs.

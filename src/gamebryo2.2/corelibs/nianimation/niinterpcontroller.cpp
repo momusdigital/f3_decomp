@@ -18,7 +18,7 @@ void NiInterpController::LoadBinary(NiStream& stream)
     }
 }
 // @fnv 0x00c9a6b0
-// @f3 0x00914ad0 (community match, verified in this file)
+// @f3 0x00914ad0
 extern const double DAT_00dba730;
 void NiInterpControllerTriple::ResetTriple() {
     f0 = -1.0f;

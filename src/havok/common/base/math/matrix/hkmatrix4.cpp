@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/math/matrix/hkmatrix4.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hkmatrix4.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/math/matrix/hkmatrix4.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hkmatrix4.cpp)
 
 typedef union __declspec(intrin_type) __declspec(align(16)) __m128
 {
@@ -108,7 +107,7 @@ struct Matrix4Q
         *(__m128*)&row3 = *(const __m128*)&value.row3;
     }
 
-    __declspec(noinline) void __fastcall SwapFields(hkMatrix4* context);
+    void __fastcall SwapFields(hkMatrix4* context);
 };
 
 extern "C"

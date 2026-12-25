@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nitarray_h_unit_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/gamebryo2.2/corelibs/nimain/nitarray_h_unit.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/gamebryo2.2/corelibs/nimain/nitarray_h_unit_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 // Header unit for gamebryo2.2/corelibs/nimain/nitarray.inl.
 // No @fnv markers here; the covered template members are defined and
@@ -266,7 +265,7 @@ struct ViewerConstraint
     void* entityB;
     void FUN_00c8a560(BC8AD40StringArray* array);
 };
-// @f3 0x008fc920 (community match, verified in this file)
+// @f3 0x008fc920
 struct C8AD40ViewerObj
 {
     virtual void slot0();
@@ -510,7 +509,7 @@ struct CAA010This
     void FUN_00caa010(CAA010Arr* array);
 };
 
-// @f3 0x00948000 (community match, verified in this file)
+// @f3 0x00948000
 #include <intrin.h>
 extern const char DAT_00e7a8dc[],DAT_00e7a8d0[];
 char* __cdecl FUN_00847dd0(const char*,float);
@@ -563,7 +562,7 @@ void CAA010This::FUN_00caa010(CAA010Arr* array)
 }
 
 
-// @f3 0x004a3380 (community match, verified in this file)
+// @f3 0x004a3380
 extern const char DAT_00dc3b84[], DAT_00dc3b70[];
 namespace f3m_004a3380 {
 char* __cdecl FUN_00847b50(const char* name);

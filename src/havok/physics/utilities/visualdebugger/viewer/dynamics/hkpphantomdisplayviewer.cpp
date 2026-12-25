@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpphantomdisplayviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpphantomdisplayviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/dynamics/hkpphantomdisplayviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/dynamics/hkpphantomdisplayviewer.cpp)
 
 extern int DAT_01268ff0;
 
@@ -14,7 +13,7 @@ struct hkpPhantomDisplayViewer
     void FUN_00d66250(void*);
 };
 
-// @f3 0x009f30e0 (community match, verified in this file)
+// @f3 0x009f30e0
 struct PhantomWorldCall
 {
     void __thiscall FUN_00902ab0(void* p);
@@ -273,7 +272,7 @@ struct ViewerOwner : OwnerBase, ViewerList
 };
 
 // Scans entries for target, decrements count, moves the last entry into its slot, and notifies the owner's callback with the target's callbackState.
-// @f3 0x009f31c0 (community match, verified in this file)
+// @f3 0x009f31c0
 extern int DAT_0116980c;
 // pdb: hkpPhantomDisplayViewer::phantomRemovedCallback | hkpPhantomDisplayViewer.obj | fnv360_0822_retail, vtable, medium
 // pdb params: phantom
@@ -589,13 +588,11 @@ struct MonitorCommand
     unsigned int time0, time1;
     void setTime()
     {
-        _ReadWriteBarrier();
         volatile unsigned int uiTicks = (unsigned int)__rdtsc();
         time0 = uiTicks;
     }
     void setTime(volatile unsigned int& slot)
     {
-        _ReadWriteBarrier();
         slot = (unsigned int)__rdtsc();
         time0 = slot;
     }
@@ -834,7 +831,7 @@ struct S00d667b0_Viewer : ProcessBase, PostSimulationListener
 extern int DAT_01268ff0;
 extern int DAT_01268ff4;
 // Builds display geometry boxes from the phantom world's AABBs, submits them to the display handler, and updates tracked phantoms.
-// @f3 0x009f3640 (community match, verified in this file)
+// @f3 0x009f3640
 #include <intrin.h>
 extern int DAT_01169810, DAT_0116980c;
 extern unsigned long DAT_0116913c;
@@ -958,7 +955,7 @@ __forceinline void MonitorEvent(const char* name, volatile unsigned int& tick) {
 void S00d667b0_Viewer::FUN_00d667b0(PhantomWorld* world) {
     using namespace ns_009f3640;
     NativePhantomWorld* nativeWorld = reinterpret_cast<NativePhantomWorld*>(world);
-    volatile unsigned int ticks;
+    unsigned int ticks;
     MonitorEvent(DAT_00e80e44, ticks);
     {
         HeapArray<FUN_00a66ff0> boxes;

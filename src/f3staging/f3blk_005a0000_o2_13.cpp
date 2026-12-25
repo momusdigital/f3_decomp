@@ -1,13 +1,12 @@
 #include <string.h>
 #include <string.h>
 #include <string.h>
-// src/f3staging/f3blk_005a0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_005a0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x005a9b40 (community match, verified in this file)
+// @f3 0x005a9b40
 namespace f3m_005a9b40 {
 struct Heap5a9b40 { void* FUN_0086b930(unsigned int bytes); void FUN_0086ba60(void* p); };
 namespace n5a9b40 { extern Heap5a9b40 DAT_01090a78; }

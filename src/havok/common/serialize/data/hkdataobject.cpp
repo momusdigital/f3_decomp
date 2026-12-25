@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/data/hkdataobject.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/hkdataobject.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/data/hkdataobject.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/hkdataobject.cpp)
 
 struct Inner
 {
@@ -149,7 +148,7 @@ struct FUN_00dbaaf0_cls
     void DispatchToInner(unsigned char b, void* p);
 };
 
-// @f3 0x00550350 (community match, verified in this file)
+// @f3 0x00550350
 struct Disp101
 {
     virtual void v0();
@@ -519,7 +518,7 @@ struct DBA7F0Ref
     void FUN_00dba7f0();
 };
 
-// @f3 0x008e9140 (community match, verified in this file)
+// @f3 0x008e9140
 __forceinline short& RefCount929(DBA7F0Object* object) { return object->m_sReferenceCount; }
 
 extern DBA7F0Object* DAT_010f2e7c;
@@ -568,7 +567,7 @@ struct FUN_00dbaa30_cls
     void __thiscall FUN_00dbaa30(int a1, void* a2);
 };
 
-// @f3 0x006e0620 (community match, verified in this file)
+// @f3 0x006e0620
 struct Heap936 { void* FUN_0086b930(unsigned int size); };
 extern Heap936 DAT_01090a78;
 struct Stream936 { void FUN_006cde00(void* output, unsigned int size); };
@@ -880,7 +879,7 @@ struct DB8000_Self
 
 volatile DB8000_Self* g_db8000_self;
 volatile DB8000_ItemArray* g_db8000_items;
-volatile int g_db8000_ret;
+int g_db8000_ret;
 
 struct MemberValueHandle;
 
@@ -936,7 +935,7 @@ struct DataClassResult : FUN_00dba650_cls
     }
 };
 
-__declspec(noinline) DataClassResult* DataClassResult::FUN_00dba650(unsigned int value)
+DataClassResult* DataClassResult::FUN_00dba650(unsigned int value)
 {
     m_00 = value;
     return this;

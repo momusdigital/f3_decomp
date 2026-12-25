@@ -1,11 +1,10 @@
 #include <windows.h>
-// src/f3staging/f3blk_00860000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00860000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0086e540 (community match, verified in this file)
+// @f3 0x0086e540
 namespace f3m_0086e540 {
 
 struct Block398 { unsigned int previous; unsigned int sizeFlags; };
@@ -31,7 +30,7 @@ void Heap398::FUN_0086e540(void* memory) {
 
 }   // namespace f3m_0086e540
 
-// @f3 0x0086d9d0 (community match, verified in this file)
+// @f3 0x0086d9d0
 #include <windows.h>
 extern int DAT_00e2804c;
 namespace f3m_0086d9d0 {
@@ -332,7 +331,7 @@ Heap441* Heap441::FUN_0086d9d0(void* baseAddress, unsigned int bytes, unsigned i
 }
 }   // namespace f3m_0086d9d0
 
-// @f3 0x008734e0 (community match, verified in this file)
+// @f3 0x008734e0
 namespace f3m_008734e0 {
 struct Block {unsigned int unk00,unk04,unk08,handle,kind,unk14,unk18,unk1c,unk20,unk24,unk28,unk2c,unk30,unk34,unk38,unk3c,unk40;Block(const Block& other) {*this=other;} static void* operator new(unsigned int n);void init(unsigned int);void initIndexed(unsigned int);};
 class CloneHeap {public: void* FUN_0086b930(unsigned int);void FUN_0086ba60(void*);};

@@ -1,7 +1,6 @@
 #include "f3_common.h"
 #include "havok/hkTimeFunctionHelper.h"
-// src/havok/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/continuous/hkpcontinuoussimulation.cpp)
 
 struct S_00d0c6d0_Body {
     int unk0;
@@ -87,7 +86,7 @@ struct S_00d0c6d0_ByteArray {
 };
 
 // Scans entries from *idx onward and swaps each entry whose two pair bodies both map to byte 0x10 in table to the front, advancing *idx.
-// @f3 0x0098d420 (community match, verified in this file)
+// @f3 0x0098d420
 struct FUN_00d0c6d0_Body {
     int unk0;
     int unk4;
@@ -199,7 +198,7 @@ struct Controller {
  void hkpContinuousSimulation_reintegrateAndRecollideEntities(Body**,int,Context*,int);
 };
 // Runs the controller's update on bodies: sets a temporary time step, processes active bodies, applies optional passes, then restores the world time step.
-// @f3 0x0098f7f0 (community match, verified in this file)
+// @f3 0x0098f7f0
 struct ControllerContextView
 {
     int unk00, unk04, unk08, unk0C;
@@ -282,7 +281,7 @@ struct SpawnedObject
     unsigned int unkD4_dummy;
 };
 
-// @f3 0x0098c220 (community match, verified in this file)
+// @f3 0x0098c220
 // pdb: hkpToiResources::hkpToiResources | hkpContinuousSimulation.obj | fnv360_0822_debug, objrun_open, low
 bool* __cdecl IsLessByUnkD4(bool* result, SpawnedObject* first, SpawnedObject* second) {
     *result = ((unsigned int*)first)[0x30] < ((unsigned int*)second)[0x30];
@@ -318,7 +317,7 @@ public:
 };
 
 // Compares two items by their sub-item's current element priority, falling back to sub-item pointer order when priorities are equal.
-// @f3 0x0098c240 (community match, verified in this file)
+// @f3 0x0098c240
 struct H05Element {
     char pad[0xc0];
     unsigned int priority;
@@ -447,7 +446,7 @@ struct FUN_00d0bd30_p {
 };
 
 // Scans arr for the index whose fabs value times scale exceeds a threshold derived from p and tbl, returning that index or -1.
-// @f3 0x0098ce40 (community match, verified in this file)
+// @f3 0x0098ce40
 // pdb: hkLs_areVelocitiesOk | hkpContinuousSimulation.obj | tesv_win, call_seq, medium
 int __cdecl FUN_00d0bd30(float scale, FUN_00d0bd30_p* pParams, float* pafValues, int aiCount, char** ppTable)
 {
@@ -571,7 +570,7 @@ public:
 // is found it is dropped from the table and the last entry is moved into its
 // slot (the table keeps its order otherwise).
 // Scans the entry array backwards and removes every entry whose m_key14 equals q->m_08, compacting the array by moving the last entry into each removed slot.
-// @f3 0x0098c7e0 (community match, verified in this file)
+// @f3 0x0098c7e0
 // pdb: hkpContinuousSimulation::removeCollisionInformationForAgent | hkpContinuousSimulation.obj | fnv360_0822_retail, vtable, medium
 // pdb params: agent
 void FUN_00d0bfc0_cls::RemoveMatchingEntries(ScopeQuery* q)
@@ -705,7 +704,7 @@ void __cdecl ResizeAudioStream(void* alloc, Vec* vec, unsigned int elemSize);
 int __cdecl FUN_00d9f6f0(int a, int b, int c, int d, void* e);
 int __cdecl FUN_00d0bd30(float f, Entry* entry, void* out, int a, int b);
 
-// @f3 0x0098d790 (community match, verified in this file)
+// @f3 0x0098d790
 struct ChildX {
     virtual void v00();
     virtual void v01();
@@ -1211,7 +1210,7 @@ struct S_00d0d150 {
     void QueueToiEvent(const S_00d0d150_CollisionOutput& result, const S_00d0d150_AgentNnEntry& entry) throw();
 };
 
-// @f3 0x0098c830 (community match, verified in this file)
+// @f3 0x0098c830
 extern const char FUN_00e7db88[];
 extern S_00d0d150_Error* DAT_010f3364;
 struct EventErrorStreamStub { int a,b,c; void FUN_00923070(void*,int); void FUN_00943710(const char*); void FUN_00943a60(); };
@@ -1556,7 +1555,7 @@ struct FUN_00d0daa0_cls {
     void hkpContinuousSimulation_processAgentCollideContinuous(ThingX* apX, ThingP* apP, ThingS* apS);
 };
 
-// @f3 0x0098dd40 (community match, verified in this file)
+// @f3 0x0098dd40
 struct FUN_010f3400_obj {
     virtual void v00();
     virtual void v04();
@@ -1722,7 +1721,7 @@ struct CollisionQueue {
         ++size;
     }
 };
-// @f3 0x0098cb20 (community match, verified in this file)
+// @f3 0x0098cb20
 namespace Task2017 {
 struct Bool {char value;Bool(){} Bool(bool b):value(b){} operator bool() const {return value!=0;}};
 struct Motion {unsigned unk00,unk04;unsigned char type;};
@@ -2050,7 +2049,7 @@ inline void VisitL(OwnerL* owner, unsigned char** ppFlags, float fValue)
 }
 
 // Collects item pairs from src, skips those below level or with saturated owners, visits the rest and appends their objects to out.
-// @f3 0x0098cd70 (community match, verified in this file)
+// @f3 0x0098cd70
 struct SrcStubF5 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
     int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c;
@@ -2164,7 +2163,7 @@ template <class T> inline void SwapT(T& x, T& y)
     y = t;
 }
 // Moves pairs whose bodies have type 4 or 5 to the front of the array, tracking the count in numFixed.
-// @f3 0x0098d360 (community match, verified in this file)
+// @f3 0x0098d360
 struct MotionBodyStandIn
 {
 	int unk00;
@@ -2609,7 +2608,7 @@ template<int Mode> static inline void TickWrite(const char* name, volatile unsig
         h->m_name = name;
         _ReadWriteBarrier();
         t = (unsigned int)__rdtsc();
-        if (Mode == 1) _ReadBarrier();
+        if (Mode == 1) ;
         if (Mode == 2) _WriteBarrier();
         h->m_uiCommandId = t;
         s->m_kRayEnd = (char*)(h + 1);
@@ -2639,9 +2638,9 @@ struct ThisFull {
     void FUN_00d0d8b0(BodyL*, void*);
 };
 
-union StepArg { Param* step; volatile unsigned int tick; };
+union StepArg { Param* step; unsigned int tick; };
 // Calls vcall8 on queued elements, stores the step parameters in the context, then loops items calling FUN_00d0d3f0, then FUN_00d0d8b0 and FUN_00d01650.
-// @f3 0x0098f980 (community match, verified in this file)
+// @f3 0x0098f980
 struct CurrentCtx; struct CurrentElem70;
 struct CurrentThisFull {
     int m_00; int m_04; int m_08;
@@ -2866,7 +2865,7 @@ void __cdecl hkpWorldCallbackUtil_fireIslandPostCollideCallback(CurrentCtx*, Bod
 void __fastcall FUN_00d0ef40(ThisFull* original, void* edx_unused, StepArg arg)
 {
     CurrentThisFull* th = (CurrentThisFull*)original;
-    volatile unsigned int tA;
+    unsigned int tA;
     TickWrite<0>(ConstraintStep1173::DAT_00e7d3e4, tA);
     if (th->m_28 != 0) {
         for (int i = th->m_34 - 1; i >= 0; --i) {
@@ -3193,7 +3192,7 @@ struct __declspec(align(16)) S00d0c9c0_Ctx {
 };
 
 // Iterates apEntries, builds a context struct, configures apP table offsets, calls FUN_00cfedd0, and invokes v18 on the object when m_pData changed.
-// @f3 0x0098de10 (community match, verified in this file)
+// @f3 0x0098de10
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern "C" unsigned __int64 __rdtsc(void);
 extern "C" void _ReadWriteBarrier(void);
@@ -3770,7 +3769,7 @@ __forceinline void Se4b0_visit(Se4b0_Body* body, Se4b0_Constraint* c, int level,
     }
 }
 
-// @f3 0x0098e780 (community match, verified in this file)
+// @f3 0x0098e780
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 void FUN_0098c240(void);
@@ -4064,7 +4063,7 @@ struct S_00d0e9c0 {
 };
 
 // Repeatedly picks the earliest queued TOI event, removes it, dispatches via vfn17 or FUN_00d0e210, and returns 0 when none is left or 3 when DAT_01269200 is 1.
-// @f3 0x0098c340 (community match, verified in this file)
+// @f3 0x0098c340
 struct S_00d0e9c0_Actor {
     char m_unk00[0xc0];
     unsigned int m_uiUniqueId;
@@ -4546,7 +4545,7 @@ static __forceinline void Trace(unsigned char* event, unsigned char* category=0)
         state->cursor=cursor+(category ? 16 : 12);
     }
 }
-// @f3 0x0098df40 (community match, verified in this file)
+// @f3 0x0098df40
 // FUN_00d0d3f0 (0x0098df40): Havok 5.5.0 hkpContinuousSimulation::collideEntitiesBroadPhaseContinuous (hkpInternal):
 // runs the broad phase for a set of entities of one island: gathers their expanded integer AABBs (recomputing an
 // invalid one), updates them in the 3-axis sweep broad phase under its lock, removes duplicate pairs, waits for the
@@ -6314,7 +6313,6 @@ static __forceinline void WriteClock(const char* name) {
     if (s->m_kRayEnd < s->m_capacityEnd) {
         TimerCommandD0* h = (TimerCommandD0*)s->m_kRayEnd;
         h->m_name = name;
-        _ReadWriteBarrier();
         unsigned int ticks;
         __asm {
             rdtsc
@@ -6324,7 +6322,7 @@ static __forceinline void WriteClock(const char* name) {
         s->m_kRayEnd = (char*)(h + 1);
     }
 }
-// @f3 0x0098dae0 (community match, verified in this file)
+// @f3 0x0098dae0
 namespace Task2273 {
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d2e4[],DAT_00e32798[];
@@ -6384,7 +6382,6 @@ static __forceinline void WriteClock(const char* name) {
     if (s->m_kRayEnd < s->m_capacityEnd) {
         TimerCommandD0* h = (TimerCommandD0*)s->m_kRayEnd;
         h->m_name = name;
-        _ReadWriteBarrier();
         unsigned int ticks;
         __asm {
             rdtsc
@@ -6563,8 +6560,8 @@ public:
     __forceinline T* expandByUnchecked(int n) {int old=size;size=old+n;return data+old;}
     __forceinline void removeAt(int i) {--size;if(size!=i)copyOne(data+i,data+size);}
     __declspec(nothrow) void splice(Heap&,int,int,const T*,int);
-    __declspec(noinline) __declspec(nothrow) void Search(Heap&,int,const T*,int) throw();
-    __declspec(noinline) __declspec(nothrow) void CallWithFlag(Heap&,int,const T&) throw();
+    __declspec(nothrow) void Search(Heap&,int,const T*,int) throw();
+    __declspec(nothrow) void CallWithFlag(Heap&,int,const T&) throw();
 
 };
 template<class T> __declspec(nothrow) void ListBase<T>::splice(Heap& a,int at,int erased,const T* source,int n) {
@@ -6576,8 +6573,8 @@ template<class T> __declspec(nothrow) void ListBase<T>::splice(Heap& a,int at,in
         assignRange(data+at,n,source);
         size=result;
     }
-template<class T> __declspec(noinline) __declspec(nothrow) void ListBase<T>::Search(Heap& a,int at,const T* source,int n) throw() {splice(a,at,0,source,n);}
-template<class T> __declspec(noinline) __declspec(nothrow) void ListBase<T>::CallWithFlag(Heap& a,int at,const T& value) throw() {Search(a,at,&value,1);}
+template<class T> __declspec(nothrow) void ListBase<T>::Search(Heap& a,int at,const T* source,int n) throw() {splice(a,at,0,source,n);}
+template<class T> __declspec(nothrow) void ListBase<T>::CallWithFlag(Heap& a,int at,const T& value) throw() {Search(a,at,&value,1);}
 template<class T> class List : public ListBase<T> {
 public:
     __forceinline __declspec(nothrow) List() throw() {}
@@ -6797,7 +6794,7 @@ struct SolveRecord { SolveConstraint* constraint; void* schema; float depth; };
 extern "C" __declspec(nothrow) int __cdecl FUN_00d9f6f0(void*,void*,void*,int,float*) throw();
 extern "C" __declspec(nothrow) int __cdecl FUN_00d0bd30(float,SolveRecord*,float*,int,void*) throw();
 
-// @f3 0x0098ec70 (community match, verified in this file)
+// @f3 0x0098ec70
 // Fallout 3 copy of Havok 5.5.0 hkLs_localizedSolveToi (hkpContinuousSimulation.cpp), written on the SDK headers;
 // the same-file callees whose bodies the original file showed the compiler are defined above it (SDK records).
 namespace hk550 {

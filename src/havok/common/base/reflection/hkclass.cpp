@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/reflection/hkclass.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclass.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/reflection/hkclass.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/reflection/hkclass.cpp)
 
 #include "havok/hkClass.h"
 
@@ -662,7 +661,7 @@ class ResultPtr
 // Follows parent links, updating lastNode, then writes whether lastNode->unk0c is non-zero through out.p.
 // @fnv 0x00d470f0
 // pdb: hkClass::hasVtable | hkClass.obj | fnv360_0822_retail, call_dedup, low
-static __declspec(noinline) char* __stdcall GetLastNodeFlag(ZN0d46d50* apStartNode, ZN0d46d50* lastNode, ResultPtr out)
+static char* __stdcall GetLastNodeFlag(ZN0d46d50* apStartNode, ZN0d46d50* lastNode, ResultPtr out)
 {
     ZN0d46d50* next = FUN_00d46d50(apStartNode);
     while (next)

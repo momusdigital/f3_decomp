@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/niavobject.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niavobject.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/niavobject.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/niavobject.cpp)
 
 struct NiMemObject
 {
@@ -1313,9 +1312,9 @@ struct FUN_00a5aa20_cls : ObjBase
     int m_18;
     Child* volatile m_1c;
     int m_20;
-    volatile int m_24;
+    int m_24;
     volatile int m_28;
-    volatile int m_2c;
+    int m_2c;
     int m_30;
     Sub34 m_34;
     Sub34 m_68;
@@ -1538,7 +1537,7 @@ struct FUN_00a5a040_Class
     void FUN_00a5a040();
 };
 
-// @f3 0x008268a0 (community match, verified in this file)
+// @f3 0x008268a0
 __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*, long, long);
 
 // pdb: NiAVObject::UpdateProperties | NiAVObject.obj | fnv360_0822_retail, call_seq, medium
@@ -1621,7 +1620,7 @@ struct LoadedRef
     virtual void Slot37();
     virtual void Slot38();
     virtual void ReadVersion(unsigned int, int);
-    volatile long count;
+    long count;
 };
 struct LoadedPtr
 {
@@ -2863,7 +2862,7 @@ struct WorkerProperty
 {
     virtual void v0();
     virtual void DeleteThis();
-    volatile long references;
+    long references;
 };
 struct WorkerPointer
 {

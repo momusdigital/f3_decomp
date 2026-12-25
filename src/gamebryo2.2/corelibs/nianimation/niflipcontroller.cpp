@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/niflipcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/niflipcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/niflipcontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/niflipcontroller.cpp)
 
 extern "C" const void* g_011f3fd4;
 
@@ -503,7 +502,7 @@ struct Map_a4d : MapMid_a4d
 };
 
 // Default constructor for a class that embeds a Map_a4d, which initialises its hash table with the default size.
-// @f3 0x006cb0f0 (community match, verified in this file)
+// @f3 0x006cb0f0
 extern char DAT_00e0e018;
 extern char DAT_00e0e1c0;
 

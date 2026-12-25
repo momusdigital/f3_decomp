@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 void* __cdecl FUN_00aa1070(unsigned int a);
 void* __cdecl memmove(void* d, const void* s, unsigned int n);

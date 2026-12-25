@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/simulation/multithreaded/hkpmultithreadedsimulation.cpp)
 
 extern "C" void __cdecl Deallocate(void*);
 extern int DAT_010c63bc;
@@ -104,7 +103,7 @@ struct CompareObject
     CompareReference* reference;
 };
 // Sets result to whether the key of left's referenced value is less than the key of right's referenced value.
-// @f3 0x00981ac0 (community match, verified in this file)
+// @f3 0x00981ac0
 // pdb: less_hkSimulationIslandPtr | hkpMultithreadedSimulation.obj | fnv360_0822_retail, objrun_open, low
 void __cdecl CompareObjectKeys(bool* result, CompareObject* left, CompareObject* right)
 {
@@ -250,7 +249,7 @@ struct FUN_00d026e0_cls
 };
 
 // Resolves two records from pr, and either appends the pair to the array at world+0x6c or updates sub+0x14 and calls FUN_00cc0f40 based on a grid lookup.
-// @f3 0x00981c30 (community match, verified in this file)
+// @f3 0x00981c30
 void __cdecl FUN_00901f10(PairArray* arr, int elemSize);
 void __cdecl hkpWorldAgentUtil_addAgent(char* a, char* b, char* c);
 // pdb: hkpMultiThreadedSimulation::MtEntityEntityBroadPhaseListener::addCollisionPair | hkpMultithreadedSimulation.obj | fnv360_0822_retail, vtable, high

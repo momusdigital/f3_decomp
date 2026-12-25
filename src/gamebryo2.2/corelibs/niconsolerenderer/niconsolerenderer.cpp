@@ -10,7 +10,7 @@ public:
  virtual ~GraphicsRenderer() throw();
  GraphicsRenderer() throw();
  unsigned int pad[7]; unsigned int count; unsigned int pad24; RendererPacketEntry** entries;
- __declspec(noinline) bool HasPendingPackets();
+ bool HasPendingPackets();
  static const char* GetD3DFormatName(_D3DFORMAT);
  char unk02C[0x5e0-0x2c];
  unsigned int unk5E0;
@@ -122,7 +122,7 @@ bool GraphicsRenderer::HasPendingPackets() {
 }
 // Removes the tail node from the list, unlinks it, clears its data, returns the stored pointer, and decrements the count.
 // Removes the last node from the list, returns its data pointer, and recycles the node into the allocator's free list.
-// @f3 0x00469b60 (community match, verified in this file)
+// @f3 0x00469b60
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long*,long,long);
 namespace Task1585 {
 struct Lock {unsigned value,depth;void FUN_00409a80(const char*);};extern Lock DAT_0106e5a0;
@@ -139,7 +139,7 @@ template<> char* NiTPointerListBase<NiTPointerAllocator<unsigned>,char*>::Remove
 }
 
 
-// @f3 0x0087b090 (community match, verified in this file)
+// @f3 0x0087b090
 extern unsigned int FUN_0086e5a0();
 extern char DAT_0108ef48[256];
 extern const char DAT_00e29210[];
@@ -2046,7 +2046,7 @@ char* __thiscall FUN_00e6c690_shell::GetDepthDeviceDescription()
 extern void* DAT_011c5f58;
 
 // Releases the object's referenced node via a decrement-and-destroy, then resets its fields and pushes it onto the DAT_011c5f58 list under a lock.
-// @f3 0x00ad3d80 (community match, verified in this file)
+// @f3 0x00ad3d80
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile*);
 
@@ -3393,7 +3393,7 @@ bool __cdecl InitD3D9CreateFunctions();
 void* __cdecl FUN_00aa13e0(unsigned int size);
 
 // Returns the cached global pointer, creating it via a factory call and helper object when unset and InitD3D9CreateFunctions succeeds.
-// @f3 0x0086eb40 (community match, verified in this file)
+// @f3 0x0086eb40
 extern "C" __declspec(dllimport) void* __stdcall LoadLibraryA(const char* name);
 extern "C" __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);
 extern void* g_hE6EC20Module;
@@ -7421,7 +7421,7 @@ public:
 };
 
 // While m_06FC is zero, pops each node from the m_0900 list, releases its m_08 object, returns the node to the pool, and processes the object.
-// @f3 0x00879ef0 (community match, verified in this file)
+// @f3 0x00879ef0
 struct Queue1301{PoolNode_e75* head;PoolNode_e75* tail;unsigned int count;void FUN_00ad3d80(PoolNode_e75*);};
 bool FUN_00e75000_cls::ProcessPendingNodes(){if(!m_06FC&&m_0908){Queue1301& queue=*reinterpret_cast<Queue1301*>(&m_0900);do{PoolNode_e75* node=queue.head;PoolNode_e75* next=node->m_00;queue.head=next;if(next)next->m_04=0;else queue.tail=0;RefObj_e75* object=node->m_08;if(object)InterlockedIncrement(&object->m_04);queue.FUN_00ad3d80(node);--queue.count;object->Process();if(InterlockedDecrement(&object->m_04)==0)object->vDelete();}while(m_0908);}return true;}
 
@@ -8697,7 +8697,7 @@ struct ConsoleRendererShaders {
     void FUN_00e75380();
 };
 
-// @f3 0x0087a230 (community match, verified in this file)
+// @f3 0x0087a230
 void __fastcall FUN_005878f0(ShaderList* pkList);
 
 // pdb: NiXenonRenderer::PurgeAllD3DShaders | NiXenonRenderer.obj | fnv360_0822_retail, objopen_prop, medium
@@ -11403,7 +11403,7 @@ unsigned int FUN_00e77eb0(FUN_00e77eb0_Info* pkInfo)
     return uiSize;
 }
 
-// @f3 0x008803f0 (community match, verified in this file)
+// @f3 0x008803f0
 // pdb: NiD3DShaderDeclaration::Pack_ByteToUnsignedByte | NiXenonShaderDeclaration.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: kParams
 int __cdecl CopyStreamElements(FUN_00e79f40_Stream* pkInfo)
@@ -11611,7 +11611,7 @@ struct FUN_00e79370_Info {
     unsigned char* pucDest;
 };
 
-// @f3 0x0087d080 (community match, verified in this file)
+// @f3 0x0087d080
 // pdb: NiD3DShaderDeclaration::Pack_UnsignedLongToFloat | NiD3DShaderDeclaration.obj | fnv360_0822_retail, objrun + skyrim(objrun_open), high
 unsigned int NiD3DShaderDeclaration_Pack_UnsignedLongToFloat(FUN_00e79370_Info* pkInfo)
 {
@@ -12317,7 +12317,7 @@ struct PackingRenderer : Renderer_e6da60 {
     bool UpdatePackingPacket(PackingPacket*, Model_e6da60*, void*, PackingData*, PackingGeometry*, bool);
 };
 // Rebuilds the packet's flags, counts and streams from the model and data, repacking vertex streams and index buffers when dirty bits require it.
-// @f3 0x00872ca0 (community match, verified in this file)
+// @f3 0x00872ca0
 struct NativePacketApi { bool FUN_00889050(); void FUN_008890b0(unsigned); void FUN_00889080(); };
 struct NativeVertexManagerApi { unsigned FUN_00885850(Model_e6da60*,void*,PackingData*,unsigned short,void*,unsigned); };
 struct NativeIndexManagerApi { void* FUN_00889420(void*,unsigned,unsigned,void*,void**,unsigned,unsigned); };
@@ -13216,7 +13216,7 @@ struct FUN_00e6ee00_cls
     void* GetOrCreateFormatEntry(int iFormat, int iB, int iC);
 };
 
-// @f3 0x00873f40 (community match, verified in this file)
+// @f3 0x00873f40
 extern GlobalObjectO2_00a7b610 g_011f5b2c;
 
 struct Node_e6e
@@ -18152,7 +18152,7 @@ struct E6F310Renderer {
     int unk884;
     E6F310Target* m_pkTarget;
 };
-// @f3 0x00874470 (community match, verified in this file)
+// @f3 0x00874470
 struct FUN_00e7ce10_cls {
     unsigned char FUN_00e7ce10();
 };
@@ -18217,7 +18217,7 @@ struct PacketObj {
     void SetB(unsigned short, int, int);
 };
 
-// @f3 0x00874bf0 (community match, verified in this file)
+// @f3 0x00874bf0
 bool __cdecl FUN_00424d20(const NiRTTI*,NiAVObject*);
 // pdb: NiXenonRenderer::FreeGeometricData | NiXenonRenderer.obj | fnv360_0822_retail, call_gap_sim, low, conflict (skyrim: NiDX9Renderer::FreeGeometricData)
 // pdb params: pkData, pkSkin, pkPartition
@@ -19065,7 +19065,7 @@ unsigned int unk8b8;
 VB108* vb; IB108* ib;
 bool PrepareGeometryPacket(Packet108*,NiAVObject*,Geo108*,NiAVObject*,bool);
 };
-// @f3 0x00877150 (community match, verified in this file)
+// @f3 0x00877150
 struct Packet108X : Packet108 {
  bool FUN_00889050();
  void FUN_00889080();
@@ -21222,7 +21222,7 @@ void DrawOwner715::DrawMesh(Mesh* mesh,unsigned int b,unsigned int c,void* B,voi
 // This implementation incorporates earlier contributors' hash-map identification (2026-10-25).
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long*);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct ReferenceObject { virtual void Unknown(); virtual void DeleteThis(); volatile long referenceCount; };
+struct ReferenceObject { virtual void Unknown(); virtual void DeleteThis(); long referenceCount; };
 struct ReferencePtr {
     ReferenceObject* object;
     ReferencePtr(const ReferencePtr& other) : object(other.object) {
@@ -21499,7 +21499,7 @@ struct PixRow_00e79760 {
 };
 
 // Converts available 16-bit values to floats, zero-fills remaining output values, and returns the accumulated row sizes.
-// @f3 0x0087d480 (community match, verified in this file)
+// @f3 0x0087d480
 // pdb: NiD3DShaderDeclaration::Pack_UnsignedShortToFloat | NiD3DShaderDeclaration.obj | fnv360_0822_retail, objrun + skyrim(objrun_open), high
 unsigned int NiD3DShaderDeclaration_Pack_UnsignedShortToFloat(PixRow_00e79760* r)
 {
@@ -24649,7 +24649,7 @@ __forceinline int SetupQuads(QuadInput* input,unsigned short flags,unsigned shor
  buffer=geometry->GetBuffer();
  return nindices;
 }
-// @f3 0x008774f0 (community match, verified in this file)
+// @f3 0x008774f0
 // Fallout 3 views of the quad geometry and its uploaders. They have their own names (the unit's
 // QuadGeometry, QuadUploader and QuadIndexUploader stay as they are), so nothing in the file is redefined.
 namespace uq8774f0 {
@@ -24920,7 +24920,7 @@ struct PackingManager_cc0 {
 };
 
 // For a nonnull entry, releases a stale packet stream, sets update flags to 15 when needed, conditionally calls UploadQuads, and clears entry flags.
-// @f3 0x00879c30 (community match, verified in this file)
+// @f3 0x00879c30
 struct PackingPacketStub
 {
     bool FUN_00889050();
@@ -24993,7 +24993,7 @@ class Rend74 { public:
     bool FUN_00e74f40();
 };
 // If HandleDeviceLost is true, calls recovery methods and BeginScene; on success it empties m_kList, then returns true.
-// @f3 0x00879e30 (community match, verified in this file)
+// @f3 0x00879e30
 static __forceinline void FUN_00879e30_RemoveHead(List74* list)
 {
     Node74* node = list->head;
@@ -25137,7 +25137,7 @@ void* __cdecl _memmove(void*, const void*, unsigned int);
 void* _fnv_zlib_memset(void*, int, unsigned int);
 
 // Copies component data into pucDest, zero-fills remaining components, and returns the accumulated destination size.
-// @f3 0x0087f440 (community match, verified in this file)
+// @f3 0x0087f440
 // pdb: NiD3DShaderDeclaration::Pack_UnsignedLongToShort | NiXenonShaderDeclaration.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: NiD3DShaderDeclaration::Pack_ShortToShort)
 // pdb params: kParams
 unsigned int CopyPackedVerts(PackShortInfo* pkInfo)
@@ -25313,7 +25313,7 @@ struct Stream78 {
  char* pucDest;
 };
 // With a source, copies bytes and zeroes following words; without one, zeroes each element, then returns accumulated element sizes.
-// @f3 0x0087cb40 (community match, verified in this file)
+// @f3 0x0087cb40
 // pdb: NiD3DShaderDeclaration::Pack_Float_ExtraOutsToZero | NiD3DShaderDeclaration.obj | fnv360_0822_retail, objrun + skyrim(objrun_open), high
 unsigned int NiD3DShaderDeclaration_Pack_Float_ExtraOutsToZero(Stream78* pkInfo) {
  unsigned int uiTotalBytes=0;
@@ -25354,7 +25354,7 @@ unsigned int NiD3DShaderDeclaration_Pack_Float_ExtraOutsToZero(Stream78* pkInfo)
 
 
 // Decodes vertex data from a NormalizedStream, scaling int values to floats and writing them to the destination buffer.
-// @f3 0x0087ce70 (community match, verified in this file)
+// @f3 0x0087ce70
 extern void* __cdecl FUN_00c00610(void*,int,unsigned int);
 static const double DAT_00dc2748 = 4.656612873077393e-10;
 // @fnv 0x00e79160
@@ -25458,7 +25458,7 @@ struct NiGeometryData {
     NiPoint2* FUN_00a66960(unsigned short);
 };
 // Fills an E7Context from geometry, skin and descriptor, then runs the matching E7Converter to convert the data into the destination buffer.
-// @f3 0x0087df80 (community match, verified in this file)
+// @f3 0x0087df80
 extern "C" void _ReadWriteBarrier();
 // pdb: NiD3DShaderDeclaration::PackEntry | NiD3DShaderDeclaration.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: usCount, pkData, pkSkin, pkPartition, pkEntry, uiStride, pucData
@@ -29512,7 +29512,7 @@ struct InitRenderer {
  void AssignRefObject(InitObject*);
  bool FUN_00e72e60(unsigned width,unsigned height,unsigned options,unsigned deviceWindow,unsigned focusWindow,unsigned adapterIndex,unsigned deviceChoice,unsigned p8,unsigned p9,unsigned p10,unsigned p11,unsigned p12,unsigned p13,unsigned p14);
 };
-// @f3 0x00877f90 (community match, verified in this file)
+// @f3 0x00877f90
 // pdb: NiXenonRenderer::Create | NiXenonRenderer.obj | fnv360_0822_retail, ustr, low, conflict (skyrim: NiDX9Renderer::Initialize)
 // pdb params: uiWidth, uiHeight, uiUseFlags, eBackBufferFormat, eDepthStencilBufferFormat, eFrontBufferFormat, ePresentationInterval, uiFBMode
 bool InitRenderer::FUN_00e72e60(unsigned width,unsigned height,unsigned options,unsigned deviceWindow,unsigned focusWindow,unsigned adapterIndex,unsigned deviceChoice,unsigned p8,unsigned p9,unsigned p10,unsigned p11,unsigned p12,unsigned aiBackBufferCountOut,unsigned p14)
@@ -29640,7 +29640,7 @@ void __cdecl cb_e79d00();
 void __cdecl cb_e79f40();
 void __cdecl cb_e7a0a0();
 void __cdecl cb_e7cd40();
-struct CallbackArray { void* vtable; int* data; unsigned short capacity,size,used,grow; __declspec(noinline) void SetAt(unsigned int, int&); };
+struct CallbackArray { void* vtable; int* data; unsigned short capacity,size,used,grow; void SetAt(unsigned int, int&); };
 void CallbackArray::SetAt(unsigned int index,int& value) {
  if(index>=size) {size=(unsigned short)(index+1);if(value!=0)++used;}
  else if(value!=0) {if(data[index]==0)++used;}
@@ -29790,7 +29790,7 @@ struct CopyStreamData {
     char* unk2C;
 };
 
-// @f3 0x0087ca60 (community match, verified in this file)
+// @f3 0x0087ca60
 // pdb: NiD3DShaderDeclaration::Pack_Float_DropIns | NiD3DShaderDeclaration.obj | fnv360_0822_retail, objrun + skyrim(objrun_open), high
 int __cdecl NiD3DShaderDeclaration_Pack_Float_DropIns(CopyStreamData* apStreamData) {
     CopyFill zero = {};
@@ -31241,7 +31241,7 @@ struct StripRenderer {
     StripIndexManager* indexManager;
 };
 // Renders a strip geometry by computing vertex/index counts, configuring the renderer data and render state, and submitting the draw call.
-// @f3 0x00875870 (community match, verified in this file)
+// @f3 0x00875870
 extern const char DAT_00e28920[];
 extern "C" void __cdecl FUN_00c24b70(const char*);
 struct W124RD { void FUN_008890b0(unsigned int); };
@@ -32151,7 +32151,7 @@ struct LineRenderer {
     LineIBManager* m_pRenderTargetGroup;
     void FUN_00e70be0(LineGeometry* pkLines);
 };
-// @f3 0x00875d20 (community match, verified in this file)
+// @f3 0x00875d20
 struct LinePacketAccess : LineBufferData {
     void FUN_008890b0(unsigned int);
     void FUN_008891b0(unsigned int);
@@ -33312,7 +33312,7 @@ typedef InitPoint Vec;extern "C" unsigned char DAT_0126efd8[118];
 
 
 
-struct Ref {virtual void slot0();virtual void Destroy();volatile long count;};struct Ptr {Ref* object;void Clear(){Ref* old=object;if(old){if(!InterlockedDecrement(&old->count))old->Destroy();object=0;}}};
+struct Ref {virtual void slot0();virtual void Destroy();long count;};struct Ptr {Ref* object;void Clear(){Ref* old=object;if(old){if(!InterlockedDecrement(&old->count))old->Destroy();object=0;}}};
 
 
 
@@ -33689,7 +33689,7 @@ enum ScrAllocationTag { ScrAllocatePixels };
 __forceinline void* operator new(unsigned int size, ScrAllocationTag) { return NiPixelData::operator new(size); }
 
 // Locks a render target surface, copies the pixel rows into a new NiPixelData buffer, and returns it.
-// @f3 0x00874640 (community match, verified in this file)
+// @f3 0x00874640
 extern "C" ScrDX92DBufferData* __cdecl FUN_006f3960(const NiRTTIStub*, ScrRendererData*);
 extern const char g_011f5afc_arg1[];
 
@@ -34815,7 +34815,7 @@ static __forceinline bool FillIndices(ParticleGeometry* a, IndexBuffer* data, un
 }
 
 // Draws particle geometry by setting up vertex/index buffers, applying material and transform, then issuing DrawIndexedPrimitive calls per overlay command.
-// @f3 0x00875290 (community match, verified in this file)
+// @f3 0x00875290
 // pdb: NiXenonRenderer::Do_RenderPoints | NiXenonRenderer.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low, conflict (skyrim: NiDX9Renderer::Do_RenderPoints)
 // pdb params: pkParticles
 void RendererE70140::FUN_00e70140(SceneArg* apSceneArg)

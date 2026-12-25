@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a8c800 (community match, verified in this file)
+// @f3 0x00a8c800
 namespace f3m_00a8c800 {
 namespace Sa8c800_ {
 
@@ -28,7 +28,7 @@ struct Owner
 int __cdecl FUN_00cb0fa0(const char*, const char*);
 
 // pdb: hkFindNextChildByName | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, call_gap_sim, low
-static __declspec(noinline) Entry* __cdecl FUN_00a8c800(Owner* ownerHandle, Entry* keyHandle, const char* name)
+static Entry* __cdecl FUN_00a8c800(Owner* ownerHandle, Entry* keyHandle, const char* name)
 {
     Owner* owner = ownerHandle;
     Entry* key = keyHandle;

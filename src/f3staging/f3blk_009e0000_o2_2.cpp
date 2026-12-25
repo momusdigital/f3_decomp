@@ -1,12 +1,11 @@
 #include <windows.h>
 #include <math.h>
 #include <math.h>
-// src/f3staging/f3blk_009e0000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_009e0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x009ed140 (community match, verified in this file)
+// @f3 0x009ed140
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e80824[];
 namespace f3m_009ed140 {
@@ -145,7 +144,7 @@ S9ed140_Bool S9ed140_TransformShape::hkpConvexTransformShape_castRayImpl(const S
 }
 }   // namespace f3m_009ed140
 
-// @f3 0x009ec920 (community match, verified in this file)
+// @f3 0x009ec920
 extern unsigned long DAT_010f3170;
 namespace f3m_009ec920 {
 
@@ -350,7 +349,7 @@ float __cdecl FUN_009ea230(const float* data, int count, int stride, int steps) 
 float __cdecl FUN_00954b60() throw();
 
 // 0x9e93b0: extents and center of the points projected on three axes.
-static __declspec(noinline) void ObbExtents(const float* verts, int numVerts, int striding, hkVector4& halfExtents,
+static void ObbExtents(const float* verts, int numVerts, int striding, hkVector4& halfExtents,
                                             const hkVector4* axes, hkVector4& center)
 {
     hkVector4 minV;
@@ -426,7 +425,7 @@ static __forceinline float TriangleArea(const hkVector4& e0, const hkVector4& e1
 }
 
 // 0x9eaf10: area-weighted mean and covariance of the triangles.
-static __declspec(noinline) void ObbCovariance(const float* vertices, int count, int stride, hkRotation* covariance,
+static void ObbCovariance(const float* vertices, int count, int stride, hkRotation* covariance,
                                                hkVector4* center, hkBool perturb)
 {
     int n = count / 3;
@@ -658,7 +657,7 @@ struct __declspec(align(16)) Vec
 };
 
 // 0x009e93b0: half extents and centre of the vertices projected on three axes.
-static __declspec(noinline) void FUN_009e93b0(const float* verts, int count, int stride, Vec& extents, const Vec* axes,
+static void FUN_009e93b0(const float* verts, int count, int stride, Vec& extents, const Vec* axes,
                                               Vec& position)
 {
     Vec lower;
@@ -711,7 +710,7 @@ static __declspec(noinline) void FUN_009e93b0(const float* verts, int count, int
 }
 
 // 0x009e97e0: volume of the box spanned by the first two axes (third from their cross product).
-static __declspec(noinline) float FUN_009e97e0(const float* verts, int count, int stride, const Vec* axes)
+static float FUN_009e97e0(const float* verts, int count, int stride, const Vec* axes)
 {
     Vec tmp[3];
     tmp[0] = axes[0];
@@ -728,7 +727,7 @@ static __declspec(noinline) float FUN_009e97e0(const float* verts, int count, in
 }
 
 // 0x009e9c60: the two axes moved by step along the direction, then made orthonormal again.
-static __declspec(noinline) void FUN_009e9c60(const Vec* axes, Vec* direction, float step, Vec* out)
+static void FUN_009e9c60(const Vec* axes, Vec* direction, float step, Vec* out)
 {
     for (int i = 0; i < 2; ++i)
     {
@@ -743,7 +742,7 @@ static __declspec(noinline) void FUN_009e9c60(const Vec* axes, Vec* direction, f
     out[2].normalize3();
 }
 
-static __declspec(noinline) float FUN_009e9ee0(const float* apVertices, int numVertices, int aiStride,
+static float FUN_009e9ee0(const float* apVertices, int numVertices, int aiStride,
                                                const Vec* axes, float afStep, Vec* direction, int maxIter)
 {
     float fb = 0;
@@ -841,7 +840,7 @@ static __declspec(noinline) float FUN_009e9ee0(const float* apVertices, int numV
 
 // 0x009e9a70: numerical gradient of the box volume with respect to the first two axes,
 // negated, and scaled down to unit length when longer.
-static __declspec(noinline) void FUN_009e9a70(const float* verts, int count, int stride, const Vec* axes, float delta,
+static void FUN_009e9a70(const float* verts, int count, int stride, const Vec* axes, float delta,
                                               Vec* direction)
 {
     Vec tmp[2];
@@ -869,7 +868,7 @@ static __declspec(noinline) void FUN_009e9a70(const float* verts, int count, int
 }
 
 // 0x009ea230: turns the axes step by step down the volume gradient while the volume shrinks.
-static __declspec(noinline) float FUN_009ea230(const float* verts, int count, int stride, int maxIterations,
+static float FUN_009ea230(const float* verts, int count, int stride, int maxIterations,
                                                const Vec* initialAxes, Vec* resultAxes)
 {
     float step = 0.001f;
@@ -983,7 +982,7 @@ void __cdecl FUN_009ec920(const void* shape, hkVector4* halfExtentsOut, hkTransf
 }
 }   // namespace f3m_009ec920
 
-// @f3 0x009e2f90 (community match, verified in this file)
+// @f3 0x009e2f90
 #include <math.h>
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e80608[];
@@ -1130,7 +1129,7 @@ Bool8 PlaneShape::hkpPlaneShape_castRayImpl(const RayInput& input, RayOutput& re
 }
 }   // namespace f3m_009e2f90
 
-// @f3 0x009ea550 (community match, verified in this file)
+// @f3 0x009ea550
 #include <math.h>
 namespace f3m_009ea550 {
 // Havok 5.5 makeSphere(a, b, c, extraRadius) (hkpGeometryUtility.cpp, static). FPU hkVector4 and hkSphere as in the
@@ -1246,9 +1245,9 @@ hkSphere makeSphereCallerStandIn2(const hkVector4* p, hkReal r)
 
 }   // namespace f3m_009ea550
 
-// @f3 0x009e3220 (community match, verified in this file)
+// @f3 0x009e3220
 namespace f3m_009e3220 {
-// claim clm_d94de9de7ec849f3af90  target 0x009e3220 (334 B)
+// target 0x009e3220 (334 B)
 // box expansion: min into out->a, max into out->b (NaN picks r)
 namespace f3m_009e3220 {
 
@@ -1260,7 +1259,7 @@ struct B8_9e3220 { V4_9e3220 a; V4_9e3220 b; };
 struct Xf_9e3220 { void hkVector4_setTransformedPos(const M44_9e3220* m, const V4_9e3220* v); };
 
 // pdb: hkVector4::setTransformedPos | hkVector4.obj | tesv_win, objopen_prop, low
-static __declspec(noinline) void FUN_009e3220(V3_9e3220* a, V3_9e3220* b,
+static void FUN_009e3220(V3_9e3220* a, V3_9e3220* b,
                                               const M44_9e3220* m, B8_9e3220* out)
 {
     V4_9e3220 p;
@@ -1288,14 +1287,14 @@ void Caller_9e3220(V3_9e3220* a, V3_9e3220* b, const M44_9e3220* m, B8_9e3220* o
 } // namespace f3m_009e3220
 }   // namespace f3m_009e3220
 
-// @f3 0x009ea810 (community match, verified in this file)
+// @f3 0x009ea810
 namespace f3m_009ea810 {
 // 0x009ea810: the four-point makeSphere of Havok 5.5.0 (hkpGeometryUtility.cpp), a file-local static function:
 // the sphere through four points, its radius widened by radiusEpsilon. It takes the result pointer in esi, pB in
 // edi, pC in edx and pD in ecx; the compiler gives a static function that register convention when it sees every
 // call to it, so its callers miniSphereRecurseCall and hkpGeometryUtility::createMinBoundingSphere are defined
 // here too. makeSphere2 and makeSphere3 stand for the two- and three-point overloads.
-// Built on an earlier contributor's draft (chk_e325b9a23e0841628511), which was three instruction pairs short. The
+// Built on an earlier contributor's draft, which was three instruction pairs short. The
 // one change: each squared length is passed as (0, x.lengthSquared3()). The comma expression makes the compiler
 // round the scalar to float a second time, as the original does at all three addMul4 calls.
 namespace f3m_009ea810 {
@@ -1611,7 +1610,7 @@ hkSphere hkpGeometryUtility::createMinBoundingSphere( const hkStridedVertices& s
 }  // namespace f3m_009ea810
 }   // namespace f3m_009ea810
 
-// @f3 0x009e3540 (community match, verified in this file)
+// @f3 0x009e3540
 namespace f3m_009e3540 {
 namespace n9e3540
 {

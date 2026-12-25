@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/util/hkserializeutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkserializeutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/util/hkserializeutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/util/hkserializeutil.cpp)
 
 void __cdecl FUN_00d48620(int a, int b, int c);
 
@@ -96,7 +95,7 @@ struct S_00d49350
 };
 
 // Compares the stored string with s using S_00d49350_Compare and returns whether they are equal.
-// @f3 0x00617860 (community match, verified in this file)
+// @f3 0x00617860
 int __cdecl FUN_00c009eb(const char* a, const char* b);
 // pdb: BSStringT<char>::StrCmp | EffectSetting.obj | fnv360_0721_beta, call_gap, low
 // pdb params: apString, abIgnoreCase
@@ -193,7 +192,7 @@ struct S00d48680_Obj
 
 // Reads data into arr from obj, growing the buffer via FUN_00c908c0 when the requested size exceeds the current capacity.
 // @fnv 0x00d48680
-static __declspec(noinline) void FUN_00d48680(S00d48680_Obj* apReader, S00d48680_Arr* apBuffer)
+static void FUN_00d48680(S00d48680_Obj* apReader, S00d48680_Arr* apBuffer)
 {
     unsigned char flag;
     if (apReader->v9(flag))
@@ -336,7 +335,7 @@ struct RootObject
 {
     ObjectImpl* impl;
     void FUN_00dba760(ObjectImpl*) throw();
-    __declspec(noinline) void FUN_00dba7f0() throw();
+    void FUN_00dba7f0() throw();
     RootObject(ObjectImpl* p) throw()
     {
         FUN_00dba760(p);
@@ -421,7 +420,7 @@ struct DeprecatedLoader
     virtual void v4();
     virtual Resource* load(LoadStream&, const LoadFormat&, LoadError*) throw();
 };
-static __declspec(noinline) __declspec(nothrow) Resource* FUN_00d48760(LoadStream& input, const LoadFormat& format,
+static __declspec(nothrow) Resource* FUN_00d48760(LoadStream& input, const LoadFormat& format,
                                                                        LoadError* error,
                                                                        const TypeRegistry& types) throw()
 {
@@ -541,4 +540,4 @@ S00d48950_Result* volatile g00d48950_result;
 S00d48950_Target* volatile g00d48950_target;
 S00d48950_Lookup* volatile g00d48950_lookup;
 S00d48950_Root* volatile g00d48950_root;
-volatile int g00d48950_out;
+int g00d48950_out;

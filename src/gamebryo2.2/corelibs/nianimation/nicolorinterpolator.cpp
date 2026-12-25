@@ -352,9 +352,9 @@ struct ColorValueWords
 
     ColorValueWords(unsigned int r, unsigned int g, unsigned int b, unsigned int a)
     {
-        *(volatile unsigned int*)&m_uiColorR = r;
-        *(volatile unsigned int*)&m_uiColorG = g;
-        *(volatile unsigned int*)&m_uiColorB = b;
+        *(unsigned int*)&m_uiColorR = r;
+        *(unsigned int*)&m_uiColorG = g;
+        *(unsigned int*)&m_uiColorB = b;
         *(volatile unsigned int*)&m_uiColorA = a;
     }
 };
@@ -529,7 +529,7 @@ struct FUN_00a3c270_cls
     void AppendColorProperties(ViewerArray* out);
 };
 
-// @f3 0x008b7a80 (community match, verified in this file)
+// @f3 0x008b7a80
 // pdb: NiColorInterpolator::GetViewerStrings | NiColorInterpolator.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void FUN_00a3c270_cls::AppendColorProperties(ViewerArray* out)

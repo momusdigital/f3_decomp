@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/ragdoll/hkpragdollconstraintdata.cpp)
 
 #include "havok/hkpRagdollConstraintData.h"
 
@@ -25,7 +24,7 @@ struct FUN_00cdf1f0
     ~FUN_00cdf1f0();
 };
 
-// @f3 0x0095a640 (community match, verified in this file)
+// @f3 0x0095a640
 extern int DAT_00e7c094;
 extern int DAT_00dcc494;
 struct Ref403 {
@@ -416,11 +415,11 @@ struct FUN_00cb9170
     unsigned short m_8a;
     unsigned short m_8c;
     unsigned short m_8e;
-    volatile unsigned short m_90;
-    volatile unsigned char m_92;
+    unsigned short m_90;
+    unsigned char m_92;
     unsigned char m_93;
-    volatile unsigned short m_94;
-    volatile unsigned short m_96;
+    unsigned short m_94;
+    unsigned short m_96;
     unsigned char m_98;
     unsigned char m_99;
     unsigned char m_9a;
@@ -433,10 +432,10 @@ struct FUN_00cb9170
     unsigned char m_a1;
     unsigned char m_a2;
     unsigned char m_a3;
-    volatile unsigned short m_a4;
-    volatile unsigned char m_a6;
+    unsigned short m_a4;
+    unsigned char m_a6;
     unsigned char m_a7;
-    volatile unsigned char m_a8;
+    unsigned char m_a8;
     unsigned char m_a9;
     unsigned char m_aa;
     unsigned char m_ab;
@@ -444,8 +443,8 @@ struct FUN_00cb9170
     unsigned char m_ad;
     unsigned char m_ae;
     unsigned char m_af;
-    volatile unsigned short m_b0;
-    volatile unsigned char m_b2;
+    unsigned short m_b0;
+    unsigned char m_b2;
     unsigned char m_b3;
     unsigned char m_b4;
     unsigned char m_b5;
@@ -459,10 +458,10 @@ struct FUN_00cb9170
     unsigned char m_bd;
     unsigned char m_be;
     unsigned char m_bf;
-    volatile unsigned short m_c0;
+    unsigned short m_c0;
     unsigned char m_c2;
     unsigned char m_c3;
-    volatile unsigned short m_c4;
+    unsigned short m_c4;
     unsigned char m_c6;
     FUN_00ca9360_sub m_c7;
     float m_fC8;

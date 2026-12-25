@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/filter/null/hkpnullcollisionfilter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/filter/null/hkpnullcollisionfilter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/filter/null/hkpnullcollisionfilter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/filter/null/hkpnullcollisionfilter.cpp)
 
 #include "havok/hkpNullCollisionFilter.h"
 
@@ -103,7 +102,7 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" void _ReadWriteBarrier(void);
 
 // Records a start timestamp, stores arguments into fields, invokes target_call on arg08 with a local struct, then records an end timestamp.
-// @f3 0x00984970 (community match, verified in this file)
+// @f3 0x00984970
 extern S_00cfab30_allocator* (__stdcall* DAT_00d9b080)(unsigned long);
 extern unsigned long DAT_0116913c;
 extern char DAT_00e7d4ec,DAT_00e32798;

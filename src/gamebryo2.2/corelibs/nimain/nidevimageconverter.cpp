@@ -2,7 +2,7 @@
 #include "f3_common.h"
 #include "nidevimageconverter_decls.h"
 
-// @f3 0x00844be0 (community match, verified in this file)
+// @f3 0x00844be0
 struct ImagePaletteSetter { void FUN_00841050(NiPalette*); };
 struct PaletteAssigner { void FUN_00855ff0(const NiPalette&); };
 void __cdecl FUN_008439e0(unsigned, unsigned, unsigned, unsigned char*, const NiPalette*, const NiDevImageConverter::PixelFormatBitLayout&, const unsigned char*, const NiDevImageConverter::PixelFormatBitLayout&);
@@ -447,7 +447,7 @@ struct VirtualObj_00a7aff0
     virtual ~VirtualObj_00a7aff0();
 };
 
-// @f3 0x00624170 (community match, verified in this file)
+// @f3 0x00624170
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
 extern RecursiveSpinLock DAT_0106e5a0;
 extern unsigned int DAT_0106e5a4;
@@ -3804,7 +3804,7 @@ void __cdecl ConvertPaletteTo16Bit(unsigned int uiWidth, unsigned int uiHeight, 
 extern int DAT_00ff0000;
 
 // Swaps BGR to RGB pixel order when the source has a 0xFF00 green mask and 0xFF red mask, or copies raw bytes when the red mask is 0xFF.
-// @f3 0x00844850 (community match, verified in this file)
+// @f3 0x00844850
 // pdb: NiDevImageConverter::ConvertRGB24To24 | NiDevImageConverter.obj | fnv360_0822_retail, objrun, medium
 // pdb params: uiWidth, uiHeight, uiDestSize, pucDest, pkSrcPal, kDestBits, pucSrc, kSrcBits
 void __cdecl FUN_00a7a160(unsigned int uiWidth, unsigned int uiHeight, unsigned int, unsigned char* pDst,

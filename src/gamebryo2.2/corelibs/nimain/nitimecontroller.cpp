@@ -1012,7 +1012,7 @@ class FUN_00a362f0_cls
 // @fnv 0x00a362f0
 void* FUN_00a362f0_cls::FUN_00a362f0()
 {
-    volatile float* __restrict p = (volatile float*)this;
+    volatile float* __restrict p = (float*)this;
 
     m_f04.i = DAT_011a8400;
     m_f08.i = DAT_011a8404;

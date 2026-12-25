@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/packfile/binary/hkbinarypackfilewriter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/packfile/binary/hkbinarypackfilewriter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/packfile/binary/hkbinarypackfilewriter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/packfile/binary/hkbinarypackfilewriter.cpp)
 
 struct GlobalObjectO2_00d472a0
 {
@@ -766,7 +765,7 @@ extern "C" void __cdecl FUN_00cb1280(void* dst, int a, int b);
 extern "C" void __cdecl CopyIfNonEmpty(void* dst, void* src, int n);
 
 // Builds a Dbc860Header and initializes a Dbc860Frame, then calls sink->Call with the value, header, DAT_0126c6c8, and frame.
-// @f3 0x009d7ac0 (community match, verified in this file)
+// @f3 0x009d7ac0
 namespace task1446 {
 struct Dbc860Triple
 {
@@ -791,7 +790,7 @@ extern "C" void __cdecl FUN_00a4a570(void* dst, int n);
 extern int DAT_0116c41c;
 // pdb: hkBinaryPackfileWriter::fillSectionTags | hkBinaryPackfileWriter.obj | fnv360_0822_debug, call_seq, low, conflict (skyrim: saveFileHeader)
 // pdb params: context
-static __declspec(noinline) void FUN_00dbc860(Dbc860Src* apSrc, int value, int extra, Dbc860Sink* sink)
+static void FUN_00dbc860(Dbc860Src* apSrc, int value, int extra, Dbc860Sink* sink)
 {
     Dbc860Header header;
     task1446::Dbc860Frame f;
@@ -831,8 +830,8 @@ static __declspec(noinline) void FUN_00dbc860(Dbc860Src* apSrc, int value, int e
 }
 
 
-volatile int g_dbc860_value;
-volatile int g_dbc860_extra;
+int g_dbc860_value;
+int g_dbc860_extra;
 Dbc860Src* volatile g_dbc860_self;
 Dbc860Sink* volatile g_dbc860_sink;
 void CallTarget_dbc860()
@@ -903,7 +902,7 @@ template <class T> __forceinline void S00dbcdd0_Construct(T* p, int n, const T& 
 }
 
 // Fills count bytes with -1, calls obj->unk10 when r is nonzero, then frees the buffer if heap-allocated.
-// @f3 0x009d7980 (community match, verified in this file)
+// @f3 0x009d7980
 extern "C" void __cdecl FUN_00901e90(void** buffer, int capacity, int flag);
 struct S00dbcdd0_Tls
 {
@@ -922,7 +921,7 @@ struct MyArr : S00dbcdd0_Arr
     }
 };
 
-static __declspec(noinline) void FUN_00dbcdd0(S00dbcdd0_Obj* obj, unsigned int count)
+static void FUN_00dbcdd0(S00dbcdd0_Obj* obj, unsigned int count)
 {
     int value = (int)obj->tell();
     MyArr arr;
@@ -958,7 +957,7 @@ static __declspec(noinline) void FUN_00dbcdd0(S00dbcdd0_Obj* obj, unsigned int c
 }
 
 volatile S00dbcdd0_Obj* g_pObj;
-volatile unsigned int g_count;
+unsigned int g_count;
 void S00dbcdd0_Entry()
 {
     FUN_00dbcdd0((S00dbcdd0_Obj*)g_pObj, g_count);
@@ -1145,7 +1144,7 @@ template <class T> struct LocalArray : ArrayBase<T>
     {
         data = 0;
         size = 0;
-        *(volatile int*)&capacity = 0x80000000;
+        *(int*)&capacity = 0x80000000;
     }
 };
 struct SectionRecord
@@ -1268,7 +1267,7 @@ template <class T> __forceinline void ArrayBase<T>::releaseOnly()
         allocator.release(data, (capacity & 0x3fffffff) * sizeof(T));
 }
 // Writes global and local fixup data for each section, then serializes each section and writes the root object header to the stream.
-// @f3 0x009d7bc0 (community match, verified in this file)
+// @f3 0x009d7bc0
 struct OutputArrayRouter {
     void FUN_008f6d90(void* data, int bytes, int tag);
 };
@@ -1442,7 +1441,7 @@ struct ClockObj
 struct FUN_00d46d40_s
 {
     const char* text;
-    __declspec(noinline) const char* FUN_00d46d40();
+    const char* FUN_00d46d40();
 };
 
 struct MapBool
@@ -1627,7 +1626,7 @@ struct Router
 extern "C" void _ReadWriteBarrier();
 
 extern void FUN_00ec61c0(void* dst, int value, int n);
-static __declspec(noinline) void FUN_00dbcdd0(ClockObj* obj0, unsigned int count)
+static void FUN_00dbcdd0(ClockObj* obj0, unsigned int count)
 {
     S00dbcdd0_Obj* obj = (S00dbcdd0_Obj*)obj0;
     int value = (int)obj->tell();
@@ -1759,7 +1758,7 @@ __forceinline MapIter NextPair(PairMap* map, MapIter previous)
     return (MapIter)i;
 }
 // Calls hkBinaryPackfileWriter_writeClassName for four globals and unseen entries, writes per-counter data, records timings, and resizes two arrays.
-// @f3 0x009d7fd0 (community match, verified in this file)
+// @f3 0x009d7fd0
 // Writes every pending object of a binary packfile, section by section, and collects the fixups of each section.
 // The container and stream types below are the inline library code this function was built from.
 namespace pfw9d7fd0 {
@@ -2236,7 +2235,7 @@ struct Writer
 };
 
 // Resizes the header array to tagCount, initializes its data range to -1, and copies 19 bytes from each tag.
-// @f3 0x009d7a40 (community match, verified in this file)
+// @f3 0x009d7a40
 extern "C" int __cdecl FUN_009d88b0(SectionTagsPrivate::HeaderArray* a);
 
 // pdb: hkSubStreamWriter::hkSubStreamWriter | hkBinaryPackfileWriter.obj | fnv360_0822_debug, call_seq, low, conflict (skyrim: hkBinaryPackfileWriter::fillSectionTags)

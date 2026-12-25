@@ -523,7 +523,7 @@ struct S_00a95cc0_Foo
     int unk20;
     float unk24;
     volatile int unk28;
-    volatile int unk2c;
+    int unk2c;
 };
 
 struct S_00aa09a0_Foo
@@ -932,7 +932,7 @@ struct Obj96270
     void FUN_00a96270(StrArray* pkStrings);
 };
 // Adds the global string, Bound and World Bound strings, and one formatted proportion string per m_28 entry into pkStrings.
-// @f3 0x008616f0 (community match, verified in this file)
+// @f3 0x008616f0
 // pdb: NiScreenLODData::GetViewerStrings | NiScreenLODData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void Obj96270::FUN_00a96270(StrArray* pkStrings)

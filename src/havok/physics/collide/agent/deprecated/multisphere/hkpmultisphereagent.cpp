@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/deprecated/multisphere/hkpmultisphereagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/deprecated/multisphere/hkpmultisphereagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/deprecated/multisphere/hkpmultisphereagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/deprecated/multisphere/hkpmultisphereagent.cpp)
 
 struct Listener
 {
@@ -799,7 +798,7 @@ struct SphereDispatch
     int count;
     void ProcessSpheres(const hkpCdBody&, const hkpCdBody&, const CollisionAgentContext&, hkpCdBodyPairCollector&);
 };
-// @f3 0x009d2840 (community match, verified in this file)
+// @f3 0x009d2840
 // pdb: hkpMultiSphereAgent::getPenetrations | hkpMultiSphereAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: bodyA, bodyB, input, collector
 void SphereDispatch::ProcessSpheres(const hkpCdBody& aBody, const hkpCdBody& aOtherBody,
@@ -1296,7 +1295,7 @@ struct S00d443e0_S_Owner
 };
 
 // Iterates entries in reverse, adds a rotation term to the input copy, and dispatches each child's v6 with a shared context.
-// @f3 0x009d2260 (community match, verified in this file)
+// @f3 0x009d2260
 struct Coll443
 {
     int unk0;

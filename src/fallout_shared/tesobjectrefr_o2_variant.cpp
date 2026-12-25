@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/fallout_shared/tesobjectrefr_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/tesobjectrefr.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/tesobjectrefr_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "tesobjectrefr_decls.h"
 
@@ -416,7 +415,7 @@ struct Object_00c9f5a0 : S_00cb79d0_Base, A51BF0Base
     }
 };
 
-// @f3 0x0090dfd0 (community match, verified in this file)
+// @f3 0x0090dfd0
 // pdb: bhkAabbPhantom::CreateObject | bhkAabbPhantom.obj | fnv360_0822_retail, objrun, medium
 void* FUN_00c9f5a0()
 {
@@ -657,7 +656,7 @@ struct bhkWorldObject_c86190 : bhkBase_c878c0
     void FUN_00c86190(DebugStrArray* arr);
 };
 
-// @f3 0x008f9fc0 (community match, verified in this file)
+// @f3 0x008f9fc0
 static __forceinline hkCdBodyStub* BodyOf(bhkBase_c878c0* o)
 {
     return o ? o->GetBody() : 0;
@@ -1151,7 +1150,7 @@ struct S_00c9f1e0_Obj
     S_00c9f1e0_Ctx* ctx;
     void FUN_00c9f1e0(S_00c9f1e0_Range* r);
 };
-// @f3 0x0090e6c0 (community match, verified in this file)
+// @f3 0x0090e6c0
 struct R9_Holder
 {
     int unk00;
@@ -1404,7 +1403,7 @@ struct TlsGuard
         tlsMode = previous;
     }
 };
-// @f3 0x006ba760 (community match, verified in this file)
+// @f3 0x006ba760
 extern int DAT_00e0c1e4;
 
 struct View6ba760
@@ -1487,7 +1486,7 @@ struct ProjectileCreator
     void __thiscall FUN_00c85900(Object_00c9f5a0* projectile, int mode);
     Object_00c9f5a0* __thiscall FUN_00c9f640(int mode);
 };
-// @f3 0x0090e070 (community match, verified in this file)
+// @f3 0x0090e070
 extern int DAT_010f3194;
 extern void (__stdcall* DAT_00d9b09c)(void*);
 extern void (__stdcall* DAT_00d9b0a0)(void*);
@@ -1866,7 +1865,7 @@ struct SphereShape : SphereShapeBase
     void FUN_00c9fc50(ViewerStringArray* apViewerStrings);
 };
 
-// @f3 0x0090c5a0 (community match, verified in this file)
+// @f3 0x0090c5a0
 extern double FUN_00db88e8;
 // pdb: bhkConvexShape::GetViewerStrings | bhkConvexShape.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: apStrings
@@ -1884,7 +1883,7 @@ struct SphereScalingMethod : bhkSphereShape
 {
     void __thiscall FUN_00c9fea0(void* first, ArgB* second);
 };
-// @f3 0x009125b0 (community match, verified in this file)
+// @f3 0x009125b0
 struct SphereScaleFieldsF3
 {
     unsigned int m_00, m_04, m_08, m_0c, m_10, m_14, m_18, m_1c;
@@ -2540,7 +2539,7 @@ struct S_00c85c10
     void FUN_00c85c10(int* result, int* value);
 };
 
-// @f3 0x008f9c30 (community match, verified in this file)
+// @f3 0x008f9c30
 extern int DAT_0108edc0;
 
 struct FUN_008e96a0_Obj
@@ -2614,7 +2613,7 @@ struct ActionOwnerC9d590
     bool FUN_00c9d590();
 };
 
-// @f3 0x008f8280 (community match, verified in this file)
+// @f3 0x008f8280
 namespace Task1423 {
 
 struct Collider { bool FUN_008d8f60(void*); };
@@ -3365,7 +3364,7 @@ struct LoadObject
     void FUN_00c85f20(LoadStream*);
 };
 void SwapHavokObjectEndian(LoadedData* pkData, void* pkClass, void** ppkArrayData);
-// @f3 0x008f9cf0 (community match, verified in this file)
+// @f3 0x008f9cf0
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern "C" unsigned long __cdecl _byteswap_ulong(unsigned long);
@@ -3846,7 +3845,7 @@ struct Obj86060
     void bhkSerializable_SaveBinary(Stream86060&);
     void FUN_00c86060(Stream86060&);
 };
-// @f3 0x008f9de0 (community match, verified in this file)
+// @f3 0x008f9de0
 struct FreeAllocStubF5
 {
     void FUN_008f6d90(void* p, unsigned int size, int tag);
@@ -4107,7 +4106,7 @@ struct FUN_00c9f700_cls
     void FUN_00c9f700(Arg* volatile a);
 };
 
-// @f3 0x0090e130 (community match, verified in this file)
+// @f3 0x0090e130
 struct FUN_00c9f700_stand
 {
     void FUN_008f9cf0(Arg* a);
@@ -4355,7 +4354,7 @@ class C9F770Constraint
     void FUN_00c9f770(C9F770Stream& kStream);
 };
 
-// @f3 0x0090e1b0 (community match, verified in this file)
+// @f3 0x0090e1b0
 // pdb: bhkAabbPhantom::SaveBinary | bhkAabbPhantom.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
 void C9F770Constraint::FUN_00c9f770(C9F770Stream& kStream)
@@ -4606,7 +4605,7 @@ struct Cls_00c9fbc0
     void FUN_00c9fbc0(Arg_00c9fbc0* a1);
 };
 
-// @f3 0x0090c4f0 (community match, verified in this file)
+// @f3 0x0090c4f0
 struct Cls_00c9fbc0F3
 {
     void FUN_008f7490(Arg_00c9fbc0* a);
@@ -5007,7 +5006,7 @@ struct FUN_00c9ff00_cls
     void FUN_00c9ff00(FUN_00c9ff00_arg* a1);
 };
 
-// @f3 0x009142c0 (community match, verified in this file)
+// @f3 0x009142c0
 // pdb: bhkBoxShape::LoadBinary | bhkBoxShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
 void FUN_00c9ff00_cls::FUN_00c9ff00(FUN_00c9ff00_arg* volatile a1)
@@ -5206,7 +5205,7 @@ struct FUN_00c9ff50_cls
     void FUN_00c9ff50(FUN_00c9ff50_arg* a1);
 };
 
-// @f3 0x00914320 (community match, verified in this file)
+// @f3 0x00914320
 // pdb: bhkBoxShape::SaveBinary | bhkBoxShape.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
 void FUN_00c9ff50_cls::FUN_00c9ff50(FUN_00c9ff50_arg* a1)
@@ -5281,7 +5280,7 @@ struct NiRefObjectBase
 {
     virtual ~NiRefObjectBase();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -5426,7 +5425,7 @@ struct FUN_00cb38c0 : bhkRigidBodyBase
     virtual ~FUN_00cb38c0();
 };
 
-// @f3 0x009260d0 (community match, verified in this file)
+// @f3 0x009260d0
 extern int DAT_010f33b0;
 struct RefAt9316e0 { void FUN_009316e0(); };
 // pdb: bhkRigidBodyT::bhkRigidBodyT | bhkRigidBodyT.obj | fnv360_0822_retail, objrun, medium
@@ -5465,7 +5464,7 @@ struct S00cbe9f0_cls
     void FUN_00cbe9f0(int a1, FUN_00cbe9f0_Target* a2);
 };
 
-// @f3 0x00931ca0 (community match, verified in this file)
+// @f3 0x00931ca0
 namespace task1476 {
 struct Owner { int FUN_008f9c90(int); };
 struct Helpers { void FUN_0090e600(const void*); void FUN_008f9c30(int,int); };
@@ -5542,7 +5541,7 @@ struct FUN_00c9d4f0_cls
     void FUN_00c9d4f0(FUN_00c9d4f0_obj* p);
 };
 
-// @f3 0x0090acd0 (community match, verified in this file)
+// @f3 0x0090acd0
 // pdb: bhkEntity::LoadBinary | bhkEntity.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: arStream
 void FUN_00c9d4f0_cls::FUN_00c9d4f0(FUN_00c9d4f0_obj* p)
@@ -5780,7 +5779,7 @@ struct FUN_00c9d530_cls
     void FUN_00c9d530(FUN_00c9d530_arg* a1);
 };
 
-// @f3 0x0090ad10 (community match, verified in this file)
+// @f3 0x0090ad10
 // pdb: bhkEntity::SaveBinary | bhkEntity.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
 void FUN_00c9d530_cls::FUN_00c9d530(FUN_00c9d530_arg* a1)
@@ -5926,7 +5925,7 @@ struct Object
     }
     void FUN_00c9d6b0(StringArray* strings);
 };
-// @f3 0x0090adf0 (community match, verified in this file)
+// @f3 0x0090adf0
 extern char DAT_00e220d8, DAT_00e3480c, DAT_00e33af0, DAT_00e35980;
 extern int DAT_010f3244;
 extern "C" void __stdcall FUN_008f9fc0(StringArray*);
@@ -6050,7 +6049,7 @@ struct S_00ca09e0_Obj
     S_00ca09e0_Inner* unk8;
     void __thiscall bhkSphereShape_BuildDisplayGeometry(S_00ca09e0_Target* a);
 };
-// @f3 0x0090ebc0 (community match, verified in this file)
+// @f3 0x0090ebc0
 extern float DAT_00f7a690;
 extern double DAT_00db88e8;
 extern char* DAT_00e207a8;
@@ -6201,7 +6200,7 @@ struct S00ca0900_cls
     void FUN_00ca0900(S00ca0900_Arg* arg);
 };
 
-// @f3 0x0090eca0 (community match, verified in this file)
+// @f3 0x0090eca0
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 struct S00ca0900_Pool

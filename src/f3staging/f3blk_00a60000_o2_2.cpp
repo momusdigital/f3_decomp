@@ -1,13 +1,12 @@
 #include <math.h>
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_00a60000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a60000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a6cc50 (community match, verified in this file)
+// @f3 0x00a6cc50
 namespace f3m_00a6cc50 {
 // FUN_00a6cc50 -- chain constraint firing (Havok-style physics)
 
@@ -222,7 +221,7 @@ void ChainOwner::FUN_00a6cc50(ChainInstance* apChain, Listener* apListener, int 
 }
 }   // namespace f3m_00a6cc50
 
-// @f3 0x00a6b600 (community match, verified in this file)
+// @f3 0x00a6b600
 namespace f3m_00a6b600 {
 extern void* __cdecl FUN_00901e90(void* array, unsigned int count, unsigned int size);
 
@@ -288,7 +287,7 @@ void Cls_00a6b600::FUN_00a6b600(Obj_00a6b600* a1)
 }   // namespace f3m_00a6b600
 
 
-// @f3 0x00a710b0 (community match, verified in this file)
+// @f3 0x00a710b0
 namespace f3m_00a710b0 {
 struct Tail { void __thiscall hkRotation_set(int); };
 struct Object {
@@ -310,7 +309,7 @@ void Object::FUN_00a710b0(int arg) {
 }
 }   // namespace f3m_00a710b0
 
-// @f3 0x00a740c0 (community match, verified in this file)
+// @f3 0x00a740c0
 #include <windows.h>
 extern int FUN_00e83cbc, FUN_00e83cb0, FUN_00e83c9c, FUN_00e83c90, FUN_00e83c84, FUN_00e83c6c;
 extern int FUN_00dcc494, FUN_00e32018, FUN_00e32030, FUN_00e32044, FUN_00e32024, FUN_00dcd094;
@@ -347,7 +346,7 @@ void Shape740::FUN_00a740c0() {
 }
 }   // namespace f3m_00a740c0
 
-// @f3 0x00a6f9f0 (community match, verified in this file)
+// @f3 0x00a6f9f0
 namespace f3m_00a6f9f0 {
 struct FUN_00a6f9f0_Object {
     int unk00;
@@ -405,7 +404,7 @@ void FUN_00a6f9f0_Class::FUN_00a6f9f0(int index, const float* values)
 }
 }   // namespace f3m_00a6f9f0
 
-// @f3 0x00a63e10 (community match, verified in this file)
+// @f3 0x00a63e10
 namespace f3m_00a63e10 {
 namespace f3m_00a63e10 {
 extern unsigned long DAT_010f3170;
@@ -453,7 +452,7 @@ D00a63e10::~D00a63e10() throw()
 }
 }   // namespace f3m_00a63e10
 
-// @f3 0x00a60250 (community match, verified in this file)
+// @f3 0x00a60250
 namespace f3m_00a60250 {
 struct Item00a60250 { unsigned short id, first, second, third; };
 struct Array00a60250 { Item00a60250* data; unsigned int size, capacity; };
@@ -477,7 +476,7 @@ void State00a60250::FUN_00a60250(unsigned short value) {
 }
 }   // namespace f3m_00a60250
 
-// @f3 0x00a6b500 (community match, verified in this file)
+// @f3 0x00a6b500
 extern void* const DAT_00e87080[];
 namespace f3m_00a6b500 {
 
@@ -518,7 +517,7 @@ FUN_00a6b500::FUN_00a6b500(Vec4* pa, Vec4* pb, Vec4* pc, Vec4* pd) : Base(7)
 }
 }   // namespace f3m_00a6b500
 
-// @f3 0x00a65450 (community match, verified in this file)
+// @f3 0x00a65450
 namespace f3m_00a65450 {
 namespace f3m_00a65450 {
 extern unsigned long DAT_010f3170;
@@ -572,7 +571,7 @@ void __stdcall FUN_00a65450(int a, int b)
 }
 }   // namespace f3m_00a65450
 
-// @f3 0x00a61170 (community match, verified in this file)
+// @f3 0x00a61170
 extern unsigned int DAT_010f3170;
 extern unsigned int DAT_00e86c50;
 namespace f3m_00a61170 {
@@ -626,7 +625,7 @@ void StandIn_a61170::FUN_00a61170() {
 }
 }   // namespace f3m_00a61170
 
-// @f3 0x00a64790 (community match, verified in this file)
+// @f3 0x00a64790
 #include <windows.h>
 extern "C" unsigned int DAT_010f3170;
 namespace f3m_00a64790 {
@@ -657,7 +656,7 @@ void* __cdecl FUN_00a64790(void)
 }
 }   // namespace f3m_00a64790
 
-// @f3 0x00a76d80 (community match, verified in this file)
+// @f3 0x00a76d80
 namespace f3m_00a76d80 {
 template <class T>
 struct Arr00a76d80 {
@@ -699,7 +698,7 @@ void Writer00a76d80::hkpConvexVerticesConnectivity_addFace(const Entry00a76d80* 
 }
 }   // namespace f3m_00a76d80
 
-// @f3 0x00a61800 (community match, verified in this file)
+// @f3 0x00a61800
 namespace f3m_00a61800 {
 struct _RTL_CRITICAL_SECTION;
 extern "C" __declspec(dllimport) void __stdcall LeaveCriticalSection(_RTL_CRITICAL_SECTION* cs);
@@ -741,7 +740,7 @@ void FUN_00a61800_Class::FUN_00a61800(IntArr* arr) {
 }
 }   // namespace f3m_00a61800
 
-// @f3 0x00a705e0 (community match, verified in this file)
+// @f3 0x00a705e0
 namespace f3m_00a705e0 {
 struct Ref_a705e0 { int unk00,unk04,unk08,unk0C; signed char unk10; };
 struct Pair_a705e0 { unsigned int first,second; };
@@ -776,7 +775,7 @@ found:
 }
 }   // namespace f3m_00a705e0
 
-// @f3 0x00a72710 (community match, verified in this file)
+// @f3 0x00a72710
 namespace f3m_00a72710 {
 struct EntryA727 { int unk00,unk04,unk08; unsigned short value; unsigned short unk0e; };
 unsigned short __cdecl FUN_00a560b0(int index, int value, bool enabled);
@@ -798,7 +797,7 @@ void OwnerA727::FUN_00a72710(int value, int modeValue) {
 }
 }   // namespace f3m_00a72710
 
-// @f3 0x00a6ba40 (community match, verified in this file)
+// @f3 0x00a6ba40
 namespace f3m_00a6ba40 {
 namespace f3m_00a6ba40 {
 struct Setter6ba40 {
@@ -829,7 +828,7 @@ void Setter6ba40::FUN_00a6ba40(float first, float second, int kind, const float*
 }
 }   // namespace f3m_00a6ba40
 
-// @f3 0x00a692a0 (community match, verified in this file)
+// @f3 0x00a692a0
 extern unsigned int DAT_010f3170;
 namespace f3m_00a692a0 {
 namespace f3m_00a692a0 {
@@ -865,7 +864,7 @@ ObjA692* __cdecl FUN_00a692a0()
 }
 }   // namespace f3m_00a692a0
 
-// @f3 0x00a655f0 (community match, verified in this file)
+// @f3 0x00a655f0
 namespace f3m_00a655f0 {
 extern "C" void __cdecl FUN_00901f10(void* array, int elementSize);
 
@@ -910,7 +909,7 @@ void A655f0::FUN_00a655f0(unsigned int value, int key)
 }
 }   // namespace f3m_00a655f0
 
-// @f3 0x00a60840 (community match, verified in this file)
+// @f3 0x00a60840
 namespace f3m_00a60840 {
 void FUN_00901e90(void* container, int bytes, int elemSize);   // cdecl free (add esp, 0xc)
 
@@ -949,7 +948,7 @@ A60* A60::FUN_00a60840() {
 }
 }   // namespace f3m_00a60840
 
-// @f3 0x00a68f60 (community match, verified in this file)
+// @f3 0x00a68f60
 namespace f3m_00a68f60 {
 extern void __cdecl FUN_00901f10(void*, int);
 
@@ -991,7 +990,7 @@ void OwnerA68::FUN_00a68f60(int value, int key)
 }
 }   // namespace f3m_00a68f60
 
-// @f3 0x00a7fe10 (community match, verified in this file)
+// @f3 0x00a7fe10
 extern double DAT_00e01a58;
 namespace f3m_00a7fe10 {
 
@@ -1032,7 +1031,7 @@ int ClipPlane_a7fe10::FUN_00a7fe10(float* point, float* lo, float* hi)
 }
 }   // namespace f3m_00a7fe10
 
-// @f3 0x00a61860 (community match, verified in this file)
+// @f3 0x00a61860
 namespace f3m_00a61860 {
 namespace f3m_00a61860 {
 
@@ -1098,7 +1097,7 @@ bool Part::FUN_00a61860(int a, int b, int c, int d, int e)
 }
 }   // namespace f3m_00a61860
 
-// @f3 0x00a62200 (community match, verified in this file)
+// @f3 0x00a62200
 namespace f3m_00a62200 {
 namespace f3m_00a62200 {
 struct Pool {
@@ -1173,7 +1172,7 @@ LockHolder::LockHolder(int v) : value(v)
 }
 }   // namespace f3m_00a62200
 
-// @f3 0x00a6f8c0 (community match, verified in this file)
+// @f3 0x00a6f8c0
 namespace f3m_00a6f8c0 {
 namespace f3m_00a6f8c0 {
 extern unsigned long DAT_010f3170;
@@ -1224,7 +1223,7 @@ FUN_00a6f8c0::~FUN_00a6f8c0() throw()
 }
 }   // namespace f3m_00a6f8c0
 
-// @f3 0x00a777a0 (community match, verified in this file)
+// @f3 0x00a777a0
 namespace f3m_00a777a0 {
 namespace f3m_00a777a0 {
 class ReferencedObject {
@@ -1270,7 +1269,7 @@ void f3m_00a777a0::Owner::hkpCollisionFilterList_removeCollisionFilter(Reference
 }
 }   // namespace f3m_00a777a0
 
-// @f3 0x00a619f0 (community match, verified in this file)
+// @f3 0x00a619f0
 namespace f3m_00a619f0 {
 struct Renderer19 {
     void FUN_009ee8d0(int value);
@@ -1310,7 +1309,7 @@ bool Owner19::FUN_00a619f0(int value1, int value2, int value3)
 {
     m_other->FUN_00908a00();
     if (m_renderer != 0) {
-        int k = *(volatile int*)&value1;
+        int k = *(int*)&value1;
         m_renderer->FUN_009ee8d0(FUN_00a617d0() + 9);
         m_renderer->FUN_009ee560(6);
         reinterpret_cast<Base19*>(reinterpret_cast<char*>(this) - 8)->FUN_00a61800(k);
@@ -1326,7 +1325,7 @@ bool Owner19::FUN_00a619f0(int value1, int value2, int value3)
 }
 }   // namespace f3m_00a619f0
 
-// @f3 0x00a65650 (community match, verified in this file)
+// @f3 0x00a65650
 extern unsigned int DAT_010f3170;
 namespace f3m_00a65650 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -1422,7 +1421,7 @@ void* FUN_00a65650_Owner::FUN_00a65650(FUN_00a65650_Array* param) {
 }
 }   // namespace f3m_00a65650
 
-// @f3 0x00a6c100 (community match, verified in this file)
+// @f3 0x00a6c100
 namespace f3m_00a6c100 {
 namespace f3m_00a6c100 { extern void* (__stdcall* const DAT_00d9b080)(unsigned long); }
 
@@ -1514,7 +1513,7 @@ void FUN_00a6c100_cls::FUN_00a6c100(VecArr* out)
 }
 }   // namespace f3m_00a6c100
 
-// @f3 0x00a74650 (community match, verified in this file)
+// @f3 0x00a74650
 namespace f3m_00a74650 {
 namespace S00a74650_hk
 {
@@ -1579,7 +1578,7 @@ void Owner::FUN_00a74650(const Vector4& a, const Vector4& b, Referenced* object)
 }
 }   // namespace f3m_00a74650
 
-// @f3 0x00a6a7b0 (community match, verified in this file)
+// @f3 0x00a6a7b0
 namespace f3m_00a6a7b0 {
 // FLAGS: /MT /O2 /GS /EHsc /Gy
 struct __declspec(align(16)) Vec4 { float x, y, z, w; };
@@ -1617,7 +1616,7 @@ void Cls::FUN_00a6a7b0(void* context)
 }
 }   // namespace f3m_00a6a7b0
 
-// @f3 0x00a60350 (community match, verified in this file)
+// @f3 0x00a60350
 #include <math.h>
 namespace f3m_00a60350 {
 
@@ -1713,7 +1712,7 @@ void S00a60350_Triangulator::FUN_00a60350(int a, int b, int c)
 }
 }   // namespace f3m_00a60350
 
-// @f3 0x00a6e650 (community match, verified in this file)
+// @f3 0x00a6e650
 extern double DAT_00de7348;
 namespace f3m_00a6e650 {
 struct ZScalar { float value; ZScalar(float f):value(f) {} operator float() const { return value; } };
@@ -1792,7 +1791,7 @@ void ZDrawer::FUN_00a6e650(ZConstraint* constraint,ZDisplay* display,int tag) {
 }
 }   // namespace f3m_00a6e650
 
-// @f3 0x00a602b0 (community match, verified in this file)
+// @f3 0x00a602b0
 namespace f3m_00a602b0 {
 namespace Fill356 {
 struct __declspec(align(4)) Entry{unsigned short id,a,b;Entry(unsigned short i,unsigned short x,unsigned short y):id(i),a(x),b(y){}};struct Array{Entry* data;int size;unsigned capacity;void push(const Entry& e);};void FUN_00901f10(Array*,int);void Array::push(const Entry&e){if(size==(int)(capacity&0x3fffffff))FUN_00901f10(this,8);data[size]=e;++size;}
@@ -1801,7 +1800,7 @@ struct Owner{int unk00;Array array;void FUN_00a602b0(unsigned short,unsigned sho
 }
 }   // namespace f3m_00a602b0
 
-// @f3 0x00a6bb60 (community match, verified in this file)
+// @f3 0x00a6bb60
 #include <math.h>
 extern const double DAT_00dc0760;
 namespace f3m_00a6bb60 {
@@ -2030,7 +2029,7 @@ void hkDisplayCone::FUN_00a6bb60(hkArray<hkVector4>& conePoints)
 }
 }   // namespace f3m_00a6bb60
 
-// @f3 0x00a72770 (community match, verified in this file)
+// @f3 0x00a72770
 namespace f3m_00a72770 {
 
 
@@ -2109,7 +2108,7 @@ void S00a72770_Shape::FUN_00a72770(const void* transform, float tolerance, S00a7
 }
 }   // namespace f3m_00a72770
 
-// @f3 0x00a61680 (community match, verified in this file)
+// @f3 0x00a61680
 namespace f3m_00a61680 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;                             // memory router TLS slot
@@ -2249,7 +2248,7 @@ hkBool CommandRouter::FUN_00a61680(Stream* stream)
 }
 }   // namespace f3m_00a61680
 
-// @f3 0x00a67e10 (community match, verified in this file)
+// @f3 0x00a67e10
 namespace f3m_00a67e10 {
 namespace c_00a67e10 {
 
@@ -2337,7 +2336,7 @@ void Box::FUN_00a67e10(VecArray& lines)
 }
 }   // namespace f3m_00a67e10
 
-// @f3 0x00a75dd0 (community match, verified in this file)
+// @f3 0x00a75dd0
 #include <math.h>
 extern float DAT_010f3380;
 extern float DAT_010f3384;
@@ -2399,7 +2398,7 @@ void Shape::FUN_00a75dd0(float t, Vec4* out)
 }
 }   // namespace f3m_00a75dd0
 
-// @f3 0x00a6ada0 (community match, verified in this file)
+// @f3 0x00a6ada0
 namespace f3m_00a6ada0 {
 namespace c_00a6ada0 {
 
@@ -2506,7 +2505,7 @@ void Arc::FUN_00a6ada0(VecArray& points)
 }
 }   // namespace f3m_00a6ada0
 
-// @f3 0x00a7acf0 (community match, verified in this file)
+// @f3 0x00a7acf0
 namespace f3m_00a7acf0 {
 // Right-hand side of one angular motor row of a powered chain link: the damped relative angular velocity
 // plus the accumulated (summed) angular velocity scaled by the solver factor and tau, subtracted from the
@@ -2677,7 +2676,7 @@ void FUN_00a7acf0(int link, int axis, ChainSolverState* info, VelocityPair* outp
 }  // namespace hk_00a7acf0
 }   // namespace f3m_00a7acf0
 
-// @f3 0x00a75380 (community match, verified in this file)
+// @f3 0x00a75380
 #include <math.h>
 extern const float DAT_00dbea4c;
 namespace f3m_00a75380 {
@@ -2834,7 +2833,7 @@ float CurveQ::FUN_00a75380(float t, const VecQ& nearPoint, VecQ& pointOnCurve)
 }
 }   // namespace f3m_00a75380
 
-// @f3 0x00a7da50 (community match, verified in this file)
+// @f3 0x00a7da50
 #include <math.h>
 namespace f3m_00a7da50 {
 
@@ -3000,7 +2999,7 @@ struct CollideParams
 };
 
 // Relative velocity of the two bodies at the contact point, in the contact's own frame.
-__declspec(noinline) void __cdecl FUN_00a7d850(const ConstraintInfo& info, BodyVelocity& velA, BodyVelocity& velB, hkVector4& out)
+void __cdecl FUN_00a7d850(const ConstraintInfo& info, BodyVelocity& velA, BodyVelocity& velB, hkVector4& out)
 {
     hkVector4 angular;
     angular._setMul3(info.m_angularA, velA.m_angular);
@@ -3099,7 +3098,7 @@ hkReal __cdecl FUN_00a7da50(const ConstraintInfo& info, CollideParams& params, B
 }
 }   // namespace f3m_00a7da50
 
-// @f3 0x00a7e0c0 (community match, verified in this file)
+// @f3 0x00a7e0c0
 namespace f3m_00a7e0c0 {
 namespace Shape516
 {
@@ -3197,7 +3196,7 @@ void Owner::FUN_00a7e0c0(const Vector& direction, Result& result)
 }
 }   // namespace f3m_00a7e0c0
 
-// @f3 0x00a7d5c0 (community match, verified in this file)
+// @f3 0x00a7d5c0
 namespace f3m_00a7d5c0 {
 // 0x00a7d5c0 (644 B): applies an impulse to two bodies. The impulse rotated by the base matrix changes both
 // linear velocities (scaled by each inverse mass); each inverse inertia matrix times the impulse changes the
@@ -3290,7 +3289,7 @@ void __cdecl FUN_00a7d5c0(const ConstraintInfo& info, const hkVector4& impulse, 
 }
 }   // namespace f3m_00a7d5c0
 
-// @f3 0x00a75860 (community match, verified in this file)
+// @f3 0x00a75860
 #include <math.h>
 namespace f3m_00a75860 {
 int __cdecl FUN_00954d20(float);
@@ -3410,7 +3409,7 @@ void hkpLinearParametricCurve::FUN_00a75860(hkReal t, hkVector4& tangent)
 }
 }   // namespace f3m_00a75860
 
-// @f3 0x00a72450 (community match, verified in this file)
+// @f3 0x00a72450
 #include <math.h>
 namespace f3m_00a72450 {
 // Real flags /MT /O2 /GS /EHsc /Gy (listed /Od). 12 diff lines: inlined cross-product products load the other memory operand first (same pattern as 0x924ca0/0x924760).
@@ -3481,7 +3480,7 @@ void PlaneA724::FUN_00a72450(const TransformA724& a,const TransformA724& b,const
 }
 }   // namespace f3m_00a72450
 
-// @f3 0x00a72c90 (community match, verified in this file)
+// @f3 0x00a72c90
 #include <math.h>
 namespace f3m_00a72c90 {
 // 0x00a72c90: hkpMultiRayShape::hkpMultiRayShape(const Ray* rays, int nRays, hkReal rayPenetrationDistance) of
@@ -3704,7 +3703,7 @@ hkpMultiRayShape::hkpMultiRayShape(const Ray* rays, int nRays, hkReal rayPenetra
 }  // namespace f3m_00a72c90
 }   // namespace f3m_00a72c90
 
-// @f3 0x00a74910 (community match, verified in this file)
+// @f3 0x00a74910
 namespace f3m_00a74910 {
 // 0x00a74910: hkpPointToPathConstraintData::setInWorldSpace(const hkTransform& slidingBodyTransform,
 // const hkTransform& referenceBodyTransform, const hkVector4& pivotWs, hkpParametricCurve* path,
@@ -3930,7 +3929,7 @@ void hkpPointToPathConstraintData::FUN_00a74910(const hkTransform& slidingBodyTr
 }  // namespace f3m_00a74910
 }   // namespace f3m_00a74910
 
-// @f3 0x00a6d020 (community match, verified in this file)
+// @f3 0x00a6d020
 namespace f3m_00a6d020 {
 // 0x00a6d020: hkpPulleyDrawer::drawConstraint(hkpConstraintInstance* constraint,
 // hkDebugDisplayHandler* displayHandler, int tag) of Havok 5.5.0 (hkpUtilities, compiled with
@@ -4245,7 +4244,7 @@ void hkpPulleyDrawer::FUN_00a6d020(hkpConstraintInstance* constraint, hkDebugDis
 }  // namespace f3m_00a6d020
 }   // namespace f3m_00a6d020
 
-// @f3 0x00a6d890 (community match, verified in this file)
+// @f3 0x00a6d890
 extern const double DAT_010b7e90;
 namespace f3m_00a6d890 {
 // 0x00a6d890: hkpPointToPlaneDrawer::drawConstraint(hkpConstraintInstance* constraint,
@@ -4517,7 +4516,7 @@ void hkpPointToPlaneDrawer::FUN_00a6d890(hkpConstraintInstance* constraint, hkDe
 }  // namespace f3m_00a6d890
 }   // namespace f3m_00a6d890
 
-// @f3 0x00a687a0 (community match, verified in this file)
+// @f3 0x00a687a0
 #include <windows.h>
 #include <math.h>
 extern DWORD S687a0_tlsIndex;
@@ -4618,7 +4617,7 @@ struct S687a0_MonitorStream
 
 
 // pdb: hkContactPointViewer_displayArrow | hkpContactPointViewer.obj | fnv360_0822_retail, ustr, medium
-static __declspec(noinline) void FUN_00a687a0(const S687a0_Vector4& from, const S687a0_Vector4& dir, S687a0_Handler* handler, int color, int id)
+static void FUN_00a687a0(const S687a0_Vector4& from, const S687a0_Vector4& dir, S687a0_Handler* handler, int color, int id)
 {
     const S687a0_Vector4& d = dir;     // read through a local reference, which sets the original's operand order
     {
@@ -4646,14 +4645,14 @@ static __declspec(noinline) void FUN_00a687a0(const S687a0_Vector4& from, const 
     HK_TIMER_END();
 }
 
-volatile int g687a0_in;
+int g687a0_in;
 S687a0_Vector4 g687a0_a, g687a0_b;
 S687a0_Handler* volatile g687a0_h;
 void caller_of_S687a0() { FUN_00a687a0(g687a0_b, g687a0_a, g687a0_h, g687a0_in, g687a0_in); }
 
 }   // namespace f3m_00a687a0
 
-// @f3 0x00a6ddd0 (community match, verified in this file)
+// @f3 0x00a6ddd0
 namespace f3m_00a6ddd0 {
 // 0x00a6ddd0: hkpWheelDrawer::drawConstraint(hkpConstraintInstance* constraint,
 // hkDebugDisplayHandler* displayHandler, int tag) of Havok 5.5.0 (hkpUtilities, compiled with
@@ -5000,7 +4999,7 @@ void hkpWheelDrawer::FUN_00a6ddd0(hkpConstraintInstance* constraint, hkDebugDisp
 }  // namespace f3m_00a6ddd0
 }   // namespace f3m_00a6ddd0
 
-// @f3 0x00a70cc0 (community match, verified in this file)
+// @f3 0x00a70cc0
 namespace f3m_00a70cc0 {
 // 0x00a70cc0: builds the Jacobians of a stiff-spring chain (Havok constraint chain): for each link it moves the
 // query's body B to body A, steps to the next chained entity (recording its velocity-accumulator offset in an inline
@@ -5149,7 +5148,7 @@ void Solver::hkpStiffSpringChainData_buildJacobian(const Input& input, Output& o
 
 }   // namespace f3m_00a70cc0
 
-// @f3 0x00a74b00 (community match, verified in this file)
+// @f3 0x00a74b00
 #include <math.h>
 namespace f3m_00a74b00 {
 
@@ -5363,7 +5362,7 @@ void PointToPathData::FUN_00a74b00(const QueryIn& in, QueryOut& out)
 }
 }   // namespace f3m_00a74b00
 
-// @f3 0x00a61e50 (community match, verified in this file)
+// @f3 0x00a61e50
 namespace f3m_00a61e50 {
 
 struct Vec4 { float x, y, z, w; };
@@ -5406,7 +5405,7 @@ bool Self::FUN_00a61e50(Vec4* a, Vec4* b, Vec4* c, int d, int e)
 }
 }   // namespace f3m_00a61e50
 
-// @f3 0x00a6dbd0 (community match, verified in this file)
+// @f3 0x00a6dbd0
 namespace f3m_00a6dbd0 {
 struct __declspec(align(16)) DbgLineVec4
 {
@@ -5704,7 +5703,7 @@ void DbgLineViewer::FUN_00a6dbd0(DbgLineInput* input, DbgLineDrawer* drawer, int
 }
 }   // namespace f3m_00a6dbd0
 
-// @f3 0x00a6e460 (community match, verified in this file)
+// @f3 0x00a6e460
 #include <math.h>
 namespace f3m_00a6e460 {
 unsigned int PackColorBigEndian(float r, float g, float b, float a);
@@ -5775,7 +5774,7 @@ void QThis::FUN_00a6e460(QArg* a, QDisplay* d, int tag)
 }
 }   // namespace f3m_00a6e460
 
-// @f3 0x00a6f090 (community match, verified in this file)
+// @f3 0x00a6f090
 namespace f3m_00a6f090 {
 unsigned int __cdecl PackColorBigEndian(float r, float g, float b, float a);
 
@@ -5906,7 +5905,7 @@ void QA32::FUN_00a6f090(QA32Body* body, QA32Disp* disp, int tag)
 }
 }   // namespace f3m_00a6f090
 
-// @f3 0x00a75f80 (community match, verified in this file)
+// @f3 0x00a75f80
 namespace f3m_00a75f80 {
 
 
@@ -5995,7 +5994,7 @@ void PathLengths::FUN_00a75f80(const hkVector4& point)
 }
 }   // namespace f3m_00a75f80
 
-// @f3 0x00a77290 (community match, verified in this file)
+// @f3 0x00a77290
 namespace f3m_00a77290 {
 namespace f3m_00a77290 {
 
@@ -6105,7 +6104,7 @@ void hkpShapeCollection::FUN_00a77290(const hkTransform& localToWorld, float tol
 }
 }   // namespace f3m_00a77290
 
-// @f3 0x00a7c820 (community match, verified in this file)
+// @f3 0x00a7c820
 namespace f3m_00a7c820 {
 namespace f3m_00a7c820 {
 struct Vec4 {
@@ -6153,7 +6152,7 @@ void __cdecl FUN_00a7c820(int start, int end, Mat* mats, Elem* elems)
 }
 }   // namespace f3m_00a7c820
 
-// @f3 0x00a7e290 (community match, verified in this file)
+// @f3 0x00a7e290
 namespace f3m_00a7e290 {
 struct __declspec(align(16)) QA16Vec
 {
@@ -6269,7 +6268,7 @@ int QA16Tester::FUN_00a7e290(QA16Shape* shape, const QA16Tri* tri, const QA16Vec
 }
 }   // namespace f3m_00a7e290
 
-// @f3 0x00a7e6e0 (community match, verified in this file)
+// @f3 0x00a7e6e0
 namespace f3m_00a7e6e0 {
 namespace f3m_00a7e6e0 {
 struct __declspec(align(16)) QVec4 { float x, y, z, w; };
@@ -6322,7 +6321,7 @@ void QThis::FUN_00a7e6e0(const QVec4& plane, const QVec4& point, QRes* best, flo
 }
 }   // namespace f3m_00a7e6e0
 
-// @f3 0x00a798b0 (community match, verified in this file)
+// @f3 0x00a798b0
 namespace f3m_00a798b0 {
 
 
@@ -6434,7 +6433,7 @@ void __cdecl FUN_00a798b0(S00a798b0_P1* p1, S00a798b0_Obj* obj, S00a798b0_P3* p3
 }
 }   // namespace f3m_00a798b0
 
-// @f3 0x00a72170 (community match, verified in this file)
+// @f3 0x00a72170
 #include <math.h>
 namespace f3m_00a72170 {
 
@@ -6581,7 +6580,7 @@ void PointToPlane_a72170::FUN_00a72170(const Vec_a72170& pivotA, const Vec_a7217
 }
 }   // namespace f3m_00a72170
 
-// @f3 0x00a68b40 (community match, verified in this file)
+// @f3 0x00a68b40
 #include <windows.h>
 #include <math.h>
 namespace f3m_00a68b40 {
@@ -6623,7 +6622,6 @@ struct MonitorStream {
         if (stream->end < stream->capacityMinus16) {
             TimerCommand* command = reinterpret_cast<TimerCommand*>(stream->end);
             command->name = name;
-            _ReadWriteBarrier();
             command->setTime();
             stream->end = reinterpret_cast<char*>(command + 1);
         }
@@ -6775,10 +6773,10 @@ static __forceinline void calculatePerpendicularVector(const Vec4& vin, Vector4&
 
 // hkContactPointViewer's displayArrow helper.
 // Havok displayArrow (0x00a687a0): draws from -> from+dir plus a two-line arrow head.
-// Defined here, static and noinline, as in the original file: the compiler then gives it a private convention
+// Defined here, static, as in the original file: the compiler then gives it a private convention
 // (from in ECX, dir in EAX, rest on the stack), which the caller below relies on. throw() keeps the
 // ProfileScope destructor from adding an EH frame, which would change that convention.
-static __declspec(noinline) void FUN_00a687a0(DisplayHandler* handler, const Vec4& from, const Vec4& dir,
+static void FUN_00a687a0(DisplayHandler* handler, const Vec4& from, const Vec4& dir,
                                              int color, int tag) throw()
 {
     ProfileScope timer(DAT_00e86fac);

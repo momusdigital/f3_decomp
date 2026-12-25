@@ -1282,7 +1282,7 @@ void InterpolatorF7B0::FUN_00a3f7b0(NiStreamF7B0& kStream)
 
 struct S00a3ffd0_Pt : NiPoint3
 {
-    __declspec(noinline) bool FUN_00439090(const NiPoint3& p) const
+    bool FUN_00439090(const NiPoint3& p) const
     {
         return !(x == p.x && y == p.y && z == p.z);
     }

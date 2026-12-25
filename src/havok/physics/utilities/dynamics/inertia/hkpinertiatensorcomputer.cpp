@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp)
 
 struct Object
 {
@@ -427,7 +426,7 @@ struct Owner
 };
 // Multiplies m04 by value, then calls Multiply on m20 with a Vector broadcast from value.
 // @fnv 0x00cebfd0
-static __declspec(noinline) void FUN_00cebfd0(Owner* self, float afScale)
+static void FUN_00cebfd0(Owner* self, float afScale)
 {
     self->m04 *= afScale;
     Vector tmp;
@@ -435,7 +434,7 @@ static __declspec(noinline) void FUN_00cebfd0(Owner* self, float afScale)
     self->m20.Multiply(&tmp);
 }
 Owner* volatile g_owner;
-volatile float g_value;
+float g_value;
 Owner* volatile g_sink;
 
 struct __declspec(align(16)) S00ceccf0_Vec
@@ -498,7 +497,7 @@ static __declspec(noinline) void FUN_00cebfd0(S00ceccf0_Out* out, float value)
 }
 
 // Returns 1 for invalid span, start or t; otherwise combines two FUN_00ceba60 results (for start and start-t) into out, scales by span/(a-b), and returns 0.
-// @f3 0x00972680 (community match, verified in this file)
+// @f3 0x00972680
 struct __declspec(align(16)) FUN_00971350
 {
     float m_00;
@@ -633,7 +632,7 @@ __forceinline float fTargetUpperBound(float a, float b)
 }
 
 // Recurses over arr's edges linked to the node, then for a non-static node limits its inertia diagonal entries and returns a clamped value; static nodes return 0.
-// @f3 0x009764b0 (community match, verified in this file)
+// @f3 0x009764b0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 void __cdecl FUN_00901f10(void* p, int size);
@@ -817,7 +816,6 @@ inline __m128 scalarVector(float x)
     return result;
 }
 extern "C" __m128 _mm_load_ss(const float*);
-extern "C" void _ReadWriteBarrier();
 
 struct S_00ced310_V
 {
@@ -836,14 +834,13 @@ static __forceinline float S_Max(float a, float b)
 static __forceinline void S_SetZero(S_00ced310_M* m)
 {
     __m128 z = _mm_setzero_ps();
-    _ReadWriteBarrier();
     _mm_store_ps(&m->c0.x, z);
     _mm_store_ps(&m->c1.x, z);
     _mm_store_ps(&m->c2.x, z);
 }
 
 // Stores the maximum of the three diagonal components of m into all three diagonal slots, zeroing the rest.
-// @f3 0x00972c90 (community match, verified in this file)
+// @f3 0x00972c90
 struct __declspec(align(16)) Zero553 {
     float x,y,z,w;
     __forceinline void Clear(){x=y=z=w=0.0f;}
@@ -856,7 +853,7 @@ void __cdecl SetDiagonal(S_00ced310_M* matrix) {
     MaxInto553(selected,matrix->c2.z,selected);
     
     Zero553 zero;zero.Clear();
-    volatile float* out=reinterpret_cast<volatile float*>(matrix);
+    volatile float* out=reinterpret_cast<float*>(matrix);
     zero.Store(out);zero.Store(out+4);zero.Store(out+8);
     float finalValue=selected;
     matrix->c0.x=finalValue;matrix->c1.y=finalValue;matrix->c2.z=finalValue;
@@ -923,7 +920,6 @@ struct CEFBAreas
 void __cdecl FUN_00c908c0(S_00cee1c0_Heap* heap, CEFBAreas* arr, int count, int elemSize);
 int __cdecl FUN_00cee290(const CE50Vector* v0, const CE50Vector* v1, const CE50Vector* v2, float triMass,
                          float thickness, CE50Body* out);
-extern "C" void _ReadWriteBarrier(void);
 
 void __cdecl FUN_00ced6b0(const CEFBGeom* geometry, float mass, CE50Body* out);
 
@@ -1202,7 +1198,7 @@ inline void S00cf0f40_Swap4(void* p)
     memcpy(p, &t, 4);
 }
 
-// @f3 0x009799c0 (community match, verified in this file)
+// @f3 0x009799c0
 extern unsigned long DAT_010f3170;
 struct Heap568 {void FUN_008f6d90(void*,unsigned int,int);};
 extern Heap568* (__stdcall* DAT_00d9b080)(unsigned long);
@@ -1243,7 +1239,6 @@ unsigned int __cdecl FUN_00cf0f40(S00cf0f40_Owner* owner,S00cf0f40_Arr* arr) {
 }
 
 
-extern "C" void _ReadWriteBarrier();
 
 extern const double DAT_010cbf40;
 
@@ -1290,7 +1285,7 @@ struct Target
 };
 
 // Returns 1 if a or b is not positive; otherwise sets three diagonal entries to a*b*a*DAT_010290c0, m_f00 to a^3*DAT_010cbf40 and m_f04 to b, and returns 0.
-// @f3 0x00971390 (community match, verified in this file)
+// @f3 0x00971390
 extern const double DAT_00dc8048,DAT_00e7c920;
 struct Layout469 {
     float mass,radius; unsigned int unk08,unk0c;
@@ -1629,7 +1624,7 @@ struct MassProperties
 };
 
 // Fills result with the inertia tensor, zero center of mass, volume and mass for a box of given halfExtents and mass, returning 1 if mass is not positive.
-// @f3 0x00971440 (community match, verified in this file)
+// @f3 0x00971440
 extern double FUN_00dd2798;
 
 // pdb: InternalInertiaTensorComputer::computeInertialTensorInternal | hkpInertiaTensorComputer.obj | fnv360_0822_retail, objrun_sim, low, conflict (skyrim: hkInertiaTensorComputer::computeBoxVolumeMassProperties)
@@ -1862,7 +1857,7 @@ static inline float maximum(float a, float b)
     return a < b ? b : a;
 }
 // Computes volume, mass, center of mass, and inertia tensor for a Geometry, falling back to an axis-aligned box when the integrated volume is non-positive.
-// @f3 0x00973140 (community match, verified in this file)
+// @f3 0x00973140
 static __forceinline float NativeMaximum(float a, float b)
 {
     return b > a ? b : a;

@@ -1,12 +1,11 @@
 #include <math.h>
 #include <math.h>
 #include <windows.h>
-// src/f3staging/f3blk_00a40000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a40000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x00a433d0 (community match, verified in this file)
+// @f3 0x00a433d0
 namespace f3m_00a433d0 {
 
 // FUN_00a433d0 = Havok 5.5.0 hk4dGskCollideCalcToi (hkpInternal.lib, hkpContinuousGsk.obj) as the game links it:
@@ -1928,7 +1927,7 @@ END:
 }
 }   // namespace f3m_00a433d0
 
-// @f3 0x00a42220 (community match, verified in this file)
+// @f3 0x00a42220
 namespace f3m_00a42220 {
 
 // FUN_00a42220 = Havok 5.5.0 hk4dGskCalcToiFinal (hkpInternal.lib, hkpContinuousGsk.obj) as the game links it: the

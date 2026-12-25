@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/fallout/ai/combat/explosion_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/fallout/ai/combat/explosion.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/fallout/ai/combat/explosion_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout/ai/combat/explosion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/explosion.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/fallout/ai/combat/explosion.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout/ai/combat/explosion.cpp)
 struct ActorCause
 {
 };
@@ -1752,7 +1749,7 @@ __forceinline float LiquidMax(float v, float m)
     return v < DAT_01011598 ? m : v;
 }
 
-// @f3 0x0092f990 (community match, verified in this file)
+// @f3 0x0092f990
 struct Componenty {float v; operator float()const{return v;} Componenty& operator=(float a){v=a;return *this;}};
 struct Componentz {float v; operator float()const{return v;} Componentz& operator=(float a){v=a;return *this;}};
 struct FineVec {float x;Componenty y;Componentz z; void ScaleInto(LiquidVec& r,const float& s)const{r.x=x*s;r.y=y.v*s;r.z=z.v*s;}FineVec& operator=(const LiquidVec& a){x=a.x;y=a.y;z=a.z;return *this;}};
@@ -1981,7 +1978,7 @@ struct Map {
     virtual bool Equal(LiquidTarget*,LiquidTarget*);
     unsigned bucketCount;
     MapEntry** buckets;
-    __declspec(noinline) bool __thiscall FUN_00bea7b0(LiquidTarget* key, Node*& out) {
+    bool __thiscall FUN_00bea7b0(LiquidTarget* key, Node*& out) {
         unsigned index=Hash(key);
         for(MapEntry* item=buckets[index];item;item=item->next) {
             if(Equal(key,item->key)) {out=item->value;return true;}

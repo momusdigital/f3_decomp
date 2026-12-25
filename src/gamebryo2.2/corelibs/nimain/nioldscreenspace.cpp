@@ -1,7 +1,6 @@
 // gamebryo2.2/corelibs/nimain/nioldscreenspace.cpp: NiScreenPolygon, NiScreenGeometry, Holder, HolderBase and more (40 functions)
 #include "f3_common.h"
 extern "C" void* __cdecl memset(void*, int, unsigned int);
-#pragma intrinsic(memset)
 #include "nioldscreenspace_decls.h"
 // Zeroes the properties array, then assigns the contents of other into this object.
 // @fnv 0x00a89810
@@ -118,7 +117,7 @@ struct Holder
 {
     void FUN_00ba4530(int);
 };
-// @f3 0x00b23040 (community match, verified in this file)
+// @f3 0x00b23040
 // pdb: ImageSpaceEffectFullScreenBlur::BorrowTextures | ImageSpaceEffectBlur.obj | fnv360_0822_retail, objrun, medium
 // pdb params: pParam
 void Holder::FUN_00ba4530(int)
@@ -563,8 +562,8 @@ struct ObjA8F260 : BaseA8F260
 
     ObjA8F260() throw()
     {
-        *(volatile int*)&m_08 = 0;
-        *(volatile int*)&m_0c = 0;
+        *(int*)&m_08 = 0;
+        *(int*)&m_0c = 0;
         *(volatile int*)&m_10 = 0;
     }
 
@@ -1019,7 +1018,7 @@ struct PropRef
     virtual void f33();
     virtual void f34();
     virtual int GetKind();
-    volatile long references;
+    long references;
     void DecRef()
     {
         if (!InterlockedDecrement(&references))
@@ -2196,7 +2195,7 @@ class A72BB0_DataStreamOwner
     bool __thiscall FUN_00a72bb0(unsigned int uiIndex, void* pvData, unsigned int uiSize, bool bCopy);
 };
 
-__declspec(noinline) void A72BB0_DataStreamArray::FUN_00ba3aa0(unsigned int index, A72BB0_DataStream* const& value)
+void A72BB0_DataStreamArray::FUN_00ba3aa0(unsigned int index, A72BB0_DataStream* const& value)
 {
     if (index < m_usSize)
     {
@@ -2862,7 +2861,7 @@ void Host91950::FUN_00a91950(LoadStream91950& stream)
     }
 }
 
-__declspec(noinline) void Array91950::FUN_00ba3aa0(unsigned int i, Element91950*& p)
+void Array91950::FUN_00ba3aa0(unsigned int i, Element91950*& p)
 {
     if (i >= size)
     {
@@ -3054,7 +3053,7 @@ template <class T> class NiTArray
         return m_pBase[uiIndex];
     }
     void SetSize(unsigned int uiMaxSize);
-    __declspec(noinline) void SetAt(unsigned int uiIndex, const T& element) throw()
+    void SetAt(unsigned int uiIndex, const T& element) throw()
     {
         if (uiIndex >= m_usSize)
         {

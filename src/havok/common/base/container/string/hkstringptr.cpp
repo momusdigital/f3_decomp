@@ -1,11 +1,10 @@
 #include "f3_common.h"
-// src/havok/common/base/container/string/hkstringptr.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/container/string/hkstringptr.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/container/string/hkstringptr.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/container/string/hkstringptr.cpp)
 
 int __cdecl hkString_strLen(const char* s);
 char* __cdecl AllocateWithHeader(void* alloc, int size);
 
-// @f3 0x00923640 (community match, verified in this file)
+// @f3 0x00923640
 typedef void* (__stdcall *TlsGetter385)(unsigned long index);
 namespace Heap385 {
 extern unsigned long DAT_010f3170;
@@ -59,8 +58,8 @@ static __declspec(noinline) void FUN_00cc0080(WriterCC0* apWriter, const char* a
         apWriter->Write("(null)", 6);
 }
 
-volatile int g_wcc0;
-volatile int g_scc0;
+int g_wcc0;
+int g_scc0;
 void CallTarget_cc0080()
 {
     WriterCC0* w = (WriterCC0*)g_wcc0;
@@ -95,7 +94,7 @@ extern "C"
 }
 
 // Copies up to n2 characters from p1 into a new null-terminated buffer allocated from p3 and returns it.
-// @f3 0x00923680 (community match, verified in this file)
+// @f3 0x00923680
 // 0x00923680, 76 bytes, demanded symbol fnv_00cb11b0::FUN_00cb11b0(void*, int, void*).
 // Copy of the source into a thread-local heap buffer, truncated to the second argument.
 void __cdecl FUN_009233d0(void* destination, const void* source, int length);

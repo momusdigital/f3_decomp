@@ -5,7 +5,7 @@
 extern int DAT_01175a88;
 void FUN_00b0dd10(int, int, int, int);
 
-__declspec(noinline) void FUN_0061df10(int n)
+void FUN_0061df10(int n)
 {
     DAT_01175a88 -= n;
     FUN_00b0dd10(0, 0, 0, 0);

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/monitor/monitorstreamanalyzer/hkmonitorstreamanalyzer.cpp)
 
 // Returns the smaller of the two float arguments.
 // @fnv 0x00e0c260
@@ -311,7 +310,7 @@ struct S_e0ce00
 };
 
 // Appends a copy of the bytes from begin to end into m_buf at the current offset and records a block in m_arrays[b.unk18] with that offset and length.
-// @f3 0x00a8c930 (community match, verified in this file)
+// @f3 0x00a8c930
 void __cdecl FUN_00901f10(void* arr, int elemSize);
 S_e0ce00_Bool S_e0ce00::AppendBlock(const char* begin, const char* end, const S_e0ce00_Block& aBlock)
 {
@@ -399,7 +398,7 @@ void Owner::ClearItems()
 
 extern "C" void __cdecl FUN_00e0c700(void* object, int index, float amount);
 // Calls FUN_00e0c700 on first, then FUN_00e0d180 on first and second with index, limit and amount.
-// @f3 0x00a8d310 (community match, verified in this file)
+// @f3 0x00a8d310
 __declspec(noinline) void __cdecl FUN_00a8c360(void* first, int index, float amount)
 {
     float* pValues = (float*)first;
@@ -734,7 +733,7 @@ struct Sink
     void FUN_00cb1870(void* a, int b, int c);
 };
 
-// @f3 0x00a8c190 (community match, verified in this file)
+// @f3 0x00a8c190
 struct Sink922710
 {
     void FUN_00922710(unsigned int a, unsigned int b);
@@ -881,7 +880,7 @@ struct __declspec(align(64)) LineBuf_e0c8e0
 };
 
 // Writes the node name, maximum nonzero count, and scaled values to stream, then processes each child at depth + 1.
-// @f3 0x00a8c550 (community match, verified in this file)
+// @f3 0x00a8c550
 // pdb: hkWriteRec | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, call_gap, medium
 void __cdecl FUN_00e0c8e0(void* stream, Node_e0c8e0* item, int depth, float scale)
 {
@@ -1024,7 +1023,7 @@ struct Owner830
     void FUN_00e0f5e0(void* name, int argument);
 };
 // Builds a TempArray830 of item pointers from count, calls FUN_00e0e470, then clears and frees each item and releases the array.
-// @f3 0x00a8f000 (community match, verified in this file)
+// @f3 0x00a8f000
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long idx);
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern unsigned long DAT_010f3170;
@@ -1181,7 +1180,7 @@ extern volatile int g_e0c1c0_stride;
 extern unsigned int* volatile g_e0c1c0_out;
 
 // @fnv 0x00e0c1c0
-static __declspec(noinline) void FUN_00e0c1c0(unsigned int aiIndex, int stride, unsigned int* out)
+static void FUN_00e0c1c0(unsigned int aiIndex, int stride, unsigned int* out)
 {
     unsigned int* entry = (unsigned int*)((unsigned int* volatile*)DAT_011bdea0)[aiIndex];
     int stride4 = stride * 4;
@@ -1220,7 +1219,7 @@ struct S00e0c210_Obj
     int unk00;
 };
 
-static __declspec(noinline) void FUN_00e0c1c0(S00e0c210_Obj* self, int digit, int* out)
+static void FUN_00e0c1c0(S00e0c210_Obj* self, int digit, int* out)
 {
     int** pout = &out;
     self->unk00 = digit;
@@ -1339,7 +1338,7 @@ __forceinline bool isSmallTag(CommandWord* c, unsigned int tag, hkBool swap)
     return false;
 }
 // Walks a command buffer, resolves command and object tags to names via map, and byte-swaps timing and value fields when needed.
-// @f3 0x00a8bf90 (community match, verified in this file)
+// @f3 0x00a8bf90
 // pdb: hkMonitorStreamAnalyzer::Node::setTimers | hkMonitorStreamAnalyzer.obj | fnv360_0822_debug, objrun, low
 // pdb params: frameInfo, start, end
 void __cdecl FUN_00e0c350(char* apBuffer, const char* end, SomeMap* map, hkBool swapBytes)
@@ -1463,7 +1462,7 @@ struct NameArg
 };
 // Searches box->unk30 for a RecEntry whose unk4c matches name.unk00, returning the first match or the first entry when flag is set and no match is found.
 // @fnv 0x00e0cb80
-volatile int g_in_name;
+int g_in_name;
 RecBox* volatile g_in_box;
 void* volatile g_out;
 void* volatile g_out2;
@@ -1604,12 +1603,12 @@ struct AggObj
 };
 void __cdecl ext_free(int);
 int __cdecl ext_init(int, const char*, int);
-__declspec(noinline) AggObj* AggObj::FUN_00e0d000(int a, const char* name, int b)
+AggObj* AggObj::FUN_00e0d000(int a, const char* name, int b)
 {
     unk00 = ext_init(a, name, b);
     return this;
 }
-__declspec(noinline) void AggObj::ClearItems()
+void AggObj::ClearItems()
 {
     ext_free(unk00);
 }
@@ -1623,7 +1622,7 @@ struct Alloc2
 };
 int __cdecl FUN_00cb0fa0(const char*, const char*);
 void __cdecl ext_show(void*, int, int, float);
-__declspec(noinline) void __cdecl FUN_00e0c8e0(void* stream, void* agg, int a, float f)
+void __cdecl FUN_00e0c8e0(void* stream, void* agg, int a, float f)
 {
     ext_show(stream, ((AggObj*)agg)->unk08, a, f);
 }
@@ -1703,7 +1702,7 @@ struct FUN_00e0cc90_cls
 };
 
 // Searches m_pEntries for a case-insensitive key match and returns its value, or m_iFallback if not found.
-// @f3 0x00a8c8b0 (community match, verified in this file)
+// @f3 0x00a8c8b0
 // pdb: hkMonitorStreamColorTable::findColor | hkMonitorStreamAnalyzer.obj | fnv360_0822_retail, objrun_sim, low, conflict (skyrim: hkxEnum::getValueOfName)
 // pdb params: color
 int FUN_00e0cc90_cls::FUN_00e0cc90(int key)
@@ -1812,7 +1811,7 @@ struct PrintConfig
 };
 
 // Recursively prints a PrintNode and its children to a PrintStream, formatting values, counts, and averages with configurable spacing.
-// @f3 0x00a8c9e0 (community match, verified in this file)
+// @f3 0x00a8c9e0
 // 0x00a8c9e0: monitor stream analyzer, prints one node of the combined per-thread
 // summary (indent, tree marker, name with the summed call count, one timing column
 // per thread and per SPU, then the two averages) and recurses into the children.
@@ -2069,7 +2068,7 @@ static __forceinline float getOffset(const AnimationTimingInfo& i)
     return i.m_startTimeOffset;
 }
 // Fills startTimes with per-frame minimum node values, computes maxFrameTime, applies a start offset, and adjusts maxFrameTime for single-frame cases.
-// @f3 0x00a8d760 (community match, verified in this file)
+// @f3 0x00a8d760
 extern double DAT_00e887b8; extern float DAT_00e887b0;
 void __cdecl FUN_00901e90(void* array, int capacity, int elementSize);
 extern float DAT_010660c0;
@@ -2169,7 +2168,7 @@ struct PixelSource
     int m_14;
 };
 // Calls FUN_00e0e0c0, passes its output buffer and q to WriteTgaImage, then calls FUN_00c856c0 with the allocator and buffer.
-// @f3 0x00a8dea0 (community match, verified in this file)
+// @f3 0x00a8dea0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 void __cdecl FUN_00a8db20(int a1, PixelSource* a2, int a3, void** out1, int* out2, int a6);
@@ -2286,7 +2285,7 @@ void __cdecl FUN_00e0f880(FUN_00e0d000*, ReportMap*);
 // @fnv 0x00e0fc50
 volatile FUN_00e0d000* reportRoot;
 void* volatile reportStream;
-volatile float reportThreshold;
+float reportThreshold;
 
 namespace fnv_00e0d000 {
 struct AudioAllocator
@@ -2306,7 +2305,6 @@ struct AudioHolder
     AudioAllocator* m_pAllocator;
 };
 
-extern "C" void _ReadWriteBarrier(void);
 AudioHolder* __cdecl FUN_00c85750() throw();
 void __cdecl ResizeAudioStream(int aiHeap, void* apList, int aiGrow);
 
@@ -2373,7 +2371,6 @@ FUN_00e0d000_cls* FUN_00e0d000_cls::FUN_00e0d000(OwnerNode* apOwner, int aiA, in
             ResizeAudioStream(holder->m_i10, list, 4);
         }
         void** slot = list->m_ppItems + list->m_iArrayLength;
-        _ReadWriteBarrier();
         *slot = this;
         list->m_iArrayLength++;
     }
@@ -2586,7 +2583,7 @@ static __forceinline void S00e0e4e0_push(S00e0e4e0_PArr* out, void* v)
 
 void __cdecl FUN_00e0cec0(float value, float step, int axis, S00e0e4e0_Node* node, int n, S00e0e4e0_PArr* out);
 
-static __declspec(noinline) int FUN_00e0da00(int row, int col, const S00e0e4e0_NodeArr& nodes, int height, float range,
+static int FUN_00e0da00(int row, int col, const S00e0e4e0_NodeArr& nodes, int height, float range,
                                              float value, S00e0e4e0_Info* info)
 {
     float step = range / height;
@@ -2786,7 +2783,7 @@ struct S00e0ee00_Analyzer : public S_e0ce00
     S00e0ee00_Root* __cdecl FUN_00e0ee00(int aIndex, S_e0ce00_Bool aFlag);
 };
 // Allocates a root, sizes its children array to the selected array's size, and fills each slot with FUN_00e0e630's result.
-// @f3 0x00a8e6b0 (community match, verified in this file)
+// @f3 0x00a8e6b0
 namespace f3m_00a8e6b0 {
 extern void* (__stdcall* DAT_00d9b080)(unsigned long index);
 extern unsigned long DAT_010f3170;
@@ -2990,7 +2987,7 @@ template <class T> struct FrameTickArray : FrameTickArrayBase<T>
 };
 
 // Appends nulls while the first node time is ahead, then appends lookup results at successive steps before the computed end bound.
-// @f3 0x00a8cee0 (community match, verified in this file)
+// @f3 0x00a8cee0
 // Fills the output array with one node per time step: nulls until the first child starts, then the node found at each step.
 void __cdecl FUN_00901f10(void* array, int elemSize);
 template <class T> struct FrameNodeArray

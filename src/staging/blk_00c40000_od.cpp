@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00c40000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c40000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -42,7 +41,7 @@ struct FUN_00c44cb0_class {
     void __thiscall CallStoredCallback(void*, void*);
 };
 
-// @f3 0x0063d470 (community match, verified in this file)
+// @f3 0x0063d470
 int __cdecl FUN_00beb8c0(void* a, int b);
 void FUN_00c44cb0_class::CallStoredCallback(void* a, void* b)
 {
@@ -1658,7 +1657,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long 
 struct RefObj {
     int unk00;
     int unk04;
-    volatile long m_iObjectReferenceCount;
+    long m_iObjectReferenceCount;
 };
 
 struct RefPtr {

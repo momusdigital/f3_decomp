@@ -17,7 +17,7 @@ void __stdcall FUN_008e3050(int n)
 
 
 // pdb: bhkCachingShapePhantom::QCinfoSize | bhkCharacterController.obj | fnv360_0721_beta, objrun, medium
-__declspec(noinline) int FUN_008e8b00()
+int FUN_008e8b00()
 {
     return 96;
 }
@@ -71,7 +71,7 @@ R_008e91a0* __fastcall FUN_0091dd50(void*);
 
 struct P_008e91a0 { char pad[8]; void* m8; };
 // pdb: bhkCharacterController::UpdateState | bhkCharacterController.obj | fnv360_0822_debug, objrun_open, low
-__declspec(noinline) void __fastcall FUN_008e91a0(P_008e91a0* p)
+void __fastcall FUN_008e91a0(P_008e91a0* p)
 {
     if (p)
     {

@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 // Placeholder declarations
 extern int DAT_010f1008;
@@ -443,7 +442,7 @@ class NiUnsharedGeometryGroupE94
 };
 
 // Creates a D3D vertex buffer sized for the stream and returns a new NiVBChipE94 wrapping it with the given size and owning stream.
-// @f3 0x0089a4e0 (community match, verified in this file)
+// @f3 0x0089a4e0
 NiVBChipE94* NiUnsharedGeometryGroupE94::FUN_00e94e30(NiBuffDataE94* pkBuffData, unsigned int uiStream)
 {
     unsigned int uiVertexCount = pkBuffData->m_uiVertexCount;

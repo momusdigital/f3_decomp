@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/util/hkpworldagentutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldagentutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/util/hkpworldagentutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldagentutil.cpp)
 
 struct S_00cc10b0_World
 {
@@ -179,7 +178,7 @@ struct S_00cc10b0_Agent
 
 S_00cc10b0_Island* __cdecl PickIslandByValue(S_00cc10b0_Agent* agent, S_00cc10b0_Island* a, S_00cc10b0_Island* b);
 
-// @f3 0x00944730 (community match, verified in this file)
+// @f3 0x00944730
 struct S_00cc10b0_EntityF3
 {
     int unk000;
@@ -402,7 +401,7 @@ struct Owner
 };
 void __cdecl hkpWorldAgentUtil_removeAgent(Owner* owner);
 // Calls Invoke on the interface object reached through root's displacement-indexed entry, then calls hkpWorldAgentUtil_removeAgent.
-// @f3 0x009447d0 (community match, verified in this file)
+// @f3 0x009447d0
 void __cdecl FUN_00944730(Owner* owner);
 
 // pdb: hkpWorldAgentUtil::removeAgentAndItsToiEvents | hkpWorldAgentUtil.obj | fnv360_0822_retail, caller, medium
@@ -470,7 +469,7 @@ struct DispatchContext
     void* table;
 };
 typedef void(__cdecl* EventHandler)(void*, void*, void*, void*, void*, void*, void*);
-// @f3 0x00944510 (community match, verified in this file)
+// @f3 0x00944510
 struct EventSourceView
 {
     int unk00;
@@ -562,7 +561,7 @@ struct ItemOwner
     int m_iArrayLength;
 };
 
-// @f3 0x007a6d70 (community match, verified in this file)
+// @f3 0x007a6d70
 struct ItemOwner;
 struct Call7a6d70 { void CombatGroup_SetMemberGroupStrategyAssignment(void* item, int n); };
 struct Ent7a6d70 { int key; void* item; };

@@ -1,7 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/visualize/process/hkinspectprocess_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /Gy (unit src/havok/common/visualize/process/hkinspectprocess.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/visualize/process/hkinspectprocess_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 void __stdcall GetPunctuationChars(char** pOut, int* pLen);
 struct hkInspectProcess;
@@ -334,7 +332,7 @@ struct Shape_ddba
     void FUN_00ddba20(int unused);
 };
 
-// @f3 0x00a637e0 (community match, verified in this file)
+// @f3 0x00a637e0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 

@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00a00000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a00000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00a04480 (community match, verified in this file)
+// @f3 0x00a04480
 // 0x00a04480: hkpTransformCollapseUtil::collapseTransformShape(const hkpShape* transformShape, const Options& options,
 // _SharedShapeData& sharedShapeData, Results& resultsOut) of Havok 5.5.0 (hkpUtilities, compiled with
 // /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -1590,7 +1589,7 @@ const hkpShape* hkpTransformCollapseUtil::FUN_00a04480 (const hkpShape* transfor
 
 }  // namespace f3m_00a04480
 
-// @f3 0x00a0e5d0 (community match, verified in this file)
+// @f3 0x00a0e5d0
 namespace f3m_00a0e5d0 {
 // 0x00a0e5d0: hkSolver_solvePoweredChain(const hkpSolverInfo& solverInfo, const hkSolver::SolverStepTemp& temp,
 // hkpVelocityAccumulator* accums, hkpJacobianPoweredChainSchema* chain, hkpSolverElemTemp* sr) of Havok 5.5.0
@@ -2678,7 +2677,7 @@ void __cdecl FUN_00a0e5d0( const hkpSolverInfo& solverInfo, const hkSolver::Solv
 }  // namespace f3m_00a0e5d0
 }   // namespace f3m_00a0e5d0
 
-// @f3 0x00a0d700 (community match, verified in this file)
+// @f3 0x00a0d700
 // 0x00a0d700: hkSolveIntegrateVelocitiesByTheSteps(const hkpSolverInfo& info, int currentSolverStep,
 // hkpVelocityAccumulator* accumulators, hkpVelocityAccumulator* accumulatorsEnd, hkBool& outSolveFinished) of Havok
 // 5.5.0 (hkpConstraintSolver, hkpSolver.cpp, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-). Integrates the velocity
@@ -4142,7 +4141,7 @@ void __cdecl FUN_00a0c070(const SolverInfo& info, const SolverStepTemp& temp, Ve
 }
 }   // namespace f3m_00a0c070
 
-// @f3 0x00a0f4d0 (community match, verified in this file)
+// @f3 0x00a0f4d0
 namespace f3m_00a0f4d0 {
 // 0x00a0f4d0: hkSolveStepJacobians(const hkpSolverInfo& info, const hkpJacobianSchema* schemas, hkpVelocityAccumulator*
 // accumulators, hkpSolverElemTemp* tmp) of Havok 5.5.0 (hkpConstraintSolver, hkpSolver.cpp, the game's build: /MT /Ox
@@ -6748,9 +6747,9 @@ void __cdecl FUN_00a0f4d0( const hkpSolverInfo& info, const hkpJacobianSchema* s
 }  // namespace f3m_00a0f4d0
 }   // namespace f3m_00a0f4d0
 
-// @f3 0x00a1b9f0 (community match, verified in this file)
+// @f3 0x00a1b9f0
 // 0x00a1b9f0 hkSolveConstraintsByTheSteps. Build /MT /O2 /GS- /EHsc /Gy (the listed /Od cannot produce this code).
-// Body = chk_243ee08030c042049083 (another contributor, credited; itself built on earlier shared drafts) plus three
+// Body: another contributor's draft (credited; itself built on earlier shared drafts) plus three
 // changes that only move symbols in the optimiser's tables and emit no code of their own:
 //  - solve3dFriction: impSquared gets its first (dead) assignment before imp1 (fixes imp1 *= factor, +0x1f59);
 //  - solvePairContact2: imp0, imp1, imp01, imp10 get their first (dead) assignment before jac1;

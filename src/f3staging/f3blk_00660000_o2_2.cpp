@@ -1,13 +1,12 @@
 #include <stdio.h>
 #include <string.h>
 #include <string.h>
-// src/f3staging/f3blk_00660000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00660000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0067c070 (community match, verified in this file)
+// @f3 0x0067c070
 extern char str_00e03f9c[], str_00e04758[];
 namespace f3m_0067c070 {
 int __cdecl FUN_00bea9e0(const char*);
@@ -134,7 +133,7 @@ Task1939Tile* Task1939List::FUN_0067c070(unsigned int action)
 }
 }   // namespace f3m_0067c070
 
-// @f3 0x00660dc0 (community match, verified in this file)
+// @f3 0x00660dc0
 extern int DAT_00e03f9c;
 extern int DAT_00e04758;
 namespace f3m_00660dc0 {
@@ -249,7 +248,7 @@ Obj* FUN_00660dc0_cls::FUN_00660dc0(int code)
 
 }   // namespace f3m_00660dc0
 
-// @f3 0x00674aa0 (community match, verified in this file)
+// @f3 0x00674aa0
 namespace f3m_00674aa0 {
 
 

@@ -1,9 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/actions/spring/hkpspringaction_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/utilities/actions/spring/hkpspringaction.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/utilities/actions/spring/hkpspringaction_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/actions/spring/hkpspringaction.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/spring/hkpspringaction.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/actions/spring/hkpspringaction.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/spring/hkpspringaction.cpp)
 #include "havok/hkpSpringAction.h"
 extern int g_unk01269168;
 int* __cdecl FUN_00cf4ef0();
@@ -298,7 +296,7 @@ static __m128 broadcast(float v)
 {
     return _mm_load_ps1(&v);
 }
-// @f3 0x009da0c0 (community match, verified in this file)
+// @f3 0x009da0c0
 #include <math.h>
 
 extern const float DAT_00db7df0;

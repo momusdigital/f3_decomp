@@ -1,8 +1,7 @@
 // fallout_shared/globalfunc_o2_variant.cpp: Holder, SearchObject, ObjectCandidate, BeamPassShader and more (23 functions)
 #include "f3_common.h"
 #include <windows.h>
-// src/fallout_shared/globalfunc_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/globalfunc.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/globalfunc_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "globalfunc_decls.h"
 LANGUAGE GetConfiguredLanguage();
@@ -28,7 +27,7 @@ struct OutBa
     char _0[0xc];
     InBa* fC;
 };
-// @f3 0x00b284e0 (community match, verified in this file)
+// @f3 0x00b284e0
 // pdb: ParticleShader::SetupGeometryTextures | ParticleShader.obj | fnv360_0822_retail, objrun, medium
 // pdb params: apState
 void __stdcall FUN_00ba6240(OutBa* a1)
@@ -231,7 +230,7 @@ bool FUN_00c75460_S::bhkRagdollController_InitGrabIK()
 
 void __cdecl FUN_00b97e80(int, int);
 
-// @f3 0x00b28080 (community match, verified in this file)
+// @f3 0x00b28080
 // pdb: ParticleShader::SetupGeometryRenderStates | ParticleShader.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: apState, abFirstPass
 void __stdcall FUN_00ba5de0(OutBa* a1, int unused)
@@ -292,7 +291,7 @@ struct S_00c85ef0_Ret
     S_00c85ef0_Ret(__int64 x) : v(x)
     {}
 };
-// @f3 0x00477960 (community match, verified in this file)
+// @f3 0x00477960
 struct Lookup387 {
     S_00c85ef0_Pair FUN_00477900(int key);
 };
@@ -538,7 +537,7 @@ struct Wrapper86b80
     void FUN_00c86b80(StringArray* arr);
 };
 
-// @f3 0x0094dd00 (community match, verified in this file)
+// @f3 0x0094dd00
 extern "C" int __cdecl FUN_00403230(char*, unsigned, const char*, ...);
 struct ExactWrapper86b80 : Wrapper86b80 { void FUN_00911090(StringArray*); };
 extern char* DAT_01169208;
@@ -603,7 +602,7 @@ struct FUN_00c86d20_Class
     InnerData* inner;
     void __thiscall FUN_00c86d20(OutputData* dest);
 };
-// @f3 0x008f8cf0 (community match, verified in this file)
+// @f3 0x008f8cf0
 struct Base532 {void FUN_008f8840(OutputData*);};
 __forceinline float X532(FUN_00c86d20_Class* owner){return owner && owner->inner?owner->inner->x40:0.0f;}
 __forceinline float Y532(FUN_00c86d20_Class* owner){return owner && owner->inner?owner->inner->y44:0.0f;}
@@ -936,7 +935,7 @@ int __cdecl GetTableValue(int);
 void __cdecl DevCallbackMode(int, int);
 void __cdecl AddToTwoCounters(int, int, int);
 
-// @f3 0x00b28100 (community match, verified in this file)
+// @f3 0x00b28100
 // pdb: ParticleShader::SetupGeometryAlphaBlending | ParticleShader.obj | fnv360_0822_retail, objrun, low, conflict (bridge: BSShaderNoLighting::SetupGeometryAlphaBlending)
 // pdb params: apState
 void __stdcall FUN_00ba5e60(OutBa* a1)
@@ -1531,7 +1530,7 @@ inline int isSource(Source* p)
         return false;
     return p->unk1c == 17;
 }
-// @f3 0x00b28180 (community match, verified in this file)
+// @f3 0x00b28180
 struct Transform_b28180
 {
     float unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c, unk20;
@@ -1724,7 +1723,7 @@ class RefObjC86D : public TESObjectDoorController
     }
 };
 
-// @f3 0x008f8dd0 (community match, verified in this file)
+// @f3 0x008f8dd0
 // pdb: bhkMouseSpringAction::CreateObject | bhkMouseSpringAction.obj | fnv360_0721_beta, objrun, medium
 RefObjC86D* __cdecl FUN_00c86de0()
 {
@@ -1770,7 +1769,7 @@ class FUN_00c87010_cls : public FUN_00c86800_Class
     AllocatedNode* FUN_00c87010(FUN_00c86800_Table* p);
 };
 
-// @f3 0x008f8e70 (community match, verified in this file)
+// @f3 0x008f8e70
 void* operator new(unsigned int);
 void operator delete(void*);
 void* __cdecl FUN_0089eb90(unsigned int);
@@ -1930,7 +1929,7 @@ struct bhkUnaryActionS
     bhkWorldRefS* m_pWorld;
     void FUN_00c86940(hkpActionS* action);
 };
-// @f3 0x008f8a00 (community match, verified in this file)
+// @f3 0x008f8a00
 struct F3ActionView
 {
     int unk00, unk04, unk08, unk0c, unk10, unk14, unk18, unk1c;
@@ -2378,7 +2377,7 @@ struct RefPtr6b3c0
         if (m_p)
             m_p->IncRefCount();
     }
-    __declspec(noinline) RefPtr6b3c0& operator=(const RefPtr6b3c0& other)
+    RefPtr6b3c0& operator=(const RefPtr6b3c0& other)
     {
         if (m_p != other.m_p)
         {
@@ -2484,7 +2483,7 @@ class FUN_00c86e80_t
     virtual Block86* GetBlock(int* piSize);
     void FUN_00c86e80(NiStream86* pkStream);
 };
-// @f3 0x008f8f30 (community match, verified in this file)
+// @f3 0x008f8f30
 struct FUN_008f88e0_t
 {
     void FUN_008f88e0(NiStream86* pkStream);
@@ -2696,7 +2695,7 @@ class FUN_00c86f10_cls
     void FUN_00c86f10(FUN_00c86f10_arg* a1);
 };
 
-// @f3 0x008f8fd0 (community match, verified in this file)
+// @f3 0x008f8fd0
 // pdb: bhkMouseSpringAction::CreateClone | bhkMouseSpringAction.obj | fnv360_0721_beta, objrun, low, conflict (bridge: bhkMouseSpringAction::SaveBinary)
 // pdb params: arCloneData
 void FUN_00c86f10_cls::FUN_00c86f10(FUN_00c86f10_arg* a1)

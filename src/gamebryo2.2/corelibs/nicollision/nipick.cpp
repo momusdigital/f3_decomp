@@ -265,7 +265,7 @@ struct NiStreamUnreg
 {
     static void UnregisterObjectLoader(const char*);
 };
-// @f3 0x007fbe40 (community match, verified in this file)
+// @f3 0x007fbe40
 // 0x007fbe40: shutdown of the collision-data stream callbacks: unregisters the loader once, clears the
 // callback pointers and frees the four callback tables.
 // pdb: NiCollisionSDM::Shutdown | NiCollisionSDM.obj | fnv360_0822_retail, caller_sim, medium
@@ -456,7 +456,7 @@ ImageSpaceTextureE993* TexturePoolE993::GetTexture(int iParam)
     return pkTexture;
 }
 
-// @f3 0x007fbee0 (community match, verified in this file)
+// @f3 0x007fbee0
 extern int DAT_0108ebe8;
 namespace f3m_007fbee0 {
 // 0x007fbee0: 44 bytes, __thiscall (this in ecx), returns this.

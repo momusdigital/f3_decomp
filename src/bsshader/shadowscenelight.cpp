@@ -144,7 +144,7 @@ ShadowSceneLight::ShadowSceneLight()
     m_spLightRenderedTexture = (BSRenderedTexture*)0;
     ShadowMatrixIdentity(m_kShadowMatrix1);
     double spotlightDefault = runtimeFloatSettingDefault100;
-    *reinterpret_cast<volatile bool*>(&m_bLightFlag1) = false;
+    *reinterpret_cast<bool*>(&m_bLightFlag1) = false;
     *reinterpret_cast<volatile float*>(&m_fSpotlightParameter) = spotlightDefault;
     m_bLightFlag3 = false;
     m_bLightFlag4 = false;
@@ -173,7 +173,7 @@ static __forceinline int IsShaderProp_00b9e770(char* prop)
 }
 
 // Walks the list at self+0x138, clears field +0x38 of each item's shader property, then nulls the list head.
-// @f3 0x00b20af0 (community match, verified in this file)
+// @f3 0x00b20af0
 static __forceinline int IsShaderPropRange_b20af0(char* prop)
 {
     unsigned int t = *(unsigned int*)(prop + 0x1c);
@@ -1257,7 +1257,7 @@ struct RemovalList
     BoundListItem* m_pkHead;
     BoundListItem* m_pkTail;
     unsigned int m_uiCount;
-    __declspec(noinline) NiPointer<NiRefObject> PopBack();
+    NiPointer<NiRefObject> PopBack();
     void ReleaseRefCountedNode(BoundListItem* item);
 };
 struct ActiveList
@@ -1265,7 +1265,7 @@ struct ActiveList
     BoundListItem* head;
     BoundListItem* tail;
     BoundAllocator allocator;
-    __declspec(noinline) void FUN_00a5a310(const NiPointer<NiRefObject>& item);
+    void FUN_00a5a310(const NiPointer<NiRefObject>& item);
 };
 void ActiveList::FUN_00a5a310(const NiPointer<NiRefObject>& item)
 {
@@ -1337,7 +1337,7 @@ class MultiBoundLists
     NiRefObject* ActivatePending();
 };
 // If pending is nonempty, pops its last item, appends it to active, and returns the popped value.
-// @f3 0x00af07e0 (community match, verified in this file)
+// @f3 0x00af07e0
 class RestartMultiBoundLayout
 {
   public:
@@ -1626,7 +1626,6 @@ RefPtr_b9fcc0 RemovalList::FUN_00b9efa0(void*& position)
 }
 }  // namespace fnv_00b9efa0
 
-extern "C" void _ReadWriteBarrier(void);
 #include <string.h>
 namespace fnv_00b9dfc0 {
 // Views extend the pack's intentionally abbreviated object declarations.
@@ -1689,7 +1688,6 @@ struct ShadowObject : NiAVObject
     }
     float OrderedScale() const
     {
-        _ReadWriteBarrier();
         return world.scale;
     }
     ShadowExtraData* FUN_00a5bdd0(const void*);
@@ -1960,7 +1958,7 @@ struct ShadowSceneLight_b9f480
 };
 
 // For qualifying shader properties, searches the geometry list; a match may move before pIter, otherwise the geometry is processed and passed to a list helper.
-// @f3 0x00b21960 (community match, verified in this file)
+// @f3 0x00b21960
 struct RTTI504 {const char* name;const RTTI504* parent;};
 extern const RTTI504 DAT_0117a620;
 struct Shader504 {virtual void slot00();virtual void slot04();virtual const RTTI504* Type();};
@@ -3331,7 +3329,7 @@ struct ShadowUpdate_b9e : ShadowSceneLight
     void FUN_00b9e970(CameraCullView_b9e*);
 };
 // Culls the shadow light against the camera frustum, computes distance-based fade factors, and marks lighting shaders dirty when state changes.
-// @f3 0x00b20b40 (community match, verified in this file)
+// @f3 0x00b20b40
 namespace task1896 {
 struct LightView {
     void* vtable;

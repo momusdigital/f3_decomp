@@ -391,7 +391,7 @@ struct Flt
     int v;
     operator unsigned int() const;
 };
-// @f3 0x0043ec40 (community match, verified in this file)
+// @f3 0x0043ec40
 namespace f3m_0043ec40 {
 
 struct Sub168

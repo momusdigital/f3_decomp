@@ -1,7 +1,7 @@
 // Overflow unit of the 0x00940000 window (17 Nov 2026): 0x00943200 and 0x00943250 pass an argument in a register only
 // in a translation unit with no 16-byte-aligned locals, which f3blk_00940000_o2.cpp and _od.cpp both have.
 
-// @f3 0x00943250 (community match, verified in this file)
+// @f3 0x00943250
 namespace f3m_00943250 {
 namespace compat55 {
 
@@ -69,7 +69,7 @@ struct MemberAccessor
 int strCmp(const char* a, const char* b) throw();
 char* strDup(const char* s) throw();
 
-static __declspec(noinline) void updateNamedVariantClassName(Variant& v, const ClassRename* renames, UpdateTracker& tracker) throw()
+static void updateNamedVariantClassName(Variant& v, const ClassRename* renames, UpdateTracker& tracker) throw()
 {
     MemberAccessor className(v, "className");
     char*& name = className.asCstring();
@@ -86,7 +86,7 @@ static __declspec(noinline) void updateNamedVariantClassName(Variant& v, const C
     }
 }
 
-static __declspec(noinline) void updateAllNamedVariantsClassName(MemberAccessor::SimpleArray& namedVariantArray, const ClassInfo& namedVariantClass, const ClassRename* renames, UpdateTracker& tracker) throw()
+static void updateAllNamedVariantsClassName(MemberAccessor::SimpleArray& namedVariantArray, const ClassInfo& namedVariantClass, const ClassRename* renames, UpdateTracker& tracker) throw()
 {
     for (int i = 0; i < namedVariantArray.size; ++i)
     {
@@ -124,9 +124,9 @@ void FUN_00943250(compat55::Array<compat55::Variant>& objectsInOut, const compat
 }
 }   // namespace f3m_00943250
 
-// @f3 0x00943200 (community match, verified in this file)
+// @f3 0x00943200
 namespace f3m_00943200 {
-// Shared reconstruction from checkpoint chk_04b1585bb8c547fc9386; independently rechecked in the repaired unit.
+// Builds on a shared draft by another contributor.
 namespace ns_00943200 {
 struct Klass { int FUN_009b0760(); };
 struct Variant { void* object; Klass* klass; };
@@ -148,7 +148,7 @@ struct VariantArray { char* data; int size; };
 int __cdecl hkString_strCmp(const char* a, const char* b);
 char* __cdecl FUN_00923640(const char* name);
 
-static __declspec(noinline) void FUN_00943180(Variant* variant, NameEntry* table, Tracker* tracker)
+static void FUN_00943180(Variant* variant, NameEntry* table, Tracker* tracker)
 {
     MemberAccessor accessor(variant, "className");
     char** name = accessor.FUN_0093d680(0);
@@ -176,7 +176,7 @@ static __declspec(noinline) void FUN_00943180(Variant* variant, NameEntry* table
 
 // pdb: hkStatisticsCollector::addObjectMemory | hkStatisticsCollector.obj | fnv360_0822_debug, caller_sim, low
 // pdb params: cls, obj, flags
-static __declspec(noinline) void FUN_00943200(VariantArray* array, Tracker* tracker, Klass* klass, NameEntry* table)
+static void FUN_00943200(VariantArray* array, Tracker* tracker, Klass* klass, NameEntry* table)
 {
     Variant variant;
     for (int i = 0; i < array->size; ++i)
@@ -192,7 +192,7 @@ void caller_of_FUN_00943200() { FUN_00943200(g_array, g_tracker, g_klass, g_tabl
 }
 }   // namespace f3m_00943200
 
-// @f3 0x00940060 (community match, verified in this file)
+// @f3 0x00940060
 namespace f3m_00940060 {
 // FUN_00940060 = Havok 5.5.0 hkVersionUtil::updateSingleVersion (hkSerialize.lib, hkVersionUtil.obj;
 // Source\Common\Serialize\Version\hkVersionUtil.cpp lines 740-894), with the file-static copyObjects it calls

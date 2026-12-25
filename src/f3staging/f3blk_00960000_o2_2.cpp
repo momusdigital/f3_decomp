@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00960000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00960000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0097a770 (community match, verified in this file)
+// @f3 0x0097a770
 extern const char DAT_00e7d118[],DAT_00e7d104[],DAT_00e7d0e8[],DAT_00e7d0d0[];
 extern const char DAT_00e7d0b8[],DAT_00e7d0a4[],DAT_00e7d088[],DAT_00e7d074[];
 extern const char DAT_00e7d060[],DAT_00e7d048[],DAT_00e7d030[],DAT_00e0398c[];
@@ -30,7 +29,7 @@ const char* __cdecl bhkConstraintManager_GetTypeName(unsigned int kind) {
 }
 }   // namespace f3m_0097a770
 
-// @f3 0x00978100 (community match, verified in this file)
+// @f3 0x00978100
 #include <intrin.h>
 extern double FUN_00db38b0;
 namespace f3m_00978100 {
@@ -94,7 +93,7 @@ void FUN_00978100(float* a, S* s)
 }
 }   // namespace f3m_00978100
 
-// @f3 0x0097e3f0 (community match, verified in this file)
+// @f3 0x0097e3f0
 namespace f3m_0097e3f0 {
 struct Vector97e3 {
     __declspec(align(16)) float x; float y, z, w;
@@ -104,7 +103,7 @@ struct Vector97e3 {
     float LengthSqr() const { return x * x + y * y + z * z + w * w; }
 };
 
-static __declspec(noinline) float FUN_0097e3f0(const Vector97e3* a, const Vector97e3* b)
+static float FUN_0097e3f0(const Vector97e3* a, const Vector97e3* b)
 {
     Vector97e3 delta = *a - *b;
     return delta.LengthSqr();
@@ -112,11 +111,11 @@ static __declspec(noinline) float FUN_0097e3f0(const Vector97e3* a, const Vector
 
 volatile Vector97e3* g_a97e3;
 volatile Vector97e3* g_b97e3;
-volatile float g_out97e3;
+float g_out97e3;
 void caller_of_FUN_0097e3f0() { g_out97e3 = FUN_0097e3f0((const Vector97e3*)g_a97e3, (const Vector97e3*)g_b97e3); }
 }   // namespace f3m_0097e3f0
 
-// @f3 0x0096cd80 (community match, verified in this file)
+// @f3 0x0096cd80
 namespace f3m_0096cd80 {
 // 0x0096cd80: hkMatrix3_setMulMat3Mat3(hkMatrix3* THIS, const hkMatrix3& aTb, const hkMatrix3& bTc) of Havok 5.5.0
 // (hkBase, the C function behind hkMatrix3::setMul, compiled with /MT /Ox /Ob1 /Oi /Ot /GF /GS-).
@@ -210,7 +209,7 @@ void __cdecl FUN_0096cd80(hkMatrix3* THIS, const hkMatrix3& aTb, const hkMatrix3
 }  // namespace f3m_0096cd80
 }   // namespace f3m_0096cd80
 
-// @f3 0x0097b1f0 (community match, verified in this file)
+// @f3 0x0097b1f0
 namespace f3m_0097b1f0 {
 namespace f3m_0097b1f0 {
 

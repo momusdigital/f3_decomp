@@ -7,7 +7,6 @@ bool NiShader::Initialize()
     return m_bShaderEnabled = true;
 }
 
-#pragma optimize("", off)
 // @fnv 0x0066b0d0
 NiPointer<NiAVObject>& NiPointer<NiAVObject>::operator=(NiAVObject* object)
 {
@@ -21,7 +20,6 @@ NiPointer<NiAVObject>& NiPointer<NiAVObject>::operator=(NiAVObject* object)
     }
     return *this;
 }
-#pragma optimize("", on)
 
 extern int DAT_0109f584;
 extern int DAT_0101dce4;

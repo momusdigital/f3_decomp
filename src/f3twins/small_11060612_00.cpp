@@ -74,7 +74,7 @@ void C_008da740::FUN_008da740(D_008da740* d)
 
 // pdb: BSShaderAccumulator::IsShadowPass | BSShaderAccumulator.obj | fnv360_0822_retail, caller, medium
 // pdb params: auiPassEnum
-__declspec(noinline) bool __cdecl FUN_00ae6910(unsigned a)
+bool __cdecl FUN_00ae6910(unsigned a)
 {
     if ((a >= 0x1c4u && a <= 0x1c7u) || (a >= 0x231u && a <= 0x234u) || (a >= 0x284u && a <= 0x287u))
         return true;
@@ -787,206 +787,206 @@ void FUN_00ad2440();
 
 // pdb: MissileProjectile::InitLoadGame | MissileProjectile.obj | fnv360_0822_retail, vtable, medium
 // pdb params: apLoadGameBuffer
-__declspec(noinline) void FUN_007c11e0()
+void FUN_007c11e0()
 {
     FUN_007c9630();
 }
 
 // pdb: NiLines::SaveBinary | NiLines.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: kStream
-__declspec(noinline) void FUN_0083f800()
+void FUN_0083f800()
 {
     FUN_0084b970();
 }
 
 // pdb: BSResizableTriShape::IsEqual | BSResizableTriShape.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkObject
-__declspec(noinline) void FUN_0085bf60()
+void FUN_0085bf60()
 {
     FUN_00863120();
 }
 
 // pdb: NiXenonFragmentShader::PreProcessPipeline | NiXenonFragmentShader.obj | fnv360_0721_beta, objrun_open, low, conflict (bridge: NiXenonFragmentShader::SetupRenderingPass)
 // pdb params: pkGeometry, pkSkin, pkRendererData, pkState, pkEffects, kWorld, kWorldBound
-__declspec(noinline) void FUN_00886230()
+void FUN_00886230()
 {
     FUN_0088d3a0();
 }
 
-__declspec(noinline) void FUN_008862c0()
+void FUN_008862c0()
 {
     FUN_0088dfc0();
 }
 
 // pdb: NiXenonFragmentShader::PrepareGeometryForRendering | NiXenonFragmentShader.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: pkGeometry, pkPartition, pkRendererData, pkState
-__declspec(noinline) void FUN_008862d0()
+void FUN_008862d0()
 {
     FUN_0088e0e0();
 }
 
 // pdb: NiXenonFragmentShader::FirstPass | NiXenonFragmentShader.obj | fnv360_0822_retail, objrun_sim, low
-__declspec(noinline) void FUN_008862e0()
+void FUN_008862e0()
 {
     FUN_0085a270();
 }
 
 // pdb: NiXenonFragmentShader::DestroyRendererData | NiXenonFragmentShader.obj | fnv360_0822_retail, objrun_sim, low, conflict (bridge: NiXenonFragmentShader::PrepareGeometryForRendering)
-__declspec(noinline) void FUN_00886300()
+void FUN_00886300()
 {
     FUN_0088d370();
 }
 
 // pdb: NiXenonFragmentShader::SetupRenderingPass | NiXenonFragmentShader.obj | fnv360_0822_retail, objrun_prop, low, conflict (bridge: NiXenonFragmentShader::FirstPass)
 // pdb params: pkGeometry, pkSkin, pkRendererData, pkState, pkEffects, kWorld, kWorldBound
-__declspec(noinline) void FUN_00886310()
+void FUN_00886310()
 {
     FUN_0088d380();
 }
 
 // pdb: NiXenonFragmentShader::RecreateRendererData | NiXenonFragmentShader.obj | fnv360_0721_beta, objrun_sim, low, conflict (bridge: NiXenonFragmentShader::NextPass)
-__declspec(noinline) void FUN_00886320()
+void FUN_00886320()
 {
     FUN_0088e260();
 }
 
 // pdb: NiD3DHLSLVertexShader::RecreateRendererData | NiD3DHLSLVertexShader.obj | fnv360_0721_beta, objopen_prop, low
-__declspec(noinline) void FUN_00898b60()
+void FUN_00898b60()
 {
     FUN_0089de80();
 }
 
 // pdb: NiD3DHLSLPixelShader::RecreateRendererData | NiD3DHLSLPixelShader.obj | fnv360_0721_beta, objopen_prop, low, conflict (bridge: NiD3DHLSLVertexShader::RecreateRendererData)
-__declspec(noinline) void FUN_00899140()
+void FUN_00899140()
 {
     FUN_0089dff0();
 }
 
 // pdb: NiRollController::LoadBinary | NiRollController.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
-__declspec(noinline) void NiRollController_LoadBinary()
+void NiRollController_LoadBinary()
 {
     FUN_008d1520();
 }
 
 // pdb: NiRollController::LinkObject | NiRollController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: stream
-__declspec(noinline) void FUN_008c2530()
+void FUN_008c2530()
 {
     FUN_008d1620();
 }
 
 // pdb: NiRollController::RegisterStreamables | NiRollController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: stream
-__declspec(noinline) void FUN_008c2540()
+void FUN_008c2540()
 {
     FUN_008d1680();
 }
 
 // pdb: NiRollController::SaveBinary | NiRollController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: stream
-__declspec(noinline) void FUN_008c2550()
+void FUN_008c2550()
 {
     FUN_008d16b0();
 }
 
 // pdb: NiRollController::IsEqual | NiRollController.obj | fnv360_0822_retail, objrun_open, low
 // pdb params: pObject
-__declspec(noinline) void FUN_008c2560()
+void FUN_008c2560()
 {
     FUN_008d16d0();
 }
 
 // pdb: NiColorExtraDataController::RegisterStreamables | NiColorExtraDataController.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-__declspec(noinline) void FUN_008c8f20()
+void FUN_008c8f20()
 {
     FUN_008d0d80();
 }
 
 // pdb: NiBoolTimelineInterpolator::RegisterStreamables | NiBoolTimelineInterpolator.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: NiBoolTimelineInterpolator::LoadBinary)
 // pdb params: kStream
-__declspec(noinline) void FUN_008ccbf0()
+void FUN_008ccbf0()
 {
     FUN_008cd460();
 }
 
 // pdb: NiBoolTimelineInterpolator::RegisterStreamables | NiBoolTimelineInterpolator.obj | fnv360_1110_retail, objrun_open, medium
 // pdb params: kStream
-__declspec(noinline) void FUN_008ccc00()
+void FUN_008ccc00()
 {
     FUN_008b6740();
 }
 
 // pdb: NiBoolTimelineInterpolator::SaveBinary | NiBoolTimelineInterpolator.obj | fnv360_0822_retail, objrun_prop + bridge(vtable|objrun_prop) + skyrim(caller_sim), high
-__declspec(noinline) void NiBoolTimelineInterpolator_SaveBinary()
+void NiBoolTimelineInterpolator_SaveBinary()
 {
     FUN_008cd4e0();
 }
 
 // pdb: NiBoolTimelineInterpolator::IsEqual | NiBoolTimelineInterpolator.obj | fnv360_0822_retail, objrun_prop + bridge(vtable|objrun_sim) + skyrim(caller_sim), high
-__declspec(noinline) void NiBoolTimelineInterpolator_IsEqual()
+void NiBoolTimelineInterpolator_IsEqual()
 {
     FUN_008cd0d0();
 }
 
 // pdb: bhkCollisionObject::IsEqual | bhkCollisionObject.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: apObject
-__declspec(noinline) void FUN_008d1f50()
+void FUN_008d1f50()
 {
     FUN_008da210();
 }
 
 // pdb: BSPSysMultiTargetEmitterCtlr::LinkObject | BSPSysMultiTargetEmitterCtlr.obj | fnv360_0822_retail, vtable, medium
 // pdb params: kStream
-__declspec(noinline) void FUN_00ab4b70()
+void FUN_00ab4b70()
 {
     FUN_00abbe90();
 }
 
 // pdb: BSPSysArrayEmitter::LinkObject | BSPSysArrayEmitter.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-__declspec(noinline) void FUN_00abf8d0()
+void FUN_00abf8d0()
 {
     FUN_00ac6230();
 }
 
 // pdb: BSPSysArrayEmitter::RegisterStreamables | BSPSysArrayEmitter.obj | fnv360_0822_retail, vtable, high
 // pdb params: arStream
-__declspec(noinline) void FUN_00abf8e0()
+void FUN_00abf8e0()
 {
     FUN_00ac6250();
 }
 
 // pdb: NiPSysPlanarCollider::RegisterStreamables | NiPSysPlanarCollider.obj | fnv360_0822_retail, objrun_prop, low, conflict (skyrim: CreateNS_NiPSysPositionModifier::Create)
 // pdb params: kStream
-__declspec(noinline) void FUN_00ac91e0()
+void FUN_00ac91e0()
 {
     FUN_00ad1ee0();
 }
 
 // pdb: NiPSysModifierActiveCtlr::LinkObject | NiPSysModifierActiveCtlr.obj | fnv360_0822_retail, caller_sim + bridge(vtable|objrun_prop) + skyrim(caller_sim), high
-__declspec(noinline) void NiPSysModifierActiveCtlr_LinkObject()
+void NiPSysModifierActiveCtlr_LinkObject()
 {
     FUN_00ad2460();
 }
 
 // pdb: NiPSysAirFieldAirFrictionCtlr::LinkObject | NiPSysAirFieldAirFrictionCtlr.obj | fnv360_0822_retail, objopen_prop, high
 // pdb params: kStream
-__declspec(noinline) void FUN_00acf830()
+void FUN_00acf830()
 {
     FUN_00ad2680();
 }
 
 // pdb: NiPSysAirFieldAirFrictionCtlr::SaveBinary | NiPSysAirFieldAirFrictionCtlr.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: kStream
-__declspec(noinline) void FUN_00ad0c00()
+void FUN_00ad0c00()
 {
     FUN_00ad2430();
 }
 
 // pdb: NiPSysAirFieldAirFrictionCtlr::IsEqual | NiPSysAirFieldAirFrictionCtlr.obj | fnv360_0822_retail, caller_sim, high
 // pdb params: pkObject
-__declspec(noinline) void FUN_00ad0c10()
+void FUN_00ad0c10()
 {
     FUN_00ad2440();
 }
@@ -2620,43 +2620,43 @@ extern char DAT_0116ee98;
 extern char DAT_0116eeb0;
 
 // pdb: NiLines::GetRTTI | NiLines.obj | fnv360_0822_retail, objrun_prop, low
-__declspec(noinline) void* FUN_0083f810()
+void* FUN_0083f810()
 {
     return &DAT_0108f448;
 }
 
 // pdb: NiScreenPolygon::GetRTTI | NiOldScreenSpace.obj | fnv360_0822_retail, udata + bridge(vtable|udata), high
-__declspec(noinline) void* NiScreenPolygon_GetRTTI()
+void* NiScreenPolygon_GetRTTI()
 {
     return &DAT_0109085c;
 }
 
 // pdb: NiFloatController::GetRTTI | NiRollController.obj | fnv360_0822_retail, objopen_prop, low
-__declspec(noinline) void* FUN_008c2570()
+void* FUN_008c2570()
 {
     return &DAT_01092a30;
 }
 
 // pdb: NiBoolTimelineInterpolator::GetRTTI | NiBoolTimelineInterpolator.obj | fnv360_0822_retail, udata + bridge(vtable|udata), high
-__declspec(noinline) void* NiBoolTimelineInterpolator_GetRTTI()
+void* NiBoolTimelineInterpolator_GetRTTI()
 {
     return &DAT_01092884;
 }
 
 // pdb: NiPSysModifierActiveCtlr::GetRTTI | NiPSysModifierActiveCtlr.obj | fnv360_0822_retail, udata + bridge(vtable|udata), high
-__declspec(noinline) void* NiPSysModifierActiveCtlr_GetRTTI()
+void* NiPSysModifierActiveCtlr_GetRTTI()
 {
     return &DAT_0116edc8;
 }
 
 // pdb: NiPSysAirFieldSpreadCtlr::GetRTTI | NiPSysAirFieldSpreadCtlr.obj | tesv_win, objrun_open, low
-__declspec(noinline) void* FUN_00acf840()
+void* FUN_00acf840()
 {
     return &DAT_0116ee98;
 }
 
 // pdb: NiPSysAirFieldAirFrictionCtlr::GetRTTI | NiPSysAirFieldAirFrictionCtlr.obj | tesv_win, objrun_open, low
-__declspec(noinline) void* FUN_00ad0c20()
+void* FUN_00ad0c20()
 {
     return &DAT_0116eeb0;
 }

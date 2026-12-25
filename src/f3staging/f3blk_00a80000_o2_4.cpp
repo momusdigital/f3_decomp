@@ -1,10 +1,9 @@
 #include <windows.h>
-// src/f3staging/f3blk_00a80000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a80000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x00a8e7b0 (community match, verified in this file)
+// @f3 0x00a8e7b0
 extern unsigned int DAT_010f3170;
 namespace f3m_00a8e7b0 {
 
@@ -129,7 +128,7 @@ struct HkBool {
     HkBool(bool b) : value(b) {}
 };
 
-static __declspec(noinline) Node* FUN_00a8c7a0(Node* root, const char* name, HkBool useFirstChild) {
+static Node* FUN_00a8c7a0(Node* root, const char* name, HkBool useFirstChild) {
     for (int i = 0; i < root->children.getSize(); ++i) {
         if (!hkString_strCmp(name, root->children[i]->name))
             return root->children[i];
@@ -139,7 +138,7 @@ static __declspec(noinline) Node* FUN_00a8c7a0(Node* root, const char* name, HkB
     return 0;
 }
 
-static __declspec(noinline) Node* FUN_00a8c800(Node* root, const char* name, const Node* previous) {
+static Node* FUN_00a8c800(Node* root, const char* name, const Node* previous) {
     int i = 0;
     for (; i < root->children.getSize(); ++i) {
         if (root->children[i] == previous) break;

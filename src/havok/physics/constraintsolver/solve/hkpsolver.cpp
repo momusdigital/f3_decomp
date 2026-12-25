@@ -1,8 +1,7 @@
 // havok/physics/constraintsolver/solve/hkpsolver.cpp: free functions (2 functions)
 #include "f3_common.h"
 #include "fnv_asm_helpers.h"
-// src/havok/physics/constraintsolver/solve/hkpsolver.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/solve/hkpsolver.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/constraintsolver/solve/hkpsolver.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/constraintsolver/solve/hkpsolver.cpp)
 
 extern unsigned char DAT_011b9434[128];
 

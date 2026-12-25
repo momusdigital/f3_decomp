@@ -1,13 +1,12 @@
 #include <windows.h>
 #include <windows.h>
 #include <string.h>
-// src/f3staging/f3blk_00620000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00620000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x006315e0 (community match, verified in this file)
+// @f3 0x006315e0
 namespace f3m_006315e0 {
 // Menu factory: each menu has its own out-of-line constructor.
 struct MenuHeap { void* FUN_0086b930(unsigned size); void Free(void* p); };
@@ -1923,7 +1922,7 @@ void* __stdcall FUN_006315e0(unsigned type) {
 }
 }   // namespace f3m_006315e0
 
-// @f3 0x00629180 (community match, verified in this file)
+// @f3 0x00629180
 extern unsigned int DAT_01075b74,DAT_01075b84;
 namespace f3m_00629180 {
 namespace Palette284{

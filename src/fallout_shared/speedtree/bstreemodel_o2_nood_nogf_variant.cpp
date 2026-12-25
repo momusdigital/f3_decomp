@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/fallout_shared/speedtree/bstreemodel_o2_nood_nogf_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/fallout_shared/speedtree/bstreemodel.cpp lists /MT /Od /Oy- /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/fallout_shared/speedtree/bstreemodel_o2_nood_nogf_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/fallout_shared/speedtree/bstreemodel.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreemodel.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/fallout_shared/speedtree/bstreemodel.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/fallout shared/speedtree/bstreemodel.cpp)
 struct BSTreeModel
 {
     virtual ~BSTreeModel();
@@ -480,7 +477,7 @@ struct __declspec(align(16)) FUN_00c8f510
         ClearAndRelease(FUN_00c85750()->heap());
     }
 };
-// @f3 0x008f2e60 (community match, verified in this file)
+// @f3 0x008f2e60
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned int DAT_010f3170;
 extern const double DAT_00dbe7c0;

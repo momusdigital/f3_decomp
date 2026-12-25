@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp)
 struct hkp3AxisSweep {
     int FUN_00d11630();
 };
@@ -408,7 +405,7 @@ static void PushDynamic(ShortVec* v, unsigned short val)
     AllocHolderLocal* h = (AllocHolderLocal*)FUN_00c85750();
     if (v->m_04 == (v->m_08 & 0x3fffffff))
         ResizeAudioStream(h->m_10, v, 2);
-    U16* p = v->m_00 + *(volatile int*)&v->m_04;
+    U16* p = v->m_00 + *(int*)&v->m_04;
     p->v = val;
     v->m_04++;
 }
@@ -579,7 +576,7 @@ inline void clear(hkUint32* bits, int i) {
     int idx = i >> 5;
     bits[idx] &= ~(1u << (i & 31));
 }
-// @f3 0x00991290 (community match, verified in this file)
+// @f3 0x00991290
 // pdb: hkp3AxisSweep::setBitsBasedOnXInterval | hkp3AxisSweep.obj | tesv_win, objrun_sim, low
 void S_00d112c0::FUN_00d112c0(int numNodes, int key, const S_00d112c0_Node* aabb, hkUint16 skip, hkUint32* bits)
 {
@@ -1040,7 +1037,7 @@ struct Aabb154 {__m128 min,max;};
 struct Input154 { const Aabb154* p; Input154(const Aabb154* q):p(q) {} };
 struct Callback154 { Obj154* p; Callback154(Obj154* q):p(q) {} };
 
-__declspec(noinline) Entry* Axis154::LowerBoundEntry(Entry* first, Entry* last, int key) {
+Entry* Axis154::LowerBoundEntry(Entry* first, Entry* last, int key) {
     while (last-first > 16) {
         Entry* middle=first+((last-first)>>1);
         if (middle->key < (unsigned short)key) first=middle;
@@ -1052,7 +1049,7 @@ __declspec(noinline) Entry* Axis154::LowerBoundEntry(Entry* first, Entry* last, 
 }  // namespace fnv_00d154a0
 
 unsigned int* volatile g_zeroDestination;
-volatile int g_zeroLength;
+int g_zeroLength;
 
 #include <xmmintrin.h>
 namespace fnv_00d159a0 {
@@ -1424,7 +1421,7 @@ struct S4ef0Node {
 };
 struct S4ef0Marker { unsigned short m_usIndex,m_uiFilterValue; S4ef0ArrayBase<unsigned short> m_kMarkerIndices; };
 struct S4ef0Axis : S4ef0ArrayBase<Entry> { const Entry* LowerBoundEntry(const Entry* first,const Entry* last,unsigned short key) const; };
-__declspec(noinline) const Entry* S4ef0Axis::LowerBoundEntry(const Entry* start,const Entry* end,unsigned short value) const {
+const Entry* S4ef0Axis::LowerBoundEntry(const Entry* start,const Entry* end,unsigned short value) const {
  while(end-start>16) {
   const Entry* mid=start+((end-start)>>1);
   if(mid->key<value) start=mid; else end=mid;
@@ -1548,7 +1545,7 @@ __forceinline void S4ef0Owner::_querySingleAabb(const S4ef0Aabb& aabb,int type,S
  }
  querySingleAabbSub(object,bitField,refNode,type,pairsOut,nodesOut,collector);
 }
-// @f3 0x00991ee0 (community match, verified in this file)
+// @f3 0x00991ee0
 extern unsigned int DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern const float DAT_01060dd0[4];
@@ -1878,13 +1875,13 @@ struct Arr:SweepStorageBase<SweepBatchNode*> {
 };
 struct SortArr15 {
     Endpoint* data; int size; int cap;
-    __declspec(noinline) void* LowerBoundEntry(void* begin, void* end, int thresh);
+    void* LowerBoundEntry(void* begin, void* end, int thresh);
     int InsertEndpoints(void* base, int idx, void* ptr, int savedN);
     int MergeSortedEndpoints(void* base, int out, void* ptr, int savedN);
     int FUN_00d19e40(void* base, int out, void* ptr, int savedN);
     int FUN_00d19ef0(void* base, int out, void* ptr, int savedN);
 };
-__declspec(noinline) void* SortArr15::LowerBoundEntry(void* begin,void* end,int thresh) {
+void* SortArr15::LowerBoundEntry(void* begin,void* end,int thresh) {
  Endpoint* first=(Endpoint*)begin;Endpoint* last=(Endpoint*)end;
  unsigned short key=(unsigned short)thresh;
  while(last-first>16){Endpoint* middle=first+((last-first)>>1);if(middle->value<key)first=middle;else last=middle;}

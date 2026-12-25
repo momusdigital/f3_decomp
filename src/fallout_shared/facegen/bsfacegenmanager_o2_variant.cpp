@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/fallout_shared/facegen/bsfacegenmanager_o2_variant.cpp - flag-variant unit created 2026-10-17 by flag_variants.py for src/fallout_shared/facegen/bsfacegenmanager.cpp functions whose prologue its flags cannot
-// produce (frameless code in an /Od unit). Declarations copied from that unit's skeleton; move the functions to their real unit once identified.
+// src/fallout_shared/facegen/bsfacegenmanager_o2_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "bsfacegenmanager_decls.h"
 
@@ -133,7 +132,7 @@ struct FUN_00a68e30_shell
     void FUN_00a68e30();
 };
 
-// @f3 0x00833220 (community match, verified in this file)
+// @f3 0x00833220
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile*, long, long);
 extern unsigned int DAT_0106e5a4;
 extern PoolAllocatorBase<unsigned int>::LinkedListEntry* DAT_0106e588;

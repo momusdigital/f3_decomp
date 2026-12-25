@@ -129540,7 +129540,7 @@
     "?FUN_0061eb80@UI69d5@f3m_0069d510@@QAEXH@Z": "0x0061eb80",
     "?FUN_00699c50@Owner69d5@f3m_0069d510@@QAE_NXZ": "0x00699c50",
     "?DAT_01077acc@SmallFloat@f3m_0069e1a0@@3MA": "0x01077acc",
-    "?hkStringPtr_printf@SmallFloat@f3m_0069e1a0@@YAMM@Z": "0x00ab5730",
+    "?FUN_00ab5730@SmallFloat@f3m_0069e1a0@@YAMM@Z": "0x00ab5730",
     "?DAT_01077ab8@SmallFloat@f3m_0069e1a0@@3MA": "0x01077ab8",
     "?DAT_010779c8@SmallFloat@f3m_0069e1a0@@3MA": "0x010779c8",
     "__real@bf800000": "0x00db38b8",
@@ -129677,7 +129677,7 @@
     "?FUN_0067a7f0@Selection@ResetGlobalSelection@f3m_006805f0@@QAEXH@Z": "0x0067a7f0",
     "?FUN_0067f920@Menu@ResetGlobalSelection@f3m_006805f0@@QAEXI@Z": "0x0067f920",
     "?DAT_01077738@motion930@f3m_00699930@@3MA": "0x01077738",
-    "?hkStringPtr_printf@motion930@f3m_00699930@@YAMM@Z": "0x00ab5730",
+    "?FUN_00ab5730@motion930@f3m_00699930@@YAMM@Z": "0x00ab5730",
     "?DAT_010776d8@motion930@f3m_00699930@@3MA": "0x010776d8",
     "?DAT_01077754@motion930@f3m_00699930@@3MA": "0x01077754",
     "??_C@_0BN@CBLHGCO@OBJComputerTerminalPowerDown?$AA@": "0x00e096e8",
@@ -130520,7 +130520,7 @@
     "?FUN_00585210@f3m_0068a7e0@@YAXPAM00MMH@Z": "0x00585210",
     "?DAT_01090bb0@f3m_0068a7e0@@3IA": "0x01090bb0",
     "__real@3f30624de0000000": "0x00e087a8",
-    "?hkStringPtr_printf@f3m_0068a7e0@@YAMM@Z": "0x00ab5730",
+    "?FUN_00ab5730@f3m_0068a7e0@@YAMM@Z": "0x00ab5730",
     "__real@bfe0000000000000": "0x00db36a8",
     "?DAT_0107a0d4@f3m_0068a7e0@@3PAUPickGlobals@1@A": "0x0107a0d4",
     "?FUN_006e4eb0@PickGlobals@f3m_0068a7e0@@QAEPAUPickInput@2@XZ": "0x006e4eb0",
@@ -130928,7 +130928,7 @@
     "?DAT_010772f0@f3m_0068beb0@@3HA": "0x010772f0",
     "?FUN_00becf40@Thing@f3m_0068beb0@@QAEMH@Z": "0x00becf40",
     "?FUN_00585210@f3m_0068beb0@@YAXPAM00MMH@Z": "0x00585210",
-    "?hkStringPtr_printf@f3m_0068beb0@@YAMM@Z": "0x00ab5730",
+    "?FUN_00ab5730@f3m_0068beb0@@YAMM@Z": "0x00ab5730",
     "__ehhandler$?FUN_006954a0@VATSMenu@N6954a0@@QAEXXZ": "0x00c682a1",
     "?Tile_GetMenuByClass@N6954a0@@YAPAUTile@1@H@Z": "0x00beaf00",
     "?DAT_0108d014@N6954a0@@3PAUActor@1@A": "0x0108d014",
@@ -219350,7 +219350,7 @@
     },
     {
      "address": "0x00a09840",
-     "symbol": "?FUN_00a09840@OwnerB0@f3m_00a09840@@QAEXPAUNiDynamicEffect_GetRTTI@2@PAUSettingsB0@2@@Z",
+     "symbol": "?FUN_00a09840@OwnerB0@f3m_00a09840@@QAEXPAUFUN_00a74790@2@PAUSettingsB0@2@@Z",
      "size": 289
     },
     {
@@ -219468,13 +219468,13 @@
     "?DAT_010f3170@@3HA": "0x010f3170",
     "__imp_?FUN_00d9b080@f3m_00a04370@1@YGPAUQAlloc@11@H@Z": "0x00d9b080",
     "?FUN_008f6d90@QAlloc@f3m_00a04370@2@QAEXPAXIH@Z": "0x008f6d90",
-    "__ehhandler$?FUN_00a09840@OwnerB0@f3m_00a09840@@QAEXPAUNiDynamicEffect_GetRTTI@2@PAUSettingsB0@2@@Z": "0x00c75c1b",
+    "__ehhandler$?FUN_00a09840@OwnerB0@f3m_00a09840@@QAEXPAUFUN_00a74790@2@PAUSettingsB0@2@@Z": "0x00c75c1b",
     "___security_cookie": "0x0106ab70",
     "?DAT_00d9b080@f3m_00a09840@@3P6GPAUAllocB0@1@H@ZA": "0x00d9b080",
     "?FUN_008f6d30@AllocB0@f3m_00a09840@@QAEPAXHH@Z": "0x008f6d30",
-    "??0NiDynamicEffect_GetRTTI@f3m_00a09840@@QAE@XZ": "0x00a74790",
+    "??0FUN_00a74790@f3m_00a09840@@QAE@XZ": "0x00a74790",
     "?FUN_008fda60@MatrixB0@f3m_00a09840@@QAEXABU12@@Z": "0x008fda60",
-    "?FUN_008fc3f0@OwnerB0@f3m_00a09840@@QAEXPAUNiDynamicEffect_GetRTTI@2@PAUSettingsB0@2@@Z": "0x008fc3f0",
+    "?FUN_008fc3f0@OwnerB0@f3m_00a09840@@QAEXPAUFUN_00a74790@2@PAUSettingsB0@2@@Z": "0x008fc3f0",
     "?SwapEndianBlocks@f3m_00a09ae0@@YAXPAI@Z": "0x008fe580",
     "?SaveBase@Owner477@f3m_00a09ae0@@QAEXPAUCC63E0_Context@2@@Z": "0x008fc5d0",
     "$LN45": "0x00a0d6e8",
@@ -219724,7 +219724,7 @@
     "__ehhandler$?FUN_00a09970@Owner2377@f3m_00a09970@@QAEHXZ": "0x00c755eb",
     "?DAT_00d9b080@f3m_00a09970@@3P6GPAUAllocator2377@1@H@ZA": "0x00d9b080",
     "?FUN_008f6d30@Allocator2377@f3m_00a09970@@QAEPAXHH@Z": "0x008f6d30",
-    "??0NiDynamicEffect_GetRTTI@f3m_00a09970@@QAE@XZ": "0x00a74790",
+    "??0FUN_00a74790@f3m_00a09970@@QAE@XZ": "0x00a74790",
     "??0FUN_009ae990@f3m_00a07b60@@QAE@HH@Z": "0x009ae990",
     "?DAT_00e37244@@3PBXB": "0x00e37244",
     "?DAT_01268cbc@@3HA": "0x00e822f4",
@@ -225282,7 +225282,7 @@
     },
     {
      "address": "0x00a74790",
-     "symbol": "??0NiDynamicEffect_GetRTTI@c4_00a74790@@QAE@XZ",
+     "symbol": "??0FUN_00a74790@c4_00a74790@@QAE@XZ",
      "size": 213
     },
     {
@@ -230897,7 +230897,7 @@
     },
     {
      "address": "0x00ab5730",
-     "symbol": "?hkStringPtr_printf@f3m_00ab5730@@YAMM@Z",
+     "symbol": "?FUN_00ab5730@f3m_00ab5730@@YAMM@Z",
      "size": 524
     },
     {

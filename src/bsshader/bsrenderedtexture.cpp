@@ -84,7 +84,7 @@ class FUN_00b6fc90 : public B6FC90Property
 };
 
 // Initializes the shader property: zeroes m_iFirst/m_iSecond, sets m_iMode to 3, clears the color, sets shader type/index and flags 31 and 32.
-// @f3 0x00af2240 (community match, verified in this file)
+// @f3 0x00af2240
 // pdb: BSShaderNoLightingProperty::BSShaderNoLightingProperty | BSShaderNoLightingProperty.obj | fnv360_0822_retail, call_seq, high
 FUN_00b6fc90::FUN_00b6fc90() : m_iFirst(0), m_iSecond(0), m_iMode(3), m_kFogTint(0.0f, 0.0f, 0.0f, 0.0f)
 {

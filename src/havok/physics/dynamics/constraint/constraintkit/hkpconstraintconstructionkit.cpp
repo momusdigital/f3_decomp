@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/constraintkit/hkpconstraintconstructionkit.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/constraintkit/hkpconstraintconstructionkit.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/constraintkit/hkpconstraintconstructionkit.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/constraintkit/hkpconstraintconstructionkit.cpp)
 
 typedef union __declspec(intrin_type) __declspec(align(16)) __m128
 {
@@ -37,7 +36,7 @@ struct FUN_00d52140_cls
     int FUN_00d52140(char* a1, char* a2, const __m128* a3);
 };
 
-// @f3 0x009dfce0 (community match, verified in this file)
+// @f3 0x009dfce0
 // pdb: hkpConstraintConstructionKit::setPivotsHelper | hkpConstraintConstructionKit.obj | tesv_win, caller_sim, low
 int FUN_00d52140_cls::FUN_00d52140(char* a1, char* a2, const __m128* a3)
 {
@@ -156,7 +155,7 @@ struct Draw328_cls
 };
 
 // Appends 0x12 and a1 to m_auiHeaderValues, appends a cosf(a2) vector to m_vec, and returns the previous m_vec count.
-// @f3 0x009dff00 (community match, verified in this file)
+// @f3 0x009dff00
 #include <math.h>
 void __cdecl FUN_00901f10(void* arr, int elemSize);
 extern float FUN_00dc0bc8;
@@ -304,7 +303,7 @@ struct GeomWriter
 };
 
 // Appends command 0x13 with a1 and a2, then a vector (sin(a3), sin(a4), 0, 0) to the buffer, updates its counters, and returns the vector's index.
-// @f3 0x009dfff0 (community match, verified in this file)
+// @f3 0x009dfff0
 #include <math.h>
 extern void __cdecl FUN_00901f10(void*, int);
 static __forceinline void AppendGeomCommand(hkArr<int>* commands, const int& value)

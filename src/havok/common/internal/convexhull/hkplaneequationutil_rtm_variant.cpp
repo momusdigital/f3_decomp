@@ -1,5 +1,4 @@
-// src/havok/common/internal/convexhull/hkplaneequationutil_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/common/internal/convexhull/hkplaneequationutil.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/common/internal/convexhull/hkplaneequationutil_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
 
@@ -122,7 +121,7 @@ struct PlaneSet
     hkVector4* m_kPlaneArray;
     int m_iValue;
 };
-// @f3 0x00a57240 (community match, verified in this file)
+// @f3 0x00a57240
 int FUN_00a57050(PlaneSet* set, int first, int second, int third, PointResult* point);
 
 struct __declspec(align(16)) EndpointDelta {

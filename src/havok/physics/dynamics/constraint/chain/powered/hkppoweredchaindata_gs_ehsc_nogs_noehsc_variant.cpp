@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/chain/powered/hkppoweredchaindata_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-28 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/dynamics/constraint/chain/powered/hkppoweredchaindata.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/dynamics/constraint/chain/powered/hkppoweredchaindata_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/dynamics/constraint/chain/powered/hkppoweredchaindata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/chain/powered/hkppoweredchaindata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/chain/powered/hkppoweredchaindata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/chain/powered/hkppoweredchaindata.cpp)
 #include "havok/hkpPoweredChainData.h"
 class hkRefObjE3B8
 {
@@ -274,7 +271,7 @@ struct Entity
     Transform transform;
 };
 // Quaternion error, with sign chosen for the shortest arc.
-static __declspec(noinline) void FUN_00e3b680(const Vector& b, const Vector& a, Vector& out)
+static void FUN_00e3b680(const Vector& b, const Vector& a, Vector& out)
 {
     __m128 av = a.simd, bv = b.simd;
     __m128 cross = _mm_sub_ps(_mm_mul_ps(_mm_shuffle_ps(bv, bv, 0xc9), _mm_shuffle_ps(av, av, 0xd2)),
@@ -380,7 +377,7 @@ struct PoweredChain : hkpPoweredChainData
     }
     void hkpPoweredChainData_buildJacobian(const QueryInput&, QueryOutput&);
 };
-// @f3 0x00a71810 (community match, verified in this file)
+// @f3 0x00a71810
 struct QueryOutput;
 struct F3ChainTransform;
 struct F3ChainQuaternion {
@@ -518,7 +515,7 @@ __forceinline F3ConstraintInfo& getF3Info(const hkpPoweredChainData& chain, unsi
 {
     return reinterpret_cast<F3ConstraintInfo*>(chain.m_pConstraintInfo.m_data)[i];
 }
-static __declspec(noinline) void FUN_00a71350(const F3ChainQuaternion& b, const F3ChainQuaternion& a, F3ChainQuaternion& out)
+static void FUN_00a71350(const F3ChainQuaternion& b, const F3ChainQuaternion& a, F3ChainQuaternion& out)
 {
     float cx=b.y*a.z-b.z*a.y;
     float cy=b.z*a.x-b.x*a.z;

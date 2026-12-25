@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/collide/dispatch/hkpcollisiondispatcher_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/collide/dispatch/hkpcollisiondispatcher.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/dispatch/hkpcollisiondispatcher_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/dispatch/hkpcollisiondispatcher.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/dispatch/hkpcollisiondispatcher.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/dispatch/hkpcollisiondispatcher.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/dispatch/hkpcollisiondispatcher.cpp)
 struct FUN_00cfb1e0
 {
     void Set(bool b);
@@ -4277,7 +4274,7 @@ struct DebugTableDispatcher : DispatcherReferencedObject
                       int);
     void hkpCollisionDispatcher_debugPrintTable();
 };
-// @f3 0x00986190 (community match, verified in this file)
+// @f3 0x00986190
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
 namespace dispatch_debug_1585 {

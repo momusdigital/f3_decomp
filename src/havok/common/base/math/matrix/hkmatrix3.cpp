@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/math/matrix/hkmatrix3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hkmatrix3.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/math/matrix/hkmatrix3.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/matrix/hkmatrix3.cpp)
 
 struct CD4AF0Bool
 {
@@ -86,7 +85,7 @@ class CMatrixOps
     Matrix3x4 m_mat;
     unsigned char* FUN_00cd4e00(unsigned char* out, const Matrix3x4* temp, float epsilon);
 };
-// @f3 0x0091db00 (community match, verified in this file)
+// @f3 0x0091db00
 class CMatrixOpsBridge
 {
   public:
@@ -328,13 +327,13 @@ struct Mat34
     float m[3][4];
 };
 
-volatile int g_p5270;
-volatile int g_q5270;
+int g_p5270;
+int g_q5270;
 Mat34 g_m5270;
 JacobiRot g_r5270;
 
 // Computes the Euclidean norm of the 3x3 block formed by the first three entries of each row.
-// @f3 0x00bbd320 (community match, verified in this file)
+// @f3 0x00bbd320
 #include <math.h>
 
 struct VectorNormBBD320
@@ -378,7 +377,7 @@ struct Mat3
 }
 
 // Finds the element with the largest absolute value in the upper triangle of m and stores its row and column indices.
-// @f3 0x007abac0 (community match, verified in this file)
+// @f3 0x007abac0
 #include <math.h>
 
 namespace w3_79a8e0 {
@@ -705,7 +704,7 @@ struct TransposeReceiver : CD4BA0Matrix3
 {
     void Transpose(const CD4BA0Matrix3& source);
 };
-__declspec(noinline) void TransposeReceiver::Transpose(const CD4BA0Matrix3& source)
+void TransposeReceiver::Transpose(const CD4BA0Matrix3& source)
 {
     m_kColumn0[0] = source.m_kColumn0[0];
     m_kColumn1[1] = source.m_kColumn1[1];
@@ -998,8 +997,8 @@ struct ProbeRow
 };
 // Fills ProbeRow output with lower, diag, and upper matrices by computing paired and shared Jacobian terms over ChainBody offsets.
 // @fnv 0x00dd0660
-volatile int probe_count;
-volatile float probe_cfm;
+int probe_count;
+float probe_cfm;
 ProbeJac* volatile probe_jac;
 ProbeOffset* volatile probe_offsets;
 const ChainBody* volatile probe_bodies;

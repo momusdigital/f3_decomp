@@ -71,17 +71,17 @@ void FUN_00a647c0()
 // ---- family f050
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long*);
-struct O_0048f980 { virtual void v0(); virtual void v1(); volatile long ref; void Dec() { if (!InterlockedDecrement(&ref)) v1(); } };
+struct O_0048f980 { virtual void v0(); virtual void v1(); long ref; void Dec() { if (!InterlockedDecrement(&ref)) v1(); } };
 extern O_0048f980* DAT_0107a4f8;
-struct O_008608b0 { virtual void v0(); virtual void v1(); volatile long ref; void Dec() { if (!InterlockedDecrement(&ref)) v1(); } };
+struct O_008608b0 { virtual void v0(); virtual void v1(); long ref; void Dec() { if (!InterlockedDecrement(&ref)) v1(); } };
 extern O_008608b0* DAT_010908d8;
-struct O_008e9170 { virtual void v0(); virtual void v1(); volatile long ref; void Dec() { if (!InterlockedDecrement(&ref)) v1(); } };
+struct O_008e9170 { virtual void v0(); virtual void v1(); long ref; void Dec() { if (!InterlockedDecrement(&ref)) v1(); } };
 extern O_008e9170* DAT_010f2ea0;
-struct O_00b27390 { virtual void v0(); virtual void v1(); volatile long ref; void Dec() { if (!InterlockedDecrement(&ref)) v1(); } };
+struct O_00b27390 { virtual void v0(); virtual void v1(); long ref; void Dec() { if (!InterlockedDecrement(&ref)) v1(); } };
 extern O_00b27390* DAT_01176178;
-struct O_00b429d0 { virtual void v0(); virtual void v1(); volatile long ref; void Dec() { if (!InterlockedDecrement(&ref)) v1(); } };
+struct O_00b429d0 { virtual void v0(); virtual void v1(); long ref; void Dec() { if (!InterlockedDecrement(&ref)) v1(); } };
 extern O_00b429d0* DAT_01177cd8;
-struct O_00b47cf0 { virtual void v0(); virtual void v1(); volatile long ref; void Dec() { if (!InterlockedDecrement(&ref)) v1(); } };
+struct O_00b47cf0 { virtual void v0(); virtual void v1(); long ref; void Dec() { if (!InterlockedDecrement(&ref)) v1(); } };
 extern O_00b47cf0* DAT_01177d60;
 
 // pdb: Main::FreeMenuRootNode | Main.obj | fnv360_0822_retail, call_gap, low
@@ -364,35 +364,35 @@ void __fastcall FUN_00b492e0(void*);
 void __fastcall FUN_00b4ae50(void*);
 
 // pdb: TESModelTextureSwap::ClearDataComponent | TESModelTextureSwap.obj | fnv360_0822_debug, vtable, medium
-__declspec(noinline) void __fastcall FUN_00459330(void* p)
+void __fastcall FUN_00459330(void* p)
 {
     FUN_004590a0(p);
     FUN_00457d60(p);
 }
 
 // pdb: hkaPose::accessSyncedPoseLocalSpace | hkaPose.obj | tesv_win, objopen_prop, low
-__declspec(noinline) void __fastcall FUN_00955aa0(void* p)
+void __fastcall FUN_00955aa0(void* p)
 {
     hkaPose_syncLocalSpace(p);
     FUN_00954f90(p);
 }
 
 // pdb: SkyShader::ReloadShaders | SkyShader.obj | fnv360_0822_debug, caller_sim, low
-__declspec(noinline) void __fastcall FUN_00b26580(void* p)
+void __fastcall FUN_00b26580(void* p)
 {
     FUN_00b24110(p);
     FUN_00b253e0(p);
 }
 
 // pdb: BSDistantTreeShader::ReloadShaders | BSDistantTreeShader.obj | fnv360_0822_debug, caller_sim, low
-__declspec(noinline) void __fastcall FUN_00b386c0(void* p)
+void __fastcall FUN_00b386c0(void* p)
 {
     FUN_00b38070(p);
     FUN_00b384b0(p);
 }
 
 // pdb: BSShaderNoLighting::ReloadShaders | BSShaderNoLighting.obj | fnv360_0822_debug, caller_sim, low
-__declspec(noinline) void __fastcall FUN_00b4c3a0(void* p)
+void __fastcall FUN_00b4c3a0(void* p)
 {
     FUN_00b492e0(p);
     FUN_00b4ae50(p);

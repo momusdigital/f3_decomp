@@ -45,7 +45,7 @@ struct RefObj
 {
     virtual void Destroy();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount()
     {
         if (!InterlockedDecrement(&m_uiRefCount))
@@ -160,7 +160,7 @@ struct A51BF0Base
     static void* __cdecl operator new(unsigned int);
 };
 
-// @f3 0x008398c0 (community match, verified in this file)
+// @f3 0x008398c0
 extern void* DAT_0101e07c;
 // pdb: NiStencilProperty::CreateObject | NiStencilProperty.obj | fnv360_0822_retail, objrun, medium
 NiAlphaProperty* __cdecl CreateNiAlphaProperty()
@@ -477,7 +477,7 @@ class A5D080Property : public FUN_00a62a40_this
 };
 
 // Appends the base class strings plus formatted alpha, blend, test and sorter property strings to pkStrings.
-// @f3 0x00826280 (community match, verified in this file)
+// @f3 0x00826280
 struct NiArr;
 struct FUN_00a81600_cls
 {

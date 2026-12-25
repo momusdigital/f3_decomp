@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/animation/ragdoll/utils/hkaragdollutils_fpfast_variant.cpp - flag-variant unit created 2026-10-30 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHsc /Gy /fp:fast (unit src/havok/animation/ragdoll/utils/hkaragdollutils.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/animation/ragdoll/utils/hkaragdollutils_fpfast_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/ragdoll/utils/hkaragdollutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/ragdoll/utils/hkaragdollutils.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/utils/hkaragdollutils.cpp)
 extern "C"
 {
     int __cdecl FUN_00ce9db0(void*, void*);
@@ -236,13 +233,13 @@ struct List
 };
 
 // pdb: _isConstraintSupported | hkaRagdollUtils.obj | fnv360_0822_retail, call_gap, high (was: IsSupportedRagdollConstraint)
-static __declspec(noinline) bool _isConstraintSupported(Obj* obj, bool reportError) throw()
+static bool _isConstraintSupported(Obj* obj, bool reportError) throw()
 {
     return obj->inner != 0 && reportError;
 }
 
 // pdb: _accessConstraintPivotA | hkaRagdollUtils.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_gap) + skyrim(call_seq), high
-static __declspec(noinline) Vec4* _accessConstraintPivotA(Obj* obj) throw()
+static Vec4* _accessConstraintPivotA(Obj* obj) throw()
 {
     Inner* inner = obj->inner;
     int t = inner->getSomething();
@@ -250,7 +247,7 @@ static __declspec(noinline) Vec4* _accessConstraintPivotA(Obj* obj) throw()
 }
 
 extern Qs* g_pivotXf;
-static __declspec(noinline) int FUN_00ce9880(Qs* xf, Shape* shape) throw()
+static int FUN_00ce9880(Qs* xf, Shape* shape) throw()
 {
     g_pivotXf = xf;
     int s = shape->v0();
@@ -300,7 +297,7 @@ struct __declspec(align(16)) PivotXform
     PivotVec m_vScale;
 };
 
-// @f3 0x0095e590 (community match, verified in this file)
+// @f3 0x0095e590
 static __declspec(noinline) bool FUN_0095e380(Obj* obj, bool reportError) throw()
 {
     return obj->inner != 0 && reportError;

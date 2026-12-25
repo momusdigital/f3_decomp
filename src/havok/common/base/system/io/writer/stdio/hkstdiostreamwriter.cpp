@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/system/io/writer/stdio/hkstdiostreamwriter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/writer/stdio/hkstdiostreamwriter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/system/io/writer/stdio/hkstdiostreamwriter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/system/io/writer/stdio/hkstdiostreamwriter.cpp)
 
 // @fnv 0x00d2bef0
 // pdb: hkStdioStreamReader::seekTellSupported | hkStdioStreamReader.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
@@ -99,7 +98,7 @@ struct Candidate : FUN_00d2be30
 {
     volatile int* vtable;
     unsigned short unk04;
-    volatile unsigned short flags;
+    unsigned short flags;
     volatile void* file;
     volatile unsigned char opened;
     void* OpenFile(const char* fileName);

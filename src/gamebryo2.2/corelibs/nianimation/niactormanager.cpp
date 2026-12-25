@@ -41,6 +41,6 @@ void ClearNodeList()
         pNode->FUN_00a2dd70(3);
         pNode = next;
     }
-    *(volatile int*)&DAT_011f3e80 = 0;
+    *(int*)&DAT_011f3e80 = 0;
     *(volatile int*)&DAT_011f3e7c = 0;
 }

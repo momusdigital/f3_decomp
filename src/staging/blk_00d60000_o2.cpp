@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00d60000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00d60000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -471,7 +470,7 @@ class hkDerivedD6A : public hkBaseD6A
 };
 
 // Placement-constructs an hkDerivedD6A at pvObject with a finish-loaded flag built from iFinishing, if pvObject is non-null.
-// @f3 0x008e8c10 (community match, verified in this file)
+// @f3 0x008e8c10
 class FUN_008f7c10 {
 public:
     FUN_008f7c10();
@@ -589,7 +588,7 @@ struct FUN_00d61520_cls
     int unk00;
     int __thiscall FindOffset(int a, int b);
 };
-// @f3 0x00684960 (community match, verified in this file)
+// @f3 0x00684960
 // pdb: StatsMenu::StimpakTargetConditionCallback | StatsMenu.obj | fnv360_0721_beta, call_gap, low
 // pdb params: aHO
 int FUN_00d61520_cls::FindOffset(int a, int b) {
@@ -670,7 +669,7 @@ struct hkStringD618
     ResultFlag ReplaceChar(char from, char to, int replaceType);
 };
 
-// @f3 0x00923a80 (community match, verified in this file)
+// @f3 0x00923a80
 // pdb: hkArrayBase<char>::copy | hkStringBuf.obj | fnv360_0822_debug, objrun_open, low
 // pdb params: dst, src, n
 ResultFlag hkStringD618::ReplaceChar(char from, char to, int replaceType)
@@ -1153,7 +1152,7 @@ class FUN_00d63370_class
 };
 
 // Rebuilds the debug display buffer with each physics world, then passes the buffer and its length to the display handler.
-// @f3 0x009ef890 (community match, verified in this file)
+// @f3 0x009ef890
 class DisplayHandlerX
 {
   public:
@@ -1718,7 +1717,7 @@ struct hkBoolD608
 int __cdecl FUN_00cb0fa0(int, int);
 struct R
 {
-    volatile char value;
+    char value;
     R(bool b) : value(b)
     {}
 };
@@ -2075,7 +2074,7 @@ class FUN_00d62ef0 : public hkReferencedObjectD62, public hkpCollisionAgentD62
 
 // @fnv 0x00d6c1a0
 // pdb: hkUndoBeginConstraints | hkpBuildJacobianFromAtoms.obj | tesv_win, objrun_sim, low
-__declspec(noinline) static void FUN_00d6c1a0(int* piValue)
+static void FUN_00d6c1a0(int* piValue)
 {
     *piValue -= 16;
 }
@@ -2128,10 +2127,10 @@ FUN_00d73410::FUN_00d73410()
     ((Z0*)this)->FUN_00d73400();
 }
 
-volatile char g_d61430_c;
+char g_d61430_c;
 char g_d61430_sink;
 
-volatile char g_d61450_c;
+char g_d61450_c;
 char g_d61450_sink;
 
 struct D6C1B0Owner
@@ -2142,12 +2141,12 @@ struct D6C1B0Owner
 };
 
 extern "C" D6C180Command** d6c1b0_cursor_src(void);
-volatile int g_d6c1b0_a1;
+int g_d6c1b0_a1;
 D6C1B0Owner* volatile g_d6c1b0_owner;
 
 // @fnv 0x00d6c1b0
 // pdb: callBridgeFromAtom | hkpBuildJacobianFromAtoms.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00d6c1b0(D6C180Command** ppkCursor, D6C1B0Owner* pOwner, int a1)
+static void FUN_00d6c1b0(D6C180Command** ppkCursor, D6C1B0Owner* pOwner, int a1)
 {
     *ppkCursor -= 1;
     pOwner->unk04(pOwner->unk08, a1, ppkCursor);
@@ -2323,7 +2322,7 @@ Derived::Derived()
 
 // @fnv 0x00d6c590
 // pdb: buildJacobianFromIgnoreModifier | hkpBuildJacobianFromAtoms.obj | tesv_win, objrun_sim, low
-static __declspec(noinline) void FUN_00d6c590(int* p)
+static void FUN_00d6c590(int* p)
 {
     *p -= 0x10;
 }
@@ -2587,7 +2586,7 @@ const PivotsC320* volatile pivotsSourceC320;
 RigidTransform* volatile outASourceC320;
 RigidTransform* volatile outBSourceC320;
 
-// @f3 0x00a00dd0 (community match, verified in this file)
+// @f3 0x00a00dd0
     extern float DAT_01063590;
     extern float DAT_01063594;
     extern float DAT_00e368bc;
@@ -2608,7 +2607,7 @@ static float g_inB00a;
 static volatile float g_outA00a;
 
 // pdb: calculateRhs | hkpSimpleContactConstraintInfo.obj | tesv_win, hash, low
-static __declspec(noinline) float FUN_00a00dd0(Cls_a00dd0* self, float a, float b)
+static float FUN_00a00dd0(Cls_a00dd0* self, float a, float b)
 {
 
     float r = self->f10;
@@ -2639,7 +2638,7 @@ void caller_a00dd0()
 }
 }   // namespace f3m_00a00dd0
 
-// @f3 0x00a00dc0 (community match, verified in this file)
+// @f3 0x00a00dc0
 namespace f3m_00a00dc0 {
 struct Integrator_a00dc0
 {

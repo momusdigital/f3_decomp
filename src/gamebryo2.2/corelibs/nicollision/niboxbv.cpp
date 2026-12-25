@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nicollision/niboxbv.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niboxbv.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nicollision/niboxbv.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nicollision/niboxbv.cpp)
 
 // Returns the constant value 1.
 // @fnv 0x00b6f470
@@ -937,7 +936,7 @@ static __forceinline float Dot(const Pt3& a, const Pt3& b)
 }
 static __forceinline float DotSecond(const Pt3& a, const Pt3& b)
 {
-    volatile float rounded = b.y * a.y + b.x * a.x + b.z * a.z;
+    float rounded = b.y * a.y + b.x * a.x + b.z * a.z;
     return rounded;
 }
 static __forceinline float DotSecondF(const Pt3& a, float bx, float by, float bz)
@@ -2101,7 +2100,7 @@ inline float ReworkAbs(float fValue)
 }
 
 // Tests a moving triangle against an oriented bounding box, returning the earliest hit time, point, and optional normals.
-// @f3 0x00806ab0 (community match, verified in this file)
+// @f3 0x00806ab0
 extern float DAT_00f723d0;
 struct BoundTriPoint : ReworkPoint {
     float FUN_00475250(const ReworkPoint& r) const { return x*r.x+y*r.y+z*r.z; }

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/miscagent/bv/hkpbvagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/bv/hkpbvagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/miscagent/bv/hkpbvagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/miscagent/bv/hkpbvagent.cpp)
 
 struct FUN_00d452a0_vtbl
 {
@@ -343,7 +342,7 @@ class FUN_00d453d0_cls
 };
 
 // Initialises the object's vtable and fields, builds an argument struct from a1/a2/a3, and calls a function pointer selected by an index from a table.
-// @f3 0x009d3530 (community match, verified in this file)
+// @f3 0x009d3530
 extern int DAT_00e7f5c4;
 // pdb: hkpBvAgent::hkpBvAgent | hkpBvAgent.obj | fnv360_0822_retail, uvref, high
 // pdb params: bodyA, bodyB, input, mgr
@@ -554,8 +553,7 @@ inline void TimerBeginObj(const char* name, const char* obj)
     {
         p->name = name;
         p->obj = obj;
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
+        unsigned int t = (unsigned int)__rdtsc();
         p->ticks = t;
         ms->m_kRayEnd = (char*)(p + 1);
     }
@@ -709,7 +707,7 @@ struct S00d454c0_Owner
     S00d454c0_Agent* m_pCollisionAgent;
     void FUN_00d454c0(CdBody* bodyA, CdBody* bodyB, S00d454c0_Input* input, S00d454c0_Result* result);
 };
-// @f3 0x009d3610 (community match, verified in this file)
+// @f3 0x009d3610
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_0116913c;
 
@@ -1098,7 +1096,7 @@ struct S_00d45970_BvAgent
 };
 
 // Checks bounding volume overlap, then dispatches to the contained shape agent to collect penetrations into result.
-// @f3 0x009d3ac0 (community match, verified in this file)
+// @f3 0x009d3ac0
 static __forceinline S_00d45970_Agent* CreateNativeContainedAgent(
     const S_00d45970_CdBody& bodyA, const S_00d45970_CdBody& bodyB,
     const S_00d45970_Input& input, S_00d45970_ContactMgr* manager)
@@ -1855,7 +1853,7 @@ class Agent228
 };
 
 // Profiles and runs a Havok BV shape check against a2/a3, caching the result host in m_10 and invoking its v5 callback when a contact is found.
-// @f3 0x009d37b0 (community match, verified in this file)
+// @f3 0x009d37b0
 extern int DAT_00e7edbc;
 struct F3ClosestCollector
 {

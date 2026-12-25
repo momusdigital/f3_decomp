@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/convex/triangle/hkptriangleshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/triangle/hkptriangleshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/convex/triangle/hkptriangleshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/convex/triangle/hkptriangleshape.cpp)
 
 #include "havok/hkpTriangleShape.h"
 
@@ -21,7 +20,7 @@ int FUN_00d1ff10_cls::FUN_00d1ff10()
 // edge is a triangle edge index (0, 1, or 2).
 // @fnv 0x00d1fef0
 // pdb: getSingleEdgeBitcode | hkpTriangleShape.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) int __cdecl FUN_00d1fef0(unsigned short weldingInfo, int edge)
+static int __cdecl FUN_00d1fef0(unsigned short weldingInfo, int edge)
 {
     char shift = edge * 5;
     return (weldingInfo >> shift) & 31;

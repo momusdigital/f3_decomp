@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/internal/collide/gjk/penetration/hkpconvexpenetrationutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/penetration/hkpconvexpenetrationutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/gjk/penetration/hkpconvexpenetrationutil.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/penetration/hkpconvexpenetrationutil.cpp)
 
 typedef union __declspec(intrin_type) __declspec(align(16)) __m128
 {
@@ -177,7 +176,7 @@ struct S00dfa940_Solver
 };
 
 // Loops building simplex entries until FUN_00df9fe0/FUN_00df9c90 give a result; on result 3 retries up to 0x14 times, adding an offset to m_30; returns status.
-// @f3 0x00a7f4f0 (community match, verified in this file)
+// @f3 0x00a7f4f0
 // pdb: hkpConvexPenetrationUtil::calculatePenetrationDepth | hkpConvexPenetrationUtil.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: output
 int S00dfa940_Solver::FUN_00dfa940(int a1)
@@ -343,7 +342,7 @@ struct __declspec(align(16)) S_00dfaac0_Penetration
 int __cdecl FUN_00e2db70(int a, int b, const S_00dfaac0_Transform& t, int c, int d, int out);
 
 // Constructs a Penetration object and calls FUN_00dfa940; if it returns 3, calls FUN_00e2db70 and returns 1, otherwise returns the original result.
-// @f3 0x00a7f6b0 (community match, verified in this file)
+// @f3 0x00a7f6b0
 struct TransformCopyA7 { void FUN_008fda60(const S_00dfaac0_Transform&); };
 __forceinline S_00dfaac0_Penetration::S_00dfaac0_Penetration(int a, int b, const S_00dfaac0_Transform& t, float f, int c, int d, int e, int g)
 {

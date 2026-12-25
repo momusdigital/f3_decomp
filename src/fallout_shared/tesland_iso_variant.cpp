@@ -1,5 +1,4 @@
-// src/fallout_shared/tesland_iso_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/fallout_shared/tesland.cpp that match byte for byte only
-// with VC9 SP1 and /MT /O2 /GS /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/fallout_shared/tesland_iso_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "tesland_decls.h"
 
@@ -851,7 +850,7 @@ class Mgr_e74120
     void FUN_00e74120();
 };
 
-// @f3 0x008790c0 (community match, verified in this file)
+// @f3 0x008790c0
 class MapIteration1973
 {
   public:
@@ -874,7 +873,7 @@ class MapIteration1973
         return 0;
     }
 
-    __declspec(noinline) void FUN_0089a5d0(void*& pos, void*& key, UploadBatchItem*& val) const
+    void FUN_0089a5d0(void*& pos, void*& key, UploadBatchItem*& val) const
     {
         Mgr_e74120_MapItem* pkItem = (Mgr_e74120_MapItem*)pos;
         key = pkItem->m_key;
@@ -1159,7 +1158,7 @@ struct CacheMap
     void AdvanceToNextEntry(void*&, unsigned int&, CacheBucket*&);
 };
 CacheMap* GetArrayHolder();
-// @f3 0x00adf4c0 (community match, verified in this file)
+// @f3 0x00adf4c0
 extern __declspec(thread) int g_tlsMemContext;
 struct TlsGuard
 {

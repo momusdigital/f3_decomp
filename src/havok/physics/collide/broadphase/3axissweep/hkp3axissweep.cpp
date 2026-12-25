@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/broadphase/3axissweep/hkp3axissweep.cpp)
 
 // hkp3AxisSweep: the members getAabbCacheSize reads, at their Fallout 3 offsets (New Vegas Xbox 360 PDB names).
 struct hkp3AxisSweepD116 {
@@ -23,7 +22,7 @@ struct BSAudio { void* p; int a; int b; };
 BSAudio* __cdecl FUN_00c85750();
 void __cdecl ResizeAudioStream(void*, void*, int);
 struct UnkRet { int x; int y; };
-// @f3 0x009919a0 (community match, verified in this file)
+// @f3 0x009919a0
 void __cdecl FUN_00901f10(void* buf, int n);
 // pdb: hkp3AxisSweep::beginOverlap | hkp3AxisSweep.obj | tesv_win, objrun_open, low
 void __fastcall AppendPairToBuffer(UnkRet* apFirst, UnkRet* apSecond, void* apBuffer)
@@ -383,7 +382,7 @@ struct FnvPair8 {
     unsigned int second;
 };
 
-// @f3 0x00991a40 (community match, verified in this file)
+// @f3 0x00991a40
 // pdb: hkp3AxisSweep::beginOverlapCheckMarker | hkp3AxisSweep.obj | tesv_win, objrun_open, low
 void __fastcall FUN_00d11c60(void* base, FnvNode* pNode, unsigned short ausValue, FnvNode* pOther, FnvArr* pPairArr)
 {
@@ -456,7 +455,7 @@ struct FUN_00d11da0_cls {
                       unsigned short a4, unsigned short* outIndex2, unsigned short* outIndex);
 };
 
-// @f3 0x00991c00 (community match, verified in this file)
+// @f3 0x00991c00
 void __cdecl FUN_00901e90(void* arr, int newCap, int elemSize);
 // pdb: hkp3AxisSweep::hkpBpAxis::insert | hkp3AxisSweep.obj | tesv_win, objrun_prop, low
 void FUN_00d11da0_cls::InsertPair(unsigned int auiUnused, unsigned int auiValue, unsigned short ausKey2,
@@ -611,7 +610,7 @@ void __cdecl FUN_00d19fa0(unsigned int* auiValues, int lo, int hi, int auiUnused
             }
             while ((unsigned short)pivot.v < (unsigned short)auiValues[j]
                 || ((unsigned short)pivot.v == (unsigned short)auiValues[j]
-                    && *(volatile unsigned short*)((char*)&pivot.v + 2) < ((unsigned short*)&auiValues[j])[1])) {
+                    && *(unsigned short*)((char*)&pivot.v + 2) < ((unsigned short*)&auiValues[j])[1])) {
                 --j;
             }
             if (j < i) {
@@ -686,7 +685,7 @@ void __cdecl QuickSortByLowWord(unsigned int* auiArray, int lo, int hi, int auiU
 
 // @fnv 0x00d10b10
 // pdb: staticIsBitSet | hkp3AxisSweep.obj | tesv_win, objrun_open, low
-static int __declspec(noinline) FUN_00d10b10(void* self, int index, unsigned int* apuiBits)
+static int FUN_00d10b10(void* self, int index, unsigned int* apuiBits)
 {
     unsigned int mask = 1u << (index & 31);
     return (int)(mask & apuiBits[index >> 5]);
@@ -706,7 +705,7 @@ public:
                       unsigned int axis, Endpoint* scratch);
 };
 
-// @f3 0x009910a0 (community match, verified in this file)
+// @f3 0x009910a0
 // pdb: hkp3AxisSweep::hkpBpAxis::mergeBatch | hkp3AxisSweep.obj | tesv_win, objrun_sim, low
 void FUN_00d11120_cls::MergeEndpoints(char* cells, int aiCount, int aiExtraCount,
                                     unsigned int axis, Endpoint* scratch)
@@ -903,7 +902,6 @@ struct AllocObj {
 
 void __cdecl FUN_00c908c0(void* alloc, void* self, int newCap, int elemSize);
 
-extern "C" void _ReadWriteBarrier(void);
 struct d11Out {
     char* m_data;
     int m_iElementCount;
@@ -977,7 +975,7 @@ struct d11Sweep {
     void FUN_00d11fa0(d11Out& __restrict out);
 };
 
-// @f3 0x00991e30 (community match, verified in this file)
+// @f3 0x00991e30
 void __cdecl FUN_00901e90(d11Out* out, int count, int elementSize);
 
 void d11Sweep::FUN_00d11fa0(d11Out& out)
@@ -1178,7 +1176,6 @@ template<class T> struct SweepArray {
     }
 };
 static const __m128 sweepBias={65536.0f,65536.0f,65536.0f,65536.0f};
-extern "C" void _ReadWriteBarrier(void);
 struct SweepBound { int x,y,z,w; SweepBound(const int* p):x(p[0]),y(p[1]),z(p[2]),w(p[3]) {} };
 }  // namespace fnv_00d13bd0
 
@@ -1459,8 +1456,7 @@ hkVector4q mx; mx.set(fInvScaleX*hx,fInvScaleY*hy,fInvScaleZ*hz,0.0f);
 }
 }  // namespace fnv_00d11650
 
-extern "C" void _ReadWriteBarrier();
-// Havok axis sweep. Based on community near miss nm_5cdcf740ad53441b93a7.
+// Havok axis sweep. Based on another contributor's draft.
 //
 // The sweep shape keeps a block of 32 sixteen byte records; every block owns
 // a bit mask that marks the records which still overlap the reference record
@@ -1480,7 +1476,6 @@ struct AudioSink {
             int actualMasks = size / 4;
             buffer = result;
             // Preserve the buffer store before publishing its allocation flags.
-            _ReadWriteBarrier();
             masks = actualMasks;
             return;
         }
@@ -1572,7 +1567,7 @@ struct AxisSweep {
 };
 
 // Iterates sweep records matching a bitmask, appending those whose f0c value is even to the events list, growing it when full.
-// @f3 0x00991ca0 (community match, verified in this file)
+// @f3 0x00991ca0
 extern unsigned long DAT_010f3170;
 extern void* (__stdcall* DAT_00d9b080)(unsigned long);
 extern void __cdecl FUN_00901f10(EventList*, int);
@@ -1668,7 +1663,6 @@ void AxisSweep::FUN_00d14100(int* index, EventList* events)
 }
 
 
-extern "C" void _ReadWriteBarrier();
 struct SweepNodeX {
  unsigned int minimum;
  unsigned int maximum;
@@ -1688,7 +1682,7 @@ struct SweepGroupX {
  void remove(unsigned short value) {
   int i=find(value); removeAt(i);
  }
- void removeAt(int i) { --*(volatile int*)&size;
+ void removeAt(int i) { --*(int*)&size;
   if(size!=i) data[i]=data[size];
  }
 };
@@ -1739,7 +1733,7 @@ struct Alloc {
 
 struct Item {
     unsigned int unk00, unk04, unk08, unk0C, unk10;
-    volatile unsigned int m_14;
+    unsigned int m_14;
 };
 
 struct ItemList {
@@ -1763,12 +1757,12 @@ struct CacheOwner {
 
     int unkA4, unkA8;
     SweepArray<SweepEndpoint> axis[3];
-    __declspec(noinline) void FUN_00d13950(Blk* array, unsigned int a2);
+    void FUN_00d13950(Blk* array, unsigned int a2);
     void FUN_00d15f10(ItemList* a1, unsigned int a2);
 };
 
 // Fills a pool array with (item->m_14 << 4) + m_a0 per item, calls FUN_00d13950 with it and a2, then restores the pool pointer and frees the array.
-// @f3 0x009982c0 (community match, verified in this file)
+// @f3 0x009982c0
 // hkp3AxisSweep::calcAabbCache(const hkArray<hkpCollidable*>&, hkpBroadPhaseAabbCache*) const: collect the sweep
 // nodes of the given collidables into a stack-allocated local array and build the cache from them.
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
@@ -1974,7 +1968,7 @@ struct Sweep {
     FUN_00d11da0_cls m_axis2;
     int uD0; int uD4;
     char* m_markerBase;
-    __declspec(noinline) void FUN_00d10b30(Node16* buf, int index, Node16* node);
+    void FUN_00d10b30(Node16* buf, int index, Node16* node);
     void FUN_00d112c0(int a1, unsigned int a2, Node16* node, int a4, void* buf);
     void FUN_00d142b0(int* handle, Input* input, PairArr* outPairs);
 };
@@ -1989,7 +1983,6 @@ struct __declspec(align(16)) BoundVector {
 namespace fnv_00d175f0 {
 #include <xmmintrin.h>
 
-extern "C" void _ReadWriteBarrier(void);
 struct SweepEnd { unsigned short value, handle; };
 struct SweepNode {
     unsigned short minY, minZ, maxY, maxZ, minX, maxX;

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/chain/hkpconstraintchaininstance.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/chain/hkpconstraintchaininstance.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/chain/hkpconstraintchaininstance.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/chain/hkpconstraintchaininstance.cpp)
 
 #include "havok/hkpConstraintChainInstance.h"
 
@@ -20,7 +19,7 @@ struct FUN_00dd0460
 {
     void EntityRemovedCallback(void*);
 };
-// @f3 0x00a50b20 (community match, verified in this file)
+// @f3 0x00a50b20
 // pdb: hkpConstraintChainInstance::entityRemovedCallback | hkpConstraintChainInstance.obj | fnv360_0822_retail, vtable, high
 // pdb params: entity
 void FUN_00dd0460::EntityRemovedCallback(void* a)
@@ -110,7 +109,7 @@ class hkpPhantomOverlapDD04
     void hkpConstraintChainInstance_addEntity(hkReferencedObjectDD04* pkObject);
 };
 
-// @f3 0x00a50b70 (community match, verified in this file)
+// @f3 0x00a50b70
 struct FUN_00c903a0_class
 {
     void hkSweptTransformUtil_setTimeInformation();
@@ -220,7 +219,7 @@ class FUN_00dd05c0 : public FUN_00cf40b0
     virtual ~FUN_00dd05c0() throw();
 };
 
-// @f3 0x00a50c50 (community match, verified in this file)
+// @f3 0x00a50c50
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 

@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/predgskagent3/hkppredgskagent3_gs_nogs_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/collide/agent3/predgskagent3/hkppredgskagent3_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp)
 // Stand-ins for the script handler functions whose addresses are stored in the
 // handler table (0xd417b0 .. 0xd40d80).  Only declared, never defined.
 extern "C" void __cdecl hkPredGskAgent3_removePoint(int a, int b, int c, int d);
@@ -277,7 +274,7 @@ struct SeparatingNormal
     float w;
 };
 
-// @f3 0x009cc140 (community match, verified in this file)
+// @f3 0x009cc140
 struct FNV_Shape13
 {
     virtual void s00();
@@ -322,7 +319,7 @@ void __cdecl FUN_00d41930(Input_s* input, int unused, hkpGskCache_s* cache, Outp
     output->nx = rot[4] * ny + rot[0] * nx + rot[8] * nz;
     output->ny = rot[5] * ny + rot[1] * nx + rot[9] * nz;
     output->nz = rot[6] * ny + rot[2] * nx + rot[10] * nz;
-    *(volatile float*)&output->m_fClosestPointDistanceSquared = 0.0f;
+    *(float*)&output->m_fClosestPointDistanceSquared = 0.0f;
     output->m_fClosestPointDistanceSquared = norm.w - (shapeB->m_fSphereRadius + shapeA->m_fSphereRadius);
 }
 

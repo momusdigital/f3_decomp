@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/convexagent/gjk/hkpgskbaseagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/gjk/hkpgskbaseagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/convexagent/gjk/hkpgskbaseagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/gjk/hkpgskbaseagent.cpp)
 
 struct hkpGskBaseAgent
 {
@@ -41,7 +40,7 @@ class FUN_00dabed0_cls
 };
 
 // If m_18 equals expected, stores value into m_18; otherwise sets m_18 to DAT_01012054 and zeroes m_20.
-// @f3 0x00a348c0 (community match, verified in this file)
+// @f3 0x00a348c0
 namespace Defaults370 { extern const float DAT_00db38b8; }
 // pdb: hkpGskBaseAgent::warpTime | hkpGskBaseAgent.obj | fnv360_0822_retail, vtable, high
 // pdb params: oldTime, newTime, input
@@ -115,7 +114,7 @@ struct StringCursor
     char* m_kRayEnd;
 };
 
-// @f3 0x00a35510 (community match, verified in this file)
+// @f3 0x00a35510
 extern unsigned int DAT_0116913c;
 struct __declspec(align(16)) hkVector4F3
 {
@@ -339,7 +338,7 @@ struct FUN_00dabf10_cls
 };
 
 // Initializes the GskSub at m_0c from the two nodes, sets m_06, m_08 and the vtable, and stores the smaller of the two chain-end nodes' m_4c in m_1c.
-// @f3 0x00a34900 (community match, verified in this file)
+// @f3 0x00a34900
 // pdb: hkpGskBaseAgent::hkpGskBaseAgent | hkpGskBaseAgent.obj | fnv360_0822_retail, uvref, high
 // pdb params: bodyA, bodyB, mgr
 FUN_00dabf10_cls* FUN_00dabf10_cls::FUN_00dabf10(GskNode* apNodeA, GskNode* apNodeB, int a3)
@@ -451,7 +450,6 @@ struct S_00dac2b0_MonitorStream
         {
             S_00dac2b0_TimerCommand* h = (S_00dac2b0_TimerCommand*)m_kRayEnd;
             h->m_pCommandName = name;
-            _ReadWriteBarrier();
             h->setTime();
             m_kRayEnd = (char*)(h + 1);
         }
@@ -525,7 +523,7 @@ struct S_00dac2b0_Collector
 };
 
 // Runs the GSK step (timed as TtGsk) on the two bodies' shapes and adds the pair to the collector if the result is nonzero or the distance is below the radii.
-// @f3 0x00a34cf0 (community match, verified in this file)
+// @f3 0x00a34cf0
 #include <windows.h>
 
 extern unsigned int DAT_0116913c;
@@ -843,7 +841,7 @@ struct S_00dac0b0_Agent : hkpGskBaseAgent
                       const void* input, S_00dac0b0_Pad<S_00dac0b0_Out> pOut);
 };
 
-// @f3 0x00a34ac0 (community match, verified in this file)
+// @f3 0x00a34ac0
 extern const char DAT_00e85ff8[], DAT_00e85ff0[], DAT_00e85fe4[], DAT_00e0811c[];
 struct S_00dac0b0_Transform;
 struct S_00dac0b0_PackedCache;

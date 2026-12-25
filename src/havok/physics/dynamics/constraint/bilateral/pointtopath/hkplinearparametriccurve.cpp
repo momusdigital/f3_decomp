@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/constraint/bilateral/pointtopath/hkplinearparametriccurve.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/pointtopath/hkplinearparametriccurve.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/constraint/bilateral/pointtopath/hkplinearparametriccurve.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/constraint/bilateral/pointtopath/hkplinearparametriccurve.cpp)
 
 #include "havok/hkpLinearParametricCurve.h"
 
@@ -31,7 +30,7 @@ struct FUN_00e47e50_class
 };
 
 // Applies FUN_00c7f640 to each of the m_iPointCount points in m_pPoints, passing data and the point itself.
-// @f3 0x0050c990 (community match, verified in this file)
+// @f3 0x0050c990
 struct SingletonTarget
 {
     void FUN_0042c7f0(void* elem, void const* data, void* a2);
@@ -515,7 +514,7 @@ static __forceinline void copyFromArray_e48090(hkArray<T>& self, Allocator* allo
     self.m_iElementCount = a.m_iElementCount;
     arrCopy_e48090(self.m_data, 0, a.m_data, self.m_iElementCount);
 }
-// @f3 0x009d4870 (community match, verified in this file)
+// @f3 0x009d4870
 extern unsigned long DAT_010f3170;
 namespace f3m_009d4870 {
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);

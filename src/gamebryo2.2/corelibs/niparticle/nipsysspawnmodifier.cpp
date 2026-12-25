@@ -126,7 +126,7 @@ char* __cdecl FUN_00a7d490(char const* name, unsigned short value);
 char* __cdecl FUN_00a7d550(char const* name, float value);
 
 // Appends formatted spawn-setting name/value strings to the StrArr, growing it when full.
-// @f3 0x00ac44a0 (community match, verified in this file)
+// @f3 0x00ac44a0
 // pdb: NiPSysSpawnModifier::GetViewerStrings | NiPSysSpawnModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void __thiscall FUN_00c24a50_shell::AppendSpawnSettingsStrings(StrArr* strings)
@@ -597,7 +597,7 @@ struct Mat3
     Mat3 operator*(const Mat3& o) const;
 };
 
-__declspec(noinline) Mat3 Mat3::operator*(float f) const
+Mat3 Mat3::operator*(float f) const
 {
     Mat3 result;
     for (int row = 0; row < 3; ++row)
@@ -605,7 +605,7 @@ __declspec(noinline) Mat3 Mat3::operator*(float f) const
             result.m[row][col] = m[row][col] * f;
     return result;
 }
-__declspec(noinline) Mat3 Mat3::operator+(const Mat3 & o) const
+Mat3 Mat3::operator+(const Mat3 & o) const
 {
     Mat3 result;
     for (int row = 0; row < 3; ++row)
@@ -613,7 +613,7 @@ __declspec(noinline) Mat3 Mat3::operator+(const Mat3 & o) const
             result.m[row][col] = m[row][col] + o.m[row][col];
     return result;
 }
-__declspec(noinline) Mat3 Mat3::operator-(const Mat3 & o) const
+Mat3 Mat3::operator-(const Mat3 & o) const
 {
     Mat3 result;
     for (int row = 0; row < 3; ++row)
@@ -621,7 +621,7 @@ __declspec(noinline) Mat3 Mat3::operator-(const Mat3 & o) const
             result.m[row][col] = m[row][col] - o.m[row][col];
     return result;
 }
-__declspec(noinline) Mat3 Mat3::operator*(const Mat3 & o) const
+Mat3 Mat3::operator*(const Mat3 & o) const
 {
     Mat3 result;
     for (int row = 0; row < 3; ++row)
@@ -774,7 +774,7 @@ static inline Pt3 InverseMulMV(Mat3 m, const Pt3& p)
     return r;
 }
 
-__declspec(noinline) Pt3 Xform::operator*(const Pt3 & p) const
+Pt3 Xform::operator*(const Pt3 & p) const
 {
     Pt3 result = MulMV(m_kOrientation, p);
     result.x = result.x * m_fScale + m_kTranslation.x;

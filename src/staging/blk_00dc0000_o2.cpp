@@ -1,8 +1,7 @@
 // staging/blk_00dc0000_o2.cpp: SpawnedObject, ArrayHost, Lock_dd9, hkOwnerDCB1 and more (52 functions)
 #include "f3_common.h"
 #include <windows.h>
-// src/staging/blk_00dc0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00dc0000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -169,7 +168,7 @@ struct FUN_00dc9e70_Class
 };
 
 // Initializes the object's fields to zero/defaults, sets up the embedded CountArray at m_0c, and returns this.
-// @f3 0x00a767b0 (community match, verified in this file)
+// @f3 0x00a767b0
 extern "C" void _ReadWriteBarrier();
 struct Heap543 {void* FUN_008f6d90(void*,unsigned int,int);};
 namespace Globals543 {extern int DAT_00e84ed4,DAT_00e84ec4,DAT_00e84eb4,DAT_00dcc494;extern unsigned long DAT_010f3170;extern Heap543* (__stdcall* const DAT_00d9b080)(unsigned long);}
@@ -1292,7 +1291,7 @@ struct Block388
 
 // @fnv 0x00dd8fd0
 // pdb: byteswap | hkIArchive.obj | fnv360_0822_retail, objrun_open, low
-static __declspec(noinline) void FUN_00dd8fd0(unsigned char* a, unsigned char* b)
+static void FUN_00dd8fd0(unsigned char* a, unsigned char* b)
 {
     unsigned char t = *a;
     *a = *b;
@@ -1597,7 +1596,7 @@ struct TokenReader
 // @fnv 0x00dcc1b0
 // pdb: eatWhiteSpace | hkIStream.obj | fnv360_0822_retail, call_seq, high
 // pdb: eatWhiteSpace | hkIStream.obj | fnv360_0822_retail, call_seq, high (was: SkipWhitespace)
-static __declspec(noinline) void eatWhiteSpace(TokenReader* stream)
+static void eatWhiteSpace(TokenReader* stream)
 {
     int buffer[16];
     stream->prepare(64);
@@ -1925,7 +1924,7 @@ class FUN_00dd92f0_cls
 };
 
 // Locks m_pCrit, calls the function pointer in the Record at m_pRecords[index] with arg, unlocks, and returns the result.
-// @f3 0x00a61000 (community match, verified in this file)
+// @f3 0x00a61000
 struct FUN_00dd92f0_lockobj
 {
     int unk00;
@@ -2044,7 +2043,7 @@ struct TokenStream
 extern "C" void _ReadWriteBarrier(void);
 void __cdecl ResizeAudioStream(int alloc, TokenBuffer* buf, int n);
 namespace TokenParsing {
-static __declspec(noinline) void eatWhiteSpace(TokenStream* stream)
+static void eatWhiteSpace(TokenStream* stream)
 {
     unsigned __int64 storage[8];
     char* buffer = reinterpret_cast<char*>(storage);
@@ -2122,7 +2121,6 @@ TokenReader* TokenReader::ReadToken(TokenOwner* owner)
         ResizeAudioStream(h2->unk0C, buf, one);
     }
     char* slot2 = buf->m_data + buf->m_len;
-    _ReadWriteBarrier();
     *slot2 = 0;
     buf->m_len += one;
     return this;
@@ -2280,16 +2278,16 @@ class S00dd0ff0_Jacobian
     }
 };
 
-volatile int g_S00dd0ff0_n;
-volatile float g_S00dd0ff0_cfm;
-volatile int g_S00dd0ff0_jac;
-volatile int g_S00dd0ff0_offs;
-volatile int g_S00dd0ff0_base;
-volatile int g_S00dd0ff0_triple;
-volatile int g_S00dd0ff0_size;
+int g_S00dd0ff0_n;
+float g_S00dd0ff0_cfm;
+int g_S00dd0ff0_jac;
+int g_S00dd0ff0_offs;
+int g_S00dd0ff0_base;
+int g_S00dd0ff0_triple;
+int g_S00dd0ff0_size;
 
 // Writes a type 0x1d header and n triples of floats into the buffer at *pp, copies n+1 pointers, and advances *pp by the block size.
-// @f3 0x00a520c0 (community match, verified in this file)
+// @f3 0x00a520c0
 // Builds the solver schema of a stiff-spring constraint chain: header, body offsets, and the factored
 // tridiagonal matrix (one lower/diagonal/upper triple per constraint) from the already built Jacobians.
 namespace chn520c0 {
@@ -2508,7 +2506,7 @@ struct Wrap
 
 // For three vector pairs computes B*D + A*E and merges it into C under mask M1 and into O under mask M2, returning O.
 // @fnv 0x00dd3020
-static __declspec(noinline) V FUN_00dd3020(V B, V A, V C, V O, Wrap E, V D, V M1, V M2)
+static V FUN_00dd3020(V B, V A, V C, V O, Wrap E, V D, V M1, V M2)
 {
     __m128 value;
     value = _mm_add_ps(_mm_mul_ps(B[0], *D), _mm_mul_ps(A[0], *E.p));

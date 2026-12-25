@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nistringpalette.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nistringpalette.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nistringpalette.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nistringpalette.cpp)
 
 extern "C" void* g_011f3f30;
 
@@ -123,7 +122,7 @@ struct S_00a470c0 : S_00a47190
 };
 
 // Compares this object with another: checks the base comparison, matching m_0C and m_10, then byte-compares m_0C bytes at m_08; returns true if all match.
-// @f3 0x008c1250 (community match, verified in this file)
+// @f3 0x008c1250
 #include <string.h>
 
 // pdb: NiStringPalette::IsEqual | NiStringPalette.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low

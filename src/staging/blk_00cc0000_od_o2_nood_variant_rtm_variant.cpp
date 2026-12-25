@@ -1,13 +1,9 @@
-// src/staging/blk_00cc0000_od_o2_nood_variant_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00cc0000_od_o2_nood_variant.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00cc0000_od_o2_nood_variant_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
 #include <windows.h>
-// src/staging/blk_00cc0000_od_o2_nood_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/staging/blk_00cc0000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
-// src/staging/blk_00cc0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00cc0000_od_o2_nood_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
+// src/staging/blk_00cc0000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 union __declspec(intrin_type) __declspec(align(16)) __m128 { float m128_f32[4]; unsigned __int64 m128_u64[2]; };
 extern "C" __declspec(thread) int tls_memContext;
@@ -995,7 +991,7 @@ struct SourceGeometry {
     unsigned int options;
     __m128 dimensions;
     unsigned int material;
-    volatile unsigned int flags;
+    unsigned int flags;
     void FUN_00c905b0();
 };
 struct InitializePathingRequestFromPosition {
@@ -1014,11 +1010,11 @@ extern int DAT_0102e368;
 struct Shape : RefCountedObject {
     const void** volatile methods;
     unsigned short size;
-    volatile unsigned short state;
+    unsigned short state;
     unsigned int unk08, unk0c;
     __m128 dimensions;
     unsigned int material;
-    volatile unsigned int flags;
+    unsigned int flags;
     unsigned int combinedFlags;
     unsigned char kind;
     static void* operator new(unsigned int bytes) {
@@ -1040,7 +1036,7 @@ struct Shape : RefCountedObject {
 struct FUN_00cc9d00 : RefCountedObject {
     unsigned int unk00;
     unsigned short size;
-    volatile unsigned short state;
+    unsigned short state;
     unsigned int unk08, unk0c;
     __m128 dimensions;
     unsigned int unk20, unk24, unk28, unk2c, unk30, unk34, unk38, unk3c, unk40, unk44, unk48, unk4c;
@@ -1790,7 +1786,7 @@ struct CloneOwner513 {
     void ReleaseObject(FUN_00d4fe80*, CloneData513*);
     void FUN_00cc7600(FUN_00d4fe80*, CloneData513*);
 };
-// @f3 0x0094b1a0 (community match, verified in this file)
+// @f3 0x0094b1a0
 struct S_0094b1a0_ThreadMemory
 {
     static DWORD s_tlsIndex;
@@ -1920,7 +1916,7 @@ struct RefObjStandIn
 {
     virtual ~RefObjStandIn();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount() { InterlockedIncrement(&m_uiRefCount); }
     void DecRefCount() { if (InterlockedDecrement(&m_uiRefCount) == 0) DeleteThis(); }
 };
@@ -2306,7 +2302,6 @@ extern __m128 DAT_010c7160;
 extern float DAT_01011d78;
 
 extern "C" void _ReadBarrier(void);
-#pragma intrinsic(_ReadBarrier)
 extern "C" float _mm_cvtss_f32(__m128 _A);
 extern "C" __m128 _mm_load_ss(float const*_A);
 extern "C" void _mm_store_ss(float *_V, __m128 _A);
@@ -2782,7 +2777,7 @@ public:
 
     __forceinline S00cd3fb0_RealValue scale54c() const { S00cd3fb0_RealValue r = { m_scale54c }; return r; }
     __forceinline float scale4e8() const { return m_scale4e8; }
-    __forceinline float getX510() const { __m128 value = m_v510.m_vComponents; _ReadBarrier(); return _mm_cvtss_f32(value); }
+    __forceinline float getX510() const { __m128 value = m_v510.m_vComponents;  return _mm_cvtss_f32(value); }
     float GetAnimationSpeed();
     void Reset();
     void Finish();
@@ -3475,7 +3470,6 @@ static __forceinline unsigned __int64 GetTickCounter()
 
 static __forceinline DWORD Tick()
 {
-    _ReadWriteBarrier();
     DWORD ticks=(DWORD)GetTickCounter();
     return ticks;
 }

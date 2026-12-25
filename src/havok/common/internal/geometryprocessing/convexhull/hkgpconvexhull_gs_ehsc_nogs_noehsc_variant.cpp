@@ -1,11 +1,8 @@
 #include "f3_common.h"
 #include "fnv_asm_helpers.h"
-// src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/common/internal/geometryprocessing/convexhull/hkgpconvexhull.cpp)
 struct S_00d75210_ErrStream {
     void* m_vt;
     int unk04;
@@ -1055,7 +1052,7 @@ struct PoolBlock40
     }
 };
 
-// @f3 0x008f6e10 (community match, verified in this file)
+// @f3 0x008f6e10
 struct Stream8F6E10
 {
     int unk00, unk04, unk08;
@@ -2633,7 +2630,7 @@ struct HullImpl {
     HullVec m_vE0;
     int unk0f0; int unk0f4; int unk0f8; int unk0fc; int unk100; int unk104; int unk108; int unk10c; int unk110; int unk114; int unk118; int unk11c; int unk120; int unk124; int unk128; int unk12c; int unk130; int unk134; int unk138; int unk13c; int unk140; int unk144; int unk148; int unk14c; int unk150; int unk154; int unk158; int unk15c; int unk160; int unk164; int unk168; int unk16c; int unk170; int unk174; int unk178; int unk17c; int unk180; int unk184; int unk188; int unk18c; int unk190; int unk194; int unk198; int unk19c; int unk1a0; int unk1a4;
     int m_iDimension;
-    __declspec(noinline) int FUN_00d7a200(const HullVec&,float,int*,float*) const;
+    int FUN_00d7a200(const HullVec&,float,int*,float*) const;
     int FUN_00d81510(const HullVec*,int,bool,const HullImpl*);
     int FUN_00d83430(const HullVec& plane,FUN_00d76ca0** ppFront,FUN_00d76ca0** ppBack,float fEps) const;
 };
@@ -2734,7 +2731,7 @@ public:
         __m128 product=_mm_mul_ps(a.value,b.value);value=_mm_add_ps(value,product);
     }
     __forceinline PlaneScalar distance(const PlaneVector& v) const {
-        __m128 planeq=value; _ReadWriteBarrier();
+        __m128 planeq=value;
         __m128 product=_mm_mul_ps(v,planeq);
         __m128 xy=_mm_add_ss(_mm_shuffle_ps(product,product,85),product);
         __m128 zw=_mm_add_ss(_mm_shuffle_ps(product,product,170),_mm_shuffle_ps(planeq,planeq,255));

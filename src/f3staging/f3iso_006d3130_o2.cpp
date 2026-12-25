@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x006d3130 (community match, verified in this file)
+// @f3 0x006d3130
 #include <string.h>
 namespace f3m_006d3130 {
 

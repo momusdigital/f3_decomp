@@ -73,7 +73,7 @@ struct C { char pad0[0x4c]; P* p; char pad1[0x28c - 0x50]; char b28c; char b28d;
 }
 // pdb: bhkRagdollController::SetFeedbackData | bhkRagdollController.obj | fnv360_0822_retail, call_gap, medium
 // pdb params: arFeedbackData
-__declspec(noinline) void n_008dc910::C::FUN_008dc910(S* s)
+void n_008dc910::C::FUN_008dc910(S* s)
 {
     q->s = s;
     b28c = 1;
@@ -219,7 +219,7 @@ struct C { hkBool FUN_00a76800(unsigned, unsigned) const; hkBool FUN_00a76870(co
 }
 // pdb: hkpGroupFilter::isCollisionEnabled | hkpGroupFilter.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
 // pdb params: input, collectionBodyA, collectionBodyB, containerShapeA, containerShapeB, keyA, keyB
-__declspec(noinline) n_00a76870::hkBool n_00a76870::C::FUN_00a76870(const n_00a76870::In& i, const n_00a76870::Bd& a, const n_00a76870::Bd& b, const n_00a76870::Cont& ca, const n_00a76870::Cont& cb, unsigned ka, unsigned kb) const
+n_00a76870::hkBool n_00a76870::C::FUN_00a76870(const n_00a76870::In& i, const n_00a76870::Bd& a, const n_00a76870::Bd& b, const n_00a76870::Cont& ca, const n_00a76870::Cont& cb, unsigned ka, unsigned kb) const
 {
     unsigned ia = ca.Key(ka);
     unsigned ib = cb.Key(kb);

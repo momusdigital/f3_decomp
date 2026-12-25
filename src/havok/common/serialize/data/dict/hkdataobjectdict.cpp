@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/data/dict/hkdataobjectdict.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/dict/hkdataobjectdict.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/data/dict/hkdataobjectdict.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/dict/hkdataobjectdict.cpp)
 
 struct FUN_00dc6ff0_Stream
 {
@@ -79,7 +78,7 @@ struct FUN_00dc7070_class
     void* FUN_00dc7070(int a);
 };
 
-// @f3 0x005515c0 (community match, verified in this file)
+// @f3 0x005515c0
 // pdb: TESFaction::GetTrackCrime | Actor.obj | fnv360_0822_debug, call_gap_sim, low
 void* FUN_00dc7070_class::FUN_00dc7070(int aiOffset)
 {
@@ -163,7 +162,7 @@ struct FUN_00dc72a0_class
     void* __thiscall ForwardToReceiver(Receiver* m_pReceiver);
 };
 
-// @f3 0x006d82b0 (community match, verified in this file)
+// @f3 0x006d82b0
 namespace task1642 {
 struct Layout {unsigned unk00,unk04,unk08,unk0c,unk10,state;};
 struct Heap {void* FUN_0086ba60(Receiver*);};extern Heap DAT_01090a78;
@@ -424,7 +423,7 @@ struct FUN_00dcb5d0_class
     void* m_8;
     FUN_00dcb790_Pair* m_iThirdValue;
 
-    __declspec(noinline) int __thiscall FUN_00dcb5d0(int a)
+    int __thiscall FUN_00dcb5d0(int a)
     {
         return 0;
     }
@@ -998,7 +997,7 @@ class hkMultiMapDC90
 };
 
 // Looks up key in the map, unlinks its entry, and moves the entry's chain to the front of the free list.
-// @f3 0x00a2a110 (community match, verified in this file)
+// @f3 0x00a2a110
 // pdb: hkSerializeMultiMap<hkDataClassDict *,hkDataClassDict *>::removeKey | hkDataObjectDict.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
 // pdb params: key
 void hkMultiMapDC90::RemoveKey(int key)
@@ -1099,7 +1098,7 @@ struct hkResultDC99
 };
 
 // Looks up the entry for iKey with type 3 and stores kValue into that entry's float field.
-// @f3 0x006e04c0 (community match, verified in this file)
+// @f3 0x006e04c0
 namespace f3m_006e04c0 {
 class FUN_00aff950_shell
 {
@@ -2290,7 +2289,7 @@ class hkObjDCB3
 };
 
 // Looks up the member index by name in the implementation and returns the accessor's int value for m_10.
-// @f3 0x00424580 (community match, verified in this file)
+// @f3 0x00424580
 struct AccessorService {
     virtual void v0();
     virtual void v1();
@@ -2433,7 +2432,7 @@ class hkOwnerDCB8
 };
 
 // Looks up iKey in m_table and forwards iArg0/iArg1 to the entry object's V19 with m_10 as owner.
-// @f3 0x008f69e0 (community match, verified in this file)
+// @f3 0x008f69e0
 struct hkBlockHeaderK {
     int unk00;
     int m_size;
@@ -2485,7 +2484,7 @@ class hkObjDCB
     int FUN_00dcbc20(int iKey) throw();
 };
 
-// @f3 0x004ccb70 (community match, verified in this file)
+// @f3 0x004ccb70
 namespace f3m_004ccb70 {
 namespace f3m_004ccb70 {
 
@@ -2878,7 +2877,7 @@ struct Wrapper7DE0 : public Shape7DE0
     Container7DE0 m_kContainer;
     int unk1C;
     Shape7DE0* m_pkChild;
-    volatile int m_iData;
+    int m_iData;
 };
 
 class hkObjDC82
@@ -2980,7 +2979,7 @@ class hkObjDC8C : public hkRefObjDC8C
 };
 
 // Calls the hkObjDC8C destructor and, when the low bit of flags is set, frees the object via operator delete, then returns this.
-// @f3 0x0097e300 (community match, verified in this file)
+// @f3 0x0097e300
 extern int DAT_0126908c;
 extern int _DAT_0102e388;
 extern int vtable_hkBaseDC8C;
@@ -3276,7 +3275,7 @@ class OwnerDC9E
 };
 
 // Looks up an existing entry for key, allocates a slot, links the new entry to the old one, and stores the slot index in m_kFormatEntries.
-// @f3 0x00a480b0 (community match, verified in this file)
+// @f3 0x00a480b0
 struct OwnerStub_00a2a180
 {
     int FUN_00a2a180();
@@ -3298,7 +3297,6 @@ void OwnerDC9E::FUN_00dc9ec0(unsigned long key, const KeyDC9E* pkVal)
 }
 
 
-extern "C" void _ReadWriteBarrier(void);
 
 class hkMemoryAllocatorDCA5;
 
@@ -3380,7 +3378,7 @@ struct DCAAOwner
     void __thiscall FUN_00dcaaf0(void* volatile key, DCAAObject* object);
 };
 // If key is non-null, removes a matching entry; if GetIteratorKey returns non-null, inserts the object under that key.
-// @f3 0x00a480f0 (community match, verified in this file)
+// @f3 0x00a480f0
 struct DCAAObjectF3
 {
     void* m_pKey;
@@ -3578,7 +3576,7 @@ class ClassADA0
 };
 
 // Searches the class hierarchy for a member by name and returns its computed index, or -1 if not found.
-// @f3 0x006f8e30 (community match, verified in this file)
+// @f3 0x006f8e30
 struct Node_006f8e30 { int unk00, unk04, unk08, unk0c, unk10, unk14; Node_006f8e30* parent; };
 struct Holder_006f8e30 {
     virtual void h000();
@@ -4850,7 +4848,7 @@ struct PairX
     union
     {
         int x;
-        volatile int init;
+        int init;
     };
     int y;
 };
@@ -5535,7 +5533,6 @@ class hkNameDC96
 
 namespace fnv_00dc9d10 {
 extern "C" void* __cdecl fnv_zlib_memset(void* pvDest, int iValue, unsigned int iCount);
-extern "C" void _ReadWriteBarrier(void);
 
 class hkMemoryAllocatorDC9D;
 
@@ -5580,7 +5577,6 @@ template <class T> class hkArrayDC9D
         reserve(FUN_00c85750().heap(), n);
         int iNumToFill = n - m_iElementCount;
         T* pDst = m_data + m_iElementCount;
-        _ReadWriteBarrier();
         if (iNumToFill > 0)
             fnv_zlib_memset(pDst, fill, iNumToFill);
         m_iElementCount = n;
@@ -5882,8 +5878,8 @@ struct S00dcbd40_Destination
 void __cdecl ResizeAudioStream(void* allocator, void* array, int stride);
 void __cdecl ReleaseDataValues(int type, void* target, int count);
 
-// @f3 0x007911d0 (community match, verified in this file)
-// Adapted from shared f3decomp checkpoint chk_188067dc1091416f9dbe, attributed by the service to another contributor.
+// @f3 0x007911d0
+// Adapted from another contributor's shared draft.
 struct PR_Ref;
 
 struct RttiDCAC

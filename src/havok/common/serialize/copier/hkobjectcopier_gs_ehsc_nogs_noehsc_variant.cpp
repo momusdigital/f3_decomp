@@ -1,6 +1,4 @@
-// src/havok/common/serialize/copier/hkobjectcopier_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-31 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/common/serialize/copier/hkobjectcopier.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/serialize/copier/hkobjectcopier_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
 #include "fnv_asm_helpers.h"
@@ -132,7 +130,7 @@ int __cdecl hkString_strLen(int);
 int __cdecl FUN_00e03360_ext1(int);
 int __cdecl FUN_00e03360_ext2(VObj* p);
 // pdb: objectCopierPadUp | hkObjectCopier.obj | fnv360_0822_retail, call_gap + bridge(call_gap|call_seq) + skyrim(call_gap), high
-__declspec(noinline) static void objectCopierPadUp(VObj* p, int n)
+static void objectCopierPadUp(VObj* p, int n)
 {
     int k = FUN_00e03360_ext1(n);
     FUN_00e03360_ext2(p);
@@ -411,14 +409,14 @@ extern const char DAT_010ea4b0[];
 extern const char DAT_010ea448[];
 extern const char DAT_010ea3c8[];
 
-__declspec(noinline) static int FUN_00e03100(Obj* p)
+static int FUN_00e03100(Obj* p)
 {
     int n = p->m();
     return n ? p->m() : 1;
 }
 
 // pdb: writeUlongArray | hkObjectCopier.obj | fnv360_0822_retail, call_gap, high (was: WriteUIntArray)
-__declspec(noinline) static void writeUlongArray(const unsigned int* data, int count, Writer* w, int elemSize)
+static void writeUlongArray(const unsigned int* data, int count, Writer* w, int elemSize)
 {
     if (elemSize == 4) { w->write(data, elemSize, count); return; }
     {
@@ -435,7 +433,7 @@ __declspec(noinline) static void writeUlongArray(const unsigned int* data, int c
     }
 }
 
-__declspec(noinline) static int AppendListEntry(Ctx* ctx, List* list, int a, int b)
+static int AppendListEntry(Ctx* ctx, List* list, int a, int b)
 {
     objectCopierPadUp(ctx->FUN_00d60800(), 2);
     VObj* target = ctx->FUN_00d60800()->v20();
@@ -452,7 +450,7 @@ __declspec(noinline) static int AppendListEntry(Ctx* ctx, List* list, int a, int
 
 extern const char str_010ea3e4[];
 // pdb: writePodArray | hkObjectCopier.obj | fnv360_0822_retail, ustr + bridge(ustr|ustr) + skyrim(ustr), high
-__declspec(noinline) static void writePodArray(Target* w, unsigned int count, unsigned int stride, unsigned int kind, void* data)
+static void writePodArray(Target* w, unsigned int count, unsigned int stride, unsigned int kind, void* data)
 {
     switch (kind) {
     case 12: case 13: case 14: case 15: case 16: case 17: case 18:
@@ -508,7 +506,7 @@ static __forceinline void fixedPointerLoop(S00e03ea0_Ser*& self, char* s, S00e03
                 s += stride;
             }
 }
-// @f3 0x009b3ea0 (community match, verified in this file)
+// @f3 0x009b3ea0
 #include <string.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 
@@ -629,7 +627,7 @@ static void FUN_009b3760(const char*data,int count,CandidateWriter*writer,int po
  if(pointerSize==4)writer->FUN_009ee590(data,4,count);
  else {hkLocalBuffer<unsigned __int64> wide(count);for(int i=0;i<count;i++)wide.data[i]=readValue<unsigned>(data+sizeof(unsigned)*i);writer->FUN_009ee590(wide.data,pointerSize,count);}
 }
-static __declspec(noinline) void FUN_009b3200(CandidateWriter*writer,unsigned count,unsigned elementSize,unsigned type,const void*data) {
+static void FUN_009b3200(CandidateWriter*writer,unsigned count,unsigned elementSize,unsigned type,const void*data) {
  switch(type) {
  case 12:case 13:case 14:case 15:case 16:case 17:case 18:
   count*=elementSize>>2;elementSize=4;
@@ -715,7 +713,7 @@ void S00e03ea0_Ser::hkObjectCopier_saveExtras(char*source,S00e03ea0_Schema*sourc
    } else {
     hkStreamWriter* fixupStream=writer->FUN_009ee790();int fixupOffset=member.offset;int start=fixupStream->tell();out->FUN_009b4940(destination+fixupOffset,start);
     if(member.getSubType()==30)FUN_009b3760(readValue<char*>(s),readValue<int>(s+sizeof(void*)),writer,m_dstPtrSize);
-    else { FUN_009b3200(writer,*reinterpret_cast<volatile int*>(s+sizeof(void*)),member.FUN_0093dac0(),member.getSubType(),reinterpret_cast<ArrayHeader*>(s)->data); }
+    else { FUN_009b3200(writer,*reinterpret_cast<int*>(s+sizeof(void*)),member.FUN_0093dac0(),member.getSubType(),reinterpret_cast<ArrayHeader*>(s)->data); }
    }
    break;
   }
@@ -776,7 +774,7 @@ struct ZeroArchive {
     int FUN_00d607b0(const void* data, int size);
     void hkOArchive_write32u(unsigned int value);
 };
-static __declspec(noinline) int FUN_00e03100(Obj* p);
+static int FUN_00e03100(Obj* p);
 extern const char str_010ea424[];
 struct ZeroCopier {
     void* m_ppVirtualMethodTable;
@@ -794,7 +792,7 @@ struct ZeroCopier {
     unsigned char m_bStreamResult;
     void hkObjectCopier_writeZero(ZeroArchive& archive, const ZeroMember& member);
 };
-// @f3 0x009b34f0 (community match, verified in this file)
+// @f3 0x009b34f0
 namespace ZeroFill {
 
 struct MemberInfo {

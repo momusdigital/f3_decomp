@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nimaterialcolorcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nimaterialcolorcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nimaterialcolorcontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nimaterialcolorcontroller.cpp)
 
 extern "C" void* g_011f3f88;
 
@@ -142,7 +141,7 @@ struct NiMaterialColorController : NiPoint3InterpController
 };
 
 // Returns the name string selected by the low 3 bits of the flags field at offset 0x38.
-// @f3 0x008c5410 (community match, verified in this file)
+// @f3 0x008c5410
 namespace f3m_008c5410 {
 struct ColorControllerView8c5410
 {
@@ -451,7 +450,7 @@ class NiMaterialColorControllerA4B5
 };
 
 // Sets controller time for manager-controlled updates, then may evaluate the interpolator and update a material color channel.
-// @f3 0x008c5520 (community match, verified in this file)
+// @f3 0x008c5520
 // pdb: NiMaterialColorController::Update | NiMaterialColorController.obj | fnv360_0721_retail, objrun, medium
 // pdb params: UpdateData
 void NiMaterialColorControllerA4B5::FUN_00a4b580(NiUpdateDataA4B5& kUpdateData)
@@ -538,7 +537,7 @@ struct Stand840
     unsigned short selected;
     void Load(NiStream* stream);
 };
-// @f3 0x008c5760 (community match, verified in this file)
+// @f3 0x008c5760
 struct S0082b560_Stream
 {
     void FUN_0082b560();

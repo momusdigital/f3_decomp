@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/collide/deprecated/hkpreportcontactmgr.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/collide/deprecated/hkpreportcontactmgr.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/collide/deprecated/hkpreportcontactmgr.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/collide/deprecated/hkpreportcontactmgr.cpp)
 
 extern "C" void* DAT_010cc8bc;
 
@@ -97,7 +96,7 @@ struct CFCA90Object
     unsigned short m_remainingCount, m_ucUnknownByte;
     void hkpReportContactMgr_processContactImpl(CFCA90Shape*, CFCA90Shape*, void*, CFCA90Range*);
 };
-// @f3 0x00986af0 (community match, verified in this file)
+// @f3 0x00986af0
 void __cdecl hkpEntityCallbackUtil_fireContactProcessInternal(void*, void*);
 
 // pdb: hkpReportContactMgr::processContactImpl | hkpReportContactMgr.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
@@ -321,7 +320,7 @@ struct Owner
     void hkpReportContactMgr_removeContactPointImpl(unsigned short flags, unsigned int state);
 };
 // Builds a Contact from the owner's entities and state, calls FUN_00d01900 on the world, then calls FUN_00d001c0 on each active entity.
-// @f3 0x00986960 (community match, verified in this file)
+// @f3 0x00986960
 void __cdecl hkpWorldCallbackUtil_fireContactPointRemoved(World* world, Contact* eventData);
 void __cdecl hkpEntityCallbackUtil_fireContactPointRemovedInternal(Entity* entity, Contact* eventData);
 // pdb: hkpReportContactMgr::removeContactPointImpl | hkpReportContactMgr.obj | fnv360_0822_retail, objrun_open, high
@@ -390,7 +389,7 @@ struct S_Cfca40_Factory
     void hkpReportContactMgr_Factory_createContactMgr(S_Cfca40_AdjustedSource* first, S_Cfca40_AdjustedSource* second,
                        S_Cfca40_AdjustedSource* unused);
 };
-// @f3 0x00986aa0 (community match, verified in this file)
+// @f3 0x00986aa0
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long dwTlsIndex);
 extern unsigned long DAT_010f3170;
 struct S_Cfca40_TlsHeap
@@ -794,7 +793,7 @@ struct CollisionOwner
 };
 
 // Builds a CollisionPoint, passes it to FUN_00d01850 and to FUN_00d00110 for bodies with unk204 set; calls vf20 if unk020 is 1, else sets a8->unk000.
-// @f3 0x009867e0 (community match, verified in this file)
+// @f3 0x009867e0
 void FUN_00988bb0(int a, void* b);
 void FUN_00988180(void* a, void* b);
 // pdb: hkpReportContactMgr::addContactPointImpl | hkpReportContactMgr.obj | fnv360_0822_retail, objrun_open, low, conflict (skyrim: hkpReportContactMgr::addToiImpl)

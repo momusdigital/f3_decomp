@@ -1,13 +1,11 @@
 // staging/blk_00ca0000_o2_rtm_variant.cpp: hkQuaternion, AryType, RayCaster_rc1c, VelocityController and more (7 functions)
 #include <xmmintrin.h>
-// src/staging/blk_00ca0000_o2_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00ca0000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/staging/blk_00ca0000_o2_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
 // SSE_DECLARATIONS_DEFER_TO_SDK
 #include <windows.h>
-// src/staging/blk_00ca0000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ca0000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 void __cdecl _delete(void* p, int);
 extern "C" void NiFreeAlias(void*);
@@ -468,7 +466,7 @@ struct RefEntryObject
 {
     virtual void Unknown();
     virtual void Release();
-    volatile long referenceCount;
+    long referenceCount;
     void IncRefCount()
     {
         InterlockedIncrement(&referenceCount);
@@ -1302,7 +1300,7 @@ struct SpawnedObject20_b9537
 };
 unsigned int __cdecl PackBytesBigEndian(unsigned char a, unsigned char b, unsigned char c, unsigned char d);
 // Rect-like record used by InitRect and its helper.
-static __declspec(noinline) char CB1030ToLower(char c)
+static char CB1030ToLower(char c)
 {
     if (c >= 'A' && c <= 'Z')
         return (char)(c - 'A' + 'a');
@@ -2091,7 +2089,7 @@ struct RefCounted
 {
     virtual ~RefCounted();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement(&m_uiRefCount);
@@ -3453,7 +3451,7 @@ struct hkMemoryRouterC5E0
     hkMemoryAllocatorC5E0* m_pStreamAllocator;
 };
 // FUN_00cb0aa0: allocator-backed string dup. Takes the source string in the
-// caller's edi (private convention derived for this static noinline helper):
+// caller's edi (private convention derived for this static helper):
 // length via hkString_strLen (+1 for the NUL), block allocated through the task
 // memory router's allocator, contents filled by FUN_00cb1090.
 struct FNVTaskMemoryRouter;
@@ -3633,7 +3631,7 @@ struct S00cb87e0_Node
     int unk0C;
     __m128 v10;
     __m128 v20;
-    volatile float f30;
+    float f30;
     float f34;
     int unk38;
     int unk3C;
@@ -4106,25 +4104,15 @@ struct S00cb8590_cls
 static __forceinline void S00cb8590_swapAll(S00cb8590_Out* p)
 {
     p->unk10 = _byteswap_ulong(p->unk10);
-    _ReadWriteBarrier();
     p->unk14 = _byteswap_ulong(p->unk14);
-    _ReadWriteBarrier();
     p->unk18 = _byteswap_ulong(p->unk18);
-    _ReadWriteBarrier();
     p->unk1c = _byteswap_ulong(p->unk1c);
-    _ReadWriteBarrier();
     p->unk20 = _byteswap_ulong(p->unk20);
-    _ReadWriteBarrier();
     p->unk24 = _byteswap_ulong(p->unk24);
-    _ReadWriteBarrier();
     p->unk28 = _byteswap_ulong(p->unk28);
-    _ReadWriteBarrier();
     p->unk2c = _byteswap_ulong(p->unk2c);
-    _ReadWriteBarrier();
     p->unk30 = _byteswap_ulong(p->unk30);
-    _ReadWriteBarrier();
     p->unk34 = _byteswap_ulong(p->unk34);
-    _ReadWriteBarrier();
 }
 struct FUN_00c868b0_Obj
 {
@@ -4297,7 +4285,7 @@ struct ContextCB
     int capacity;
     int size;
 };
-static __declspec(noinline) void CopyCB(OutputCB* dest, const InputCB* src)
+static void CopyCB(OutputCB* dest, const InputCB* src)
 {
     dest->point = src->point;
     *(__m128*)&dest->x = *(__m128 const*)&src->x;
@@ -4633,7 +4621,7 @@ static inline float hkFloor(float x)
 {
     return (float)floor((double)x);
 }
-static __declspec(noinline) void S00cabcd0_HSV(float* b, float h, float s, float v, float* g, float* r)
+static void S00cabcd0_HSV(float* b, float h, float s, float v, float* g, float* r)
 {
     float* const* pb = &b;
     volatile float* vp = b;
@@ -4697,7 +4685,7 @@ static __declspec(noinline) void S00cabcd0_HSV(float* b, float h, float s, float
 extern "C" void _ReadWriteBarrier();
 extern "C" void __cdecl CopyIfNonEmpty(void*, int, int);
 extern int DAT_01268358;
-static __declspec(noinline) void* FUN_00cb0ad0(char* s, int maxLen)
+static void* FUN_00cb0ad0(char* s, int maxLen)
 {
     int len = hkString_strLen((int)s);
     if (len > maxLen)
@@ -4806,7 +4794,7 @@ struct S_ca4520
     bool IsDegenerate(unsigned int key) const;
 };
 static volatile int g_helperSink;
-__declspec(noinline) static int FUN_00cb0b10(int a, int b, int c)
+static int FUN_00cb0b10(int a, int b, int c)
 {
     g_helperSink = a + b + c;
     return g_helperSink;
@@ -4816,7 +4804,7 @@ struct SelfRef
     void* p;
 };
 static int g_sink;
-static __declspec(noinline) void FUN_00cb0b10(SelfRef self, const char* s, int len)
+static void FUN_00cb0b10(SelfRef self, const char* s, int len)
 {
     g_sink = (int)s + len;
     *(int*)self.p = g_sink;
@@ -4870,7 +4858,7 @@ struct ExtraArray
         m_pBase = 0;
         unk00 = (int)&DAT_010c7600;
     }
-    __declspec(noinline) void Resize(unsigned int capacity)
+    void Resize(unsigned int capacity)
     {
         if (capacity == unk08)
             return;
@@ -4901,7 +4889,7 @@ struct ExtraArray
         FUN_00aa10f0(old);
     }
     void ClearRecords();
-    __declspec(noinline) void FUN_00ca49a0(unsigned int i, const S_00ca49a0_Elem& e)
+    void FUN_00ca49a0(unsigned int i, const S_00ca49a0_Elem& e)
     {
         if (i >= m_uiESize)
         {
@@ -5084,7 +5072,6 @@ template <typename T> struct hkArray
             ResizeAudioStream(router->allocator, this, sizeof(T));
         }
         T* slot = m_data + m_iElementCount;
-        _ReadWriteBarrier();
         *slot = val;
         m_iElementCount++;
     }
@@ -5557,7 +5544,7 @@ struct VelocityController
     void FUN_00cb9290();
 };
 
-// @f3 0x0092b950 (community match, verified in this file)
+// @f3 0x0092b950
 extern "C" VelocityProperty* __cdecl FUN_007235f0(VelocityNode* node);
 
 struct __declspec(align(16)) Vec4f
@@ -5744,7 +5731,7 @@ NTCVt::NTCVt()
     m_50 = 0.0f;
 }
 
-// @f3 0x0092b9f0 (community match, verified in this file)
+// @f3 0x0092b9f0
 extern int DAT_010f33dc;
 extern float flt_00f7b22c;
 extern double dbl_00dbe5e0;
@@ -6450,7 +6437,7 @@ struct S00cbfaa0_Obj
     void hkpWorldRayCaster_castRaysFromSinglePoint(S00cbfaa0_Base* a0, S00cbfaa0_Src* a1, int a2, S00cbfaa0_Dst* a3, int a4, int a5, int a6);
 };
 
-// @f3 0x00943080 (community match, verified in this file)
+// @f3 0x00943080
 struct S00cbfaa0_Slot21
 {
     virtual void vf00();
@@ -7682,7 +7669,7 @@ struct BodyOwner
     int unk0c;
     int unk10;
     NiPointer<ShapeRef> shape;
-    __declspec(noinline) void FUN_00a29680();
+    void FUN_00a29680();
     __forceinline ShapeRef* GetShape(Body* current)
     {
         if (current)
@@ -7781,7 +7768,7 @@ struct ScriptProgram : ScaleShapeData
 {
 };
 void __cdecl FUN_00cbd9e0(float, ScriptProgram*);
-// @f3 0x0092ce00 (community match, verified in this file)
+// @f3 0x0092ce00
 extern const float g_zeroVec_0092ce00;
 
 namespace fn_0092ce00 {
@@ -8505,7 +8492,7 @@ __declspec(noinline) void copyQuaternionVector(hkVector4* out, const hkVector4* 
 {
     out->setQuad(in->getQuad());
 }
-__declspec(noinline) void hkQuaternion::FUN_00c66320(const hkQuaternion& a, const hkQuaternion& b)
+void hkQuaternion::FUN_00c66320(const hkQuaternion& a, const hkQuaternion& b)
 {
     quaternion_simd::__m128 u = a.m_vec.getQuad(), v = b.m_vec.getQuad();
     quaternion_simd::__m128 cross =
@@ -8529,7 +8516,7 @@ __declspec(noinline) void hkQuaternion::FUN_00c66320(const hkQuaternion& a, cons
     copyQuaternionVector(&m_vec, &result);
 }
 
-// @f3 0x00924a70 (community match, verified in this file)
+// @f3 0x00924a70
 void hkQuaternion::FUN_00cb2ca0(const hkVector4& axis, hkQuaternion& restOut, float& angleOut) const
 {
     restOut.m_vec.x = m_vec.x;
@@ -8773,13 +8760,13 @@ class bhkForceController : public NiTimeController
         unk18 = duration;
         flags = (flags & 0xFFF5) | 5;
         unk10 = 0.0f;
-        *(volatile unsigned short*)&unk08 = flags;
+        *(unsigned short*)&unk08 = flags;
         unk0c = 1.0f;
     }
 };
 }  // namespace fnv_00cb94a0
 
-// @f3 0x00931b40 (community match, verified in this file)
+// @f3 0x00931b40
 namespace f3m_00931b40 {
 struct S00931b40_Owner;
 
@@ -8820,7 +8807,7 @@ bool S00931b40_Owner::FUN_00931b40(S00931b40_Target* pkTarget)
 }
 }   // namespace f3m_00931b40
 
-// @f3 0x00931b80 (community match, verified in this file)
+// @f3 0x00931b80
 #include <string.h>
 // --- stand-ins for FUN_00931b80 (0x00931b80, 277 bytes) ---
 

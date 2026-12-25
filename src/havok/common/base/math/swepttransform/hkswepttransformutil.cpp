@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/math/swepttransform/hkswepttransformutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/swepttransform/hkswepttransformutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/math/swepttransform/hkswepttransformutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/swepttransform/hkswepttransformutil.cpp)
 
 // @fnv 0x00cf1480
 // pdb: hkSweptTransformUtil::setTimeInformation | hkSweptTransformUtil.obj | fnv360_0822_retail, call_gap, low
@@ -440,7 +439,7 @@ struct S_00cf10f0_Arr4
 };
 
 // Reads a count from the stream, resets arr, reserves n elements, loads n ints into arr->m_data and returns n*4 bytes.
-// @f3 0x00979c60 (community match, verified in this file)
+// @f3 0x00979c60
 extern long (__stdcall* DAT_00d9b080)(unsigned long);
 extern unsigned long DAT_010f3170;
 struct S_00cf10f0_TlsHeap
@@ -731,7 +730,7 @@ void __cdecl FUN_00cf1f80(const __m128& apTranslation, const __m128& second, Obj
         __m128& t = obj->m30;
         t = apTranslation;
     }
-    volatile float saved = ((volatile float*)&obj->m40)[3];
+    float saved = ((float*)&obj->m40)[3];
     __m128 v = obj->m80;
     __m128 result = _mm_mul_ps(_mm_shuffle_ps(v, v, 0x55), obj->m10);
     result = _mm_add_ps(result, _mm_mul_ps(_mm_shuffle_ps(v, v, 0x00), obj->m00));
@@ -739,8 +738,8 @@ void __cdecl FUN_00cf1f80(const __m128& apTranslation, const __m128& second, Obj
     result = _mm_add_ps(result, apTranslation);
     obj->m40 = result;
     obj->m50 = result;
-    ((volatile float*)&obj->m40)[3] = saved;
-    ((volatile float*)&obj->m50)[3] = 0.0f;
+    ((float*)&obj->m40)[3] = saved;
+    ((float*)&obj->m50)[3] = 0.0f;
 }
 
 extern double DAT_010924a8;

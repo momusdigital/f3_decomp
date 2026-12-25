@@ -110,7 +110,7 @@ struct C { void FUN_00845ad0(NiStream*); void FUN_00945640(NiObject*); void FUN_
 }
 // pdb: bhkRagdollTemplate::LinkObject | bhkRagdollTemplate.obj | fnv360_0822_retail, caller_sim, low
 // pdb params: arStream
-__declspec(noinline) void n_00945740::C::FUN_00945740(n_00945740::NiStream* s)
+void n_00945740::C::FUN_00945740(n_00945740::NiStream* s)
 {
     FUN_00845ad0(s);
     unsigned int count = s->FUN_0082a2b0();
@@ -158,7 +158,7 @@ void C_009a1a00::hkpBridgeConstraintAtom_init(int a)
 
 void __fastcall FUN_00922710(void*);
 
-__declspec(noinline) void __fastcall FUN_009b0420(char* p)
+void __fastcall FUN_009b0420(char* p)
 {
     FUN_00922710(p + 8);
 }
@@ -241,7 +241,7 @@ void hkpCapsuleTriangleAgent_initAgentFunc(char* p)
 void hkpSphereBoxAgent_staticGetPenetrations(int, int, int, int);
 
 // pdb: hkpSphereBoxAgent::getPenetrations | hkpSphereBoxAgent.obj | fnv360_0822_retail, vtable + bridge(vtable|vtable) + skyrim(vtable), high
-__declspec(noinline) void __stdcall hkpSphereBoxAgent_getPenetrations(int a, int b, int c, int d)
+void __stdcall hkpSphereBoxAgent_getPenetrations(int a, int b, int c, int d)
 {
     hkpSphereBoxAgent_staticGetPenetrations(a, b, c, d);
 }

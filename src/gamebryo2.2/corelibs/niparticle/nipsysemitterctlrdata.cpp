@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nipsysemitterctlrdata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysemitterctlrdata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nipsysemitterctlrdata.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysemitterctlrdata.cpp)
 
 extern "C" void* g_01202760;
 
@@ -105,7 +104,7 @@ void* __cdecl _FUN_00a7d330(void*);
 char* __cdecl FUN_00a7d510(char const*, unsigned int);
 char* __cdecl FUN_00a7d5e0(char const*, char const*);
 
-// @f3 0x00acc390 (community match, verified in this file)
+// @f3 0x00acc390
 // pdb: NiPSysEmitterCtlrData::GetViewerStrings | NiPSysEmitterCtlrData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void FUN_00c2bf00_shell::AppendBirthRateKeys(StrArr* pkStrings)

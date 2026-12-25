@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/serialize/hkphavoksnapshot.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/serialize/hkphavoksnapshot.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/serialize/hkphavoksnapshot.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/serialize/hkphavoksnapshot.cpp)
 
 struct CallbackInterface
 {
@@ -157,7 +156,7 @@ struct FUN_00cc08f0_cls
 };
 
 // Checks type matchers on *a2, allocates and links a new object into m_08, or clears the pointer when the back-reference matches.
-// @f3 0x00943e70 (community match, verified in this file)
+// @f3 0x00943e70
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned long DAT_010f3170;
 

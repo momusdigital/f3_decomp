@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nipathcontroller.cpp)
 
 typedef void NiRTTI;
 
@@ -337,8 +336,7 @@ struct SpawnedObject
 };
 
 // Allocates a 0x64-byte SpawnedObject, runs InitBase, sets its vtable and initializes its fields, returning the object or null on allocation failure.
-// @f3 0x008c5220 (community match, verified in this file)
-extern "C" void _ReadWriteBarrier(void);
+// @f3 0x008c5220
 
 // pdb: NiPathController::CreateObject | NiPathController.obj | fnv360_0822_retail, objopen_prop + bridge(caller_sim|objopen_prop) + skyrim(caller_sim), high
 SpawnedObject* __cdecl NiPathController_CreateObject() throw()
@@ -359,7 +357,6 @@ SpawnedObject* __cdecl NiPathController_CreateObject() throw()
         *(unsigned short volatile*)&p->m58 = 0;
         *(void* volatile*)&p->m48 = 0;
         p->m4c = (float)value;
-        _ReadWriteBarrier();
         *(int volatile*)&p->m60 = 1;
         p->m34 = 3;
         return p;
@@ -1271,7 +1268,7 @@ class NiPoint3
     NiPoint3 operator+(const NiPoint3&) const;
     void FUN_004a0c10();
     NiPoint3 Cross(const NiPoint3&) const;
-    __declspec(noinline) NiPoint3 FUN_0053d1a0(const NiPoint3& v) const
+    NiPoint3 FUN_0053d1a0(const NiPoint3& v) const
     {
         NiPoint3 r(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x);
         float len = (float)sqrt(r.x * r.x + r.y * r.y + r.z * r.z);

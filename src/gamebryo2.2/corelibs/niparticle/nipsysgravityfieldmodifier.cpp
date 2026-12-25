@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/niparticle/nipsysgravityfieldmodifier.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysgravityfieldmodifier.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/niparticle/nipsysgravityfieldmodifier.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/niparticle/nipsysgravityfieldmodifier.cpp)
 
 struct NiStream
 {
@@ -212,7 +211,7 @@ void FUN_00c2aa70_Class::FUN_00c2aa70(NiStream& aStream)
     ((FUN_00c2aa70_Base*)this)->LoadBinary(aStream);
     FUN_00c2aa70_Vec* a = (FUN_00c2aa70_Vec*)((char*)this + 0x30);
     a->LoadBinary(aStream);
-    volatile unsigned int* src = (volatile unsigned int*)((char*)this + 0x30);
+    volatile unsigned int* src = (unsigned int*)((char*)this + 0x30);
     src[0] = src[0];
     src[1] = src[1];
     src[2] = src[2];

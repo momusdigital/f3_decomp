@@ -1,7 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/bsshadermanager_nogf_variant.cpp - flag-variant unit created 2026-10-24 by flag_moves.py: the bytes and the matched neighbours of these functions
-// say /MT /O2 /GS /EHsc /Gy (unit src/bsshader/bsshadermanager.cpp lists /MT /O2 /GS /EHsc /Gy /GF). Declarations copied from that unit's skeleton; move the functions to their real
-// unit once identified.
+// src/bsshader/bsshadermanager_nogf_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "bsshadermanager_decls.h"
 #include <stddef.h>
@@ -180,10 +178,7 @@ class SkyShaderProperty
     NiPointer<NiTexture> m_spTexture;
     void SetTexture(NiTexture*);
 };
-#pragma intrinsic(sin, cos)
 // The shipped setter was built without optimization.
-#pragma optimize("", off)
-#pragma optimize("", on)
 void __cdecl FUN_00b4f2f0(int idx, ShadowSceneNode* p);
 struct ImageSpaceTexture
 {
@@ -796,7 +791,6 @@ struct FUN_00b7ff40
 };
 
 #include <math.h>
-// Shared checkpoint chk_eaaefe0e50c64877994e, revalidated 28 October 2026.
 
 // WIP: 6253 bytes, four native displacement bytes differ in positive-Z face.
 
@@ -1007,7 +1001,7 @@ __forceinline unsigned char ToByte(double f)
     return (unsigned char)f;
 }
 
-// @f3 0x00adbfc0 (community match, verified in this file)
+// @f3 0x00adbfc0
 extern NiPointer<NiTexture> DAT_0116f304;
 extern NiPointer<NiTexture> DAT_0116f300;
 extern NiPointer<NiTexture> DAT_0116f308;

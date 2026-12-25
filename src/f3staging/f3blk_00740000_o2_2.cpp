@@ -1,11 +1,10 @@
 #include <windows.h>
-// src/f3staging/f3blk_00740000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00740000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0074a170 (community match, verified in this file)
+// @f3 0x0074a170
 extern int* DAT_00f6ee80[];
 namespace f3m_0074a170 {
 namespace allowa1 {
@@ -20,7 +19,7 @@ bool __stdcall FUN_0074a170(Item* item,int index) {
 }
 }   // namespace f3m_0074a170
 
-// @f3 0x007555b0 (community match, verified in this file)
+// @f3 0x007555b0
 extern int* DAT_00f6ee80[]; extern const float DAT_00db38b8;
 namespace f3m_007555b0 {
 struct Target55 { bool FUN_006f8d70(); }; struct Aux55 { unsigned FUN_007ef480(); };

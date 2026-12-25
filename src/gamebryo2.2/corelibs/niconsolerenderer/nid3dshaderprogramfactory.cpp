@@ -821,7 +821,7 @@ struct ShaderEntryOwner
     void FUN_00e93cc0();
 };
 // Iterates nonnull elements, searches for matching list nodes, removes matches, and passes each element to FUN_00aa10f0.
-// @f3 0x00898890 (community match, verified in this file)
+// @f3 0x00898890
 struct ShaderEntryListStandIn
 {
     void __thiscall FUN_005878f0();

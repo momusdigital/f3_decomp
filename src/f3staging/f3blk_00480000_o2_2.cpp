@@ -6,12 +6,11 @@
 #include <windows.h>
 #include <string.h>
 #include <windows.h>
-// src/f3staging/f3blk_00480000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00480000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x0049add0 (community match, verified in this file)
+// @f3 0x0049add0
 namespace f3m_0049add0 {
 namespace S0049add0_ns {
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* addend);
@@ -53,7 +52,7 @@ struct S0049add0_List {
 struct S0049add0_Ref {
     virtual void vfn00();
     virtual void vfn04();
-    volatile long refCount;
+    long refCount;
 };
 struct S0049add0_Ptr {
     S0049add0_Ref* p;
@@ -251,7 +250,7 @@ bool S0049add0_Owner::FUN_0049add0(void* object, const S0049add0_Point* position
 }
 }   // namespace f3m_0049add0
 
-// @f3 0x00481490 (community match, verified in this file)
+// @f3 0x00481490
 extern void* g_heap_00481490;
 extern void* g_player_00481490;
 extern void* g_taskQueue_00481490;

@@ -1,5 +1,4 @@
 #include "f3_common.h"
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* lpAddend);
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(volatile long* lpAddend);

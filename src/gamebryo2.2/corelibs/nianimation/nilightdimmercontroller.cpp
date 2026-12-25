@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/nilightdimmercontroller.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilightdimmercontroller.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/nilightdimmercontroller.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/nilightdimmercontroller.cpp)
 
 extern "C" char __stdcall FUN_00a57c10(void* a);
 
@@ -197,7 +196,7 @@ class NiLightDimmerControllerW
     void NiLightDimmerController_Update(const float& fTime);
 };
 
-// @f3 0x008c6ee0 (community match, verified in this file)
+// @f3 0x008c6ee0
 extern int DAT_0108f41c;
 void* __cdecl FUN_00424d50(const void* pkType, void* pkObject);
 // pdb: NiLightDimmerController::Update | NiLightDimmerController.obj | fnv360_0822_retail, caller_sim, high

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/imagespaceeffectinterface.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceeffectinterface.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/imagespaceeffectinterface.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/imagespaceeffectinterface.cpp)
 
 extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volatile* plAddend);
 
@@ -222,7 +221,7 @@ template <class T> struct PipboyArray
 
     void FUN_00a90180(unsigned int uiSize);
 
-    __declspec(noinline) void FUN_00ba3aa0(unsigned int uiIndex, T const& kElem)
+    void FUN_00ba3aa0(unsigned int uiIndex, T const& kElem)
     {
         if (uiIndex >= m_usSize)
         {

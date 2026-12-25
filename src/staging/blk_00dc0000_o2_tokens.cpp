@@ -1,5 +1,5 @@
 #include "f3_common.h"
-// src/staging/blk_00dc0000_o2_tokens.cpp - staging unit created 2026-10-30 for 0x00dcc240 (flag review): blk_00dc0000_o2.cpp holds SSE helper
+// src/staging/blk_00dc0000_o2_tokens.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 // classes (inline functions passing __m128 by value) that make VC9 drop the private register convention of every static
 // function compiled after them; this function takes an argument in eax, so it gets a file without them.
 
@@ -16,7 +16,7 @@ struct S00dcc240_Stream
     virtual void Restore();
 };
 // pdb: eatWhiteSpace | hkIStream.obj | fnv360_0822_retail, call_seq, high (was: SkipWhitespace)
-static __declspec(noinline) void eatWhiteSpace(S00dcc240_Stream* stream)
+static void eatWhiteSpace(S00dcc240_Stream* stream)
 {
     int storage[16];
     char* buffer = (char*)storage;
@@ -48,7 +48,7 @@ static __declspec(noinline) void eatWhiteSpace(S00dcc240_Stream* stream)
 // Skips whitespace, then parses an optional sign and a decimal, octal, or hexadecimal integer from the stream, storing the sign in negative.
 // @fnv 0x00dcc240
 // pdb: readInteger64 | hkIStream.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
-static __declspec(noinline) unsigned __int64 readInteger64(S00dcc240_Stream* stream, bool* negative)
+static unsigned __int64 readInteger64(S00dcc240_Stream* stream, bool* negative)
 {
     int storage[64];
 

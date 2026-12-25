@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00720000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00720000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x0072eb80 (community match, verified in this file)
+// @f3 0x0072eb80
 #include <intrin.h>
 namespace f3m_0072eb80 {
 namespace workerA72eb {
@@ -294,7 +293,7 @@ bool Owner::FUN_0072eb80(Actor*actor,unsigned group) {
 
 }   // namespace f3m_0072eb80
 
-// @f3 0x00731b60 (community match, verified in this file)
+// @f3 0x00731b60
 #include <intrin.h>
 namespace f3m_00731b60 {
 namespace switchb60 {struct R2{bool FUN_00552a30();};struct Connection {

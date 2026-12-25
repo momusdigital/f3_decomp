@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-29 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/debugutil/statisticscollector/stream/hkstreamstatisticscollector.cpp)
 struct VirtualBase
 {
     virtual void v0();
@@ -111,7 +108,7 @@ struct MonitorChildren
     int size;
     int capacity;
     void Search(void* heap, int index, MonitorNode** value, int count);
-    __declspec(noinline) void CallWithFlag(void* heap, int index, MonitorNode** value)
+    void CallWithFlag(void* heap, int index, MonitorNode** value)
     {
         Search(heap, index, value, 1);
     }
@@ -155,7 +152,7 @@ struct NodeAllocator
     virtual void* allocate(int bytes);
 };
 extern "C" int __cdecl FUN_00cb0fa0(const char* a, const char* b);
-static __declspec(noinline) MonitorNode* FUN_00ddf070(const char* name, MonitorStrings* strings, MonitorNode* parent,
+static MonitorNode* FUN_00ddf070(const char* name, MonitorStrings* strings, MonitorNode* parent,
                                                       int first, int second)
 {
     if (!name)
@@ -447,7 +444,7 @@ struct MonitorTreeBuilder : Obj
     void FUN_00ddf740(MonitorNodeArray* roots, MonitorStrings* strings);
 };
 
-// @f3 0x00a651b0 (community match, verified in this file)
+// @f3 0x00a651b0
 namespace na651b0 {
 struct Block { Block* next; };
 struct Bucket { Block* head; int count; };
@@ -562,7 +559,7 @@ static __forceinline void* StrAlloc()
         b = (Block*)mem->FUN_008f6800(2, 0x16);
     return b;
 }
-static __declspec(noinline) Node* FUN_00a64f60(const char* name, Node* parent, int first, int second, StrArray* strings)
+static Node* FUN_00a64f60(const char* name, Node* parent, int first, int second, StrArray* strings)
 {
     if (!second)
         second = first;

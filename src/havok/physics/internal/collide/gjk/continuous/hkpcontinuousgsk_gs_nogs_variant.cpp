@@ -1,9 +1,6 @@
-// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk_gs_nogs_variant.cpp - flag-variant unit created 2026-10-24 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHsc /Gy (unit src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk_gs_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp)
 
 #include <xmmintrin.h>
 #include <math.h>
@@ -24,7 +21,7 @@ extern const double DAT_0101ffa0;  // 0.1
 extern const float DAT_0101e2bc;   // 0.1f
 extern const double DAT_0106b9e8;  // 0.9
 extern const float DAT_010177e8;   // 0.9f
-// @f3 0x00a417e0 (community match, verified in this file)
+// @f3 0x00a417e0
 void FUN_00a41610(void* a, float t, Sample* out);
 extern const double FUN_00dc2f10;
 extern const double FUN_00dc0ac8;

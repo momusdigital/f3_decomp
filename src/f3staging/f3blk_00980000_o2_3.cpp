@@ -1,11 +1,8 @@
-#pragma intrinsic(__rdtsc)
-#pragma intrinsic(_ReadWriteBarrier)
-// src/f3staging/f3blk_00980000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00980000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x0098b810 (community match, verified in this file)
+// @f3 0x0098b810
 namespace f3m_0098b810 {
 namespace w98b810
 {
@@ -90,7 +87,7 @@ void __cdecl FUN_0098b810(void)
 }
 }   // namespace f3m_0098b810
 
-// @f3 0x0098b7d0 (community match, verified in this file)
+// @f3 0x0098b7d0
 extern void* g_lock_0098b7d0;
 namespace f3m_0098b7d0 {
 
@@ -134,7 +131,7 @@ void RefHandleObj::FUN_0098b7d0()
 } // namespace fn_0098b7d0
 }   // namespace f3m_0098b7d0
 
-// @f3 0x00998850 (community match, verified in this file)
+// @f3 0x00998850
 extern unsigned long DAT_010f3170;
 namespace f3m_00998850 {
 namespace n998850 {
@@ -145,7 +142,7 @@ struct Allocator { void* FUN_008f6d30(int bytes, int memoryClass); };
 extern Allocator* (__stdcall* DAT_00d9b080)(unsigned long);
 void __cdecl FUN_00901f10(void* array, int elementSize);
 // pdb: hkAgentNnMachine_AllocateEntry | hkpAgentNnMachine.obj | fnv360_0822_retail, call_seq + bridge(caller|call_gap) + skyrim(call_seq), high
-static __declspec(noinline) Obj* hkAgentNnMachine_AllocateEntry(Track* track) {
+static Obj* hkAgentNnMachine_AllocateEntry(Track* track) {
  if(track->used<0x200u) {
   unsigned char* page=track->blocks.data[track->blocks.size-1];
   Obj* result=reinterpret_cast<Obj*>(page+track->used);
@@ -165,7 +162,7 @@ Obj* caller_of_FUN_00998850() { return hkAgentNnMachine_AllocateEntry(g_track); 
 }
 }   // namespace f3m_00998850
 
-// @f3 0x009988c0 (community match, verified in this file)
+// @f3 0x009988c0
 extern unsigned long DAT_010f3170;
 namespace f3m_009988c0 {
 namespace f3m_009988c0 {
@@ -190,7 +187,7 @@ struct LifoState
     BlockArray blocks;
 };
 // pdb: hkAgentNnMachine_DeallocateLastEntry | hkpAgentNnMachine.obj | fnv360_0822_retail, caller_sim + skyrim(caller_sim), high
-static __declspec(noinline) void hkAgentNnMachine_DeallocateLastEntry(LifoState* state)
+static void hkAgentNnMachine_DeallocateLastEntry(LifoState* state)
 {
     state->free -= 0x80;
     if (state->free == 0)
@@ -226,7 +223,7 @@ void caller_of_FUN_009988c0() { hkAgentNnMachine_DeallocateLastEntry(g_state_998
 }
 }   // namespace f3m_009988c0
 
-// @f3 0x00987cb0 (community match, verified in this file)
+// @f3 0x00987cb0
 namespace f3m_00987cb0 {
 // FUN_00987cb0 = Havok 5.5.0 hkpSimpleConstraintContactMgr::`scalar deleting destructor' (hkpDynamics.lib, hkpSimpleConstraintContactMgr.obj;
 // ??_GhkpSimpleConstraintContactMgr@@UAEPAXI@Z). The stock release object is byte-identical to the game.

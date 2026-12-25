@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/animation/ragdoll/instance/hkaragdollinstance_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/animation/ragdoll/instance/hkaragdollinstance.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/animation/ragdoll/instance/hkaragdollinstance_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/animation/ragdoll/instance/hkaragdollinstance.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/instance/hkaragdollinstance.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/ragdoll/instance/hkaragdollinstance.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/ragdoll/instance/hkaragdollinstance.cpp)
 #include "havok/hkaRagdollInstance.h"
 struct ArrayAllocator
 {
@@ -258,7 +255,7 @@ static __m128 dot3(__m128 a, __m128 b)
     __m128 v = _mm_mul_ps(a, b);
     return _mm_add_ss(_mm_shuffle_ps(v, v, 0xaa), _mm_add_ss(_mm_shuffle_ps(v, v, 0x55), v));
 }
-static __declspec(noinline) void FUN_00ce0ff0(SubObj* object, Pose32* pose)
+static void FUN_00ce0ff0(SubObj* object, Pose32* pose)
 {
     __m128 axis = _mm_load_ps(reinterpret_cast<float*>(object));
     __declspec(align(16)) float absAxis[4];
@@ -295,7 +292,7 @@ static __declspec(noinline) void FUN_00ce0ff0(SubObj* object, Pose32* pose)
     _mm_store_ps(reinterpret_cast<float*>(pose), result.value);
 }
 
-// @f3 0x00960bd0 (community match, verified in this file)
+// @f3 0x00960bd0
 #include <math.h>
 
 struct AxisVec
@@ -337,7 +334,7 @@ struct PoseCopy
 
 void __cdecl FUN_00901f10(void* arr, int elemSize);
 
-static __declspec(noinline) void FUN_009604c0(const AxisVec& axis, AxisQuat& rotation)
+static void FUN_009604c0(const AxisVec& axis, AxisQuat& rotation)
 {
     float side[4];
     side[0] = 0.0f;
@@ -520,7 +517,7 @@ class hkQuaternionCE2
     {
         m_vec.m_vComponents = _mm_xor_ps(DAT_010c4c00, q.m_vec.m_vComponents);
     }
-    __declspec(noinline) void SetProduct(const hkQuaternionCE2& q0, const hkQuaternionCE2& q1)
+    void SetProduct(const hkQuaternionCE2& q0, const hkQuaternionCE2& q1)
     {
         __m128 a = q0.m_vec.m_vComponents;
         __m128 b = q1.m_vec.m_vComponents;
@@ -579,7 +576,7 @@ class hkQsTransformCE2
         m_rotation.m_vec.m_vComponents = DAT_010c71b0;
         m_vScale.m_vComponents = _mm_set_ps1(1.0f);
     }
-    __declspec(noinline) void SetFromTransform(const hkTransformCE2& kTransform)
+    void SetFromTransform(const hkTransformCE2& kTransform)
     {
         m_rotation.set(kTransform.m_rotation);
         m_vTranslation = kTransform.m_vTranslation;
@@ -687,7 +684,7 @@ class hkQuaternionC21
     {
         m_vec.m_vComponents = _mm_xor_ps(DAT_010c4c00, q.m_vec.m_vComponents);
     }
-    __declspec(noinline) void SetProduct(const hkQuaternionC21& q0, const hkQuaternionC21& q1)
+    void SetProduct(const hkQuaternionC21& q0, const hkQuaternionC21& q1)
     {
         __m128 a = q0.m_vec.m_vComponents;
         __m128 b = q1.m_vec.m_vComponents;
@@ -746,7 +743,7 @@ class hkQsTransformC21
         m_rotation.m_vec.m_vComponents = DAT_010c71b0;
         m_vScale.m_vComponents = _mm_set_ps1(1.0f);
     }
-    __declspec(noinline) void SetFromTransform(const hkTransformC21& kTransform)
+    void SetFromTransform(const hkTransformC21& kTransform)
     {
         m_rotation.set(kTransform.m_rotation);
         m_vTranslation = kTransform.m_vTranslation;
@@ -899,7 +896,7 @@ class hkQuaternionC18
     {
         m_vec.m_vComponents = _mm_xor_ps(DAT_010c4c00, q.m_vec.m_vComponents);
     }
-    __declspec(noinline) void SetProduct(const hkQuaternionC18& q0, const hkQuaternionC18& q1)
+    void SetProduct(const hkQuaternionC18& q0, const hkQuaternionC18& q1)
     {
         __m128 a = q0.m_vec.m_vComponents;
         __m128 b = q1.m_vec.m_vComponents;
@@ -1134,7 +1131,7 @@ class hkQuaternionC17
     {
         m_vec.m_vComponents = _mm_xor_ps(DAT_010c4c00, q.m_vec.m_vComponents);
     }
-    __declspec(noinline) void FUN_00c66320(const hkQuaternionC17& q0, const hkQuaternionC17& q1)
+    void FUN_00c66320(const hkQuaternionC17& q0, const hkQuaternionC17& q1)
     {
         __m128 a = q0.m_vec.m_vComponents;
         __m128 b = q1.m_vec.m_vComponents;
@@ -1157,7 +1154,7 @@ class hkQsTransformC17
     hkQuaternionC17 m_rotation;
     hkVector4C17 m_vScale;
 
-    __declspec(noinline) void FUN_00ce5070(const hkTransformC17& kTransform)
+    void FUN_00ce5070(const hkTransformC17& kTransform)
     {
         m_rotation.set(kTransform.m_rotation);
         m_vTranslation = kTransform.m_vTranslation;

@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00955ac0 (community match, verified in this file)
+// @f3 0x00955ac0
 namespace f3m_00955ac0 {
 namespace pose_constraints {
 typedef float hkReal;

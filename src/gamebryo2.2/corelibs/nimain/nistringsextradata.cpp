@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nistringsextradata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nistringsextradata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nistringsextradata.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nistringsextradata.cpp)
 
 extern "C" void* g_011f5ebc;
 
@@ -245,7 +244,7 @@ struct StringsExtraDataViewer : ExtraDataViewerBase
 };
 
 // Appends the base viewer strings, the m_uiSize value and one formatted string per m_ppcValue entry to the viewer string array.
-// @f3 0x0085fd80 (community match, verified in this file)
+// @f3 0x0085fd80
 // pdb: NiStringsExtraData::GetViewerStrings | NiStringsExtraData.obj | fnv360_0822_retail, ustr_rel, low, conflict (skyrim: BGSAttachTechniquesUtil::ProcessAttachTechniques)
 // pdb params: pStrings
 void StringsExtraDataViewer::FUN_00a94ae0(ViewerStringArray* pViewerStrings)

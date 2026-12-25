@@ -1,12 +1,11 @@
 #include <windows.h>
 #include <math.h>
-// src/f3staging/f3blk_00900000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00900000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00900260 (community match, verified in this file)
+// @f3 0x00900260
 namespace f3m_00900260 {
 namespace f3m_00900260 {
 struct Matrix;
@@ -117,7 +116,7 @@ void Object::FUN_00900260(Bounds* out)
 }
 }   // namespace f3m_00900260
 
-// @f3 0x0090a3a0 (community match, verified in this file)
+// @f3 0x0090a3a0
 namespace f3m_0090a3a0 {
 namespace gizmo90a3a0 {
 struct __declspec(align(16)) Vec4 {
@@ -182,7 +181,7 @@ void AxisRenderer::FUN_0090a3a0(void* matrix, float scale, int mode)
 }
 }   // namespace f3m_0090a3a0
 
-// @f3 0x00904ea0 (community match, verified in this file)
+// @f3 0x00904ea0
 extern "C" void _ReadWriteBarrier();
 namespace Port904ea0 {
 struct WorldCtor;
@@ -991,7 +990,7 @@ WorldCtor* WorldCtor::FUN_00904ea0(WorldInfoCtor* info,int version) {
 }
 }
 
-// @f3 0x00916540 (community match, verified in this file)
+// @f3 0x00916540
 namespace f3m_00916540 {
 namespace box916540 {
 // x87 (FPU build) four-float vector, 16-byte aligned.

@@ -1,11 +1,10 @@
 #include <windows.h>
 #include <windows.h>
-// src/f3staging/f3blk_00a60000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00a60000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
-// @f3 0x00a6b1f0 (community match, verified in this file)
+// @f3 0x00a6b1f0
 namespace f3m_00a6b1f0 {
 // 0x00a6b1f0 (633 B): display plane, write the four corner points of the plane
 // quad: centre plus or minus the extent along the in-plane axis and along the

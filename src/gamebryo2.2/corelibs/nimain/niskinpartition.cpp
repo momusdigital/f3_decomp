@@ -116,7 +116,7 @@ struct RecursiveSpinLock
 extern RecursiveSpinLock g_011c5f80;
 extern unsigned int DAT_011c5f84;
 extern NiTAbstractPoolAllocator_unsigned_int NiTAbstractPoolAllocator_unsigned_int_instance;
-// @f3 0x0084dc20 (community match, verified in this file)
+// @f3 0x0084dc20
 struct LockValue
 {
     long m_value;

@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/actions/motor/hkpmotoraction_ehsc_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /EHs-c- /Gy (unit src/havok/physics/utilities/actions/motor/hkpmotoraction.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/utilities/actions/motor/hkpmotoraction_ehsc_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/actions/motor/hkpmotoraction.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/motor/hkpmotoraction.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/actions/motor/hkpmotoraction.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/actions/motor/hkpmotoraction.cpp)
 #include "havok/hkpMotorAction.h"
 
 class hkpRigidBody;
@@ -63,7 +60,7 @@ class hkpMotorActionMA : public hkpMotorAction
     hkpAction* hkpMotorAction_clone(const hkArrayMA<hkpEntity*>& newEntities, const hkArrayMA<hkpPhantom*>& newPhantoms) const;
 };
 
-// @f3 0x009da400 (community match, verified in this file)
+// @f3 0x009da400
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern unsigned int DAT_010f3170;
 

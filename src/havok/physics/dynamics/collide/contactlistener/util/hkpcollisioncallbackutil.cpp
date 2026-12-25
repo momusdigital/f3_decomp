@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/collide/contactlistener/util/hkpcollisioncallbackutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/collide/contactlistener/util/hkpcollisioncallbackutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/collide/contactlistener/util/hkpcollisioncallbackutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/collide/contactlistener/util/hkpcollisioncallbackutil.cpp)
 
 extern int DAT_010cb1e4;
 extern int DAT_010cb1c4;
@@ -28,7 +27,7 @@ struct FUN_00d0ae30_cls
     void FUN_00d0ae30(CallbackTarget* apTarget);
 };
 
-// @f3 0x006a37a0 (community match, verified in this file)
+// @f3 0x006a37a0
 struct Interface401 { unsigned int value; };
 struct Outer401 {
     virtual void slot00();

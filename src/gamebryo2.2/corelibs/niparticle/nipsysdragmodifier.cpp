@@ -312,7 +312,7 @@ void* __cdecl FUN_00a7d330(void* object);
 void* __cdecl FUN_00a7d5e0(const void* typeName, const void* value);
 void* __cdecl FUN_00a7d550(const void* typeName, float value);
 // Saves the modifier via NiPSysModifier::SaveBinary, then appends the drag object name, drag axis, percentage, range and falloff to the stream array.
-// @f3 0x00accab0 (community match, verified in this file)
+// @f3 0x00accab0
 // pdb: NiPSysDragModifier::GetViewerStrings | NiPSysDragModifier.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pkStrings
 void NiPSysDragShell::FUN_00c2c620(NiStream& stream)

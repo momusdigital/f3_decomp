@@ -1,8 +1,7 @@
 #include "f3_common.h"
-// src/havok/animation/animation/mapper/hkaskeletonmapperutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/mapper/hkaskeletonmapperutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/animation/mapper/hkaskeletonmapperutils.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/mapper/hkaskeletonmapperutils.cpp)
 
-// @f3 0x006f5500 (community match, verified in this file)
+// @f3 0x006f5500
 struct GlobalStub { float FUN_006e2a90(); };
 extern GlobalStub DAT_01079f68;
 struct X { void FUN_006f5500(int a, float b); };

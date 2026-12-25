@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/memory/allocator/hkmemoryallocator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/hkmemoryallocator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/memory/allocator/hkmemoryallocator.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/memory/allocator/hkmemoryallocator.cpp)
 
 struct TargetClass
 {
@@ -55,7 +54,7 @@ class FUN_00cbf1e0_cls
 };
 
 // Calls f1(arg) count times and stores each returned pointer into dest[i].
-// @f3 0x008d35c0 (community match, verified in this file)
+// @f3 0x008d35c0
 struct Vt00cbf1e0
 {
     virtual void s0();

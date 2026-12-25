@@ -1,11 +1,10 @@
 #include <windows.h>
-// src/f3staging/f3blk_00900000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00900000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00910b00 (community match, verified in this file)
+// @f3 0x00910b00
 namespace f3m_00910b00 {
 namespace Shape2035 {
 struct ObjectBase {
@@ -73,7 +72,7 @@ Shape::Shape(const Info* info):CollectionBase(0x1e) {
 }
 }   // namespace f3m_00910b00
 
-// @f3 0x0090cff0 (community match, verified in this file)
+// @f3 0x0090cff0
 extern float DAT_0104da48;
 namespace f3m_0090cff0 {
 namespace c_0090cff0 {
@@ -197,7 +196,7 @@ struct Collidable {
 inline float Min2(float x, float y) { return x < y ? x : y; }
 // Same-file static helper of the constructor (it has a private register
 // convention in the original, so it must be visible here with its real body).
-static __declspec(noinline) void FUN_0090c7b0(Collidable* collidable, const Vec4& extent)
+static void FUN_0090c7b0(Collidable* collidable, const Vec4& extent)
 {
     float minExtent = Min2(Min2(extent.x, extent.y), extent.z);
     if (minExtent < 0.5f)

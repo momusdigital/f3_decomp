@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/base/math/quaternion/hkquaternion.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/base/math/quaternion/hkquaternion.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/base/math/quaternion/hkquaternion.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/base/math/quaternion/hkquaternion.cpp)
 
 /* PACKET-DECLARATIONS IS PROVIDED BY THE CHECKER; DO NOT INCLUDE IT IN YOUR SUBMISSION.
    Only submit the TARGET definition and any genuinely missing declarations that are required
@@ -50,7 +49,7 @@ struct FUN_00cb24c0_cls
 };
 
 // Checks whether the squared length is within 0.001 of 1.0, ANDs that with the existing flag, and stores the result.
-// @f3 0x00924140 (community match, verified in this file)
+// @f3 0x00924140
 struct FUN_008d27a0_cls
 {
     void FUN_008d27a0(unsigned char* flag);
@@ -133,11 +132,11 @@ struct S00cb2550_Quat
 };
 
 // Converts a rotation matrix to a quaternion and stores the quaternion in self->q.
-// @f3 0x009241c0 (community match, verified in this file)
+// @f3 0x009241c0
 #include <math.h>
 
 // pdb: quaternionFromRotatation | hkQuaternion.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
-static __declspec(noinline) void FUN_00cb2550(S00cb2550_Quat* apQuat, const S00cb2550_Rot& arRot)
+static void FUN_00cb2550(S00cb2550_Quat* apQuat, const S00cb2550_Rot& arRot)
 {
     S00cb2550_V4 v;
     float trace = arRot(0, 0) + arRot(1, 1) + arRot(2, 2);
@@ -173,7 +172,7 @@ static __declspec(noinline) void FUN_00cb2550(S00cb2550_Quat* apQuat, const S00c
     apQuat->q = v;
 }
 
-volatile int g_in2550;
+int g_in2550;
 S00cb2550_Quat g_q2550;
 S00cb2550_Rot g_r2550;
 void FUN_00cb2550_caller()

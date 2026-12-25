@@ -1,9 +1,7 @@
-// src/havok/physics/dynamics/world/util/hkpworldoperationutil_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/dynamics/world/util/hkpworldoperationutil.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/dynamics/world/util/hkpworldoperationutil_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/util/hkpworldoperationutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldoperationutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/util/hkpworldoperationutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/hkpworldoperationutil.cpp)
 struct FUN_00cb7460_class
 {
     int __thiscall hkpAgentNnTrack_getSectorSize(int value);
@@ -2300,7 +2298,7 @@ struct List_cb3d10
     int m_iElementCount;
 };
 static Item_cb3d10* FindItemForThreshold(Owner_cb3d10* owner, List_cb3d10* list, int threshold, Item_cb3d10* target);
-volatile int g_cb3d10_thr;
+int g_cb3d10_thr;
 Owner_cb3d10* volatile g_cb3d10_owner;
 List_cb3d10* volatile g_cb3d10_list;
 Item_cb3d10* volatile g_cb3d10_target;
@@ -2988,7 +2986,7 @@ __forceinline int RemapOne(Cb4890_LocalBuffer<int>& used, int* mapped, Cb4890_Ch
 }
 static void RemapElements(const Cb4890_ElemArray& list, Cb4890_RemapTable* remap, Cb4890_Owner* owner,
                           Cb4890_IntArray* src, Cb4890_CharArray* out);
-volatile int g_cb4890[5];
+int g_cb4890[5];
 void Cb4890_caller();
 struct S00cb5100_WBits
 {
@@ -3344,7 +3342,7 @@ struct S00cb5100_World
     };
 };
 void ProcessSceneCallbacks(S00cb5100_World* w, S00cb5100_Body* b);
-static __declspec(noinline) S00cb5100_Body* FindItemForThreshold(S00cb5100_World* w, S00cb5100_Arr* arr, int n,
+static S00cb5100_Body* FindItemForThreshold(S00cb5100_World* w, S00cb5100_Arr* arr, int n,
                                                                  S00cb5100_Body* b)
 {
     if (w->size38 == 0 || arr->m_iElementCount == 0)
@@ -6095,7 +6093,7 @@ __forceinline void SplitIsland_Vec48::SplitIsland_appendNodeUnchecked(SplitIslan
     new (destination) int((int)value);
     ++cnt;
 }
-// @f3 0x009287f0 (community match, verified in this file)
+// @f3 0x009287f0
 // Fallout 3 0x009287f0: Havok 5.5.0 hkpWorldOperationUtil::splitSimulationIsland( currentIsland, world, newIslandsOut,
 // oldEntitiesOut ) (hkpDynamics.lib, hkpWorldOperationUtil.obj) plus the two island lock calls of the game's build around
 // the agent move. Namespace hk550 holds declarations cut from the Havok 5.5.0 SDK headers (preprocessed text): every

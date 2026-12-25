@@ -1,7 +1,6 @@
 #include "f3_common.h"
 #include "havok/hkMonitorStream.h"
-// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusviewer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusviewer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusviewer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/visualdebugger/viewer/collide/hkpconvexradiusviewer.cpp)
 
 void* DAT_01269cd0;
 void* DAT_01269010;
@@ -187,7 +186,7 @@ struct FUN_00d68940_cls
 };
 
 // Calls vSlot4 on the target object stored 0x14 bytes before this, passing a1+0xf0, a1+0x13 and DAT_01269010.
-// @f3 0x009f52e0 (community match, verified in this file)
+// @f3 0x009f52e0
 extern void* DAT_01169828;
 
 // pdb: hkpConvexRadiusViewer::inactiveEntityMovedCallback | hkpConvexRadiusViewer.obj | fnv360_0822_retail, vtable, medium
@@ -236,7 +235,7 @@ struct FUN_00d68aa0_cls
     void RemoveItem(FUN_00d68aa0_req* a1);
 };
 
-// @f3 0x009f5440 (community match, verified in this file)
+// @f3 0x009f5440
 struct FUN_009f5410_cls
 {
     int FindKeyIndex(void* key);
@@ -440,7 +439,7 @@ void FUN_00d68e60_cls::FUN_00d68e60(Owner* owner)
     {
         ResizeAudioStream((Allocator*)holder->unk10, pList, 4);
     }
-    unsigned int idx = *(volatile unsigned int*)&pList->m_uiItemCount;
+    unsigned int idx = *(unsigned int*)&pList->m_uiItemCount;
     void** ppData = pList->m_data;
     void** ppSlot = &ppData[idx];
     *ppSlot = pRecord;
@@ -775,7 +774,7 @@ struct D68970_Viewer : D68970_Primary, D68970_Listener
 };
 
 // Sweeps each body's transform and pushes the result to the display, bracketing the work with two profile records.
-// @f3 0x009f5310 (community match, verified in this file)
+// @f3 0x009f5310
 extern int g_stateResult;
 struct CpuObject
 {

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/bsshader/tileshaderproperty.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/bsshader/tileshaderproperty.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/bsshader/tileshaderproperty.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/bsshader/tileshaderproperty.cpp)
 
 extern "C" void* g_012007d8;
 
@@ -322,7 +321,7 @@ struct FUN_00bb7c30 : FUN_00ba8e50
 };
 
 // Initializes the object's texture pointers, color, float fields, flags and integer fields to their default values.
-// @f3 0x00b39a70 (community match, verified in this file)
+// @f3 0x00b39a70
 // pdb: TileShaderProperty::TileShaderProperty | TileShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: abUseTexturingProperty
 FUN_00bb7c30::FUN_00bb7c30(bool bFlag)
@@ -828,7 +827,7 @@ class RefObject_bb7d
   public:
     virtual ~RefObject_bb7d();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void IncRefCount()
     {
         InterlockedIncrement((long volatile*)&m_uiRefCount);

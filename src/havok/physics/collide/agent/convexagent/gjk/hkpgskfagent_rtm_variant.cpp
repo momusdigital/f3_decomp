@@ -1,9 +1,7 @@
-// src/havok/physics/collide/agent/convexagent/gjk/hkpgskfagent_rtm_variant.cpp - RTM variant unit created 2026-11-01 by rtm_route.py: community reworks of src/havok/physics/collide/agent/convexagent/gjk/hkpgskfagent.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with). Declarations copied from that unit's skeleton.
+// src/havok/physics/collide/agent/convexagent/gjk/hkpgskfagent_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/havok/physics/collide/agent/convexagent/gjk/hkpgskfagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/gjk/hkpgskfagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/convexagent/gjk/hkpgskfagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/gjk/hkpgskfagent.cpp)
 void __cdecl FUN_00dacc00();
 void __cdecl hkpGskBaseAgent_staticGetPenetrations();
 void __cdecl FUN_00dac450();
@@ -194,12 +192,12 @@ struct SweepFactors
 {
     union
     {
-        volatile unsigned int ticks;
+        unsigned int ticks;
         float a;
     };
     union
     {
-        volatile unsigned int laterTicks;
+        unsigned int laterTicks;
         float b;
     };
 };
@@ -210,9 +208,7 @@ struct CommandTimingEntry
     unsigned int m_uiEndTicks;
     void setTime()
     {
-        _ReadWriteBarrier();
-        volatile unsigned int t = (unsigned int)__rdtsc();
-        _ReadWriteBarrier();
+        unsigned int t = (unsigned int)__rdtsc();
         m_uiStartTicks = t;
     }
 };
@@ -308,7 +304,7 @@ static __forceinline void calcTimInfo(const hkMotionStateS& ms0, const hkMotionS
                                       hkVector4S& timInfo, SweepFactors& work)
 {
     work.b = deltaTime;
-    work.a = work.b * (*(const volatile float*)&(ms0.m_vCenterOfMass1(3)));
+    work.a = work.b * (*(const float*)&(ms0.m_vCenterOfMass1(3)));
     work.b *= ms1.m_vCenterOfMass1(3);
     __m128 r0 = _mm_load_ss(&work.a);
     __m128 s0 = _mm_shuffle_ps(r0, r0, 0);
@@ -317,8 +313,8 @@ static __forceinline void calcTimInfo(const hkMotionStateS& ms0, const hkMotionS
         (_mm_mul_ps((_mm_shuffle_ps((_mm_load_ss(&work.b)), (_mm_load_ss(&work.b)), 0)),
                     (_mm_sub_ps((ms1.m_vCenterOfMass1.m_vComponents), (ms1.m_vCenterOfMass0.m_vComponents)))))));
     timInfo(3) =
-        (*(const volatile float*)&(ms0.m_kDeltaAngle(3))) * work.a * (*(const volatile float*)&(ms0.m_fObjectRadius)) +
-        (*(const volatile float*)&(ms1.m_kDeltaAngle(3))) * work.b * (*(const volatile float*)&(ms1.m_fObjectRadius));
+        (*(const float*)&(ms0.m_kDeltaAngle(3))) * work.a * (*(const float*)&(ms0.m_fObjectRadius)) +
+        (*(const float*)&(ms1.m_kDeltaAngle(3))) * work.b * (*(const float*)&(ms1.m_fObjectRadius));
 }
 
 struct hkGskAgentS
@@ -336,7 +332,7 @@ struct hkGskAgentS
     void __thiscall hkpGskfAgent_processCollision(const hkCdBodyS& a, const hkCdBodyS& b, const hkInputS& input, void* result);
 };
 
-// @f3 0x00a35890 (community match, verified in this file)
+// @f3 0x00a35890
 extern "C" void* DAT_00fdf044;
 typedef void* (__stdcall* Getter00a3)(DWORD);
 extern char DAT_00e8603c[];

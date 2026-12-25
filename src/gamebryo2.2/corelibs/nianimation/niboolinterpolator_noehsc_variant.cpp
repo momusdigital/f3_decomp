@@ -1,7 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/niboolinterpolator_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS /Gy (unit src/gamebryo2.2/corelibs/nianimation/niboolinterpolator.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/gamebryo2.2/corelibs/nianimation/niboolinterpolator_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 int __stdcall FUN_00a53070(unsigned short usChannel);
 struct FUN_00a53080_shell
@@ -71,7 +69,7 @@ struct FUN_00a530a0_shell
     int unk00;
     int unk04;
     int unk08;
-    volatile unsigned char unk0c;
+    unsigned char unk0c;
     int unk10;
 
     unsigned char __thiscall FUN_00a530a0(int unused);

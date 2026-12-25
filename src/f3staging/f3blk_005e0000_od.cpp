@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_005e0000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_005e0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x005f69c0 (community match, verified in this file)
+// @f3 0x005f69c0
 #include <math.h>
 
 class PointB9 {
@@ -33,7 +32,7 @@ struct Point2 {
 struct MeshRefBase {
     virtual void Slot0();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
     void Release() { if (!InterlockedDecrement(&refs)) Destroy(); }
 };
 struct FormBase {
@@ -215,7 +214,7 @@ public:
         capacity = 0;
         Reserve(initial);
     }
-    __declspec(noinline) virtual ~BSScrapArray() { Clear(); }
+    virtual ~BSScrapArray() { Clear(); }
     virtual NavMeshSearchLink* Allocate(unsigned);
     virtual void Free(void*);
     virtual void MoveStorage(unsigned, unsigned);

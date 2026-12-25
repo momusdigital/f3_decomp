@@ -91,7 +91,7 @@ extern int DAT_011765d8, DAT_011765e0, DAT_011765dc;
 extern float DAT_0106894c, DAT_011765c4, DAT_01068948, DAT_011765d4, DAT_011765d0, DAT_011765cc, DAT_011765c8;
 // pdb: ImageSpaceEffectVATSScan::UpdateParams | ImageSpaceEffectVATSScan.obj | fnv360_0822_retail, caller_sim, medium
 // pdb params: pParam
-__declspec(noinline) bool n_00b3b7f0::C::FUN_00b3b7f0(void*)
+bool n_00b3b7f0::C::FUN_00b3b7f0(void*)
 {
     x->oc->S(DAT_011765d8);
     x->o10->S(DAT_011765e0);
@@ -166,7 +166,7 @@ struct C { char p0[0x70]; float f70; char p1[0x78 - 0x74]; int i78; int i7c; cha
 }
 // pdb: BoltShaderProperty::CleanupBolt | BoltShaderProperty.obj | fnv360_0822_retail, call_seq, medium
 // pdb params: afTimeDelta, afSpeed
-__declspec(noinline) void n_00b43d70::C::FUN_00b43d70(float a, float b)
+void n_00b43d70::C::FUN_00b43d70(float a, float b)
 {
     float t = a * b;
     int n = (int)(a * ((float)i188 / f70));

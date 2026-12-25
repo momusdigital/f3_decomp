@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/packfile/hkpackfiledata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/packfile/hkpackfiledata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/packfile/hkpackfiledata.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/packfile/hkpackfiledata.cpp)
 
 struct FUN_00e05950_class
 {
@@ -290,7 +289,7 @@ struct Crux53_Named
     void SetName(const char* newName);
 };
 // Frees the current name string and assigns the result of FUN_00cb1410(newName).
-// @f3 0x00a49b80 (community match, verified in this file)
+// @f3 0x00a49b80
 typedef void* (__stdcall *TlsGetter366)(unsigned long index);
 extern TlsGetter366 DAT_00d9b080;
 namespace NameHeap366 {

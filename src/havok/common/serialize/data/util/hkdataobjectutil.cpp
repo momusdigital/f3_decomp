@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/serialize/data/util/hkdataobjectutil.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/util/hkdataobjectutil.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/serialize/data/util/hkdataobjectutil.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/serialize/data/util/hkdataobjectutil.cpp)
 
 struct FUN_00dc35e0_class
 {
@@ -66,7 +65,7 @@ struct S_00dc3ce0_Array
     }
 };
 
-// @f3 0x00934540 (community match, verified in this file)
+// @f3 0x00934540
 extern int DAT_00e31f48;
 struct Pair_934540 { int x; int y; };
 struct Vec_934540
@@ -78,7 +77,7 @@ struct Vec_934540
 };
 int __cdecl FUN_00934440(Pair_934540* a, Pair_934540* b, void* c);
 
-static __declspec(noinline) int FUN_009344d0(Vec_934540* q, Vec_934540* p, void* c)
+static int FUN_009344d0(Vec_934540* q, Vec_934540* p, void* c)
 {
     Pair_934540 t;
     Pair_934540 a;
@@ -112,7 +111,7 @@ extern GlobalObj_cls* DAT_01268b08;
 extern "C" int __cdecl FUN_00dc32c0(int a1, int a2, int a3);
 
 // Calls v0c on DAT_01268b08, then passes a1, obj->v10() and that result to FUN_00dc32c0 and returns its result.
-// @f3 0x006103a0 (community match, verified in this file)
+// @f3 0x006103a0
 class LandscapeForm {
 public:
  virtual void v000();
@@ -205,7 +204,7 @@ int __cdecl FUN_00dc3500(char* buffer,LandscapeForm* form,int level,short x,shor
 namespace fnv_00dc3530 {
 extern int DAT_01268b08;
 
-// @f3 0x00a498d0 (community match, verified in this file)
+// @f3 0x00a498d0
 extern "C" int __cdecl hkString_strCmp(int key, int* table);
 int* __cdecl FUN_0093e470();
 struct Owner;
@@ -1503,7 +1502,7 @@ struct DClass_dc3a80
     }
 };
 
-// @f3 0x00922910 (community match, verified in this file)
+// @f3 0x00922910
 namespace f3m_00922910 {
 class hkPairMap64
 {

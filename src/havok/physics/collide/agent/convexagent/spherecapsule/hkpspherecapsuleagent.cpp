@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent/convexagent/spherecapsule/hkpspherecapsuleagent.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spherecapsule/hkpspherecapsuleagent.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent/convexagent/spherecapsule/hkpspherecapsuleagent.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent/convexagent/spherecapsule/hkpspherecapsuleagent.cpp)
 
 struct S_00d3ef70_CdBody;
 struct S_00d3ef70_Input;
@@ -88,7 +87,7 @@ extern char DAT_010ce81c;
 struct AgentDispatchDescriptor {
     const void* dispatchTable;
     unsigned char isFlipped;
-    volatile unsigned int tag;
+    unsigned int tag;
 };
 struct CollisionDispatcher {
     void hkpSphereCapsuleAgent_getPenetrations(void* bodyB, void* bodyA, void* input, AgentDispatchDescriptor* descriptor);
@@ -156,7 +155,7 @@ struct S_00d3ef70_Collector {
     virtual void AddCdBodyPair(const S_00d3ef70_CdBody& a, const S_00d3ef70_CdBody& b);
 };
 
-// @f3 0x009c80e0 (community match, verified in this file)
+// @f3 0x009c80e0
 extern unsigned long DAT_0116913c;
 extern const char str_00e7f2c0[];
 extern const char str_00e32798[];

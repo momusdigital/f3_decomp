@@ -1,9 +1,7 @@
-// src/staging/blk_00c80000_o2_gs_nogs_rtm_variant.cpp - variant unit created 2026-11-01 by rtm_route.py: community reworks of src/staging/blk_00c80000_o2.cpp that match byte for byte only
-// with VC9 RTM (cl 15.00.21022.08, the compiler the game was built with) and /MT /O2 /GS- /EHsc /Gy (unit lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton.
+// src/staging/blk_00c80000_o2_gs_nogs_rtm_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
 #include "f3_common.h"
-// src/staging/blk_00c80000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00c80000_o2.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 extern int DAT_010c53dc;
 extern int DAT_01267e60;
@@ -195,7 +193,7 @@ extern NiAllocator DAT_011f6238;
 struct RefObject
 {
     int unk00;
-    volatile long referenceCount;
+    long referenceCount;
 };
 struct RefNode
 {
@@ -2759,7 +2757,7 @@ void __cdecl FreeNodeC9A(void* pvNode);
 template <class T> class BSSimpleListC9A
 {
   public:
-    __declspec(noinline) void Remove(const T& kItem)
+    void Remove(const T& kItem)
     {
         for (BSSimpleListC9A* pkNode = this; pkNode->m_pkNext; pkNode = pkNode->m_pkNext)
         {
@@ -4991,9 +4989,9 @@ struct S00c90090_Self
 struct SpawnedAllocHolder;
 SpawnedAllocHolder* __cdecl FUN_00c85750();
 extern "C" double clobber_c929e0(double);
-static __declspec(noinline) void FUN_00c927c0(void* p, void* q)
+static void FUN_00c927c0(void* p, void* q)
 {
-    volatile int sink = 0;
+    int sink = 0;
     char* s = (char*)FUN_00c85750();
     if (p)
         sink = 1;
@@ -5008,9 +5006,9 @@ static __declspec(noinline) void FUN_00c927c0(void* p, void* q)
     if (p)
         sink = 5;
 }
-static __declspec(noinline) void InvokeOnAllOwners(void* a, void* b)
+static void InvokeOnAllOwners(void* a, void* b)
 {
-    volatile int sink = 0;
+    int sink = 0;
     if (a)
         sink = 1;
     clobber_c929e0(2.0);
@@ -5023,7 +5021,7 @@ struct RefObjectC9
 {
     virtual void Unknown();
     virtual void Destroy();
-    volatile long refs;
+    long refs;
     void IncRefCount()
     {
         InterlockedIncrement(&refs);
@@ -5071,7 +5069,7 @@ struct ListC9
     ListC9* next;
     ListC9(const SmartC9& p) : item(p), next(0)
     {}
-    __declspec(noinline) void FUN_00631540(const SmartC9& p)
+    void FUN_00631540(const SmartC9& p)
     {
         if (!p.pointer)
             return;
@@ -5529,7 +5527,7 @@ struct S00c89ec0_Owner
         return unk350;
     }
 };
-__declspec(noinline) int __stdcall FUN_00c84ec0(void* apObject);
+int __stdcall FUN_00c84ec0(void* apObject);
 struct ShareChildShape
 {
     virtual void V0();
@@ -5676,7 +5674,7 @@ class ScaleOwner
     void bhkRigidBodyCinfo_Scale(float scale);
 };
 
-// @f3 0x008fe5c0 (community match, verified in this file)
+// @f3 0x008fe5c0
 struct __declspec(align(16)) ScaleVector { float x,y,z,w; __forceinline void Set(float value){x=y=z=w=value;} };
 // pdb: bhkRigidBodyCinfo::Scale | bhkRigidBody.obj | fnv360_0822_retail, objrun + bridge(call_gap|call_dedup), high
 void ScaleOwner::bhkRigidBodyCinfo_Scale(float scale)

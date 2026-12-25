@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/compound/collection/extendedmeshshape/hkpextendedmeshshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/extendedmeshshape/hkpextendedmeshshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/compound/collection/extendedmeshshape/hkpextendedmeshshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/collection/extendedmeshshape/hkpextendedmeshshape.cpp)
 
 struct hkMemoryAllocator;
 
@@ -233,7 +232,7 @@ struct FUN_00d55a90_cls
     int __thiscall FUN_00d55a90(int a1, int a2);
 };
 
-// @f3 0x009e3420 (community match, verified in this file)
+// @f3 0x009e3420
 struct ChildF3
 {
     virtual void v00();
@@ -287,7 +286,7 @@ int FUN_00d55a90_cls::FUN_00d55a90(int a1, int a2)
     int i = 0;
     if (self->m_iGroupCount > 0)
     {
-        volatile int off = 0;
+        int off = 0;
         do
         {
             GroupF3* pGroup = self->m_pGroups;
@@ -461,7 +460,7 @@ struct S_00d55bd0_MeshShape
     unsigned int hkpExtendedMeshShape_getNextKey(unsigned int initialKey) const;
 };
 
-// @f3 0x009e3d00 (community match, verified in this file)
+// @f3 0x009e3d00
 struct TriSubpartF3
 {
     int unk00, unk04, unk08, unk0C;
@@ -745,7 +744,7 @@ struct bhkShapeOwner
     int hkpExtendedMeshShape_getFirstKey();
 };
 
-// @f3 0x009e3c70 (community match, verified in this file)
+// @f3 0x009e3c70
 extern "C" char* __cdecl FUN_00a564b0(char* result, const void* v0, const void* v1, const void* v2, float tol);
 // pdb: hkpExtendedMeshShape::getFirstKey | hkpExtendedMeshShape.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, high
 // pdb: hkpExtendedMeshShape::getFirstKey | hkpExtendedMeshShape.obj | fnv360_0822_retail, bridge_fnvpc, high (was: GetShapeKey)

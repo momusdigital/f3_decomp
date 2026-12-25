@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nianimation/niboolinterpolator.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/niboolinterpolator.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nianimation/niboolinterpolator.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nianimation/niboolinterpolator.cpp)
 
 // @fnv 0x00a53070
 // pdb: ActorPathHandler::NoPathUpdate | ActorPathHandler.obj | fnv360_0721_beta, vtable, medium
@@ -103,7 +102,7 @@ struct NiBoolData
 {
     virtual void F0();
     virtual void F1();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecrementRefCount()
     {
         if (InterlockedDecrement(&m_uiRefCount) == 0)
@@ -171,7 +170,7 @@ struct FUN_00a530a0_shell
     int unk00;
     int unk04;
     int unk08;
-    volatile unsigned char unk0c;
+    unsigned char unk0c;
     int unk10;
 
     unsigned char __thiscall FUN_00a530a0(int unused);

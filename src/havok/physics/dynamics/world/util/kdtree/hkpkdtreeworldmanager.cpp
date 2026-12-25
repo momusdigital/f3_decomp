@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/dynamics/world/util/kdtree/hkpkdtreeworldmanager.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/kdtree/hkpkdtreeworldmanager.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/dynamics/world/util/kdtree/hkpkdtreeworldmanager.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/dynamics/world/util/kdtree/hkpkdtreeworldmanager.cpp)
 
 struct FUN_00c917a0_shell
 {
@@ -469,7 +468,7 @@ struct __declspec(align(16)) S00d0a560_Frame
 {
     int unk10;
     int unk14;
-    volatile unsigned int tk;
+    unsigned int tk;
     FUN_00d9e000_Obj l1c;
     FUN_00d9e000_Obj s24;
     S00d0a560_S30 s30;

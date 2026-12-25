@@ -1,5 +1,4 @@
-// src/havok/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/animation/waveletcompressed/hkawaveletcompressedanimation.cpp)
 
 #include "havok/hkaWaveletCompressedAnimation.h"
 
@@ -44,7 +43,7 @@ public:
     hkUint16 m_flags;
     hkUint16 m_pad06;
     hkReal m_fScalar;
-    volatile unsigned char m_enabled;
+    unsigned char m_enabled;
     hkReal m_offset;
     hkReal m_linearTolerance;
     hkReal m_angularTolerance;
@@ -55,7 +54,7 @@ public:
 };
 
 // Initializes solver parameters such as m_maxIterations, m_fScalar, and tolerance values to their default values.
-// @f3 0x0050d260 (community match, verified in this file)
+// @f3 0x0050d260
 namespace f3m_0050d260 {
 struct SolverSettingsView50d260
 {
@@ -101,7 +100,7 @@ public:
     void FUN_00e2f8e0(float fTime, int iB, int iD, int iE);
 };
 
-// @f3 0x00584760 (community match, verified in this file)
+// @f3 0x00584760
 void __cdecl FUN_005845b0(ObjE2F8* self, float time, int first, int second, int fourth, int fifth);
 
 // pdb: GamePlayFormulas::GetActorSwimWalkSpeed | GamePlayFormulas.obj | fnv360_0822_retail, objrun, low, conflict (skyrim: CombatFormulas::CalcHandToHandDamage)
@@ -150,8 +149,8 @@ struct e2f910_Stream
     e2f910_Cls* ctrl;
 };
 
-volatile int g_e2f910_a2 = 0;
-volatile int g_e2f910_a4 = 0;
+int g_e2f910_a2 = 0;
+int g_e2f910_a4 = 0;
 e2f910_Stream* volatile g_e2f910_stream = 0;
 
 struct hkBoolE2FA {
@@ -175,7 +174,7 @@ void __cdecl FUN_00e51140(float* out, int n);
 }  // namespace fnv_00e300b0
 
 // Swaps the byte order of a float by reinterpreting its bits as a 32-bit integer and reversing the four bytes.
-// @f3 0x0061dbe0 (community match, verified in this file)
+// @f3 0x0061dbe0
 // FUN_0061dbe0 (51 bytes, symbol ?FUN_0061dbe0@@YAXIAAI000@Z): __cdecl void taking an unsigned value and FOUR unsigned
 // references - the forward-compression digits 0 in that mangling repeat the reference parameter type, so earlier reports
 // about a "zero-length array" are a misreading. Their body just splits the value into four byte fields:
@@ -204,7 +203,6 @@ struct DestWrapPre { float* p; DestWrapPre(float* q) : p(q) {} };
 
 struct DestWrap { float* p; DestWrap(float* q) : p(q) {} };
 
-extern "C" void __cdecl _ReadWriteBarrier(void);
 struct SwapCountsE2 {
     int a, b, c, d, e, f, g, h, i, j, k, l, m;
     float n;
@@ -213,7 +211,6 @@ struct SwapCountsE2 {
 
 #include <string.h>
 extern "C" unsigned __int64 __rdtsc(void);
-extern "C" void _ReadWriteBarrier(void);
 typedef void* (__stdcall* S00e306d0_TlsFn)(unsigned long);
 extern unsigned long DAT_0126835c;
 extern const char str_010eb358[];
@@ -231,9 +228,7 @@ struct S00e306d0_Stream {
         char* p = m_curr;
         if (p < m_kRayEnd) {
             *(const char**)p = str_010eb358;
-            _ReadWriteBarrier();
             unsigned int tb = (unsigned int)__rdtsc();
-            _ReadWriteBarrier();
             *(unsigned int*)(p + 4) = *&tb;
             if (0) memmove(&tb, &tb, 4);
             p += 12;
@@ -245,9 +240,7 @@ struct S00e306d0_Stream {
         char* p = m_curr;
         if (p < m_kRayEnd) {
             *(const char**)p = str_010c41f8;
-            _ReadWriteBarrier();
             unsigned int te = (unsigned int)__rdtsc();
-            _ReadWriteBarrier();
             *(unsigned int*)(p + 4) = *&te;
             if (0) memmove(&te, &te, 4);
             p += 12;
@@ -306,7 +299,6 @@ extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc();
 
 extern "C" unsigned long DAT_0126835c;
-extern "C" void _ReadWriteBarrier();
 
 class hkStackAllocator {public:char* m_pTileTemplate;};
 

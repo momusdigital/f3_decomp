@@ -44,207 +44,207 @@ extern char DAT_0117827c;
 extern char DAT_01179690;
 extern char DAT_011797a4;
 
-__declspec(noinline) void FUN_00d86c20()
+void FUN_00d86c20()
 {
     IMP_00d9b098(&DAT_0106cd60);
 }
 
-__declspec(noinline) void FUN_00d87cc0()
+void FUN_00d87cc0()
 {
     IMP_00d9b098(&DAT_0106e334);
 }
 
 // pdb: `dynamic atexit destructor for 'BSRenderer::SuspendCriticalSection'' | BSRenderer.obj | tesv_win, objopen_prop, low
-__declspec(noinline) void FUN_00d87e00()
+void FUN_00d87e00()
 {
     IMP_00d9b098(&DAT_0106fc34);
 }
 
-__declspec(noinline) void FUN_00d89eb0()
+void FUN_00d89eb0()
 {
     IMP_00d9b098(&DAT_010718f8);
 }
 
-__declspec(noinline) void FUN_00d89f70()
+void FUN_00d89f70()
 {
     IMP_00d9b098(&DAT_01071c00);
 }
 
-__declspec(noinline) void FUN_00d94870()
+void FUN_00d94870()
 {
     IMP_00d9b098(&DAT_01073ab4);
 }
 
-__declspec(noinline) void FUN_00d94890()
+void FUN_00d94890()
 {
     IMP_00d9b098(&DAT_01073a9c);
 }
 
-__declspec(noinline) void FUN_00d94980()
+void FUN_00d94980()
 {
     IMP_00d9b098(&DAT_01073c68);
 }
 
-__declspec(noinline) void FUN_00d94ae0()
+void FUN_00d94ae0()
 {
     IMP_00d9b098(&DAT_01073d3c);
 }
 
-__declspec(noinline) void FUN_00d951b0()
+void FUN_00d951b0()
 {
     IMP_00d9b098(&DAT_01074280);
 }
 
-__declspec(noinline) void FUN_00d95a70()
+void FUN_00d95a70()
 {
     IMP_00d9b098(&DAT_010762c0);
 }
 
-__declspec(noinline) void FUN_00d95a80()
+void FUN_00d95a80()
 {
     IMP_00d9b098(&DAT_01076318);
 }
 
-__declspec(noinline) void FUN_00d95a90()
+void FUN_00d95a90()
 {
     IMP_00d9b098(&DAT_010762e4);
 }
 
-__declspec(noinline) void FUN_00d96860()
+void FUN_00d96860()
 {
     IMP_00d9b098(&DAT_01079148);
 }
 
 // pdb: `dynamic atexit destructor for 'FalloutRadio::RadioUpdateCriticalSection'' | FalloutRadio.obj | fnv360_0822_retail, objopen_prop, low
-__declspec(noinline) void FUN_00d968b0()
+void FUN_00d968b0()
 {
     IMP_00d9b098(&DAT_01079364);
 }
 
-__declspec(noinline) void FUN_00d96950()
+void FUN_00d96950()
 {
     IMP_00d9b098(&DAT_010796e8);
 }
 
-__declspec(noinline) void FUN_00d96b70()
+void FUN_00d96b70()
 {
     IMP_00d9b098(&DAT_01079cd4);
 }
 
-__declspec(noinline) void FUN_00d97790()
+void FUN_00d97790()
 {
     IMP_00d9b098(&DAT_0107b118);
 }
 
-__declspec(noinline) void FUN_00d977a0()
+void FUN_00d977a0()
 {
     IMP_00d9b098(&DAT_0107b0d0);
 }
 
-__declspec(noinline) void FUN_00d977b0()
+void FUN_00d977b0()
 {
     IMP_00d9b098(&DAT_0107b0ec);
 }
 
-__declspec(noinline) void FUN_00d977c0()
+void FUN_00d977c0()
 {
     IMP_00d9b098(&DAT_0107b080);
 }
 
-__declspec(noinline) void FUN_00d97800()
+void FUN_00d97800()
 {
     IMP_00d9b098(&DAT_0107b2b4);
 }
 
-__declspec(noinline) void FUN_00d978b0()
+void FUN_00d978b0()
 {
     IMP_00d9b098(&DAT_0107b6e0);
 }
 
-__declspec(noinline) void FUN_00d98270()
+void FUN_00d98270()
 {
     IMP_00d9b098(&DAT_0108ed00);
 }
 
 // pdb: `dynamic atexit destructor for 'NiTexture::ms_kTextureListCriticalSection'' | NiTexture.obj | tesv_win, objrun_prop, low
-__declspec(noinline) void FUN_00d982b0()
+void FUN_00d982b0()
 {
     IMP_00d9b098(&DAT_0108ee80);
 }
 
-__declspec(noinline) void FUN_00d98360()
+void FUN_00d98360()
 {
     IMP_00d9b098(&DAT_0108f180);
 }
 
-__declspec(noinline) void FUN_00d98380()
+void FUN_00d98380()
 {
     IMP_00d9b098(&DAT_0108f300);
 }
 
 // pdb: `dynamic atexit destructor for 'NiPalette::ms_kPaletteListCriticalSection'' | NiPalette.obj | tesv_win, objopen_prop, low
-__declspec(noinline) void FUN_00d984a0()
+void FUN_00d984a0()
 {
     IMP_00d9b098(&DAT_01090680);
 }
 
 // pdb: `dynamic atexit destructor for 'NiMetricsLayer::ms_kMutex'' | NiMetricsLayer.obj | tesv_win, objrun_open, low
-__declspec(noinline) void FUN_00d98640()
+void FUN_00d98640()
 {
     IMP_00d9b098(&DAT_01090a14);
 }
 
-__declspec(noinline) void FUN_00d98700()
+void FUN_00d98700()
 {
     IMP_00d9b098(&DAT_01091880);
 }
 
-__declspec(noinline) void FUN_00d988a0()
+void FUN_00d988a0()
 {
     IMP_00d9b098(&DAT_01092980);
 }
 
-__declspec(noinline) void FUN_00d98d00()
+void FUN_00d98d00()
 {
     IMP_00d9b098(&DAT_010f3194);
 }
 
-__declspec(noinline) void FUN_00d98d10()
+void FUN_00d98d10()
 {
     IMP_00d9b098(&DAT_010f327c);
 }
 
-__declspec(noinline) void FUN_00d98f50()
+void FUN_00d98f50()
 {
     IMP_00d9b098(&DAT_01169120);
 }
 
-__declspec(noinline) void FUN_00d99050()
+void FUN_00d99050()
 {
     IMP_00d9b098(&DAT_0116d6c8);
 }
 
-__declspec(noinline) void FUN_00d99190()
+void FUN_00d99190()
 {
     IMP_00d9b098(&DAT_0116daf4);
 }
 
-__declspec(noinline) void FUN_00d99230()
+void FUN_00d99230()
 {
     IMP_00d9b098(&DAT_0116ed00);
 }
 
-__declspec(noinline) void FUN_00d99eb0()
+void FUN_00d99eb0()
 {
     IMP_00d9b098(&DAT_0117827c);
 }
 
-__declspec(noinline) void FUN_00d9a410()
+void FUN_00d9a410()
 {
     IMP_00d9b098(&DAT_01179690);
 }
 
-__declspec(noinline) void FUN_00d9a550()
+void FUN_00d9a550()
 {
     IMP_00d9b098(&DAT_011797a4);
 }

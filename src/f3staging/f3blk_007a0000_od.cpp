@@ -1,12 +1,11 @@
 #include <math.h>
 #include <windows.h>
-// src/f3staging/f3blk_007a0000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_007a0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x007a6880 (community match, verified in this file)
+// @f3 0x007a6880
 extern "C" void* memcpy(void*, const void*, unsigned);
 extern "C" void* __cdecl _alloca(unsigned);
 struct Vec { float x,y,z; Vec() {} Vec(float a,float b,float c):x(a),y(b),z(c) {} Vec operator-(const Vec& b) const { return Vec(x-b.x,y-b.y,z-b.z); } float SquaredLength() const { return x*x+y*y+z*z; } Vec& operator=(const Vec& b) { memcpy(this,&b,12);return *this; } };
@@ -175,7 +174,7 @@ Entry item=entries[i];entries[i]=entries[k];entries[k]=item;
 }
 }
 
-// @f3 0x007be880 (community match, verified in this file)
+// @f3 0x007be880
 namespace ExplosionScene {
 inline float Abs(float x) {return (float)fabs((double)x);}
 struct Point { float x,y,z; Point() {} Point(float a,float b,float c):x(a),y(b),z(c) {} float Len() { float f=x*x+y*y+z*z;return (float)sqrt((double)f); } };
@@ -809,7 +808,7 @@ void Explosion::FUN_007be880()
 
 }
 
-// @f3 0x007bfe30 (community match, verified in this file)
+// @f3 0x007bfe30
 // FUN_007bfe30 (4698 bytes): explosion decal/impact placement, a port of FNV 0x009ae6e0.
 // Compiled as /MT /O2 /GS /EHsc /Gy (the pack lists /Od /Oy-; the target is optimised code): full match there.
 // Fake matches: the dead comparison locals at the top of the function, and the named float in Floor().

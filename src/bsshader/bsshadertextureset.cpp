@@ -10,10 +10,6 @@
 #include "bsshadertextureset_types_BSShaderTextureSet.h"
 
 // @fnv 0x004ab230
-#pragma optimize("", off)
-#pragma optimize("y", off)
-#pragma optimize("y", on)
-#pragma optimize("", on)
 
 // Looks up the texture name for a texture type, resolves it via BSShaderManager::GetTexture, and assigns it to textureOut with refcount handling.
 // @fnv 0x00ba87f0

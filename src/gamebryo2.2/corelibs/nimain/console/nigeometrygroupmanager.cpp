@@ -1,4 +1,3 @@
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
 
 extern int DAT_0109df2c;
 extern int DAT_011f4ab4;

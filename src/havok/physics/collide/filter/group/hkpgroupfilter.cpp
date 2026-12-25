@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/filter/group/hkpgroupfilter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/filter/group/hkpgroupfilter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/filter/group/hkpgroupfilter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/filter/group/hkpgroupfilter.cpp)
 
 #include "havok/hkpGroupFilter.h"
 
@@ -9,7 +8,7 @@ struct FUN_00e48970_struct : public hkpGroupFilter
     void hkpGroupFilter_disableCollisionsUsingBitfield(unsigned int, unsigned int);
 };
 
-// @f3 0x00a76990 (community match, verified in this file)
+// @f3 0x00a76990
 // pdb: hkpGroupFilter::disableCollisionsUsingBitfield | hkpGroupFilter.obj | fnv360_0822_retail, objrun, high
 // pdb params: layerBitsA, layerBitsB
 // pdb: hkpGroupFilter::disableCollisionsUsingBitfield | hkpGroupFilter.obj | fnv360_0822_retail, objrun, high (was: ClearMaskedBits)
@@ -271,7 +270,7 @@ class GFilterE488 : public hkpGroupFilter
 };
 
 // For each of 32 collision groups, if infoA has the bit set, OR infoB into the group mask, and if infoB has the bit set, OR infoA into it.
-// @f3 0x00a768f0 (community match, verified in this file)
+// @f3 0x00a768f0
 // pdb: hkpGroupFilter::enableCollisionsUsingBitfield | hkpGroupFilter.obj | fnv360_0822_retail, objrun + skyrim(objrun), high
 void GFilterE488::hkpGroupFilter_enableCollisionsUsingBitfield(hkUint32 infoA, hkUint32 infoB) {
     for (int i = 0; i < 32; ++i) {

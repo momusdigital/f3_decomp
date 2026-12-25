@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/common/visualize/hkcommandrouter.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkcommandrouter.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/common/visualize/hkcommandrouter.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/common/visualize/hkcommandrouter.cpp)
 
 struct FUN_00dd95b0_Source
 {
@@ -54,7 +53,7 @@ struct MessageProcessor
     void __thiscall ProcessInputData(InputProvider* source);
 };
 // Reads a byte buffer from source and, for each byte, fetches a MessageContext and passes its active pointer with the byte to sink.FUN_00cb1870.
-// @f3 0x00a615c0 (community match, verified in this file)
+// @f3 0x00a615c0
 struct FUN_00922710_Sink
 {
     void __thiscall FUN_00922710(int value, InputProvider* source);

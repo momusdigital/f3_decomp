@@ -1,8 +1,6 @@
 // bsshader/tallgrassshaderproperty.cpp: TallGrassShaderProperty, Holder, PointerMap (8 functions)
 #include "f3_common.h"
 #include "tallgrassshaderproperty_decls.h"
-#pragma optimize("", off)
-#pragma optimize("", on)
 // Iterates the grass map, destroys each grass entry, then clears the map and resets two globals.
 // @fnv 0x00b62970
 // pdb: TallGrassShaderProperty::RemoveAllGrass | TallGrassShaderProperty.obj | fnv360_0822_retail, call_gap, low
@@ -290,7 +288,7 @@ GeometryCacheEntry* __cdecl TallGrassShaderProperty_GetCachedGeometry(IntegerDat
 void* __cdecl _memmove(void*, const void*, unsigned int);
 
 // Looks up a cached grass group for the cell, creating and attaching a new one to the node when none has remaining capacity, and returns its remaining count.
-// @f3 0x00ae0e70 (community match, verified in this file)
+// @f3 0x00ae0e70
 struct NiTStringPointerMap_00e93020;
 NiTStringPointerMap_00e93020* __cdecl GetArrayHolder();
 // pdb: TallGrassShaderProperty::GetGrassGroup | TallGrassShaderProperty.obj | fnv360_0822_retail, call_gap_sim, medium
@@ -403,7 +401,7 @@ struct MapObject
 {
     virtual void slot0();
     virtual void DeleteThis();
-    volatile long refs;
+    long refs;
     void DecRef()
     {
         if (InterlockedDecrement(&refs) == 0)

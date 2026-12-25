@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer_gs_ehsc_nogs_noehsc_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /O2 /GS- /EHs-c- /Gy (unit src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp lists /MT /O2 /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer_gs_ehsc_nogs_noehsc_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/utilities/dynamics/inertia/hkpinertiatensorcomputer.cpp)
 struct State
 {
     int first;
@@ -116,7 +113,7 @@ struct CE50Body
     }
 };
 // Diagnostic hypothesis: box mass-property helper implementations.
-__declspec(noinline) void __cdecl FUN_00cebaf0(const float* radii, float mass, CE50Body* result)
+void __cdecl FUN_00cebaf0(const float* radii, float mass, CE50Body* result)
 {
     _mm_store_ps(&result->center.x, _mm_setzero_ps());
     result->mass = mass;
@@ -126,7 +123,7 @@ __declspec(noinline) void __cdecl FUN_00cebaf0(const float* radii, float mass, C
     result->inertia.row1.y = scale * (radii[0] * radii[0] + radii[2] * radii[2]);
     result->inertia.row2.z = scale * (radii[0] * radii[0] + radii[1] * radii[1]);
 }
-static __declspec(noinline) void FUN_00cebfd0(CE50Body* body, float scale)
+static void FUN_00cebfd0(CE50Body* body, float scale)
 {
     body->mass *= scale;
     body->inertia.row0.x *= scale;
@@ -139,7 +136,7 @@ static __declspec(noinline) void FUN_00cebfd0(CE50Body* body, float scale)
     body->inertia.row2.y *= scale;
     body->inertia.row2.z *= scale;
 }
-// @f3 0x009727c0 (community match, verified in this file)
+// @f3 0x009727c0
 struct __declspec(align(16)) FUN_00971350
 {
     float volume, mass;
@@ -283,7 +280,7 @@ struct OutBlock
     float m20, m21, m22, m23;
 };
 
-__declspec(noinline) __int64 __cdecl FUN_00cebaf0(float* source, float value, void* dest)
+__int64 __cdecl FUN_00cebaf0(float* source, float value, void* dest)
 {
     if (value <= 0.0f)
         return 1;
@@ -308,7 +305,7 @@ inline float MaxVal(float a, float b)
     return a > b ? a : b;
 }
 
-// @f3 0x009733c0 (community match, verified in this file)
+// @f3 0x009733c0
 static __forceinline float NativeMaximum(float a, float b)
 {
     return b > a ? b : a;
@@ -416,7 +413,7 @@ struct S00cf0690_Mass
     S00cf0690_Vec center;
     S00cf0690_Vec row0, row1, row2;
 };
-static __declspec(noinline) void FUN_00cebfd0(S00cf0690_Mass* p, float density)
+static void FUN_00cebfd0(S00cf0690_Mass* p, float density)
 {
     float newMass = density * p->volume;
     float k = newMass / p->mass;

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/gamebryo2.2/corelibs/nimain/nivectorextradata.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nivectorextradata.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/gamebryo2.2/corelibs/nimain/nivectorextradata.cpp (Xbox 360 source path: d:/_fallout3/platforms/common/code/gamebryo2.2/corelibs/nimain/nivectorextradata.cpp)
 
 extern int g_011f5e84;
 
@@ -74,7 +73,7 @@ struct FUN_00a92290_shell : NiVectorExtraData
     void FUN_00a92290(StrArr* apViewerStrings);
 };
 
-// @f3 0x0085e0f0 (community match, verified in this file)
+// @f3 0x0085e0f0
 // pdb: NiVectorExtraData::GetViewerStrings | NiVectorExtraData.obj | fnv360_0822_retail, ustr, medium
 // pdb params: pStrings
 void FUN_00a92290_shell::FUN_00a92290(StrArr* pStringArray)

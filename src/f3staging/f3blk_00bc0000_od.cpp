@@ -1,10 +1,9 @@
-// src/f3staging/f3blk_00bc0000_od.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00bc0000_od.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00bcb0e0 (community match, verified in this file)
+// @f3 0x00bcb0e0
 #include <intrin.h>
 
 namespace ArchiveLookupB0E0 {
@@ -141,7 +140,6 @@ bool __cdecl FUN_00bcb0e0(void* request)
 
                         ArchiveGroup* const& groups = archive->Groups();
 
-                        _ReadWriteBarrier();
 
                         int offset = entryIndex * static_cast<int>(sizeof(ArchiveEntry));
 
@@ -168,7 +166,7 @@ bool __cdecl FUN_00bcb0e0(void* request)
 
 }
 
-// @f3 0x00bc7610 (community match, verified in this file)
+// @f3 0x00bc7610
 namespace f3m_00bc7610 {
 struct FUN_00bc7610_Owner
 {
@@ -213,7 +211,7 @@ float FUN_00bc7610_Owner::FUN_00bc7610()
 }
 }   // namespace f3m_00bc7610
 
-// @f3 0x00bd1850 (community match, verified in this file)
+// @f3 0x00bd1850
 void* operator new(unsigned int,void* p) { return p; }
 #include <string.h>
 extern "C" unsigned long __readfsdword(unsigned long);
@@ -407,7 +405,7 @@ FUN_00bd0770::FUN_00bd0770() {
  position=DAT_0108ec68;
  flags=0;gain=frequency=0.0f;unk230=unk234=unk238=0;
 }
-__declspec(noinline) FUN_00bd0770& FUN_00bd0770::FUN_00bd0830(const FUN_00bd0770& b) {
+FUN_00bd0770& FUN_00bd0770::FUN_00bd0830(const FUN_00bd0770& b) {
  nameBuffer[0]=0;filenameBuffer[0]=0;
  if(b.name){char* d=name;const char* s=b.name;while((*d++=*s++)!=0){}}
  if(b.filename){char* d=filename;const char* s=b.filename;while((*d++=*s++)!=0){}}
@@ -469,7 +467,7 @@ struct Sound {
 };
 struct Entry {Entry* next;unsigned key;FUN_00bd0910* value;};
 struct Map { virtual void v00(); virtual unsigned Hash(unsigned); virtual bool Equals(unsigned,unsigned); unsigned unk04;Entry** buckets;unsigned unk0c;
- __declspec(noinline) bool FUN_00bea7b0(unsigned key,FUN_00bd0910** out){unsigned h=Hash(key);for(Entry* e=buckets[h];e;e=e->next)if(Equals(key,e->key)){*out=e->value;return true;}return false;}
+ bool FUN_00bea7b0(unsigned key,FUN_00bd0910** out){unsigned h=Hash(key);for(Entry* e=buckets[h];e;e=e->next)if(Equals(key,e->key)){*out=e->value;return true;}return false;}
  void FUN_00880f70(unsigned,FUN_00bd0910*); };
 struct Audio {
  unsigned unk000;

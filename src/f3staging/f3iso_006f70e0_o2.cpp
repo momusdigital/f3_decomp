@@ -5,7 +5,7 @@
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x006f70e0 (community match, verified in this file)
+// @f3 0x006f70e0
 namespace f3m_006f70e0 {
 namespace talking {
 struct Actor;
@@ -26,13 +26,13 @@ struct ProcessTable {
 };
 struct Sound {
     unsigned handle;
-    __declspec(noinline) bool active();
+    bool active();
 };
 struct Process {
     ProcessTable* table;
     char unknown04[0x308];
     Sound sound;
-    __declspec(noinline) bool highTalking(Actor*);
+    bool highTalking(Actor*);
     bool baseTalking(Actor*);
 };
 struct Actor {
@@ -40,7 +40,7 @@ struct Actor {
     Process* process;
     char unknown64[0x11];
     char talkingFlag;
-    __declspec(noinline) bool hasPackage();
+    bool hasPackage();
     bool FUN_006f70e0();
 };
 // pdb: Actor::IsTalking | Actor.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, low, conflict (skyrim: TESForm::IsActor)

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/internal/collide/mopp/machine/hkpmoppkdopgeometriesvirtualmachine.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppkdopgeometriesvirtualmachine.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/mopp/machine/hkpmoppkdopgeometriesvirtualmachine.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/mopp/machine/hkpmoppkdopgeometriesvirtualmachine.cpp)
 
 struct __declspec(align(16)) E5CF70Solver
 {
@@ -322,7 +321,7 @@ struct FUN_00e65080_cls
 };
 
 // Adds item to m_34 if absent, calls FUN_00e65040 when m_b8 is clear or item matches m_bc, and sets m_c0 when m_b0 is true.
-// @f3 0x00a9b5f0 (community match, verified in this file)
+// @f3 0x00a9b5f0
 void __cdecl FUN_00901f10(void* list, unsigned int stride);
 
 struct ListW130
@@ -395,7 +394,7 @@ struct hkVector4
 };
 struct hkBool
 {
-    volatile char m_cBooleanValue;
+    char m_cBooleanValue;
     hkBool& operator=(bool e)
     {
         m_cBooleanValue = (char)e;
@@ -455,7 +454,7 @@ struct E65Solver
     void FUN_00e65140(E65Out* out, int v);
     void FUN_00e65d90(E65Input* in, E65Key* key, int param);
 };
-// @f3 0x00a9c360 (community match, verified in this file)
+// @f3 0x00a9c360
 // pdb: hkpMoppKDopGeometriesVirtualMachine::queryMopp | hkpMoppKDopGeometriesVirtualMachine.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: code, queryInput, kDopGeometries
 void E65Solver::FUN_00e65d90(E65Input* apInput, E65Key* key, int aiDataBlock)
@@ -563,7 +562,7 @@ struct hkpMoppFindAllVirtualMachine
 };
 
 // Interprets a MOPP bytecode stream, updating primitiveOffset and properties, and appends decoded primitive indices to results.
-// @f3 0x00a9c450 (community match, verified in this file)
+// @f3 0x00a9c450
 void __cdecl FUN_00901f10(void*, unsigned int);
 // pdb: hkpMoppFindAllVirtualMachine::queryOnTree | hkpMoppFindAllVirtualMachine.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: query, PC
@@ -1024,7 +1023,7 @@ struct S_00e65140_VM
 };
 
 // Executes a Mopp byte-code stream, updating the DOP bounds and recording primitive hits via FUN_00e65080.
-// @f3 0x00a9b6a0 (community match, verified in this file)
+// @f3 0x00a9b6a0
 // pdb: hkpMoppKDopGeometriesVirtualMachine::queryMoppKDopGeometriesRecurse | hkpMoppKDopGeometriesVirtualMachine.obj | fnv360_0822_retail, objrun_prop, low
 // pdb params: query, PC
 void S_00e65140_VM::FUN_00e65140(const S_00e65140_Query* query, const unsigned char* PC)

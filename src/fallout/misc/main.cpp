@@ -67,7 +67,7 @@ __declspec(dllimport) int __stdcall MessageBoxA(void*, const char*, const char*,
 __declspec(dllimport) void __stdcall ExitProcess(unsigned int);
 
 // Calls FUN_004da670 with pThis[2] and pThis[3]; on failure formats an error message with FUN_0086d580, shows a MessageBoxA and calls ExitProcess(0).
-// @f3 0x006e4240 (community match, verified in this file)
+// @f3 0x006e4240
 extern char DAT_0106f500[];
 int __cdecl FUN_00490420(int, int);
 
@@ -487,7 +487,7 @@ void __stdcall FUN_00870680(void*);
 void __cdecl FUN_00706320(int);
 
 // If the byte at offset 0x4cc is set, calls FUN_00706320(0) and clears that byte.
-// @f3 0x00bb6d80 (community match, verified in this file)
+// @f3 0x00bb6d80
 void operator delete(void* p);
 
 struct Obj
@@ -1254,7 +1254,7 @@ struct GlobalObject_00633c90
 extern NiPointer<NiNode> g_011d86bc;
 
 // Clears the three global objects by assigning null to g_011d86bc, g_011d86a8 and g_011d8690.
-// @f3 0x006e12f0 (community match, verified in this file)
+// @f3 0x006e12f0
 struct Receiver799 { void FUN_006e1120(int index); };
 // pdb: BGSSaveLoadQueuedSubBufferMap::LoadAllQueuedSubBuffers | BGSLoadGameSubBuffer.obj | fnv360_0822_retail, call_gap, low
 void __fastcall FUN_0086beb0(void* self)

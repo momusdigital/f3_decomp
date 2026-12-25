@@ -1,10 +1,7 @@
 #include "f3_common.h"
-// src/staging/blk_00ca0000_od_o2_gs_nood_nogs_variant.cpp - flag-variant unit created 2026-10-27 by flag_proofs.py: contributor code for these functions matched byte for
-// byte only under /MT /Gy /O2 /GS- /EHsc (unit src/staging/blk_00ca0000_od.cpp lists /MT /Od /Oy- /GS /EHsc /Gy). Declarations copied from that unit's skeleton; move the functions
-// to their real unit once identified.
+// src/staging/blk_00ca0000_od_o2_gs_nood_nogs_variant.cpp: functions kept apart from their main file (build/units.json gives the flags they build with)
 
-// src/staging/blk_00ca0000_od.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, od code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00ca0000_od.cpp: functions whose original source file is not known yet
 #include "../../include/layout_support.h"
 
 #include <xmmintrin.h>
@@ -38,8 +35,7 @@ __forceinline void cbfTimer(const char* name)
     if (cmd < (CbfTimerCmd*)stream->m_pCurrentCommand)
     {
         cmd->m_pCommandName = name;
-        _ReadWriteBarrier();
-        volatile unsigned int stamped = (unsigned int)__rdtsc();
+        unsigned int stamped = (unsigned int)__rdtsc();
         cmd->m_uiStartTicks = stamped;
         stream->m_kRayEnd = (char*)(cmd + 1);
     }
@@ -116,7 +112,7 @@ struct CbfOwner
     void hkpWorldRayCaster_castRay(CbfTarget* obj, CbfSrc* src, int* p3, int p4, int p5);
 };
 
-// @f3 0x00942be0 (community match, verified in this file)
+// @f3 0x00942be0
 #include <xmmintrin.h>
 extern "C" __declspec(dllimport) void* __stdcall TlsGetValue(unsigned long);
 extern "C" unsigned __int64 __rdtsc(void);

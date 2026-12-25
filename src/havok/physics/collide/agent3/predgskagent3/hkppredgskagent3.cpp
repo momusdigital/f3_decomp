@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/agent3/predgskagent3/hkppredgskagent3.cpp)
 
 extern "C" void __cdecl FUN_00d41860(int a, int b, int c, int d);
 // @fnv 0x00d418b0
@@ -52,7 +51,7 @@ struct ResultData
     void __thiscall FUN_00dafcd0(void* a, void* b, void* c);
 };
 // Calls one of two handlers on result based on record->type, clears status[2] and some result flags, then returns result advanced by an aligned size.
-// @f3 0x009cc0e0 (community match, verified in this file)
+// @f3 0x009cc0e0
 struct RResult
 {
     void hkpGskCache_initTriangle(void* a, void* b, void* c);
@@ -121,7 +120,7 @@ class CScript
     void __thiscall RegisterHandler(HandlerTable* handler, int a, int b);
 };
 
-// @f3 0x009cbf10 (community match, verified in this file)
+// @f3 0x009cbf10
 struct S_00d417b0_Obj;
 struct Table;
 struct FUN_00d41830_table;
@@ -481,7 +480,7 @@ struct Output
 void __cdecl FUN_00db60c0(Request*, float, float, float, ResultData*, AlignedVec*, Output*);
 void __cdecl ProcessCollision(Request*, unsigned char*, ResultData*, ResultData*, Cache*, AlignedVec*, Output*);
 void __cdecl FUN_00dae3a0(Cache*, AlignedVec*, int, Output*, void*);
-// @f3 0x009cc270 (community match, verified in this file)
+// @f3 0x009cc270
 // 0x009cc270: predictive GSK agent (agent3) process, x87 build of the vector maths.
 extern unsigned long DAT_0116913c;
 extern char DAT_00e7f388[];

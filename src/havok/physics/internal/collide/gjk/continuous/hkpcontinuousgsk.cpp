@@ -1,5 +1,4 @@
-// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp (Xbox 360 source path: d:/build/20091222_000100_aianbecldeph/source/physics/internal/collide/gjk/continuous/hkpcontinuousgsk.cpp)
 
 #include <xmmintrin.h>
 
@@ -195,7 +194,7 @@ struct Out
     float f7c;
 };
 // Fills out from in: stores both p8 pointers and the f10 sum, reserves v*16 bytes (rounded to 128) from FUN_00c85750's cursor, and computes f18 and f1c.
-// @f3 0x00a42140 (community match, verified in this file)
+// @f3 0x00a42140
 namespace ns_00a42140 {
 
 struct Float4 {
@@ -255,7 +254,7 @@ extern int DAT_010f3170;
 extern "C" void* (__stdcall* const DAT_00fdf044)(unsigned long);
 
 // pdb: hk4dGskCollPInputInitialize | hkpContinuousGsk.obj | tesv_win, objrun, medium
-static __declspec(noinline) void FUN_00db53f0(In* in, Out* out)
+static void FUN_00db53f0(In* in, Out* out)
 {
     ns_00a42140::MyIn* mi = (ns_00a42140::MyIn*)in;
     ns_00a42140::MyOut* mo = (ns_00a42140::MyOut*)out;

@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/physics/collide/shape/compound/tree/mopp/hkpmoppbvtreeshape.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/tree/mopp/hkpmoppbvtreeshape.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/physics/collide/shape/compound/tree/mopp/hkpmoppbvtreeshape.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/physics/collide/shape/compound/tree/mopp/hkpmoppbvtreeshape.cpp)
 
 #include "havok/hkpMoppBvTreeShape.h"
 
@@ -106,7 +105,7 @@ struct FUN_00d54350_Obj
     void __thiscall ForwardToTarget(int a, int b, float c, int d);
 };
 
-// @f3 0x009e1be0 (community match, verified in this file)
+// @f3 0x009e1be0
 struct FUN_00dd1bf0_ObjF3
 {
     void __thiscall FUN_00a52bd0(void* target, int a, int b, float c, int d);
@@ -256,7 +255,7 @@ struct S00d54440_Child
     int m_20;
     int m_24;
     int m_28;
-    volatile unsigned char m_2C;
+    unsigned char m_2C;
 };
 
 struct S00d54440_Vtable
@@ -292,7 +291,7 @@ struct S00d54440_Obj
 };
 
 // Returns -1 unless m_14->m_2C is 0 and m_34->v6(a, 0x100) is within 0..0x100; otherwise stores it in m_38 and returns 0x40.
-// @f3 0x009e1dd0 (community match, verified in this file)
+// @f3 0x009e1dd0
 struct Status427 {
     unsigned int unk00;
     unsigned int unk04;
@@ -590,7 +589,7 @@ struct S00d54720_MoppShape
     void FUN_00d54720(const void* a0, const void* cdBody, void* collector);
 };
 // Wraps a FUN_00dd2ed0 call in two timer records, passing the MOPP data and info, the contained shape's container, a0, a body built from cdBody, and collector.
-// @f3 0x009e1fd0 (community match, verified in this file)
+// @f3 0x009e1fd0
 struct __declspec(align(16)) S00d54720_VmF3
 {
     void* unk00;

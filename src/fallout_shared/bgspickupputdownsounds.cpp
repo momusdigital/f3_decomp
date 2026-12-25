@@ -3,7 +3,7 @@
 #include "bgspickupputdownsounds_decls.h"
 #include "bgspickupputdownsounds_types_BGSPickupPutdownSounds.h"
 
-// @f3 0x00593340 (community match, verified in this file)
+// @f3 0x00593340
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* value);
 extern volatile long g_liveObjectCount;
 extern const int FUN_00dfc184[];   // TESTexture vftable (the base ctor's store)

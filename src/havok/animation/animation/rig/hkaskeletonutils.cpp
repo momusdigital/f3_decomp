@@ -1,6 +1,5 @@
 #include "f3_common.h"
-// src/havok/animation/animation/rig/hkaskeletonutils.cpp - unit created 2026-10-16 from the whole-binary attribution (360 source path: d:/projects/fallout/code/havok/source/animation/animation/rig/hkaskeletonutils.cpp).
-// Functions are listed by their @fnv annotations; compile flags inferred from the PC code.
+// src/havok/animation/animation/rig/hkaskeletonutils.cpp (Xbox 360 source path: d:/projects/fallout/code/havok/source/animation/animation/rig/hkaskeletonutils.cpp)
 
 struct FUN_00cdd3f0_s
 {
@@ -9,7 +8,7 @@ struct FUN_00cdd3f0_s
     int field_0x1c;
 };
 
-// @f3 0x00957b80 (community match, verified in this file)
+// @f3 0x00957b80
 // pdb: hkaSkeletonUtils::unlockTranslations | hkaSkeletonUtils.obj | fnv360_0822_retail, objrun_sim, medium
 // pdb params: skeleton
 void FUN_00cdd3f0(FUN_00cdd3f0_s* entries) {
@@ -68,7 +67,7 @@ struct S_00cdd390_Table
     }
 };
 // Searches the table's entries for one matching pKey via pfnCompare (default hkString_strCasecmp) and returns its index, or -1 if none match.
-// @f3 0x00957b20 (community match, verified in this file)
+// @f3 0x00957b20
 struct FindTableLayout
 {
     int unk00;
@@ -117,7 +116,7 @@ struct Sequence
     int count;
 };
 // Checks every value in sequence->values against limits->field_0x1c, writing true to result if all are in [0, limit) and false otherwise.
-// @f3 0x00957bb0 (community match, verified in this file)
+// @f3 0x00957bb0
 struct SequenceStub
 {
     int unk00;
@@ -192,7 +191,7 @@ struct Dst
 typedef int(__cdecl* CmpFn)(unsigned int, unsigned int);
 
 // Validates that the binding and track names are initialized, then maps each track to a bone index by comparing names and writes the indices to dst->out.
-// @f3 0x00958060 (community match, verified in this file)
+// @f3 0x00958060
 struct Names;
 struct Src;
 struct Dst;
@@ -331,7 +330,7 @@ struct ScanObj
 
 HolderRec* FUN_00c85750();
 
-// @f3 0x00959290 (community match, verified in this file)
+// @f3 0x00959290
 struct ScanRec_Local
 {
     int unk00;
@@ -634,7 +633,7 @@ extern "C" Property* __cdecl hkpWorldConstraintUtil_findModifier(HkEntity*, int)
 extern "C" void __cdecl FUN_00d27960(HkEntity*, HkObj*, Property*);
 
 // Stores a Vec4 into a Property's vector field on an HkEntity, XORing it with DAT_010c44d0 when the entity's owner matches the given owner.
-// @f3 0x0095abd0 (community match, verified in this file)
+// @f3 0x0095abd0
 extern unsigned long DAT_010f3170;
 
 namespace smc_abd0 {

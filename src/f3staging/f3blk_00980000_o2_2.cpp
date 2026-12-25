@@ -1,12 +1,11 @@
 #include <windows.h>
 #include <new>
-// src/f3staging/f3blk_00980000_o2.cpp - Fallout 3 STAGING unit (f3_staging_units.py, 3 Nov 2026) for functions with no New Vegas counterpart
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/f3staging/f3blk_00980000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 #include "../../include/fnv_asm_helpers.h"
 
-// @f3 0x00988180 (community match, verified in this file)
+// @f3 0x00988180
 extern unsigned long DAT_0116913c;
 extern const char DAT_00e7d880[];
 extern const char DAT_00e32798[];
@@ -27,7 +26,7 @@ struct CFF9B0SmallArray
 
 // Iterates the array backwards and removes every entry whose pointer is null via removeAtAndCopy.
 // @fnv 0x00987ce0
-static __declspec(noinline) void FUN_00987ce0(CFF9B0SmallArray& cleanupArray)
+static void FUN_00987ce0(CFF9B0SmallArray& cleanupArray)
 {
     for (int i = cleanupArray.m_iElementCount - 1; i >= 0; i--)
     {
@@ -124,7 +123,7 @@ void __cdecl FUN_00988180(ListenerOwner* owner, ListenerEvent* event)
 
 }   // namespace f3m_00988180
 
-// @f3 0x00989760 (community match, verified in this file)
+// @f3 0x00989760
 namespace f3m_00989760 {
 struct PtrArray_00989760 {
     void** m_data;
@@ -138,7 +137,7 @@ struct PtrArray_00989760 {
 };
 
 // pdb: hkpPhantom::removeNullPhantomListeners | hkpPhantom.obj | tesv_win, call_seq, medium
-static __declspec(noinline) void FUN_00989760(PtrArray_00989760* arr)
+static void FUN_00989760(PtrArray_00989760* arr)
 {
     for (int i = arr->m_size - 1; i >= 0; i--)
     {
@@ -153,7 +152,7 @@ void FUN_00989760_caller(PtrArray_00989760* arr)
 }
 }   // namespace f3m_00989760
 
-// @f3 0x00999b70 (community match, verified in this file)
+// @f3 0x00999b70
 namespace f3m_00999b70 {
 
 
@@ -461,7 +460,7 @@ void __cdecl hkAgentNnMachine_ProcessTrack(void* owner,Track& track,const Input&
 
 }   // namespace f3m_00999b70
 
-// @f3 0x009841b0 (community match, verified in this file)
+// @f3 0x009841b0
 namespace f3m_009841b0 {
 // hkpSimpleWorldRayCaster_addBroadPhaseHandle = Havok 5.5.0 hkpSimpleWorldRayCaster::addBroadPhaseHandle (protected virtual, hkpCollide.lib, hkpSimpleWorldRayCaster.obj;
 // ?addBroadPhaseHandle@hkpSimpleWorldRayCaster@@MAEMPBVhkpBroadPhaseHandle@@H@Z). The stock release object is byte-identical to the game.
@@ -995,7 +994,7 @@ hkReal hkpSimpleWorldRayCaster::hkpSimpleWorldRayCaster_addBroadPhaseHandle( con
 }
 }   // namespace f3m_009841b0
 
-// @f3 0x0098b8c0 (community match, verified in this file)
+// @f3 0x0098b8c0
 namespace f3m_0098b8c0 {
 namespace n98b8c0 {
 struct Lock {
@@ -1012,7 +1011,7 @@ void FUN_0098b8c0()
 }
 }   // namespace f3m_0098b8c0
 
-// @f3 0x00996690 (community match, verified in this file)
+// @f3 0x00996690
 namespace f3m_00996690 {
 // FUN_00996690 = Havok 5.5.0 hkp3AxisSweep::queryBatchAabbSub (hkpInternal.lib, hkp3AxisSweep.obj).
 // Written from the SDK headers and the library objects' debug records (hkp3AxisSweep.h/.cpp are not shipped: the

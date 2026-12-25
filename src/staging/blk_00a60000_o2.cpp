@@ -1,8 +1,7 @@
 // staging/blk_00a60000_o2.cpp: NiShader, PivotGeometry, NiDirectionalLight, NiTMapBaseStub and more (108 functions)
 #include "f3_common.h"
 #include <windows.h>
-// src/staging/blk_00a60000_o2.cpp - STAGING unit created 2026-10-16 by stage_units.py for functions with no attributed unit
-// (128 KB address window, o2 code style). Not a real source path: move functions to their real units once identified.
+// src/staging/blk_00a60000_o2.cpp: functions whose original source file is not known yet
 
 #include "../../include/layout_support.h"
 
@@ -127,7 +126,7 @@ struct RecursiveSpinLock
 extern RecursiveSpinLock g_011c5f80;
 extern unsigned int DAT_011c5f84;
 extern void* DAT_011c5f58;
-// @f3 0x00471210 (community match, verified in this file)
+// @f3 0x00471210
 // pdb: NiTPointerMap<TESObjectREFR *,bool>::DeleteItem | TESObjectREFR.obj | fnv360_0822_retail via fnv_pc_unpacked, bridge_fnvpc, medium
 // pdb params: pkItem
 void __stdcall FUN_00a638c0(void* pNode)
@@ -208,7 +207,7 @@ struct BSFadeNode
 struct NiTriBasedGeomData;
 NiTriBasedGeomData* __fastcall InitializeTriBasedGeomData(NiTriBasedGeomData*);
 extern int DAT_0109dac4;
-// @f3 0x00845e90 (community match, verified in this file)
+// @f3 0x00845e90
 // pdb: NiTriShapeData::GetStripData | NiTriShapeData.obj | fnv360_1110_retail, objopen_prop, low, conflict (skyrim: NiTriShapeData::CreateObject)
 // pdb params: usStrips, pusStripLengths, pusTriList, uiStripLengthSum
 void* __cdecl FUN_00a7b790()
@@ -1192,7 +1191,7 @@ void* __cdecl ClearAndReset();
 void* __cdecl _fnv_zlib_memset(void* p, int c, unsigned int n);
 
 // Allocates two blocks via the TLS heap, zeroes the first and initializes the second with Init_b9725, storing both in globals and restoring the TLS field.
-// @f3 0x00829290 (community match, verified in this file)
+// @f3 0x00829290
 namespace n829290
 {
 extern __declspec(thread) char g_tls[];
@@ -1493,7 +1492,7 @@ void ReleasePendingTable()
         SlotObject* pObject = *(SlotObject**)((char*)g_pendingTable + offset);
         if (pObject)
         {
-            if (pDecrement((volatile long*)&pObject->m_iObjectReferenceCount) == 0)
+            if (pDecrement((long*)&pObject->m_iObjectReferenceCount) == 0)
                 pObject->SlotVirtual1();
             *(SlotObject**)((char*)g_pendingTable + offset) = 0;
         }
@@ -1586,7 +1585,7 @@ int FUN_00a66960_cls::FUN_00a66960(int a1)
 // File-static comparison with a compiler-chosen register convention.
 // @fnv 0x00a66970
 // pdb: FloatCompare | NiGeometryData.obj | fnv360_0822_debug, objopen_prop, low
-static __declspec(noinline) int CompareFloatArrays(const float* pfA, const float* pfB, unsigned int auiCount)
+static int CompareFloatArrays(const float* pfA, const float* pfB, unsigned int auiCount)
 {
     for (unsigned int i = 0; i < auiCount; i++)
     {
@@ -1804,7 +1803,7 @@ struct NiRefObjectStub
 {
     virtual ~NiRefObjectStub();
     virtual void DeleteThis();
-    volatile long m_uiRefCount;
+    long m_uiRefCount;
     void DecRefCount()
     {
         if (InterlockedDecrement(&m_uiRefCount) == 0)
@@ -2611,7 +2610,7 @@ void ConvertPixelsToBytes(unsigned int count, unsigned int rows, unsigned int au
 namespace fnv_00a77460 {
 extern "C" unsigned char DAT_00ff0000;
 // Converts a width-by-height RGB source image to RGBA in dst, writing 0xFF alpha and swapping channels when mask[0] matches DAT_00ff0000.
-// @f3 0x00841a90 (community match, verified in this file)
+// @f3 0x00841a90
 // pdb: NiDevImageConverter::ConvertRGBA32To24 | NiDevImageConverter.obj | fnv360_0721_beta, objopen_prop, low
 // pdb params: uiWidth, uiHeight, uiDestSize, pucDest, pkSrcPal, kDestBits, pucSrc, kSrcBits
 void __cdecl ConvertRgbToRgba(unsigned int width, unsigned int height, int, unsigned char* dst, int, int,
@@ -3276,7 +3275,7 @@ extern FUN_00a615c0_Class* DAT_011f4468;
 extern FUN_0040fbf0_Class DAT_011f4480;
 extern int DAT_011f4484;
 
-// @f3 0x00829820 (community match, verified in this file)
+// @f3 0x00829820
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile* Destination, long Exchange, long Comperand);
 struct TexLockF3
 {
@@ -4644,7 +4643,7 @@ class GlobalObject_0096a2d0
 bool __cdecl FUN_00a61f30(const void* pvTexture) throw();
 
 // If DAT_011f4468 is set, locks DAT_011f4480, looks up pcName via fnv_NiStreamGetTexture, and returns FUN_00a61f30 of the result if found, else false.
-// @f3 0x00829790 (community match, verified in this file)
+// @f3 0x00829790
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(volatile long* dest, long exchange, long comparand);
 __declspec(noalias) bool __cdecl NiStreamGetTexture829350(const char* pcName, A61F::NiPointer* apTextureOutput);
 
@@ -5607,7 +5606,7 @@ void __cdecl ConvertPackedPixelsToRGBA(unsigned int width, unsigned int height, 
     }
 }
 
-static __declspec(noinline) int CompareValues(const float* a, const float* b, unsigned count)
+static int CompareValues(const float* a, const float* b, unsigned count)
 {
     for (unsigned i = 0; i < count; ++i)
     {
@@ -5631,10 +5630,10 @@ struct PivotGeometry
     float* normals;
     float* colors;
     float* texcoords;
-    __declspec(noinline) int CompareVertices(unsigned short a, unsigned short b, unsigned char ctx);
+    int CompareVertices(unsigned short a, unsigned short b, unsigned char ctx);
     int NiGeometryData_ChoosePivot(unsigned short* arr, unsigned char ctx, int lo, int hi);
 };
-__declspec(noinline) int PivotGeometry::CompareVertices(unsigned short a, unsigned short b, unsigned char ctx)
+int PivotGeometry::CompareVertices(unsigned short a, unsigned short b, unsigned char ctx)
 {
     int result;
     if (ctx & 1)
