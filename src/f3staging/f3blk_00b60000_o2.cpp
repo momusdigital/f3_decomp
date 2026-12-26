@@ -2751,7 +2751,6 @@ NiD3DVertexShader* __stdcall FUN_00b62f60(const char* source, _D3DXMACRO* macros
 deviceError:
     FUN_00403230(errorMessage, 260, (const char*)DAT_00ea325c, cachePath);
 failure:
-    ;
     return result;
 }
 
