@@ -44237,9 +44237,6 @@ void Group::FUN_007a5b70()
 extern float DAT_00f5fa48;
 extern char DAT_00e024e0, DAT_00db7764, DAT_00e02520, DAT_00e02514;
 namespace f3m_007b7300 {
-extern "C" void _ReadBarrier();
-// Fake match: a compiler barrier retains the shared null-exit block.
-
 extern "C" __declspec(dllimport) long __stdcall InterlockedIncrement(volatile long* addend);
 extern "C" void* __cdecl FUN_0089eb90(unsigned int size);
 
@@ -44320,7 +44317,6 @@ __forceinline void* FindFirstBucket(unsigned int total, void** buckets, unsigned
         ++index;
         ++cursor;
     } while (index < total);
-    // Fake match: retain the common null-exit block without emitting an instruction.
     return 0;
 }
 
@@ -44332,7 +44328,6 @@ struct ItemMap : f3m_007b5e70::FUN_007b5b80 {
     __forceinline void* FirstPosition() const {
         unsigned int index=0;
         if (count > index) return FindFirstBucket(count, entries, index);
-        // Fake match: merge the empty-map path with the scan's common null exit.
         return 0;
     }
     void* FUN_007b7300(void* p1, Target* target, float time);

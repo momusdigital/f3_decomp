@@ -2526,7 +2526,6 @@ struct Placed2 : Ev { __forceinline Placed2(Ev* ev, State* s) {
                     this->i2c = ev->m_2c->m_20;
                 
 } };
-struct EmptyScope { EmptyScope() {  } ~EmptyScope() {  } };
 struct Stage0 : Ev { __forceinline Stage0(Ev* ev, State* s){
                     InitEv(this, ev, 6, 1, 0x40);
                     this->m_20 = (M20*)s->m_14;

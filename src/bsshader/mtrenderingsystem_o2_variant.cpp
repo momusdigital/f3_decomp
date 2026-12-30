@@ -57,7 +57,7 @@ extern "C" __declspec(dllimport) long __stdcall InterlockedDecrement(long volati
 
 struct WaitHandleCounter
 {
-    long count;
+    volatile long count;
     void* handle;
     unsigned int maximum;
 
@@ -806,7 +806,7 @@ extern int(__stdcall* DAT_00fdf1c0)(void*);
 namespace ThreadStageSignalDetail {
 struct Semaphore
 {
-    int count;
+    volatile int count;
     void* handle;
     int maximum;
 };
@@ -815,7 +815,7 @@ class RenderingStageController : public TaskThreadManager
 {
   public:
     void* threads[3];
-    int stages[3];
+    volatile int stages[3];
     Semaphore semaphores[3];
 
     void FUN_00ba30f0(int threadIndex, int stage);

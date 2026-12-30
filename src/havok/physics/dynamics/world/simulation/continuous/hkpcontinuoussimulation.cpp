@@ -2608,7 +2608,6 @@ template<int Mode> static inline void TickWrite(const char* name, volatile unsig
         h->m_name = name;
         _ReadWriteBarrier();
         t = (unsigned int)__rdtsc();
-        if (Mode == 1) ;
         if (Mode == 2) _WriteBarrier();
         h->m_uiCommandId = t;
         s->m_kRayEnd = (char*)(h + 1);

@@ -1117,8 +1117,6 @@ template <typename T> struct hkArr
             HavokArrayUtilities::GrowArray(router.heap(), this, sizeof(T));
         }
         constructWithCopy(m_data + m_iElementCount, 1, t);
-        if (sizeof(T) == 2)
-            ;
         ++m_iElementCount;
     }
 };
